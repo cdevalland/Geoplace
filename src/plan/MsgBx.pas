@@ -33,11 +33,13 @@ termes.}
 {version du 16-01-2002}
 unit MsgBx;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,BaseType,BaseProc,Arbana,DesText,DesExp,fenExpr;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr;
 
 type
   TNotreMsgBox = class(TForm)
@@ -72,7 +74,7 @@ Function Alerte(TexteAafficher,Titre,Boutons:PChar):smallint;stdcall;
 function GPalerteEnCours:boolean;export;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 const NbBoutonsMax=5;
 {-----------------------------------------------------------------}

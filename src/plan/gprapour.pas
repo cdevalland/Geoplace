@@ -33,12 +33,14 @@ termes.}
 {version du 28-11-2002}
 unit GPRaPour;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCConst,GPconst,baseProc,baseType,desexp,GPtype,GPselect,GPAnObj,GPensCm,
-  GPatome,GPposte,GPinterF,FenExpr;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCConst,GPconst,BaseProc,baseType,Desexp,GPType,GPselect,GPAnobj,Gpenscm,
+  GPatome,GPposte,GPinterF,fenExpr;
 
 type
   TFenRaPour = class(TForm)
@@ -100,8 +102,8 @@ var fenetreRappelPourOuverte:boolean;
 
 
 implementation
-{$R *.DFM}
- uses GPfenFig;
+{$R *.lfm}
+ uses GPFenFig;
 var FenetreRappelPour: TFenRaPour;
 {-----------------------------------------------------------------}
 procedure TFenRaPour.initItemsAnil;

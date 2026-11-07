@@ -1,0 +1,148 @@
+object BoiteFiltreMenu: TBoiteFiltreMenu
+  Left = 169
+  Height = 582
+  Top = 29
+  Width = 629
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Filtrer les menus '
+  ClientHeight = 582
+  ClientWidth = 629
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnKeyDown = KeyDown
+  object TitreAutorises: TLabel
+    Left = 8
+    Height = 24
+    Top = 42
+    Width = 154
+    Alignment = taCenter
+    Caption = 'Menus autorisés'
+    Font.Color = clNavy
+    Font.Height = -20
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object TitreInterdits: TLabel
+    Left = 333
+    Height = 24
+    Top = 42
+    Width = 143
+    Alignment = taCenter
+    Caption = 'Menus interdits'
+    Font.Color = clMaroon
+    Font.Height = -20
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object boiteListeAutorises: TListBox
+    Left = 8
+    Height = 451
+    Top = 67
+    Width = 268
+    DragMode = dmAutomatic
+    Font.Color = clNavy
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ItemHeight = 14
+    MultiSelect = True
+    ParentFont = False
+    TabOrder = 0
+    OnDragDrop = boiteListeAutorisesDragDrop
+    OnDragOver = boiteListeAutorisesDragOver
+    OnKeyDown = KeyDown
+  end
+  object BoiteListeInterdits: TListBox
+    Left = 333
+    Height = 451
+    Top = 67
+    Width = 276
+    DragMode = dmAutomatic
+    Font.Color = clMaroon
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ItemHeight = 14
+    MultiSelect = True
+    ParentFont = False
+    TabOrder = 1
+    OnDragDrop = BoiteListeInterditsDragDrop
+    OnDragOver = BoiteListeInterditsDragOver
+    OnKeyDown = KeyDown
+  end
+  object BoutonOk: TButton
+    Left = 125
+    Height = 34
+    Top = 0
+    Width = 84
+    Caption = 'Ok'
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 2
+    OnClick = BoutonOkClick
+    OnKeyDown = KeyDown
+  end
+  object BoutonAnnuler: TButton
+    Left = 275
+    Height = 34
+    Top = 0
+    Width = 93
+    Caption = 'Annuler'
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 3
+    OnClick = BoutonAnnulerClick
+    OnKeyDown = KeyDown
+  end
+  object BoutonAide: TButton
+    Left = 458
+    Height = 34
+    Top = 0
+    Width = 84
+    Caption = 'Aide'
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 4
+    OnClick = BoutonAideClick
+    OnKeyDown = KeyDown
+  end
+  object BoutonInterdit: TButton
+    Left = 283
+    Height = 101
+    Top = 100
+    Width = 43
+    Caption = '>>'
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 5
+    OnClick = BoutonInterditClick
+    OnKeyDown = KeyDown
+  end
+  object BoutonPermis: TButton
+    Left = 283
+    Height = 101
+    Top = 267
+    Width = 43
+    Caption = '<<'
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 6
+    OnClick = BoutonPermisClick
+    OnKeyDown = KeyDown
+  end
+end

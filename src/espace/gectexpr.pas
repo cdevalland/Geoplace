@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 10-07-2003}
 unit GEctExpr;
+
+{$MODE Delphi}
+
 interface
-uses windows,GCconst,GEconst,baseType,baseProc,GPGEImpor,GEnumero,GEtype,GPbasCal,
+uses LCLIntf, LCLType, LMessages,gcconst,Geconst,basetype,BaseProc,GPGEimpor,GEnumero,GEtype,GPbasCal,
 	GEatome,GEprecon,GEconstr;
 
 {****    PÏLE DES BYTES-CALCUL    ****

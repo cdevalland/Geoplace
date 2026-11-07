@@ -33,11 +33,13 @@ termes.}
 {version du 11-01-2001}
 unit infobj;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  BaseType,BaseProc,Arbana,DesText,DesExp,FenExpr;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr;
 
 type
   TInfoObj = class(TForm)
@@ -59,7 +61,7 @@ procedure fermeInfoObj;export;
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 var InfoObj: TInfoObj;
 {-----------------------------------------------------------------}
 procedure TInfoObj.FormPaint(Sender: TObject);

@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 02-01-2003}
 {fabrication de la maquette virtuelle}
-unit GEPreDes;
+unit GEpreDes;
+
+{$MODE Delphi}
+
 interface
-uses Windows,GEconst,GCconst,baseType,baseProc,GPbasCal,GEensCm,GEnumero,
-	GEbasCal,GEtype,GEcovex0,GEtronc,GEcovex2,GEmaillage;
+uses LCLIntf, LCLType, LMessages,Geconst,gcconst,basetype,BaseProc,GPbasCal,GEensCm,GEnumero,
+	Gebascal,GEtype,GEcovex0,GEtronc,GEcovex2,GEmaillage;
 
 type
 	{types pour les objets dessinables et le bloc dessin tournable}

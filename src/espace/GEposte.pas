@@ -32,12 +32,15 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 18-10-2002}
 unit GEposte;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,GCconst,
-	GEconst,BaseProc,BaseType,GEatome,GPbasCal,GEnumero,GEtype,SysUtils,GEctrl,
-	GEconstr,GEpredes,GEdesFig,GEcovex2,GEpremob,GEsouris,GEDetrob,GEexeCom,
-	GEfrigo,GEctExpr,GEtexFig,GEexeTex,GECharge,GECreObj,GEAnobj,GEcovex0,GEHisto,
-	GEensCm,GEselect,GEmenu,GEfenCom,GEFenRap,GPGEImpor,GEvalFon,GEeditCom;
+uses LCLIntf, LCLType, LMessages,Messages,gcconst,
+	Geconst,BaseProc,basetype,GEatome,GPbasCal,GEnumero,GEtype,SysUtils,GEctrl,
+	GEconstr,GEpreDes,GEDesFig,GEcovex2,GEpremob,GEsouris,GEDetrob,GEexeCom,
+	GEfrigo,GEctExpr,GEtexFig,GEexeTex,GEcharge,GEcreobj,GEanobj,GEcovex0,GEhisto,
+	GEensCm,GESelect,GEmenu,GEfenCom,GEfenRap,GPGEimpor,GEvalFon,GEEditCom;
 
 function traiteMessageCommande(fig:PfigureGeospace;wParam:word;Lparam:longint):boolean;
 function traiteMessageGE(fig:PfigureGeospace;var tmsg:Tmessage):boolean; export;
@@ -49,7 +52,7 @@ function cacherGPfenAvant(fig:PfigureGeospace):boolean;
 
 var pasZoom:real;
 implementation
-uses GErapour,GEtriMen,GEdialog,GEstyle,GEEdit,GEexetes;
+uses GERaPour,GEtriMen,GEdialog,GEstyle,GEEdit,GEexetes;
 var entreeEnregistree,programmeur:boolean;
 
 function cacherGPfenAvant(fig:PfigureGeospace):boolean;

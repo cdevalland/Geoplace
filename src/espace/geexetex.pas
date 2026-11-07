@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 06-01-2003}
 unit GEexeTex;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,GCconst,GEconst,
-	 BaseProc,BaseType,GEensCm,GEnumero,gEAtome,GEtype,GEcovex0,GEcovex2,GEpredes,
-	 GEctrl,GEcreObj,SysUtils,GEFenCom,GEsouris,GEexeCom,GEdesfig,GEctExpr,GPGEimpor,
-   GEconstr,GEpremob,GEmenu,GEdetrob,GEexetes,GEmodele,GEfonction,GEanObj,GEtexFig;
+uses LCLIntf, LCLType, LMessages,Messages,gcconst,Geconst,
+	 BaseProc,basetype,GEensCm,GEnumero,gEAtome,GEtype,GEcovex0,GEcovex2,GEpreDes,
+	 GEctrl,GEcreobj,SysUtils,GEFenCom,GEsouris,GEexeCom,GEDesFig,GEctExpr,GPGEimpor,
+   GEconstr,GEpremob,GEmenu,GEdetrob,GEexetes,GEmodele,GEfonction,GEanobj,GEtexFig;
 
 procedure AjouteLigneCommentaire(fig:PfigureGeospace;Ligne:string);export;
 function executeLigneFigure(fig:PfigureGeospace;ligne:string;

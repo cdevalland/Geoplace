@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 11-10-2002}
 unit GEcharge;
+
+{$MODE Delphi}
+
 interface
-uses windows,Messages,SysUtils,Graphics,GCconst,GEconst,baseType,baseproc,
-		 GPbasCal,GEtype,GEconstr,GEpredes,GEdesFig,GEpreMob,GElibre,GEexecom,
-		 geCtexpr,geCtrl,gEAtome,gEcreObj,gEExeTex,GEclose,GEfrigo,GEcovex2,
+uses LCLIntf, LCLType, LMessages,Messages,SysUtils,Graphics,gcconst,Geconst,basetype,BaseProc,
+		 GPbasCal,GEtype,GEconstr,GEpreDes,GEDesFig,GEpremob,GElibre,GEexeCom,
+		 geCtexpr,geCtrl,gEAtome,GEcreobj,gEExeTex,GEclose,GEfrigo,GEcovex2,
 		 GEmenu,GEmodele,GPGEimpor,GEmaillage;
 
 procedure previentFigureAdupliquer(fig:PfigureGeospace);export;

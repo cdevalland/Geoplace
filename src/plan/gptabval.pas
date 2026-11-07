@@ -33,11 +33,13 @@ termes.}
 {version du 09-01-2002}
 unit GPtabVal;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
-  GCconst,GPconst,baseproc,baseType,GPatome,GPtype,fenExpr,GPconstr, Menus, StdCtrls;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
+  GCconst,GPconst,BaseProc,baseType,GPatome,GPType,fenExpr,GPconstr, Menus, StdCtrls;
 
 const NbLignesMax=500;
 type
@@ -90,8 +92,8 @@ procedure GPAfficheTableauDeValeurs(NumeroFig:smallint;numCom:byte);
 procedure DemandeFermetureFenetreDuTableauDeValeurs;stdcall;
 
 implementation
-uses GPfenMer,GPfenfig;
-{$R *.DFM}
+uses GPfenMer,GPFenFig;
+{$R *.lfm}
 var fenetreDuTableauDeValeurs: TFenetreDuTableauDeValeurs;
 
 {-----------------------------------------------------------------}

@@ -34,7 +34,10 @@ termes.}
 {*******************************************
  ***  TABLE DE CHAINES POUR LES RAPPELS  ***
  *******************************************}
-Unit GPchainesAnglais;
+Unit GPChainesAnglais;
+
+{$MODE Delphi}
+
 interface
 Uses GCconst,GPconst;
 Function ChaineSelonNumeroAnglais(NumeroPhrase:word):string;

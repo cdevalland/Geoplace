@@ -1,0 +1,27 @@
+object FenetreExpression: TFenetreExpression
+  Left = 248
+  Height = 235
+  Top = 107
+  Width = 418
+  BorderIcons = [biSystemMenu]
+  Caption = 'Dessin dune expression'
+  ClientHeight = 235
+  ClientWidth = 418
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnPaint = FormPaint
+  object BoutonOk: TButton
+    Left = 175
+    Height = 26
+    Top = 167
+    Width = 78
+    Caption = 'Ok'
+    ModalResult = 1
+    TabOrder = 0
+    OnClick = BoutonOkClick
+  end
+end

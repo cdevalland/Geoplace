@@ -30,7 +30,11 @@ sécurité de leurs systèmes et ou de leurs données et, plus généralement,
 Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
-unit GETest;{10/07/2000}
+unit geTest;
+
+{$MODE Delphi}
+
+{10/07/2000}
 {28/06/2000 : correction pour les points libres dans polygones
 in memoriam : exercice 23 de interesp !}
 {30-09-99 suppression des messages d'erreur}
@@ -61,8 +65,8 @@ MLH ajouté ge_cone à la procédure egaliteStandard le 23/06/2000}
 
 Interface
 
-uses SysUtils,GCconst,gEconst,GEType,GEConstr,GPBascal,GEbascal,GEpremob,GEctrl,GEDesfig,
-	baseProc,GECreobj,GEctExpr,baseType,GEnumero,GEClose,GEDeTest,GEAnim;
+uses SysUtils,gcconst,Geconst,GEType,GEconstr,GPbasCal,Gebascal,GEpremob,GEctrl,GEDesFig,
+	BaseProc,GEcreobj,GEctExpr,basetype,GEnumero,GEClose,GEDeTest,GEAnim;
 
 
 {-------------------------------------}

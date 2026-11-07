@@ -32,12 +32,15 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 12/12/2001}
 unit gpexetes;
+
+{$MODE Delphi}
+
 {les numéros de phrases sont dans GincH et les phrases dans GPRappel.RC:périmé ;
 les phrases sont dans GPChai
 nesFrancais}
 interface
-uses Windows,Messages,SysUtils,BaseProc,BaseType,GPensCm,GPnumero,
-	gPAtome,GPtype,GPctrl,GCconst,GPconst,GPctExpr,GPcreobj,GPtest,GPdetrob,partiesR;
+uses LCLIntf, LCLType, LMessages,Messages,SysUtils,BaseProc,BaseType,Gpenscm,GPnumero,
+	gPAtome,GPType,GPctrl,GCconst,GPconst,GPctExpr,GPcreobj,Gptest,Gpdetrob,Partiesr;
 
 const
 	tst_reussi=0;

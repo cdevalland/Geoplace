@@ -32,13 +32,16 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 28-11-2002}
 unit GPEdit;
+
+{$MODE Delphi}
+
 interface
 
 uses
-	Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-	StdCtrls, ComCtrls, Menus,GcConst,GPconst,Basetype,BaseProc,GPType,GPfrigo,GPTexFig,
-  GPmodele,GPctExpr,GPExeTex,GPmenu,GPcreObj,GPDesFig,GPClose,GPpreMob,GPnumero,
-  GPatome,ExtCtrls,fenexpr;
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	StdCtrls, ComCtrls, Menus,GcConst,GPconst,Basetype,BaseProc,GPType,GPfrigo,GPtexFig,
+  GPmodele,GPctExpr,GPExeTex,GPmenu,GPcreObj,GPDesFig,GPClose,GPpremob,GPnumero,
+  GPatome,ExtCtrls,fenExpr;
 
 type
 	TFenetreEditeur = class(TForm)
@@ -121,8 +124,8 @@ procedure ReCreeFigureDapresTexte(fig:PfigureGeoplan; texte:Pchar;
  executeLigne (en fait texte)}
 
 implementation
-uses GPfenFig;
-{$R *.DFM}
+uses GPFenFig;
+{$R *.lfm}
 var FenetreEditeur:TFenetreEditeur;
 
 procedure ReCreeFigureDapresTexte(fig:PfigureGeoplan; texte:Pchar;

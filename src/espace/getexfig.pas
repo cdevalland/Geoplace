@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 25-12-2002}
 unit GEtexFig;
+
+{$MODE Delphi}
+
 interface
-uses Windows,dialogs,SysUtils,Controls,Forms,GCconst,GEconst,GEensCm,gEctexpr,gEnumero,BaseProc,BaseType,
-	GPGEimpor,gEAtome,GEtype,GEanObj,GEpreDes,GEdesFig,GEctrl,GEmenu,GEmodele;
+uses LCLIntf, LCLType, LMessages,dialogs,SysUtils,Controls,Forms,gcconst,Geconst,GEensCm,gEctexpr,gEnumero,BaseProc,basetype,
+	GPGEimpor,gEAtome,GEtype,GEanobj,GEpreDes,GEDesFig,GEctrl,GEmenu,GEmodele;
 
 type PlisteLignes=^TlisteLignes;
 		 TlisteLignes=record {pour les options interdites}

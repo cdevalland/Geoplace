@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 28-11-2002}
 unit GPstyle;
+
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCconst,GPconst,baseProc,baseType,GPatome,GPtype,GPinterF,GPselect,FenExpr;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCconst,GPconst,BaseProc,baseType,GPatome,GPType,GPinterF,GPselect,fenExpr;
 
 const
 {Il est important que les constantes ci-dessous soient différentes de
@@ -99,9 +102,9 @@ procedure focusFenetreStyle;
 function FenetreStyleSelectionne:byte;
 {-----------------------------------------------------------------}
 implementation
-uses GPraPour,GPfenFig;
+uses GPraPour,GPFenFig;
 
-{$R *.DFM}
+{$R *.lfm}
 const
 id_ChangeCoulParDefaut=102;
 	id_Valid=1;

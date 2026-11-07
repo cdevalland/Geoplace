@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 08-05-2002}
-unit baseProc;
+unit BaseProc;
+
+{$MODE Delphi}
+
 interface
-uses Windows,SysUtils,dialogs,Forms,GCconst,baseType;
+uses LCLIntf, LCLType, LMessages,SysUtils,dialogs,Forms,GCconst,baseType;
 
 var InfosSuspendues:boolean;
 

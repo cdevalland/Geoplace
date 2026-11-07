@@ -32,6 +32,9 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 19-01-2002}
 unit GPfonction;
+
+{$MODE Delphi}
+
 {principe des copies, créations et suppressions des objets fonctions
 Lorsqu'un objet fonction est utilisé par un autre objet fonction comme antécédent:
 la fonction utilisateur demande une copie de la fonction utilisée
@@ -66,7 +69,7 @@ Et si une fonction reçoit l'ordre de se détruire, elle détruit d'abord les fo
 antécédents pour lesquelles elle a reçu une copie-propriété...
 C'est tout simple...}
 interface
-uses math,GCconst,GPconst,basetype,baseproc,gptype,gpnumero,gpBasCal;
+uses math,GCconst,GPconst,basetype,BaseProc,GPType,GPnumero,GPbasCal;
 
 const typFct_parExpression=1;
       typFct_suiteNonRecurrente=2;
@@ -187,7 +190,7 @@ procedure calculIndicePremierNul(fig:PfigureGeoplan;numSuite:byte;var HS:boolean
 
 implementation
 
-uses gpctexpr,gpconstr,gpclose,gpcreobj;
+uses gpctexpr,GPconstr,gpclose,gpcreobj;
 
 			{méthodes de TblocCalculCommunPlan}
 procedure TblocCalculCommunPlan.bcc_calculStandardPlan(var HS:boolean);

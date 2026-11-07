@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 27-03-2001}
 unit gedetrob;
+
+{$MODE Delphi}
+
 interface
-uses windows,Messages,BaseType,GCconst,GEconst,GEType,GEctExpr,GEConstr,GEctrl,
-	GEcovex0,GEpredes,GEDesfig,GEmenu;
+uses LCLIntf, LCLType, LMessages,Messages,basetype,gcconst,Geconst,GEType,GEctExpr,GEconstr,GEctrl,
+	GEcovex0,GEpreDes,GEDesFig,GEmenu;
 
 procedure detruitSelectionParProgramme(fig:PfigureGeospace;sel:byteSet);
 function detruitSelection(fig:PfigureGeospace;sel:byteSet):boolean;

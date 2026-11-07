@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 16-05-2002}
 unit GEValFon;
+
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms,
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,
   Dialogs,Menus, ExtCtrls, ImgList,StdCtrls, Grids,
-  gcConst,geconst,basetype,baseproc,GEatome,getype,gpgeImpor,geNumero,gefonction;
+  gcconst,Geconst,basetype,BaseProc,GEatome,getype,GPGEimpor,geNumero,gefonction;
 
 const NbfrigoFoncMax=10;
 
@@ -121,8 +124,8 @@ procedure focusFenetreValfon;
 var fenetreValFonOuverte:boolean;
 
 implementation
-uses GErapour,gEctrl,gEctexpr,gEcreobj,gEdesfig,gEfrigo,gEPremob,GEfenFig;
-{$R *.DFM}
+uses GERaPour,gEctrl,gEctexpr,GEcreobj,GEDesFig,gEfrigo,GEpremob,GEfenFig;
+{$R *.lfm}
 var FenetreValFon: TFenetreValFon;
     
 	{méthodes de TFenetreValFon}

@@ -31,12 +31,15 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 27-09-2002}
-unit GEcreObj;
+unit GEcreobj;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,SysUtils,GCconst,GEconst,GPGEimpor,
-	baseType,baseProc,GEatome,GEensCm,GEnumero,GEtype,GPbasCal,GEcovex0,
-	GEcovex2,GElibre,GEprecon,GEconstr,GEpredes,GEdesFig,GEctExpr,GEctrl,GEAnobj,
-	GEpremob,GEtexfig,GEbascal,GEmenu,GEfonction,GEmodele,GEmaillage;
+uses LCLIntf, LCLType, LMessages,Messages,SysUtils,gcconst,Geconst,GPGEimpor,
+	basetype,BaseProc,GEatome,GEensCm,GEnumero,GEtype,GPbasCal,GEcovex0,
+	GEcovex2,GElibre,GEprecon,GEconstr,GEpreDes,GEDesFig,GEctExpr,GEctrl,GEanobj,
+	GEpremob,GEtexfig,Gebascal,GEmenu,GEfonction,GEmodele,GEmaillage;
 
 const profondeurFrigoMax=10;
 var frigoProvisoire:array[1..profondeurFrigoMax] of PfigureGeospace;

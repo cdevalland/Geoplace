@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 04-04-2004}
 Unit GpMenu;
+
+{$MODE Delphi}
+
 Interface
-Uses Windows,SysUtils,messages,controls,
-	GCConst,gpconst,Basetype,BaseProc,fenexpr,GPatome,GPType,GPensCm,GpModele;
+Uses LCLIntf, LCLType, LMessages,SysUtils,messages,controls,
+	GCConst,gpconst,Basetype,BaseProc,fenExpr,GPatome,GPType,Gpenscm,GpModele;
 
 procedure GPdetruitMenufigure(numero:integer);
 procedure ActualiseMenuFigure(fig:PfigureGeoplan);

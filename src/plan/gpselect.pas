@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {Version du 04-04-2004}
 unit GPSelect;
+
+{$MODE Delphi}
+
 interface
-uses BaseType,BaseProc,GPtype,GCconst,GPconst,GPnumero;
+uses BaseType,BaseProc,GPType,GCconst,GPconst,GPnumero;
 
 function codeSelectionSelonStyle(styleSelectionne:word):word;export;
 	{détermine la constante de sel_ en fonction du styleSelectionne de fig

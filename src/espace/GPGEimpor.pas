@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 05-01-2003}
 unit GPGEimpor;
+
+{$MODE Delphi}
+
 {unite d'importation pour GE32}
 interface
 
-uses Windows,graphics,baseType;
+uses LCLIntf, LCLType, LMessages,graphics,basetype;
 
 type PItemChaineMath=^TItemChaineMath;
 		TItemChaineMath=object

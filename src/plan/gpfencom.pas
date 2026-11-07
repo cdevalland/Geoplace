@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 11-12-2001}
 unit GPFenCom;
+
+{$MODE Delphi}
+
 interface
 
 uses
-	Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-	StdCtrls,GCConst,GPconst,BaseType,BaseProc,GPatome,Arbana,DesExp,DesText,FenExpr,GPtype,
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	StdCtrls,GCConst,GPconst,BaseType,BaseProc,GPatome,Arbana,Desexp,Destext,fenExpr,GPType,
   ExtCtrls;
 
 type
@@ -57,8 +60,8 @@ procedure fermeFenCommentaire;
 procedure focusFenCommentaire;
 
 	implementation
-{$R *.DFM}
-uses GPfenFig;
+{$R *.lfm}
+uses GPFenFig;
 var FenCommentaire:TGPFenCommentaire;
 
 procedure GPAfficheCommentaire(NumeroFig:smallint);stdcall;

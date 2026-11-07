@@ -1,0 +1,41 @@
+object GPFenCommentaire: TGPFenCommentaire
+  Left = 207
+  Height = 218
+  Top = 232
+  Width = 414
+  HorzScrollBar.Increment = 40
+  HorzScrollBar.Tracking = True
+  VertScrollBar.Increment = 30
+  VertScrollBar.Tracking = True
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Commentaire dune figure Géoplan'
+  ClientHeight = 218
+  ClientWidth = 414
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  object ScrollBox1: TScrollBox
+    Left = 0
+    Height = 209
+    Top = 0
+    Width = 397
+    Align = alClient
+    ClientHeight = 209
+    ClientWidth = 397
+    ParentBackground = False
+    TabOrder = 0
+    object PaintBox1: TPaintBox
+      Left = 0
+      Height = 168
+      Top = 0
+      Width = 243
+      Color = clWhite
+      ParentColor = False
+      OnPaint = PaintBox1Paint
+    end
+  end
+end

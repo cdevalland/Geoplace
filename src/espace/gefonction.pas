@@ -32,6 +32,9 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 10-07-2003}
 unit GEfonction;
+
+{$MODE Delphi}
+
 {principe des copies, créations et suppressions des objets fonctions
 Lorsqu'une fonction est utilisée par une autre ou envoyée à un prototype,
 seul le pointeur est copié et ce fait est mémorisé dans le chla seconde récupèrun objet Geoplan de genre fonction est propriétaire d'un tel pointeur
@@ -48,7 +51,7 @@ elle est propriétaire, sinon elle n'y touche pas.
 La copie et la destruction sont récursives, mais toujours conditionnées
 par la propriété ou non du pointeur utilisé.}
 interface
-uses basetype,baseproc,GCconst,Geconst,getype,genumero,gpBasCal,geBasCal;
+uses basetype,BaseProc,gcconst,Geconst,getype,genumero,GPbasCal,Gebascal;
 
 const typFct_parExpression=1;
       typFct_suiteNonRecurrente=2;
@@ -164,7 +167,7 @@ procedure calculIndicePremierNul(fig:PfigureGeospace;numSuite:byte;var HS:boolea
 
 implementation
 
-uses gectexpr,geconstr,geclose,gecreobj;
+uses gectexpr,GEconstr,geclose,GEcreobj;
 
                     {méthodes de TblocCalculCommunEspace}
 procedure TblocCalculCommunEspace.bcc_calculStandardEspace(var HS:boolean);

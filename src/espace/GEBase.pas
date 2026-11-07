@@ -32,12 +32,15 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 11-10-2002}
 unit GEBase;
+
+{$MODE Delphi}
+
 interface
-Uses Windows,SysUtils,Messages,Forms,Controls,StdCtrls,
-	GCconst,GEConst,BaseProc,Basetype,GEatome,GEType,GENumero,GEDesFig,GEClose,
-	GEstyle,GEsouris,GECharge,GEPoste,GEExeTex,GETexFig,GEExeCom,GEMenu,GPGEImpor,
-	GEdialog,GEctExpr,Graphics,GEEdit,GEFenFig,GEPreDes,
-  GEraPour,GEExecLig,GEFenCom,GEFenRap,GEvalFon;
+Uses LCLIntf, LCLType, LMessages,SysUtils,Messages,Forms,Controls,StdCtrls,
+	gcconst,Geconst,BaseProc,basetype,GEatome,GEType,GENumero,GEDesFig,GEClose,
+	GEstyle,GEsouris,GEcharge,GEposte,GEExeTex,GETexFig,GEexeCom,GEmenu,GPGEimpor,
+	GEdialog,GEctExpr,Graphics,GEEdit,GEFenFig,GEpreDes,
+  GERaPour,GEExecLig,GEFenCom,GEfenRap,GEvalFon;
 
 	type PtrDouble = ^double;
   const NomrotVerticale='rotVerticale';NomrotHorizontale='rotHorizontale';NomrotFrontale='rotFrontale';

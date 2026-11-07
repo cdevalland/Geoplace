@@ -1,0 +1,47 @@
+object FenetreStyle: TFenetreStyle
+  Left = 427
+  Height = 129
+  Top = 270
+  Width = 108
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Styles'
+  ClientHeight = 129
+  ClientWidth = 108
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnMouseDown = FormMouseDown
+  OnPaint = PeintFenetreDeStyle
+  object BoutonFermer: TButton
+    Left = 8
+    Height = 26
+    Top = 100
+    Width = 59
+    Caption = 'Fermer'
+    TabOrder = 0
+    OnClick = BoutonFermerClick
+  end
+  object BoutonRappel: TButton
+    Left = 8
+    Height = 26
+    Top = 67
+    Width = 34
+    Caption = 'R'
+    TabOrder = 1
+    OnClick = BoutonRappelClick
+  end
+  object BoutonAide: TButton
+    Left = 50
+    Height = 26
+    Top = 25
+    Width = 26
+    Caption = '?'
+    TabOrder = 2
+    OnClick = BoutonAideClick
+  end
+end

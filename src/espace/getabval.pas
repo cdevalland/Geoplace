@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 09-01-2002}
 unit GEtabVal;
+
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
-  baseproc,baseType,GCconst,GEconst,GEatome,GEtype,GEconstr,gpgeImpor,Menus, StdCtrls;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
+  BaseProc,basetype,gcconst,Geconst,GEatome,GEtype,GEconstr,GPGEimpor,Menus, StdCtrls;
 
 const NbLignesMax=500;
 type
@@ -84,7 +87,7 @@ procedure GEAfficheTableauDeValeurs(NumeroFig:smallint;numCom:byte);
 
 implementation
 uses GEfenFig;
-{$R *.DFM}
+{$R *.lfm}
 var fenetreDuTableauDeValeurs: TFenetreDuTableauDeValeurs;
 
 {-----------------------------------------------------------------}

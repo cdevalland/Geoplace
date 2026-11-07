@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 13-06-2002}
 unit GEatome;
+
+{$MODE Delphi}
+
 interface
-uses Windows,SysUtils,Dialogs,Forms,BaseType,BaseProc,GCconst,GEconst,GPGEimpor,
+uses LCLIntf, LCLType, LMessages,SysUtils,Dialogs,Forms,basetype,BaseProc,gcconst,Geconst,GPGEimpor,
 	GEchainesFrancais,GEChainesAnglais,GEChainesAllemand,GEchainesItalien;
 
 type

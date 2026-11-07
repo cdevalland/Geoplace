@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 13-10-2002}
 unit GEDesFig;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,SysUtils,Messages,clipbrd,GCconst,GEconst,baseType,baseProc,
-	GPbasCal,GEbascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEImpor,gectexpr;
+uses LCLIntf, LCLType, LMessages,math,SysUtils,Messages,clipbrd,gcconst,Geconst,basetype,BaseProc,
+	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}

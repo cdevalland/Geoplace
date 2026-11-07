@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <SessionStorage Value="InProjectDir"/>
+      <Title Value="GeoplanGeospace"/>
+      <UseAppBundle Value="False"/>
+      <ResourceType Value="res"/>
+    </General>
+    <BuildModes>
+      <Item Name="Default" Default="True"/>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages>
+      <Item>
+        <PackageName Value="Printer4Lazarus"/>
+      </Item>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPackages>
+    <Units>
+      <Unit>
+        <Filename Value="GeoplanGeospace.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="appli/GfenPrin.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetrePrincipale"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="appli/Gfenetre.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreFigureGeoplace"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="appli/GPEimpor.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="appli/Preferences.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetrePreferences"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="commun/BaseProc.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="commun/basetype.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="BaseType"/>
+      </Unit>
+      <Unit>
+        <Filename Value="commun/gcconst.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/infobj.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InfoObj"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPBase.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Desexp.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Destext.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/EcritMath.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/fenExpr.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreExpression"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPAnobj.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpatome.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPatome"/>
+      </Unit>
+      <Unit>
+        <Filename Value="commun/GPbasCal.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Arbana.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpexetes.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpclose.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPclose"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPconstr.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpcreobj.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPcreObj"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpctexpr.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPctExpr"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpctrl.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPctrl"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPDesFig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPDeTest.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Gpdetrob.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPdialog.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenDialog"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPEdit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreEditeur"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Gpenscm.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPexeCom.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpcharge.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPcharge"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gprapour.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenRaPour"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GPRaPour"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPExist.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpfencom.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GPFenCommentaire"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GPFenCom"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPFenFig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPfenRap.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GPrappels"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpfrigo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPfrigo"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpinterf.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPinterf"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GpMenu"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpmodele.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPmodele"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPnumero.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPobjcli.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpposte.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPposte"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gppredes.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPpreDes"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPpremob.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpexetex.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPexeTex"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPType.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpselect.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPSelect"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpsouris.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPsouris"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPstyle.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreStyle"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Gptest.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPtexFig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gptrimen.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="BoiteFiltreMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GPtriMen"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/MsgBx.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="NotreMsgBox"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPfenMer.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreMereDLL"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/fenEditExpr.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenEditExp"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/fenEditTM.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenEditTexMath"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPfonction.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gptabval.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreDuTableauDeValeurs"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GPtabVal"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPValFon.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreValFon"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Partiesr.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPChainesAnglais.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPchainesFrancais.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpconst.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GPconst"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPchainesAllemand.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPexeclig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/gpeditcom.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenEditCom"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GPEditCom"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/Gphisto.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/GPchainesItalien.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEAnim.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEanobj.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/geatome.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEatome"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/Gebascal.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEBase.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEcharge.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/geclose.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEclose"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/Geconst.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEconstr.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEcovex0.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEcovex2.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEcreobj.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gectexpr.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEctExpr"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gectrl.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEDesFig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gedetest.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEDeTest"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gedetrob.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gedialog.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenDialog"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEdialog"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/geedit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreEditeur"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEEdit"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/geenscm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEensCm"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEExecLig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEexeCom.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEexetes.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/geexetex.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEexeTex"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gefencom.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GEFenCommentaire"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEFenCom"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gefenfig.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GEFen"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEFenFig"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gefenmer.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreMereDLL"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEfenMer"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEfenRap.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GErappels"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gefrigo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEfrigo"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEinterF.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gelibre.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GElibre"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/genumero.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GeNumero"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEobjCli.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEposte.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEprecon.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEpreDes.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEpremob.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GERaPour.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenRaPour"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GESelect.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gesouris.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEsouris"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEstyle.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreStyle"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/geTest.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/getexfig.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEtexFig"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/getrimen.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="BoiteFiltreMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEtriMen"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/getronc.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEtronc"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/getype.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEtype"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GPGEimpor.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gefonction.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEfonction"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gemodele.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="GEmodele"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/getabval.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreDuTableauDeValeurs"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEtabVal"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/gevalfon.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenetreValFon"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="GEValFon"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEChainesAnglais.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEchainesFrancais.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEEditCom.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FenEditCom"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEChainesAllemand.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEmaillage.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEhisto.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEchainesItalien.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="commun/backup/BaseProc.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <SearchPaths>
+      <IncludeFiles Value="appli;commun;plan;espace;commun/backup"/>
+      <Libraries Value="appli"/>
+      <OtherUnitFiles Value="appli;commun;plan;espace;commun/backup"/>
+      <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      <ObjectPath Value="appli"/>
+    </SearchPaths>
+    <Parsing>
+      <SyntaxOptions>
+        <SyntaxMode Value="delphi"/>
+      </SyntaxOptions>
+    </Parsing>
+    <Linking>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+    </Linking>
+    <Other>
+      <CustomOptions Value="-dBorland -dVer150 -dDelphi7 -dCompiler6_Up -dPUREPASCAL"/>
+    </Other>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions>
+      <Item>
+        <Name Value="EAbort"/>
+      </Item>
+      <Item>
+        <Name Value="ECodetoolError"/>
+      </Item>
+      <Item>
+        <Name Value="EFOpenError"/>
+      </Item>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

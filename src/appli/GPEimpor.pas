@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 06-11-2002}
 unit GPEimpor;
+
+{$MODE Delphi}
+
 {unite d'importation pour Geoplan-Geospace}
 interface
-uses Windows,messages,sysutils,forms,baseType,baseProc,GCconst,dialogs;
+uses LCLIntf, LCLType, LMessages,messages,sysutils,forms,baseType,BaseProc,GCconst,dialogs;
 
 const {dllPlan='GP32.DLL';dllEspace='GE32.DLL';{}
       dllPlan='Geoplan.dll';dllEspace='Geospace.dll';{}

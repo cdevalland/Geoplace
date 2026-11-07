@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 19-01-2003}
 unit GESelect;
+
+{$MODE Delphi}
+
 interface
-uses GCconst,GEconst,BaseType,BaseProc,GEtype,GEensCm,GEnumero;
+uses gcconst,Geconst,basetype,BaseProc,GEtype,GEensCm,GEnumero;
 
 function codeSelectionSelonStyle(styleSelectionne:word):word;
 	{détermine la constante de sel_ en fonction du styleSelectionne de fig

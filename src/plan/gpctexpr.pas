@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 06-04-2004}
 unit GPctExpr;
+
+{$MODE Delphi}
+
 interface
-uses windows,messages,GCconst,GPconst,baseType,baseProc,GPbasCal,GPnumero,GPtype,
+uses LCLIntf, LCLType, LMessages,messages,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPnumero,GPType,
 	GPatome,GPconstr,fenExpr;
 
 

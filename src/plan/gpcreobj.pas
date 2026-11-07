@@ -30,12 +30,16 @@ sécurité de leurs systèmes et ou de leurs données et, plus généralement,
 Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
-unit GPcreObj; {06-04-2004}
+unit GPcreObj;
+
+{$MODE Delphi}
+
+ {06-04-2004}
 interface
-uses Windows,SysUtils,Printers,GCconst,GPconst,
-	baseType,baseProc,GPatome,GPensCm,GPnumero,GPtype,GPbasCal,GPmodele,
-	GPconstr,GPpreDes,GPdesFig,GPctExpr,GPctrl,GpAnobj,GPpremob,GPtexfig,
-  GPfonction,fenexpr,messages;
+uses LCLIntf, LCLType, LMessages,SysUtils,Printers,GCconst,GPconst,
+	baseType,BaseProc,GPatome,Gpenscm,GPnumero,GPType,GPbasCal,GPmodele,
+	GPconstr,GPpreDes,GPDesFig,GPctExpr,GPctrl,GPAnobj,GPpremob,GPtexFig,
+  GPfonction,fenExpr,messages;
 
 var frigoProvisoire:PfigureGeoplan;
     signalerProblemes:boolean;

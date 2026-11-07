@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 15-09-2002}
 unit GEanobj;
+
+{$MODE Delphi}
+
 interface
-uses windows,GCconst,GEconst,baseProc,baseType,GEatome,GEensCm,GENumero,
+uses LCLIntf, LCLType, LMessages,gcconst,Geconst,BaseProc,basetype,GEatome,GEensCm,GENumero,
 	GEtype,GPbasCal,GEconstr,GEctExpr,GEctrl,GEfonction,GEmodele;
 
 procedure AnalyseObjet(fig:PfigureGeospace;num:byte;var ch:shortString);

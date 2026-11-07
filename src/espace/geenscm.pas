@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 12-09-2002}
 unit GEensCm;
+
+{$MODE Delphi}
+
 interface
-uses GCconst,GEconst;
+uses gcconst,Geconst;
 const
 
 {sous-ensembles de points}

@@ -1,0 +1,24 @@
+object GEFen: TGEFen
+  Left = 497
+  Height = 282
+  Top = 181
+  Width = 267
+  BorderStyle = bsNone
+  BorderWidth = 1
+  Caption = 'GPFen'
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.CharSet = ANSI_CHARSET
+  Font.Color = clSilver
+  Font.Height = -11
+  Font.Name = 'Times New Roman'
+  LCLVersion = '4.8.0.0'
+  OnDblClick = FormDblClick
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnKeyUp = FormKeyUp
+  OnMouseDown = FormMouseDown
+  OnMouseMove = FormMouseMove
+  OnMouseUp = FormMouseUp
+  OnPaint = FormPaint
+end

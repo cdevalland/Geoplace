@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 27-03-2001}
 unit GEtronc;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,baseType,baseProc,GPbascal,GEbascal,GEconst,GEtype,
-	geEnsCm,GEnumero,gecovex0;
+uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal,Gebascal,Geconst,GEtype,
+	geEnsCm,GEnumero,GEcovex0;
 
 type
 

@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 08-05-2002}
 unit GPDesFig;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,Messages,SysUtils,graphics,jpeg,GCconst,GPconst,baseType,baseProc,GPpreDes,
+uses LCLIntf, LCLType, LMessages,math,Messages,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,
 clipbrd,{provisoire}
-	arbana,desexp,desText,GPbasCal,GPensCm,GPnumero,GPtype,GPconstr,GPctExpr,fenexpr;
+	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,fenExpr;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;var pourFigurePassive:boolean;
 

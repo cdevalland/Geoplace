@@ -33,11 +33,13 @@ termes.}
 {version du 07-01-2003}
 unit GPdialog;
 
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,baseType,GCconst,GPconst,GPatome,GPtype,msgbx,
-  GPraPour,GPensCm,ExtCtrls,GPstyle,fenExpr,Printers,infObj;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,baseType,GCconst,GPconst,GPatome,GPType,MsgBx,
+  GPraPour,Gpenscm,ExtCtrls,GPstyle,fenExpr,Printers,infObj;
 
 Const NbBnOutil=8;
 type
@@ -152,9 +154,9 @@ var fenetreDialogueOuverte:boolean;
 
 implementation
 
-uses baseProc,arbana,desexp,destext,GPexecom,GPinterF,GPcreObj,
-		 GPdesfig,GPExecLig,GPEdit,GPFenFig,GPmenu,GPfenmer;
-{$R *.DFM}
+uses BaseProc,Arbana,Desexp,Destext,GPexeCom,GPinterF,GPcreObj,
+		 GPDesFig,GPexeclig,GPEdit,GPFenFig,GPmenu,GPfenMer;
+{$R *.lfm}
 
 const hMin=25;lMin=8;{hauteur et largeur minimum pour les TEdit}
 	hMinCombo=24;lMinCombo=7.5;{hauteur et largeur minimum pour les TComboBox}

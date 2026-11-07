@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 28-11-2002}
 unit GEfrigo;
+
+{$MODE Delphi}
+
 interface
-uses windows,SysUtils,GCconst,GEconst,baseType,baseProc,GEnumero,GEtype,GEcovex0,GEconstr,
-	GEctexpr,GEpredes,GEdesFig,GEatome,GEtexFig,GEexetex,GElibre,GEcovex2
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,
+	GEctexpr,GEpreDes,GEDesFig,GEatome,GEtexFig,GEexetex,GElibre,GEcovex2
 	,GEmenu,GEfonction,GEmodele,GPGEimpor,GEmaillage;
 
 const numCRTime=13;

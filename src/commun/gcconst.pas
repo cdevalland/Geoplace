@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 31-03-2004}
 unit gcconst;
+
+{$MODE Delphi}
+
 interface
-uses Windows;
+uses LCLIntf, LCLType, LMessages;
 const
 {0:réservé pour langue non détectée}
 Francais=1;Anglais=2;Allemand=3;Italien=4;Espagnol=5;

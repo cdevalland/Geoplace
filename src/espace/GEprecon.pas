@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 10-07-2003}
-unit Geprecon;
+unit GEprecon;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,GCconst,Geconst,baseType,baseProc,
-	GPbasCal,GEbascal,GeensCm,Genumero,Getype,GEcovex0,GEcovex2,GEfonction;
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,
+	GPbasCal,Gebascal,GeensCm,Genumero,Getype,GEcovex0,GEcovex2,GEfonction;
 
 {pour être utilisé, un blocCalcul doit être initialisé avec
  bcc_PB (pile des bytes), bcc_PR (pile des réels), bcc_CpBinitial et bcc_CpBmax

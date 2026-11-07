@@ -32,14 +32,17 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 16-01-2002}
 unit GPFenFig;
+
+{$MODE Delphi}
+
 {La fenetre de la figure peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
 interface
-uses Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms,
-	 Dialogs,ExtCtrls, StdCtrls, Menus,msgBx,
-   GCconst,GPconst,baseType,baseProc,fenExpr,GPType,GPPoste,GPDesfig,GPdialog,GPexecom,
-   GPPremob,GPmenu,GPSouris,GPexecLig,GPstyle,GPtriMen,GPRaPour,
-   GPFenRap,GPFenCom,GPEdit,GPpreDes;
+uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,
+	 Dialogs,ExtCtrls, StdCtrls, Menus,MsgBx,
+   GCconst,GPconst,baseType,BaseProc,fenExpr,GPType,GPPoste,GPDesFig,GPdialog,GPexeCom,
+   GPpremob,GPmenu,GPSouris,GPexeclig,GPstyle,GPtriMen,GPRaPour,
+   GPfenRap,GPFenCom,GPEdit,GPpreDes;
 
 type
 	TGPFen = class(TForm)
@@ -81,7 +84,7 @@ var
   procedure cacheFenetreDelphi(numFig:integer);
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 var cachageParDialogueEnCours:boolean;
 {ce booléen a pour but que lorsque la fenêtre delphi est désactivée

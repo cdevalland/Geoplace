@@ -33,11 +33,13 @@ termes.}
 {version du 05-01-2003}
 unit GPEditCom;
 
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCconst,GPconst,baseType,baseProc,
-  GPatome,Arbana,destext,desexp,Menus, ExtCtrls,fenExpr,GPtype, ComCtrls;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCconst,GPconst,baseType,BaseProc,
+  GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr,GPType, ComCtrls;
 
 Const NbBnOutil=11;
 type
@@ -118,7 +120,7 @@ procedure FermeFenetreEditeurCommentaire;
 procedure focusFenetreEditeurCommentaire;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 const InterGd=5;InterPt=3;
 var fenEditCom:TfenEditCom;

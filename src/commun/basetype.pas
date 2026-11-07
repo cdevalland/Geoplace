@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 11-10-2002}
 unit BaseType;
+
+{$MODE Delphi}
+
 interface
-uses windows,messages,forms,printers,graphics,clipbrd,jpeg;
+uses LCLIntf, LCLType, LMessages,messages,forms,printers,graphics,clipbrd;
 
 const
   EnsLettres=['A'..'Z','a'..'z'];

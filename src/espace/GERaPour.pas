@@ -33,12 +33,14 @@ termes.}
 {version du 28-11-2002}
 unit GERaPour;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
-  GCconst,GeConst,baseProc,baseType,GEatome,GPGEImpor,GEtype,GEselect,GEAnObj,GEensCm,
-  GEposte,GEInterF;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
+  gcconst,Geconst,BaseProc,basetype,GEatome,GPGEimpor,GEtype,GESelect,GEanobj,GEensCm,
+  GEposte,GEinterF;
 
 type
   TFenRaPour = class(TForm)
@@ -93,7 +95,7 @@ function RappelsecondaireActive:boolean;
 var fenetreRappelPourOuverte:boolean;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 uses GEBase,GEtriMen,GEfenFig;
 

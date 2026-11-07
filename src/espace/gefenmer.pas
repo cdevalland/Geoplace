@@ -33,13 +33,15 @@ termes.}
 {version du 20-02-2002}
 unit GEfenMer;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,GEatome,
-  GCconst,GEconst,baseType,baseProc,GEtype,GPGEimpor,GEexeTex,GEpremob,GEtrimen,
-  GERaPour,GEstyle,GEdialog,GEFenRap,GEFenCom,GEEdit,GEExecLig,GEtabVal,GEvalFon,
-  GEeditCom;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,GEatome,
+  gcconst,Geconst,basetype,BaseProc,GEtype,GPGEimpor,GEexeTex,GEpremob,GEtrimen,
+  GERaPour,GEstyle,GEdialog,GEfenRap,GEFenCom,GEEdit,GEExecLig,GEtabVal,GEvalFon,
+  GEEditCom;
 
 const NbTimerMax=100;
 
@@ -68,7 +70,7 @@ procedure fermeFenetreAnnexe;
 var FenetreMereDLL: TFenetreMereDLL;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 {les messages de type wm_user+wm_fenetreDLL doivent contenir
  dans lParamHi le numéro de la figure concernée et dans LparamLo
 un code permettant de connaître l'action à exécuter en retour

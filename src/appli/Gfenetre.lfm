@@ -1,0 +1,1809 @@
+object FenetreFigureGeoplace: TFenetreFigureGeoplace
+  Left = 323
+  Height = 291
+  Top = 166
+  Width = 302
+  Caption = 'FenetreFigureGeoplace'
+  ClientHeight = 291
+  ClientWidth = 302
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -14
+  Font.Name = 'MS Sans Serif'
+  FormStyle = fsMDIChild
+  Menu = MenuDeLaFigure
+  Position = poDefault
+  ShowHint = True
+  LCLVersion = '4.8.0.0'
+  Visible = True
+  WindowState = wsMaximized
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDblClick = FormDblClick
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnKeyUp = FormKeyUp
+  OnMouseDown = FormMouseDown
+  OnMouseMove = FormMouseMove
+  OnMouseUp = FormMouseUp
+  OnMouseWheel = FormMouseWheel
+  OnPaint = FormPaint
+  OnResize = FormResize
+  object PanelHistorique: TPanel
+    Left = 267
+    Height = 113
+    Top = 0
+    Width = 29
+    ClientHeight = 113
+    ClientWidth = 29
+    ParentBackground = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    Visible = False
+    object boutonHavance: TBitBtn
+      Left = 0
+      Height = 27
+      Hint = '+'
+      Top = 0
+      Width = 27
+      Glyph.Data = {
+        66010000424D6601000000000000760000002800000014000000140000000100
+        040000000000F000000000000000000000001000000010000000000000000000
+        8000008000000080800080000000800080008080000080808000C0C0C0000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+        88888888000088888888888888888888000088CC88888CC888888888000088CC
+        88888CC888888888000088CC88888CC888888888000088CC88888CC888888888
+        000088CC88888CC888888888000088CC88888CC888CC8888000088CC88888CC8
+        88CC8888000088CC88888CC888CC8888000088CCCCCCCCC8CCCCCC88000088CC
+        CCCCCCC8CCCCCC88000088CC88888CC888CC8888000088CC88888CC888CC8888
+        000088CC88888CC888CC8888000088CC88888CC888888888000088CC88888CC8
+        88888888000088CC88888CC888888888000088CC88888CC88888888800008888
+        88888888888888880000
+      }
+      TabOrder = 0
+      OnClick = traiteMenu
+    end
+    object BoutonHrecule: TBitBtn
+      Left = 0
+      Height = 27
+      Hint = '-'
+      Top = 28
+      Width = 27
+      Glyph.Data = {
+        66010000424D6601000000000000760000002800000014000000140000000100
+        040000000000F000000000000000000000001000000010000000000000000000
+        8000008000000080800080000000800080008080000080808000C0C0C0000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+        88888888000088888888888888888888000088CC88888CC888888888000088CC
+        88888CC888888888000088CC88888CC888888888000088CC88888CC888888888
+        000088CC88888CC888888888000088CC88888CC888888888000088CC88888CC8
+        88888888000088CC88888CC888888888000088CCCCCCCCC8CCCCCC88000088CC
+        CCCCCCC8CCCCCC88000088CC88888CC888888888000088CC88888CC888888888
+        000088CC88888CC888888888000088CC88888CC888888888000088CC88888CC8
+        88888888000088CC88888CC888888888000088CC88888CC88888888800008888
+        88888888888888880000
+      }
+      TabOrder = 1
+      OnClick = traiteMenu
+    end
+    object BoutonHaide: TBitBtn
+      Left = 0
+      Height = 26
+      Hint = '?'
+      Top = 56
+      Width = 27
+      Glyph.Data = {
+        66010000424D6601000000000000760000002800000014000000140000000100
+        040000000000F000000000000000000000001000000010000000000000000000
+        8000008000000080800080000000800080008080000080808000C0C0C0000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00888888888888
+        88888888000088888888888888888888000088CC88888CC888CC8888000088CC
+        88888CC888CC8888000088CC88888CC888888888000088CC88888CC888888888
+        000088CC88888CC888CC8888000088CC88888CC888CC8888000088CC88888CC8
+        88CC8888000088CC88888CC888CC8888000088CCCCCCCCC888CC8888000088CC
+        CCCCCCC8888CC888000088CC88888CC88888CC88000088CC88888CC88888CC88
+        000088CC88888CC8CC88CC88000088CC88888CC8CCC8CC88000088CC88888CC8
+        8CCCC888000088CC88888CC888CC8888000088CC88888CC88888888800008888
+        88888888888888880000
+      }
+      TabOrder = 2
+      OnClick = traiteMenu
+    end
+    object boutonHarret: TBitBtn
+      Left = 0
+      Height = 26
+      Hint = 'x'
+      Top = 84
+      Width = 27
+      Glyph.Data = {
+        66010000424D6601000000000000760000002800000014000000140000000100
+        040000000000F000000000000000000000001000000010000000000000000000
+        8000008000000080800080000000800080008080000080808000C0C0C0000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00898888888888
+        8888889900009998888888888888899900008899CC88888888CC998800008889
+        9C88888888C9988800008888998888888899888800008888C9988888899C8888
+        00008888CC99888899CC888800008888CC89988998CC888800008888CC889999
+        88CC888800008888CCCCC99CCCCC888800008888CCCC999CCCCC888800008888
+        CCC99C99CCCC888800008888CC99888998CC888800008888C998888899CC8888
+        0000888899888888899C8888000088899C8888888899888800008899CC888888
+        88C9988800008998CC88888888CC998800009988888888888888899800009888
+        88888888888888990000
+      }
+      TabOrder = 3
+      OnClick = traiteMenu
+    end
+  end
+  object MenuDeLaFigure: TMainMenu
+    Left = 150
+    Top = 100
+    object Creer1: TMenuItem
+      Tag = 2
+      Caption = 'Créer'
+      GroupIndex = 1
+      object Point1: TMenuItem
+        Tag = 6
+        Caption = 'Point'
+        object pointLibre: TMenuItem
+          Tag = 10
+          Caption = 'Point libre'
+          object libre1: TMenuItem
+            Tag = 132
+            Caption = 'libre'
+            OnClick = traiteMenu
+          end
+          object LibreDansPlanGE: TMenuItem
+            Tag = 148
+            Caption = 'dans un plan GE'
+            OnClick = traiteMenu
+          end
+          object CoordEntiereGP: TMenuItem
+            Tag = 2
+            Caption = 'CoordEntiereGP'
+            OnClick = traiteMenu
+          end
+          object DansCadreGP: TMenuItem
+            Tag = 133
+            Caption = 'DansCadreGP'
+            OnClick = traiteMenu
+          end
+          object surSegmentGP: TMenuItem
+            Tag = 3
+            Caption = 'sur segmentGP'
+            OnClick = traiteMenu
+          end
+          object surDroiteGE: TMenuItem
+            Tag = 5
+            Caption = 'sur droiteGE'
+            OnClick = traiteMenu
+          end
+          object surdemidroite1: TMenuItem
+            Tag = 4
+            Caption = 'sur demi-droite'
+            OnClick = traiteMenu
+          end
+          object sursegmentGE: TMenuItem
+            Tag = 3
+            Caption = 'sur segmentGE'
+            OnClick = traiteMenu
+          end
+          object surdroiteGP: TMenuItem
+            Tag = 5
+            Caption = 'sur droite GP'
+            OnClick = traiteMenu
+          end
+          object surcercle1: TMenuItem
+            Tag = 6
+            Caption = 'sur cercle'
+            OnClick = traiteMenu
+          end
+          object surarc1: TMenuItem
+            Tag = 7
+            Caption = 'sur arc'
+            OnClick = traiteMenu
+          end
+          object CoordEntiereGE: TMenuItem
+            Tag = 2
+            Caption = 'CoordEntiereGE'
+            OnClick = traiteMenu
+          end
+          object aAbscisseentiere1: TMenuItem
+            Tag = 1
+            Caption = 'a Abscisse entiere'
+            OnClick = traiteMenu
+          end
+          object danspolygoneGE: TMenuItem
+            Tag = 189
+            Caption = 'dans polygoneGE'
+            OnClick = traiteMenu
+          end
+          object surSphereGE: TMenuItem
+            Tag = 206
+            Caption = 'surSphereGE'
+            OnClick = traiteMenu
+          end
+        end
+        object Pointrepere1: TMenuItem
+          Tag = 11
+          Caption = 'Point repere'
+          object repereEspace: TMenuItem
+            Tag = 133
+            Caption = 'dans lespace'
+          end
+          object reperePlan1: TMenuItem
+            Tag = 134
+            Caption = 'dans un plan'
+            OnClick = traiteMenu
+          end
+          object surdroite1: TMenuItem
+            Tag = 8
+            Caption = 'sur droite'
+            OnClick = traiteMenu
+          end
+          object surdemidroite2: TMenuItem
+            Tag = 9
+            Caption = 'sur demi-droite'
+            OnClick = traiteMenu
+          end
+          object repereCercleGP: TMenuItem
+            Tag = 12
+            Caption = 'sur cercle'
+            OnClick = traiteMenu
+          end
+        end
+        object intersection2droites1: TMenuItem
+          Tag = 13
+          Caption = 'intersection 2 droites'
+          OnClick = traiteMenu
+        end
+        object interdroiteplan: TMenuItem
+          Tag = 72
+          Caption = 'inter droite plan'
+          OnClick = traiteMenu
+        end
+        object interdroitecercle1: TMenuItem
+          Tag = 14
+          Caption = 'inter droite cercle'
+          object N2points1: TMenuItem
+            Tag = 14
+            Caption = '2 points'
+            OnClick = traiteMenu
+          end
+          object autre1: TMenuItem
+            Tag = 15
+            Caption = 'autre'
+            OnClick = traiteMenu
+          end
+        end
+        object intercercles1: TMenuItem
+          Tag = 15
+          Caption = 'inter cercles'
+          object N2points2: TMenuItem
+            Tag = 16
+            Caption = '2 points'
+            OnClick = traiteMenu
+          end
+          object autre2: TMenuItem
+            Tag = 17
+            Caption = 'autre'
+            OnClick = traiteMenu
+          end
+        end
+        object interdroitesphere: TMenuItem
+          Tag = 31
+          Caption = 'inter droite sphere'
+          object N2points3: TMenuItem
+            Tag = 196
+            Caption = '2 points'
+            OnClick = traiteMenu
+          end
+          object autre3: TMenuItem
+            Tag = 197
+            Caption = 'autre'
+            OnClick = traiteMenu
+          end
+        end
+        object milieu1: TMenuItem
+          Tag = 18
+          Caption = 'milieu'
+          OnClick = traiteMenu
+        end
+        object Centre1: TMenuItem
+          Tag = 12
+          Caption = 'Centre'
+          object gravite1: TMenuItem
+            Tag = 19
+            Caption = 'gravite'
+            OnClick = traiteMenu
+          end
+          object inscrit1: TMenuItem
+            Tag = 20
+            Caption = 'inscrit'
+            OnClick = traiteMenu
+          end
+          object circonscrit1: TMenuItem
+            Tag = 21
+            Caption = 'circonscrit'
+            OnClick = traiteMenu
+          end
+          object orthocentre1: TMenuItem
+            Tag = 22
+            Caption = 'orthocentre'
+            OnClick = traiteMenu
+          end
+          object predefini1: TMenuItem
+            Tag = 23
+            Caption = 'predefini'
+            OnClick = traiteMenu
+          end
+        end
+        object Barycentre1: TMenuItem
+          Tag = 24
+          Caption = 'Barycentre'
+          OnClick = traiteMenu
+        end
+        object pointimagepar1: TMenuItem
+          Tag = 13
+          Caption = 'point image par'
+          object transformationdejacree1: TMenuItem
+            Tag = 35
+            Caption = 'transformation déjà créée'
+            OnClick = traiteMenu
+          end
+          object N10: TMenuItem
+            Caption = '-'
+          end
+          object symtrieaxiale1: TMenuItem
+            Tag = 28
+            Caption = 'symétrie axiale'
+            OnClick = traiteMenu
+          end
+          object symtriecentrale1: TMenuItem
+            Tag = 29
+            Caption = 'symétrie centrale'
+            OnClick = traiteMenu
+          end
+          object parSymetriePlane: TMenuItem
+            Tag = 36
+            Caption = 'symétrie plane'
+            OnClick = traiteMenu
+          end
+          object N11: TMenuItem
+            Caption = '-'
+          end
+          object Translationvecteur1: TMenuItem
+            Tag = 27
+            Caption = 'Translation vecteur'
+            OnClick = traiteMenu
+          end
+          object Translationpointimage1: TMenuItem
+            Tag = 153
+            Caption = 'Translation point image'
+            OnClick = traiteMenu
+          end
+          object N12: TMenuItem
+            Caption = '-'
+          end
+          object Rotationaxeangle: TMenuItem
+            Tag = 33
+            Caption = 'Rotation axe angle'
+            OnClick = traiteMenu
+          end
+          object N13: TMenuItem
+            Caption = '-'
+          end
+          object Homothetiecentrerapport1: TMenuItem
+            Tag = 30
+            Caption = 'Homothetie centre rapport'
+            OnClick = traiteMenu
+          end
+          object Homothetiepointimage1: TMenuItem
+            Tag = 31
+            Caption = 'Homothetie point image'
+            OnClick = traiteMenu
+          end
+          object N14: TMenuItem
+            Caption = '-'
+          end
+          object Rotationanglemesure: TMenuItem
+            Tag = 33
+            Caption = 'Rotation angle mesure'
+            OnClick = traiteMenu
+          end
+          object rotationangle3pt: TMenuItem
+            Tag = 34
+            Caption = 'rotation angle 3pt'
+            OnClick = traiteMenu
+          end
+          object N15: TMenuItem
+            Caption = '-'
+          end
+          object ParSimilitudecentreanglerapport: TMenuItem
+            Tag = 36
+            Caption = 'similitude centre angle rapport'
+            OnClick = traiteMenu
+          end
+          object parSimilitudecentrepointimage: TMenuItem
+            Tag = 37
+            Caption = 'similitude centre point image'
+            OnClick = traiteMenu
+          end
+          object N16: TMenuItem
+            Caption = '-'
+          end
+          object projectionorthogonalesurdroite1: TMenuItem
+            Tag = 32
+            Caption = 'projection orthogonale sur droite'
+            OnClick = traiteMenu
+          end
+          object projectionorthogonalesurplan: TMenuItem
+            Tag = 37
+            Caption = 'projection orthogonale sur plan'
+            OnClick = traiteMenu
+          end
+          object projectionsurplanparalleleadroite: TMenuItem
+            Tag = 186
+            Caption = 'projection sur plan parallele a droite'
+            OnClick = traiteMenu
+          end
+          object Projectionsurdroiteparalleleadroite: TMenuItem
+            Tag = 177
+            Caption = 'Projection sur droite parallele a droite'
+            OnClick = traiteMenu
+          end
+        end
+      end
+      object Ligne1: TMenuItem
+        Tag = 7
+        Caption = 'Ligne'
+        object Droites1: TMenuItem
+          Tag = 16
+          Caption = 'Droites'
+          object definiePar2pts1: TMenuItem
+            Tag = 38
+            Caption = 'definiePar2pts'
+            OnClick = traiteMenu
+          end
+          object Parallele1: TMenuItem
+            Tag = 39
+            Caption = 'Parallele'
+            OnClick = traiteMenu
+          end
+          object perpendiculaireadroite1: TMenuItem
+            Tag = 40
+            Caption = 'perpendiculaire a droite'
+            OnClick = traiteMenu
+          end
+          object perpendiculaireaplan: TMenuItem
+            Tag = 73
+            Caption = 'perpendiculaire a plan'
+            OnClick = traiteMenu
+          end
+          object interplans: TMenuItem
+            Tag = 176
+            Caption = 'inter plans'
+            OnClick = traiteMenu
+          end
+          object Mediatrice: TMenuItem
+            Tag = 41
+            Caption = 'Médiatrice'
+            OnClick = traiteMenu
+          end
+          object Bissectrice1: TMenuItem
+            Tag = 42
+            Caption = 'Bissectrice'
+            OnClick = traiteMenu
+          end
+          object droiteimage1: TMenuItem
+            Tag = 43
+            Caption = 'droite image'
+            OnClick = traiteMenu
+          end
+          object pointetdirecteur1: TMenuItem
+            Tag = 44
+            Caption = 'point et directeur'
+            OnClick = traiteMenu
+          end
+          object definieparequation: TMenuItem
+            Tag = 45
+            Caption = 'definie par equation'
+            OnClick = traiteMenu
+          end
+          object avecrepere1: TMenuItem
+            Tag = 111
+            Caption = 'avec repere'
+            OnClick = traiteMenu
+          end
+          object nommee2pts: TMenuItem
+            Tag = 173
+            Caption = 'nommee 2pts'
+            OnClick = traiteMenu
+          end
+        end
+        object DemiDroite: TMenuItem
+          Tag = 28
+          Caption = 'Demi-droite'
+          object DemiDroites: TMenuItem
+            Tag = 46
+            Caption = 'définies par 2 points'
+            OnClick = traiteMenu
+          end
+          object DemiDroiteNommee: TMenuItem
+            Tag = 182
+            Caption = 'nommée définie par 2 points'
+            OnClick = traiteMenu
+          end
+        end
+        object segment: TMenuItem
+          Tag = 29
+          Caption = 'Segment'
+          object segments: TMenuItem
+            Caption = 'Segments'
+            OnClick = traiteMenu
+          end
+          object segmentNomme: TMenuItem
+            Caption = 'segment nomme'
+            OnClick = traiteMenu
+          end
+        end
+        object Polygoneconvexe: TMenuItem
+          Tag = 21
+          Caption = 'Polygone convexe'
+          object dfiniparsessommets1: TMenuItem
+            Tag = 60
+            Caption = 'défini par ses sommets'
+            OnClick = traiteMenu
+          end
+          object sectiondunpolydreparunplan1: TMenuItem
+            Tag = 34
+            Caption = 'section dun polyèdre par un plan'
+            OnClick = traiteMenu
+          end
+          object polygoneimage1: TMenuItem
+            Tag = 203
+            Caption = 'polygone image'
+            OnClick = traiteMenu
+          end
+          object PolygoneRegulierGE: TMenuItem
+            Tag = 208
+            Caption = 'Polygone régulier'
+            OnClick = traiteMenu
+          end
+          object Polygoneenveloppe1: TMenuItem
+            Tag = 209
+            Caption = 'Polygone enveloppe'
+            OnClick = traiteMenu
+          end
+        end
+        object Cercle1: TMenuItem
+          Tag = 17
+          Caption = 'Cercle'
+          object plancentreetrayon1: TMenuItem
+            Tag = 48
+            Caption = 'plan centre et rayon'
+            OnClick = traiteMenu
+          end
+          object plancentreetpoint1: TMenuItem
+            Tag = 49
+            Caption = 'plan centre et point'
+            OnClick = traiteMenu
+          end
+          object axeetpoint: TMenuItem
+            Tag = 55
+            Caption = 'axe et point'
+            OnClick = traiteMenu
+          end
+          object Circonscrit2: TMenuItem
+            Tag = 50
+            Caption = 'Circonscrit'
+            OnClick = traiteMenu
+          end
+          object Inscrit2: TMenuItem
+            Tag = 51
+            Caption = 'Inscrit'
+            OnClick = traiteMenu
+          end
+          object CercleCentreTangente: TMenuItem
+            Tag = 52
+            Caption = 'Centre et tangente'
+            OnClick = traiteMenu
+          end
+          object CercleDiametre: TMenuItem
+            Tag = 53
+            Caption = 'diamètre'
+            OnClick = traiteMenu
+          end
+          object CercleImage: TMenuItem
+            Tag = 54
+            Caption = 'Image'
+            OnClick = traiteMenu
+          end
+          object Sectionsphereplan: TMenuItem
+            Tag = 118
+            Caption = 'Section sphere plan'
+            OnClick = traiteMenu
+          end
+          object InterSpheres: TMenuItem
+            Tag = 204
+            Caption = 'Intersection de sphères'
+            OnClick = traiteMenu
+          end
+        end
+        object ArcAxeExtremites: TMenuItem
+          Tag = 57
+          Caption = 'Arc axe extremités'
+          OnClick = traiteMenu
+        end
+        object Arc1: TMenuItem
+          Tag = 19
+          Caption = 'Arc'
+          object DemiCercle: TMenuItem
+            Tag = 55
+            Caption = 'Demi-cercle'
+            OnClick = traiteMenu
+          end
+          object ArcExtrmits1: TMenuItem
+            Tag = 56
+            Caption = 'Arc Extrémités cercle'
+            OnClick = traiteMenu
+          end
+          object ArcExtrmitscentre1: TMenuItem
+            Tag = 57
+            Caption = 'Arc Extrémités centre'
+            OnClick = traiteMenu
+          end
+        end
+        object Courbe1: TMenuItem
+          Tag = 18
+          Caption = 'Courbe'
+          object parametreeGE: TMenuItem
+            Tag = 26
+            Caption = 'parametréeGE'
+            OnClick = traiteMenu
+          end
+          object Lieu1: TMenuItem
+            Tag = 58
+            Caption = 'Lieu'
+            OnClick = traiteMenu
+          end
+          object GraphePredefinie: TMenuItem
+            Tag = 59
+            Caption = 'Graphe prédéfinie'
+            OnClick = traiteMenu
+          end
+          object GrapheFonction: TMenuItem
+            Tag = 121
+            Caption = 'Graphe fonction'
+            OnClick = traiteMenu
+          end
+          object ParametreeGP: TMenuItem
+            Tag = 26
+            Caption = 'ParametréeGP'
+            OnClick = traiteMenu
+          end
+          object GrapheEnPolaire: TMenuItem
+            Tag = 120
+            Caption = 'En polaire'
+            OnClick = traiteMenu
+          end
+          object GrapheSuite: TMenuItem
+            Tag = 122
+            Caption = 'Graphe suite'
+            OnClick = traiteMenu
+          end
+        end
+        object Rectangle: TMenuItem
+          Tag = 21
+          Caption = 'Rectangle/maillage'
+          object pardiagonale1: TMenuItem
+            Tag = 62
+            Caption = 'par diagonale/lieu'
+            OnClick = traiteMenu
+          end
+          object parcoordonnes1: TMenuItem
+            Tag = 63
+            Caption = 'par coordonnées/graphe'
+            OnClick = traiteMenu
+          end
+        end
+        object Polygone: TMenuItem
+          Tag = 20
+          Caption = 'Polygone'
+          object dfiniparsommets1: TMenuItem
+            Tag = 60
+            Caption = 'défini par sommets'
+            OnClick = traiteMenu
+          end
+          object polygoneRegulierGP: TMenuItem
+            Tag = 61
+            Caption = 'régulier'
+            OnClick = traiteMenu
+          end
+        end
+      end
+      object Plan1: TMenuItem
+        Tag = 20
+        Caption = 'Plan'
+        object planPointDroite: TMenuItem
+          Tag = 198
+          Caption = 'défini par point et droite'
+          OnClick = traiteMenu
+        end
+        object planDeuxDroites: TMenuItem
+          Tag = 199
+          Caption = 'Définie par 2 droites'
+          OnClick = traiteMenu
+        end
+        object planParallele: TMenuItem
+          Tag = 62
+          Caption = 'parallèle à un plan'
+          OnClick = traiteMenu
+        end
+        object planParalleleA2droites: TMenuItem
+          Tag = 183
+          Caption = 'parallèle à 2 droites'
+          OnClick = traiteMenu
+        end
+        object planPerpendiculaire: TMenuItem
+          Tag = 63
+          Caption = 'perpendiculaire à une droite'
+          OnClick = traiteMenu
+        end
+        object PlanMediateur: TMenuItem
+          Tag = 41
+          Caption = 'Médiateur'
+          OnClick = traiteMenu
+        end
+        object planEquation: TMenuItem
+          Tag = 61
+          Caption = 'défini par une équation'
+          OnClick = traiteMenu
+        end
+        object planRepere: TMenuItem
+          Tag = 91
+          Caption = 'muni dun repère'
+          OnClick = traiteMenu
+        end
+        object planNommeTroisPoints: TMenuItem
+          Tag = 184
+          Caption = 'nommé défini par 3 points'
+          OnClick = traiteMenu
+        end
+      end
+      object Transformation1: TMenuItem
+        Tag = 8
+        Caption = 'Transformation'
+        object Symetrieplane: TMenuItem
+          Tag = 179
+          Caption = 'Symétrie plane'
+          OnClick = traiteMenu
+        end
+        object Symetrieaxiale: TMenuItem
+          Tag = 65
+          Caption = 'Symétrie axiale'
+          OnClick = traiteMenu
+        end
+        object Symetriecentrale: TMenuItem
+          Tag = 66
+          Caption = 'Symétrie centrale'
+          OnClick = traiteMenu
+        end
+        object N17: TMenuItem
+          Caption = '-'
+        end
+        object TranslationVecteur: TMenuItem
+          Tag = 64
+          Caption = 'Translation vecteur'
+          OnClick = traiteMenu
+        end
+        object TranslationPointImage: TMenuItem
+          Tag = 152
+          Caption = 'Translation point image'
+          OnClick = traiteMenu
+        end
+        object N18: TMenuItem
+          Caption = '-'
+        end
+        object RotAngleNum: TMenuItem
+          Tag = 67
+          Caption = 'Rotation angle num'
+          OnClick = traiteMenu
+        end
+        object RotAngle3pt: TMenuItem
+          Tag = 68
+          Caption = 'Rotation et points'
+          OnClick = traiteMenu
+        end
+        object N19: TMenuItem
+          Caption = '-'
+        end
+        object HomothetieDefinieParRapport: TMenuItem
+          Tag = 69
+          Caption = 'Homothétie centre rapport'
+          OnClick = traiteMenu
+        end
+        object HomothetieDefinieParImage: TMenuItem
+          Tag = 70
+          Caption = 'Homothétie centre point image'
+          OnClick = traiteMenu
+        end
+        object N20: TMenuItem
+          Caption = '-'
+        end
+        object SimilitudeCentreAngleRapport: TMenuItem
+          Tag = 72
+          Caption = 'Similitude centre angle rapport'
+          OnClick = traiteMenu
+        end
+        object SimilitudeCentrepointimage: TMenuItem
+          Tag = 73
+          Caption = 'Similitude Centre point image'
+          OnClick = traiteMenu
+        end
+        object N21: TMenuItem
+          Caption = '-'
+        end
+        object Composee: TMenuItem
+          Tag = 71
+          Caption = 'Composée'
+          OnClick = traiteMenu
+        end
+      end
+      object Numrique1: TMenuItem
+        Tag = 9
+        Caption = 'Numérique'
+        object Variable1: TMenuItem
+          Tag = 74
+          Caption = 'Variable 1'
+          OnClick = traiteMenu
+        end
+        object Variable2: TMenuItem
+          Tag = 116
+          Caption = 'Variable 2'
+          OnClick = traiteMenu
+        end
+        object N6: TMenuItem
+          Caption = '-'
+        end
+        object Variable3: TMenuItem
+          Tag = 75
+          Caption = 'Variable 3'
+          OnClick = traiteMenu
+        end
+        object Variable4: TMenuItem
+          Tag = 115
+          Caption = 'Variable 4'
+          OnClick = traiteMenu
+        end
+        object N7: TMenuItem
+          Caption = '-'
+        end
+        object Calculgomtrique1: TMenuItem
+          Tag = 22
+          Caption = 'Calcul géométrique'
+          object CalLongueurSegment: TMenuItem
+            Tag = 76
+            Caption = 'Longueur dun segment'
+            OnClick = traiteMenu
+          end
+          object CalRayonCercle: TMenuItem
+            Tag = 77
+            Caption = 'Rayon dun cercle'
+            OnClick = traiteMenu
+          end
+          object DistPointDroiteGE: TMenuItem
+            Tag = 80
+            Caption = 'Dist. point droite GE'
+            OnClick = traiteMenu
+          end
+          object CoefDirDistPtPlan: TMenuItem
+            Tag = 79
+            Caption = 'CoefDir/distPtPlan'
+            OnClick = traiteMenu
+          end
+          object calAireTriangle: TMenuItem
+            Tag = 78
+            Caption = 'Aire dun triangle'
+            OnClick = traiteMenu
+          end
+          object DistpointdroiteGP: TMenuItem
+            Tag = 80
+            Caption = 'Dist. point droite GP'
+            OnClick = traiteMenu
+          end
+          object ProdScalAireConvexe: TMenuItem
+            Tag = 81
+            Caption = 'ProdScal/AireConvexe'
+            OnClick = traiteMenu
+          end
+          object calVolumeSolide: TMenuItem
+            Tag = 84
+            Caption = 'Volume dun solide'
+            OnClick = traiteMenu
+          end
+          object CalAnglegeometrique: TMenuItem
+            Tag = 83
+            Caption = 'Angle géométrique'
+            OnClick = traiteMenu
+          end
+          object calAngleVecteurs: TMenuItem
+            Tag = 84
+            Caption = 'Angle de vecteurs'
+            OnClick = traiteMenu
+          end
+          object N22: TMenuItem
+            Caption = '-'
+          end
+          object CalAbscissepointsurdroite: TMenuItem
+            Tag = 82
+            Caption = 'Abscisse point sur droite'
+            OnClick = traiteMenu
+          end
+          object calAbscissePoint: TMenuItem
+            Tag = 85
+            Caption = 'Abscisse point'
+            OnClick = traiteMenu
+          end
+          object calOrdonneePoint: TMenuItem
+            Tag = 86
+            Caption = 'Ordonnée point'
+            OnClick = traiteMenu
+          end
+          object calCotePoint: TMenuItem
+            Tag = 177
+            Caption = 'Cote point'
+            OnClick = traiteMenu
+          end
+          object CalAbscisseVecteur: TMenuItem
+            Tag = 87
+            Caption = 'Abscisse vecteur'
+            OnClick = traiteMenu
+          end
+          object calOrdonneevecteur: TMenuItem
+            Tag = 88
+            Caption = 'Ordonnée vecteur'
+            OnClick = traiteMenu
+          end
+          object calCoteVecteur: TMenuItem
+            Tag = 178
+            Caption = 'Cote vecteur'
+            OnClick = traiteMenu
+          end
+          object Perimetrepolygone: TMenuItem
+            Tag = 202
+            Caption = 'Périmètre dun polygone'
+            OnClick = traiteMenu
+          end
+        end
+        object Calculalgebrique: TMenuItem
+          Tag = 89
+          Caption = 'Calcul algébrique'
+          OnClick = traiteMenu
+        end
+        object N8: TMenuItem
+          Caption = '-'
+        end
+        object MenuFonction: TMenuItem
+          Tag = 30
+          Caption = 'Fonction numérique'
+          object FonctionNumerique: TMenuItem
+            Tag = 90
+            Caption = 'A &1 variable'
+            OnClick = traiteMenu
+          end
+          object FonctionExpression2var: TMenuItem
+            Caption = 'A 2 variables'
+          end
+          object fonctionExpression3var: TMenuItem
+            Caption = 'A 3 variables'
+          end
+          object FonctionDefinieParValeurs: TMenuItem
+            Tag = 180
+            Caption = 'Fonction définie par valeurs'
+            OnClick = traiteMenu
+          end
+        end
+        object SuiteNonRecurrente: TMenuItem
+          Tag = 149
+          Caption = 'Suite non récurrente'
+          OnClick = traiteMenu
+        end
+        object SuiteRecurrenteDordre1: TMenuItem
+          Tag = 150
+          Caption = 'Suite récurrente dordre 1'
+          OnClick = traiteMenu
+        end
+        object SuiteRecurrenteDordre2: TMenuItem
+          Tag = 151
+          Caption = 'suiteRécurrente dordre 2'
+          OnClick = traiteMenu
+        end
+        object N45: TMenuItem
+          Caption = '-'
+        end
+        object indicePremierNul: TMenuItem
+          Tag = 181
+          Caption = 'indice premier nul'
+          OnClick = traiteMenu
+        end
+      end
+      object Repere: TMenuItem
+        Tag = 92
+        Caption = 'Repère'
+        OnClick = traiteMenu
+      end
+      object UniteDeLongueur: TMenuItem
+        Tag = 93
+        Caption = 'Unité de longueur'
+        OnClick = traiteMenu
+      end
+      object Vecteur1: TMenuItem
+        Tag = 23
+        Caption = 'Vecteur'
+        object Calculvectoriel: TMenuItem
+          Tag = 94
+          Caption = 'Calcul vectoriel'
+          OnClick = traiteMenu
+        end
+        object vecteurRepere: TMenuItem
+          Tag = 95
+          Caption = 'avec coordonnées'
+          OnClick = traiteMenu
+        end
+      end
+      object Demiplan1: TMenuItem
+        Tag = 27
+        Caption = 'Demi-plan'
+        object DemiPlanDroitePoint: TMenuItem
+          Tag = 117
+          Caption = 'droite-point'
+          OnClick = traiteMenu
+        end
+        object demiPlanInequation: TMenuItem
+          Tag = 118
+          Caption = 'inéquation'
+          OnClick = traiteMenu
+        end
+      end
+      object N9: TMenuItem
+        Caption = '-'
+      end
+      object Solide1: TMenuItem
+        Tag = 19
+        Caption = 'Solide'
+        object Polyedre1: TMenuItem
+          Tag = 27
+          Caption = 'Polyedre'
+          object polyedreParSommets: TMenuItem
+            Tag = 173
+            Caption = 'Polyèdre défini par ses sommets'
+            OnClick = traiteMenu
+          end
+          object interPolyedreDemiEspace: TMenuItem
+            Tag = 120
+            Caption = 'intersection demi-espace'
+            OnClick = traiteMenu
+          end
+          object interpolyedres: TMenuItem
+            Tag = 122
+            Caption = 'intersection polyèdres'
+            OnClick = traiteMenu
+          end
+          object polyedreImage: TMenuItem
+            Caption = 'Polyèdre image'
+            OnClick = traiteMenu
+          end
+          object prismeRegulier: TMenuItem
+            Tag = 205
+            Caption = 'prisme régulier'
+            OnClick = traiteMenu
+          end
+          object PyramideReguliere: TMenuItem
+            Tag = 206
+            Caption = 'Pyramide régulière'
+            OnClick = traiteMenu
+          end
+          object polyedreEnveloppe: TMenuItem
+            Tag = 207
+            Caption = 'Enveloppe convexe'
+            OnClick = traiteMenu
+          end
+        end
+        object SphereCentreRayon: TMenuItem
+          Tag = 117
+          Caption = 'Sphère'
+          OnClick = traiteMenu
+        end
+        object CylindreAxeRayon: TMenuItem
+          Tag = 181
+          Caption = 'Cylindre'
+          OnClick = traiteMenu
+        end
+        object Cone: TMenuItem
+          Tag = 191
+          Caption = 'Cône'
+          OnClick = traiteMenu
+        end
+        object TroncdeCone: TMenuItem
+          Tag = 195
+          Caption = 'Tronc de cône'
+          OnClick = traiteMenu
+        end
+        object Patronpolyedre: TMenuItem
+          Tag = 121
+          Caption = 'Patron polyèdre'
+          OnClick = traiteMenu
+        end
+      end
+      object N43: TMenuItem
+        Caption = '-'
+      end
+      object Objetselonprototype: TMenuItem
+        Tag = 167
+        Caption = 'Objet selon prototype'
+        object Proto1: TMenuItem
+          Caption = 'Proto 1'
+          OnClick = traiteMenu
+        end
+        object Proto2: TMenuItem
+          Caption = 'Proto 2'
+          OnClick = traiteMenu
+        end
+        object Proto3: TMenuItem
+          Caption = 'Proto 3'
+          OnClick = traiteMenu
+        end
+        object Proto4: TMenuItem
+          Caption = 'Proto 4'
+          OnClick = traiteMenu
+        end
+        object Proto5: TMenuItem
+          Caption = 'Proto 5'
+          OnClick = traiteMenu
+        end
+        object Proto6: TMenuItem
+          Caption = ' Proto 6'
+          OnClick = traiteMenu
+        end
+        object Proto7: TMenuItem
+          Caption = 'Proto 7'
+          OnClick = traiteMenu
+        end
+        object Proto8: TMenuItem
+          Caption = 'Proto 8'
+          OnClick = traiteMenu
+        end
+        object Proto9: TMenuItem
+          Caption = 'Proto 9'
+          OnClick = traiteMenu
+        end
+        object Proto10: TMenuItem
+          Caption = 'Proto 10'
+          OnClick = traiteMenu
+        end
+        object Proto11: TMenuItem
+          Caption = 'Proto 11'
+          OnClick = traiteMenu
+        end
+        object Proto12: TMenuItem
+          Caption = 'Proto 12'
+          OnClick = traiteMenu
+        end
+        object Proto13: TMenuItem
+          Caption = 'proto 13'
+          OnClick = traiteMenu
+        end
+        object Proto14: TMenuItem
+          Caption = ' Proto 14'
+          OnClick = traiteMenu
+        end
+        object Proto15: TMenuItem
+          Caption = ' Proto 15'
+          OnClick = traiteMenu
+        end
+      end
+      object N44: TMenuItem
+        Caption = '-'
+      end
+      object Cadre: TMenuItem
+        Tag = 91
+        Caption = 'Cadre'
+        OnClick = traiteMenu
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object Affichage1: TMenuItem
+        Tag = 26
+        Caption = 'Affichage'
+        object AffichageScalaire: TMenuItem
+          Tag = 96
+          Caption = 'Variable déjà définie'
+          OnClick = traiteMenu
+        end
+        object LongueurSegmentGE: TMenuItem
+          Tag = 76
+          Caption = 'Longueur Segment GE'
+          OnClick = traiteMenu
+        end
+        object CoordonneesPoint: TMenuItem
+          Tag = 97
+          Caption = 'Coordonnéees point'
+          OnClick = traiteMenu
+        end
+        object EquationDroitePlan: TMenuItem
+          Tag = 98
+          Caption = 'Equation droite/plan'
+          OnClick = traiteMenu
+        end
+        object EquationReduite: TMenuItem
+          Tag = 99
+          Caption = 'Equation réduite'
+          OnClick = traiteMenu
+        end
+        object LongueurSegmentGP: TMenuItem
+          Tag = 174
+          Caption = 'Longueur Segment GP'
+          OnClick = traiteMenu
+        end
+        object AireTriangle: TMenuItem
+          Tag = 175
+          Caption = 'Aire triangle'
+          OnClick = traiteMenu
+        end
+        object MesureAngle: TMenuItem
+          Tag = 176
+          Caption = 'Mesure angle'
+          OnClick = traiteMenu
+        end
+        object AffichageTexte: TMenuItem
+          Tag = 178
+          Caption = 'Texte'
+          OnClick = traiteMenu
+        end
+      end
+      object N2: TMenuItem
+        Caption = '-'
+      end
+      object Commande1: TMenuItem
+        Tag = 25
+        Caption = 'Commande'
+        object comDessin: TMenuItem
+          Tag = 101
+          Caption = 'Dessin en bloc'
+          OnClick = traiteMenu
+        end
+        object comDessinParEtapes: TMenuItem
+          Tag = 102
+          Caption = 'Dessin par étapes'
+          OnClick = traiteMenu
+        end
+        object comTrace: TMenuItem
+          Tag = 103
+          Caption = 'Trace'
+          OnClick = traiteMenu
+        end
+        object comTraceAlaDemande: TMenuItem
+          Tag = 113
+          Caption = 'Trace à la demande'
+          OnClick = traiteMenu
+        end
+        object comSortieTrace: TMenuItem
+          Tag = 119
+          Caption = 'Sortie trace'
+          OnClick = traiteMenu
+        end
+        object comSelection: TMenuItem
+          Tag = 114
+          Caption = 'Selection pour pilotage'
+          OnClick = traiteMenu
+        end
+        object N23: TMenuItem
+          Caption = '-'
+        end
+        object comAffectation: TMenuItem
+          Tag = 104
+          Caption = 'Affectations calculées'
+          OnClick = traiteMenu
+        end
+        object comAleatoire: TMenuItem
+          Tag = 106
+          Caption = 'Affectations aléatoires'
+          OnClick = traiteMenu
+        end
+        object comPosition: TMenuItem
+          Tag = 105
+          Caption = 'Affectation mémorisées'
+          OnClick = traiteMenu
+        end
+        object comZoomSurPoint: TMenuItem
+          Tag = 107
+          Caption = 'Zoom sur point'
+          OnClick = traiteMenu
+        end
+        object N24: TMenuItem
+          Caption = '-'
+        end
+        object Changementdevue: TMenuItem
+          Tag = 33
+          Caption = 'Changement de vue'
+          object comVueMemorisee: TMenuItem
+            Tag = 53
+            Caption = 'par mémorisation'
+            OnClick = traiteMenu
+          end
+          object comPlanDeFace: TMenuItem
+            Tag = 59
+            Caption = 'Par plan de face'
+            OnClick = traiteMenu
+          end
+          object comRotationRelative: TMenuItem
+            Tag = 99
+            Caption = 'rotation relative'
+            OnClick = traiteMenu
+          end
+          object comRotationAbsolue: TMenuItem
+            Tag = 45
+            Caption = 'rotation absolue'
+            OnClick = traiteMenu
+          end
+        end
+        object N25: TMenuItem
+          Caption = '-'
+        end
+        object comCreationIterative: TMenuItem
+          Tag = 100
+          Caption = 'Création itérative'
+          OnClick = traiteMenu
+        end
+        object comRepetition: TMenuItem
+          Tag = 25
+          Caption = 'Répétition de commandes'
+          OnClick = traiteMenu
+        end
+        object comTableaudevaleurs: TMenuItem
+          Tag = 179
+          Caption = 'Tableau de valeurs'
+          OnClick = traiteMenu
+        end
+        object N26: TMenuItem
+          Caption = '-'
+        end
+        object comProjectionOblique: TMenuItem
+          Caption = 'projection oblique paramétrée'
+          OnClick = traiteMenu
+        end
+      end
+      object sepAvantComplexes: TMenuItem
+        Caption = '-'
+      end
+      object sousMenuComplexes: TMenuItem
+        Caption = 'complexes'
+        object PointAffixe: TMenuItem
+          Caption = 'PointAffixe'
+        end
+        object vecteurAffixe: TMenuItem
+          Caption = 'vecteurAffixe'
+        end
+        object affixePoint: TMenuItem
+          Caption = 'affixePoint'
+        end
+        object affixeVecteur: TMenuItem
+          Caption = 'affixeVecteur'
+        end
+        object expressionComplexe: TMenuItem
+          Caption = 'expressionComplexe'
+        end
+        object fonctionDeCdansC: TMenuItem
+          Caption = 'fonctionDeCdansC'
+        end
+      end
+    end
+    object Piloter1: TMenuItem
+      Tag = 3
+      Caption = 'Piloter'
+      GroupIndex = 1
+      object PiloterClavier: TMenuItem
+        Tag = 123
+        Caption = 'Piloter au clavier'
+        OnClick = traiteMenu
+      end
+      object ModifierPara: TMenuItem
+        Tag = 163
+        Caption = 'Modifier paramètres de pilotage au clavier'
+        OnClick = traiteMenu
+      end
+      object N27: TMenuItem
+        Caption = '-'
+      end
+      object Boucler: TMenuItem
+        Tag = 144
+        Caption = 'Boucler le pilotage au clavier'
+        OnClick = traiteMenu
+      end
+      object Deboucler: TMenuItem
+        Tag = 145
+        Caption = 'Déboucler le pilotage au clavier'
+        OnClick = traiteMenu
+      end
+      object N3: TMenuItem
+        Caption = '-'
+      end
+      object AffecterNombre: TMenuItem
+        Tag = 108
+        Caption = 'Affecter une variable numérique libre'
+        OnClick = traiteMenu
+      end
+      object affecterPointSurPoint: TMenuItem
+        Tag = 109
+        Caption = 'Placer un point libre sur un point'
+        Hint = 'PointSurPoint'
+        OnClick = traiteMenu
+      end
+      object PlacerParCoord: TMenuItem
+        Tag = 110
+        Caption = 'Placer un point libre par coordonnées'
+        OnClick = traiteMenu
+      end
+      object N4: TMenuItem
+        Caption = '-'
+      end
+      object TempsActif: TMenuItem
+        Tag = 147
+        Caption = 'Temps actif'
+        OnClick = traiteMenu
+      end
+      object delaiTemps: TMenuItem
+        Tag = 148
+        Caption = 'Rythme de lecture du temps'
+        OnClick = traiteMenu
+      end
+      object N5: TMenuItem
+        Caption = '-'
+      end
+      object Importer: TMenuItem
+        Tag = 160
+        Caption = 'Importer'
+        OnClick = traiteMenu
+      end
+    end
+    object Afficher1: TMenuItem
+      Tag = 4
+      Caption = 'Afficher'
+      GroupIndex = 1
+      object SelectionTrace: TMenuItem
+        Tag = 131
+        Caption = 'Sélection trace'
+        OnClick = traiteMenu
+      end
+      object ModeTrace: TMenuItem
+        Tag = 129
+        Caption = 'Mode trace'
+        OnClick = traiteMenu
+      end
+      object ModeTraceAlaDemande: TMenuItem
+        Tag = 130
+        Caption = 'Mode trace à la demande'
+        OnClick = traiteMenu
+      end
+      object N28: TMenuItem
+        Caption = '-'
+      end
+      object Rappel: TMenuItem
+        Tag = 124
+        Caption = 'Rappels'
+        OnClick = traiteMenu
+      end
+      object Commentaire: TMenuItem
+        Tag = 125
+        Caption = 'Commentaires'
+        OnClick = traiteMenu
+      end
+      object N29: TMenuItem
+        Caption = '-'
+      end
+      object NomsAffiches: TMenuItem
+        Tag = 126
+        Caption = 'Noms affichés'
+        OnClick = traiteMenu
+      end
+      object separerNoms: TMenuItem
+        Tag = 132
+        Caption = 'Noms séparés'
+        OnClick = traiteMenu
+      end
+      object repereAffiche: TMenuItem
+        Tag = 128
+        Caption = 'Repère affiché'
+        OnClick = traiteMenu
+      end
+      object modeDeLoin: TMenuItem
+        Tag = 165
+        Caption = 'Affichage grossi'
+        OnClick = traiteMenu
+      end
+      object N30: TMenuItem
+        Caption = '-'
+      end
+      object Agrandir: TMenuItem
+        Tag = 133
+        Caption = 'Agrandir'
+        OnClick = traiteMenu
+      end
+      object Reduire: TMenuItem
+        Tag = 134
+        Caption = 'Réduire'
+        OnClick = traiteMenu
+      end
+      object cadrageInitial: TMenuItem
+        Tag = 135
+        Caption = 'cadrage initial'
+        OnClick = traiteMenu
+      end
+      object N31: TMenuItem
+        Caption = '-'
+      end
+      object Fildefer: TMenuItem
+        Tag = 175
+        Caption = 'Fil de fer'
+        OnClick = traiteMenu
+      end
+      object Pointilles: TMenuItem
+        Tag = 174
+        Caption = 'Pointillés'
+        OnClick = traiteMenu
+      end
+      object N32: TMenuItem
+        Caption = '-'
+      end
+      object PlanIsole: TMenuItem
+        Tag = 193
+        Caption = 'Plan isolé'
+        OnClick = traiteMenu
+      end
+    end
+    object Divers1: TMenuItem
+      Tag = 5
+      Caption = 'Divers'
+      GroupIndex = 1
+      object Style: TMenuItem
+        Tag = 136
+        Caption = 'Style'
+        OnClick = traiteMenu
+      end
+      object Limiter: TMenuItem
+        Tag = 137
+        Caption = 'Limiter'
+        OnClick = traiteMenu
+      end
+      object Nepluslimiter: TMenuItem
+        Tag = 164
+        Caption = 'Ne plus limiter'
+        OnClick = traiteMenu
+      end
+      object N33: TMenuItem
+        Caption = '-'
+      end
+      object ModifierDupliquer: TMenuItem
+        Tag = 139
+        Caption = 'Modifier dupliquer'
+        OnClick = traiteMenu
+      end
+      object repeter: TMenuItem
+        Tag = 127
+        Caption = 'Répéter'
+        OnClick = traiteMenu
+      end
+      object Supprimer: TMenuItem
+        Tag = 140
+        Caption = 'Supprimer'
+        OnClick = traiteMenu
+      end
+      object Renommer: TMenuItem
+        Tag = 138
+        Caption = 'Renommer'
+        OnClick = traiteMenu
+      end
+      object N34: TMenuItem
+        Caption = '-'
+      end
+      object Historique: TMenuItem
+        Tag = 142
+        Caption = 'Historique'
+        OnClick = traiteMenu
+      end
+      object N35: TMenuItem
+        Caption = '-'
+      end
+      object Filtrer1: TMenuItem
+        Tag = 24
+        Caption = 'Filtrer'
+        object Interdirepiloter: TMenuItem
+          Tag = 155
+          Caption = 'Interdire piloter'
+          OnClick = traiteMenu
+        end
+        object Autoriserpiloter: TMenuItem
+          Tag = 156
+          Caption = 'Autoriser piloter'
+          OnClick = traiteMenu
+        end
+        object Interdireacces: TMenuItem
+          Tag = 158
+          Caption = 'Interdire accès'
+          OnClick = traiteMenu
+        end
+        object Autoriseracces: TMenuItem
+          Tag = 157
+          Caption = 'Autoriser accès'
+          OnClick = traiteMenu
+        end
+      end
+      object Proteger: TMenuItem
+        Tag = 146
+        Caption = 'Proteger'
+        OnClick = traiteMenu
+      end
+      object Deproteger: TMenuItem
+        Tag = 159
+        Caption = 'Déprotéger'
+        OnClick = traiteMenu
+      end
+      object ModifierMenus: TMenuItem
+        Tag = 162
+        Caption = 'Modifier les menus'
+        OnClick = traiteMenu
+      end
+      object CreerPrototype: TMenuItem
+        Tag = 143
+        Caption = 'Créer un prototype'
+        OnClick = traiteMenu
+      end
+    end
+    object Editer1: TMenuItem
+      Tag = 1
+      Caption = 'Editer'
+      GroupIndex = 1
+      object Copier: TMenuItem
+        Tag = 171
+        Caption = 'Copier image'
+        OnClick = traiteMenu
+      end
+      object CopieAjuster: TMenuItem
+        Tag = 172
+        Caption = 'Copie ajustée'
+        OnClick = traiteMenu
+      end
+      object CopierRappels: TMenuItem
+        Tag = 154
+        Caption = 'Copie Rappels'
+        OnClick = traiteMenu
+      end
+      object N36: TMenuItem
+        Caption = '-'
+      end
+      object EditerTexteFigure: TMenuItem
+        Tag = 166
+        Caption = 'Editer texte'
+        OnClick = traiteMenu
+      end
+      object EditerCommentaire: TMenuItem
+        Tag = 168
+        Caption = 'Editer commentaire'
+        OnClick = traiteMenu
+      end
+      object N37: TMenuItem
+        Caption = '-'
+      end
+      object Annuler: TMenuItem
+        Tag = 140
+        Caption = 'Annuler'
+        OnClick = traiteMenu
+      end
+      object AnnulerAnnuler: TMenuItem
+        Tag = 170
+        Caption = 'Annuler annuler'
+        OnClick = traiteMenu
+      end
+      object N38: TMenuItem
+        Caption = '-'
+      end
+      object LimiterImage: TMenuItem
+        Tag = 169
+        Caption = 'Limiter limage'
+        OnClick = traiteMenu
+      end
+    end
+    object Vues1: TMenuItem
+      Tag = 32
+      Caption = 'Vues'
+      GroupIndex = 1
+      object Vueinitiale: TMenuItem
+        Tag = 135
+        Caption = 'Vue  initiale'
+        OnClick = traiteMenu
+      end
+      object N39: TMenuItem
+        Caption = '-'
+      end
+      object oyzdeface: TMenuItem
+        Tag = 143
+        Caption = 'oyz de face'
+        OnClick = traiteMenu
+      end
+      object oxydeface: TMenuItem
+        Tag = 56
+        Caption = 'oxy de face'
+        OnClick = traiteMenu
+      end
+      object ozxdeface: TMenuItem
+        Tag = 189
+        Caption = 'ozx de face'
+        OnClick = traiteMenu
+      end
+      object plandeface: TMenuItem
+        Tag = 192
+        Caption = 'autre plan de face'
+        OnClick = traiteMenu
+      end
+      object N40: TMenuItem
+        Caption = '-'
+      end
+      object Vueprecedente: TMenuItem
+        Tag = 107
+        Caption = 'Vue précédente'
+        OnClick = traiteMenu
+      end
+      object Vuesuivante: TMenuItem
+        Tag = 169
+        Caption = 'Vue suivante'
+        OnClick = traiteMenu
+      end
+      object N41: TMenuItem
+        Caption = '-'
+      end
+      object Plandefacemaintenu: TMenuItem
+        Tag = 194
+        Caption = 'Plan de face maintenu'
+        OnClick = traiteMenu
+      end
+      object N42: TMenuItem
+        Caption = '-'
+      end
+      object Projectionoblique: TMenuItem
+        Tag = 187
+        Caption = 'Projection oblique'
+        OnClick = traiteMenu
+      end
+      object ParametresProjection: TMenuItem
+        Tag = 188
+        Caption = 'Paramètres de projection'
+        OnClick = traiteMenu
+      end
+    end
+  end
+  object DialogueSauverSous: TSaveDialog
+    OnTypeChange = DialogueSauverSousTypeChange
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Left = 192
+    Top = 33
+  end
+  object ImageList1: TImageList
+    Height = 20
+    Width = 20
+    Left = 53
+    Top = 67
+    Bitmap = {
+      4C7A040000001400000014000000C60000000000000078DAED97590E80200C44
+      E7FE971E3F5CC005DB623520359918963C28B5AD002092D687D93BEFCFFB78D1
+      DEC445D6B1E0D5F1A4357AE1DD09C2D817BCD1FC11F1D606AF61E1A616A05053
+      10FE0DDE1BBCBFD48FF06FF006A91FDABBC6B0FFE3526EB1F04AF9EB290F4E3C
+      EDD85B3C3AE7742D6FB4FB42DC67FA3ABF7645474E2E0FD6B9AD3DE734AFB49F
+      B9DFC2936D4B4CBB8D4FE6E9D795EDB09F4B9959EF379EECDAEFAB86C7C3774A
+      E5BF8154973C78521CD5F1228EFA8F238F9C7A64D02DDF4F374FE37F
+    }
+  end
+end

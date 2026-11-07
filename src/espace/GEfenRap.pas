@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 18-10-2002}
 unit GEfenRap;
+
+{$MODE Delphi}
+
 interface
 uses
-	Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
-	baseproc,baseType,GCconst,GEconst,GPGEImpor,GEatome,GEtype,GEanobj,GEselect,GEnumero;
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
+	BaseProc,basetype,gcconst,Geconst,GPGEimpor,GEatome,GEtype,GEanobj,GESelect,GEnumero;
 
 const NbItemMax=NbOCmax+5;{marge pour les sous-titres}
 type
@@ -70,7 +73,7 @@ procedure fermeFenetreRappels;
 procedure focusFenetreRappels;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 uses GEfenFig;
 var fenRappels:TGErappels;
 

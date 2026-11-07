@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 23-10-2002 MLH}
-unit GEconst;
+unit Geconst;
+
+{$MODE Delphi}
+
 interface
-uses GCconst;
+uses gcconst;
 const
 Basephrases=phrasesInterfaceCommunMax+1;
 {*** PHRASES D'INVITE ***}

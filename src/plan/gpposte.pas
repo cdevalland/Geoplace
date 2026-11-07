@@ -32,12 +32,15 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 05-01-2003}
 unit GPposte;
+
+{$MODE Delphi}
+
 interface
-uses Windows,SysUtils,Messages,GCconst,GPconst,BaseType,BaseProc,GPbasCal,
-	 GPatome,GPnumero,GPtype,GPctrl,
-	 GPconstr,GPdesFig,GPpremob,GPsouris,GPDetrob,GPexeCom,GPfrigo,GPselect,
-	 GPctExpr,GPtexFig,GPexeTex,GPCharge,GpCreObj,GpAnobj,GPensCm,GPmenu,GPhisto,
-	 GPfenCom,GPfenRap,fenEditExpr,fenExpr,GPvalFon,partiesR,msgBx,GPeditCom;
+uses LCLIntf, LCLType, LMessages,SysUtils,Messages,GCconst,GPconst,BaseType,BaseProc,GPbasCal,
+	 GPatome,GPnumero,GPType,GPctrl,
+	 GPconstr,GPDesFig,GPpremob,GPsouris,Gpdetrob,GPexeCom,GPfrigo,GPselect,
+	 GPctExpr,GPtexFig,GPexeTex,GPCharge,GpCreObj,GPAnobj,Gpenscm,GPmenu,Gphisto,
+	 GPfenCom,GPfenRap,fenEditExpr,fenExpr,GPValFon,Partiesr,MsgBx,GPeditCom;
 
 
 function traiteMessageGP(fig:PfigureGeoplan;var tmsg:Tmessage):boolean; export;
@@ -50,7 +53,7 @@ procedure executeCommandeBoiteListe(fig:PfigureGeoplan);
 function cacherGPfenAvant(fig:PfigureGeoplan):boolean;
 
 implementation
-uses GPdialog,GPrapour,GPtrimen,GPstyle,GPedit,GPExetes;
+uses GPdialog,GPrapour,GPtrimen,GPstyle,GPEdit,GPExetes;
 var entreeEnregistree,programmeur:boolean;
 
 procedure essai;

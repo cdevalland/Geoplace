@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 13-11-2002}
 unit Preferences;
+
+{$MODE Delphi}
+
 interface
 uses
-  Windows, FileCtrl,Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  ExtCtrls, StdCtrls,baseproc,gpeImpor,gcconst, Menus, CheckLst,baseType;
+  LCLIntf, LCLType, LMessages, FileCtrl,Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  ExtCtrls, StdCtrls,BaseProc,GPEimpor,gcconst, Menus, CheckLst,baseType;
 
 const
   suffPref='.cfg';
@@ -121,7 +124,7 @@ procedure appliqueFichierPreferences(nomComplet:string);
 function fenetrePreferencesOuverte:boolean;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 type
 	PblocPreferences=^TblocPreferences;
   TblocPreferences=record

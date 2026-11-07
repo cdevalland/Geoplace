@@ -1,0 +1,124 @@
+object FenEditTexMath: TFenEditTexMath
+  Left = 340
+  Height = 369
+  Top = 123
+  Width = 560
+  Anchors = [akLeft]
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Editeur de texte mathématique'
+  ClientHeight = 369
+  ClientWidth = 560
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.Color = clNavy
+  Font.Height = -14
+  Font.Name = 'MS Sans Serif'
+  Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnKeyDown = EditKeyDown
+  OnMouseDown = FormMouseDown
+  OnPaint = PeintBoiteDeDialogue
+  object ExpressionEnLigne: TLabel
+    Left = 75
+    Height = 17
+    Top = 8
+    Width = 376
+    AutoSize = False
+    Caption = 'Texte en ligne:    '
+  end
+  object ExpressionDessinee: TLabel
+    Left = 75
+    Height = 17
+    Top = 133
+    Width = 401
+    AutoSize = False
+    Caption = 'Texte dessiné:    '
+  end
+  object Memo1: TMemo
+    Left = 83
+    Height = 76
+    Top = 42
+    Width = 443
+    Font.CharSet = ANSI_CHARSET
+    Font.Color = clNavy
+    Font.Height = -16
+    Font.Name = 'Times New Roman'
+    Lines.Strings = (
+      'Memo1'
+    )
+    MaxLength = 4900
+    ParentFont = False
+    TabOrder = 0
+    OnChange = Edit1Change
+  end
+  object Memo2: TMemo
+    Left = 300
+    Height = 26
+    Top = 8
+    Width = 26
+    Lines.Strings = (
+      'Me'
+      'mo'
+      '2'
+    )
+    MaxLength = 4900
+    TabOrder = 1
+    Visible = False
+  end
+  object ScrollBox1: TScrollBox
+    Left = 67
+    Height = 68
+    Top = 175
+    Width = 459
+    ClientHeight = 68
+    ClientWidth = 459
+    ParentBackground = False
+    TabOrder = 2
+    object PaintBox1: TPaintBox
+      Left = 108
+      Height = 34
+      Top = 17
+      Width = 159
+      OnPaint = PaintBox1Paint
+    end
+  end
+  object MainMenu1: TMainMenu
+    Left = 458
+    Top = 108
+    object Editer: TMenuItem
+      Caption = '&Editer'
+      object Copier: TMenuItem
+        Caption = 'Copier'
+        ShortCut = 16451
+        OnClick = CopierClick
+      end
+      object Coller: TMenuItem
+        Caption = 'Coller'
+        ShortCut = 16470
+        OnClick = CollerClick
+      end
+      object CopierDessin: TMenuItem
+        Caption = 'Copier le &Dessin'
+        OnClick = CopierDessinClick
+      end
+      object Dfaire1: TMenuItem
+        Caption = 'Défaire'
+        ShortCut = 16474
+        OnClick = Dfaire1Click
+      end
+      object Slectionnertout1: TMenuItem
+        Caption = '&Sélectionner tout'
+        OnClick = Slectionnertout1Click
+      end
+    end
+    object Appliquer: TMenuItem
+      Caption = 'A&ppliquer'
+      OnClick = AppliquerClick
+    end
+    object Aide: TMenuItem
+      Caption = '&Aide'
+      OnClick = AideClick
+    end
+  end
+end

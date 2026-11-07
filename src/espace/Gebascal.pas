@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 27-02-2001}
-unit GEBasCal;
+unit Gebascal;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,baseType,baseProc,GPbascal;
+uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal;
 
 procedure CoordonneesV3DR3D(X1,Y1,Z1,X2,Y2,Z2,X3,Y3,Z3,Xa,Ya,Za:real;
 	var Xn,Yn,Zn:real;var valable:boolean);

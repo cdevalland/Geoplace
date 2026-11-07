@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 04-12-2002}
-unit GPBasCal;
+unit GPbasCal;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,baseType,baseProc,gcconst;
+uses LCLIntf, LCLType, LMessages,math,baseType,BaseProc,gcconst;
 
 const {codes des caractères spéciaux (provisoire?)}
       sp_SupEgal=#242;

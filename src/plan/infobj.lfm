@@ -1,0 +1,14 @@
+object InfoObj: TInfoObj
+  Left = 206
+  Height = 260
+  Top = 209
+  Width = 567
+  Caption = 'InfoObj'
+  Color = clInfoBk
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnPaint = FormPaint
+end

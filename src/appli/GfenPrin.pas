@@ -33,11 +33,13 @@ termes.}
 {version du 30-06-2002}
 unit GfenPrin;
 
+{$MODE Delphi}
+
 interface
 
-uses Windows, SysUtils, Classes, Graphics, Forms, Controls, Menus,
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, Messages, ExtCtrls, ComCtrls, StdActns,
-	ActnList, ToolWin, ImgList,GCconst,basetype,baseProc,GPEimpor,preferences,
+	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
   Dialogs;
 
 type
@@ -177,7 +179,7 @@ var
 
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 uses Gfenetre;
 
 

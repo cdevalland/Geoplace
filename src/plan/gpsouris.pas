@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 02-01-2003}
 unit GPsouris;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,Messages,SysUtils,gcconst,gpconst,baseProc,GPbasCal,GPnumero,GPtype,basetype,
-	GPatome,GPconstr,GPpredes,GPdesFig,GPpreMob,GPobjcli,
-  GpCreobj,GpAnobj,fenExpr,infobj;
+uses LCLIntf, LCLType, LMessages,math,Messages,SysUtils,gcconst,gpconst,BaseProc,GPbasCal,GPnumero,GPType,basetype,
+	GPatome,GPconstr,GPpredes,GPDesFig,GPpremob,GPobjcli,
+  GpCreobj,GPAnobj,fenExpr,infobj;
 
 procedure boutonDroitAppuye(fig:PfigureGeoplan;var msg:Tmessage);
 procedure boutonDroitLache(fig:PfigureGeoplan;var msg:Tmessage);
@@ -53,7 +56,7 @@ var AltAppuye,MAJappuye,CTRLappuye:boolean;
 
 implementation
 
-uses GPstyle,gpdialog,gprapour,gpfenCom;
+uses GPstyle,GPdialog,gprapour,gpfenCom;
 
 {*************  partie concernant le mode MOUVOIR  ************}
 

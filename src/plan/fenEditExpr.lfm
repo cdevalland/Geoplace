@@ -1,0 +1,103 @@
+object FenEditExp: TFenEditExp
+  Left = 212
+  Height = 280
+  Top = 173
+  Width = 566
+  Anchors = [akLeft]
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Editeur dexpression mathématique'
+  ClientHeight = 280
+  ClientWidth = 566
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.Color = clNavy
+  Font.Height = -14
+  Font.Name = 'MS Sans Serif'
+  Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnKeyDown = EditKeyDown
+  OnMouseDown = FormMouseDown
+  OnPaint = PeintBoiteDeDialogue
+  object ExpressionEnLigne: TLabel
+    Left = 75
+    Height = 17
+    Top = 8
+    Width = 318
+    AutoSize = False
+    Caption = 'Expression en ligne:    '
+  end
+  object ExpressionDessinee: TLabel
+    Left = 75
+    Height = 17
+    Top = 100
+    Width = 376
+    AutoSize = False
+    Caption = 'Expression dessinée:    '
+  end
+  object Edit1: TEdit
+    Tag = 1
+    Left = 8
+    Height = 24
+    Top = 33
+    Width = 534
+    AutoSelect = False
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    MaxLength = 80
+    ParentFont = False
+    TabOrder = 0
+    Text = '\2/3\'
+    OnChange = Edit1Change
+    OnKeyDown = EditKeyDown
+  end
+  object Edit2: TEdit
+    Left = 158
+    Height = 24
+    Top = 175
+    Width = 126
+    MaxLength = 250
+    TabOrder = 1
+    Text = '1'
+    Visible = False
+  end
+  object MainMenu1: TMainMenu
+    Left = 458
+    Top = 108
+    object Editer: TMenuItem
+      Caption = '&Editer'
+      object Copier: TMenuItem
+        Caption = 'Copier'
+        ShortCut = 16451
+        OnClick = CopierClick
+      end
+      object Coller: TMenuItem
+        Caption = 'Coller'
+        ShortCut = 16470
+        OnClick = CollerClick
+      end
+      object CopierDessin: TMenuItem
+        Caption = 'Copier le &Dessin'
+        OnClick = CopierDessinClick
+      end
+      object Dfaire1: TMenuItem
+        Caption = 'Défaire'
+        ShortCut = 16474
+        OnClick = Dfaire1Click
+      end
+      object Slectionnertout1: TMenuItem
+        Caption = '&Sélectionner tout'
+        OnClick = Slectionnertout1Click
+      end
+    end
+    object Appliquer: TMenuItem
+      Caption = 'A&ppliquer'
+      OnClick = AppliquerClick
+    end
+    object Aide: TMenuItem
+      Caption = '&Aide'
+      OnClick = AideClick
+    end
+  end
+end

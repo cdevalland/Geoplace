@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 04-10-2002}
-Unit GEMenu;
+Unit GEmenu;
+
+{$MODE Delphi}
+
 Interface
-Uses Windows,messages,SysUtils,Controls,
-	GCconst,GEconst,Basetype,BaseProc,GEatome,GEType,GEensCm,GEmodele,GPGEimpor;
+Uses LCLIntf, LCLType, LMessages,messages,SysUtils,Controls,
+	gcconst,Geconst,basetype,BaseProc,GEatome,GEType,GEensCm,GEmodele,GPGEimpor;
 
 function GEMenuDeLaFigure(numero:integer):hMenu;export;
 procedure GEdetruitMenufigure(numero:integer);

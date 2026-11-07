@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 04-04-2004}
 unit GPctrl;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,GCconst,GPconst,baseType,baseProc,GPbasCal,GPatome,GPfonction,
-		 GPensCm,GPnumero,GPtype,GPconstr,GPctExpr,GPmodele;
+uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPatome,GPfonction,
+		 Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,GPmodele;
 {constantes de code de contrôle pour les donnees partielles, ces constantes
 sont utilisées par la procédure contrôle donnee partielle.}
 const ct_point=51;

@@ -1,0 +1,850 @@
+GeoplanGeospace.lpi Note: Définitions -dBorland -dVer150 -dDelphi7 -dCompiler6_Up -dPUREPASCAL ajoutées dans les options personnalisées
+ Progress: Tous les fichiers d'unités ont été trouvés
+GeoplanGeospace.dpr Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GeoplanGeospace.lpr(5,25) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+ : 
+ : *** Conversion des fichiers unités appartenant au projet/paquet **
+GfenPrin.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+GfenPrin.pas(40,46) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GfenPrin.pas(40,64) Note: Ajustement de la casse des caractères de l'unité "preferences" en "Preferences".
+GfenPrin.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GfenPrin.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Gfenetre.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+Gfenetre.pas(38,19) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+Gfenetre.pas(38,37) Note: Ajustement de la casse des caractères de l'unité "preferences" en "Preferences".
+Gfenetre.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Gfenetre.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPEimpor.pas(37,47) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPEimpor.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPEimpor.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Preferences.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+Preferences.pas(38,22) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+Preferences.pas(38,31) Note: Ajustement de la casse des caractères de l'unité "gpeImpor" en "GPEimpor".
+Preferences.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Preferences.pas(34,18) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+BaseProc.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+BaseProc.pas(34,6) Note: Nom du fichier corrigé de baseProc en BaseProc.
+BaseProc.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+basetype.pas Note: Unité "jpeg" retirée de la section uses.
+basetype.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+basetype.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gcconst.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gcconst.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+infobj.pas(40,28) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+infobj.pas(40,36) Note: Ajustement de la casse des caractères de l'unité "DesExp" en "Desexp".
+infobj.pas(40,43) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+infobj.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+infobj.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPBase.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+GPBase.pas(37,43) Note: Ajustement de la casse des caractères de l'unité "GPNumero" en "GPnumero".
+GPBase.pas(38,28) Note: Ajustement de la casse des caractères de l'unité "GPTexFig" en "GPtexFig".
+GPBase.pas(38,37) Note: Ajustement de la casse des caractères de l'unité "GPExeCom" en "GPexeCom".
+GPBase.pas(38,53) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+GPBase.pas(39,2) Note: Ajustement de la casse des caractères de l'unité "DesExp" en "Desexp".
+GPBase.pas(40,12) Note: Ajustement de la casse des caractères de l'unité "GPExecLig" en "GPexeclig".
+GPBase.pas(40,31) Note: Ajustement de la casse des caractères de l'unité "GPFenRap" en "GPfenRap".
+GPBase.pas(40,40) Note: Ajustement de la casse des caractères de l'unité "GPvalFon" en "GPValFon".
+GPBase.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPBase.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Desexp.pas(53,14) Note: Ajustement de la casse des caractères de l'unité "PartiesR" en "Partiesr".
+Desexp.pas(53,31) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+Desexp.pas(53,48) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+Desexp.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Desexp.pas(51,6) Note: Nom du fichier corrigé de DesExp en Desexp.
+Desexp.pas(51,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Destext.pas(45,32) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+Destext.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Destext.pas(42,6) Note: Nom du fichier corrigé de desText en Destext.
+Destext.pas(42,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+EcritMath.pas(40,12) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+EcritMath.pas(40,21) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+EcritMath.pas(40,36) Note: Ajustement de la casse des caractères de l'unité "DesExp" en "Desexp".
+EcritMath.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+EcritMath.pas(37,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+fenExpr.pas(39,21) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+fenExpr.pas(39,30) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+fenExpr.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+fenExpr.pas(39,44) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+fenExpr.pas Note: Unité "jpeg" retirée de la section uses.
+fenExpr.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+fenExpr.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPAnobj.pas(36,30) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPAnobj.pas(36,56) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+GPAnobj.pas(36,64) Note: Ajustement de la casse des caractères de l'unité "GPNumero" en "GPnumero".
+GPAnobj.pas(37,2) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPAnobj.pas(37,43) Note: Ajustement de la casse des caractères de l'unité "desText" en "Destext".
+GPAnobj.pas Note: Unité "winDows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPAnobj.pas(34,6) Note: Nom du fichier corrigé de GPanobj en GPAnobj.
+GPAnobj.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpatome.pas(36,80) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+gpatome.pas(38,3) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+gpatome.pas(38,11) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+gpatome.pas(38,18) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+gpatome.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpatome.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPbasCal.pas(36,28) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPbasCal.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPbasCal.pas(34,6) Note: Nom du fichier corrigé de GPBasCal en GPbasCal.
+GPbasCal.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Arbana.pas(46,23) Note: Ajustement de la casse des caractères de l'unité "Baseproc" en "BaseProc".
+Arbana.pas(46,32) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+Arbana.pas(115,6) Note: Ajustement de la casse des caractères de l'unité "partiesR" en "Partiesr".
+Arbana.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Arbana.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpexetes.pas(39,50) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpexetes.pas(40,10) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpexetes.pas(40,58) Note: Ajustement de la casse des caractères de l'unité "GPtest" en "Gptest".
+gpexetes.pas(40,65) Note: Ajustement de la casse des caractères de l'unité "GPdetrob" en "Gpdetrob".
+gpexetes.pas(40,74) Note: Ajustement de la casse des caractères de l'unité "partiesR" en "Partiesr".
+gpexetes.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpexetes.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpclose.pas(36,48) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpclose.pas(36,57) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+gpclose.pas(36,73) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpclose.pas(44,24) Note: Ajustement de la casse des caractères de l'unité "GPfenmer" en "GPfenMer".
+gpclose.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpclose.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPconstr.pas(35,44) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPconstr.pas(36,11) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+GPconstr.pas(36,28) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPconstr.pas(74,15) Note: Ajustement de la casse des caractères de l'unité "GPdesfig" en "GPDesFig".
+GPconstr.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPconstr.pas(33,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpcreobj.pas(36,11) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpcreobj.pas(36,28) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpcreobj.pas(36,45) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpcreobj.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+gpcreobj.pas(37,45) Note: Ajustement de la casse des caractères de l'unité "GpAnobj" en "GPAnobj".
+gpcreobj.pas(37,62) Note: Ajustement de la casse des caractères de l'unité "GPtexfig" en "GPtexFig".
+gpcreobj.pas(38,14) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+gpcreobj.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpcreobj.pas(33,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpctexpr.pas(36,48) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpctexpr.pas(36,75) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpctexpr.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpctexpr.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpctrl.pas(36,44) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpctrl.pas(37,4) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpctrl.pas(37,21) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpctrl.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpctrl.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPDesFig.pas(36,76) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPDesFig.pas(38,2) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+GPDesFig.pas(38,9) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+GPDesFig.pas(38,16) Note: Ajustement de la casse des caractères de l'unité "desText" en "Destext".
+GPDesFig.pas(38,33) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+GPDesFig.pas(38,50) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPDesFig.pas(38,75) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+GPDesFig.pas Note: Unité "jpeg" retirée de la section uses.
+GPDesFig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPDesFig.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPDeTest.pas(61,18) Note: Ajustement de la casse des caractères de l'unité "GPConstr" en "GPconstr".
+GPDeTest.pas(61,27) Note: Ajustement de la casse des caractères de l'unité "GPbascal" en "GPbasCal".
+GPDeTest.pas(61,52) Note: Ajustement de la casse des caractères de l'unité "GPDesfig" en "GPDesFig".
+GPDeTest.pas(61,61) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPDeTest.pas(62,70) Note: Ajustement de la casse des caractères de l'unité "GPFonction" en "GPfonction".
+GPDeTest.pas(33,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Gpdetrob.pas(36,55) Note: Ajustement de la casse des caractères de l'unité "GPConstr" en "GPconstr".
+Gpdetrob.pas(36,71) Note: Ajustement de la casse des caractères de l'unité "GPDesfig" en "GPDesFig".
+Gpdetrob.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Gpdetrob.pas(34,6) Note: Nom du fichier corrigé de gpdetrob en Gpdetrob.
+Gpdetrob.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPdialog.pas(39,45) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPdialog.pas(39,52) Note: Ajustement de la casse des caractères de l'unité "msgbx" en "MsgBx".
+GPdialog.pas(40,12) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+GPdialog.pas(155,6) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPdialog.pas(155,15) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+GPdialog.pas(155,22) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+GPdialog.pas(155,29) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+GPdialog.pas(155,37) Note: Ajustement de la casse des caractères de l'unité "GPexecom" en "GPexeCom".
+GPdialog.pas(156,4) Note: Ajustement de la casse des caractères de l'unité "GPdesfig" en "GPDesFig".
+GPdialog.pas(156,13) Note: Ajustement de la casse des caractères de l'unité "GPExecLig" en "GPexeclig".
+GPdialog.pas(156,46) Note: Ajustement de la casse des caractères de l'unité "GPfenmer" en "GPfenMer".
+GPdialog.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPdialog.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPEdit.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+GPEdit.pas(39,77) Note: Ajustement de la casse des caractères de l'unité "GPTexFig" en "GPtexFig".
+GPEdit.pas(40,63) Note: Ajustement de la casse des caractères de l'unité "GPpreMob" en "GPpremob".
+GPEdit.pas(41,20) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+GPEdit.pas(124,6) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+GPEdit.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPEdit.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Gpenscm.pas(34,6) Note: Nom du fichier corrigé de GPensCm en Gpenscm.
+Gpenscm.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPexeCom.pas(36,74) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPexeCom.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+GPexeCom.pas(37,36) Note: Ajustement de la casse des caractères de l'unité "GPpreMob" en "GPpremob".
+GPexeCom.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPexeCom.pas(34,6) Note: Nom du fichier corrigé de GPExeCom en GPexeCom.
+GPexeCom.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpcharge.pas(36,72) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+gpcharge.pas(37,13) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpcharge.pas(37,38) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+gpcharge.pas(37,47) Note: Ajustement de la casse des caractères de l'unité "GPpreMob" en "GPpremob".
+gpcharge.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpcharge.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gprapour.pas(40,28) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gprapour.pas(40,46) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+gprapour.pas(40,53) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gprapour.pas(40,69) Note: Ajustement de la casse des caractères de l'unité "GPAnObj" en "GPAnobj".
+gprapour.pas(40,77) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gprapour.pas(41,28) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+gprapour.pas(104,7) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+gprapour.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gprapour.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPExist.pas(37,26) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPExist.pas(37,35) Note: Ajustement de la casse des caractères de l'unité "GPbascal" en "GPbasCal".
+GPExist.pas(37,51) Note: Ajustement de la casse des caractères de l'unité "GPConstr" en "GPconstr".
+GPExist.pas(37,69) Note: Ajustement de la casse des caractères de l'unité "GPdesfig" en "GPDesFig".
+GPExist.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpfencom.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+gpfencom.pas(39,60) Note: Ajustement de la casse des caractères de l'unité "DesExp" en "Desexp".
+gpfencom.pas(39,67) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+gpfencom.pas(39,75) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+gpfencom.pas(39,83) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpfencom.pas(61,6) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+gpfencom.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpfencom.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPFenFig.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "msgBx" en "MsgBx".
+GPFenFig.pas(40,29) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPFenFig.pas(40,61) Note: Ajustement de la casse des caractères de l'unité "GPDesfig" en "GPDesFig".
+GPFenFig.pas(40,79) Note: Ajustement de la casse des caractères de l'unité "GPexecom" en "GPexeCom".
+GPFenFig.pas(41,4) Note: Ajustement de la casse des caractères de l'unité "GPPremob" en "GPpremob".
+GPFenFig.pas(41,29) Note: Ajustement de la casse des caractères de l'unité "GPexecLig" en "GPexeclig".
+GPFenFig.pas(42,4) Note: Ajustement de la casse des caractères de l'unité "GPFenRap" en "GPfenRap".
+GPFenFig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPFenFig.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPfenRap.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+GPfenRap.pas(38,11) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+GPfenRap.pas(38,45) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+GPfenRap.pas(38,52) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+GPfenRap.pas(38,60) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+GPfenRap.pas(38,67) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+GPfenRap.pas(39,11) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPfenRap.pas(39,18) Note: Ajustement de la casse des caractères de l'unité "GPanobj" en "GPAnobj".
+GPfenRap.pas(75,6) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+GPfenRap.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPfenRap.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpfrigo.pas(36,48) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpfrigo.pas(36,66) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpfrigo.pas(37,2) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+gpfrigo.pas(37,73) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+gpfrigo.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpfrigo.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpinterf.pas(37,39) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpinterf.pas(37,48) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpinterf.pas(37,56) Note: Ajustement de la casse des caractères de l'unité "GPNumero" en "GPnumero".
+gpinterf.pas(37,65) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpinterf.pas(38,19) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+gpinterf.pas(38,53) Note: Ajustement de la casse des caractères de l'unité "GPanObj" en "GPAnobj".
+gpinterf.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpinterf.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpmenu.pas(37,36) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+gpmenu.pas(37,59) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpmenu.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpmenu.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpmodele.pas(36,57) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpmodele.pas(36,75) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpmodele.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpmodele.pas(115,65) Note: Ajustement de la casse des caractères de l'unité "GPdesfig" en "GPDesFig".
+gpmodele.pas(115,74) Note: Ajustement de la casse des caractères de l'unité "GPanObj" en "GPAnobj".
+gpmodele.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpmodele.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPnumero.pas(36,22) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+GPnumero.pas(34,6) Note: Nom du fichier corrigé de GpNumero en GPnumero.
+GPnumero.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPobjcli.pas(36,71) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPobjcli.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+GPobjcli.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPobjcli.pas(34,6) Note: Nom du fichier corrigé de GPobjCli en GPobjcli.
+GPobjcli.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpposte.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpposte.pas(38,12) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+gpposte.pas(38,39) Note: Ajustement de la casse des caractères de l'unité "GPDetrob" en "Gpdetrob".
+gpposte.pas(39,48) Note: Ajustement de la casse des caractères de l'unité "GpAnobj" en "GPAnobj".
+gpposte.pas(39,56) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpposte.pas(39,71) Note: Ajustement de la casse des caractères de l'unité "GPhisto" en "Gphisto".
+gpposte.pas(40,41) Note: Ajustement de la casse des caractères de l'unité "GPvalFon" en "GPValFon".
+gpposte.pas(40,50) Note: Ajustement de la casse des caractères de l'unité "partiesR" en "Partiesr".
+gpposte.pas(40,59) Note: Ajustement de la casse des caractères de l'unité "msgBx" en "MsgBx".
+gpposte.pas(53,41) Note: Ajustement de la casse des caractères de l'unité "GPedit" en "GPEdit".
+gpposte.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpposte.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gppredes.pas(36,79) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gppredes.pas(37,2) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+gppredes.pas(37,9) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+gppredes.pas(37,16) Note: Ajustement de la casse des caractères de l'unité "desText" en "Destext".
+gppredes.pas(37,33) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gppredes.pas(37,50) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gppredes.pas(37,66) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+gppredes.pas(37,74) Note: Ajustement de la casse des caractères de l'unité "GPanobj" en "GPAnobj".
+gppredes.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gppredes.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPpremob.pas(36,31) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPpremob.pas(36,58) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+GPpremob.pas(36,75) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPpremob.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+GPpremob.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPpremob.pas(34,6) Note: Nom du fichier corrigé de GPpreMob en GPpremob.
+GPpremob.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpexetex.pas(36,57) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+gpexetex.pas(36,82) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpexetex.pas(37,45) Note: Ajustement de la casse des caractères de l'unité "GPdesfig" en "GPDesFig".
+gpexetex.pas(37,81) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+gpexetex.pas(38,9) Note: Ajustement de la casse des caractères de l'unité "GPdetrob" en "Gpdetrob".
+gpexetex.pas(38,56) Note: Ajustement de la casse des caractères de l'unité "GPtexfig" en "GPtexFig".
+gpexetex.pas(38,65) Note: Ajustement de la casse des caractères de l'unité "GPanobj" en "GPAnobj".
+gpexetex.pas(38,73) Note: Ajustement de la casse des caractères de l'unité "PartiesR" en "Partiesr".
+gpexetex.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpexetex.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPType.pas(36,75) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+GPType.pas(37,10) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+GPType.pas(37,27) Note: Ajustement de la casse des caractères de l'unité "GPensCm" en "Gpenscm".
+GPType.pas(37,44) Note: Ajustement de la casse des caractères de l'unité "fenexpr" en "fenExpr".
+GPType.pas(675,6) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+GPType.pas Note: Unité "jpeg" retirée de la section uses.
+GPType.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPType.pas(34,6) Note: Nom du fichier corrigé de GPtype en GPType.
+GPType.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpselect.pas(36,24) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpselect.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpsouris.pas(36,53) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpsouris.pas(36,80) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpsouris.pas(37,28) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+gpsouris.pas(37,37) Note: Ajustement de la casse des caractères de l'unité "GPpreMob" en "GPpremob".
+gpsouris.pas(38,12) Note: Ajustement de la casse des caractères de l'unité "GpAnobj" en "GPAnobj".
+gpsouris.pas(56,14) Note: Ajustement de la casse des caractères de l'unité "gpdialog" en "GPdialog".
+gpsouris.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpsouris.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPstyle.pas(39,28) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPstyle.pas(39,54) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPstyle.pas(39,79) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+GPstyle.pas(102,15) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+GPstyle.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPstyle.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Gptest.pas(36,13) Note: Ajustement de la casse des caractères de l'unité "GPConstr" en "GPconstr".
+Gptest.pas(36,22) Note: Ajustement de la casse des caractères de l'unité "GPbascal" en "GPbasCal".
+Gptest.pas(36,47) Note: Ajustement de la casse des caractères de l'unité "GPDesfig" en "GPDesFig".
+Gptest.pas(36,56) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+Gptest.pas(33,6) Note: Nom du fichier corrigé de GPTest en Gptest.
+Gptest.pas(33,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPtexFig.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "gpnumero" en "GPnumero".
+GPtexFig.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPtexFig.pas(37,27) Note: Ajustement de la casse des caractères de l'unité "GPanObj" en "GPAnobj".
+GPtexFig.pas(37,35) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+GPtexFig.pas(37,67) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+GPtexFig.pas(61,6) Note: Ajustement de la casse des caractères de l'unité "gpfonction" en "GPfonction".
+GPtexFig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPtexFig.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gptrimen.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+gptrimen.pas(37,27) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gptrimen.pas(37,44) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gptrimen.pas(86,6) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+gptrimen.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gptrimen.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+MsgBx.pas(40,37) Note: Ajustement de la casse des caractères de l'unité "DesText" en "Destext".
+MsgBx.pas(40,45) Note: Ajustement de la casse des caractères de l'unité "DesExp" en "Desexp".
+MsgBx.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+MsgBx.pas(34,12) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPfenMer.pas(39,28) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+GPfenMer.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "FenExpr" en "fenExpr".
+GPfenMer.pas(39,45) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+GPfenMer.pas(39,52) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+GPfenMer.pas(40,12) Note: Ajustement de la casse des caractères de l'unité "GPFenRap" en "GPfenRap".
+GPfenMer.pas(40,37) Note: Ajustement de la casse des caractères de l'unité "GPexecLig" en "GPexeclig".
+GPfenMer.pas(40,56) Note: Ajustement de la casse des caractères de l'unité "gpvalFon" en "GPValFon".
+GPfenMer.pas(79,6) Note: Ajustement de la casse des caractères de l'unité "GPfenfig" en "GPFenFig".
+GPfenMer.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPfenMer.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+fenEditExpr.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+fenEditExpr.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+fenEditExpr.pas(39,61) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+fenEditExpr.pas(39,69) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+fenEditExpr.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+fenEditExpr.pas(34,18) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+fenEditTM.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+fenEditTM.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+fenEditTM.pas(40,18) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+fenEditTM.pas(40,26) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+fenEditTM.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+fenEditTM.pas(34,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPfonction.pas(69,36) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+GPfonction.pas(69,45) Note: Ajustement de la casse des caractères de l'unité "gptype" en "GPType".
+GPfonction.pas(69,52) Note: Ajustement de la casse des caractères de l'unité "gpnumero" en "GPnumero".
+GPfonction.pas(69,61) Note: Ajustement de la casse des caractères de l'unité "gpBasCal" en "GPbasCal".
+GPfonction.pas(190,15) Note: Ajustement de la casse des caractères de l'unité "gpconstr" en "GPconstr".
+GPfonction.pas(34,17) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gptabval.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+gptabval.pas(40,19) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+gptabval.pas(40,45) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gptabval.pas(93,15) Note: Ajustement de la casse des caractères de l'unité "GPfenfig" en "GPFenFig".
+gptabval.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gptabval.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPValFon.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+GPValFon.pas(40,12) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+GPValFon.pas(40,45) Note: Ajustement de la casse des caractères de l'unité "gptype" en "GPType".
+GPValFon.pas(40,78) Note: Ajustement de la casse des caractères de l'unité "gpfonction" en "GPfonction".
+GPValFon.pas(127,40) Note: Ajustement de la casse des caractères de l'unité "gpdesfig" en "GPDesFig".
+GPValFon.pas(127,57) Note: Ajustement de la casse des caractères de l'unité "gpPremob" en "GPpremob".
+GPValFon.pas(127,66) Note: Ajustement de la casse des caractères de l'unité "GPfenFig" en "GPFenFig".
+GPValFon.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPValFon.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Partiesr.pas(36,15) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+Partiesr.pas(36,24) Note: Ajustement de la casse des caractères de l'unité "arbana" en "Arbana".
+Partiesr.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPChainesAnglais.pas(37,6) Note: Nom du fichier corrigé de GPchainesAnglais en GPChainesAnglais.
+GPChainesAnglais.pas(37,23) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPchainesFrancais.pas(37,24) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpconst.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPchainesAllemand.pas(37,24) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPexeclig.pas(39,44) Note: Ajustement de la casse des caractères de l'unité "baseproc" en "BaseProc".
+GPexeclig.pas(66,22) Note: Ajustement de la casse des caractères de l'unité "GPfenmer" en "GPfenMer".
+GPexeclig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPexeclig.pas(34,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gpeditcom.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+gpeditcom.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "baseProc" en "BaseProc".
+gpeditcom.pas(40,18) Note: Ajustement de la casse des caractères de l'unité "destext" en "Destext".
+gpeditcom.pas(40,26) Note: Ajustement de la casse des caractères de l'unité "desexp" en "Desexp".
+gpeditcom.pas(40,57) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+gpeditcom.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gpeditcom.pas(34,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Gphisto.pas(36,49) Note: Ajustement de la casse des caractères de l'unité "GPtype" en "GPType".
+Gphisto.pas(36,65) Note: Ajustement de la casse des caractères de l'unité "GPdesFig" en "GPDesFig".
+Gphisto.pas(36,74) Note: Ajustement de la casse des caractères de l'unité "GPanObj" en "GPAnobj".
+Gphisto.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Gphisto.pas(34,6) Note: Nom du fichier corrigé de GPHisto en Gphisto.
+Gphisto.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPchainesItalien.pas(37,23) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEAnim.pas(37,31) Note: Ajustement de la casse des caractères de l'unité "gEconst" en "Geconst".
+GEAnim.pas(37,55) Note: Ajustement de la casse des caractères de l'unité "GEConstr" en "GEconstr".
+GEAnim.pas(37,64) Note: Ajustement de la casse des caractères de l'unité "GEBascal" en "Gebascal".
+GEAnim.pas(38,2) Note: Ajustement de la casse des caractères de l'unité "GEdesfig" en "GEDesFig".
+GEAnim.pas(38,18) Note: Ajustement de la casse des caractères de l'unité "GECreobj" en "GEcreobj".
+GEAnim.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEAnim.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEanobj.pas(36,22) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEanobj.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEanobj.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+geatome.pas(36,63) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+geatome.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+geatome.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Gebascal.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+Gebascal.pas(34,6) Note: Nom du fichier corrigé de GEBasCal en Gebascal.
+Gebascal.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEBase.pas(37,10) Note: Ajustement de la casse des caractères de l'unité "GEConst" en "Geconst".
+GEBase.pas(38,19) Note: Ajustement de la casse des caractères de l'unité "GECharge" en "GEcharge".
+GEBase.pas(38,28) Note: Ajustement de la casse des caractères de l'unité "GEPoste" en "GEposte".
+GEBase.pas(38,54) Note: Ajustement de la casse des caractères de l'unité "GEExeCom" en "GEexeCom".
+GEBase.pas(38,63) Note: Ajustement de la casse des caractères de l'unité "GEMenu" en "GEmenu".
+GEBase.pas(38,70) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEBase.pas(39,45) Note: Ajustement de la casse des caractères de l'unité "GEPreDes" en "GEpreDes".
+GEBase.pas(40,3) Note: Ajustement de la casse des caractères de l'unité "GEraPour" en "GERaPour".
+GEBase.pas(40,31) Note: Ajustement de la casse des caractères de l'unité "GEFenRap" en "GEfenRap".
+GEBase.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEBase.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEcharge.pas(36,49) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEcharge.pas(37,29) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEcharge.pas(37,38) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEcharge.pas(37,47) Note: Ajustement de la casse des caractères de l'unité "GEpreMob" en "GEpremob".
+GEcharge.pas(37,64) Note: Ajustement de la casse des caractères de l'unité "GEexecom" en "GEexeCom".
+GEcharge.pas(38,28) Note: Ajustement de la casse des caractères de l'unité "gEcreObj" en "GEcreobj".
+GEcharge.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEcharge.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+geclose.pas(36,31) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+geclose.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+geclose.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+Geconst.pas(34,6) Note: Nom du fichier corrigé de GEconst en Geconst.
+Geconst.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEconstr.pas(36,62) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEconstr.pas(43,15) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEconstr.pas(43,24) Note: Ajustement de la casse des caractères de l'unité "GEdesfig" en "GEDesFig".
+GEconstr.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEconstr.pas(34,6) Note: Nom du fichier corrigé de Geconstr en GEconstr.
+GEconstr.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEcovex0.pas(36,41) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEcovex0.pas(36,58) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEcovex0.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEcovex0.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEcovex2.pas(36,46) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEcovex2.pas(36,63) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEcovex2.pas(37,19) Note: Ajustement de la casse des caractères de l'unité "gecovex0" en "GEcovex0".
+GEcovex2.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEcovex2.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEcreobj.pas(36,40) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEcreobj.pas(38,37) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEcreobj.pas(38,46) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEcreobj.pas(38,71) Note: Ajustement de la casse des caractères de l'unité "GEAnobj" en "GEanobj".
+GEcreobj.pas(39,20) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEcreobj.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEcreobj.pas(34,6) Note: Nom du fichier corrigé de GEcreObj en GEcreobj.
+GEcreobj.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gectexpr.pas(36,22) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gectexpr.pas(36,48) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+gectexpr.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gectexpr.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gectrl.pas(36,27) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gectrl.pas(36,62) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+gectrl.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gectrl.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEDesFig.pas(36,53) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEDesFig.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEDesFig.pas(38,46) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEDesFig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEDesFig.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gedetest.pas(65,27) Note: Ajustement de la casse des caractères de l'unité "GEConstr" en "GEconstr".
+gedetest.pas(65,45) Note: Ajustement de la casse des caractères de l'unité "GEBascal" en "Gebascal".
+gedetest.pas(65,70) Note: Ajustement de la casse des caractères de l'unité "GEDesfig" en "GEDesFig".
+gedetest.pas(65,88) Note: Ajustement de la casse des caractères de l'unité "GECreobj" en "GEcreobj".
+gedetest.pas(66,13) Note: Ajustement de la casse des caractères de l'unité "gEconst" en "Geconst".
+gedetest.pas(67,6) Note: Ajustement de la casse des caractères de l'unité "GECovex0" en "GEcovex0".
+gedetest.pas(33,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gedetrob.pas(36,40) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gedetrob.pas(36,64) Note: Ajustement de la casse des caractères de l'unité "GEConstr" en "GEconstr".
+gedetrob.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+gedetrob.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GEDesfig" en "GEDesFig".
+gedetrob.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gedetrob.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gedialog.pas(40,21) Note: Ajustement de la casse des caractères de l'unité "GeConst" en "Geconst".
+gedialog.pas(148,15) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+gedialog.pas(148,25) Note: Ajustement de la casse des caractères de l'unité "GEexecom" en "GEexeCom".
+gedialog.pas(148,43) Note: Ajustement de la casse des caractères de l'unité "GEcreObj" en "GEcreobj".
+gedialog.pas(148,52) Note: Ajustement de la casse des caractères de l'unité "GEdesfig" en "GEDesFig".
+gedialog.pas(148,61) Note: Ajustement de la casse des caractères de l'unité "GEexecLig" en "GEExecLig".
+gedialog.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gedialog.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+geedit.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+geedit.pas(39,36) Note: Ajustement de la casse des caractères de l'unité "GEConst" en "Geconst".
+geedit.pas(40,37) Note: Ajustement de la casse des caractères de l'unité "GEcreObj" en "GEcreobj".
+geedit.pas(40,63) Note: Ajustement de la casse des caractères de l'unité "GEpreMob" en "GEpremob".
+geedit.pas(41,20) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+geedit.pas(41,30) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+geedit.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+geedit.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+geenscm.pas(36,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+geenscm.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEExecLig.pas(39,45) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEExecLig.pas(40,11) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEExecLig.pas(40,21) Note: Ajustement de la casse des caractères de l'unité "GEdesfig" en "GEDesFig".
+GEExecLig.pas(40,54) Note: Ajustement de la casse des caractères de l'unité "GEMenu" en "GEmenu".
+GEExecLig.pas(40,70) Note: Ajustement de la casse des caractères de l'unité "GEPoste" en "GEposte".
+GEExecLig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEExecLig.pas(34,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEexeCom.pas(36,36) Note: Ajustement de la casse des caractères de l'unité "gEconst" en "Geconst".
+GEexeCom.pas(37,2) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEexeCom.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEexeCom.pas(37,50) Note: Ajustement de la casse des caractères de l'unité "gecovex0" en "GEcovex0".
+GEexeCom.pas(37,77) Note: Ajustement de la casse des caractères de l'unité "GEpreMob" en "GEpremob".
+GEexeCom.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEexeCom.pas(34,6) Note: Nom du fichier corrigé de GEExeCom en GEexeCom.
+GEexeCom.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEexetes.pas(38,32) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEexetes.pas(38,58) Note: Ajustement de la casse des caractères de l'unité "GECreobj" en "GEcreobj".
+GEexetes.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEexetes.pas(35,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+geexetex.pas(36,31) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+geexetex.pas(37,71) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+geexetex.pas(38,10) Note: Ajustement de la casse des caractères de l'unité "GEcreObj" en "GEcreobj".
+geexetex.pas(38,55) Note: Ajustement de la casse des caractères de l'unité "GEdesfig" en "GEDesFig".
+geexetex.pas(39,67) Note: Ajustement de la casse des caractères de l'unité "GEanObj" en "GEanobj".
+geexetex.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+geexetex.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gefencom.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+gefencom.pas(38,29) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+gefencom.pas(38,54) Note: Ajustement de la casse des caractères de l'unité "GEConst" en "Geconst".
+gefencom.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gefencom.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gefenfig.pas(39,45) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gefenfig.pas(39,53) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+gefenfig.pas(40,38) Note: Ajustement de la casse des caractères de l'unité "GEPoste" en "GEposte".
+gefenfig.pas(40,46) Note: Ajustement de la casse des caractères de l'unité "GEDesfig" en "GEDesFig".
+gefenfig.pas(40,64) Note: Ajustement de la casse des caractères de l'unité "GEexecom" en "GEexeCom".
+gefenfig.pas(41,4) Note: Ajustement de la casse des caractères de l'unité "GEPremob" en "GEpremob".
+gefenfig.pas(41,29) Note: Ajustement de la casse des caractères de l'unité "GEexecLig" en "GEExecLig".
+gefenfig.pas(42,4) Note: Ajustement de la casse des caractères de l'unité "GEFenRap" en "GEfenRap".
+gefenfig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gefenfig.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gefenmer.pas(40,11) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gefenmer.pas(41,29) Note: Ajustement de la casse des caractères de l'unité "GEFenRap" en "GEfenRap".
+gefenmer.pas(42,3) Note: Ajustement de la casse des caractères de l'unité "GEeditCom" en "GEEditCom".
+gefenmer.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gefenmer.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEfenRap.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+GEfenRap.pas(38,28) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEfenRap.pas(38,36) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEfenRap.pas(38,69) Note: Ajustement de la casse des caractères de l'unité "GEselect" en "GESelect".
+GEfenRap.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEfenRap.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gefrigo.pas(36,31) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gefrigo.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+gefrigo.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+gefrigo.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gefrigo.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEinterF.pas(37,31) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEinterF.pas(38,37) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEinterF.pas(38,62) Note: Ajustement de la casse des caractères de l'unité "GEcreObj" en "GEcreobj".
+GEinterF.pas(38,71) Note: Ajustement de la casse des caractères de l'unité "GEanObj" en "GEanobj".
+GEinterF.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEinterF.pas(34,6) Note: Nom du fichier corrigé de GEinterf en GEinterF.
+GEinterF.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gelibre.pas(36,41) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+gelibre.pas(36,58) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gelibre.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gelibre.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEmenu.pas(37,10) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEmenu.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEmenu.pas(34,6) Note: Nom du fichier corrigé de GEMenu en GEmenu.
+GEmenu.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+genumero.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEobjCli.pas(36,40) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEobjCli.pas(37,2) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEobjCli.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEobjCli.pas(37,38) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEobjCli.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEobjCli.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEposte.pas(37,2) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEposte.pas(38,11) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEposte.pas(38,20) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEposte.pas(39,37) Note: Ajustement de la casse des caractères de l'unité "GECharge" en "GEcharge".
+GEposte.pas(39,46) Note: Ajustement de la casse des caractères de l'unité "GECreObj" en "GEcreobj".
+GEposte.pas(39,55) Note: Ajustement de la casse des caractères de l'unité "GEAnobj" en "GEanobj".
+GEposte.pas(39,72) Note: Ajustement de la casse des caractères de l'unité "GEHisto" en "GEhisto".
+GEposte.pas(40,10) Note: Ajustement de la casse des caractères de l'unité "GEselect" en "GESelect".
+GEposte.pas(40,35) Note: Ajustement de la casse des caractères de l'unité "GEFenRap" en "GEfenRap".
+GEposte.pas(40,44) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEposte.pas(40,63) Note: Ajustement de la casse des caractères de l'unité "GEeditCom" en "GEEditCom".
+GEposte.pas(52,6) Note: Ajustement de la casse des caractères de l'unité "GErapour" en "GERaPour".
+GEposte.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEposte.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEprecon.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEprecon.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEprecon.pas(34,6) Note: Nom du fichier corrigé de Geprecon en GEprecon.
+GEprecon.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEpreDes.pas(37,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEpreDes.pas(38,2) Note: Ajustement de la casse des caractères de l'unité "GEbasCal" en "Gebascal".
+GEpreDes.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEpreDes.pas(35,6) Note: Nom du fichier corrigé de GEPreDes en GEpreDes.
+GEpreDes.pas(35,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEpremob.pas(36,31) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEpremob.pas(36,66) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEpremob.pas(37,11) Note: Ajustement de la casse des caractères de l'unité "GEpredes" en "GEpreDes".
+GEpremob.pas(37,20) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEpremob.pas(37,45) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEpremob.pas(37,54) Note: Ajustement de la casse des caractères de l'unité "GeCovex0" en "GEcovex0".
+GEpremob.pas(37,72) Note: Ajustement de la casse des caractères de l'unité "GEpreCon" en "GEprecon".
+GEpremob.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEpremob.pas(34,6) Note: Nom du fichier corrigé de GEpreMob en GEpremob.
+GEpremob.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GERaPour.pas(40,11) Note: Ajustement de la casse des caractères de l'unité "GeConst" en "Geconst".
+GERaPour.pas(40,45) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GERaPour.pas(40,62) Note: Ajustement de la casse des caractères de l'unité "GEselect" en "GESelect".
+GERaPour.pas(40,71) Note: Ajustement de la casse des caractères de l'unité "GEAnObj" en "GEanobj".
+GERaPour.pas(41,11) Note: Ajustement de la casse des caractères de l'unité "GEInterF" en "GEinterF".
+GERaPour.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GERaPour.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GESelect.pas(36,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GESelect.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gesouris.pas(36,45) Note: Ajustement de la casse des caractères de l'unité "gEconst" en "Geconst".
+gesouris.pas(37,36) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+gesouris.pas(37,45) Note: Ajustement de la casse des caractères de l'unité "GEpreMob" en "GEpremob".
+gesouris.pas(37,54) Note: Ajustement de la casse des caractères de l'unité "GEobjcli" en "GEobjCli".
+gesouris.pas(38,2) Note: Ajustement de la casse des caractères de l'unité "GEbasCal" en "Gebascal".
+gesouris.pas(38,29) Note: Ajustement de la casse des caractères de l'unité "GECreobj" en "GEcreobj".
+gesouris.pas(38,38) Note: Ajustement de la casse des caractères de l'unité "GEAnobj" en "GEanobj".
+gesouris.pas(38,54) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+gesouris.pas(55,6) Note: Ajustement de la casse des caractères de l'unité "geStyle" en "GEstyle".
+gesouris.pas(55,14) Note: Ajustement de la casse des caractères de l'unité "gerapour" en "GERaPour".
+gesouris.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gesouris.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEstyle.pas(39,19) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEstyle.pas(39,69) Note: Ajustement de la casse des caractères de l'unité "GEselect" en "GESelect".
+GEstyle.pas(39,78) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+GEstyle.pas(105,13) Note: Ajustement de la casse des caractères de l'unité "GEraPour" en "GERaPour".
+GEstyle.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEstyle.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+geTest.pas(64,23) Note: Ajustement de la casse des caractères de l'unité "gEconst" en "Geconst".
+geTest.pas(64,38) Note: Ajustement de la casse des caractères de l'unité "GEConstr" en "GEconstr".
+geTest.pas(64,56) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+geTest.pas(64,81) Note: Ajustement de la casse des caractères de l'unité "GEDesfig" en "GEDesFig".
+geTest.pas(65,11) Note: Ajustement de la casse des caractères de l'unité "GECreobj" en "GEcreobj".
+geTest.pas(33,6) Note: Nom du fichier corrigé de GETest en geTest.
+geTest.pas(33,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+getexfig.pas(36,54) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+getexfig.pas(37,27) Note: Ajustement de la casse des caractères de l'unité "GEanObj" en "GEanobj".
+getexfig.pas(37,44) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+getexfig.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+getexfig.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+getrimen.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+getrimen.pas(37,61) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+getrimen.pas(37,79) Note: Ajustement de la casse des caractères de l'unité "GPGEImpor" en "GPGEimpor".
+getrimen.pas(89,6) Note: Ajustement de la casse des caractères de l'unité "GEbase" en "GEBase".
+getrimen.pas(89,20) Note: Ajustement de la casse des caractères de l'unité "GERapour" en "GERaPour".
+getrimen.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+getrimen.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+getronc.pas(36,46) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+getronc.pas(36,55) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+getronc.pas(37,19) Note: Ajustement de la casse des caractères de l'unité "gecovex0" en "GEcovex0".
+getronc.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+getronc.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+getype.pas(36,71) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+getype.pas(37,28) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+getype.pas(37,37) Note: Ajustement de la casse des caractères de l'unité "gpgeimpor" en "GPGEimpor".
+getype.pas Note: Unité "Jpeg" retirée de la section uses.
+getype.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+getype.pas(34,13) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GPGEimpor.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GPGEimpor.pas(34,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gefonction.pas(51,65) Note: Ajustement de la casse des caractères de l'unité "geBasCal" en "Gebascal".
+gefonction.pas(167,15) Note: Ajustement de la casse des caractères de l'unité "geconstr" en "GEconstr".
+gefonction.pas(167,32) Note: Ajustement de la casse des caractères de l'unité "gecreobj" en "GEcreobj".
+gefonction.pas(34,17) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gemodele.pas(36,67) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+gemodele.pas(116,65) Note: Ajustement de la casse des caractères de l'unité "GEdesfig" en "GEDesFig".
+gemodele.pas(116,74) Note: Ajustement de la casse des caractères de l'unité "GEanObj" en "GEanobj".
+gemodele.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gemodele.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+getabval.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+getabval.pas(38,29) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+getabval.pas(38,61) Note: Ajustement de la casse des caractères de l'unité "gpgeImpor" en "GPGEimpor".
+getabval.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+getabval.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+gevalfon.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+gevalfon.pas(39,11) Note: Ajustement de la casse des caractères de l'unité "geconst" en "Geconst".
+gevalfon.pas(39,52) Note: Ajustement de la casse des caractères de l'unité "gpgeImpor" en "GPGEimpor".
+gevalfon.pas(124,6) Note: Ajustement de la casse des caractères de l'unité "GErapour" en "GERaPour".
+gevalfon.pas(124,31) Note: Ajustement de la casse des caractères de l'unité "gEcreobj" en "GEcreobj".
+gevalfon.pas(124,40) Note: Ajustement de la casse des caractères de l'unité "gEdesfig" en "GEDesFig".
+gevalfon.pas(124,57) Note: Ajustement de la casse des caractères de l'unité "gEPremob" en "GEpremob".
+gevalfon.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+gevalfon.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEChainesAnglais.pas(36,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEChainesAnglais.pas(34,23) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEchainesFrancais.pas(36,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEchainesFrancais.pas(34,24) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEEditCom.pas Note: Codage modifié de ISO-8859-1 en UTF-8
+GEEditCom.pas(39,20) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEEditCom.pas(40,11) Note: Ajustement de la casse des caractères de l'unité "gpgeimpor" en "GPGEimpor".
+GEEditCom.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEEditCom.pas(34,16) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEChainesAllemand.pas(36,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEChainesAllemand.pas(34,6) Note: Nom du fichier corrigé de GEchainesAllemand en GEChainesAllemand.
+GEChainesAllemand.pas(34,24) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEmaillage.pas(37,41) Note: Ajustement de la casse des caractères de l'unité "GEbascal" en "Gebascal".
+GEmaillage.pas(37,58) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEmaillage.pas Note: Unité "windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEmaillage.pas(35,17) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEhisto.pas(36,65) Note: Ajustement de la casse des caractères de l'unité "GEdesFig" en "GEDesFig".
+GEhisto.pas(36,74) Note: Ajustement de la casse des caractères de l'unité "GEanObj" en "GEanobj".
+GEhisto.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+GEhisto.pas(34,6) Note: Nom du fichier corrigé de GEHisto en GEhisto.
+GEhisto.pas(34,14) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+GEchainesItalien.pas(36,14) Note: Ajustement de la casse des caractères de l'unité "GEconst" en "Geconst".
+GEchainesItalien.pas(34,23) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+ : 
+ : *** Conversion des fichiers d'unités trouvés lors de la conversion ***
+BaseProc.pas Note: Unité "Windows" remplacée par "LCLIntf, LCLType, LMessages" dans la section uses.
+BaseProc.pas(34,6) Note: Nom du fichier corrigé de baseProc en BaseProc.
+BaseProc.pas(34,15) Note: Modificateur de syntaxe MODE Delphi ajouté après le nom de l'unité.
+ : 
+ : *** Ajustement des unités utilisées et réparation des fichiers des fiches ***
+GfenPrin.pas Note: Propriété supprimée : "TextHeight".
+GfenPrin.pas Note: Propriété supprimée : "OldCreateOrder".
+GfenPrin.pas Note: Top coordonnées TMemo de "8" changées en "6" dans TPanel.
+GfenPrin.pas Note: Left coordonnées TMemo de "8" changées en "6" dans TPanel.
+Gfenetre.pas Note: Propriété supprimée : "TextHeight".
+Gfenetre.pas Note: Propriété supprimée : "OldCreateOrder".
+Gfenetre.pas Note: Top coordonnées TBitBtn de "81" changées en "79" dans TPanel.
+Gfenetre.pas Note: Left coordonnées TBitBtn de "0" changées en "0" dans TPanel.
+Gfenetre.pas Note: Top coordonnées TBitBtn de "54" changées en "52" dans TPanel.
+Gfenetre.pas Note: Left coordonnées TBitBtn de "0" changées en "0" dans TPanel.
+Gfenetre.pas Note: Top coordonnées TBitBtn de "27" changées en "25" dans TPanel.
+Gfenetre.pas Note: Left coordonnées TBitBtn de "0" changées en "0" dans TPanel.
+Gfenetre.pas Note: Top coordonnées TBitBtn de "0" changées en "0" dans TPanel.
+Gfenetre.pas Note: Left coordonnées TBitBtn de "0" changées en "0" dans TPanel.
+Preferences.pas Note: Propriété supprimée : "TextHeight".
+Preferences.pas Note: Propriété supprimée : "OldCreateOrder".
+Preferences.pas Note: Top coordonnées TButton de "340" changées en "338" dans TPanel.
+Preferences.pas Note: Left coordonnées TButton de "344" changées en "342" dans TPanel.
+Preferences.pas Note: Top coordonnées TEdit de "344" changées en "342" dans TPanel.
+Preferences.pas Note: Left coordonnées TEdit de "16" changées en "14" dans TPanel.
+Preferences.pas Note: Top coordonnées TCheckBox de "320" changées en "318" dans TPanel.
+Preferences.pas Note: Left coordonnées TCheckBox de "24" changées en "22" dans TPanel.
+Preferences.pas Note: Top coordonnées TCheckListBox de "184" changées en "182" dans TPanel.
+Preferences.pas Note: Left coordonnées TCheckListBox de "16" changées en "14" dans TPanel.
+Preferences.pas Note: Top coordonnées TCheckListBox de "32" changées en "30" dans TPanel.
+Preferences.pas Note: Left coordonnées TCheckListBox de "24" changées en "22" dans TPanel.
+Preferences.pas Note: Top coordonnées TLabel de "296" changées en "294" dans TPanel.
+Preferences.pas Note: Left coordonnées TLabel de "16" changées en "14" dans TPanel.
+Preferences.pas Note: Top coordonnées TLabel de "160" changées en "158" dans TPanel.
+Preferences.pas Note: Left coordonnées TLabel de "32" changées en "30" dans TPanel.
+Preferences.pas Note: Top coordonnées TLabel de "8" changées en "6" dans TPanel.
+Preferences.pas Note: Left coordonnées TLabel de "32" changées en "30" dans TPanel.
+infobj.pas Note: Propriété supprimée : "TextHeight".
+infobj.pas Note: Propriété supprimée : "OldCreateOrder".
+fenExpr.pas Note: Propriété supprimée : "TextHeight".
+fenExpr.pas Note: Propriété supprimée : "OldCreateOrder".
+GPdialog.pas Note: Propriété supprimée : "TextHeight".
+GPdialog.pas Note: Propriété supprimée : "OldCreateOrder".
+GPEdit.pas Note: Propriété supprimée : "Items.Data".
+GPEdit.pas Note: Propriété supprimée : "TextHeight".
+GPEdit.pas Note: Propriété supprimée : "OldCreateOrder".
+GPEdit.pas Note: Top coordonnées TMemo de "14" changées en "12" dans TPanel.
+GPEdit.pas Note: Left coordonnées TMemo de "1" changées en "0" dans TPanel.
+GPEdit.pas Note: Top coordonnées TLabel de "1" changées en "0" dans TPanel.
+GPEdit.pas Note: Left coordonnées TLabel de "1" changées en "0" dans TPanel.
+gprapour.pas Note: Propriété supprimée : "TextHeight".
+gprapour.pas Note: Propriété supprimée : "OldCreateOrder".
+gpfencom.pas Note: Propriété supprimée : "TextHeight".
+gpfencom.pas Note: Propriété supprimée : "OldCreateOrder".
+GPfenRap.pas Note: Propriété supprimée : "TextHeight".
+GPfenRap.pas Note: Propriété supprimée : "OldCreateOrder".
+GPstyle.pas Note: Propriété supprimée : "TextHeight".
+GPstyle.pas Note: Propriété supprimée : "OldCreateOrder".
+gptrimen.pas Note: Propriété supprimée : "TextHeight".
+gptrimen.pas Note: Propriété supprimée : "OldCreateOrder".
+MsgBx.pas Note: Propriété supprimée : "TextHeight".
+MsgBx.pas Note: Propriété supprimée : "OldCreateOrder".
+GPfenMer.pas Note: Propriété supprimée : "TextHeight".
+GPfenMer.pas Note: Propriété supprimée : "OldCreateOrder".
+GPfenMer.pas Note: Unité "PrintersDlgs" ajoutée à la clause uses.
+GeoplanGeospace.lpi Note: Paquet Printer4Lazarus ajouté en tant que dépendance.
+fenEditExpr.pas Note: Propriété supprimée : "TextHeight".
+fenEditExpr.pas Note: Propriété supprimée : "OldCreateOrder".
+fenEditTM.pas Note: Propriété supprimée : "TextHeight".
+fenEditTM.pas Note: Propriété supprimée : "OldCreateOrder".
+gptabval.pas Note: Propriété supprimée : "TextHeight".
+gptabval.pas Note: Propriété supprimée : "OldCreateOrder".
+GPValFon.pas Note: Propriété supprimée : "TextHeight".
+GPValFon.pas Note: Propriété supprimée : "OldCreateOrder".
+gpeditcom.pas Note: Propriété supprimée : "TextHeight".
+gpeditcom.pas Note: Propriété supprimée : "OldCreateOrder".
+gedialog.pas Note: Propriété supprimée : "TextHeight".
+gedialog.pas Note: Propriété supprimée : "OldCreateOrder".
+geedit.pas Note: Propriété supprimée : "Items.Data".
+geedit.pas Note: Propriété supprimée : "TextHeight".
+geedit.pas Note: Propriété supprimée : "OldCreateOrder".
+geedit.pas Note: Top coordonnées TMemo de "14" changées en "12" dans TPanel.
+geedit.pas Note: Left coordonnées TMemo de "1" changées en "0" dans TPanel.
+geedit.pas Note: Top coordonnées TLabel de "1" changées en "0" dans TPanel.
+geedit.pas Note: Left coordonnées TLabel de "1" changées en "0" dans TPanel.
+gefencom.pas Note: Propriété supprimée : "TextHeight".
+gefencom.pas Note: Propriété supprimée : "OldCreateOrder".
+gefenfig.pas Note: Propriété supprimée : "TextHeight".
+gefenfig.pas Note: Propriété supprimée : "OldCreateOrder".
+gefenmer.pas Note: Propriété supprimée : "TextHeight".
+gefenmer.pas Note: Propriété supprimée : "OldCreateOrder".
+GEfenRap.pas Note: Propriété supprimée : "TextHeight".
+GEfenRap.pas Note: Propriété supprimée : "OldCreateOrder".
+GERaPour.pas Note: Propriété supprimée : "TextHeight".
+GERaPour.pas Note: Propriété supprimée : "OldCreateOrder".
+GEstyle.pas Note: Propriété supprimée : "TextHeight".
+GEstyle.pas Note: Propriété supprimée : "OldCreateOrder".
+getrimen.pas Note: Propriété supprimée : "TextHeight".
+getrimen.pas Note: Propriété supprimée : "OldCreateOrder".
+getabval.pas Note: Propriété supprimée : "TextHeight".
+getabval.pas Note: Propriété supprimée : "OldCreateOrder".
+gevalfon.pas Note: Propriété supprimée : "TextHeight".
+gevalfon.pas Note: Propriété supprimée : "OldCreateOrder".
+GEEditCom.pas Note: Propriété supprimée : "TextHeight".
+GEEditCom.pas Note: Propriété supprimée : "OldCreateOrder".
+ Progress: La conversion a pris : 00:01:11
+ : Conversion prête.

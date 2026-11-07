@@ -39,10 +39,12 @@ PS le 14 mars pour conseils delphi PS le 15-11-00 pour couleurs ligne 347}
 {PSle 11-01-2001 pour couleursRVB}
 //16-01-02 SH emessStyleG et emessStyle: passé col et aFontType en var pour Expform
 //06-05-02 emessStyleG: ajoué $m, qui met en style normal et ne change pas la taille
-unit desText;
+unit Destext;
+
+{$MODE Delphi}
 
 interface
-uses Windows,SysUtils,baseType,baseProc;
+uses LCLIntf, LCLType, LMessages,SysUtils,baseType,BaseProc;
 
 {variables à utiliser uniquement dans les autres unit de la dll}
 var  largL,hautL,OldLargL,OldHautL:byte;

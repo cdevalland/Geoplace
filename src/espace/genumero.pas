@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version Delphi du 12-09-2002}
 Unit GeNumero;
+
+{$MODE Delphi}
+
 Interface
-uses GCconst,Geconst,GeensCm;
+uses gcconst,Geconst,GeensCm;
 
 procedure infosSelonCode
 	(codeObjet:byte;var NbAN,NbCR,NbEX,genre:byte;var phrRap:word);

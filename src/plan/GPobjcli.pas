@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {Version delphi du 26-03-2000}
-unit GPobjCli;
+unit GPobjcli;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,GCconst,GPconst,BaseType,BaseProc,GPbasCal,GPnumero,GPtype,
-	GPconstr,GPpredes,GPdesFig,GPSelect,fenExpr;
+uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,BaseType,BaseProc,GPbasCal,GPnumero,GPType,
+	GPconstr,GPpredes,GPDesFig,GPSelect,fenExpr;
 
 procedure rechercheObjet(Fig:Pfiguregeoplan;Xsouris,Ysouris:integer;var numero:byte);
 var finesse : integer;

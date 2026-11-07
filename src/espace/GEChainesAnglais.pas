@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {16-11-02 MLH}
 Unit GEChainesAnglais;
+
+{$MODE Delphi}
+
 interface
-Uses GCconst,GEconst,GPGEimpor;
+Uses gcconst,Geconst,GPGEimpor;
 Function ChaineSelonNumeroAnglais(NumeroPhrase:word):string; 
 
 implementation

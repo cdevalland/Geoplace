@@ -1,0 +1,177 @@
+object FenetreValFon: TFenetreValFon
+  Left = 309
+  Height = 375
+  Top = 161
+  Width = 308
+  BorderIcons = [biSystemMenu, biMaximize]
+  BorderStyle = bsSingle
+  Caption = 'FenetreValFon'
+  ClientHeight = 375
+  ClientWidth = 308
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  object InviteNomDeLaFonction: TLabel
+    Left = 17
+    Height = 13
+    Top = 12
+    Width = 92
+    Caption = 'Nom de la fonction:'
+  end
+  object Bevel1: TBevel
+    Left = 2
+    Height = 1
+    Top = 0
+    Width = 302
+    Shape = bsTopLine
+    Style = bsRaised
+  end
+  object boutonAvecInterpolation: TCheckBox
+    Left = 17
+    Height = 17
+    Top = 33
+    Width = 193
+    Caption = 'Avec interpolation'
+    Color = clBtnFace
+    ParentColor = False
+    TabOrder = 0
+  end
+  object EditNomDeLaFonction: TEdit
+    Left = 125
+    Height = 21
+    Top = 8
+    Width = 51
+    MaxLength = 4
+    TabOrder = 1
+    OnKeyDown = EditNomDeLaFonctionKeyDown
+  end
+  object boutonAnnuler: TButton
+    Left = 225
+    Height = 26
+    Top = 8
+    Width = 78
+    Caption = 'Annuler'
+    TabOrder = 2
+    OnClick = boutonAnnulerClick
+  end
+  object TableauDesValeurs: TStringGrid
+    Left = 17
+    Height = 234
+    Top = 125
+    Width = 273
+    ColCount = 2
+    DefaultColWidth = 125
+    DefaultRowHeight = 23
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowMoving, goRowSelect, goThumbTracking]
+    RowCount = 10
+    TabOrder = 3
+    OnKeyDown = TableauDesValeursKeyDown
+  end
+  object BoutonOk: TButton
+    Left = 225
+    Height = 34
+    Top = 42
+    Width = 76
+    Caption = 'Ok'
+    TabOrder = 4
+    OnClick = BoutonOkClick
+  end
+  object EditAnteIm: TEdit
+    Left = 25
+    Height = 21
+    Top = 92
+    Width = 159
+    AutoSelect = False
+    MaxLength = 30
+    TabOrder = 5
+    OnKeyDown = EditAnteImKeyDown
+  end
+  object InvAnteIm: TStaticText
+    Left = 25
+    Height = 18
+    Top = 73
+    Width = 104
+    Caption = 'Antécédent   Image:'
+    TabOrder = 6
+  end
+  object BoutonAide: TButton
+    Left = 142
+    Height = 26
+    Top = 50
+    Width = 68
+    Caption = 'Aide'
+    TabOrder = 7
+    OnClick = BoutonAideClick
+  end
+  object boutonAjouter: TButton
+    Left = 200
+    Height = 26
+    Top = 92
+    Width = 68
+    Caption = 'Ajouter'
+    TabOrder = 8
+    OnClick = boutonAjouterClick
+  end
+  object Memo1: TMemo
+    Left = 175
+    Height = 43
+    Top = 292
+    Width = 68
+    Lines.Strings = (
+      'Memo1'
+    )
+    TabOrder = 9
+    Visible = False
+  end
+  object MainMenu1: TMainMenu
+    Left = 167
+    Top = 192
+    object Editer: TMenuItem
+      Caption = '&Edition (tableau)'
+      object Defaire: TMenuItem
+        Caption = '&Défaire'
+        Enabled = False
+        ImageIndex = 1
+        ShortCut = 16474
+        OnClick = DefaireClick
+      end
+      object Refaire: TMenuItem
+        Caption = '&Refaire'
+        Enabled = False
+        ImageIndex = 0
+        ShortCut = 49242
+        OnClick = RefaireClick
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object SelectionnerTout: TMenuItem
+        Caption = '&Sélectionner tout'
+        ShortCut = 16449
+        OnClick = SelectionnerToutClick
+      end
+      object Copier: TMenuItem
+        Caption = '&Copier la sélection'
+        ImageIndex = 2
+        ShortCut = 16451
+        OnClick = CopierClick
+      end
+      object Coller: TMenuItem
+        Caption = '&Co&ller dans le tableau'
+        ShortCut = 16470
+        OnClick = CollerClick
+      end
+      object Supprimer: TMenuItem
+        Caption = 'Su&pprimer la sélection'
+        ShortCut = 16430
+        OnClick = SupprimerClick
+      end
+    end
+  end
+end

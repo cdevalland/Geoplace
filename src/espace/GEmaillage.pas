@@ -33,8 +33,11 @@ termes.}
 {version delphi du 15-09-2002}
 {cette unit gère les objets maillages}
 unit GEmaillage;
+
+{$MODE Delphi}
+
 interface
-uses windows,baseType,baseProc,GPbascal,GEbascal,GCconst,GEconst,GEtype,
+uses LCLIntf, LCLType, LMessages,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
 	geEnsCm,GEnumero,GEfonction,GEcovex0;
 
 const

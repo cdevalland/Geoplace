@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 06-01-2002}
 unit GPexeTex;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,GCconst,GPconst,BaseProc,BaseType,GPensCm,GPnumero,gpAtome,GPtype,
-	GPctrl,GPcreObj,SysUtils,GPexeCom,GPpreDes,GPdesfig,GPctExpr,GPconstr,GPpremob,fenexpr,
-	GPmenu,GPdetrob,GPmodele,GPFenCom,GPfonction,GPsouris,GPtexfig,GPanobj,PartiesR;
+uses LCLIntf, LCLType, LMessages,Messages,GCconst,GPconst,BaseProc,BaseType,Gpenscm,GPnumero,gpAtome,GPType,
+	GPctrl,GPcreObj,SysUtils,GPexeCom,GPpreDes,GPDesFig,GPctExpr,GPconstr,GPpremob,fenExpr,
+	GPmenu,Gpdetrob,GPmodele,GPFenCom,GPfonction,GPsouris,GPtexFig,GPAnobj,Partiesr;
 
 procedure test(fig:PfigureGeoplan);
 procedure AjouteLigneCommentaire(fig:PfigureGeoplan;Ligne:string);export;

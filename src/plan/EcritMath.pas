@@ -35,9 +35,12 @@ termes.}
 PS le 11-01-2001 pour couleurs RVB}
 
 unit EcritMath;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,SysUtils,
-  baseType,baseProc,DesText,Arbana,DesExp;
+uses LCLIntf, LCLType, LMessages,Messages,SysUtils,
+  baseType,BaseProc,Destext,Arbana,Desexp;
 
 Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
 Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;

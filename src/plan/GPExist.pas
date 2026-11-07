@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 12-12-2001}
 unit GPExist;
+
+{$MODE Delphi}
+
 Interface
 uses
-gcconst,gpconst,baseType,baseProc,GPbascal,GPType,GPConstr,GPpremob,GPdesfig,GPctrl,
+gcconst,gpconst,baseType,BaseProc,GPbasCal,GPType,GPconstr,GPpremob,GPDesFig,GPctrl,
 GpCreobj,GPctExpr,GPnumero,GPExeTex,GPAnim;
 
 				{*********************}

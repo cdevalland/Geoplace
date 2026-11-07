@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 09-10-2002}
 unit GPclose;
+
+{$MODE Delphi}
+
 interface
-uses windows,SysUtils,GCconst,GPconst,baseType,baseProc,fenexpr,GPatome,GPtype,
+uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,fenExpr,GPatome,GPType,
 	GPconstr,GPDesFig,GPctexpr,GPfrigo,GPmodele,GPfenCom,GPfenRap,GPfonction;
 
 procedure detruitFigure(var fig:PfigureGeoplan);
@@ -41,7 +44,7 @@ procedure GPdetruitFigureMeme(numFig:integer); export;
 
 implementation
 
-uses GPdialog,GPrapour,GPfenmer;
+uses GPdialog,GPrapour,GPfenMer;
 {-----------------------------------------------------------------}
 procedure detruitFigure(var fig:PfigureGeoplan);
 var i:byte;

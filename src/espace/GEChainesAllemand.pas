@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {MLH 17-1-03}
-Unit GEchainesAllemand;
+Unit GEChainesAllemand;
+
+{$MODE Delphi}
+
 interface
-Uses GCconst,GEconst,GPGEimpor;
+Uses gcconst,Geconst,GPGEimpor;
 Function ChaineSelonNumeroAllemand(NumeroPhrase:word):string;
 
 implementation

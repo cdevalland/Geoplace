@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 06-04-2004}
 unit GPmodele;
+
+{$MODE Delphi}
+
 interface
-uses windows,SysUtils,Messages,GCconst,GPconst,baseType,baseProc,GPbasCal,GPensCm,
-	GPnumero,GPtype,GPatome;
+uses LCLIntf, LCLType, LMessages,SysUtils,Messages,GCconst,GPconst,baseType,BaseProc,GPbasCal,Gpenscm,
+	GPnumero,GPType,GPatome;
 
 const
 	NbModelesMax=50;
@@ -112,7 +115,7 @@ function creePrototypeDapresDialogue(fig:PfigureGeoplan):boolean;
 {-----------------------------------------------------------------}
 implementation
 
-uses GPconstr,GPctExpr,GPctrl,GPclose,GPfrigo,GPexeTex,GPcreobj,GPdesfig,GPanObj,GPtexFig
+uses GPconstr,GPctExpr,GPctrl,GPclose,GPfrigo,GPexeTex,GPcreobj,GPDesFig,GPAnobj,GPtexFig
 	,GPmenu;
 
 

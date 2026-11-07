@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 05-06-2002}
 unit GPtriMen;
+
+{$MODE Delphi}
+
 interface
-uses Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms,ComCtrls,Dialogs,StdCtrls,
-	baseType,GCconst,GPconst,baseProc,GPatome,GPtype,GPmenu,GPfrigo,fenExpr;
+uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,ComCtrls,Dialogs,StdCtrls,
+	baseType,GCconst,GPconst,BaseProc,GPatome,GPType,GPmenu,GPfrigo,fenExpr;
 
 type
 	TBoiteFiltreMenu = class(TForm)
@@ -83,10 +86,10 @@ procedure afficheBoiteFiltreMenu(numeroFigure:word);
 procedure focusBoiteFiltreMenu;{seule la fenêtre mère est autorisée à utiliser cette procédure}
 
 implementation
-uses GPfenFig;
+uses GPFenFig;
 var BoiteFiltreMenu: TBoiteFiltreMenu;
 
-{$R *.DFM}
+{$R *.lfm}
 {-----------------------------------------------------------------}
 procedure TBoiteFiltreMenu.metListesAjour;
 var i:word;pasTousInterdits,pasTousAutorises:boolean;ch:shortString;

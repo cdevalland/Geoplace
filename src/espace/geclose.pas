@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 27-10-2002}
 unit GEclose;
+
+{$MODE Delphi}
+
 interface
-uses windows,SysUtils,GCconst,GEconst,basetype,GPGEimpor,GEtype,
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,GPGEimpor,GEtype,
 	GEcovex0,GEcovex2,GEconstr,GEpreDes,GEDesFig,GEmaillage,
 	GEctexpr,GElibre,GEfrigo,GEmenu,GEsouris,GEfenCom,GEfenRap;
 

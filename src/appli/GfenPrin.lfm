@@ -1,0 +1,646 @@
+object FenetrePrincipale: TFenetrePrincipale
+  Left = 1
+  Height = 372
+  Top = 185
+  Width = 769
+  Anchors = [akTop, akLeft, akBottom]
+  Caption = 'Geoplan-Geospace'
+  ClientHeight = 372
+  ClientWidth = 769
+  Color = clCream
+  DesignTimePPI = 100
+  Font.Color = clBlack
+  Font.Height = -14
+  Font.Name = 'MS Sans Serif'
+  FormStyle = fsMDIForm
+  Menu = MenuPrincipal
+  Position = poDefault
+  LCLVersion = '4.8.0.0'
+  WindowState = wsMaximized
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnMouseWheel = FormMouseWheel
+  OnShow = FormShow
+  object BarreDeBoutons: TToolBar
+    Left = 0
+    Height = 35
+    Top = 0
+    Width = 730
+    BorderWidth = 1
+    ButtonHeight = 27
+    ButtonWidth = 28
+    Color = clBtnFace
+    EdgeBorders = [ebLeft, ebTop]
+    Images = ImagesBoutons
+    Indent = 5
+    ParentColor = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    object BoutonChargerPlan: TToolButton
+      Left = 5
+      Hint = 'Ouvrir'
+      Top = 2
+      Caption = 'BoutonChargerPlan'
+      ImageIndex = 33
+      OnClick = ChargerPlanExecute
+    end
+    object BoutonChargerEspace: TToolButton
+      Left = 33
+      Hint = 'Ouvrir'
+      Top = 2
+      Caption = 'BoutonChargerEspace'
+      ImageIndex = 34
+      OnClick = OuvrirEspaceClick
+    end
+    object BoutonSauver: TToolButton
+      Tag = 24333
+      Left = 61
+      Hint = 'Sauver la figure active'
+      Top = 2
+      Caption = '&Sauver'
+      ImageIndex = 1
+      Visible = False
+      OnClick = SauverlaFigureExecute
+    end
+    object Separateur1: TToolButton
+      Left = 90
+      Height = 8
+      Top = 2
+      Caption = 'Separateur1'
+      ImageIndex = 20
+      Style = tbsSeparator
+    end
+    object BoutonRappels: TToolButton
+      Tag = 78
+      Left = 96
+      Hint = 'Rappels des objets de la figure'
+      Top = 2
+      Caption = 'BoutonRappels'
+      ImageIndex = 3
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonStyle: TToolButton
+      Tag = 88
+      Left = 124
+      Top = 2
+      Caption = 'Style'
+      ImageIndex = 2
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonInferieur: TToolButton
+      Tag = 86
+      Left = 152
+      Hint = 'Agrandir la figure'
+      Top = 2
+      Caption = 'BoutonInferieur'
+      ImageIndex = 4
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonSuperieur: TToolButton
+      Tag = 87
+      Left = 180
+      Hint = 'Réduire la figure'
+      Top = 2
+      Caption = 'BoutonSuperieur'
+      ImageIndex = 5
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonLoupe: TToolButton
+      Tag = 117
+      Left = 208
+      Hint = 'Agrandir laffichage des noms'
+      Top = 2
+      Caption = 'BoutonLoupe'
+      ImageIndex = 6
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonRepereOxy: TToolButton
+      Tag = 178
+      Left = 236
+      Hint = 'Afficher le repère'
+      Top = 2
+      Caption = 'BoutonRepereOxy'
+      ImageIndex = 20
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonLimiteImage: TToolButton
+      Tag = 121
+      Left = 265
+      Hint = 'Limiter limage'
+      Top = 2
+      Caption = 'BoutonLimiteImage'
+      ImageIndex = 8
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonBis: TToolButton
+      Tag = 81
+      Left = 293
+      Hint = 'Répéter la commande'
+      Top = 2
+      Caption = 'BoutonBis'
+      ImageIndex = 9
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonModifierDupliquer: TToolButton
+      Tag = 91
+      Left = 321
+      Hint = 'Modifier/Dupliquer'
+      Top = 2
+      Caption = 'BoutonModifierDupliquer'
+      ImageIndex = 10
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonTrace: TToolButton
+      Tag = 82
+      Left = 349
+      Hint = 'Mode Trace'
+      Top = 2
+      Caption = 'BoutonTrace'
+      ImageIndex = 11
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonTraceAlaDemande: TToolButton
+      Tag = 83
+      Left = 377
+      Hint = 'Mode trace à la demande'
+      Top = 2
+      Caption = 'BoutonTraceAlaDemande'
+      ImageIndex = 12
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object separateur2: TToolButton
+      Left = 405
+      Height = 8
+      Top = 2
+      Caption = 'separateur2'
+      ImageIndex = 20
+      Style = tbsSeparator
+    end
+    object BoutonFilDeFer: TToolButton
+      Tag = 183
+      Left = 411
+      Hint = 'Vue en "fil de fer"'
+      Top = 2
+      Caption = 'BoutonFilDeFer'
+      ImageIndex = 13
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonPointilles: TToolButton
+      Tag = 182
+      Left = 440
+      Hint = 'Parties cachées en pointillé'
+      Top = 2
+      Caption = 'BoutonPointilles'
+      ImageIndex = 14
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object separateur3: TToolButton
+      Left = 468
+      Height = 8
+      Top = 2
+      Caption = 'separateur3'
+      ImageIndex = 20
+      Style = tbsSeparator
+    end
+    object BoutonVuePrecedente: TToolButton
+      Tag = 171
+      Left = 474
+      Hint = 'Vue précédente'
+      Top = 2
+      Caption = 'BoutonVuePrecedente'
+      ImageIndex = 15
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonVueSuivante: TToolButton
+      Tag = 180
+      Left = 502
+      Hint = 'Vue suivante'
+      Top = 2
+      Caption = 'BoutonVueSuivante'
+      ImageIndex = 16
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonProjectionOblique: TToolButton
+      Tag = 193
+      Left = 530
+      Hint = 'Projection oblique'
+      Top = 2
+      Caption = 'BoutonProjectionOblique'
+      ImageIndex = 17
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonPlanDeFaceMaintenu: TToolButton
+      Tag = 200
+      Left = 558
+      Hint = 'Plan de face maintenu de face'
+      Top = 2
+      Caption = 'BoutonPlanDeFaceMaintenu'
+      ImageIndex = 18
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+    object BoutonPlanIsole: TToolButton
+      Tag = 199
+      Left = 586
+      Hint = 'Vue dun plan isolé'
+      Top = 2
+      Caption = 'BoutonPlanIsole'
+      ImageIndex = 19
+      Style = tbsCheck
+      Visible = False
+      OnClick = reponseBoutonOuItemStandard
+    end
+  end
+  object Panel1: TPanel
+    Left = 21
+    Height = 232
+    Top = 52
+    Width = 289
+    ClientHeight = 232
+    ClientWidth = 289
+    Color = clSkyBlue
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    Visible = False
+    object RichEditMessage: TMemo
+      Left = 8
+      Height = 209
+      Top = 8
+      Width = 268
+      Color = clWhite
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -16
+      Font.Name = 'Times New Roman'
+      Lines.Strings = (
+        'Texte à écrire'
+      )
+      ParentFont = False
+      ReadOnly = True
+      TabOrder = 0
+    end
+  end
+  object MenuPrincipal: TMainMenu
+    Left = 508
+    Top = 158
+    object Fichier: TMenuItem
+      Caption = '&Fichier'
+      Hint = 'Commandes liées aux menus'
+      object Nouvellefigureduplan: TMenuItem
+        Caption = 'Nouvelle figure du &plan'
+        ImageIndex = 6
+        OnClick = NouvellefigureduplanClick
+      end
+      object Nouvellefiguredelespace: TMenuItem
+        Caption = 'Nouvelle figure de l&espace'
+        ImageIndex = 6
+        OnClick = NouvellefiguredelespaceClick
+      end
+      object OuvrirPlan: TMenuItem
+        Caption = 'Ouvrir plan'
+        Hint = 'Ouvrir|Ouvrir un fichier'
+        ImageIndex = 7
+        OnClick = ChargerPlanExecute
+      end
+      object OuvrirEspace: TMenuItem
+        Caption = 'Ouvrir espace'
+        OnClick = OuvrirEspaceClick
+      end
+      object Enregistrer: TMenuItem
+        Tag = 24333
+        Caption = '&Enregistrer'
+        Enabled = False
+        Hint = 'Enregistrer|Enregistrer le fichier en cours'
+        ImageIndex = 8
+        ShortCut = 16467
+        OnClick = SauverlaFigureExecute
+      end
+      object EnregistrerSous: TMenuItem
+        Caption = 'E&nregistrer sous'
+        Enabled = False
+        Hint = 'Enregistrer sous|Enregistrer le fichier en cours sous un nouveau nom'
+        OnClick = SauverSousExecute
+      end
+      object FermeFigure: TMenuItem
+        Action = FileClose1
+        Caption = '&Fermer la figure active'
+        Enabled = False
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object Imprimer1: TMenuItem
+        Caption = '&Imprimer'
+        OnClick = Imprimer
+      end
+      object configImpr: TMenuItem
+        Caption = '&Configurer limprimante'
+        OnClick = configImprClick
+      end
+      object EnregistreImage: TMenuItem
+        Caption = 'Enregistrer une i&mage'
+        OnClick = EnregistreImageClick
+      end
+      object QuitterGeoplace: TMenuItem
+        Action = FileExit1
+        Caption = '&Quitter Geoplace'
+      end
+      object SepRecent: TMenuItem
+        Caption = '-'
+        Visible = False
+      end
+      object Recent1: TMenuItem
+        Tag = 1
+        Caption = 'Recent1'
+        Visible = False
+        OnClick = Recent1Click
+      end
+      object Recent2: TMenuItem
+        Tag = 2
+        Caption = 'Recent2'
+        Visible = False
+        OnClick = Recent1Click
+      end
+      object Recent3: TMenuItem
+        Tag = 3
+        Caption = 'Recent3'
+        Visible = False
+        OnClick = Recent1Click
+      end
+      object Recent4: TMenuItem
+        Tag = 4
+        Caption = 'Recent4'
+        Visible = False
+        OnClick = Recent1Click
+      end
+    end
+    object Fenetre: TMenuItem
+      Caption = 'Fe&nêtre'
+      GroupIndex = 2
+      Hint = 'Commandes relatives au fenêtres'
+      object WindowCascadeItem: TMenuItem
+        Action = WindowCascade1
+        GroupIndex = 2
+      end
+      object WindowTileItem: TMenuItem
+        Action = WindowTileHorizontal1
+        GroupIndex = 2
+      end
+      object WindowTileItem2: TMenuItem
+        Action = WindowTileVertical1
+        GroupIndex = 2
+      end
+    end
+    object Aide: TMenuItem
+      Caption = '&Aide'
+      GroupIndex = 3
+      Hint = 'Rubriques daide'
+      object AideGeoplanW: TMenuItem
+        Caption = 'Aide pour le plan'
+        OnClick = AideGeoplanWClick
+      end
+      object AideGeospacW: TMenuItem
+        Caption = 'Aide pour lespace'
+        OnClick = AideGeospacWClick
+      end
+      object HelpAboutItem: TMenuItem
+        Action = HelpAbout1
+      end
+      object AideGeoplace: TMenuItem
+        Caption = 'Aide de Geoplan-Geospace'
+        OnClick = AideGeoplaceClick
+      end
+    end
+    object menuOptions: TMenuItem
+      Caption = '&Options'
+      GroupIndex = 3
+      object MenuLangue: TMenuItem
+        Caption = 'Langue'
+        object menuFrancais: TMenuItem
+          Caption = '&Français'
+          OnClick = menuLangueVoulueClick
+        end
+        object menuAnglais: TMenuItem
+          Caption = '&Anglais'
+          OnClick = menuLangueVoulueClick
+        end
+        object menuAllemand: TMenuItem
+          Caption = 'Alleman&d'
+          OnClick = menuLangueVoulueClick
+        end
+        object MenuItalien: TMenuItem
+          Caption = 'Italien'
+          OnClick = menuLangueVoulueClick
+        end
+      end
+      object ItemAssocier: TMenuItem
+        Caption = 'Associer'
+        OnClick = ItemAssocierClick
+      end
+      object Preference: TMenuItem
+        Caption = 'Préférences'
+        OnClick = PreferenceClick
+      end
+      object FigureSurFondNoir: TMenuItem
+        Caption = 'Figures sur fond noir'
+        OnClick = FigureSurFondNoirClick
+      end
+      object Barredoutils1: TMenuItem
+        Caption = 'Barre doutils'
+        Checked = True
+        OnClick = Barredoutils1Click
+      end
+    end
+  end
+  object ActionList1: TActionList
+    Left = 492
+    Top = 92
+    object ChargerPlan: TAction
+      Category = 'Fichier'
+      Caption = '&Charger une figure du plan'
+      Hint = 'Ouvrir|Ouvrir un fichier'
+      ImageIndex = 7
+      OnExecute = ChargerPlanExecute
+    end
+    object FileClose1: TAction
+      Category = 'Fichier'
+      Caption = '&Fermer'
+      Hint = 'Fermer|Fermer le fichier en cours'
+    end
+    object FileExit1: TAction
+      Category = 'Fichier'
+      Caption = '&Quitter'
+      Hint = 'Quitter|Quitter lapplication'
+      OnExecute = FileExit1Execute
+    end
+    object WindowCascade1: TAction
+      Category = 'Fenêtre'
+      Caption = '&Cascade'
+      Hint = 'Cascade'
+      ImageIndex = 17
+    end
+    object WindowTileHorizontal1: TAction
+      Category = 'Fenêtre'
+      Caption = 'Mosaïque &horizontale'
+      Hint = 'Mosaïque horizontale'
+      ImageIndex = 15
+    end
+    object WindowTileVertical1: TAction
+      Category = 'Fenêtre'
+      Caption = 'Mosaïque &verticale'
+      Hint = 'Mosaïque verticale'
+      ImageIndex = 16
+    end
+    object HelpAbout1: TAction
+      Category = 'Aide'
+      Caption = '&A propos...'
+      Hint = 'A propos|Afficher des informations sur le programme, le numéro de version, et le copyright'
+      OnExecute = HelpAbout1Execute
+    end
+  end
+  object ImagesBoutons: TImageList
+    Height = 20
+    Width = 20
+    Left = 425
+    Top = 200
+    Bitmap = {
+      4C7A270000001400000014000000D60C00000000000078DAED5D0982E3280CE4
+      E77ADA3E8D9DA463070B1D25909D8BCC6AD3F1512E04481C0297526A794AFBE1
+      C7F9DF4539BFE45CC9FE8C3FAFD67FFFD5FB77C6F36F9FBFFF1BDF115D795841
+      BC997B3D7EF7DF44BE00FC825866FEDE3F44AD84791D249EC6ECF2FCEAFAF88D
+      F608D18DE63B961CEBC75D39FFFDF79F29DB35EEE7519FFE5DAB0986F3C483F9
+      6DD74EF2BBCB6E3B10FBF2EE78675C878A67BF22F63C211D43E5C5C64BCD0F00
+      EFDDFDCF9BDBBC7B03F2D1D8D8FF2EEC985BFF6E1F7AE2B97225DE86458F361F
+      228978778A9A9DBE5D72AB759B80C9B5F0766E777E848991CE9DDBDD4EB4070C
+      31D2BA73BBD7EB417E3C9DFB713083CFC4D3B0CEC1734BCBBD266BE5ADD30358
+      02116E517E02B78E5F01FFFD5D6B7303F1B829E4F56F881F6A6B466C7A369E85
+      B9FA0C1FDF7FBD7A3CEB142126D271ED5A32F0F831E93C19E7AC631AEF20DEB3
+      69BEB5218E7F0FF3D3388DF22B425301CD8F91B290D57ECFE0F4BBFD8BF7103A
+      C9DE2CCCA9F2FB0D699FFEB4767BD6DF26A439CAEBF2BC5858F1F247E5B4CFAF
+      CFE7A4F1A337B57D0B2B96FF9458DF4EF061A9FC00FD0DD78FD5C6CAB597F499
+      F6FDBCF899F74CDF65BECBFA9C81171D2FBC885F37FA1E8997BA427F777B40B4
+      8FB9D2711ED4081F92D3F6EFFE7D28FB36867DFB4DCFB9DF10BFB28FDD3FE718
+      6E58484C83C68FCF1B31BC28BF83EE6E8FB9FD26606E7A303FDEA2BECD627FD0
+      F8F1D59F978F65D522CF4A8D6255013393DF8BD32B6660FF67712E852FBA5A67
+      2A9F9AC3CFC31B525AD509A973C591F28CEA7A166BB48E79DC6A22AF3AF08C80
+      EEF08AC2DB4F980E7ECEBEBFDDDCC9A3BD34221ADEC86716AFAD8A0D9E10E248
+      5674CE01A3C51EE16735E346F80178303FB389F9B82FC2AF5972213E28855F73
+      3035BD6F80079697D3EBEF8ACF59FEE28BF3F72DE3BFDA78998CF1E7C4316B1E
+      D7E3C60721B13E04C65BF1B90C616E238A07C521A178689AA3FCA27165B3F9B1
+      E43BC55B8711914CBC164B8BDD26F0799C97140F6EC5887B6974F0BC35846ABA
+      B4EFA8EE1D3C756DA314DF1EE587940952F29AF353D63D46F14E2DABD958DC36
+      0F601DE752980EA9D769288DA4D487517D45F13CDD47F0A265D53A869609C96E
+      04B1BAFC14D6D0B47528DDE69F3337ED0B3EEF860B362F781CD6B06400AFDE86
+      4F7C2170EC8E6F1FD1490813E316C23BF2E9D70884DBA7BB1E0B2EE6FCC79697
+      05E34709FC46EBCA41FF60FAFA79F9B6FC767933D54718E0F7D178C5598B3433
+      3E40F9B186E55BFA80865DDACB33B86D92581E3A795C532BC80DB14B113C12CA
+      AE705CC223942FC8A74CE249EBE146F1A8E4A6D75B1708E0B96B40C8198F44F3
+      8312D34BD1F4525E7989D8D7CCE72178117BE9E1D18008E569A8DDDB0AD2D678
+      E3F9948F880788E6736619F4C6B5D1B528DEB5219B01D8EC517D213E80406E00
+      9E1B6B4F405C3E09F31749FC7E166FA6BE6596E5E47AE6CE0F8ED88B4CFBF451
+      FD865EDCED8EBCF5B86E50521BC301B5212EC0538EBF1CCF49FFCBF0BC746F31
+      4E71BCBE71D67C9313DF3B921F5A7C6945CA9FA2BFAAC4718BF9613C839438D1
+      8AD60F078FF39CE557A3F51748EF6C9FE18C38E89198E49A83E535D4A762B881
+      38F49F8B2F96DA56F5B1959B77EED07705EFB1CED552DD36537B0DCA8FE38EE2
+      69FC8AF39C00DEA1CF50A52D651BE1DCAD342F49684BDE6279853C8E1C3F19EB
+      584E6E8376CCAC5A5867F03B1373C52BBF78ED6235D62301E7B81F9EC5F338D6
+      20777113E509BC901EC7F09E73BEF25CB0BC46B41EF76FAD78DB277AFE23E2BB
+      B7B9F73A79FC9330DF156B49A6D09BE3CD62D20578FC382573A45772C46631C2
+      512A54408E51CC298EC7711452C657C8BD8694B1A0DBF5D631E9FC61EC0EC043
+      AE21734F150AE191BB470B0D8D8795E0581A32B64B13B2FA13F87AF233D6A6CF
+      E264F1E3F7CFE049F76EC746D3ADF1D3F0B0385E7CEDBF8529C5977858D07870
+      3DAE4FD7D6AD6BB895C5EEB4BF47D652EB78D5CD370FCB3BEEE955BEAFBA7878
+      99AC103F0CAFC2E9F5A586F4E74C3924611DF18E9B5824EE4D533F6FDEE19578
+      5E5CA4B5C6168D192130168406F0AC18DB281E0DF2DBE22BB496B81613ABADEF
+      7EE7B2963DDF367A3F5DA01B02EA095A6FD0FA8096CB12E45280BD01A2F5148D
+      9BA482BDAB05D90F6089E6E7ABE8FBE3BEB9AAED881C7E1978F504FDFD3CDE40
+      7FB806CFD72441FBF33541BFC365D89816AA003FA4ACD760BDC84CEF485DFCB5
+      FAB664C95CDCF64CDB3AB866509C1F88B69333D60C53B29E46F0E803FAEE2B9E
+      67C992E52FB2E6EE90FDFC4A920DA7603FFF021FA3C61A47D6A3CDF81607EFDB
+      ECE75BAE67FE55E1FB2F6BC2DFC7A2BD9705C16A31DBFB343C7ECFF35D3875FF
+      DDCEB3591CDB6BABF0EEFAED58FB5C647EAF4D37E727616AE9DDF8716E2D8696
+      6E849FA4BBED9B5FEFE13DEEED3660F87B9FD2DFDF23FCF877CB97F3E33CA5F2
+      CAB1B9EEBAF968562E8534ABBCA4675B75CD2A237711EEE578523D11A55963E0
+      F1B4E222E811C3B661B5EF91E2F9A1BDC349BB8EE3F1BCF6EC9074AD8689BE5B
+      4AD2F98663A53D822DF38C71D36D677CDF13ADDCFE611E5E2701FB0FCF0779F1
+      389A4FB274F1B041BB0836AAB3F5AC0C1D36A941FC47A46C49E548C27AE2D19F
+      10ED7FD3FE7751B949FE0389ABD5ECB3F50E07EBFD0F922D45F0B45849ED79AF
+      F61F925D967849361F7D970CEA3FBCF855B8CDE6F80FCDF66A7557F31F9A8FD3
+      FC60B6FF90F4A2F90FA49E4BCF5CFE23E63FBC763D2F2B683C636F5BBBFAABFA
+      8F4DDA6B8EFE821E6BD0EAFEADF5657CFF41AE7DD6FCC7719F63EAA4D5C733BF
+      23FE83207E11FFD1E265F90F297F91FEC74C7F8BDBE7C35ED982FF90EC68D47F
+      446C3DEA3F223EE92AFF511AFF21B509BD3E98D5D7D3EC32320E62F90FEEE7A2
+      367FF53F7AFF817019D1B1C747EB735E3166277142F3654457237DE50C5D67E9
+      EA4C9C2BF37CE4D9E8BDB3699C790E7A4D44D7E8D8D319F9E33DF7ACFA9455B6
+      22F91DCD93A82E46EC03AC5F659FACBFB60AC5DFDD20042DFECD25B6FF9AFD8C
+      8C8D8CB760C1D27192E4D84E6BE713441BBB636EE3B91C8B3A3CC9CF5551770C
+      43582FACF1EBF380EFF1A4E3697ED85B276BF1B3C624B435B9D6FA68AF4DEAE1
+      216B78F9FB540FE35F4ABA113C49C73C5FAA9167D5F1F91A5E0DE021FCDA7D1B
+      F979343F385651F0903C93D2D9F6F3F0FC22F5F9ED7B98B46757D5BEF47A6B75
+      DD6216088FBA3AD7F51BCC7220F36BF5C6CB423B0662DBE758FC47C2671F3F2A
+      598089FCF8D806B0013F84C56D6BC6BBD4C5FD661D7EDA3BC090B125248D33F9
+      9089A5AD991F4DA736DEA0956F2B3FB4F9D8515E12B791746A63744EB92D5A4C
+      443B8EDCAED91FA94F03BCDCB2119D83EAF8286DAD31BD37FB2172FB3DC04BF5
+      C7C1B4EA6D5EEDBD480F1FA58F6142F16DD1FEFF4CFFCA92AD4E58F39DE8D84E
+      9BA7DBD8E3681F9663496D80913D4646F73EE17D88192C6BBF9368BC25B73F91
+      31446DAE7C644C6366AC7A66CC62245EF5D01FEFABAC1A3F86A453C8CBFD5DC1
+      DB7E2E8E1EA53D60DA3CEEFA82A84DB0EA637B0EC194AED7EA8957B6DB736D7B
+      1FB5571AA684A595330D57C339533817C95EF0BCD4EC228F03F5F670926CBA64
+      27A47D9A1EBC0EEDA23676B4B54F3C7D5AEC8D749DF6AE5F2FCEF171BC73D02D
+      47693CAB9F4F27933F9FCBF5F6E0D2D2DE9683165BF2073C5D6D1E0836E410FF
+      86C4EB493C91D8724D5F5EDA255C69AE5DD06D24ED7B7B7DFBDBBA5FF92DC611
+      F076B8579E8DBA7828A35B9DD2D2D5D63B6BFFB0D67FA0E59BDB12CD0EF372AB
+      EDEBA661F0760198EF668C91386EC4ECBE57B7251C71EC4CD8BFAEFD96D63758
+      EB0778FAA5B4737F8CFA5E29BE82EB1DF1E5AD3EB4B63BC7E29852FFBCE5A0F5
+      4BACF2249559AE2BD4FE59E5B94DA3A443A9BE49B6CD8A3FB5DA5656DAB5B100
+      7EDEDBEB4EBB86E359BA43D2AEAD81D8FCB765A7B96DE736B1B5A352FFA93DFE
+      C030DB60BC1D6EB43BBADFBC5EF33A34E33BA576A1664794769C5BDFF9B89AD7
+      6EE03AE2B188ED9C86D78740FC87D48EB3F4EAF90F69ACAAC593EA367F2E8F21
+      6BED8665E32DFFC1EDA495EF5A9ECE8CD58CC60F48F3B2283E3A5EA08D1B8DC6
+      DF68FD2474EDA3C5E1ACF8969938361E5B3BABBFD17213C145E3CBD1BC91FCEE
+      4CAC5EC6D818522F06C702C5F16B6D8E6E268E67744C9B5DDB8DE3B1B6406ACC
+      51467CEA687C95B53612CDA333EBDD922553725CA09963431B4CF17B909FF63D
+      C32F5D7F44BE58FBD56F3B718F6375FCD2B036C9C45AB264C9F21FCB7FA4D8D6
+      4CAC0BFD47E964ED57B5F6D52A69EF875F78C039EF199F82674971CE5D817782
+      FED400C8C378CC9BE7EFAABFE7E22DFFF1B5F92BD5F950DD0FE0B9E7CA000787
+      5F36DE4FF88F553F16DEF21F9FEB3F32DB579E6D89E069F6CBF01F105EC1F142
+      FE48383795BFB3F63EFA1C14EF5BFA6FDF82B7FAFB9FF82EC099FDF6B92A6639
+      55F137AAE7E7751A9F7DB211C6F3D3F6C48CA771E63AFCB97E3AE27AD131C7F3
+      AD76E93AF21AC13BF2AC908F42FC52065EAFB3A33EC7F0563DFAFC7A54EBBC4D
+      E51859EF54ADF57F0E0D08C3
+    }
+  end
+  object Timer1: TTimer
+    OnTimer = Timer1Timer
+    Left = 392
+    Top = 117
+  end
+end

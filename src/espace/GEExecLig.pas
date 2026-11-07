@@ -32,12 +32,15 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 28-11-2002}
 unit GEExecLig;
+
+{$MODE Delphi}
+
 interface
 
 uses
-	Windows, Messages, SysUtils, Classes, Dialogs,Graphics, Controls, Forms,
-	StdCtrls, ComCtrls,BaseType,GEType,GCconst,GEconst,GEExeTex,baseproc, Menus,GEfenRap,
-	GEcharge,GPGEImpor,GEdesfig,GEEdit,GEconstr,GEAtome,GEMenu,GEctexpr,GEPoste;
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Dialogs,Graphics, Controls, Forms,
+	StdCtrls, ComCtrls,basetype,GEType,gcconst,Geconst,GEExeTex,BaseProc, Menus,GEfenRap,
+	GEcharge,GPGEimpor,GEDesFig,GEEdit,GEconstr,GEAtome,GEmenu,GEctexpr,GEposte;
 
 const
 			PhraseActiverLaFigure='Activer la figure';

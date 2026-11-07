@@ -35,6 +35,9 @@ termes.}
  ***  TABLE DE CHAINES POUR LES RAPPELS  ***
  *******************************************}
 Unit GPchainesItalien;
+
+{$MODE Delphi}
+
 interface
 Uses GCconst,GPconst;
 Function ChaineSelonNumeroItalien(NumeroPhrase:word):string;

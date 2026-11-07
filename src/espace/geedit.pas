@@ -32,13 +32,16 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 19-12-2002}
 unit GEEdit;
+
+{$MODE Delphi}
+
 interface
 
 uses
-	Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-	StdCtrls, ComCtrls, Menus,GCconst,GEConst,Basetype,BaseProc,GEType,GEfrigo,GETexFig,
-  GEmodele,GEctExpr,GEExeTex,GEmenu,GEcreObj,GEDesFig,GEClose,GEpreMob,GEnumero,
-  GEatome,ExtCtrls,GPGEImpor,GEpredes;
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	StdCtrls, ComCtrls, Menus,gcconst,Geconst,basetype,BaseProc,GEType,GEfrigo,GETexFig,
+  GEmodele,GEctExpr,GEExeTex,GEmenu,GEcreobj,GEDesFig,GEClose,GEpremob,GEnumero,
+  GEatome,ExtCtrls,GPGEimpor,GEpreDes;
 
 type
 	TFenetreEditeur = class(TForm)
@@ -120,7 +123,7 @@ procedure ReCreeFigureDapresTexte(fig:PfigureGeospace;texte:Pchar;
 
 implementation
 uses GEfenFig;
-{$R *.DFM}
+{$R *.lfm}
 var FenetreEditeur:TFenetreEditeur;
 
 procedure ReCreeFigureDapresTexte(fig:PfigureGeospace;texte:Pchar;

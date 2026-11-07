@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 13-03-2002}
 unit Gfenetre;
+
+{$MODE Delphi}
+
 interface
 uses
-	Windows,Messages,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
-	GCconst,basetype,baseproc,GPEimpor,preferences, ExtCtrls, ComCtrls,
+	LCLIntf, LCLType, LMessages,Messages,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
+	GCconst,basetype,BaseProc,GPEimpor,Preferences, ExtCtrls, ComCtrls,
   ToolWin, ImgList, Buttons,printers;
 type
 	TFenetreFigureGeoplace = class(TForm)
@@ -473,7 +476,7 @@ var Gfenetre_nomDuFichier:string;futureFigureDuPlan,monoFenetre:boolean;
 	fermeturePourChargement:boolean;{cas monoFenetre}
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 var copieDialogueSauverSous:TsaveDialog;
 

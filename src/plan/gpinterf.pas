@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 04-04-2004}
 unit GPinterf;
+
+{$MODE Delphi}
+
 interface
 
-uses Windows,GCconst,GPconst,baseType,baseProc,GPensCm,GPNumero,GPtype,GPbasCal,
-	GPatome,GPconstr,GPdesFig,GPCtExpr,GPctrl,GPcreObj,GPanObj,GPmodele;
+uses LCLIntf, LCLType, LMessages,GCconst,GPconst,baseType,BaseProc,Gpenscm,GPnumero,GPType,GPbasCal,
+	GPatome,GPconstr,GPDesFig,GPCtExpr,GPctrl,GPcreObj,GPAnobj,GPmodele;
 
 {concerne le style}
 procedure ModifieStyleObjet(fig:PfigureGeoplan;i:byte);export;

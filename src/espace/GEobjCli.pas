@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 15-09-2002}
 unit GEobjCli;
+
+{$MODE Delphi}
+
 interface
-uses Windows,BaseType,BaseProc,GCconst,GEconst,GPbasCal,GEnumero,GEtype,GEconstr,
-	GEpredes,GEdesFig,GESelect,GEcovex0,GPGEImpor;
+uses LCLIntf, LCLType, LMessages,basetype,BaseProc,gcconst,Geconst,GPbasCal,GEnumero,GEtype,GEconstr,
+	GEpreDes,GEDesFig,GESelect,GEcovex0,GPGEimpor;
 
 procedure rechercheObjet(Fig:PfigureGeospace;Xsouris,Ysouris:integer;var numero:byte);
 procedure recherchePoint(Fig:PfigureGeospace;Xsouris,Ysouris:integer;var numero:byte);

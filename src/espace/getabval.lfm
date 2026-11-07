@@ -1,0 +1,61 @@
+object FenetreDuTableauDeValeurs: TFenetreDuTableauDeValeurs
+  Left = 196
+  Height = 346
+  Top = 105
+  Width = 464
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Tableau de valeurs'
+  ClientHeight = 346
+  ClientWidth = 464
+  Color = clWhite
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnResize = FormResize
+  object TableauDeValeurs: TStringGrid
+    Left = 0
+    Height = 318
+    Top = -8
+    Width = 418
+    ColCount = 3
+    DefaultColWidth = 133
+    DefaultRowHeight = 42
+    FixedColor = cl3DLight
+    Font.CharSet = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -67
+    Font.Name = 'Courier New'
+    ParentFont = False
+    TabOrder = 0
+  end
+  object Memo1: TMemo
+    Left = 142
+    Height = 93
+    Top = 258
+    Width = 193
+    Lines.Strings = (
+      'Memo1'
+    )
+    TabOrder = 1
+    Visible = False
+  end
+  object MainMenu1: TMainMenu
+    Left = 425
+    Top = 192
+    object CopierLeTableau: TMenuItem
+      Caption = '&Copier le tableau'
+      OnClick = CopierLeTableauClick
+    end
+    object Option1: TMenuItem
+      Caption = '&Option'
+      object UtiliserLaVirgule: TMenuItem
+        Caption = '&Utiliser la virgule décimale'
+        OnClick = UtiliserlavirguleClick
+      end
+    end
+  end
+end

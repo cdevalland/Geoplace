@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 12-12-2001}
 unit Partiesr;
+
+{$MODE Delphi}
+
 Interface
-uses basetype,baseproc,arbana,evana;
+uses basetype,BaseProc,Arbana,evana;
 
 const err_Aincorrect=71;
       err_Bincorrect=72;

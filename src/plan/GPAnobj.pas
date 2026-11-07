@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 06-04-2004}
-unit GPanobj;
+unit GPAnobj;
+
+{$MODE Delphi}
+
 interface
-uses winDows,GCconst,GPconst,baseProc,baseType,GPatome,GPensCm,GPNumero,
-	GPtype,GPbasCal,GPconstr,GPctExpr,GPctrl,desText,GPmodele,GPfonction;
+uses LCLIntf, LCLType, LMessages,GCconst,GPconst,BaseProc,baseType,GPatome,Gpenscm,GPnumero,
+	GPType,GPbasCal,GPconstr,GPctExpr,GPctrl,Destext,GPmodele,GPfonction;
 
 {ces deux fonctions sont reportées dans BaseProc
 function phraseRemplieSimple(numPhrase:word;donnees:string):string; export;

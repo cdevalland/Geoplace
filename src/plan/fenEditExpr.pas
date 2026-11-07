@@ -33,10 +33,12 @@ termes.}
 {version du 17-01-2003}
 unit fenEditExpr;
 
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCConst,GPconst,baseType,baseProc,GPatome,Arbana,destext,desexp,Menus,fenExpr;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCConst,GPconst,baseType,BaseProc,GPatome,Arbana,Destext,Desexp,Menus,fenExpr;
 
 Const NbBnOutil=11;
 type
@@ -101,7 +103,7 @@ function AfficheEditeurExpression(fenetreEcritMath:Hwnd;texteInitial:Pchar):Long
 function TermineEditeurExpression:Longint;stdcall;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 const InterGd=5;InterPt=3;
 var fenEditExp:TfenEditExp;

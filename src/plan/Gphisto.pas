@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 03-10-2002}
-unit GPHisto;
+unit Gphisto;
+
+{$MODE Delphi}
+
 interface
-uses Windows,BaseProc,BaseType,GCconst,GPnumero,GPtype,GPpreDes,GPdesFig,GPanObj,GPmenu,
+uses LCLIntf, LCLType, LMessages,BaseProc,BaseType,GCconst,GPnumero,GPType,GPpreDes,GPDesFig,GPAnobj,GPmenu,
 	GPatome;
 
 procedure basculeHistorique(fig:PfigureGeoplan);

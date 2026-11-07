@@ -32,14 +32,17 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 21-01-2002}
 unit GEFenFig;
+
+{$MODE Delphi}
+
 {La fenetre de la figure pour un contrôle ActiveX, peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
 interface
-uses Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms,
-	 Dialogs,ExtCtrls, StdCtrls, Menus,GCconst,GEconst,GPGEImpor,
-   baseType,baseProc,GEType,GEctExpr,GEPoste,GEDesfig,GEdialog,GEexecom,
-   GEPremob,GEmenu,GESouris,GEexecLig,GEstyle,GETriMen,GERaPour,
-   GEFenRap,GEFenCom,GEEdit;
+uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,
+	 Dialogs,ExtCtrls, StdCtrls, Menus,gcconst,Geconst,GPGEimpor,
+   basetype,BaseProc,GEType,GEctExpr,GEposte,GEDesFig,GEdialog,GEexeCom,
+   GEpremob,GEmenu,GESouris,GEExecLig,GEstyle,GETriMen,GERaPour,
+   GEfenRap,GEFenCom,GEEdit;
 
 type
 	TGEFen = class(TForm)
@@ -77,7 +80,7 @@ var
   procedure cacheFenetreDelphi(numFig:integer);
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 var onSaccroche:boolean;
 {ce booleen provisoire a pour but de faciliter le basculement
 entre une fenêtre delphi accrochée à celle du contrôle

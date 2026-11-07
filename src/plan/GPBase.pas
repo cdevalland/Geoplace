@@ -32,12 +32,15 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 19-01-2003}
 unit GPBase;
+
+{$MODE Delphi}
+
 interface
-Uses Windows,SysUtils,Messages,Forms,Controls,StdCtrls,GcConst,GPconst,
-	BaseProc,Basetype,FenExpr,GPatome,GPType,GPNumero,GPDesFig,GPClose,GPstyle,GPsouris,
-	GPCharge,GPPoste,GPExeTex,GPTexFig,GPExeCom,GPMenu,DesText,Arbana,
-	DesExp,GPdialog,GPctExpr,Graphics,GPEdit,GPFenFig,GPPreDes,
-  GPraPour,GPExecLig,GPFenCom,GPFenRap,GPvalFon,GPAnobj;
+Uses LCLIntf, LCLType, LMessages,SysUtils,Messages,Forms,Controls,StdCtrls,GcConst,GPconst,
+	BaseProc,Basetype,fenExpr,GPatome,GPType,GPnumero,GPDesFig,GPClose,GPstyle,GPsouris,
+	GPCharge,GPPoste,GPExeTex,GPtexFig,GPexeCom,GPMenu,Destext,Arbana,
+	Desexp,GPdialog,GPctExpr,Graphics,GPEdit,GPFenFig,GPPreDes,
+  GPraPour,GPexeclig,GPFenCom,GPfenRap,GPValFon,GPAnobj;
 
 	type PtrDouble = ^double;
 

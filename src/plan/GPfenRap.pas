@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 18-10-2002}
 unit GPfenRap;
+
+{$MODE Delphi}
+
 interface
 uses
-	Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-	StdCtrls,baseproc,baseType,GCconst,GPconst,arbana,destext,desexp,FenExpr,
-  GPatome,GPtype,GPanobj,GPselect;
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	StdCtrls,BaseProc,baseType,GCconst,GPconst,Arbana,Destext,Desexp,fenExpr,
+  GPatome,GPType,GPAnobj,GPselect;
   
 const NbItemMax=NbOCmax+5;{marge pour les sous-titres}  
 type
@@ -71,8 +74,8 @@ procedure fermeFenetreRappels;
 procedure focusFenetreRappels;
 
 implementation
-{$R *.DFM}
-uses GPfenFig;
+{$R *.lfm}
+uses GPFenFig;
 var fenRappels:TGPrappels;
 
 {-----------------------------------------------------------------}

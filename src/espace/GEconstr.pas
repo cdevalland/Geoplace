@@ -31,16 +31,19 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 01-01-2003}
-unit Geconstr;
+unit GEconstr;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,GCconst,Geconst,baseType,baseProc,GPbasCal,GEbascal,GeensCm,Genumero,
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,GeensCm,Genumero,
 	Getype,GEcovex0,GEtronc,GEcovex2,GEprecon,geLibre,GEfonction,GEmodele,GEmaillage;
 
 procedure ConstruitObjet(fig:PfigureGeospace;num:byte);
 procedure ConstruitObjetsLiesAuZoom(fig:PfigureGeospace);
 {-----------------------------------------------------------------}
 implementation
-uses GEcreobj,GEpredes,GEdesfig;
+uses GEcreobj,GEpreDes,GEDesFig;
 var pointsLieuNonLiesAlexterieur:boolean;
 
 procedure ConstruitPoint(fig:PfigureGeospace;num:byte);

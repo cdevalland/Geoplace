@@ -30,7 +30,11 @@ sécurité de leurs systèmes et ou de leurs données et, plus généralement,
 Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
-unit GPDeTest;{06-04-2004}
+unit GPDeTest;
+
+{$MODE Delphi}
+
+{06-04-2004}
 
 {le 6/1/00 : rajout de  polygones égaux}
 {pour rajouter une constante de choix, il faut intervenir:
@@ -58,8 +62,8 @@ PS le 22-05-2000 pour construitGraphe}
 
 Interface
 
-uses math,GPType,GPConstr,GPbascal,GPpremob,GPctrl,GPDesfig,baseProc,GpCreobj,
-		 GPctExpr,gcconst,gpconst,baseType,GPnumero,GPClose,GPAnim,GPExist,GPFonction;
+uses math,GPType,GPconstr,GPbasCal,GPpremob,GPctrl,GPDesFig,BaseProc,GpCreobj,
+		 GPctExpr,gcconst,gpconst,baseType,GPnumero,GPClose,GPAnim,GPExist,GPfonction;
 
 Type {PourStock=array[1..6,1..NA]of real;}
 		 TBooleen=array[1..doubleND] of boolean;{pour repérer les données hs dans les tests d'égalités}

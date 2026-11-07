@@ -1,0 +1,181 @@
+object FenetrePreferences: TFenetrePreferences
+  Left = 252
+  Height = 441
+  Top = 124
+  Width = 459
+  Caption = 'Préférences'
+  ClientHeight = 441
+  ClientWidth = 459
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  object BoiteFenetrePreferences: TPanel
+    Left = 0
+    Height = 377
+    Top = 0
+    Width = 433
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 377
+    ClientWidth = 433
+    Color = 13497598
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object LabelOptionsDeMenu: TLabel
+      Left = 33
+      Height = 16
+      Top = 8
+      Width = 115
+      Caption = 'Options des menus'
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'MS Sans Serif'
+      ParentFont = False
+    end
+    object LabelAutresChoix: TLabel
+      Left = 33
+      Height = 16
+      Top = 167
+      Width = 72
+      Caption = 'Autres choix'
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'MS Sans Serif'
+      ParentFont = False
+    end
+    object LabelInfoNouvelle: TLabel
+      Left = 17
+      Height = 16
+      Top = 308
+      Width = 177
+      Alignment = taCenter
+      Caption = 'Voir laide "Nouvelles figures"'
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'MS Sans Serif'
+      ParentFont = False
+    end
+    object CheckListOptionsMenu: TCheckListBox
+      Left = 25
+      Height = 126
+      Top = 33
+      Width = 259
+      Items.Strings = (
+        'Nouvelle figure du plan'
+        'Nouvelle figure de lespace'
+        'Ouvrir une figure du plan'
+        'Ouvrir une figure de lespace'
+        'Enregistrer'
+        'Enregistrer sous'
+        ' Imprimer'
+        'Configurer limprimante'
+        'Enregistrer une image'
+        'Fermer la figure active'
+        'Cascade'
+        'Mosaïque horizontale'
+        'Mosaïque verticale'
+        'Barre doutils'
+        'Aide pour le plan'
+        'AidePourLespace'
+        'A propos'
+        'Aide pour Geoplan-Geospace'
+        'Langue'
+        'Associer'
+        'Figures sur fond noir '
+        'Préférences'
+      )
+      ItemHeight = 23
+      TabOrder = 0
+      OnClickCheck = CheckListOptionsMenuClickCheck
+      Data = {
+        1600000000000000000000000000000000000000000000000000
+      }
+    end
+    object CheckListAutresChoix: TCheckListBox
+      Left = 17
+      Height = 104
+      Top = 192
+      Width = 418
+      Items.Strings = (
+        'Interdire la création des objets non valides'
+        'Ouvrir avec les figures sur fond noir'
+        'Ouvrir une seule figure à la fois'
+        'Ouvrir sans barre doutils'
+        'Ne pas afficher de message de sauvegarde'
+        'Ne pas proposer les fichiers récemment utilisés'
+        'Interdire douvrir plusieurs instances de Geoplan-Geospace'
+      )
+      ItemHeight = 23
+      TabOrder = 1
+      Data = {
+        0700000000000000000000
+      }
+    end
+    object CheckBoxDossierDeTravail: TCheckBox
+      Left = 25
+      Height = 17
+      Top = 333
+      Width = 185
+      Caption = 'Dossier de travail'
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'MS Sans Serif'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = CheckBoxDossierDeTravailClick
+    end
+    object EditDossierInitial: TEdit
+      Left = 17
+      Height = 21
+      Top = 358
+      Width = 326
+      Color = clInactiveCaption
+      Enabled = False
+      TabOrder = 3
+    end
+    object boutonParcourir: TButton
+      Left = 358
+      Height = 26
+      Top = 354
+      Width = 78
+      Caption = 'Parcourir'
+      Enabled = False
+      TabOrder = 4
+      OnClick = boutonParcourirClick
+    end
+  end
+  object MainMenu1: TMainMenu
+    Left = 333
+    Top = 25
+    object Fichier: TMenuItem
+      Caption = '&Fichier'
+      object MenuItemOuvrir: TMenuItem
+        Caption = 'Ouvrir'
+        OnClick = MenuItemOuvrirClick
+      end
+      object ItemEnregistrer: TMenuItem
+        Caption = 'Enregistrer'
+        OnClick = ItemEnregistrerClick
+      end
+      object ItemEnregistrerSous: TMenuItem
+        Caption = 'Enregistrer sous'
+        OnClick = ItemEnregistrerSousClick
+      end
+      object itemQuitter: TMenuItem
+        Caption = 'Quitter'
+        OnClick = itemQuitterClick
+      end
+    end
+    object itemAide: TMenuItem
+      Caption = 'Aide'
+      OnClick = itemAideClick
+    end
+  end
+end

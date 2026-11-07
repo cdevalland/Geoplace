@@ -1,0 +1,24 @@
+object FenetreMereDLL: TFenetreMereDLL
+  Left = 230
+  Height = 391
+  Top = 103
+  Width = 567
+  Caption = 'FenetreMereDLL'
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -14
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  object SaveHTML: TSaveDialog
+    Title = 'Sauvegarde dun document HTML'
+    DefaultExt = '.htm'
+    Filter = 'document HTML|*.htm'
+    Left = 167
+    Top = 75
+  end
+  object PrinterSetupDialog1: TPrinterSetupDialog
+    Left = 300
+    Top = 108
+  end
+end

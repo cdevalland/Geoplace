@@ -31,11 +31,14 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 09-01-2002}
-unit GPpreMob;
+unit GPpremob;
+
+{$MODE Delphi}
+
 interface
-uses GCconst,GPconst,baseType,baseProc,Messages,GPbasCal,FenExpr,GPnumero,GPtype,
-	GPconstr,GPdesFig,
-	GPctExpr,GPctrl,Windows,SysUtils;
+uses GCconst,GPconst,baseType,BaseProc,Messages,GPbasCal,fenExpr,GPnumero,GPType,
+	GPconstr,GPDesFig,
+	GPctExpr,GPctrl,LCLIntf, LCLType, LMessages,SysUtils;
 
 procedure reConstruitPartieMobile(fig:PfigureGeoplan);
 procedure ReCalculeMobilite(fig:PfigureGeoplan);

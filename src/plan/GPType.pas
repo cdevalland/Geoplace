@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 28-11-2002}
-unit GPtype;
+unit GPType;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,classes,messages,graphics,jpeg,GCConst,GPconst,baseType,baseproc,
-	GPatome,destext,GPbasCal,GPensCm,GPnumero,fenexpr;
+uses LCLIntf, LCLType, LMessages,math,classes,messages,graphics,GCConst,GPconst,baseType,BaseProc,
+	GPatome,Destext,GPbasCal,Gpenscm,GPnumero,fenExpr;
 
 
 type
@@ -672,7 +675,7 @@ var	TableDesFigures:array[1..64]of PfigureGeoplan;
 
 {-----------------------------------------------------------------}
 implementation
-uses GPfenFig;
+uses GPFenFig;
 {********  Méthodes de StructureDialogue  ***************}
 procedure StructureDialogue.ajLdlg(numeroInvite:word;longueurReponse:byte;codeSelection:word);
 begin inc(NbLignes);with Ldlg[nbLignes] do begin invite:=numeroInvite;

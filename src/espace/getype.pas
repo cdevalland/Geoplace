@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 04-10-2002}
 unit GEtype;
+
+{$MODE Delphi}
+
 interface
-uses Windows,messages,dialogs,Graphics,Jpeg,baseType,GPbasCal,GCconst,GEconst,
-	baseproc,GEensCm,GEnumero,GEbascal,gpgeimpor,GEatome;
+uses LCLIntf, LCLType, LMessages,messages,dialogs,Graphics,basetype,GPbasCal,gcconst,Geconst,
+	BaseProc,GEensCm,GEnumero,Gebascal,GPGEimpor,GEatome;
 
 type
 	PlisteLignes=^TlisteLignes;

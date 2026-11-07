@@ -1,0 +1,314 @@
+object FenDialog: TFenDialog
+  Left = 250
+  Height = 201
+  Top = 186
+  Width = 523
+  Anchors = [akLeft]
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsDialog
+  Caption = 'Dialogue'
+  ClientHeight = 201
+  ClientWidth = 523
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clNavy
+  Font.Height = -14
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnKeyDown = EditKeyDown
+  OnMouseDown = FormMouseDown
+  OnPaint = PeintBoiteDeDialogue
+  OnShow = FormShow
+  object BoutonOk: TButton
+    Tag = 15
+    Left = 342
+    Height = 26
+    Top = 150
+    Width = 78
+    Caption = 'Ok'
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 14
+    OnClick = Entree
+    OnKeyDown = EditKeyDown
+  end
+  object BoutonAnnuler: TButton
+    Tag = 14
+    Left = 233
+    Height = 26
+    Top = 150
+    Width = 78
+    Caption = 'Annuler'
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 13
+    OnClick = BoutonAnnulerClick
+    OnKeyDown = EditKeyDown
+  end
+  object Edit1: TEdit
+    Tag = 1
+    Left = 175
+    Height = 24
+    Top = 8
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 0
+    Text = 'Edit1'
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit2: TEdit
+    Tag = 2
+    Left = 175
+    Height = 24
+    Top = 33
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 1
+    Text = 'Edit2'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit3: TEdit
+    Tag = 3
+    Left = 175
+    Height = 24
+    Top = 58
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 2
+    Text = 'Edit3'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit4: TEdit
+    Tag = 4
+    Left = 175
+    Height = 24
+    Top = 83
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 3
+    Text = 'Edit4'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit5: TEdit
+    Tag = 5
+    Left = 175
+    Height = 24
+    Top = 108
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 4
+    Text = 'Edit5'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit6: TEdit
+    Tag = 6
+    Left = 300
+    Height = 24
+    Top = 8
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 5
+    Text = 'Edit6'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit7: TEdit
+    Tag = 7
+    Left = 300
+    Height = 24
+    Top = 33
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 6
+    Text = 'Edit7'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit8: TEdit
+    Tag = 8
+    Left = 300
+    Height = 24
+    Top = 58
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 7
+    Text = 'Edit8'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit9: TEdit
+    Tag = 9
+    Left = 300
+    Height = 24
+    Top = 83
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 8
+    Text = 'Edit9'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object Edit10: TEdit
+    Tag = 10
+    Left = 300
+    Height = 24
+    Top = 108
+    Width = 126
+    Font.Color = clBlack
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+    TabOrder = 9
+    Text = 'Edit10'
+    Visible = False
+    OnEnter = EditEnter
+    OnKeyDown = EditKeyDown
+  end
+  object BoutonAide: TButton
+    Tag = 13
+    Left = 133
+    Height = 26
+    Top = 150
+    Width = 78
+    Caption = 'Aide'
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 12
+    Visible = False
+    OnClick = BoutonAideClick
+    OnKeyDown = EditKeyDown
+  end
+  object ComboRepUA: TComboBox
+    Tag = 16
+    Left = 8
+    Height = 24
+    Top = 17
+    Width = 151
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ItemHeight = 16
+    ParentFont = False
+    Style = csDropDownList
+    TabOrder = 15
+    Visible = False
+    OnKeyDown = EditKeyDown
+  end
+  object ComboUL: TComboBox
+    Tag = 17
+    Left = 8
+    Height = 24
+    Top = 75
+    Width = 151
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ItemHeight = 16
+    ParentFont = False
+    Style = csDropDownList
+    TabOrder = 16
+    Visible = False
+    OnKeyDown = EditKeyDown
+  end
+  object BoutonExpression: TButton
+    Tag = 11
+    Left = 442
+    Height = 84
+    Top = 33
+    Width = 26
+    Caption = '&E'
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 10
+    Visible = False
+    OnClick = BoutonExpressionClick
+    OnKeyDown = EditKeyDown
+  end
+  object BoutonRappels: TButton
+    Tag = 12
+    Left = 483
+    Height = 84
+    Top = 33
+    Width = 26
+    Caption = '&R'
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 11
+    OnClick = BoutonRappelsClick
+    OnKeyDown = EditKeyDown
+  end
+  object BoutonAsterisque: TButton
+    Left = 25
+    Height = 26
+    Top = 150
+    Width = 78
+    Caption = '* *'
+    Font.Color = clNavy
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 17
+    Visible = False
+    OnMouseDown = BoutonAsterisqueMouseDown
+    OnMouseUp = BoutonAsterisqueMouseUp
+  end
+end

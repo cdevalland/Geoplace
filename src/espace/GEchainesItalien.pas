@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 16-11-2002 MLH}
 Unit GEchainesItalien;
+
+{$MODE Delphi}
+
 interface
-Uses GCconst,GEconst,GPGEimpor;
+Uses gcconst,Geconst,GPGEimpor;
 Function ChaineSelonNumeroItalien(NumeroPhrase:word):string;
 
 implementation

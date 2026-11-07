@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 15-09-2002}
 unit gectrl;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,GCconst,GEconst,baseType,baseProc,GPbasCal,GEbascal,
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,
 		 GEatome,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,
 		 GElibre,GEcovex0,GEtronc,GEcovex2,GEctExpr,GEmodele,GEfonction,GEmaillage;
 {constantes de code de contrôle pour les donnees partielles, ces constantes

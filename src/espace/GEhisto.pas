@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 04-10-2002}
-unit GEHisto;
+unit GEhisto;
+
+{$MODE Delphi}
+
 interface
-uses Windows,BaseProc,BaseType,GCconst,GEnumero,GEtype,GEpreDes,GEdesFig,GEanObj,GEmenu,
+uses LCLIntf, LCLType, LMessages,BaseProc,basetype,gcconst,GEnumero,GEtype,GEpreDes,GEDesFig,GEanobj,GEmenu,
 	GEatome,GEcovex2;
 
 procedure basculeHistorique(fig:PfigureGeospace);

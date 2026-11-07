@@ -31,9 +31,12 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 11-10-2001}
-unit gpdetrob;
+unit Gpdetrob;
+
+{$MODE Delphi}
+
 interface
-uses windows,BaseType,GCconst,GPconst,GPType,GPctExpr,GPConstr,GPctrl,GPDesfig;
+uses LCLIntf, LCLType, LMessages,BaseType,GCconst,GPconst,GPType,GPctExpr,GPconstr,GPctrl,GPDesFig;
 
 procedure detruitSelectionParProgramme(fig:PfigureGeoplan;sel:byteSet);
 function detruitSelection(fig:PfigureGeoplan;sel:byteSet):boolean;

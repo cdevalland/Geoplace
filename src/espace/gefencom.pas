@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 07-01-2003}
 unit GEFenCom;
+
+{$MODE Delphi}
+
 interface
 
-uses Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-	StdCtrls,baseType,BaseProc,GPGEImpor,GEatome,GEtype,GEConst, ExtCtrls;
+uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	StdCtrls,basetype,BaseProc,GPGEimpor,GEatome,GEtype,Geconst, ExtCtrls;
 
 type
 {Le type de fenêtre pour commentaire, avec écriture des expressions si entre \}
@@ -56,7 +59,7 @@ procedure focusFenCommentaire;
 
 implementation
 uses GEfenFig;
-{$R *.DFM}
+{$R *.lfm}
 var FenCommentaire:TGEFenCommentaire;
 
 procedure GEAfficheCommentaire(NumeroFig:smallint);stdcall;

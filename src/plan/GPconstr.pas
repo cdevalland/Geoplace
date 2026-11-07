@@ -30,10 +30,14 @@ sécurité de leurs systèmes et ou de leurs données et, plus généralement,
 Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
-unit GPconstr;  {06-04-2004}
+unit GPconstr;
+
+{$MODE Delphi}
+
+  {06-04-2004}
 interface
-uses windows,math,GCconst,GPconst,baseType,baseProc,
-	GPbasCal,GPensCm,GPnumero,GPtype,GPmodele,GPfonction;
+uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,baseType,BaseProc,
+	GPbasCal,Gpenscm,GPnumero,GPType,GPmodele,GPfonction;
 
 {pour être utilisé, un blocCalcul doit être initialisé avec
  PB (pile des bytes), PR (pile des réels), CpBinitial et CpBmax
@@ -71,7 +75,7 @@ Le booléen HS de l'objet est affecté par l'exécution de la fonction}
 {-----------------------------------------------------------------}
 implementation
 
-uses GPcreobj,GPdesfig;
+uses GPcreobj,GPDesFig;
 var pointsLieuNonLiesAlexterieur:boolean;
 
 {-----------------------------------------------------------------}

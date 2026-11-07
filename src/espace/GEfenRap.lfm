@@ -1,0 +1,56 @@
+object GErappels: TGErappels
+  Left = 226
+  Height = 284
+  Top = 131
+  Width = 465
+  BorderIcons = [biSystemMenu, biMaximize]
+  Caption = 'Rappels dune figure Géospace'
+  ClientHeight = 284
+  ClientWidth = 465
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnResize = FormResize
+  object LabelIndisponible: TLabel
+    Left = 0
+    Height = 16
+    Top = 0
+    Width = 446
+    Align = alTop
+    Alignment = taCenter
+    Caption = 'LabelIndisponible'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+  end
+  object LabelNonValide: TLabel
+    Left = 0
+    Height = 16
+    Top = 16
+    Width = 446
+    Align = alTop
+    Alignment = taCenter
+    Caption = 'LabelNonValide'
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'MS Sans Serif'
+    ParentFont = False
+  end
+  object ListBox1: TListBox
+    Left = 0
+    Height = 241
+    Top = 32
+    Width = 446
+    Align = alClient
+    ItemHeight = 14
+    Style = lbOwnerDrawVariable
+    TabOrder = 0
+    OnDrawItem = ListBox1DrawItem
+    OnMeasureItem = ListBox1MeasureItem
+  end
+end

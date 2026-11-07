@@ -32,12 +32,16 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 18-10-2002}
 unit GPfenMer;
+
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  GCconst,GPconst,baseType,baseProc,FenExpr,GPtype,GPdesFig,GPexeTex,GPtrimen,GPRaPour,GPstyle,
-  GPdialog,GPFenRap,GPFenCom,GPEdit,GPexecLig,GPtabVal,gpvalFon, ExtCtrls,GPEditCom;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls,
+  Forms, Dialogs, GCconst, GPconst, baseType, BaseProc, fenExpr, GPType,
+  GPDesFig, GPexeTex, GPtrimen, GPRaPour, GPstyle, GPdialog, GPfenRap, GPFenCom,
+  GPEdit, GPexeclig, GPtabVal, GPValFon, ExtCtrls, GPEditCom, PrintersDlgs;
 
 const NbTimerMax=100;
 
@@ -71,12 +75,12 @@ function largeurCombo(reponse:string):integer;export;
 procedure termineGPFenMer;export;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 {les messages de type wm_user+wm_fenetreDLL doivent contenir
  dans lParamHi le numéro de la figure concernée et dans LparamLo
 un code permettant de connaître l'action à exécuter en retour
 Les codes seront implantés dans GincH}
-uses GPfenfig;
+uses GPFenFig;
 
 procedure TFenetreMereDLL.DemarreTimer(numero,delaiTemps:longint);
 var i:byte;

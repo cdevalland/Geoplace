@@ -48,9 +48,12 @@ de la table des variables partagees et qui doit être initialisée
 avant les units qui l'utilisent, et qui donc ne doit pas utiliser des units
 qui l'utilisent, même indirectement}
 {$F+}
-Unit DesExp;
+Unit Desexp;
+
+{$MODE Delphi}
+
 Interface
- Uses Arbana,PartiesR,Windows,DesText,BaseType,baseProc,SysUtils;
+ Uses Arbana,Partiesr,LCLIntf, LCLType, LMessages,Destext,BaseType,BaseProc,SysUtils;
 
 procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);export;
 {procedure ExpForm(DC:HDC;m:string;ht,vt:real);export;}

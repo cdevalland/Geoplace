@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 26-03-2001}
 unit GEAnim;
+
+{$MODE Delphi}
+
 Interface
 
-uses Windows,SysUtils,GCconst,gEconst,baseProc,GEType,GEConstr,GEBascal,GPbascal,GEpremob,
-	GEdesfig,GEctrl,GECreobj,GEctExpr,baseType,GEnumero;
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,BaseProc,GEType,GEconstr,Gebascal,GPbasCal,GEpremob,
+	GEDesFig,GEctrl,GEcreobj,GEctExpr,basetype,GEnumero;
 
 {-------------------------------------}
 Const

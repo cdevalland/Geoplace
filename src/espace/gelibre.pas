@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 27-03-2001}
 unit GElibre;
+
+{$MODE Delphi}
+
 interface
-uses windows,baseType,baseProc,GPbascal,GEbascal,GCconst,GEconst,GEtype,
+uses LCLIntf, LCLType, LMessages,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
 	geEnsCm,GEnumero,GEcovex0;
 
 const

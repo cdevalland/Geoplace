@@ -31,11 +31,14 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version Delphi du 02-01-2003}
-unit GEinterf;
+unit GEinterF;
+
+{$MODE Delphi}
+
 interface
 
-uses Windows,SysUtils,GCconst,GEconst,baseType,baseProc,GEensCm,GENumero,GEtype,GPbasCal,
-	GEatome,GEconstr,GEcovex0,GEpreDes,GEdesFig,GECtExpr,GEctrl,GEcreObj,GEanObj,GEmodele;
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEensCm,GENumero,GEtype,GPbasCal,
+	GEatome,GEconstr,GEcovex0,GEpreDes,GEDesFig,GECtExpr,GEctrl,GEcreobj,GEanobj,GEmodele;
 
 {concerne le style}
 procedure ModifieStyleObjet(fig:PfigureGeospace;i:byte);export;

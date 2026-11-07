@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 21-06-2002}
-unit GPExeCom;
+unit GPexeCom;
+
+{$MODE Delphi}
+
 interface
-uses windows,gcconst,gpconst,baseType,BaseProc,GPatome,GPbasCal,GPnumero,GPtype,
-	GPconstr,GPpreDes,GPdesFig,GPctrl,GPpreMob,GPmenu,messages,GPTabVal;
+uses LCLIntf, LCLType, LMessages,gcconst,gpconst,baseType,BaseProc,GPatome,GPbasCal,GPnumero,GPType,
+	GPconstr,GPpreDes,GPDesFig,GPctrl,GPpremob,GPmenu,messages,GPTabVal;
 
 procedure executeCommande(fig:PfigureGeoplan;numero:byte);
 function executeCommandesFigure(fig:PfigureGeoplan;c:char):boolean; export;

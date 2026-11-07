@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 14-07-2002}
-unit GEpreMob;
+unit GEpremob;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,GCconst,GEconst,baseType,baseProc,GPbasCal,GPGEImpor,GEnumero,GEtype,
-	GEconstr,GEpredes,GEdesFig,GEctexpr,GEctrl,GEbascal,GeCovex0,GEcovex2,GEpreCon;
+uses LCLIntf, LCLType, LMessages,Messages,gcconst,Geconst,basetype,BaseProc,GPbasCal,GPGEimpor,GEnumero,GEtype,
+	GEconstr,GEpreDes,GEDesFig,GEctexpr,GEctrl,Gebascal,GEcovex0,GEcovex2,GEprecon;
 
 procedure recolleCollesSaufLibreActif(fig:PfigureGeospace;var ens:byteSet);  
 procedure reConstruitPartieMobile(fig:PfigureGeospace);

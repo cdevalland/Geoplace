@@ -33,11 +33,13 @@ termes.}
 {version du 31-12-2001}
 unit GPValFon;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  basetype,baseproc,gcconst,GPconst,GPatome,gptype,fenExpr, StdCtrls, Grids, gpfonction,
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  basetype,BaseProc,gcconst,GPconst,GPatome,GPType,fenExpr, StdCtrls, Grids, GPfonction,
   Menus, ExtCtrls, ImgList;
 
 const NbfrigoFoncMax=10;
@@ -124,8 +126,8 @@ function fenetreValFonActive:boolean;
 var fenetreValFonOuverte:boolean;
 
 implementation
-uses GPrapour,gpctrl,gpctexpr,gpcreobj,gpdesfig,gpfrigo,gpPremob,GPfenFig;
-{$R *.DFM}
+uses GPrapour,gpctrl,gpctexpr,gpcreobj,GPDesFig,gpfrigo,GPpremob,GPFenFig;
+{$R *.lfm}
 var FenetreValFon: TFenetreValFon;
     
 	{méthodes de TFenetreValFon}

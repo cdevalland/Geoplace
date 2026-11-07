@@ -33,11 +33,13 @@ termes.}
 {version du 07-01-2003}
 unit GEEditCom;
 
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCconst,GEconst,baseType,baseProc,
-  GEatome,gpgeimpor, ExtCtrls,GEtype, ComCtrls, Menus;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,gcconst,Geconst,basetype,BaseProc,
+  GEatome,GPGEimpor, ExtCtrls,GEtype, ComCtrls, Menus;
 
 Const NbBnOutil=11;
 type
@@ -116,7 +118,7 @@ procedure FermeFenetreEditeurCommentaire;
 procedure focusFenetreEditeurCommentaire;
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 const InterGd=5;InterPt=3;
 var fenEditCom:TfenEditCom;

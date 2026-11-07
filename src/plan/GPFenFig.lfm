@@ -1,0 +1,24 @@
+object GPFen: TGPFen
+  Left = 266
+  Top = 152
+  BorderStyle = bsNone
+  BorderWidth = 1
+  Caption = 'GPFen'
+  ClientHeight = 293
+  ClientWidth = 457
+  Color = clWhite
+  Font.Charset = ANSI_CHARSET
+  Font.Color = clSilver
+  Font.Height = -11
+  Font.Name = 'Times New Roman'
+  Font.Style = []
+  OnDblClick = FormDblClick
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnKeyUp = FormKeyUp
+  OnMouseDown = FormMouseDown
+  OnMouseMove = FormMouseMove
+  OnMouseUp = FormMouseUp
+  OnPaint = FormPaint
+  PixelsPerInch = 96
+end

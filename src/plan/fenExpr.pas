@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 05-01-2003}
 unit fenExpr;
+
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics,clipbrd,jpeg, Controls, Forms, Dialogs,
-  StdCtrls,baseType,baseproc,arbana,desexp,destext,gcconst,printers;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
+  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers;
 
 
 type
@@ -88,7 +91,7 @@ par GP0 ou GE0 de 2003 ou ultérieurs n'ayant pas la connaissance de versionComp
   
 implementation
 
-{$R *.DFM}
+{$R *.lfm}
 var FenetreExpression: TFenetreExpression;
 {-----------------------------------------------------------------}
 procedure setVersionComprise(numero:integer);

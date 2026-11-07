@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 05-01-2003}
 unit GPpreDes;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,classes,graphics,SysUtils,Messages,GCconst,GPconst,baseType,baseProc,
-	arbana,desexp,desText,GPbasCal,GPensCm,GPnumero,GPtype,GPconstr,fenexpr,GPanobj;
+uses LCLIntf, LCLType, LMessages,math,classes,graphics,SysUtils,Messages,GCconst,GPconst,baseType,BaseProc,
+	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,fenExpr,GPAnobj;
 
 const typ_point=1;
 			typ_ligne=2;

@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 18-11-2001}
 unit GEcovex2;
+
+{$MODE Delphi}
+
 interface
-uses windows,math,baseType,baseProc,GPbascal,GEbascal,GCconst,GEconst,GEtype,
-	geEnsCm,GEnumero,gecovex0,geTronc;
+uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
+	geEnsCm,GEnumero,GEcovex0,geTronc;
 
 procedure DisposeBlocConvexe(var P:pointer);
 procedure NewBlocConvexe(var P:pointer);

@@ -1,0 +1,13 @@
+object FenetreMereDLL: TFenetreMereDLL
+  Left = 230
+  Height = 391
+  Top = 103
+  Width = 567
+  Caption = 'FenetreMereDLL'
+  Color = clBtnFace
+  DesignTimePPI = 100
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  LCLVersion = '4.8.0.0'
+end

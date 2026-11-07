@@ -31,10 +31,13 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 21-06-2002}
-unit GEExeCom;
+unit GEexeCom;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,Messages,GCconst,gEconst,baseType,GPbasCal,GEatome,GEnumero,GEtype,GEprecon,GEconstr,
-	GEpredes,GEdesFig,GEctrl,GEmenu,geLibre,geEnsCm,gecovex0,GEcovex2,BaseProc,GEpreMob,
+uses LCLIntf, LCLType, LMessages,math,Messages,gcconst,Geconst,basetype,GPbasCal,GEatome,GEnumero,GEtype,GEprecon,GEconstr,
+	GEpreDes,GEDesFig,GEctrl,GEmenu,geLibre,geEnsCm,GEcovex0,GEcovex2,BaseProc,GEpremob,
   GEtabval;
 
 procedure executeCommande(fig:PfigureGeospace;numero:byte);

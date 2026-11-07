@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 16-01-2003}
 unit GPatome;
+
+{$MODE Delphi}
+
 interface
-uses Windows,messages,SysUtils,Dialogs,Forms,GCconst,GPconst,BaseType,BaseProc,FenExpr,
+uses LCLIntf, LCLType, LMessages,messages,SysUtils,Dialogs,Forms,GCconst,GPconst,BaseType,BaseProc,fenExpr,
 	GPchainesFrancais,GPChainesAnglais,GPchainesAllemand,GPchainesEspagnol,GPchainesItalien,
-  destext,desexp,arbana,graphics,clipbrd;
+  Destext,Desexp,Arbana,graphics,clipbrd;
 
 type
 	PphraseEclatee=^TphraseEclatee;

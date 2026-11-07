@@ -32,6 +32,9 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {$F+} {PS le 06-04-2004}
 Unit Arbana;
+
+{$MODE Delphi}
+
 {à faire: EXPRESSIONS AVEC DES SYMBOLES DE FONCTION SANS LISTE DE VAR}
 {3 avril 99:plus de variables globales}
 {SH 3 juin 99: version compatible Delphi..
@@ -43,7 +46,7 @@ Unit Arbana;
 PS le 8-05-2002 ajout d'une copie de Pchar dans encombrementTexteG}
 
 Interface
-Uses Windows,BaseType,Baseproc,DesText,SysUtils;
+Uses LCLIntf, LCLType, LMessages,BaseType,BaseProc,Destext,SysUtils;
 
 const
 Code_SupEgal=#242;Code_InfEgal=#243;Code_et=#244;Code_ou=#245;Code_non=#246;Code_NonEgal=#247;
@@ -112,7 +115,7 @@ Function ListeDesVariables(E:Pchar):LongInt;stdcall;
 
 implementation
 
-uses partiesR;{PS}
+uses Partiesr;{PS}
 
 Procedure RetireLineFeedEtc(var E:string);
 {retire les #10 et remplace ¶ par #13}

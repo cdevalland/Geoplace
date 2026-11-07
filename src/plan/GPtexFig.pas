@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 11-10-2002}
 unit GPtexFig;
+
+{$MODE Delphi}
+
 interface
-uses Windows,dialogs,SysUtils,Controls,Forms,GCconst,GPconst,BaseProc,BaseType,gpAtome,
-	gpctexpr,gpnumero,GPtype,GPanObj,GPdesFig,GPctrl,GPmenu,GPmodele,FenExpr;
+uses LCLIntf, LCLType, LMessages,dialogs,SysUtils,Controls,Forms,GCconst,GPconst,BaseProc,BaseType,gpAtome,
+	gpctexpr,GPnumero,GPType,GPAnobj,GPDesFig,GPctrl,GPmenu,GPmodele,fenExpr;
 
 type PlisteLignes=^TlisteLignes;
 		 TlisteLignes=record {pour les options interdites}
@@ -58,7 +61,7 @@ function ligneValeurLibre(fig:PfigureGeoplan;num:byte):string;
 function ligneDessin(fig:PfigureGeoplan;num:byte):string;
 
 implementation
-uses gpfonction;
+uses GPfonction;
 
 const decalage=3;{pour décaler certaines lignes pour améliorer la lisibilité}
 

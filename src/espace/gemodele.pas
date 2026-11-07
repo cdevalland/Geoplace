@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 14-09-2002}
 unit GEmodele;
+
+{$MODE Delphi}
+
 interface
-uses windows,SysUtils,Messages,baseType,baseProc,GPbasCal,GCconst,GEconst,GEensCm,
+uses LCLIntf, LCLType, LMessages,SysUtils,Messages,basetype,BaseProc,GPbasCal,gcconst,Geconst,GEensCm,
 	GEnumero,GEtype,GEatome;
 
 const
@@ -113,7 +116,7 @@ function creePrototypeDapresDialogue(fig:PfigureGeospace):boolean;
 {-----------------------------------------------------------------}
 implementation
 
-uses GEconstr,GEctExpr,GEctrl,GEclose,GEfrigo,GEexeTex,GEcreobj,GEdesfig,GEanObj,GEtexFig
+uses GEconstr,GEctExpr,GEctrl,GEclose,GEfrigo,GEexeTex,GEcreobj,GEDesFig,GEanobj,GEtexFig
 	,GEmenu;
 
 

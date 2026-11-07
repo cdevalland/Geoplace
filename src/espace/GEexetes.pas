@@ -33,9 +33,12 @@ termes.}
 {version delphi du 25/01/2001}
 {PS: rajouté motCylindre,motPolyedreConvexe,motTroncDeCone}
 unit GEexetes;
+
+{$MODE Delphi}
+
 interface
-uses Windows,Messages,SysUtils,BaseProc,BaseType,GEensCm,GEnumero,
-	gEAtome,GEtype,GEctrl,GCconst,GEconst,GEctExpr,GeDetrob,GECreobj;
+uses LCLIntf, LCLType, LMessages,Messages,SysUtils,BaseProc,basetype,GEensCm,GEnumero,
+	gEAtome,GEtype,GEctrl,gcconst,Geconst,GEctExpr,GeDetrob,GEcreobj;
  {les numéros de phrases sont dans GEincH et les phrases dans GERappel.RC}
 const
 	tst_reussi=0;

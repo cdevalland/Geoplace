@@ -33,11 +33,13 @@ termes.}
 {version du 08-01-2003}
 unit GEdialog;
 
+{$MODE Delphi}
+
 interface
 
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Printers,
-  StdCtrls,ExtCtrls,GeConst,GCconst,baseType,GEatome,GEtype,GEenscm,GERaPour,GEstyle;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Printers,
+  StdCtrls,ExtCtrls,Geconst,gcconst,basetype,GEatome,GEtype,GEenscm,GERaPour,GEstyle;
 
 Const NbBnOutil=9;
 type
@@ -145,9 +147,9 @@ var fenetreDialogueOuverte:boolean;
 
 implementation
 
-uses baseProc,GPGEImpor,GEexecom,GEinterF,GEcreObj,GEdesfig,GEexecLig,GEEdit,GEmenu
+uses BaseProc,GPGEimpor,GEexeCom,GEinterF,GEcreobj,GEDesFig,GEExecLig,GEEdit,GEmenu
 	,GEfenFig;
-{$R *.DFM}
+{$R *.lfm}
 
 const hMin=25;lMin=8;{hauteur et largeur minimum pour les TEdit}
   hMinCombo=24;lMinCombo=7.5;{hauteur et largeur minimum pour les TComboBox}

@@ -31,7 +31,10 @@ Le fait que vous puissiez accéder à cet en-tête signifie que vous avez
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 06-04-2004}
-unit GPensCm;
+unit Gpenscm;
+
+{$MODE Delphi}
+
 interface
 uses GCConst,GPconst;
 const

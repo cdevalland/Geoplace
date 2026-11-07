@@ -33,11 +33,13 @@ termes.}
 {version du 16-01-2003}
 unit fenEditTM;
 
+{$MODE Delphi}
+
 interface
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCconst,GPconst,baseType,baseProc,
-  GPatome,Arbana,destext,desexp,Menus, ExtCtrls,fenExpr;
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCconst,GPconst,baseType,BaseProc,
+  GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr;
 
 Const NbBnOutil=11;
 type
@@ -105,7 +107,7 @@ function TermineEditeurTexteMathematique:Longint;stdcall;
 
 
 implementation
-{$R *.DFM}
+{$R *.lfm}
 
 const InterGd=5;InterPt=3;
 var fenEditTexMath:TfenEditTexMath;

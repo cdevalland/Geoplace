@@ -32,8 +32,11 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 15-09-2002}
 unit GEcovex0;
+
+{$MODE Delphi}
+
 interface
-uses windows,baseType,baseProc,GPbascal,GEbascal,GCconst,GEconst,GEtype,
+uses LCLIntf, LCLType, LMessages,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
 	geEnsCm,GEnumero;
 
 const

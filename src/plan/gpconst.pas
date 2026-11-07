@@ -32,6 +32,9 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 23-10-2002 MLH}
 unit GPconst;
+
+{$MODE Delphi}
+
 interface
 uses GCconst;
 const

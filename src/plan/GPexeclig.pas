@@ -32,11 +32,14 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version du 28-11-2002}
 unit GPexeclig;
+
+{$MODE Delphi}
+
 interface
 
 uses
-	Windows, Messages, SysUtils, Dialogs,Graphics,
-	 GCconst,GPconst,BaseType,GPType,GPExeTex,baseproc, Menus,GPfenRap,
+	LCLIntf, LCLType, LMessages, Messages, SysUtils, Dialogs,Graphics,
+	 GCconst,GPconst,BaseType,GPType,GPExeTex,BaseProc, Menus,GPfenRap,
 	GPconstr,GPcharge,fenExpr,GPDesFig,GPEdit,GPPoste,gpmenu,gpatome,GPctexpr;
 
 const
@@ -63,7 +66,7 @@ procedure GPInputBoxExecuteLigne(NumeroFig:SmallInt);
 
 implementation
 
-uses GPBase,GPFenFig,GPfenmer,teCanvas;
+uses GPBase,GPFenFig,GPfenMer{,teCanvas};
 procedure GPExecuterTexte(NumeroFig:SmallInt;Texte:PChar);stdcall;
 var numFig:integer;ligneErreur:integer;reussi:boolean;copie:Pchar;
 begin numFig:=numeroFig;copie:=strnew(texte);

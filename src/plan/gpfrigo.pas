@@ -32,9 +32,12 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 28-11-2002}
 unit GPfrigo;
+
+{$MODE Delphi}
+
 interface
-uses windows,SysUtils,GCconst,GPconst,baseType,baseProc,GPnumero,GPtype,GPconstr,
-	GPdesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenexpr;
+uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,GPnumero,GPType,GPconstr,
+	GPDesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenExpr;
 
 procedure reInitFigure(fig:PfigureGeoplan);
 procedure initFigureSansBlocDessin(fig:PfigureGeoplan);{pour une figure de prototype}

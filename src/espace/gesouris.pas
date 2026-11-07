@@ -32,10 +32,13 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 {version delphi du 02-01-2003}
 unit GEsouris;
+
+{$MODE Delphi}
+
 interface
-uses Windows,math,Messages,SysUtils,GCconst,gEconst,baseProc,GEatome,GPbasCal,GEnumero,
-	GEtype,basetype,GEprecon,GEconstr,GEdesFig,GEpreMob,GEobjcli,GEctrl,
-	GEbasCal,GEpreDes,GEcovex0,GECreobj,GEAnobj,geLibre,GPGEImpor;
+uses LCLIntf, LCLType, LMessages,math,Messages,SysUtils,gcconst,Geconst,BaseProc,GEatome,GPbasCal,GEnumero,
+	GEtype,basetype,GEprecon,GEconstr,GEDesFig,GEpremob,GEobjCli,GEctrl,
+	Gebascal,GEpreDes,GEcovex0,GEcreobj,GEanobj,geLibre,GPGEimpor;
 
 procedure boutonDroitAppuye(fig:PfigureGeospace;var msg:Tmessage);
 procedure disposeBlocSouris(fig:PfigureGeospace);
@@ -52,7 +55,7 @@ var AltAppuye,MAJappuye,CTRLappuye:boolean;
 
 implementation
 
-uses geStyle,gerapour,gedialog,geFenCom;
+uses GEstyle,GERaPour,gedialog,geFenCom;
 {procédures concernant le blocSouris}
 
 procedure disposeBlocSouris(fig:PfigureGeospace);

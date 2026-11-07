@@ -30,7 +30,11 @@ sécurité de leurs systèmes et ou de leurs données et, plus généralement,
 Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
 pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
-unit GEDeTest;{24/10/2001}
+unit GEDeTest;
+
+{$MODE Delphi}
+
+{24/10/2001}
 {10/7/2000 : modification de la procédure deux polygones inclus pour
 la désymétriser}
 {A adapter :pour rajouter une constante de choix, il faut intervenir:
@@ -62,9 +66,9 @@ la désymétriser}
 
 Interface
 
-uses math,SysUtils,GEType,GEConstr,GPbascal,GEBascal,GEpremob,GEctrl,GEDesfig,baseProc,GECreobj,
-		 GEctExpr,gEconst,baseType,GEnumero,GEClose,GEAnim{,GPExist},
-     GECovex0,GEcovex2,GETronc,GeFonction,GEprecon;
+uses math,SysUtils,GEType,GEconstr,GPbasCal,Gebascal,GEpremob,GEctrl,GEDesFig,BaseProc,GEcreobj,
+		 GEctExpr,Geconst,basetype,GEnumero,GEClose,GEAnim{,GPExist},
+     GEcovex0,GEcovex2,GETronc,GeFonction,GEprecon;
 
 const NombreDePointsDeFonction=500;
 			EstUnNombre=255;{pour distinguer les données numériques expressions des autres}
