@@ -40,7 +40,7 @@ uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics,
   StdCtrls,basetype,BaseProc,gcconst,GEatome,GEtype,GEfrigo,Geconst, ComCtrls,GPGEimpor;
 
 type
-  TBoiteFiltreMenu = class(TForm)
+  TGEBoiteFiltreMenu = class(TForm)
     boiteListeAutorises: TListBox;
     BoiteListeInterdits: TListBox;
     BoutonOk: TButton;
@@ -91,12 +91,12 @@ implementation
 
 uses GEBase,GEmenu,GERaPour,GEfenFig;
 
-var BoiteFiltreMenu: TBoiteFiltreMenu;
+var BoiteFiltreMenu: TGEBoiteFiltreMenu;
   	
 
 {$R *.lfm}
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.metListesAjour;
+procedure TGEBoiteFiltreMenu.metListesAjour;
 var i:word;pasTousInterdits,pasTousAutorises:boolean;ch:shortString;
 begin
 boiteListeAutorises.Clear;boiteListeInterdits.Clear;
@@ -118,7 +118,7 @@ for i:=1 to NbCmTous do begin ch:=listeChaines[i];
 show;
 end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.prepareOuverture;
+procedure TGEBoiteFiltreMenu.prepareOuverture;
 var i:word;rectMax:Trect;//ListeP:array[0..20000]of char;Ligne:array[0..255]of char;
 begin
   Caption:=TableDesFigures[numeroFigureBoiteFiltreMenu]^.nomFigure
@@ -182,13 +182,13 @@ boiteListeInterdits.height:=boiteListeAutorises.Height;
 annulationDemandee:=true;
 end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoutonAnnulerClick(Sender: TObject);
+procedure TGEBoiteFiltreMenu.BoutonAnnulerClick(Sender: TObject);
 begin annulationDemandee:=true;prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoutonOkClick(Sender: TObject);
+procedure TGEBoiteFiltreMenu.BoutonOkClick(Sender: TObject);
 begin annulationDemandee:=false;prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoutonInterditClick(Sender: TObject);
+procedure TGEBoiteFiltreMenu.BoutonInterditClick(Sender: TObject);
 var i:word;
 begin with boiteListeAutorises do begin ensTotal:=[];
 for i:=0 to Items.count-1 do if selected[i] then begin
@@ -201,7 +201,7 @@ if ensTotal<>[] then begin
   end;
 end;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoutonPermisClick(Sender: TObject);
+procedure TGEBoiteFiltreMenu.BoutonPermisClick(Sender: TObject);
 var i:word;
 begin with boiteListeInterdits do begin ensTotal:=[];
 for i:=0 to Items.count-1 do if selected[i] then begin
@@ -214,14 +214,14 @@ if ensTotal<>[] then begin
   end;
 end;end;
 {-----------------------------------------------------------------}
- procedure TBoiteFiltreMenu.KeyDown(Sender: TObject; var Key: Word;
+ procedure TGEBoiteFiltreMenu.KeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin case key of
   vk_escape,vk_F4:begin annulationDemandee:=true;prepareFermeture;end;
   end;
 end;
 {-----------------------------------------------------------------}
-procedure TboiteFiltreMenu.prepareFermeture;
+procedure TGEBoiteFiltreMenu.prepareFermeture;
 begin with tableDesFigures[numeroFigureBoiteFiltreMenu]^ do begin
 if not annulationDemandee then begin
       GEdetruitMenufigure(numeroFigureBoiteFiltreMenu);
@@ -240,7 +240,7 @@ boiteFiltreMenu.free;boiteFiltreMenu:=nil;end;
 procedure afficheBoiteFiltreMenu(numeroFigure:word);
 begin with GPtableDesVariablesPartagees^,tableDesFigures[numeroFigure]^ do begin
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFigure) then exit;
-boiteFiltreMenu:=TboiteFiltreMenu.create(application);
+boiteFiltreMenu:=TGEBoiteFiltreMenu.create(application);
 with BoiteFiltreMenu do begin left:=0;top:=0;
 numeroFigureBoiteFiltreMenu:=numeroFigure;
 prepareOuverture;
@@ -253,30 +253,30 @@ begin if boiteFiltreMenu<>nil  then begin
 	if not BoiteFiltreMenu.visible then BoiteFiltreMenu.show;
   BoiteFiltreMenu.setFocus;end;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.FormCloseQuery(Sender: TObject;
+procedure TGEBoiteFiltreMenu.FormCloseQuery(Sender: TObject;
   var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin
 canClose:=fermetureParFenetreMere;
 if not fermetureParFenetreMere then begin annulationDemandee:=true;prepareFermeture;end;
 end;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.boiteListeAutorisesDragOver(Sender,
+procedure TGEBoiteFiltreMenu.boiteListeAutorisesDragOver(Sender,
   Source: TObject; X, Y: Integer; State: TDragState; var Accept: Boolean);
 begin Accept:=source=boiteListeInterdits;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoiteListeInterditsDragOver(Sender,
+procedure TGEBoiteFiltreMenu.BoiteListeInterditsDragOver(Sender,
   Source: TObject; X, Y: Integer; State: TDragState; var Accept: Boolean);
 begin Accept:=source=boiteListeAutorises;end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.boiteListeAutorisesDragDrop(Sender,
+procedure TGEBoiteFiltreMenu.boiteListeAutorisesDragDrop(Sender,
   Source: TObject; X, Y: Integer);
 begin boutonPermisClick(sender);end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoiteListeInterditsDragDrop(Sender,
+procedure TGEBoiteFiltreMenu.BoiteListeInterditsDragDrop(Sender,
   Source: TObject; X, Y: Integer);
 begin boutonInterditClick(sender);end;
 {-----------------------------------------------------------------}
-procedure TBoiteFiltreMenu.BoutonAideClick(Sender: TObject);
+procedure TGEBoiteFiltreMenu.BoutonAideClick(Sender: TObject);
 begin AppelAideGE32(handle,HELP_CONTEXT,cm_modifierMenus);end;
 {-----------------------------------------------------------------}
 

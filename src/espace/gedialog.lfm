@@ -1,4 +1,4 @@
-object FenDialog: TFenDialog
+object FenDialog: TGEFenDialog
   Left = 245
   Height = 201
   Top = 242

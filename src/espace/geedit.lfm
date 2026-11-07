@@ -1,4 +1,4 @@
-object FenetreEditeur: TFenetreEditeur
+object FenetreEditeur: TGEFenetreEditeur
   Left = 207
   Height = 311
   Top = 178

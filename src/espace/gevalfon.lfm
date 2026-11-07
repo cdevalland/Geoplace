@@ -1,4 +1,4 @@
-object FenetreValFon: TFenetreValFon
+object FenetreValFon: TGEFenetreValFon
   Left = 309
   Height = 375
   Top = 161

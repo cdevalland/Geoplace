@@ -183,8 +183,16 @@ const
   FILE_ATTRIBUTE_READONLY = faReadOnly;
 function GetFileAttributes(lpFileName: PChar): LongWord;
 function GetLastError: LongWord;
+procedure SetLastError(dwErrCode: LongWord);
 function SetCurrentDirectory(lpPathName: PChar): Boolean;
 function GetTempPath(nBufferLength: LongWord; lpBuffer: PChar): LongWord;
+
+{ ---------- Instance unique [SOUCHE : à refaire avec UniqueInstance ou un verrou] ---------- }
+const
+  NO_ERROR = 0;
+  ERROR_ALREADY_EXISTS = 183;
+{ Ne détecte jamais une autre instance : chaque lancement ouvre une nouvelle fenêtre. }
+function CreateMutex(lpMutexAttributes: Pointer; bInitialOwner: Boolean; lpName: PChar): THandle;
 
 { ---------- Registre [SOUCHE : préférences à mettre dans un fichier] ---------- }
 type
@@ -828,9 +836,23 @@ begin
     Result := a;
 end;
 
+var
+  DerniereErreur: LongWord = 0;
+
 function GetLastError: LongWord;
 begin
-  Result := GetLastOSError;
+  Result := DerniereErreur;
+end;
+
+procedure SetLastError(dwErrCode: LongWord);
+begin
+  DerniereErreur := dwErrCode;
+end;
+
+function CreateMutex(lpMutexAttributes: Pointer; bInitialOwner: Boolean; lpName: PChar): THandle;
+begin
+  DerniereErreur := NO_ERROR;
+  Result := 1;
 end;
 
 function SetCurrentDirectory(lpPathName: PChar): Boolean;

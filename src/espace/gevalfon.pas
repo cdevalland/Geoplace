@@ -44,7 +44,7 @@ uses
 const NbfrigoFoncMax=10;
 
 type
-  TFenetreValFon = class(TForm)
+  TGEFenetreValFon = class(TForm)
     boutonAvecInterpolation: TCheckBox;
     InviteNomDeLaFonction: TLabel;
     EditNomDeLaFonction: TEdit;
@@ -126,10 +126,10 @@ var fenetreValFonOuverte:boolean;
 implementation
 uses GERaPour,gEctrl,gEctexpr,GEcreobj,GEDesFig,gEfrigo,GEpremob,GEfenFig;
 {$R *.lfm}
-var FenetreValFon: TFenetreValFon;
+var FenetreValFon: TGEFenetreValFon;
     
 	{méthodes de TFenetreValFon}
-procedure TfenetreValFon.actualiseTableau;
+procedure TGEFenetreValFon.actualiseTableau;
 var i:integer;
 begin with tableauDesValeurs,objetFonc do begin
 if nombreDeValeursDefinies<9 then rowCount:=9 else rowCount:=nombreDeValeursDefinies+1;
@@ -141,7 +141,7 @@ if nombreDeValeursDefinies<9 then for i:=nombreDEValeursDefinies+1 to rowCount+1
   cells[0,i]:='';cells[1,i]:='';end;
 end;end;
 {-----------------------------------------------------------------}
-function TfenetreValFon.ajouteCouple:boolean;
+function TGEFenetreValFon.ajouteCouple:boolean;
 var po:byte;
 begin retireBlancsEnBouts(couple);
 remplace(couple,',','.');result:=false;
@@ -151,7 +151,7 @@ valx:=valeurControlee(chx,correct);if not correct then exit;
 valy:=valeurControlee(chy,correct);if not correct then exit;
 result:=objetFonc.ajouteValeur(valx,valy);end;
 {-----------------------------------------------------------------}
-procedure TfenetreValFon.ajouteContenuEdit;
+procedure TGEFenetreValFon.ajouteContenuEdit;
 var po:byte;
 begin couple:=editAnteIm.text;retireBlancsEnBouts(couple);if couple='' then exit;
 po:=pos(' ',couple);
@@ -170,7 +170,7 @@ editAnteIm.text:=chx;editAnteIm.SelStart:=length(chx);
 precedentEnregistre:=true;valeurPrecedent:=valx;
 end;
 {-----------------------------------------------------------------}
-procedure TfenetreValFon.enregistreFrigoT;
+procedure TGEFenetreValFon.enregistreFrigoT;
 var i:integer;
 begin if niveauDefaire=NbFrigoFoncMax then begin {on décale les frigos en perdant le plus vieux}
 	for i:=1 to NbFrigoFoncMax-1 do Tfrigo[i]:=Tfrigo[i+1];dec(NiveauDefaire);end;
@@ -181,7 +181,7 @@ niveauRefaire:=0;
 Tfrigo[niveauDefaire]:=frigoT;  
 end;
 {-----------------------------------------------------------------}
-procedure TfenetreValFon.supprimeLignes;
+procedure TGEFenetreValFon.supprimeLignes;
 var i:integer;
 begin with tableauDesValeurs,objetFonc do begin
 if nombreDeValeursDefinies=0 then exit;numMin:=selection.top;numMax:=selection.bottom;
@@ -200,7 +200,7 @@ dec(nombreDeValeursDefinies,numMax-numMin+1);
 actualiseTableau;
 end;end;
 {-----------------------------------------------------------------}
-procedure TfenetreValFon.prepareFenetre;
+procedure TGEFenetreValFon.prepareFenetre;
 var i:integer;
 begin with TableDesFigures[numeroFigureClient]^,GPtableDesVariablesPartagees^ do begin
 CommandeEnCours:=cm_fonctionDefinieParValeurs;
@@ -247,7 +247,7 @@ show;
 if numOC=0 then editNomDelaFonction.setFocus else editAnteIm.setFocus;
 end;end;
 {-----------------------------------------------------------------}
-procedure TfenetreValFon.prepareFermeture;
+procedure TGEFenetreValFon.prepareFermeture;
 begin with tableDesFigures[numeroFigureClient]^, GPtableDesVariablesPartagees^ do begin
 commandePrecedente:=commandeEnCours;
 demandeFermetureFenetreAnnexe(handle);end;end;
@@ -256,7 +256,7 @@ procedure AfficheFenetreValFon(numeroFigure:word);
 begin if TableDesFigures[numeroFigure]=nil then exit;
 with TableDesFigures[numeroFigure]^, GPtableDesVariablesPartagees^ do begin
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFigure) then exit;
-FenetreValFon:=TFenetreValFon.Create(application);
+FenetreValFon:=TGEFenetreValFon.Create(application);
 fenetreValFon.numeroFigureClient:=numeroFigure;
 fenetreValFonOuverte:=true;
 fenetreValFon.prepareFenetre;
@@ -274,7 +274,7 @@ procedure focusFenetreValFon;
 begin if fenetreValFon<>nil  then begin
 	fenetreValFon.show;fenetreValFon.setFocus;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.FormCloseQuery(Sender: TObject;
+procedure TGEFenetreValFon.FormCloseQuery(Sender: TObject;
   var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin
 canClose:=fermetureParFenetreMere;
@@ -282,10 +282,10 @@ if not fermetureParFenetreMere then begin annulationDemandee:=true;prepareFermet
 	end;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.boutonAnnulerClick(Sender: TObject);
+procedure TGEFenetreValFon.boutonAnnulerClick(Sender: TObject);
 begin annulationDemandee:=true;prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.BoutonOkClick(Sender: TObject);
+procedure TGEFenetreValFon.BoutonOkClick(Sender: TObject);
 var codeErreur:word;i:integer;
 begin with TableDesFigures[numeroFigureClient]^ do begin codeErreur:=0;
 nomObj:=editNomDeLafonction.text;retireBlancsEnBouts(nomObj);
@@ -326,10 +326,10 @@ if import and (blocImportFig=nil) then newBlocImport(TableDesFigures[numeroFigur
 annulationDemandee:=false;prepareFermeture;
 exportePosition(TableDesFigures[numeroFigureClient]);end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.boutonAjouterClick(Sender: TObject);
+procedure TGEFenetreValFon.boutonAjouterClick(Sender: TObject);
 begin ajouteContenuEdit;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.EditAnteImKeyDown(Sender: TObject; var Key: Word;
+procedure TGEFenetreValFon.EditAnteImKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin case key of
 	vk_escape,vk_F4:begin annulationDemandee:=true;prepareFermeture;exit;end;
@@ -339,10 +339,10 @@ begin case key of
 	end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.BoutonAideClick(Sender: TObject);
+procedure TGEFenetreValFon.BoutonAideClick(Sender: TObject);
 begin AppelAideGE32(handle,HELP_CONTEXT,cm_fonctionDefinieParValeurs);end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.EditNomDeLaFonctionKeyDown(Sender: TObject;
+procedure TGEFenetreValFon.EditNomDeLaFonctionKeyDown(Sender: TObject;
   var Key: Word; Shift: TShiftState);
 begin case key of
 	vk_escape,vk_F4:begin annulationDemandee:=true;prepareFermeture;exit;end;
@@ -351,10 +351,10 @@ begin case key of
 	end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.SupprimerClick(Sender: TObject);
+procedure TGEFenetreValFon.SupprimerClick(Sender: TObject);
 begin supprimeLignes;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.TableauDesValeursKeyDown(Sender: TObject;
+procedure TGEFenetreValFon.TableauDesValeursKeyDown(Sender: TObject;
   var Key: Word; Shift: TShiftState);
 begin case key of
 	vk_escape,vk_F4:begin annulationDemandee:=true;prepareFermeture;exit;end;
@@ -363,18 +363,18 @@ begin case key of
 	end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.SelectionnerToutClick(Sender: TObject);
+procedure TGEFenetreValFon.SelectionnerToutClick(Sender: TObject);
 begin with objetFonc do begin if nombreDeValeursDefinies=0 then exit;
 maSelection.top:=1;maSelection.bottom:=nombreDeValeursDefinies;
 tableauDesValeurs.selection:=maSelection;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.CopierClick(Sender: TObject);
+procedure TGEFenetreValFon.CopierClick(Sender: TObject);
 var numLig:integer;
 begin with objetFonc,tableauDesValeurs,memo1 do begin clear;
 for numLig:=1 to nombreDeValeursDefinies do text:=text+cells[0,numLig]+#9+cells[1,numLig]+#13#10;
 selectAll;copyToClipboard;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.CollerClick(Sender: TObject);
+procedure TGEFenetreValFon.CollerClick(Sender: TObject);
 var po:integer;
 begin with objetFonc,tableauDesValeurs,memo1 do begin clear;
 pasteFromClipBoard;
@@ -388,7 +388,7 @@ actualiseTableau;
 precedentSupprClavier:=false; 
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.DefaireClick(Sender: TObject);
+procedure TGEFenetreValFon.DefaireClick(Sender: TObject);
 begin if niveauDefaire=0 then exit;
 frigoT:=objetFonc;objetFonc:=Tfrigo[niveauDefaire];Tfrigo[niveauDefaire]:=frigoT;
 dec(niveauDefaire);inc(niveauRefaire);if niveauRefaire=1 then Refaire.enabled:=true;
@@ -396,7 +396,7 @@ if niveauDefaire=0 then Defaire.enabled:=false;
 precedentSupprClavier:=false;
 actualiseTableau;end;
 {-----------------------------------------------------------------}
-procedure TFenetreValFon.RefaireClick(Sender: TObject);
+procedure TGEFenetreValFon.RefaireClick(Sender: TObject);
 begin if niveauRefaire=0 then exit;
 inc(niveauDefaire);
 frigoT:=objetFonc;objetFonc:=Tfrigo[niveauDefaire];Tfrigo[niveauDefaire]:=frigoT;

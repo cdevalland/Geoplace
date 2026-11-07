@@ -1,4 +1,4 @@
-object FenetreStyle: TFenetreStyle
+object FenetreStyle: TGEFenetreStyle
   Left = 216
   Height = 129
   Top = 296

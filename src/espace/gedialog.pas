@@ -43,7 +43,7 @@ uses
 
 Const NbBnOutil=9;
 type
-  TFenDialog = class(TForm)
+  TGEFenDialog = class(TForm)
     BoutonOk: TButton;
     BoutonAnnuler: TButton;
     Edit1:TEdit;
@@ -160,10 +160,10 @@ const hMin=25;lMin=8;{hauteur et largeur minimum pour les TEdit}
   		à l'aide de la touche tab}
   InterGd=5;InterPt=3;
 
-var FenetreDuDialogue:TFenDialog;
+var FenetreDuDialogue:TGEFenDialog;
   {méthodes de TFenDialog}
 {-----------------------------------------------------------------}
-procedure TFenDialog.miseAjourSortie;
+procedure TGEFenDialog.miseAjourSortie;
 var i:integer;
 begin with tableDesFigures[numeroFigureClienteDialogue]^, copieDuDialogue do begin
 with comboRepUA do if visible then Ldlg[0].reponse:=items[itemIndex];
@@ -173,7 +173,7 @@ numLigne:=numLine;
 LeDialogue^:=copieDuDialogue;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.insereMot(bout:mot);{dans le TeditActif}
+procedure TGEFenDialog.insereMot(bout:mot);{dans le TeditActif}
   var futurSelStart:integer;
 begin with copieDuDialogue,cEdit[numLine] do begin
   if length(text)-selLength+length(bout)>maxLength then exit;
@@ -183,7 +183,7 @@ begin with copieDuDialogue,cEdit[numLine] do begin
   selStart:=futurSelStart;
 end;end;
 {-----------------------------------------------------------------}
-function TFenDialog.executeDialogue(var Afermer:boolean):boolean;
+function TGEFenDialog.executeDialogue(var Afermer:boolean):boolean;
 var i:byte;reussi:boolean;numPb:byte;numJob:integer;
 begin with TableDesFigures[numeroFigureClienteDialogue]^, copieDuDialogue do begin
 miseAjourSortie;Afermer:=false;
@@ -234,7 +234,7 @@ else with TableDesFigures[numeroFigureClienteDialogue]^ do begin
 executeDialogue:=reussi;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.prepareFenetreDialogue;
+procedure TGEFenDialog.prepareFenetreDialogue;
 var i,j:byte;
 begin
 cEdit[1]:=edit1;cEdit[2]:=edit2;cEdit[3]:=edit3;cEdit[4]:=edit4;cEdit[5]:=edit5;
@@ -521,7 +521,7 @@ installeFenetreAnnexe(numeroFigureClienteDialogue,handle);
 show;edit1.setFocus;OldNumLine:=1;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.PeintBoiteDeDialogue(Sender: TObject);
+procedure TGEFenDialog.PeintBoiteDeDialogue(Sender: TObject);
 var oldBkMode:integer;i:byte;
 var AuDessusG,AudessousG,longG:integer;
 		hx,vy:real;xgauche,xdroite,yLigne:integer;
@@ -629,11 +629,11 @@ SetFontTailleEtType(TailleNormale,Normal);
 SetBkMode(handle,OldBkMode);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.Entree(Sender: TObject);
+procedure TGEFenDialog.Entree(Sender: TObject);
 var Afermer:boolean;
 begin Afermer:=false;executeDialogue(Afermer);if Afermer then prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.changeFocusLigne;
+procedure TGEFenDialog.changeFocusLigne;
 begin cEdit[numLine].setFocus;
 boutonExpression.visible:=copieDuDialogue.Ldlg[numLine].exprPermise;
 TableDesFigures[numeroFigureClienteDialogue]^.LeDialogue^.numLigne:=numLine;
@@ -641,7 +641,7 @@ if fenetreRappelPourOuverte then
   actualiseRappelsPour(copieduDialogue.Ldlg[numLine].typeRep);
 peintBoiteDeDialogue(self);end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.EditKeyDown(Sender: TObject; var Key: Word;
+procedure TGEFenDialog.EditKeyDown(Sender: TObject; var Key: Word;
 	Shift: TShiftState);
 var  numControle:byte;Afermer:boolean;
 begin with copieDuDialogue do begin Afermer:=false;
@@ -661,7 +661,7 @@ case key of
 if not Afermer and(numLine<>oldNumLine) then changeFocusLigne;
 end;if Afermer then begin annulationDemandee:=false;prepareFermeture;end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.BoutonAideClick(Sender: TObject);
+procedure TGEFenDialog.BoutonAideClick(Sender: TObject);
 var texteAide:Pchar;aideDefaut:string;
 begin with copieDuDialogue do begin
 if boitePerso then begin
@@ -674,7 +674,7 @@ if boitePerso then begin
 end else
 AppelAideGE32(handle,HELP_CONTEXT,copieDuDialogue.numAide);end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.EditEnter(Sender: TObject);
+procedure TGEFenDialog.EditEnter(Sender: TObject);
 begin  with sender as Tedit do if tag<>numLine then begin OldNumLine:=numLine;
 	numLine:=tag;
    TableDesFigures[numeroFigureClienteDialogue]^.LeDialogue^.numLigne:=numLine;
@@ -683,7 +683,7 @@ begin  with sender as Tedit do if tag<>numLine then begin OldNumLine:=numLine;
 	actualiseRappelsPour(copieduDialogue.Ldlg[numLine].typeRep);
 	peintBoiteDeDialogue(self);end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.WMSaisie(var Message: TMessage);
+procedure TGEFenDialog.WMSaisie(var Message: TMessage);
 var i:byte;
 	entreeListeEspace,entreeSimple,autreQuePointSelectionne,ligneComplete:boolean;
 begin with tableDesFigures[numeroFigureClienteDialogue]^ do begin
@@ -714,13 +714,13 @@ if (numLine<copieduDialogue.NbLignes)and ligneComplete then begin
 	oldNumLine:=numLine;inc(numLine);changeFocusLigne;end;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.BoutonRappelsClick(Sender: TObject);
+procedure TGEFenDialog.BoutonRappelsClick(Sender: TObject);
 begin afficheRappelPour(numeroFigureClienteDialogue,handle,
   TableDesFigures[numeroFigureClienteDialogue]^.commandeEnCours,
   copieduDialogue.Ldlg[numLine].typeRep,width);
 end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.BoutonExpressionClick(Sender: TObject);
+procedure TGEFenDialog.BoutonExpressionClick(Sender: TObject);
 var correct:boolean;ch:string;
 begin miseAjourSortie;correct:=true;
 prepareExpressionDialogueFigure(tableDesFigures[numeroFigureClienteDialogue],correct);
@@ -728,10 +728,10 @@ if not correct then exit;
 with tableDesFigures[numeroFigureClienteDialogue]^,Ledialogue^ do ch:=expression;
 montreExpression(handle,ch,left+width,top);end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.BoutonAnnulerClick(Sender: TObject);
+procedure TGEFenDialog.BoutonAnnulerClick(Sender: TObject);
 begin annulationDemandee:=true;prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.prepareFermeture;
+procedure TGEFenDialog.prepareFermeture;
 begin with GPtableDesVariablesPartagees^,TableDesFigures[numeroFigureClienteDialogue]^ do begin
 if annulationDemandee or not (TableDesFigures[numeroFigureClienteDialogue].commandePrecedente=cm_modifierDupliquer)
   then LibereDialogueFigure(TableDesFigures[numeroFigureClienteDialogue]);
@@ -741,7 +741,7 @@ if boiteSecondaireOuverte then fermeFenetreRappelPour;
 demandeFermetureFenetreAnnexe(handle);
 end;end;
 {------------------------------------------------------------------}
-procedure TFenDialog.FormMouseDown(Sender: TObject; Button: TMouseButton;
+procedure TGEFenDialog.FormMouseDown(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
 var i:byte;
 begin
@@ -794,7 +794,7 @@ if codeMenu=cm_imprimer then with TableDesFigures[numeroFigure]^ do begin
   end;  
 {début de la procédure d'ouverture proprement dite}
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFigure) then exit;
-FenetreDuDialogue:=TFenDialog.Create(nil);
+FenetreDuDialogue:=TGEFenDialog.Create(nil);
 fenetreDialogueOuverte:=true;
 with FenetreDuDialogue do begin
 modifierDupliquerEnCours:=false;
@@ -812,7 +812,7 @@ begin if fenetreDialogueOuverte then begin fenetreDuDialogue.show;
 function fenetreDialogueActive:boolean;
 begin result:=fenetreDialogueOuverte and fenetreDuDialogue.active;end;
 {-----------------------------------------------------------------}
-procedure TFenDialog.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
+procedure TGEFenDialog.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin
 canClose:=fermetureParFenetreMere;
 if not fermetureParFenetreMere then begin annulationDemandee:=true;prepareFermeture;

@@ -43,7 +43,7 @@ uses
 
 Const NbBnOutil=11;
 type
-	TFenEditCom = class(TForm)
+	TGEFenEditCom = class(TForm)
 
     ExpressionEnLigne: TLabel;
     ExpressionDessinee: TLabel;
@@ -121,26 +121,26 @@ implementation
 {$R *.lfm}
 
 const InterGd=5;InterPt=3;
-var fenEditCom:TfenEditCom;
+var fenEditCom:TGEFenEditCom;
     termineEnCours:boolean;
 	{méthodes de TFenEditExp}
 {-----------------------------------------------------------------}
-procedure TFenEditCom.insereMot(bout:mot);
+procedure TGEFenEditCom.insereMot(bout:mot);
 begin with memo1 do begin
 if length(text)-selLength+length(bout)>maxLength then exit;
 memo2.text:=bout;memo2.SelectAll;memo2.CopyToClipboard;
 pasteFromClipBoard;end;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.controleSyntaxe;
+procedure TGEFenEditCom.controleSyntaxe;
 begin if controleSuspendu then exit;strPcopy( copieTexte,memo1.text);
 OkSyntax:=copieTexte<>'';if not OKsyntax then exit;
 encombrementTexteG(copieTexte,yHaut,yBas,xLong);
 paintBox1.width:=xlong+2;paintBox1.height:=yBas-yHaut+8;end;
 {-----------------------------------------------------------------}
-function TFenEditCom.copieDessin:boolean;
+function TGEFenEditCom.copieDessin:boolean;
 begin strPcopy( copieTexte,memo1.text);result:=copieDessinTexte(copieTexte);end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.prepareFenetreEditeur;
+procedure TGEFenEditCom.prepareFenetreEditeur;
 var i,j:byte;X,Y:longint;
 begin with tableDesFigures[numeroFigure]^ do begin  showPasse:=false;
 {initialisation des variables}
@@ -200,7 +200,7 @@ memoModifie:=false;
 showPasse:=true;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.PeintBoiteDeDialogue(Sender: TObject);
+procedure TGEFenEditCom.PeintBoiteDeDialogue(Sender: TObject);
 var oldBkMode:integer;i:byte;bou:string[20];
 var AuDessusG,AudessousG,longG:integer;posit:real;
 		hx,vy:real;xgauche,xdroite,yLigne,ColExp:integer;
@@ -237,7 +237,7 @@ SetFontTailleEtType(TailleNormale,Normal);
 SetBkMode(handle,OldBkMode);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.prepareFermeture;
+procedure TGEFenEditCom.prepareFermeture;
 begin
 if not annulationDemandee then with tableDesFigures[numeroFigure]^ do begin  {cas appliquer}
   if copieTexte='' then OkSyntax:=true else controleSyntaxe;
@@ -253,7 +253,7 @@ freeMem(copieTexte,10000);
 GPtableDesVariablesPartagees^.demandeFermetureFenetreAnnexe(handle);
 end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.EditKeyDown(Sender: TObject; var Key: Word;
+procedure TGEFenEditCom.EditKeyDown(Sender: TObject; var Key: Word;
 	Shift: TShiftState);
 begin  case key of
 	vk_escape,vk_F4:begin annulationDemandee:=true;prepareFermeture;end;
@@ -262,7 +262,7 @@ begin  case key of
   		end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.BoutonAideClick(Sender: TObject);
+procedure TGEFenEditCom.BoutonAideClick(Sender: TObject);
 begin AppelAideGE32(handle,HELP_CONTEXT,cm_editerCommentaire);end;
 {-----------------------------------------------------------------}
 procedure AfficheEditeurCommentaire(NumeroFig:smallint);
@@ -270,7 +270,7 @@ var TexteFigure:Pchar;
 begin if not existeFigureDeNumero(numeroFig) then exit;
 with GPtableDesVariablesPartagees^,TableDesFigures[NumeroFig]^  do begin
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFig) then exit;
-FenEditCom:=TFenEditCom.Create(application);
+FenEditCom:=TGEFenEditCom.Create(application);
 with FenEditCom do begin
 NumeroFigure:=numeroFig;
 prepareFenetreEditeur;
@@ -285,7 +285,7 @@ if FenEditCom<>nil then begin
 termineEnCours:=false;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.FormMouseDown(Sender: TObject; Button: TMouseButton;
+procedure TGEFenEditCom.FormMouseDown(Sender: TObject; Button: TMouseButton;
 	Shift: TShiftState; X, Y: Integer);
 var i:byte;
 begin if (Y>yhBnOutil) and (Y<ybBnOutil) then for i:=1 to NbBnOutil do
@@ -293,35 +293,35 @@ begin if (Y>yhBnOutil) and (Y<ybBnOutil) then for i:=1 to NbBnOutil do
 	 then begin insereMot(Formule[i]);exit;end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.CopierClick(Sender: TObject);
+procedure TGEFenEditCom.CopierClick(Sender: TObject);
 begin memo1.CopyToClipboard;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.CollerClick(Sender: TObject);
+procedure TGEFenEditCom.CollerClick(Sender: TObject);
 begin memo1.pasteFromClipboard;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.CopierDessinClick(Sender: TObject);
+procedure TGEFenEditCom.CopierDessinClick(Sender: TObject);
 begin copieDessin;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.AppliquerClick(Sender: TObject);
+procedure TGEFenEditCom.AppliquerClick(Sender: TObject);
 begin annulationDemandee:=false;prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.AideClick(Sender: TObject);
+procedure TGEFenEditCom.AideClick(Sender: TObject);
 begin AppelAideGE32(handle,HELP_CONTEXT,cm_editerCommentaire);end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.Dfaire1Click(Sender: TObject);
+procedure TGEFenEditCom.Dfaire1Click(Sender: TObject);
 begin memo1.Undo;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.Slectionnertout1Click(Sender: TObject);
+procedure TGEFenEditCom.Slectionnertout1Click(Sender: TObject);
 begin memo1.selectAll;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.PaintBox1Paint(Sender: TObject);
+procedure TGEFenEditCom.PaintBox1Paint(Sender: TObject);
 begin with paintBox1.canvas do begin
 setTexteCoul(handle,NoirFR);SetFontTailleEtType(TailleNormale,Normal);
 if OKsyntax then expformTexteColExpColTxtTypExpTypTxtTaille(handle,
 	copieTexte,0,(5-yHaut)/haut,noirFR,noirFR,normal,normal,TailleNormale);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
+procedure TGEFenEditCom.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin
 if fermetureParFenetreMere then begin canClose:=true;exit;end;
 canClose:=not memoModifie or(MessageDlg(PhraseDeNumero
@@ -333,7 +333,7 @@ procedure focusFenetreEditeurCommentaire;
 begin if fenEditCom<>nil  then begin fenEditCom.show;
   fenEditCom.setFocus;end;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.Memo1Change(Sender: TObject);
+procedure TGEFenEditCom.Memo1Change(Sender: TObject);
 begin if not showPasse then exit;
 paintBox1.hide;controleSyntaxe;if OkSyntax then paintBox1.show;memoModifie:=true;
 if memo1.selStart<>0 then begin {choix de la position de l'ascenseur vertical}
@@ -349,7 +349,7 @@ if memo1.selStart<>0 then begin {choix de la position de l'ascenseur vertical}
 	end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.FormResize(Sender: TObject);
+procedure TGEFenEditCom.FormResize(Sender: TObject);
 begin
 memo1.width:=clientWidth-8;scrollBox1.width:=memo1.width;
 memo1.height:=(clientHeight-90)div 2;
@@ -360,11 +360,11 @@ scrollBox1.height:=clientHeight-scrollBox1.top-2;
 repaint;
 end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.Memo1SelectionChange(Sender: TObject);
+procedure TGEFenEditCom.Memo1SelectionChange(Sender: TObject);
 begin if GPtableDesVariablesPartagees^.versionBridee then
 	with sender as TMemo do selLength:=0;end;
 {-----------------------------------------------------------------}
-procedure TFenEditCom.FormCanResize(Sender: TObject; var NewWidth,
+procedure TGEFenEditCom.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin if newHeight<400 then newHeight:=400;if newWidth<400 then newWidth:=400;
 resize:=true;

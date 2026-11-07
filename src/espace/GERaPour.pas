@@ -43,7 +43,7 @@ uses
   GEposte,GEinterF;
 
 type
-  TFenRaPour = class(TForm)
+  TGEFenRaPour = class(TForm)
     BoutonOk: TButton;
     BoutonAnnuler: TButton;
     ListeRappels: TListBox;
@@ -99,22 +99,22 @@ implementation
 
 uses GEBase,GEtriMen,GEfenFig;
 
-var FenetreRappelPour: TFenRaPour;
+var FenetreRappelPour: TGEFenRaPour;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.initItemsAnil;
+procedure TGEFenRaPour.initItemsAnil;
 var i:integer;
 begin for i:=1 to NbOCMax do ItemChaineMath[i]:=nil;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.disposeItems;
+procedure TGEFenRaPour.disposeItems;
 var i:integer;
 begin for i:=0 to NbOCMax do if ItemChaineMath[i]<>nil then dispose(ItemChaineMath[i]);
 initItemsAnil;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.ListeRappelsMeasureItem(Control: TWinControl;
+procedure TGEFenRaPour.ListeRappelsMeasureItem(Control: TWinControl;
   Index: Integer; var Height: Integer);
 begin with ItemChaineMath[Index]^ do Height:=AudessousG-AudessusG;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.ListeRappelsDrawItem(Control: TWinControl;
+procedure TGEFenRaPour.ListeRappelsDrawItem(Control: TWinControl;
   Index: Integer; Rect: TRect; State: TOwnerDrawState);
 var colText:integer;colFond:integer;
 begin with listeRappels.canvas do begin
@@ -127,16 +127,16 @@ with ItemChaineMath[Index]^ do
 Dessine(ListeRappels.Canvas.Handle,Rect.left+10,Rect.top-AudessusG,colText,colText);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.FormResize(Sender: TObject);
+procedure TGEFenRaPour.FormResize(Sender: TObject);
 begin
 listeRappels.width:=FenetreRappelPour.clientwidth-2;
 listeRappels.height:=FenetreRappelPour.clientheight-listeRappels.top-2;
 end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.BoutonAnnulerClick(Sender: TObject);
+procedure TGEFenRaPour.BoutonAnnulerClick(Sender: TObject);
 begin annulationDemandee:=true;prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.copieRappelsSelectionnes;
+procedure TGEFenRaPour.copieRappelsSelectionnes;
 var i:integer;copieTexte:Pchar;debut:boolean;
 	procedure aj(bout:ANSIstring);
 	var boutPchar:array[0..500] of char;
@@ -152,7 +152,7 @@ debut:=copieDessinTexte(copieTexte);
 freemem(copieTexte,80000);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.BoutonOkClick(Sender: TObject);
+procedure TGEFenRaPour.BoutonOkClick(Sender: TObject);
 var i:integer;
 begin with listeRappels,tableDesFigures[numeroFigureClienteRappelPour]^ do begin
 ensembleSelectionne:=[];
@@ -168,7 +168,7 @@ case cmOptionLocal of
 annulationDemandee:=false;fermetureDemandee:=true;prepareFermeture;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.prepareFenetreRappelPour;
+procedure TGEFenRaPour.prepareFenetreRappelPour;
 var i,j:integer;ch:shortString;rect,rectMax:Trect;
 begin with listeRappels,tableDesFigures[numeroFigureClienteRappelPour]^ do begin
 commandeEnCours:=cmOptionLocal;
@@ -227,7 +227,7 @@ listeRappels.height:=FenetreRappelPour.clientheight-listeRappels.top-2;
 installeFenetreAnnexe(numeroFigureClienteRappelPour,fenetreRappelPour.handle);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.KeyDown(Sender: TObject; var Key: Word;
+procedure TGEFenRaPour.KeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
 case key of
@@ -235,7 +235,7 @@ case key of
  	end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.prepareFermeture;
+procedure TGEFenRaPour.prepareFermeture;
 begin with tableDesFigures[numeroFigureClienteRappelPour]^,GPtableDesVariablesPartagees^ do begin
 if not figureDeGeoplace and not boiteSecondaire and not annulationDemandee then
   actualiserTexteSelonFig(numeroFigureClienteRappelPour,true);
@@ -289,7 +289,7 @@ if (largeurAppelante=0) and not
 if fenetreRappelPourOuverte then exit;
 fenetreRappelPourOuverte:=true;
 boiteSecondaireOuverte:=largeurAppelante<>0;
-FenetreRappelPour:=TFenRaPour.Create(application);
+FenetreRappelPour:=TGEFenRaPour.Create(application);
 with FenetreRappelPour do begin
 fermetureEnCours:=false;
 numeroFigureClienteRappelPour:=numeroFigure;
@@ -310,14 +310,14 @@ function rappelSecondaireActive:boolean;
 begin result:=fenetreRappelPourOuverte and fenetreRappelPour.boiteSecondaire
 	and fenetreRappelPour.Active;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.FormCloseQuery(Sender: TObject;
+procedure TGEFenRaPour.FormCloseQuery(Sender: TObject;
   var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin
 canClose:=fermetureParFenetreMere;
 if not fermetureParFenetreMere then begin annulationDemandee:=true;prepareFermeture;end;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.ListeRappelsDblClick(Sender: TObject);
+procedure TGEFenRaPour.ListeRappelsDblClick(Sender: TObject);
 var i:integer;
 begin with listeRappels,tableDesFigures[numeroFigureClienteRappelPour]^ do begin
 ensembleSelectionne:=[];
@@ -333,7 +333,7 @@ case cmOptionLocal of
 annulationDemandee:=false;fermetureDemandee:=false;prepareFermeture;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenRaPour.BoutonAideClick(Sender: TObject);
+procedure TGEFenRaPour.BoutonAideClick(Sender: TObject);
 begin AppelAideGE32(handle,HELP_CONTEXT,cmOptionLocal);end;
 {-----------------------------------------------------------------}
 initialization

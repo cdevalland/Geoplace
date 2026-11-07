@@ -1,4 +1,4 @@
-object FenetreDuTableauDeValeurs: TFenetreDuTableauDeValeurs
+object FenetreDuTableauDeValeurs: TGEFenetreDuTableauDeValeurs
   Left = 196
   Height = 346
   Top = 105

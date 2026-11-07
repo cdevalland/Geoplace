@@ -42,7 +42,7 @@ uses
 
 const NbLignesMax=500;
 type
-  TFenetreDuTableauDeValeurs = class(TForm)
+  TGEFenetreDuTableauDeValeurs = class(TForm)
     TableauDeValeurs: TStringGrid;
     MainMenu1: TMainMenu;
     CopierLeTableau: TMenuItem;
@@ -88,20 +88,20 @@ procedure GEAfficheTableauDeValeurs(NumeroFig:smallint;numCom:byte);
 implementation
 uses GEfenFig;
 {$R *.lfm}
-var fenetreDuTableauDeValeurs: TFenetreDuTableauDeValeurs;
+var fenetreDuTableauDeValeurs: TGEFenetreDuTableauDeValeurs;
 
 {-----------------------------------------------------------------}
-procedure TFenetreDuTableauDeValeurs.prepareFermeture;
+procedure TGEFenetreDuTableauDeValeurs.prepareFermeture;
 begin with GPtableDesVariablesPartagees^ do begin
 demandeFermetureFenetreAnnexe(handle);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreDuTableauDeValeurs.FormCloseQuery(Sender: TObject;
+procedure TGEFenetreDuTableauDeValeurs.FormCloseQuery(Sender: TObject;
   var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin canClose:=fermetureParFenetreMere;
 if not fermetureParFenetreMere then prepareFermeture;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreDuTableauDeValeurs.prepareFenetre;
+procedure TGEFenetreDuTableauDeValeurs.prepareFenetre;
 var numLig,numCol:integer;i:byte;fig:PfigureGeospace;
 begin fig:=tableDesFigures[monNumero];
 with fig^,OC[numeroCommande] do begin
@@ -200,7 +200,7 @@ begin numFig:=numeroFig;
 if not existeFigureDeNumero(NumFig) then exit;
 with GPtableDesVariablesPartagees^,tableDesFigures[numeroFig]^ do begin
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFig) then exit;
-fenetreDuTableauDeValeurs:=TfenetreDuTableauDeValeurs.Create(Application);
+fenetreDuTableauDeValeurs:=TGEFenetreDuTableauDeValeurs.Create(Application);
 with fenetreDuTableauDeValeurs do begin monNumero:=NumeroFig;
 numeroCommande:=numCom;
 codeFenetreAnnexe:=cf_geTabVal;handleFenetreAnnexe:=handle;prepareFenetre;
@@ -215,10 +215,10 @@ procedure focusFenetreDuTableauDeValeurs;
 begin if fenetreDuTableauDeValeurs<>nil then begin fenetreDuTableauDeValeurs.windowState:=WSnormal;
 fenetreDuTableauDeValeurs.show;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreDuTableauDeValeurs.FormResize(Sender: TObject);
+procedure TGEFenetreDuTableauDeValeurs.FormResize(Sender: TObject);
 begin tableauDeValeurs.width:=ClientWidth;tableauDeValeurs.height:=clientHeight;end;
 {-----------------------------------------------------------------}
-procedure TFenetreDuTableauDeValeurs.CopierLeTableauClick(Sender: TObject);
+procedure TGEFenetreDuTableauDeValeurs.CopierLeTableauClick(Sender: TObject);
 var numLig,numCol:integer;
 begin with tableauDeValeurs,memo1 do begin clear;
 for numLig:=0 to rowCount-1 do begin text:=text+cells[0,numLig];
@@ -226,7 +226,7 @@ for numLig:=0 to rowCount-1 do begin text:=text+cells[0,numLig];
   text:=text+#13#10;end;
 selectAll;copyToClipboard;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreDuTableauDeValeurs.UtiliserlavirguleClick(Sender: TObject);
+procedure TGEFenetreDuTableauDeValeurs.UtiliserlavirguleClick(Sender: TObject);
 var numLig,numCol:integer;bout:string;
 begin with TableauDeValeurs do begin avecVirgule:=not avecVirgule;utiliserLaVirgule.checked:=avecVirgule;
 if avecVirgule then for numLig:=1 to rowCount-1 do for numCol:=0 to colCount-1 do begin

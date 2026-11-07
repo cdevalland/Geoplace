@@ -1,4 +1,4 @@
-object FenEditCom: TFenEditCom
+object FenEditCom: TGEFenEditCom
   Left = 227
   Height = 369
   Top = 155

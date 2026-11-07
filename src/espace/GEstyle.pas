@@ -55,7 +55,7 @@ type
 		Texte:string[15];
 	end;
 
-  TFenetreStyle = class(TForm)
+  TGEFenetreStyle = class(TForm)
     BoutonFermer: TButton;
     BoutonRappel: TButton;
     BoutonAide: TButton;
@@ -119,10 +119,10 @@ id_ChangeCoulParDefaut=102;
 		 {dimensions des éléments de la fenêtre}
 	hZoneCoul=6;{(maxCouleurs+1) div 4)}
 
-var FenetreStyle: TFenetreStyle;
+var FenetreStyle: TGEFenetreStyle;
 {-----------------------------------------------------------------}
 { Retourne true si le point X, Y est dans une des cases }
-function TFenetreStyle.InsideCase(X,Y:Integer;var Index:byte):Boolean;
+function TGEFenetreStyle.InsideCase(X,Y:Integer;var Index:byte):Boolean;
 var Curseur:TPoint;
 		i:byte;
 begin
@@ -135,7 +135,7 @@ begin
 	InsideCase:=false
 end;
 {-----------------------------------------------------------------------}
-procedure TFenetreStyle.InitCases;
+procedure TGEFenetreStyle.InitCases;
 var	i,j,k:byte;
 		Gche:integer;
 		Ht:integer;
@@ -193,7 +193,7 @@ begin
 	end;
 end;
 {-----------------------------------------------------------------------}
-procedure TFenetreStyle.initStyles;
+procedure TGEFenetreStyle.initStyles;
 var i:byte;
 
 begin
@@ -233,7 +233,7 @@ begin
 
 end;
 {-----------------------------------------------------------------------}
-procedure TFenetreStyle.InitTextes;
+procedure TGEFenetreStyle.InitTextes;
 var i:byte;
 begin
 	with Textes[1] do begin Y:=2+hZoneCoul*h1Rect+Inter;Texte:=copy(PhraseDeNumero(MotGoStylePoint),1,15);end;
@@ -248,7 +248,7 @@ begin
 	for i:=1 to 9 do with Textes[i] do X:=round((Width-Length(texte)*lCar)/2)+1;
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.InitTheLogFont;
+procedure TGEFenetreStyle.InitTheLogFont;
  begin
 	with TheLogFont do begin
 		lfHeight:=16;lfWidth:=8;
@@ -264,7 +264,7 @@ procedure TFenetreStyle.InitTheLogFont;
 	 end;
  end;
 {--------------------------------------------------------------------}
-procedure TFenetreStyle.DessineCase(aDC:HDC;index:byte;select:boolean);
+procedure TGEFenetreStyle.DessineCase(aDC:HDC;index:byte;select:boolean);
 var NewBrush,OldBrush:HBrush;
 		aLogBrush:TlogBrush;
 		NewPen,oldPen:HPen;
@@ -501,7 +501,7 @@ end;
 
 {-----------------------------------------------------------------------}
 { Peint le contenu de la fenêtre }
-procedure TFenetreStyle.Peint(PaintDC:HDC);
+procedure TGEFenetreStyle.Peint(PaintDC:HDC);
 var
 	NewPen,oldPen:HPen;
 	NewBrush,OldBrush:HBrush;
@@ -530,7 +530,7 @@ begin
   RestoreDC(PaintDC,MemoDC);{sinon mauvaise taille de font à la sortie}
 end;
 {-----------------------------------------------------------------------}
-procedure TFenetreStyle.ChangeCase(index:byte);
+procedure TGEFenetreStyle.ChangeCase(index:byte);
 begin with tableDesFigures[numeroFigureClienteStyle]^ do begin
 if (index=MaxCases+1) and (caseSelectionnee<=MaxCouleurs) then begin
 	CouleurCourante:=Styles[CaseSelectionnee];
@@ -547,7 +547,7 @@ with GPtableDesVariablesPartagees^ do if boiteSecondaireOuverte then
     (numeroFigureClienteStyle,handle,cm_style,codeSelectionSelonStyle(styleSelectionne),width);
 end;end;
 {-----------------------------------------------------------------------}
-procedure TfenetreStyle.prepareFenetre;
+procedure TGEFenetreStyle.prepareFenetre;
 begin with tableDesFigures[numeroFigureClienteStyle]^ do begin
 borderIcons:=[biSystemMenu];
 caption:=PhraseDeNumero(MotGoStyleTitre);
@@ -592,27 +592,27 @@ top:=0;left:=0;
 installeFenetreAnnexe(numeroFigureClienteStyle,handle);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.PeintFenetreDeStyle(Sender: TObject);
+procedure TGEFenetreStyle.PeintFenetreDeStyle(Sender: TObject);
 begin peint(canvas.handle);end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.FormMouseDown(Sender: TObject;
+procedure TGEFenetreStyle.FormMouseDown(Sender: TObject;
   Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 var index:byte;
 begin if InsideCase(X,Y,index)	then changeCase(index);end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.BoutonFermerClick(Sender: TObject);
+procedure TGEFenetreStyle.BoutonFermerClick(Sender: TObject);
 begin prepareFermeture;end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.BoutonRappelClick(Sender: TObject);
+procedure TGEFenetreStyle.BoutonRappelClick(Sender: TObject);
 begin  afficheRappelPour(numeroFigureClienteStyle,handle,cm_style,
   codeSelectionSelonStyle(tableDesFigures[numeroFigureClienteStyle]^.styleSelectionne),width);
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.WMSaisie(var Message: TMessage);
+procedure TGEFenetreStyle.WMSaisie(var Message: TMessage);
 begin if message.lparam<>id_saisieOkSansFermer then begin show;fermeFenetreRappelPour;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.prepareFermeture;
+procedure TGEFenetreStyle.prepareFermeture;
 begin with tableDesFigures[numeroFigureClienteStyle]^ do begin
 if GPtableDesVariablesPartagees^.boiteSecondaireOuverte then fermeFenetreRappelPour;
 commandePrecedente:=cm_style;
@@ -620,7 +620,7 @@ actualiserTexteSelonFig(numeroFigureClienteStyle,false);
 GPtableDesVariablesPartagees^.demandeFermetureFenetreAnnexe(handle);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
+procedure TGEFenetreStyle.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin canClose:=fermetureParFenetreMere;
 if not fermetureParFenetreMere then prepareFermeture;end;end;
 {-----------------------------------------------------------------}
@@ -631,7 +631,7 @@ fenetreStyle.free;fenetreStyle:=nil;fenetreStyleOuverte:=false;end;
 procedure AfficheFenetreStyle(numeroFigure:word);
 begin with GPtableDesVariablesPartagees^,tableDesFigures[numeroFigure]^ do begin
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFigure) then exit;
-FenetreStyle:=TFenetreStyle.Create(application);
+FenetreStyle:=TGEFenetreStyle.Create(application);
 fenetreStyleOuverte:=true;
 with FenetreStyle do begin numeroFigureClienteStyle:=numeroFigure;
 prepareFenetre;codeFenetreAnnexe:=cf_gestyle;handleFenetreAnnexe:=handle;
@@ -647,7 +647,7 @@ function FenetreStyleSelectionne:byte;
 begin if not fenetreStyleOuverte then begin fenetreStyleSelectionne:=0;exit;end;
 with fenetreStyle do FenetreStyleSelectionne:=styles[caseSelectionnee];end;
 {-----------------------------------------------------------------}
-procedure TFenetreStyle.BoutonAideClick(Sender: TObject);
+procedure TGEFenetreStyle.BoutonAideClick(Sender: TObject);
 begin aideDemandee:=true;AppelAideGE32(handle,HELP_CONTEXT,cm_style);end;
 {-----------------------------------------------------------------}
 initialization

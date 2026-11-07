@@ -46,7 +46,7 @@ uses
 const NbTimerMax=100;
 
 type
-  TFenetreMereDLL = class(TForm)
+  TGEFenetreMereDLL = class(TForm)
     procedure WMFenetreDLL(var message: Tmessage);message Wm_user+wm_fenetreDLL;
     procedure WMFermeFenetreAnnexe(var message: Tmessage);message Wm_user+wm_fermeFenetreAnnexe;
     procedure WMmontreFenetreAnnexe(var message: Tmessage);message Wm_user+wm_montreFenetreAnnexe;
@@ -67,7 +67,7 @@ type
 
 procedure fermeFenetreAnnexe;
 
-var FenetreMereDLL: TFenetreMereDLL;
+var FenetreMereDLL: TGEFenetreMereDLL;
 
 implementation
 {$R *.lfm}
@@ -76,27 +76,27 @@ implementation
 un code permettant de connaître l'action à exécuter en retour
 Les codes seront implantés dans GincH}
 
-procedure TFenetreMereDLL.DemarreTimer(numero,delaiTemps:longint);
+procedure TGEFenetreMereDLL.DemarreTimer(numero,delaiTemps:longint);
 var i:byte;
 begin i:=0;
 repeat inc(i) until timerEnCours[i]=0;timerEnCours[i]:=numero;
 setTimer(handle,numero,delaiTemps,nil);end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.ArreteTimer(numero:longint);
+procedure TGEFenetreMereDLL.ArreteTimer(numero:longint);
 var i:byte;
 begin i:=0;repeat inc(i) until (i>NbTimerMax)or(timerEnCours[i]=numero);
 if i>NbTimerMax then exit;timerEnCours[i]:=0;killTimer(handle,numero);end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.ArreteTousLesTimers;
+procedure TGEFenetreMereDLL.ArreteTousLesTimers;
 var i:byte;
 begin for i:=1 to NbTimerMax do if timerEnCours[i]<>0 then begin
 killTimer(handle,timerEnCours[i]);timerEnCours[i]:=0;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.InitTimers;
+procedure TGEFenetreMereDLL.InitTimers;
 var i:byte;
 begin for i:=1 to NbTimerMax do timerEnCours[i]:=0;end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.WMFenetreDLL(var message:Tmessage);
+procedure TGEFenetreMereDLL.WMFenetreDLL(var message:Tmessage);
 var numFig,codeAppel:integer;
 begin with message do begin numFig:=LparamHi;codeAppel:=LparamLo;end;
 {info ('Fig '+chaine(numFig)+' code '+chaine(codeAppel),'recu Fenetre DLL');}
@@ -128,7 +128,7 @@ fermetureParFenetreMere:=false;
 codeFenetreAnnexe:=0;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.WMfermeFenetreAnnexe(var message:Tmessage);
+procedure TGEFenetreMereDLL.WMfermeFenetreAnnexe(var message:Tmessage);
 begin with GPtableDesVariablesPartagees^ do begin
 if message.wparam=wParamDemandeParFenetreAnnexe then
   with tableDesFigures[numFigProprietaireDialogue]^ do begin
@@ -142,7 +142,7 @@ if message.wparam=wParamDemandeParFenetreAnnexe then
 fermeFenetreAnnexe;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.WMmontreFenetreAnnexe(var message:Tmessage);
+procedure TGEFenetreMereDLL.WMmontreFenetreAnnexe(var message:Tmessage);
 begin with GPtableDesVariablesPartagees^ do begin
 case codeFenetreAnnexe of
 	cf_gedialog:focusFenetreDialogue;
@@ -158,7 +158,7 @@ case codeFenetreAnnexe of
 	end;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.WMTimer(var Message: TMessage);
+procedure TGEFenetreMereDLL.WMTimer(var Message: TMessage);
 var numFig,codeAppel:integer;
 begin with message do begin numFig:=WparamHi;codeAppel:=WparamLo;end;
   case codeAppel of
@@ -174,15 +174,15 @@ begin with message do begin numFig:=WparamHi;codeAppel:=WparamLo;end;
   	end;
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.WMdemandeDeValeurs(var message:Tmessage);
+procedure TGEFenetreMereDLL.WMdemandeDeValeurs(var message:Tmessage);
 begin GErepondAdemandeDeValeurs;end;
 {-----------------------------------------------------------------}
-procedure TFenetreMereDLL.WMappliqueLangue(var message:Tmessage);
+procedure TGEFenetreMereDLL.WMappliqueLangue(var message:Tmessage);
 begin GEappliqueLangue(message.lparam);end;
 {-----------------------------------------------------------------}
 var i:byte;
 initialization
-fenetreMereDLL:=TfenetreMereDLL.create(nil);
+fenetreMereDLL:=TGEFenetreMereDLL.create(nil);
 GPtableDesVariablesPartagees.fenetreMereDeGE32:=fenetreMereDLL.Handle;
 fenetreMereDLL.initTimers;
 finalization

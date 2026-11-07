@@ -1105,7 +1105,8 @@ begin with GPtableDesVariablesPartagees^ do begin
 if bitMapAimprimerCopier=nil then exit;
 with printer do begin  title:='Geoplan-Geospace';
   beginDoc;
-  largeurRect:=round(pageWidth*largeurImageVoulueEnMM/GetDeviceCaps(handle,Horzsize));
+  {portage LCL : largeur imprimable en mm = PageWidth/XDPI*25,4}
+  largeurRect:=round(pageWidth*largeurImageVoulueEnMM/(pageWidth/XDPI*25.4));
   hauteurRect:=round(hauteurAimprimerCopier/largeurAimprimerCopier*largeurRect);
   rectLocal.left:=(pageWidth-largeurRect) div 2;
   if rectLocal.left>200 then rectLocal.left:=200;
@@ -1124,10 +1125,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure GPmetAjourPrinterLocal;
 begin with GPtableDesVariablesPartagees^ do begin
-largeurPapierMaxEnMM:=round(GetDeviceCaps(printer.handle,Horzsize)/printer.PageWidth
-	*(printer.PageWidth-2*GetDeviceCaps(Printer.Handle, PHYSICALOFFSETX)));
-hauteurPapierMaxEnMM:=round(GetDeviceCaps(printer.handle,Vertsize)/printer.PageHeight
-	*(printer.PageHeight-2*GetDeviceCaps(Printer.Handle, PHYSICALOFFSETY)));
+{portage LCL : HORZSIZE/VERTSIZE et PHYSICALOFFSETX/Y remplacés par XDPI/YDPI et la marge du papier}
+largeurPapierMaxEnMM:=round(25.4/printer.XDPI
+	*(printer.PageWidth-2*printer.PaperSize.PaperRect.WorkRect.Left));
+hauteurPapierMaxEnMM:=round(25.4/printer.YDPI
+	*(printer.PageHeight-2*printer.PaperSize.PaperRect.WorkRect.Top));
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.WMLancerImpression(var message:Tmessage);
@@ -1143,8 +1145,9 @@ var blocMenus:PblocMenus;
   	else for i:=0 to count-1 do actualiseChecked(Items[i]);
   end;end;
   procedure actualiseEnabled(menu:TmenuItem);
-  var tousGrises:boolean;i:integer;
-  begin with blocMenus^,menu do begin if caption='-' then exit;
+  var tousGrises:boolean;i:integer;menuTraite:TMenuItem;
+  begin menuTraite:=menu;{portage : dans « with menu », « menu » désigne la propriété TMenuItem.Menu de la LCL}
+  with blocMenus^,menu do begin if caption='-' then exit;
   if tag=cm_prototype then begin visible:=NbProtos>0;
     N44.visible:=visible;
     if not visible then exit;
@@ -1159,7 +1162,7 @@ var blocMenus:PblocMenus;
     for i:=0 to count-1 do begin actualiseEnabled(Items[i]);
     	if items[i].visible and items[i].enabled and(items[i].tag>0)
       	and(items[i].caption<>'-') then tousGrises:=false;end;
-    enabled:=not tousGrises or(menu=creer1)or(menu=Divers1);
+    enabled:=not tousGrises or(menuTraite=creer1)or(menuTraite=Divers1);
     end;
   end;end;
    procedure actualiseEnabledChef(menu:TmenuItem);

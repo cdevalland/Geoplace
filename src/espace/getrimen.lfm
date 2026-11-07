@@ -1,4 +1,4 @@
-object BoiteFiltreMenu: TBoiteFiltreMenu
+object BoiteFiltreMenu: TGEBoiteFiltreMenu
   Left = 169
   Height = 582
   Top = 29

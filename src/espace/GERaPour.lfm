@@ -1,4 +1,4 @@
-object FenRaPour: TFenRaPour
+object FenRaPour: TGEFenRaPour
   Left = 200
   Height = 175
   Top = 107

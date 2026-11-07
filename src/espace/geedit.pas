@@ -44,7 +44,7 @@ uses
   GEatome,ExtCtrls,GPGEimpor,GEpreDes;
 
 type
-	TFenetreEditeur = class(TForm)
+	TGEFenetreEditeur = class(TForm)
 		MainMenu1: TMainMenu;
     Appliquer: TMenuItem;
     Copier: TMenuItem;
@@ -124,7 +124,7 @@ procedure ReCreeFigureDapresTexte(fig:PfigureGeospace;texte:Pchar;
 implementation
 uses GEfenFig;
 {$R *.lfm}
-var FenetreEditeur:TFenetreEditeur;
+var FenetreEditeur:TGEFenetreEditeur;
 
 procedure ReCreeFigureDapresTexte(fig:PfigureGeospace;texte:Pchar;
 	var reussi:boolean;var ligneErreur:integer;AvecMessageBox:boolean);
@@ -585,7 +585,7 @@ T(PhrOuvreListeAutresPhrasesPourTreeview);
 	T(phrDemarrerModeTraceALaDemande);
 end;
 {-----------------------------------------------------------------}
-function TFenetreEditeur.ligneCurseur:integer;
+function TGEFenetreEditeur.ligneCurseur:integer;
 var position,numLigne:integer;
 begin with memo do begin position:=0;numLigne:=0;selStart:=selStart;
 while position+length(lines[numLigne])<selStart do begin
@@ -595,7 +595,7 @@ while position+length(lines[numLigne])<selStart do begin
 result:=numLigne;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.AppliquerClick(Sender: TObject);
+procedure TGEFenetreEditeur.AppliquerClick(Sender: TObject);
 var StoCouleurFond:TColorRef;reussi:boolean;
     SkipChars,i:integer;memoL:TMemo;
 begin if sender=appliquerAutreTexte then memoL:=memoAutreTexte else memoL:=memo;
@@ -616,10 +616,10 @@ if not reussi and (ligneErreur<>0) then begin
 if reussi then  GPtableDesVariablesPartagees^.demandeFermetureFenetreAnnexe(fenetreEditeur.handle);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.CopierClick(Sender: TObject);
+procedure TGEFenetreEditeur.CopierClick(Sender: TObject);
 begin Memo.CopyToClipBoard;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.ChargerClick(Sender: TObject);
+procedure TGEFenetreEditeur.ChargerClick(Sender: TObject);
 var NomComplet,ch:string;texteFigure:Pchar;FichierLu:boolean;
 begin NomComplet:=nomDuFichierACharger('*.g3w|*.g3w',GPphraseSansEtCommercial(itemOuvrir));
 if nomComplet<>'' then begin
@@ -634,7 +634,7 @@ if nomComplet<>'' then begin
 	FreeMem(TexteFigure,TailleMaxTexteFigure+1);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.EnregistrerClick(Sender: TObject);
+procedure TGEFenetreEditeur.EnregistrerClick(Sender: TObject);
 var memoL:TMemo;
 begin if sender=enregistrerAutreTexte then begin memoL:=memoAutreTexte;
  bout:=nomFichierAutreTexte;end
@@ -647,7 +647,7 @@ if not(GEtexteExecutable(Pchar(MemoL.Lines.text))=0) then
 GPenregistreTexte(Pchar(MemoL.Lines.text),bout);
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.EnregistrersousClick(Sender: TObject);
+procedure TGEFenetreEditeur.EnregistrersousClick(Sender: TObject);
 var memoL:TMemo;
 begin if sender=enregistrerAutreTexte then begin memoL:=memoAutreTexte;end
 else begin memoL:=memo;end;
@@ -665,7 +665,7 @@ if texteFaux<>nil then begin texteFigure:=texteFaux;
 end else begin GetMem(TexteFigure,TailleMaxTexteFigure+1);
 	RemplitTexteFigure(TableDesFigures[NumeroFig],TexteFigure);
   end;
-FenetreEditeur:=TFenetreEditeur.Create(Application);
+FenetreEditeur:=TGEFenetreEditeur.Create(Application);
 with FenetreEditeur do 	begin memoModifie:=false;
   Copier.Caption:=PhrasedeNumero(cm_EditCopy);
   Charger.Caption:=GPphrasedeNumero(itemOuvrir);
@@ -720,29 +720,29 @@ with FenetreEditeur do 	begin memoModifie:=false;
     AppliquerClick(nil);end;
 end;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.AnnulerClick(Sender: TObject);
+procedure TGEFenetreEditeur.AnnulerClick(Sender: TObject);
 begin if memoAutreTexte.focused then memoAutreTexte.undo else Memo.undo;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.SelectionnertoutClick(Sender: TObject);
+procedure TGEFenetreEditeur.SelectionnertoutClick(Sender: TObject);
 begin if memoAutreTexte.focused then memoAutreTexte.selectAll else
 Memo.selectAll;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.SupprimerClick(Sender: TObject);
+procedure TGEFenetreEditeur.SupprimerClick(Sender: TObject);
 begin if memoAutreTexte.focused then memoAutreTexte.ClearSelection else
 Memo.ClearSelection;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.CollerClick(Sender: TObject);
+procedure TGEFenetreEditeur.CollerClick(Sender: TObject);
 begin if memoAutreTexte.focused then memoAutreTexte.pasteFromClipBoard else
 Memo.pasteFromClipBoard;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.CouperClick(Sender: TObject);
+procedure TGEFenetreEditeur.CouperClick(Sender: TObject);
 begin if memoAutreTexte.focused then memoAutreTexte.cutToClipBoard else
 Memo.cutToClipBoard;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.MemoChange(Sender: TObject);
+procedure TGEFenetreEditeur.MemoChange(Sender: TObject);
 begin memoModifie:=true;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+procedure TGEFenetreEditeur.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin
 if fermetureParFenetreMere then begin canClose:=true;exit;end;
 canClose:=not memoModifie or(MessageDlg(PhraseDeNumero
@@ -767,10 +767,10 @@ procedure fermeFenetreEditeur;
 begin if fenetreEditeur=nil then exit;cacheFiche(fenetreEditeur);
 fenetreEditeur.free;fenetreEditeur:=nil;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.MemoKeyPress(Sender: TObject; var Key: Char);
+procedure TGEFenetreEditeur.MemoKeyPress(Sender: TObject; var Key: Char);
 begin  if Key=#1 then with sender as TMemo do selectAll;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.ImprimerClick(Sender: TObject);
+procedure TGEFenetreEditeur.ImprimerClick(Sender: TObject);
 var i:integer;
 begin if sender=imprimerAutreTexte then memoAutreTexte.print(nomFichierAutreTexte)
 else begin
@@ -779,13 +779,13 @@ else begin
   with memo.lines do for i:=0 to count do strings[i]:=copy(strings[i],6,length(strings[i])-5);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.insereMot(ch:mot);
+procedure TGEFenetreEditeur.insereMot(ch:mot);
 begin with memo do begin
 if length(text)-selLength+length(bout)>maxLength then exit;
 memo2.text:=ch;memo2.SelectAll;memo2.CopyToClipboard;
 pasteFromClipBoard;end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.ArborescenceDesPhrasesMouseDown(Sender: TObject;
+procedure TGEFenetreEditeur.ArborescenceDesPhrasesMouseDown(Sender: TObject;
   Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 begin with ArborescenceDesPhrases do begin
 if (getNodeAt(X,Y)=nil)or(getNodeAt(X,Y).count>0) then exit;
@@ -797,7 +797,7 @@ if pos('...',bout)=1 then begin delete(bout,1,3);delete(bout,length(bout)-2,3);i
 	else memo.lines.insert(ligneCurseur,bout);
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.ListedesphrasesClick(Sender: TObject);
+procedure TGEFenetreEditeur.ListedesphrasesClick(Sender: TObject);
 begin if listeDesPhrases.checked then begin listeDesPhrases.checked:=false;
   arborescenceDesPhrases.visible:=false;
   splitter1.visible:=false;
@@ -816,10 +816,10 @@ end else begin fermerAutreTexteClick(nil);
   {arborescenceDesPhrases.SaveToFile('D:\GEdelfi\GElistPhr.txt');}
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.Aide1Click(Sender: TObject);
+procedure TGEFenetreEditeur.Aide1Click(Sender: TObject);
 begin AppelAideGE32(handle,HELP_CONTEXT,cm_EditerTexteFigure);end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.OuvrirAutreTexteClick(Sender: TObject);
+procedure TGEFenetreEditeur.OuvrirAutreTexteClick(Sender: TObject);
 var NomComplet,ch:string;texteFigure:Pchar;FichierLu:boolean;
 begin NomComplet:=nomDuFichierACharger('*.g3w|*.g3w',GPphraseSansEtCommercial(itemOuvrir));
 if nomComplet<>'' then begin
@@ -854,7 +854,7 @@ if nomComplet<>'' then begin
   memoAuxiliaireModifie:=false;
 end;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.fermerAutreTexteClick(Sender: TObject);
+procedure TGEFenetreEditeur.fermerAutreTexteClick(Sender: TObject);
 begin if not panelAutreTexte.visible then exit;
 if memoAuxiliaireModifie then begin
   case MessageDlg(GPPhraseDeNumero(PhrTexteAuxiliaireModifie),mtConfirmation, mbYesNoCancel, 0) of
@@ -871,13 +871,13 @@ imprimerAutreTexte.enabled:=false;
 AppliquerAutreTexte.enabled:=false;
 end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.FermerEditeurClick(Sender: TObject);
+procedure TGEFenetreEditeur.FermerEditeurClick(Sender: TObject);
 begin close;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.MemoAutreTexteChange(Sender: TObject);
+procedure TGEFenetreEditeur.MemoAutreTexteChange(Sender: TObject);
 begin memoAuxiliaireModifie:=true;end;
 {-----------------------------------------------------------------}
-procedure TFenetreEditeur.MemoSelectionChange(Sender: TObject);
+procedure TGEFenetreEditeur.MemoSelectionChange(Sender: TObject);
 begin
 if GPtableDesVariablesPartagees^.versionBridee then with sender as TMemo do selLength:=0;
 end;

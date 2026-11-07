@@ -1,4 +1,4 @@
-object FenetreMereDLL: TFenetreMereDLL
+object FenetreMereDLL: TGEFenetreMereDLL
   Left = 230
   Height = 391
   Top = 103
