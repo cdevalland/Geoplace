@@ -192,6 +192,13 @@ bin/GeoplanGeospace exemples/utf8/Plan/Exemple1Plan/LOSANGE.G2W
 Fenêtres de figures (remplacement du MDI), menus dynamiques, préférences, impression (`Printer4Lazarus`), presse-papiers, aide, langues, curseurs (`LoadCursor` → ressources LCL), raccourcis clavier.
 
 ### Phase 9 : tests de non-régression (à préparer dès la phase 1, exécution continue)
+**✅ Captures d'écran en place le 07/11/2026** (voir `tests/LISEZMOI.md`).
+- `tests/captures.sh` et `tests/galerie.py` ; 209 captures de référence wine versionnées dans `tests/reference/`.
+- Premier passage : 50 exemples en erreur (opérateurs `µ`/`§` en UTF-8), corrigés. Il ne reste qu'`exemples/…/Pick.g2w`, en erreur aussi dans la version d'origine.
+- Écarts d'image : moyenne 1,9 % ; 174 exemples sous 2 %, 20 entre 2 et 5 %, 15 au-delà. Ces écarts viennent surtout des polices, des pointillés et des textes de commentaire.
+- Restent : l'aller-retour lecture → écriture et le relevé des valeurs calculées (options en ligne de commande à ajouter).
+
+Plan initial :
 1. **Référence wine** : script `Xvfb :99` + wine + `xdotool` (ouverture, maximisation, capture `import -window`) pour chacun des 210 exemples **reconvertis en CP1252**. Les images vont dans `tests/reference/`.
 2. **Nouvelle version** : mode caché `--export-png fichier.g2w sortie.png` (et `--dump` des coordonnées calculées), sans interface graphique si le moteur de rendu le permet.
 3. **Comparaison** : `compare -metric AE -fuzz 10%` d'ImageMagick, plus une **galerie HTML côte à côte** (référence, port, différence) pour l'examen visuel.

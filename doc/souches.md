@@ -37,6 +37,14 @@ Les éléments sont marqués `[SOUCHE]` dans le code.
 Le marqueur `¶` (retour à la ligne dans les textes) est traité comme `#13#10` dans `BaseProc.isoleLigne`, `Arbana` et `Desexp`.
 
 ## 3. Points relevés pendant la mise au point
+
+**Révélés par les tests de non-régression** (`tests/sortie/galerie.html`) :
+- **Textes mis en forme** (commentaires, rappels : `Destext`, `EcritMath`) :
+  - les lettres accentuées s'affichent `??`, parce que le texte est dessiné caractère par caractère et que chaque octet UTF-8 est envoyé seul (exemple `Napoléon.g2w`). À reprendre avec le moteur graphique : découper le texte par caractère UTF-8 ;
+  - la fenêtre de commentaire est trop grande et recouvre la figure.
+- **Pointillés** (arêtes cachées en 3D) : dessinés en gris clair sous Qt au lieu de pointillés noirs.
+- **Menus de la figure** : sous wine, ils s'ajoutent à la barre principale (Créer, Piloter, Afficher, Divers, Editer…) ; dans le portage, un seul menu reste dans la fenêtre de figure. Le menu principal est à fusionner avec les onglets.
+- **Lettres grecques** (police Symbol) : correctes dans le portage, alors que wine affiche des carrés (police Symbol absente).
 - **Chemins** : les traitements de noms de fichiers cherchant `'\'` sont passés à `PathDelim` (`gpcharge`, `GEcharge`, `GPtexFig`, `getexfig`, `Gfenetre`, `GfenPrin`, `BaseProc`). Un chemin écrit avec `\` **dans un fichier de figure** (figures liées, images de fond) n'est pas encore converti.
 - **`THandle`** est redéfini en `PtrUInt` dans WinCompat (handles graphiques 64 bits). WinCompat est placé **en fin de `uses`** dans chaque unité, pour que ses définitions l'emportent sur `Classes`/`SysUtils`.
 - **ShortString** : `{$H-}{$P+}` dans chaque unité, comme le projet Delphi d'origine.
