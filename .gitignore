@@ -1,0 +1,13 @@
+# Produits de compilation Lazarus / Free Pascal
+lib/
+backup/
+*.o
+*.ppu
+*.a
+*.compiled
+*.lps
+*.bak
+# Exécutables Linux produits par le portage
+/bin/
+# Sorties de tests générées
+/tests/sortie/

@@ -1,0 +1,201 @@
+# Portage de Geoplan-Geospace vers Lazarus / Free Pascal / LCL : état des lieux et plan de travail
+
+*Étape 1 : analyse seule, aucune source n'a été modifiée. Rédigé le 07/11/2026.*
+
+## 1. Ce qui a été trouvé
+
+### Emplacements
+| Élément | Chemin |
+|---|---|
+| Racine | `/home/chris/Programmes/Geoplace` |
+| Exécutable de référence (wine) | `Éxecutables/compilés avec complexes (codage non valide)/` : `GeoplanGeospace.exe`, `geoplan.dll`, `Geospace.dll`, `gp32.dll`, `ge32.dll`, aides `.hlp` (FR/EN/DE) |
+| Sources « 2008 » (avec les nombres complexes) | `Sources/gg` (exe), `Sources/gp` (plan), `Sources/ge` (espace) |
+| Sources « 2004 » | `Sources/gg2004`, `Sources/gp2004`, `Sources/ge2004` |
+| Exemples (UTF-8, CRLF) | `Exemples UTF8/` : 210 fichiers `.g2w`/`.g3w` (Plan, Espace, FiguresCommunicantes, `test.g2w`) |
+| Licence | CeCILL v2.1 (AID-CREEM, Philippe Sérès) |
+
+L'exe et `geoplan.dll` de `Éxecutables/` sont identiques octet pour octet à ceux de `Sources/gg` : **les sources 2008 correspondent bien à l'exécutable de référence**.
+
+> ⚠ Pendant l'analyse, une copie Nemo « GGDelphi → Geoplace » était affichée à 99 % (fichier 680 sur 729). Attendre qu'elle soit finie avant le `git init`, et revérifier l'inventaire.
+
+### Version et options de compilation
+- **Delphi 4** (`.dof` : paquets `VCL40…`, chemin `c:\program files\borland\delphi4\Lib`), programme 32 bits.
+- Options importantes : **`{$H-}`** (`string` = `ShortString` par défaut !), `{$J+}` (constantes typées modifiables), `{$R+}{$Q+}` (contrôle des débordements), `{$A+}`.
+- Aucun `asm`. La variable `real` est un `Double` (comme en FPC).
+
+### Architecture : 1 exe + 2 DLL
+| Projet | Rôle | Unités `.pas` | Lignes | Fiches `.dfm` |
+|---|---|---|---|---|
+| `gg/GeoplanGeospace.dpr` | coquille MDI, préférences, « à propos » | 9 | 7 400 | 4 |
+| `gp/geoplan.dpr` (→ `geoplan.dll`) | moteur et interface Geoplan | 68 | 55 700 | 18 |
+| `ge/Geospace.dpr` (→ `Geospace.dll`) | moteur et interface Geospace | 64 | 53 500 | 13 |
+
+- Environ **117 000 lignes**. `gp32.dpr`/`Ge32.dpr` : mêmes sources, autre nom de DLL (API destinée à Visual Basic et à Word, cf. `PeindreFenEcritMathDansWord`).
+- Communication par fonctions exportées `stdcall` : l'exe importe 27 fonctions de `geoplan.dll` et 17 de `Geospace.dll` ; `Geospace.dll` importe 98 fonctions de `geoplan.dll` (`GPGEimpor.pas`). Des chaînes passent par `GlobalAlloc`/`GlobalLock`, et des fenêtres par handle (`SetParent` entre modules).
+- `basetype`, `gcconst` et `baseProc` sont identiques dans les trois dossiers ; `GPbasCal.pas` de `gg` est une version plus ancienne (sans complexes).
+- Les unités de chaînes (FR/EN/DE/IT/ES) représentent environ 10 600 lignes.
+
+### Fiches et composants
+- **Les 35 `.dfm` sont au format binaire** (en-tête `FF 0A 00 … TPF0`) : il faudra les passer en texte avant d'utiliser l'outil de conversion Delphi de Lazarus.
+- Composants des fiches, tous standard et présents dans la LCL : TButton, TLabel, TEdit, TMemo, TListBox, TCheckListBox, TScrollBox, TPanel, TBevel, TStringGrid, TBitBtn, TToolBar/TToolButton, TImage, TImageList, TActionList, TPopupMenu, TTimer, TSaveDialog, TPrinterSetupDialog. Aucun composant tiers dans les fiches.
+- Dans le code : TRichEdit (20 occurrences, **absent de la LCL**), TTreeView, TStringGrid, **TMetafile/TMetafileCanvas** (12, **absent de la LCL**), Printer, Clipboard, TJPEGImage. `uses teCanvas` (TeeChart) dans `GPexeclig.pas` semble inutilisé.
+- **La fenêtre principale est MDI** (`fsMDIForm`/`fsMDIChild`, actions Cascade/Mosaïque, `WM_MDIACTIVATE`). **La LCL ne gère pas le MDI** sous GTK2.
+
+### Dépendances à l'API Windows (occurrences)
+SelectObject 139 · DeleteObject 61 · LoadCursor 29 · SetBkMode 21 · GlobalAlloc/Lock 40 · TextOut 17 · SendMessage 16 · Arc 16 · PostMessage 15 · CreateFontIndirect 15 · LineTo 14 · Set/KillTimer 23 · GetDeviceCaps 12 · PeekMessage 8 · SetWindowOrgEx 7 · SaveDC/RestoreDC 11 · WinHelp 4 · SetMapMode 3 · CreatePolygonRgn 3 · BitBlt 4 · CreateMutex (instance unique) · registre (`gpposte`, `GfenPrin`, `GPEimpor`).
+
+On compte aussi 44 gestionnaires `message WM_…`, une vingtaine de messages privés `wm_user+…`, 545 `PChar`, environ 200 `StrPas`/`StrPCopy` et 87 `GetMem`/`FreeMem`. **Pas de mode XOR** (`SetROP2`), ce qui facilite le portage du dessin.
+
+### Moteur graphique
+- Tout le dessin passe par un **HDC global, `DCdeLaFigure`**, que l'on fait pointer selon le cas vers le bitmap de double tampon, le bitmap des traces (`CreateCompatibleDC`), un `TMetafileCanvas` (copie vers le presse-papiers) ou l'imprimante. **C'est un point d'abstraction unique : la bonne nouvelle du portage.**
+- Primitives GDI brutes (`CreatePen`/`SelectObject`/`LineTo`/`Arc` à 8 paramètres/`Polygon`/`TextOut`/`CreateFontIndirect`) dans `gppredes.pas` (1 240 lignes), `GPDesFig.pas` (1 350), `GEpreDes.pas` (1 570), `GEDesFig.pas` (2 720).
+- Écriture mathématique (`Arbana`, `Desexp`, `Destext`, `EcritMath`, `fenExpr`) : utilise la **police Windows « Symbol »** (lettres grecques par codes latins) et des fontes `LOGFONT`. À remapper vers l'Unicode.
+
+### Codage des caractères : plus compliqué que de l'ISO-8859-1
+- Les chaînes utilisent du **CP1252** (Windows), pas de l'ISO-8859-1 pur : les octets 0x80–0x9F servent de **marqueurs internes** (`'•'` opérateur, `'†'`/`'‡'` séparateurs de matrice, `'×'`, `'¶'`→retour ligne, `'²'`, `'µ'`, `'§'`, et `#255` comme séparateur).
+- Certains fichiers (`Arbana`, `Desexp`, `evana`, `EcritMath`, `Partiesr`) ont des **commentaires de l'époque DOS en CP437/CP850** (`‚`=é, `…`=à, `Š`=è) mélangés à du CP1252 dans le même fichier.
+- `GPExist.pas` (ligne 915) et `geexist.pas` (ligne 990) contiennent des octets de contrôle.
+- 88 littéraux d'un seul caractère accentué, dont 28 dans des ensembles (`['…']`), 102 appels à `majuscule`/`upcase`, et des types `string[10]`/`chaine10` pour les noms : **en UTF-8, un caractère accentué occupe 2 octets**, ce qui fausse longueurs, indices et comparaisons de `Char`.
+- Les fichiers de figures sont du texte français (« point d'intersection des droites… »). **L'exe d'origine lit du CP1252** : pour les tests sous wine, il faut reconvertir les exemples (`iconv -f utf8 -t cp1252`).
+
+### Outils présents sur la machine
+FPC 3.2.2, Lazarus 3.0 (widgetset GTK2 seul), wine 9.0, ImageMagick. **Absents** mais disponibles dans les dépôts : `xvfb`, `xdotool`, `lcl-qt5-3.0`. BGRABitmap n'est pas installé.
+
+### Essai sous wine
+L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Geospace » de 1440×788, plus des fenêtres cachées « FenetreMereDLL ». La capture d'écran sur le bureau réel donne une image noire (compositeur), et une seconde instance renvoie le fichier à la première (mutex). **Pour des captures automatiques, il faut lancer wine sous Xvfb.**
+
+## 2. Plan de travail par phases
+
+### Phase 0 : décisions et outillage (½ journée)
+- Trancher les points de la section 4.
+- Installer `xvfb`, `xdotool` et, selon la décision, `lcl-qt5-3.0` et BGRABitmap (paquet en ligne OPM ou dépôt git, version figée).
+
+### Phase 1 : mise sous git de la version brute (½ journée)
+1. Attendre la fin de la copie en cours, puis `git init` dans `/home/chris/Programmes/Geoplace`.
+2. Écrire un `.gitattributes` avec `* -text` pour **garder les octets d'origine** (CRLF, CP1252) dans le premier commit.
+3. Commit 1 « Sources d'origine Delphi 4 (2004 et 2008), exécutables et exemples », sans aucune modification. Tag `origine`.
+4. Ajouter un `.gitignore` pour les produits de compilation futurs (`lib/`, `*.o`, `*.ppu`, `backup/`) sans retirer les `.dcu` d'origine.
+
+### Phase 2 : réorganisation minimale (½ journée, commit séparé)
+- Choisir la base (recommandé : 2008, celle de l'exe de référence). Garder 2004 dans l'historique uniquement, ou dans `archives/`.
+- Nouvelle arborescence : `src/commun` (basetype, gcconst, baseProc : une seule copie), `src/plan` (gp), `src/espace` (ge), `src/appli` (gg). Sous git, utiliser `git mv` pour garder l'historique.
+
+### Phase 3 : conversion en UTF-8 (1 à 2 jours)
+1. Script Python avec une **table de codage par fichier** : CP1252 par défaut, CP850 pour les commentaires des 5 fichiers d'origine DOS. Relecture manuelle de ces 5 fichiers et des 2 fichiers contenant des octets de contrôle.
+2. Contrôles automatiques : aucun octet invalide après conversion, reconversion inverse identique pour les fichiers en CP1252 pur, `diff` limité aux lignes non ASCII.
+3. Fins de ligne CRLF → LF : à décider, dans un commit séparé pour garder des `diff` lisibles.
+4. Les **marqueurs internes** (`•†‡¶×#255`) ne sont pas encore touchés à ce stade : ils seront traités en phase 6.
+
+### Phase 4 : fiches `.dfm` → `.lfm` (1 jour)
+1. Passer les DFM binaires en texte : menu Lazarus *Outils › Convertir un DFM binaire en texte*, ou petit programme FPC appelant `ObjectResourceToText`. Commit séparé.
+2. **Créer un projet Lazarus unique** (voir 3.1) à partir de `GeoplanGeospace.dpr`, puis utiliser *Outils › Conversion Delphi › Convertir un projet Delphi en projet Lazarus* (ou *Convertir une unité Delphi* unité par unité) : `.dfm`→`.lfm`, `{$R *.dfm}`→`{$R *.lfm}`, remplacement des propriétés inconnues, unités `Windows`→`LCLIntf, LCLType`.
+3. Relire les `.lfm` : polices `MS Sans Serif`, `Ctl3D`, `OldCreateOrder`, `PixelsPerInch`, actions MDI.
+
+### Phase 5 : inventaire précis des points bloquants (1 jour, en parallèle de la phase 4)
+Lancer une compilation `lazbuild` en mode `{$mode delphi}{$H-}` (pour garder la sémantique ShortString d'origine) et classer les erreurs. Liste attendue :
+
+| Point bloquant | Traitement proposé |
+|---|---|
+| 3 modules DLL et `stdcall`/`GlobalAlloc` entre eux | **un seul exécutable** ; `GPEimpor`/`GPGEimpor` deviennent des unités qui appellent directement les procédures ; chaînes Pascal au lieu de handles `GlobalAlloc` |
+| MDI + `SetParent` entre modules | onglets (`TPageControl`) ou fenêtres indépendantes (décision 4.4) |
+| HDC/GDI dans le moteur graphique | voir 3.2 |
+| `TMetafile` (copier le dessin) | export SVG et PNG vers le presse-papiers |
+| `TRichEdit` | `TMemo`, ou paquet RichMemo si la mise en forme est utile |
+| `WinHelp` + `.hlp` | aide HTML (conversion des `.hlp` ou documentation en ligne) |
+| Registre, `CreateMutex`, `PostMessage` vers une autre instance | `TIniFile`/`TXMLConfig` dans `GetAppConfigDir` ; instance unique via `UniqueInstance` ou un IPC simple |
+| Messages `message WM_…` (souris, clavier, timer) | événements LCL `OnMouseDown`… ; messages privés `LM_USER+n` ou `Application.QueueAsyncCall` |
+| Boucles `PeekMessage` (animations) | `Application.ProcessMessages` ou `TTimer` |
+| Conversions pointeur ↔ `LongInt` (64 bits) | `PtrInt`/`PtrUInt` ; repérage par avertissements FPC `-vh` |
+| `absolute` (10), `{$J+}`, enregistrements d'octets comptés | à vérifier ; directives `{$J+}` et `packed` si des binaires sont lus ou écrits |
+| `GetNearestColor`, `SetMapMode`, `SetWindowOrgEx`, `Arc` à 8 paramètres | couche de compatibilité (3.2, étape A) |
+
+### Phase 6 : première compilation (1 à 2 semaines)
+- But : **un exécutable Linux qui se lance, ouvre un `.g2w` et l'affiche**, même imparfaitement.
+- Unité `WinCompat.pas` qui fournit temporairement les fonctions manquantes (souches) afin d'avancer vite, avec un journal de chaque souche dans `TODO-portage.md`.
+- Ordre : `src/commun` → moteur de calcul plan (sans interface) → dessin plan → interface plan → espace → coquille.
+- **Test intermédiaire utile** : compiler le moteur de calcul seul en programme console (chargement d'une figure, calcul, export texte), avant toute interface graphique.
+- Traiter ensuite les marqueurs internes et les longueurs de noms (UTF-8) : remplacer `•†‡¶#255` par des caractères de contrôle ASCII (`#1`…`#8`) et transformer les tests caractère par caractère accentué en tests de chaîne. Lecture des anciens fichiers en CP1252 : détection et conversion au chargement.
+
+### Phase 7 : moteur graphique (2 à 4 semaines, voir 3.2)
+
+### Phase 8 : interface et finitions (2 à 3 semaines)
+Fenêtres de figures (remplacement du MDI), menus dynamiques, préférences, impression (`Printer4Lazarus`), presse-papiers, aide, langues, curseurs (`LoadCursor` → ressources LCL), raccourcis clavier.
+
+### Phase 9 : tests de non-régression (à préparer dès la phase 1, exécution continue)
+1. **Référence wine** : script `Xvfb :99` + wine + `xdotool` (ouverture, maximisation, capture `import -window`) pour chacun des 210 exemples **reconvertis en CP1252**. Les images vont dans `tests/reference/`.
+2. **Nouvelle version** : mode caché `--export-png fichier.g2w sortie.png` (et `--dump` des coordonnées calculées), sans interface graphique si le moteur de rendu le permet.
+3. **Comparaison** : `compare -metric AE -fuzz 10%` d'ImageMagick, plus une **galerie HTML côte à côte** (référence, port, différence) pour l'examen visuel.
+4. **Tests sans image** : chargement → sauvegarde aller-retour (texte identique), et dump numérique des objets (même valeur à 10⁻⁹ près). Pour avoir une référence numérique côté Windows, il faudrait un petit programme win32 qui appelle `geoplan.dll` (`GPExecuterTexte`, `GPTexteFigure`…) ; cela demande un compilateur croisé FPC i386-win32 (option).
+5. Tests manuels guidés : construction à la souris, animation, déplacement de points libres, rotation 3D, impression, copier-coller.
+
+### Phase 10 : diffusion
+Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellement macOS ; aide ; publication des sources (CeCILL).
+
+**Ordre de grandeur total : 2 à 3 mois à temps partiel.** La phase 6 est la plus incertaine.
+
+## 3. Stratégies recommandées
+
+### 3.1 Un seul exécutable (fortement recommandé)
+La LCL ne fonctionne pas correctement dupliquée dans plusieurs bibliothèques partagées (`.so`) avec des fiches. Fusionner exe et DLL **supprime** `GlobalAlloc`, les `stdcall`, les `SetParent` entre modules et la double instance de `TApplication`, **sans réécrire le moteur** : les procédures exportées restent des procédures Pascal, simplement appelées directement. L'API pour Visual Basic et Word (`gp32`/`ge32`) est abandonnée (décision 4.8).
+
+### 3.2 Moteur graphique, en deux temps
+**Étape A : compatibilité (obtenir vite un dessin).** La LCL fournit dans `LCLIntf` la plupart des fonctions GDI utilisées (`SelectObject`, `CreatePen`, `MoveToEx`, `LineTo`, `Polygon`, `TextOut`, `CreateFontIndirect`, `SetBkMode`, `BitBlt`, `SaveDC`/`RestoreDC`, `GetDeviceCaps`, `SetWindowOrgEx`), émulées sous GTK2 et Qt. Une petite couche ajoute le reste : `Arc` à 8 paramètres → `TCanvas.Arc` ou `RadialPie`, `SetMapMode`, régions, metafile. Le code de `gppredes`/`GEDesFig` reste presque intact.
+
+**Étape B : abstraction (cible recommandée).** Remplacer `DCdeLaFigure: HDC` par un objet `TSurfaceDessin` (classe abstraite : crayon, pinceau, ligne, ellipse, arc, polygone, texte, police), avec plusieurs implémentations :
+- **BGRABitmap pour l'écran** (recommandé) :
+  - rendu **identique sur Linux, Windows et macOS** (moteur de tracé indépendant du système) ;
+  - anticrénelage activable ou non : désactivé, l'aspect GDI d'origine est conservé ;
+  - transparence (faces en 3D) ;
+  - **rendu hors écran sans serveur X**, ce qui permet des tests de non-régression automatiques et l'export PNG.
+- **TCanvas** pour l'imprimante (`Printer4Lazarus`).
+- **SVG** pour « copier le dessin » et l'export vectoriel (remplace le metafile).
+
+Comparaison des options :
+
+| Option | Avantages | Inconvénients |
+|---|---|---|
+| TCanvas LCL seul | aucune dépendance | rendu différent selon GTK, Qt et Windows ; pas d'anticrénelage sous GTK2 ; tests sur images moins fiables |
+| **BGRABitmap derrière une abstraction** | rendu reproductible, anticrénelage, export, tests sans affichage | dépendance externe (paquet Lazarus libre, LGPL modifiée, compatible CeCILL) |
+| Cairo direct ou OpenGL | qualité, rapidité | trop éloignés du code d'origine |
+
+Dans tous les cas, **remapper la police Symbol** vers l'Unicode (α, β, π, ∞…) avec une table dans `Destext.pas`.
+
+### 3.3 Codage des caractères
+Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregistrés), puisque la LCL et les exemples sont déjà en UTF-8. On garde `{$H-}` au début et on passe progressivement aux `AnsiString` (UTF-8) là où des noms ou des expressions peuvent contenir des accents. On lit les anciens fichiers en CP1252 avec détection automatique.
+
+## 4. Décisions
+
+### Prises (07/11/2026)
+- **Base du portage : sources 2008** (avec complexes). Le sens de « codage non valide » est inconnu : à garder en tête lors des tests de la partie complexes.
+- **Binaires d'origine dans git** (exe, dll, hlp, dcu), sans LFS.
+- **Dépôt local** pour l'instant ; copie sur GitHub plus tard.
+- **MDI remplacé par des onglets.**
+- **Fins de ligne : LF pour les sources** (`.pas`, `.lpr`, `.lfm`, `.lpi`, `.inc`, `.md`), dans un commit séparé juste après le passage en UTF-8, déclaré dans `.git-blame-ignore-revs`. **Exemples `.g2w`/`.g3w` laissés en CRLF.**
+- **Moteur graphique : abstraction `TSurfaceDessin` + BGRABitmap pour l'écran** (anticrénelage désactivable, rendu hors écran pour les tests), TCanvas pour l'imprimante, SVG pour la copie. Démarrage possible par la compatibilité `LCLIntf`.
+- **Lazarus 4.x + widgetset Qt6** dès le départ (installation hors dépôts, par exemple avec fpcupdeluxe dans un dossier séparé ; FPC 3.2.2). Livrer `libQt6Pas` avec le programme. Code sans unité propre à un widgetset.
+- **Fichiers de figures : enregistrement en UTF-8 seul, sans BOM ni ligne d'en-tête supplémentaire ; lecture des deux codages (CP1252 ou UTF-8) par détection automatique.**
+  - Corpus de référence pour wine : `Exemples encodage originel/` (209 fichiers en CP1252).
+  - Vérifié : chaque fichier, converti de CP1252 en UTF-8, est identique à son homologue de `Exemples UTF8/` aux octets NUL près. 146 originaux contiennent des octets `#0` (l'ancien programme écrit des chaînes à zéro terminal), qui ont été retirés des versions UTF-8. La lecture doit les ignorer.
+  - `test.g2w` n'existe qu'en UTF-8.
+- **API des DLL `gp32`/`ge32` abandonnée** (et avec elle `geoplan.dll`/`Geospace.dll`) : un seul exécutable. Les fonctions exportées restent des procédures Pascal appelées directement. Un pilotage externe éventuel passera par la ligne de commande.
+- **Aide différée.**
+  - Pendant le portage, `WinHelp` est remplacé par une souche qui affiche « aide non disponible » en **conservant les numéros de contexte** (28 appels `HELP_CONTEXT`, 8 `HELP_INDEX`).
+  - Conversion `.hlp` → HTML plus tard, en tâche séparée : décompilation avec `helpdeco` (à compiler, sources `.rtf`/`.hpj` introuvables), puis ouverture des pages avec `OpenURL`.
+
+- **« À l'identique » = calculs et comportement identiques.** Les tests automatiques bloquants portent sur :
+  - l'aller-retour lecture puis écriture, avec un fichier identique aux octets NUL et au codage près ;
+  - le relevé des valeurs calculées de chaque objet, à 10⁻⁶ près.
+  
+  Les images (wine contre port) servent seulement au contrôle visuel, dans une galerie HTML côte à côte, sans seuil bloquant. Une comparaison d'images avec seuil pourra être ajoutée plus tard si besoin.
+
+**Toutes les décisions de la phase 0 sont prises** (reste l'installation des outils).
+
+## 5. Risques principaux
+- **Codage et ShortString** : erreurs silencieuses dans l'analyseur de phrases (longueurs, indices, `majuscule` sur les accents, marqueurs internes). C'est le risque n°1. Il est atténué par les tests aller-retour sur les 210 exemples.
+- **64 bits** : conversions pointeur ↔ entier et tailles d'enregistrements, d'où des plantages possibles et peu visibles.
+- **MDI et imbrication de fenêtres** : le comportement d'origine ne peut pas être reproduit tel quel.
+- **Rendu** : polices (Symbol, MS Sans Serif), épaisseurs et pointillés des crayons, arcs ; les écarts visuels sont inévitables.
+- **Animations et traces** : boucles `PeekMessage` et bitmaps de traces ; il faudra aussi vérifier la vitesse.
+- **Outil de conversion de Lazarus 3.0** : partiel ; il reste beaucoup de corrections à la main.
+- **Volume** : 117 000 lignes écrites par un seul auteur, avec peu de commentaires structurés et des identifiants en français. Le temps de compréhension est important pour `GEDesFig` et `Arbana`.
+- **Copie de fichiers en cours** pendant l'analyse : l'inventaire peut évoluer.
