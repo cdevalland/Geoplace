@@ -99,10 +99,23 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
 - Le contenu de tous les fichiers déplacés est identique (renommages à 100 %). Les `.dpr` ne sont pas modifiés : leurs chemins `in '…'` ne correspondent plus à l'arborescence, ce qui est sans conséquence puisqu'un projet Lazarus unique les remplacera en phase 4.
 
 ### Phase 3 : conversion en UTF-8 (1 à 2 jours)
-1. Script Python avec une **table de codage par fichier** : CP1252 par défaut, CP850 pour les commentaires des 5 fichiers d'origine DOS. Relecture manuelle de ces 5 fichiers et des 2 fichiers contenant des octets de contrôle.
-2. Contrôles automatiques : aucun octet invalide après conversion, reconversion inverse identique pour les fichiers en CP1252 pur, `diff` limité aux lignes non ASCII.
-3. Fins de ligne CRLF → LF : à décider, dans un commit séparé pour garder des `diff` lisibles.
-4. Les **marqueurs internes** (`•†‡¶×#255`) ne sont pas encore touchés à ce stade : ils seront traités en phase 6.
+**✅ Faite le 07/11/2026** (commits `7d306d5` UTF-8, `278c608` LF, `7da6d6a` `.git-blame-ignore-revs`).
+
+- **Conversion** : script `outils/convertir_utf8.py`, appliqué à 136 fichiers.
+  - Règle : CP1252 partout, sauf dans les commentaires des 4 fichiers hérités de DOS (`Arbana`, `Desexp`, `evana`, `Partiesr`), où les octets 0x80 à 0x9F sont en CP850.
+  - Aucun octet non ASCII n'existait dans le code hors chaînes et commentaires.
+  - Le « … » de `BaseProc.pas`, ligne 482, est resté « … » (CP1252) ; la lecture « à écrire » aurait été possible.
+- **Contrôles** :
+  - les 139 fichiers sont en UTF-8 valide ;
+  - pour les 135 fichiers non DOS, la reconversion en CP1252 est identique à l'octet ;
+  - pour les 4 fichiers DOS, les octets ASCII et le nombre de caractères sont identiques ;
+  - relecture à l'œil des cas ambigus.
+- **Fins de ligne** : passage en LF dans un commit à part. Aucun CR isolé ; seules les fins de ligne ont changé. `.gitattributes` impose `eol=lf` aux sources de `src/` et aux `.md`/`.py`. Le reste (binaires, `.dfm`, exemples, `.dof`/`.cfg`) reste `-text`.
+- **`git blame`** : `.git-blame-ignore-revs` est déclaré (`git config blame.ignoreRevsFile`), si bien que `git blame` remonte au commit `origine`. Sur une autre copie du dépôt, il faudra refaire ce `git config`.
+- **Restent à traiter** :
+  - les **marqueurs internes** (`•†‡¶×`, `#255`), qui font maintenant 2 ou 3 octets : phase 6 ;
+  - les 2 octets de contrôle `#$13` dans des chaînes de `GPExist`/`geexist` : à vérifier en phase 6 ;
+  - les `.dfm`, qui sont toujours en binaire et en CP1252 : phase 4.
 
 ### Phase 4 : fiches `.dfm` → `.lfm` (1 jour)
 1. Passer les DFM binaires en texte : menu Lazarus *Outils › Convertir un DFM binaire en texte*, ou petit programme FPC appelant `ObjectResourceToText`. Commit séparé.
