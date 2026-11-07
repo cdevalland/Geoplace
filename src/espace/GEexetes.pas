@@ -37,8 +37,8 @@ unit GEexetes;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,BaseProc,basetype,GEensCm,GEnumero,
-	gEAtome,GEtype,GEctrl,gcconst,Geconst,GEctExpr,GeDetrob,GEcreobj;
+uses LCLIntf, LCLType, LMessages,SysUtils,BaseProc,basetype,GEensCm,GEnumero,
+	gEAtome,GEtype,GEctrl,gcconst,Geconst,GEctExpr,GeDetrob,GEcreobj, Types, WinCompat;
  {les numéros de phrases sont dans GEincH et les phrases dans GERappel.RC}
 const
 	tst_reussi=0;

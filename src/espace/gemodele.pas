@@ -36,8 +36,8 @@ unit GEmodele;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,basetype,BaseProc,GPbasCal,gcconst,Geconst,GEensCm,
-	GEnumero,GEtype,GEatome;
+uses LCLIntf, LCLType, LMessages,SysUtils,basetype,BaseProc,GPbasCal,gcconst,Geconst,GEensCm,
+	GEnumero,GEtype,GEatome, Types, WinCompat;
 
 const
 	NbModelesMax=50;

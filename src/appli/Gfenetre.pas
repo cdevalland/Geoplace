@@ -37,9 +37,9 @@ unit Gfenetre;
 
 interface
 uses
-	LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
+	LCLIntf, LCLType, LMessages,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
 	GCconst,basetype,BaseProc,GPEimpor,Preferences, ExtCtrls, ComCtrls,
-  ToolWin, ImgList, Buttons,printers;
+  ToolWin, ImgList, Buttons,printers, Types, WinCompat;
 type
 	TFenetreFigureGeoplace = class(TForm)
 		MenuDeLaFigure: TMainMenu;
@@ -516,7 +516,7 @@ if figureInitialementVide then begin
 if pos('.',nomLoc)>0 then begin repeat delete(nomLoc,length(nomLoc),1)
 	until nomLoc[length(nomLoc)]='.';delete(nomLoc,length(nomLoc),1);end;
 if pos(':',nomLoc)>0 then delete(nomLoc,1,pos(':',nomLoc));
-while pos('\',nomLoc)>0 do delete(nomLoc,1,pos('\',nomLoc));
+while pos(PathDelim,nomLoc)>0 do delete(nomLoc,1,pos(PathDelim,nomLoc));{portage : séparateur de chemin \ -> PathDelim}
 result:=nomLoc;
 end;
 {-----------------------------------------------------------------}

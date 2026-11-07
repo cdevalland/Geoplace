@@ -37,9 +37,9 @@ unit GPEditCom;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,GCconst,GPconst,baseType,BaseProc,
-  GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr,GPType, ComCtrls;
+  GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr,GPType, ComCtrls, Types, WinCompat;
 
 Const NbBnOutil=11;
 type

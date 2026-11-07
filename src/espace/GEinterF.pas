@@ -37,8 +37,8 @@ unit GEinterF;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,BaseProc,GEensCm,GENumero,GEtype,GPbasCal,
-	GEatome,GEconstr,GEcovex0,GEpreDes,GEDesFig,GECtExpr,GEctrl,GEcreobj,GEanobj,GEmodele;
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEensCm,GENumero,GEtype,GPbasCal,
+	GEatome,GEconstr,GEcovex0,GEpreDes,GEDesFig,GECtExpr,GEctrl,GEcreobj,GEanobj,GEmodele, Types, WinCompat;
 
 {concerne le style}
 procedure ModifieStyleObjet(fig:PfigureGeospace;i:byte);export;

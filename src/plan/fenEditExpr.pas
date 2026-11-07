@@ -37,8 +37,8 @@ unit fenEditExpr;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCConst,GPconst,baseType,BaseProc,GPatome,Arbana,Destext,Desexp,Menus,fenExpr;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCConst,GPconst,baseType,BaseProc,GPatome,Arbana,Destext,Desexp,Menus,fenExpr, Types, WinCompat;
 
 Const NbBnOutil=11;
 type

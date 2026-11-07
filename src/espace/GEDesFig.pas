@@ -36,9 +36,9 @@ unit GEDesFig;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
+uses LCLIntf, LCLType, LMessages,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr;
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}

@@ -36,8 +36,8 @@ unit GEtexFig;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,dialogs,SysUtils,Controls,Forms,gcconst,Geconst,GEensCm,gEctexpr,gEnumero,BaseProc,basetype,
-	GPGEimpor,gEAtome,GEtype,GEanobj,GEpreDes,GEDesFig,GEctrl,GEmenu,GEmodele;
+uses LCLIntf, LCLType, LMessages,dialogs,SysUtils,Controls,Forms,gcconst,Geconst,GEensCm,gEctexpr,gEnumero,BaseProc,basetype,
+	GPGEimpor,gEAtome,GEtype,GEanobj,GEpreDes,GEDesFig,GEctrl,GEmenu,GEmodele, Types, WinCompat;
 
 type PlisteLignes=^TlisteLignes;
 		 TlisteLignes=record {pour les options interdites}
@@ -674,7 +674,7 @@ remplitTexteFigure(fig,texteFigure);
 reussi:=GPenregistreTexte(texteFigure,nomComplet);
 if reussi then result:=0 else result:=1;
 if reussi and Fig.figureDeGeoplace then with GPtableDesVariablesPartagees^ do begin
-  	while nomComplet[length(nomComplet)]<>'\' do delete(nomComplet,length(nomComplet),1);
+  	while (nomComplet<>'') and (nomComplet[length(nomComplet)]<>PathDelim) do delete(nomComplet,length(nomComplet),1);{portage : séparateur de chemin \ -> PathDelim}
     dernierRepertoireUtilise:=nomComplet;end;
 freeMem(texteFigure,tailleMaxTexteFigure+1);end;
 {-----------------------------------------------------------------}
@@ -688,7 +688,7 @@ if reussi=0 then with tableDesFigures[numero]^ do begin
 	repeat delete(nomLoc,length(nomLoc),1) until nomLoc[length(nomLoc)]='.';
 	delete(nomLoc,length(nomLoc),1);
 	if pos(':',nomLoc)>0 then delete(nomLoc,1,pos(':',nomLoc));
-	while pos('\',nomLoc)>0 do delete(nomLoc,1,pos('\',nomLoc));
+	while pos(PathDelim,nomLoc)>0 do delete(nomLoc,1,pos(PathDelim,nomLoc));{portage : séparateur de chemin \ -> PathDelim}
 	nomFigure:=nomLoc+' : ';
 	nomFic:=nomLoc;
 	figureModifiee:=false;

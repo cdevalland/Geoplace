@@ -36,9 +36,9 @@ unit GEexeCom;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,GPbasCal,GEatome,GEnumero,GEtype,GEprecon,GEconstr,
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,GPbasCal,GEatome,GEnumero,GEtype,GEprecon,GEconstr,
 	GEpreDes,GEDesFig,GEctrl,GEmenu,geLibre,geEnsCm,GEcovex0,GEcovex2,BaseProc,GEpremob,
-  GEtabval;
+  GEtabval, Types, WinCompat;
 
 procedure executeCommande(fig:PfigureGeospace;numero:byte);
 function executeCommandesFigure(fig:PfigureGeospace;c:char):boolean; export;

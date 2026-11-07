@@ -46,7 +46,7 @@ Unit Arbana;
 PS le 8-05-2002 ajout d'une copie de Pchar dans encombrementTexteG}
 
 Interface
-Uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseType,BaseProc,Destext,SysUtils;
+Uses LCLIntf, LCLType, LMessages,BaseType,BaseProc,Destext,SysUtils, Types, WinCompat;
 
 const
 Code_SupEgal=#242;Code_InfEgal=#243;Code_et=#244;Code_ou=#245;Code_non=#246;Code_NonEgal=#247;

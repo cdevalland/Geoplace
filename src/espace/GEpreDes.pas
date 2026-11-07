@@ -37,8 +37,8 @@ unit GEpreDes;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,Geconst,gcconst,basetype,BaseProc,GPbasCal,GEensCm,GEnumero,
-	Gebascal,GEtype,GEcovex0,GEtronc,GEcovex2,GEmaillage;
+uses LCLIntf, LCLType, LMessages,Geconst,gcconst,basetype,BaseProc,GPbasCal,GEensCm,GEnumero,
+	Gebascal,GEtype,GEcovex0,GEtronc,GEcovex2,GEmaillage, Types, WinCompat;
 
 type
 	{types pour les objets dessinables et le bloc dessin tournable}

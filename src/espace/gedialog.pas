@@ -38,8 +38,8 @@ unit GEdialog;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Printers,
-  StdCtrls,ExtCtrls,Geconst,gcconst,basetype,GEatome,GEtype,GEenscm,GERaPour,GEstyle;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Printers,
+  StdCtrls,ExtCtrls,Geconst,gcconst,basetype,GEatome,GEtype,GEenscm,GERaPour,GEstyle, Types, WinCompat;
 
 Const NbBnOutil=9;
 type

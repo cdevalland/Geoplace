@@ -36,8 +36,8 @@ unit GPtriMen;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,ComCtrls,Dialogs,StdCtrls,
-	baseType,GCconst,GPconst,BaseProc,GPatome,GPType,GPmenu,GPfrigo,fenExpr;
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms,ComCtrls,Dialogs,StdCtrls,
+	baseType,GCconst,GPconst,BaseProc,GPatome,GPType,GPmenu,GPfrigo,fenExpr, Types, WinCompat;
 
 type
 	TBoiteFiltreMenu = class(TForm)

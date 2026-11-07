@@ -36,8 +36,8 @@ unit GEobjCli;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,basetype,BaseProc,gcconst,Geconst,GPbasCal,GEnumero,GEtype,GEconstr,
-	GEpreDes,GEDesFig,GESelect,GEcovex0,GPGEimpor;
+uses LCLIntf, LCLType, LMessages,basetype,BaseProc,gcconst,Geconst,GPbasCal,GEnumero,GEtype,GEconstr,
+	GEpreDes,GEDesFig,GESelect,GEcovex0,GPGEimpor, Types, WinCompat;
 
 procedure rechercheObjet(Fig:PfigureGeospace;Xsouris,Ysouris:integer;var numero:byte);
 procedure recherchePoint(Fig:PfigureGeospace;Xsouris,Ysouris:integer;var numero:byte);

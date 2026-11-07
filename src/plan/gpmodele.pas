@@ -36,8 +36,8 @@ unit GPmodele;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,baseType,BaseProc,GPbasCal,Gpenscm,
-	GPnumero,GPType,GPatome;
+uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,GPbasCal,Gpenscm,
+	GPnumero,GPType,GPatome, Types, WinCompat;
 
 const
 	NbModelesMax=50;

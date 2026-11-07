@@ -36,8 +36,8 @@ unit gedetrob;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,basetype,gcconst,Geconst,GEType,GEctExpr,GEconstr,GEctrl,
-	GEcovex0,GEpreDes,GEDesFig,GEmenu;
+uses LCLIntf, LCLType, LMessages,basetype,gcconst,Geconst,GEType,GEctExpr,GEconstr,GEctrl,
+	GEcovex0,GEpreDes,GEDesFig,GEmenu, Types, WinCompat;
 
 procedure detruitSelectionParProgramme(fig:PfigureGeospace;sel:byteSet);
 function detruitSelection(fig:PfigureGeospace;sel:byteSet):boolean;

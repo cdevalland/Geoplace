@@ -36,9 +36,9 @@ unit GEclose;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,GPGEimpor,GEtype,
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,GPGEimpor,GEtype,
 	GEcovex0,GEcovex2,GEconstr,GEpreDes,GEDesFig,GEmaillage,
-	GEctexpr,GElibre,GEfrigo,GEmenu,GEsouris,GEfenCom,GEfenRap;
+	GEctexpr,GElibre,GEfrigo,GEmenu,GEsouris,GEfenCom,GEfenRap, Types, WinCompat;
 
 procedure detruitFigure(var fig:PfigureGeospace);
 {suffit pour une figure sans fenêtre}

@@ -36,8 +36,8 @@ unit GEprecon;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,
-	GPbasCal,Gebascal,GeensCm,Genumero,Getype,GEcovex0,GEcovex2,GEfonction;
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,
+	GPbasCal,Gebascal,GeensCm,Genumero,Getype,GEcovex0,GEcovex2,GEfonction, Types, WinCompat;
 
 {pour être utilisé, un blocCalcul doit être initialisé avec
  bcc_PB (pile des bytes), bcc_PR (pile des réels), bcc_CpBinitial et bcc_CpBmax

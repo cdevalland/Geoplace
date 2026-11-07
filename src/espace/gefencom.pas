@@ -37,8 +37,8 @@ unit GEFenCom;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-	StdCtrls,basetype,BaseProc,GPGEimpor,GEatome,GEtype,Geconst, ExtCtrls;
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	StdCtrls,basetype,BaseProc,GPGEimpor,GEatome,GEtype,Geconst, ExtCtrls, Types, WinCompat;
 
 type
 {Le type de fenêtre pour commentaire, avec écriture des expressions si entre \}

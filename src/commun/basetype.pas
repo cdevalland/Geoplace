@@ -36,7 +36,7 @@ unit BaseType;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,forms,printers,graphics,clipbrd;
+uses LCLIntf, LCLType, LMessages,forms,printers,graphics,clipbrd, Types, WinCompat;
 
 const
   EnsLettres=['A'..'Z','a'..'z'];

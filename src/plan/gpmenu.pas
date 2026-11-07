@@ -36,8 +36,8 @@ Unit GpMenu;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
-Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,controls,
-	GCConst,gpconst,Basetype,BaseProc,fenExpr,GPatome,GPType,Gpenscm,GpModele;
+Uses LCLIntf, LCLType, LMessages,SysUtils,controls,
+	GCConst,gpconst,Basetype,BaseProc,fenExpr,GPatome,GPType,Gpenscm,GpModele, Types, WinCompat;
 
 procedure GPdetruitMenufigure(numero:integer);
 procedure ActualiseMenuFigure(fig:PfigureGeoplan);

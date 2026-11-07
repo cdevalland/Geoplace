@@ -36,8 +36,8 @@ unit GEtriMen;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,basetype,BaseProc,gcconst,GEatome,GEtype,GEfrigo,Geconst, ComCtrls,GPGEimpor;
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,basetype,BaseProc,gcconst,GEatome,GEtype,GEfrigo,Geconst, ComCtrls,GPGEimpor, Types, WinCompat;
 
 type
   TGEBoiteFiltreMenu = class(TForm)

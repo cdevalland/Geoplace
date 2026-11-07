@@ -38,10 +38,10 @@ unit GPfenMer;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls,
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls,
   Forms, Dialogs, GCconst, GPconst, baseType, BaseProc, fenExpr, GPType,
   GPDesFig, GPexeTex, GPtrimen, GPRaPour, GPstyle, GPdialog, GPfenRap, GPFenCom,
-  GPEdit, GPexeclig, GPtabVal, GPValFon, ExtCtrls, GPEditCom, PrintersDlgs;
+  GPEdit, GPexeclig, GPtabVal, GPValFon, ExtCtrls, GPEditCom, PrintersDlgs, Types, WinCompat;
 
 const NbTimerMax=100;
 

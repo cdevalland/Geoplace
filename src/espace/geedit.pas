@@ -38,10 +38,10 @@ unit GEEdit;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls, ComCtrls, Menus,gcconst,Geconst,basetype,BaseProc,GEType,GEfrigo,GETexFig,
   GEmodele,GEctExpr,GEExeTex,GEmenu,GEcreobj,GEDesFig,GEClose,GEpremob,GEnumero,
-  GEatome,ExtCtrls,GPGEimpor,GEpreDes;
+  GEatome,ExtCtrls,GPGEimpor,GEpreDes, Types, WinCompat;
 
 type
 	TGEFenetreEditeur = class(TForm)

@@ -38,8 +38,8 @@ unit GPstyle;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCconst,GPconst,BaseProc,baseType,GPatome,GPType,GPinterF,GPselect,fenExpr;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,GCconst,GPconst,BaseProc,baseType,GPatome,GPType,GPinterF,GPselect,fenExpr, Types, WinCompat;
 
 const
 {Il est important que les constantes ci-dessous soient différentes de

@@ -36,8 +36,8 @@ Unit GEmenu;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
-Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Controls,
-	gcconst,Geconst,basetype,BaseProc,GEatome,GEType,GEensCm,GEmodele,GPGEimpor;
+Uses LCLIntf, LCLType, LMessages,SysUtils,Controls,
+	gcconst,Geconst,basetype,BaseProc,GEatome,GEType,GEensCm,GEmodele,GPGEimpor, Types, WinCompat;
 
 function GEMenuDeLaFigure(numero:integer):hMenu;export;
 procedure GEdetruitMenufigure(numero:integer);

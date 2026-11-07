@@ -36,8 +36,8 @@ unit GPctExpr;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPnumero,GPType,
-	GPatome,GPconstr,fenExpr;
+uses LCLIntf, LCLType, LMessages,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPnumero,GPType,
+	GPatome,GPconstr,fenExpr, Types, WinCompat;
 
 
 

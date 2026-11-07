@@ -36,8 +36,8 @@ unit GPctrl;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPatome,GPfonction,
-		 Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,GPmodele;
+uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPatome,GPfonction,
+		 Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,GPmodele, Types, WinCompat;
 {constantes de code de contrôle pour les donnees partielles, ces constantes
 sont utilisées par la procédure contrôle donnee partielle.}
 const ct_point=51;

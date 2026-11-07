@@ -39,8 +39,8 @@ unit EcritMath;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,
-  baseType,BaseProc,Destext,Arbana,Desexp;
+uses LCLIntf, LCLType, LMessages,SysUtils,
+  baseType,BaseProc,Destext,Arbana,Desexp, Types, WinCompat;
 
 Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
 Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;

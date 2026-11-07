@@ -19,6 +19,13 @@ interface
 uses
   Classes, SysUtils, Types, LCLType, LCLIntf, LMessages, Controls, Forms, Menus, Graphics, Clipbrd, StdCtrls, Printers, Math;
 
+{ ---------- Handles [OK] ----------
+  Sous Win32, THandle avait la taille des HWND/HDC/HBRUSH… Sous FPC/Unix, System.THandle est un
+  LongInt (descripteur de fichier) alors que les handles de la LCL sont des pointeurs 64 bits :
+  le code d'origine, qui range des handles graphiques dans des THandle, les tronquerait. }
+type
+  THandle = PtrUInt;
+
 { ---------- Messages [OK] ---------- }
 { Même disposition en mémoire que TLMessage (on peut donc passer l'un pour l'autre), avec en plus
   les champs WParamLo/Hi, LParamLo/Hi, ResultLo/Hi du TMessage de Delphi (processeurs little-endian). }

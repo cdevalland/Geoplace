@@ -36,11 +36,11 @@ unit GPBase;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Forms,Controls,StdCtrls,GcConst,GPconst,
+Uses LCLIntf, LCLType, LMessages,SysUtils,Forms,Controls,StdCtrls,GcConst,GPconst,
 	BaseProc,Basetype,fenExpr,GPatome,GPType,GPnumero,GPDesFig,GPClose,GPstyle,GPsouris,
 	GPCharge,GPPoste,GPExeTex,GPtexFig,GPexeCom,GPMenu,Destext,Arbana,
 	Desexp,GPdialog,GPctExpr,Graphics,GPEdit,GPFenFig,GPPreDes,
-  GPraPour,GPexeclig,GPFenCom,GPfenRap,GPValFon,GPAnobj;
+  GPraPour,GPexeclig,GPFenCom,GPfenRap,GPValFon,GPAnobj, Types, WinCompat;
 
 	type PtrDouble = ^double;
 

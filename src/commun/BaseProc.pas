@@ -36,7 +36,7 @@ unit BaseProc;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,dialogs,Forms,GCconst,baseType;
+uses LCLIntf, LCLType, LMessages,SysUtils,dialogs,Forms,GCconst,baseType, Types, WinCompat;
 
 var InfosSuspendues:boolean;
 
@@ -596,7 +596,7 @@ begin
 	if GetModuleFileName(GetModuleHandle(FicSource),Path,153)=0 then exit;
  {détermine le chemin de FicSource s'il existe sinon on sort}
 	StrLCopy(Path,Path,StrLen(Path)-StrLen(FicSource)); {pour isoler le chemin}
-	If (Pos('\',StrPas(FicCible))=0) and (Pos(':',StrPas(FicCible))=0) and (StrPas(FicCible)<>'')
+	If (Pos(PathDelim,StrPas(FicCible))=0) and (Pos(DriveDelim,StrPas(FicCible))=0) and (StrPas(FicCible)<>'')
 	then StrCopy(NomCompletCible,Path) else NomCompletCible^:=#0;{StrCopy(NomCompletCible,'');
 	le remplacement ci-dessus diminue de 2 bytes les datas}
 	StrCat(NomCompletCible,FicCible);
@@ -606,7 +606,7 @@ procedure CreeCheminFicIni(FicIni,WinPath,NomCompletIni:Pchar);
 begin
 	GetWindowsDirectory(WinPath,153);
 	If Length(StrPas(WinPath))>3 then
-	begin StrCat(WinPath,'\');StrCopy(NomCompletIni,WinPath);StrCat(NomCompletIni,FicIni) end
+	begin StrCat(WinPath,PathDelim);StrCopy(NomCompletIni,WinPath);StrCat(NomCompletIni,FicIni) end
 	else begin StrCopy(NomCompletIni,WinPath);StrCat(NomCompletIni,FicIni) end;
 end;
 {-----------------------------------------------------------------}
@@ -620,7 +620,7 @@ function NomFig(Nom:string):string;
 {à partir d'un nom complet de fichier renvoie le nom sans le chemin
  et sans l'extension (mot=sting[80]) }
 begin
- while pos('\',Nom)>0 do delete(Nom,1,1);
+ while pos(PathDelim,Nom)>0 do delete(Nom,1,1);{portage : séparateur de chemin \ -> PathDelim}
  while pos(':',Nom)>0 do delete(Nom,1,1);
  while pos('.',Nom)>0 do delete(Nom,length(Nom),1);
  NomFig:=Nom

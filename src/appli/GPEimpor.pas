@@ -37,7 +37,7 @@ unit GPEimpor;
 
 {unite d'importation pour Geoplan-Geospace}
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,sysutils,forms,baseType,BaseProc,GCconst,dialogs;
+uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, WinCompat;
 
 const {dllPlan='GP32.DLL';dllEspace='GE32.DLL';{}
       dllPlan='Geoplan.dll';dllEspace='Geospace.dll';{}

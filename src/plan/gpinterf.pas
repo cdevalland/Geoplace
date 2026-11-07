@@ -37,8 +37,8 @@ unit GPinterf;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,baseType,BaseProc,Gpenscm,GPnumero,GPType,GPbasCal,
-	GPatome,GPconstr,GPDesFig,GPCtExpr,GPctrl,GPcreObj,GPAnobj,GPmodele;
+uses LCLIntf, LCLType, LMessages,GCconst,GPconst,baseType,BaseProc,Gpenscm,GPnumero,GPType,GPbasCal,
+	GPatome,GPconstr,GPDesFig,GPCtExpr,GPctrl,GPcreObj,GPAnobj,GPmodele, Types, WinCompat;
 
 {concerne le style}
 procedure ModifieStyleObjet(fig:PfigureGeoplan;i:byte);export;

@@ -37,9 +37,9 @@ unit GEEditCom;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,gcconst,Geconst,basetype,BaseProc,
-  GEatome,GPGEimpor, ExtCtrls,GEtype, ComCtrls, Menus;
+  GEatome,GPGEimpor, ExtCtrls,GEtype, ComCtrls, Menus, Types, WinCompat;
 
 Const NbBnOutil=11;
 type

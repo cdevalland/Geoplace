@@ -36,10 +36,10 @@ unit GEexeTex;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,Geconst,
+uses LCLIntf, LCLType, LMessages,gcconst,Geconst,
 	 BaseProc,basetype,GEensCm,GEnumero,gEAtome,GEtype,GEcovex0,GEcovex2,GEpreDes,
 	 GEctrl,GEcreobj,SysUtils,GEFenCom,GEsouris,GEexeCom,GEDesFig,GEctExpr,GPGEimpor,
-   GEconstr,GEpremob,GEmenu,GEdetrob,GEexetes,GEmodele,GEfonction,GEanobj,GEtexFig;
+   GEconstr,GEpremob,GEmenu,GEdetrob,GEexetes,GEmodele,GEfonction,GEanobj,GEtexFig, Types, WinCompat;
 
 procedure AjouteLigneCommentaire(fig:PfigureGeospace;Ligne:string);export;
 function executeLigneFigure(fig:PfigureGeospace;ligne:string;

@@ -37,9 +37,9 @@ unit GEValFon;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms,
   Dialogs,Menus, ExtCtrls, ImgList,StdCtrls, Grids,
-  gcconst,Geconst,basetype,BaseProc,GEatome,getype,GPGEimpor,geNumero,gefonction;
+  gcconst,Geconst,basetype,BaseProc,GEatome,getype,GPGEimpor,geNumero,gefonction, Types, WinCompat;
 
 const NbfrigoFoncMax=10;
 

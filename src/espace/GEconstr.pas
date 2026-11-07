@@ -36,8 +36,8 @@ unit GEconstr;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,GeensCm,Genumero,
-	Getype,GEcovex0,GEtronc,GEcovex2,GEprecon,geLibre,GEfonction,GEmodele,GEmaillage;
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,GeensCm,Genumero,
+	Getype,GEcovex0,GEtronc,GEcovex2,GEprecon,geLibre,GEfonction,GEmodele,GEmaillage, Types, WinCompat;
 
 procedure ConstruitObjet(fig:PfigureGeospace;num:byte);
 procedure ConstruitObjetsLiesAuZoom(fig:PfigureGeospace);

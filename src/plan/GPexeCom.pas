@@ -36,8 +36,8 @@ unit GPexeCom;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,gpconst,baseType,BaseProc,GPatome,GPbasCal,GPnumero,GPType,
-	GPconstr,GPpreDes,GPDesFig,GPctrl,GPpremob,GPmenu,GPTabVal;
+uses LCLIntf, LCLType, LMessages,gcconst,gpconst,baseType,BaseProc,GPatome,GPbasCal,GPnumero,GPType,
+	GPconstr,GPpreDes,GPDesFig,GPctrl,GPpremob,GPmenu,GPTabVal, Types, WinCompat;
 
 procedure executeCommande(fig:PfigureGeoplan;numero:byte);
 function executeCommandesFigure(fig:PfigureGeoplan;c:char):boolean; export;

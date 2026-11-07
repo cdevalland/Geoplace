@@ -38,9 +38,9 @@ unit GPFenCom;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls,GCConst,GPconst,BaseType,BaseProc,GPatome,Arbana,Desexp,Destext,fenExpr,GPType,
-  ExtCtrls;
+  ExtCtrls, Types, WinCompat;
 
 type
 {Le type de fenêtre pour commentaire, avec écriture des expressions si entre \}

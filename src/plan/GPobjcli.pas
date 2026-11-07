@@ -36,8 +36,8 @@ unit GPobjcli;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,GCconst,GPconst,BaseType,BaseProc,GPbasCal,GPnumero,GPType,
-	GPconstr,GPpredes,GPDesFig,GPSelect,fenExpr;
+uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,BaseType,BaseProc,GPbasCal,GPnumero,GPType,
+	GPconstr,GPpredes,GPDesFig,GPSelect,fenExpr, Types, WinCompat;
 
 procedure rechercheObjet(Fig:Pfiguregeoplan;Xsouris,Ysouris:integer;var numero:byte);
 var finesse : integer;

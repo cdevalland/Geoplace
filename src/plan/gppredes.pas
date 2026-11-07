@@ -36,8 +36,8 @@ unit GPpreDes;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,classes,graphics,SysUtils,GCconst,GPconst,baseType,BaseProc,
-	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,fenExpr,GPAnobj;
+uses LCLIntf, LCLType, LMessages,math,classes,graphics,SysUtils,GCconst,GPconst,baseType,BaseProc,
+	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,fenExpr,GPAnobj, Types, WinCompat;
 
 const typ_point=1;
 			typ_ligne=2;

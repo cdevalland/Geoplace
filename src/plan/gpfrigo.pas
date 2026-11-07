@@ -36,8 +36,8 @@ unit GPfrigo;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,baseType,BaseProc,GPnumero,GPType,GPconstr,
-	GPDesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenExpr;
+uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,GPnumero,GPType,GPconstr,
+	GPDesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenExpr, Types, WinCompat;
 
 procedure reInitFigure(fig:PfigureGeoplan);
 procedure initFigureSansBlocDessin(fig:PfigureGeoplan);{pour une figure de prototype}

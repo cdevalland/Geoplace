@@ -36,8 +36,8 @@ unit Gphisto;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseProc,BaseType,GCconst,GPnumero,GPType,GPpreDes,GPDesFig,GPAnobj,GPmenu,
-	GPatome;
+uses LCLIntf, LCLType, LMessages,BaseProc,BaseType,GCconst,GPnumero,GPType,GPpreDes,GPDesFig,GPAnobj,GPmenu,
+	GPatome, Types, WinCompat;
 
 procedure basculeHistorique(fig:PfigureGeoplan);
 procedure avanceHistorique(fig:PfigureGeoplan);

@@ -36,11 +36,11 @@ unit GPposte;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,BaseType,BaseProc,GPbasCal,
+uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,BaseType,BaseProc,GPbasCal,
 	 GPatome,GPnumero,GPType,GPctrl,
 	 GPconstr,GPDesFig,GPpremob,GPsouris,Gpdetrob,GPexeCom,GPfrigo,GPselect,
 	 GPctExpr,GPtexFig,GPexeTex,GPCharge,GpCreObj,GPAnobj,Gpenscm,GPmenu,Gphisto,
-	 GPfenCom,GPfenRap,fenEditExpr,fenExpr,GPValFon,Partiesr,MsgBx,GPeditCom;
+	 GPfenCom,GPfenRap,fenEditExpr,fenExpr,GPValFon,Partiesr,MsgBx,GPeditCom, Types, WinCompat;
 
 
 function traiteMessageGP(fig:PfigureGeoplan;var tmsg:Tmessage):boolean; export;

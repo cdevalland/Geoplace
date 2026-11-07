@@ -38,8 +38,8 @@ unit MsgBx;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls,BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr, Types, WinCompat;
 
 type
   TNotreMsgBox = class(TForm)

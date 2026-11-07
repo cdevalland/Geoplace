@@ -36,10 +36,10 @@ unit GPcharge;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,
+uses LCLIntf, LCLType, LMessages,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,
 		 GPbasCal,GPType,GPconstr,GPpredes,GPDesFig,GPpremob,
 		 gpctexpr,gpCtrl,gpAtome,gPcreObj,gpExeTex,GPclose,GPfrigo,GPmodele,
-		 gpmenu,GPfenCom,GPfenRap;
+		 gpmenu,GPfenCom,GPfenRap, Types, WinCompat;
 
 var fenetreGeoplanw:Hwnd;{<>O si geoplanw est déjà ouvert}
 		parametresGeoplanw:string;{pour geoplanw de la part de geoplanw-bis}
@@ -170,7 +170,7 @@ with fig^ do begin fenetre:=fenetreExterne;menuFigure:=0;
 	if nomPas='' then nomFigure:='Figure Géoplan '+chaine(numFig)+' : '
 	else nomFigure:=nomFic+' : ';
   if nomPas<>'' then with tableDesVariablesPartagees^ do begin
-  	while nomPas[length(nomPas)]<>'\' do delete(nomPas,length(nomPas),1);
+  	while (nomPas<>'') and (nomPas[length(nomPas)]<>PathDelim) do delete(nomPas,length(nomPas),1);{portage : séparateur de chemin \ -> PathDelim}
     dernierRepertoireUtilise:=nomPas;end;
   finSablier(fenetreExterne);
   if paragrapheAexecutionDifferee<>nil then

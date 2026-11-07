@@ -36,8 +36,8 @@ unit GEtype;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,dialogs,Graphics,basetype,GPbasCal,gcconst,Geconst,
-	BaseProc,GEensCm,GEnumero,Gebascal,GPGEimpor,GEatome;
+uses LCLIntf, LCLType, LMessages,dialogs,Graphics,basetype,GPbasCal,gcconst,Geconst,
+	BaseProc,GEensCm,GEnumero,Gebascal,GPGEimpor,GEatome, Types, WinCompat;
 
 type
 	PlisteLignes=^TlisteLignes;

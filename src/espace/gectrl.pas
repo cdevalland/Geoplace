@@ -36,9 +36,9 @@ unit gectrl;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,
+uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,
 		 GEatome,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,
-		 GElibre,GEcovex0,GEtronc,GEcovex2,GEctExpr,GEmodele,GEfonction,GEmaillage;
+		 GElibre,GEcovex0,GEtronc,GEcovex2,GEctExpr,GEmodele,GEfonction,GEmaillage, Types, WinCompat;
 {constantes de code de contrôle pour les donnees partielles, ces constantes
 sont utilisées par la procédure contrôle donnee partielle.}
 const ct_point=51;

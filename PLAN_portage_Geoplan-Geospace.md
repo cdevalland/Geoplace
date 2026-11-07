@@ -173,6 +173,13 @@ Liste prévue initialement (à jour dans l'inventaire) :
 | `GetNearestColor`, `SetMapMode`, `SetWindowOrgEx`, `Arc` à 8 paramètres | couche de compatibilité (3.2, étape A) |
 
 ### Phase 6 : première compilation (1 à 2 semaines)
+**✅ But atteint le 07/11/2026** : `lazbuild --ws=qt6 src/GeoplanGeospace.lpi` produit `bin/GeoplanGeospace`, qui démarre, ouvre et dessine `LOSANGE.G2W` (plan) et `CUBE2.G3W` (espace). Souches et points restants : **[doc/souches.md](doc/souches.md)**.
+
+Lancement :
+```bash
+bin/GeoplanGeospace exemples/utf8/Plan/Exemple1Plan/LOSANGE.G2W
+```
+
 - But : **un exécutable Linux qui se lance, ouvre un `.g2w` et l'affiche**, même imparfaitement.
 - Unité `WinCompat.pas` qui fournit temporairement les fonctions manquantes (souches) afin d'avancer vite, avec un journal de chaque souche dans `TODO-portage.md`.
 - Ordre : `src/commun` → moteur de calcul plan (sans interface) → dessin plan → interface plan → espace → coquille.

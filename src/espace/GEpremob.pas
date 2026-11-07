@@ -36,8 +36,8 @@ unit GEpremob;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,Geconst,basetype,BaseProc,GPbasCal,GPGEimpor,GEnumero,GEtype,
-	GEconstr,GEpreDes,GEDesFig,GEctexpr,GEctrl,Gebascal,GEcovex0,GEcovex2,GEprecon;
+uses LCLIntf, LCLType, LMessages,gcconst,Geconst,basetype,BaseProc,GPbasCal,GPGEimpor,GEnumero,GEtype,
+	GEconstr,GEpreDes,GEDesFig,GEctexpr,GEctrl,Gebascal,GEcovex0,GEcovex2,GEprecon, Types, WinCompat;
 
 procedure recolleCollesSaufLibreActif(fig:PfigureGeospace;var ens:byteSet);  
 procedure reConstruitPartieMobile(fig:PfigureGeospace);

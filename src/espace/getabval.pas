@@ -37,8 +37,8 @@ unit GEtabVal;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
-  BaseProc,basetype,gcconst,Geconst,GEatome,GEtype,GEconstr,GPGEimpor,Menus, StdCtrls;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
+  BaseProc,basetype,gcconst,Geconst,GEatome,GEtype,GEconstr,GPGEimpor,Menus, StdCtrls, Types, WinCompat;
 
 const NbLignesMax=500;
 type

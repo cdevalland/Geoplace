@@ -38,8 +38,8 @@ unit infobj;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr, Types, WinCompat;
 
 type
   TInfoObj = class(TForm)

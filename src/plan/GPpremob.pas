@@ -38,7 +38,7 @@ unit GPpremob;
 interface
 uses GCconst,GPconst,baseType,BaseProc,GPbasCal,fenExpr,GPnumero,GPType,
 	GPconstr,GPDesFig,
-	GPctExpr,GPctrl,LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils;
+	GPctExpr,GPctrl,LCLIntf, LCLType, LMessages,SysUtils, Types, WinCompat;
 
 procedure reConstruitPartieMobile(fig:PfigureGeoplan);
 procedure ReCalculeMobilite(fig:PfigureGeoplan);

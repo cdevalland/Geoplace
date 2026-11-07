@@ -36,7 +36,7 @@ unit Gpdetrob;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseType,GCconst,GPconst,GPType,GPctExpr,GPconstr,GPctrl,GPDesFig;
+uses LCLIntf, LCLType, LMessages,BaseType,GCconst,GPconst,GPType,GPctExpr,GPconstr,GPctrl,GPDesFig, Types, WinCompat;
 
 procedure detruitSelectionParProgramme(fig:PfigureGeoplan;sel:byteSet);
 function detruitSelection(fig:PfigureGeoplan;sel:byteSet):boolean;

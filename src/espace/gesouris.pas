@@ -36,9 +36,9 @@ unit GEsouris;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,gcconst,Geconst,BaseProc,GEatome,GPbasCal,GEnumero,
+uses LCLIntf, LCLType, LMessages,math,SysUtils,gcconst,Geconst,BaseProc,GEatome,GPbasCal,GEnumero,
 	GEtype,basetype,GEprecon,GEconstr,GEDesFig,GEpremob,GEobjCli,GEctrl,
-	Gebascal,GEpreDes,GEcovex0,GEcreobj,GEanobj,geLibre,GPGEimpor;
+	Gebascal,GEpreDes,GEcovex0,GEcreobj,GEanobj,geLibre,GPGEimpor, Types, WinCompat;
 
 procedure boutonDroitAppuye(fig:PfigureGeospace;var msg:Tmessage);
 procedure disposeBlocSouris(fig:PfigureGeospace);

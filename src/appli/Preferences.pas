@@ -37,8 +37,8 @@ unit Preferences;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, FileCtrl, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  ExtCtrls, StdCtrls,BaseProc,GPEimpor,gcconst, Menus, CheckLst,baseType;
+  LCLIntf, LCLType, LMessages, FileCtrl, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  ExtCtrls, StdCtrls,BaseProc,GPEimpor,gcconst, Menus, CheckLst,baseType, Types, WinCompat;
 
 const
   suffPref='.cfg';

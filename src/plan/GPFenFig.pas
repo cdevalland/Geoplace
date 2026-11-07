@@ -38,11 +38,11 @@ unit GPFenFig;
 {La fenetre de la figure peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms,
 	 Dialogs,ExtCtrls, StdCtrls, Menus,MsgBx,
    GCconst,GPconst,baseType,BaseProc,fenExpr,GPType,GPPoste,GPDesFig,GPdialog,GPexeCom,
    GPpremob,GPmenu,GPSouris,GPexeclig,GPstyle,GPtriMen,GPRaPour,
-   GPfenRap,GPFenCom,GPEdit,GPpreDes;
+   GPfenRap,GPFenCom,GPEdit,GPpreDes, Types, WinCompat;
 
 type
 	TGPFen = class(TForm)

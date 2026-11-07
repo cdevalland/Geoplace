@@ -37,10 +37,10 @@ unit GfenPrin;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Forms, Controls, Menus,
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
-  Dialogs;
+  Dialogs, Types, WinCompat;
 
 type
 	TFenetrePrincipale = class(TForm)
@@ -533,7 +533,7 @@ panel1.visible:=avecMessage;
 with GPtableDesVariablesPartagees^ do begin
 	dossierAideGeoplace:=paramstr(0);
   repeat delete(dossierAideGeoplace,length(dossierAideGeoplace),1)
-  until (dossierAideGeoplace[length(dossierAideGeoplace)]='\')or(dossierAideGeoplace='');
+  until (dossierAideGeoplace='')or(dossierAideGeoplace[length(dossierAideGeoplace)]=PathDelim);{portage : séparateur de chemin \ -> PathDelim}
   end;
 nomFic:=paramstr(1);
 if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+paramStr(i);

@@ -38,9 +38,9 @@ unit GEExecLig;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Dialogs,Graphics, Controls, Forms,
+	LCLIntf, LCLType, LMessages, SysUtils, Classes, Dialogs,Graphics, Controls, Forms,
 	StdCtrls, ComCtrls,basetype,GEType,gcconst,Geconst,GEExeTex,BaseProc, Menus,GEfenRap,
-	GEcharge,GPGEimpor,GEDesFig,GEEdit,GEconstr,GEAtome,GEmenu,GEctexpr,GEposte;
+	GEcharge,GPGEimpor,GEDesFig,GEEdit,GEconstr,GEAtome,GEmenu,GEctexpr,GEposte, Types, WinCompat;
 
 const
 			PhraseActiverLaFigure='Activer la figure';

@@ -36,8 +36,8 @@ unit GEcovex2;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
-	geEnsCm,GEnumero,GEcovex0,geTronc;
+uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
+	geEnsCm,GEnumero,GEcovex0,geTronc, Types, WinCompat;
 
 procedure DisposeBlocConvexe(var P:pointer);
 procedure NewBlocConvexe(var P:pointer);

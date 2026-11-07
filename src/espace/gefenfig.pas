@@ -38,11 +38,11 @@ unit GEFenFig;
 {La fenetre de la figure pour un contrôle ActiveX, peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,
+uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms,
 	 Dialogs,ExtCtrls, StdCtrls, Menus,gcconst,Geconst,GPGEimpor,
    basetype,BaseProc,GEType,GEctExpr,GEposte,GEDesFig,GEdialog,GEexeCom,
    GEpremob,GEmenu,GESouris,GEExecLig,GEstyle,GETriMen,GERaPour,
-   GEfenRap,GEFenCom,GEEdit;
+   GEfenRap,GEFenCom,GEEdit, Types, WinCompat;
 
 type
 	TGEFen = class(TForm)

@@ -44,7 +44,7 @@ unit Destext;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,baseType,BaseProc;
+uses LCLIntf, LCLType, LMessages,SysUtils,baseType,BaseProc, Types, WinCompat;
 
 {variables à utiliser uniquement dans les autres unit de la dll}
 var  largL,hautL,OldLargL,OldHautL:byte;

@@ -38,8 +38,8 @@ unit fenExpr;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
-  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers;
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
+  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers, Types, WinCompat;
 
 
 type

@@ -36,8 +36,8 @@ unit GEatome;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Dialogs,Forms,basetype,BaseProc,gcconst,Geconst,GPGEimpor,
-	GEchainesFrancais,GEChainesAnglais,GEChainesAllemand,GEchainesItalien;
+uses LCLIntf, LCLType, LMessages,SysUtils,Dialogs,Forms,basetype,BaseProc,gcconst,Geconst,GPGEimpor,
+	GEchainesFrancais,GEChainesAnglais,GEChainesAllemand,GEchainesItalien, Types, WinCompat;
 
 type
 	PphraseEclatee=^TphraseEclatee;

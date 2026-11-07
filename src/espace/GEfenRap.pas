@@ -37,8 +37,8 @@ unit GEfenRap;
 
 interface
 uses
-	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
-	BaseProc,basetype,gcconst,Geconst,GPGEimpor,GEatome,GEtype,GEanobj,GESelect,GEnumero;
+	LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
+	BaseProc,basetype,gcconst,Geconst,GPGEimpor,GEatome,GEtype,GEanobj,GESelect,GEnumero, Types, WinCompat;
 
 const NbItemMax=NbOCmax+5;{marge pour les sous-titres}
 type

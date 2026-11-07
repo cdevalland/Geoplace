@@ -36,10 +36,10 @@ unit GEcharge;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Graphics,gcconst,Geconst,basetype,BaseProc,
+uses LCLIntf, LCLType, LMessages,SysUtils,Graphics,gcconst,Geconst,basetype,BaseProc,
 		 GPbasCal,GEtype,GEconstr,GEpreDes,GEDesFig,GEpremob,GElibre,GEexeCom,
 		 geCtexpr,geCtrl,gEAtome,GEcreobj,gEExeTex,GEclose,GEfrigo,GEcovex2,
-		 GEmenu,GEmodele,GPGEimpor,GEmaillage;
+		 GEmenu,GEmodele,GPGEimpor,GEmaillage, Types, WinCompat;
 
 procedure previentFigureAdupliquer(fig:PfigureGeospace);export;
 procedure initFigure(fig:PfigureGeospace);
@@ -199,7 +199,7 @@ with fig^ do begin fenetre:=fenetreExterne;
   if paragrapheAexecutionDifferee<>nil then
   	postMessage(GPtableDesVariablesPartagees.fenetreMereDeGE32,wm_User+wm_fenetreDLL,0,65536*numFig+id_executionDifferee);
   if nomPas<>'' then with GPtableDesVariablesPartagees^ do begin
-  	while nomPas[length(nomPas)]<>'\' do delete(nomPas,length(nomPas),1);
+  	while (nomPas<>'') and (nomPas[length(nomPas)]<>PathDelim) do delete(nomPas,length(nomPas),1);{portage : séparateur de chemin \ -> PathDelim}
     dernierRepertoireUtilise:=nomPas;end;
  end;
 finSablier(fenetreExterne);

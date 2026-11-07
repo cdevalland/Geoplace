@@ -36,8 +36,8 @@ unit GEtronc;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,basetype,BaseProc,GPbasCal,Gebascal,Geconst,GEtype,
-	geEnsCm,GEnumero,GEcovex0;
+uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal,Gebascal,Geconst,GEtype,
+	geEnsCm,GEnumero,GEcovex0, Types, WinCompat;
 
 type
 

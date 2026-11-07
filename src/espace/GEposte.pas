@@ -36,11 +36,11 @@ unit GEposte;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,
+uses LCLIntf, LCLType, LMessages,gcconst,
 	Geconst,BaseProc,basetype,GEatome,GPbasCal,GEnumero,GEtype,SysUtils,GEctrl,
 	GEconstr,GEpreDes,GEDesFig,GEcovex2,GEpremob,GEsouris,GEDetrob,GEexeCom,
 	GEfrigo,GEctExpr,GEtexFig,GEexeTex,GEcharge,GEcreobj,GEanobj,GEcovex0,GEhisto,
-	GEensCm,GESelect,GEmenu,GEfenCom,GEfenRap,GPGEimpor,GEvalFon,GEEditCom;
+	GEensCm,GESelect,GEmenu,GEfenCom,GEfenRap,GPGEimpor,GEvalFon,GEEditCom, Types, WinCompat;
 
 function traiteMessageCommande(fig:PfigureGeospace;wParam:word;Lparam:longint):boolean;
 function traiteMessageGE(fig:PfigureGeospace;var tmsg:Tmessage):boolean; export;

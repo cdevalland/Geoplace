@@ -36,9 +36,9 @@ unit GPsouris;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,gcconst,gpconst,BaseProc,GPbasCal,GPnumero,GPType,basetype,
+uses LCLIntf, LCLType, LMessages,math,SysUtils,gcconst,gpconst,BaseProc,GPbasCal,GPnumero,GPType,basetype,
 	GPatome,GPconstr,GPpredes,GPDesFig,GPpremob,GPobjcli,
-  GpCreobj,GPAnobj,fenExpr,infobj;
+  GpCreobj,GPAnobj,fenExpr,infobj, Types, WinCompat;
 
 procedure boutonDroitAppuye(fig:PfigureGeoplan;var msg:Tmessage);
 procedure boutonDroitLache(fig:PfigureGeoplan;var msg:Tmessage);

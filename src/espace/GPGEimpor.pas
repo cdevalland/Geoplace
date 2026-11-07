@@ -38,7 +38,7 @@ unit GPGEimpor;
 {unite d'importation pour GE32}
 interface
 
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,graphics,basetype;
+uses LCLIntf, LCLType, LMessages,graphics,basetype, Types, WinCompat;
 
 type PItemChaineMath=^TItemChaineMath;
 		TItemChaineMath=object

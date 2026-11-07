@@ -36,10 +36,10 @@ unit GEcreobj;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,GPGEimpor,
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,GPGEimpor,
 	basetype,BaseProc,GEatome,GEensCm,GEnumero,GEtype,GPbasCal,GEcovex0,
 	GEcovex2,GElibre,GEprecon,GEconstr,GEpreDes,GEDesFig,GEctExpr,GEctrl,GEanobj,
-	GEpremob,GEtexfig,Gebascal,GEmenu,GEfonction,GEmodele,GEmaillage;
+	GEpremob,GEtexfig,Gebascal,GEmenu,GEfonction,GEmodele,GEmaillage, Types, WinCompat;
 
 const profondeurFrigoMax=10;
 var frigoProvisoire:array[1..profondeurFrigoMax] of PfigureGeospace;

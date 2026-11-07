@@ -36,8 +36,8 @@ unit GEhisto;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseProc,basetype,gcconst,GEnumero,GEtype,GEpreDes,GEDesFig,GEanobj,GEmenu,
-	GEatome,GEcovex2;
+uses LCLIntf, LCLType, LMessages,BaseProc,basetype,gcconst,GEnumero,GEtype,GEpreDes,GEDesFig,GEanobj,GEmenu,
+	GEatome,GEcovex2, Types, WinCompat;
 
 procedure basculeHistorique(fig:PfigureGeospace);
 procedure avanceHistorique(fig:PfigureGeospace);

@@ -36,9 +36,9 @@ unit GEfrigo;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,
+uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,
 	GEctexpr,GEpreDes,GEDesFig,GEatome,GEtexFig,GEexetex,GElibre,GEcovex2
-	,GEmenu,GEfonction,GEmodele,GPGEimpor,GEmaillage;
+	,GEmenu,GEfonction,GEmodele,GPGEimpor,GEmaillage, Types, WinCompat;
 
 const numCRTime=13;
 

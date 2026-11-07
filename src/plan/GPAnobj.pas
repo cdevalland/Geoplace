@@ -36,8 +36,8 @@ unit GPAnobj;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,BaseProc,baseType,GPatome,Gpenscm,GPnumero,
-	GPType,GPbasCal,GPconstr,GPctExpr,GPctrl,Destext,GPmodele,GPfonction;
+uses LCLIntf, LCLType, LMessages,GCconst,GPconst,BaseProc,baseType,GPatome,Gpenscm,GPnumero,
+	GPType,GPbasCal,GPconstr,GPctExpr,GPctrl,Destext,GPmodele,GPfonction, Types, WinCompat;
 
 {ces deux fonctions sont reportées dans BaseProc
 function phraseRemplieSimple(numPhrase:word;donnees:string):string; export;

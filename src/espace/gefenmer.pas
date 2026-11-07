@@ -38,10 +38,10 @@ unit GEfenMer;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,GEatome,
+  LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,GEatome,
   gcconst,Geconst,basetype,BaseProc,GEtype,GPGEimpor,GEexeTex,GEpremob,GEtrimen,
   GERaPour,GEstyle,GEdialog,GEfenRap,GEFenCom,GEEdit,GEExecLig,GEtabVal,GEvalFon,
-  GEEditCom;
+  GEEditCom, Types, WinCompat;
 
 const NbTimerMax=100;
 

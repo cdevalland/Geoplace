@@ -36,11 +36,11 @@ unit GEBase;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Forms,Controls,StdCtrls,
+Uses LCLIntf, LCLType, LMessages,SysUtils,Forms,Controls,StdCtrls,
 	gcconst,Geconst,BaseProc,basetype,GEatome,GEType,GENumero,GEDesFig,GEClose,
 	GEstyle,GEsouris,GEcharge,GEposte,GEExeTex,GETexFig,GEexeCom,GEmenu,GPGEimpor,
 	GEdialog,GEctExpr,Graphics,GEEdit,GEFenFig,GEpreDes,
-  GERaPour,GEExecLig,GEFenCom,GEfenRap,GEvalFon;
+  GERaPour,GEExecLig,GEFenCom,GEfenRap,GEvalFon, Types, WinCompat;
 
 	type PtrDouble = ^double;
   const NomrotVerticale='rotVerticale';NomrotHorizontale='rotHorizontale';NomrotFrontale='rotFrontale';

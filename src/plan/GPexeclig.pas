@@ -38,9 +38,9 @@ unit GPexeclig;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Dialogs,Graphics,
+	LCLIntf, LCLType, LMessages, SysUtils, Dialogs,Graphics,
 	 GCconst,GPconst,BaseType,GPType,GPExeTex,BaseProc, Menus,GPfenRap,
-	GPconstr,GPcharge,fenExpr,GPDesFig,GPEdit,GPPoste,gpmenu,gpatome,GPctexpr;
+	GPconstr,GPcharge,fenExpr,GPDesFig,GPEdit,GPPoste,gpmenu,gpatome,GPctexpr, Types, WinCompat;
 
 const
 			PhraseActiverLaFigure='Activer la figure';
