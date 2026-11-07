@@ -211,7 +211,21 @@ Restent pour plus tard : la surface SVG (copie vectorielle, phase 8 avec le pres
 
 
 ### Phase 8 : interface et finitions (2 à 3 semaines)
-Fenêtres de figures (remplacement du MDI), menus dynamiques, préférences, impression (`Printer4Lazarus`), presse-papiers, aide, langues, curseurs (`LoadCursor` → ressources LCL), raccourcis clavier.
+**✅ Faite le 07/11/2026** (décisions en 4, fin). Aide toujours différée.
+
+- **Onglets à la place du MDI** (`appli/GfenPrin.pas`, `appli/Gfenetre.pas`).
+  - Chaque fenêtre de figure est placée, dès sa création, dans un cadre de la zone des figures. Elle ne change ensuite jamais de parent : la LCL recréerait son handle, que le moteur a déjà retenu.
+  - Onglets visibles dès que deux figures sont ouvertes ; menu *Fenêtre* : *Onglets*, *Mosaïque horizontale*, *Mosaïque verticale* (chaque figure y a un en-tête, en couleur pour la figure active ; un clic dans une figure l'active).
+  - *Fermer la figure active* (action standard MDI de Delphi, restée vide à la conversion) : rebranchée, raccourci Ctrl+F4.
+  - Fermeture de Geoplace : chaque figure est consultée (enregistrement proposé), comme le faisait le MDI.
+- **Menus de la figure fusionnés** dans la barre principale (Fichier, Créer, Piloter, Afficher, Divers, Editer, [Vues], Fenêtre, Aide, Options), comme sous Windows. `TMainMenu.Merge` de la LCL crée sous Qt une barre séparée pour une fiche intégrée : les menus de la figure active sont donc déplacés dans la barre principale, puis rendus à la figure.
+- **Fenêtres annexes** (dialogues, styles, rappels, éditeur, préférences) : rattachées à la zone des figures (`zoneFiguresGeoplace`), l'équivalent de la zone client du MDI. Rattachées à la fenêtre principale, elles ne recevaient plus les clics de leurs boutons.
+- **Préférences dans un fichier** au lieu du registre : `GeoplanGeospace.ini`, section `[Geoplace]`, dans le dossier de configuration de l'utilisateur (`~/.config/GeoplanGeospace/` sous Linux). Nouvelle option *Options → Lisser les traits* (anticrénelage, enregistrée). L'association des fichiers `.g2w`/`.g3w` est laissée à l'installeur (phase 10).
+- **Instance unique** (`appli/InstanceUnique.pas`, AdvancedIPC de FPC) : un fichier ouvert alors que Geoplace tourne déjà est envoyé à l'instance ouverte, qui l'affiche dans un nouvel onglet. Sans fichier, une seconde instance n'est lancée que si la préférence `MultiLancement` ne vaut pas `Non` (comportement d'origine). `GEOPLACE_INSTANCE_UNIQUE=0` désactive le mécanisme (tests).
+- **Impression** : `Printer4Lazarus` (livré avec Lazarus). *Configurer l'imprimante* ouvre la mise en page ; le choix de l'imprimante se fait au moment d'imprimer (fenêtre d'impression du système), car hors de Windows la mise en page ne le propose pas.
+- **Copie vectorisée et image vectorielle : SVG** au lieu du métafichier EMF (`commun/SurfaceSVG.pas`). La surface SVG dérive de la surface BGRABitmap et en reprend la géométrie ; le presse-papiers reçoit le SVG (`image/svg+xml`) et une image PNG du même dessin. *Enregistrer une image* propose `.jpg` ou `.svg`.
+- **Curseurs** de Geoplan et Geospace (mains, crayon d'écriture…) : extraits des ressources Windows par `outils/extrait_curseurs.py` dans `src/commun/curseurs.inc`, chargés par `WinCompat.LoadCursor`/`SetCursor`.
+- **Galerie de non-régression** (`tests/captures.sh portage -o tests/sortie/phase8`) : aucune nouvelle fenêtre d'erreur (seul `Pick.g2w` échoue, comme l'original). Écart moyen 2,2 % (1,7 % en phase 7) : la zone des figures est plus haute qu'avec le MDI, et le moteur y centre et y met à l'échelle la figure (surtout en 3D), d'où des traits décalés de quelques pixels. `galerie.py` recherche désormais le meilleur décalage vertical pour chaque exemple. Les plus forts écarts restent ceux des surfaces 3D denses, dus au lissage.
 
 ### Phase 9 : tests de non-régression (à préparer dès la phase 1, exécution continue)
 **✅ Captures d'écran en place le 07/11/2026** (voir `tests/LISEZMOI.md`).
@@ -294,6 +308,11 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
 - **Méthode : surface à appels GDI.** Le code de dessin d'origine garde ses appels `CreatePen`, `SelectObject`, `LineTo`, `TextOut`… ; seuls ses paramètres `DC:HDC` deviennent `DC:TSurfaceDessin`.
 - **Anticrénelage activé, désactivable** (préférence en phase 8 ; variable d'environnement `GEOPLACE_ANTICRENELAGE=0` en attendant).
 - **Caractères en police Symbol** (préfixe `~` : lettres grecques, ∞, ∅…) : convertis en Unicode et écrits dans la police courante, car la police Symbol de Windows et son codage n'existent pas sous Linux ni macOS.
+
+### Prises pendant la phase 8 (07/11/2026)
+- **Onglets et mosaïque** : les onglets par défaut, et une mosaïque horizontale ou verticale pour voir plusieurs figures à la fois (la cascade, sans objet sans fenêtres flottantes, est remplacée par le retour aux onglets).
+- **Instance unique par AdvancedIPC** (unité livrée avec FPC) plutôt que par le paquet UniqueInstance : rien de plus à installer pour compiler.
+- Prises sans demander, faute d'équivalent : préférences dans un fichier `.ini` ; SVG pour la copie vectorielle ; choix de l'imprimante au moment d'imprimer.
 
 ## 5. Risques principaux
 - **Codage et ShortString** : erreurs silencieuses dans l'analyseur de phrases (longueurs, indices, `majuscule` sur les accents, marqueurs internes). C'est le risque n°1. Il est atténué par les tests aller-retour sur les 210 exemples.

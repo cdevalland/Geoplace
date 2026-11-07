@@ -152,7 +152,7 @@ if ensembleCommandes<>[] then begin
   installeChaine('$r'+phraseDeNumero(MotGoRappelCommandes));
   completeListeAvec(ensembleCommandes);end;
 if figureDeGeoplace then  LCLIntf.getClientRect(
-	GPtableDesVariablesPartagees^.fenetreAccueilGeoplace,rectMax)
+	GPtableDesVariablesPartagees^.zoneFiguresGeoplace,rectMax)
 	else LCLIntf.getWindowRect(getDeskTopWindow,rectMax);
 clientwidth:=largeurMaxItem+15;
 if left+width>rectMax.right then

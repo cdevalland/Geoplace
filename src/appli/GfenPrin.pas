@@ -40,7 +40,7 @@ interface
 uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
-  Dialogs, Types, WinCompat;
+  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat;
 
 type
 	TFenetrePrincipale = class(TForm)
@@ -149,12 +149,37 @@ type
     procedure FormMouseWheel(Sender: TObject; Shift: TShiftState;
       WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);
 	private
+    {portage : onglets et mosaïque à la place du MDI (phase 8)}
+    ZoneFigures:TPanel;{contient un cadre par figure, sans jamais en changer le parent}
+    OngletsFigures:TTabControl;{onglets, un par cadre de ZoneFigures}
+    CadresFigures:TList;{les TCadreFigure, dans l'ordre des onglets}
+    FFigureActive:TfenetreFigureGeoplace;
+    ModeFenetres:integer;{0 : onglets ; 1 : mosaïque horizontale ; 2 : mosaïque verticale}
+    ItemLissage:TMenuItem;{portage : anticrénelage des figures (phase 7)}
     boutonsAactualiser:boolean;
     sansFichierRecent,avecMessage:boolean;
     largeurMessage,hauteurMessage:integer;
     fichierRecent,futurFichierRecent:array[1..NbFichiersRecentMax]of string;
     fichierParametreBis:string;{si explorateur avec Geoplace déjà ouvert}
     geoplace_fermetureEnCours:boolean;
+    function FigureActive:TfenetreFigureGeoplace;
+    function NombreDeFigures:integer;
+    function FigureNumero(i:integer):TfenetreFigureGeoplace;
+    procedure ActiveFigure(fille:TfenetreFigureGeoplace);
+    procedure FigureFermee(fille:TfenetreFigureGeoplace);
+    procedure LibereCadre(Data:PtrInt);
+    procedure DisposeFigures;
+    procedure OngletsFiguresChange(Sender:TObject);
+    procedure ZoneFiguresResize(Sender:TObject);
+    procedure EnteteFigureClick(Sender:TObject);
+    procedure ChoixOnglets(Sender:TObject);
+    procedure ChoixMosaiqueH(Sender:TObject);
+    procedure ChoixMosaiqueV(Sender:TObject);
+    procedure ChoisitModeFenetres(mode:integer);
+    procedure ActualiseTitresFigures;
+    procedure ItemLissageClick(Sender:TObject);
+    procedure FusionneMenus(fille:TfenetreFigureGeoplace);
+    procedure SepareMenus(fille:TfenetreFigureGeoplace);
     procedure CreateMDIChild(const Name: string);
     procedure WMagitSurMenuPrincipal(var message: Tmessage);
     	message wm_user+wm_agitSurMenuPrincipal;
@@ -180,7 +205,168 @@ var
 implementation
 
 {$R *.lfm}
-uses Gfenetre;
+
+{portage : cadre d'une figure dans ZoneFigures ; l'en-tête (nom de la figure) n'est
+ visible qu'en mosaïque}
+type TCadreFigure=class(TPanel)
+  Entete:TPanel;
+  Fille:TfenetreFigureGeoplace;
+  end;
+
+function TFenetrePrincipale.NombreDeFigures:integer;
+begin result:=CadresFigures.count;end;
+
+function TFenetrePrincipale.FigureNumero(i:integer):TfenetreFigureGeoplace;
+begin result:=TCadreFigure(CadresFigures[i]).Fille;end;
+
+function TFenetrePrincipale.FigureActive:TfenetreFigureGeoplace;
+begin result:=FFigureActive;end;
+
+procedure TFenetrePrincipale.ActualiseTitresFigures;
+var i:integer;cadre:TCadreFigure;nom:string;
+begin for i:=0 to CadresFigures.count-1 do begin
+  cadre:=TCadreFigure(CadresFigures[i]);if cadre.Fille=nil then continue;
+  nom:=ExtractFileName(cadre.Fille.caption);
+  if (i<OngletsFigures.Tabs.count)and(OngletsFigures.Tabs[i]<>nom) then OngletsFigures.Tabs[i]:=nom;
+  if cadre.Entete.caption<>nom then cadre.Entete.caption:=nom;
+  if cadre.Fille=FFigureActive then begin
+    cadre.Entete.color:=clHighlight;cadre.Entete.font.color:=clHighlightText;end
+  else begin cadre.Entete.color:=clBtnFace;cadre.Entete.font.color:=clBtnText;end;
+  end;
+end;
+
+procedure TFenetrePrincipale.ZoneFiguresResize(Sender:TObject);
+var n,i,lignes,colonnes,l,c,larg,haut:integer;cadre:TCadreFigure;
+begin n:=CadresFigures.count;
+OngletsFigures.visible:=(ModeFenetres=0)and(n>1);
+if n=0 then exit;
+if ModeFenetres=0 then begin
+  for i:=0 to n-1 do begin cadre:=TCadreFigure(CadresFigures[i]);
+    cadre.Entete.visible:=false;cadre.Align:=alClient;
+    cadre.visible:=cadre.Fille=FFigureActive;end;
+  exit;end;
+{mosaïque : horizontale = figures les unes au-dessous des autres, comme sous Windows}
+if n<=3 then begin
+  if ModeFenetres=1 then begin lignes:=n;colonnes:=1;end else begin lignes:=1;colonnes:=n;end;end
+else begin colonnes:=ceil(sqrt(n));lignes:=(n+colonnes-1) div colonnes;
+  if ModeFenetres=1 then begin l:=lignes;lignes:=colonnes;colonnes:=l;end;end;
+larg:=ZoneFigures.ClientWidth div colonnes;haut:=ZoneFigures.ClientHeight div lignes;
+for i:=0 to n-1 do begin cadre:=TCadreFigure(CadresFigures[i]);
+  l:=i div colonnes;c:=i mod colonnes;
+  cadre.Align:=alNone;cadre.Entete.visible:=true;
+  cadre.SetBounds(c*larg,l*haut,larg,haut);cadre.visible:=true;end;
+ActualiseTitresFigures;
+end;
+
+{portage : fusion des menus. TMainMenu.Merge de la LCL crée, sous Qt, une barre de
+ menus séparée pour une fiche intégrée ; on déplace donc nous-mêmes les menus de la
+ figure (Créer, Piloter…) entre Fichier et Fenêtre, puis on les lui rend. Ce sont les
+ mêmes objets : leurs événements et leur mise à jour (actualiseMenus) sont inchangés.}
+procedure TFenetrePrincipale.FusionneMenus(fille:TfenetreFigureGeoplace);
+var position:integer;item:TMenuItem;
+begin position:=MenuPrincipal.Items.IndexOf(Fenetre);
+with fille.MenuDeLaFigure do while Items.count>0 do begin
+  item:=Items[0];Items.Delete(0);
+  MenuPrincipal.Items.Insert(position,item);inc(position);end;
+end;
+
+procedure TFenetrePrincipale.SepareMenus(fille:TfenetreFigureGeoplace);
+var i:integer;item:TMenuItem;
+begin i:=0;
+while i<MenuPrincipal.Items.count do begin item:=MenuPrincipal.Items[i];
+  if item.Owner=fille then begin MenuPrincipal.Items.Delete(i);
+    fille.MenuDeLaFigure.Items.Add(item);end
+  else inc(i);
+  end;
+end;
+
+procedure TFenetrePrincipale.ActiveFigure(fille:TfenetreFigureGeoplace);
+var i:integer;
+begin if fille=FFigureActive then exit;
+if FFigureActive<>nil then SepareMenus(FFigureActive);
+FFigureActive:=fille;
+if fille<>nil then begin
+  FusionneMenus(fille);
+  for i:=0 to CadresFigures.count-1 do if FigureNumero(i)=fille then
+    if OngletsFigures.TabIndex<>i then OngletsFigures.TabIndex:=i;
+  end;
+ZoneFiguresResize(nil);ActualiseTitresFigures;
+boutonsAactualiser:=true;
+end;
+
+procedure TFenetrePrincipale.OngletsFiguresChange(Sender:TObject);
+var i:integer;
+begin i:=OngletsFigures.TabIndex;
+if (i>=0)and(i<CadresFigures.count) then ActiveFigure(FigureNumero(i));end;
+
+procedure TFenetrePrincipale.EnteteFigureClick(Sender:TObject);
+begin ActiveFigure(TCadreFigure((Sender as TPanel).Parent).Fille);end;
+
+procedure TFenetrePrincipale.FigureFermee(fille:TfenetreFigureGeoplace);
+var i,j:integer;cadre:TCadreFigure;
+begin j:=-1;for i:=0 to CadresFigures.count-1 do if FigureNumero(i)=fille then j:=i;
+if j<0 then exit;
+cadre:=TCadreFigure(CadresFigures[j]);
+CadresFigures.delete(j);OngletsFigures.Tabs.delete(j);
+cadre.visible:=false;
+if FFigureActive=fille then begin SepareMenus(fille);
+  FFigureActive:=nil;end;
+{la fenêtre est libérée plus tard : on est encore dans son OnClose}
+Application.QueueAsyncCall(LibereCadre,PtrInt(cadre));
+if CadresFigures.count>0 then ActiveFigure(FigureNumero(min(j,CadresFigures.count-1)))
+else begin OngletsFigures.visible:=false;boutonsAactualiser:=true;end;
+end;
+
+procedure TFenetrePrincipale.LibereCadre(Data:PtrInt);
+var cadre:TCadreFigure;
+begin cadre:=TCadreFigure(Data);
+cadre.Fille.Free;cadre.Fille:=nil;cadre.Free;end;
+
+procedure TFenetrePrincipale.DisposeFigures;
+begin
+ZoneFigures:=TPanel.Create(self);
+with ZoneFigures do begin Parent:=self;Align:=alClient;BevelOuter:=bvNone;
+  ParentColor:=true;OnResize:=ZoneFiguresResize;end;
+Panel1.Parent:=ZoneFigures;{message d'accueil éventuel}
+OngletsFigures:=TTabControl.Create(self);
+with OngletsFigures do begin Parent:=self;Align:=alTop;Top:=BarreDeBoutons.Height+1;
+  Height:=28;Visible:=false;OnChange:=OngletsFiguresChange;end;
+CadresFigures:=TList.Create;FFigureActive:=nil;ModeFenetres:=0;
+FileClose1.OnExecute:=FermeFigureClick;{action standard « fermer la fille MDI » de Delphi}
+FileClose1.ShortCut:=Menus.ShortCut(VK_F4,[ssCtrl]);{raccourci de fermeture d'une fenêtre MDI sous Windows}
+WindowCascade1.OnExecute:=ChoixOnglets;
+WindowTileHorizontal1.OnExecute:=ChoixMosaiqueH;
+WindowTileVertical1.OnExecute:=ChoixMosaiqueV;
+WindowCascade1.GroupIndex:=1;WindowTileHorizontal1.GroupIndex:=1;
+WindowTileVertical1.GroupIndex:=1;WindowCascade1.Checked:=true;
+Gfenetre_surActivation:=ActiveFigure;Gfenetre_surFermeture:=FigureFermee;
+{portage : option « Lisser les traits », après « Figures sur fond noir »}
+ItemLissage:=TMenuItem.Create(self);
+ItemLissage.OnClick:=ItemLissageClick;
+menuOptions.Insert(menuOptions.IndexOf(FigureSurFondNoir)+1,ItemLissage);
+end;
+
+procedure TFenetrePrincipale.ItemLissageClick(Sender:TObject);
+var i:integer;
+begin AnticrenelageEcran:=not AnticrenelageEcran;
+ItemLissage.checked:=AnticrenelageEcran;
+if AnticrenelageEcran then enregistreProprieteGeoplace('Anticrenelage','Oui')
+else enregistreProprieteGeoplace('Anticrenelage','Non');
+for i:=0 to NombreDeFigures-1 do FigureNumero(i).metAjourFenetre;
+end;
+
+procedure TFenetrePrincipale.ChoisitModeFenetres(mode:integer);
+begin ModeFenetres:=mode;
+WindowCascade1.Checked:=mode=0;WindowTileHorizontal1.Checked:=mode=1;
+WindowTileVertical1.Checked:=mode=2;
+ZoneFiguresResize(nil);end;
+
+procedure TFenetrePrincipale.ChoixOnglets(Sender:TObject);
+begin ChoisitModeFenetres(0);end;
+procedure TFenetrePrincipale.ChoixMosaiqueH(Sender:TObject);
+begin ChoisitModeFenetres(1);end;
+procedure TFenetrePrincipale.ChoixMosaiqueV(Sender:TObject);
+begin ChoisitModeFenetres(2);end;
 
 
 procedure TfenetrePrincipale.ActualiseChainesSelonLangue;
@@ -217,6 +403,13 @@ barreDoutils1.caption:=GPphraseDeNumero(itemBarreDoutilsGeoplace);
 itemAssocier.caption:=GPphraseDeNumero(itemAssocierGeoplace);
 preference.caption:=GPphraseDeNumero(phrPreferences);
 FigureSurFondNoir.caption:=GPphraseDeNumero(phrFiguresSurFondNoir);
+case GPtableDesVariablesPartagees^.langueEnCours of {portage : option nouvelle, sans phrase d'origine}
+  Anglais:ItemLissage.caption:='&Smooth lines';
+  Allemand:ItemLissage.caption:='&Kantenglättung';
+  Italien:ItemLissage.caption:='&Linee smussate';
+  else ItemLissage.caption:='&Lisser les traits';
+  end;
+ItemLissage.checked:=AnticrenelageEcran;
 BoutonChargerPlan.hint:=GPphraseSansEtCommercial(phrOuvrirUneFigureDuPlan);
 BoutonChargerEspace.hint:=GPphraseSansEtCommercial(phrOuvrirUneFigureDeLespace);
 BoutonSauver.hint:=GPphraseDeNumero(survolBoutonSauverGeoplace);
@@ -238,8 +431,8 @@ BoutonVueSuivante.hint:=GPphraseDeNumero(survolBoutonVueSuivanteGeoplace);
 BoutonProjectionOblique.hint:=GPphraseDeNumero(survolBoutonProjectionObliqueGeoplace);
 BoutonPlanDeFaceMaintenu.hint:=GPphraseDeNumero(survolBoutonPlanDeFaceMaintenuGeoplace);
 BoutonPlanIsole.hint:=GPphraseDeNumero(survolBoutonPlanIsoleGeoplace);
-if MDIChildCount>0 then for i:=1 to MDIChildCount do begin
-	fille:=TfenetreFigureGeoplace(MDIChildren[i-1]);
+for i:=1 to NombreDeFigures do begin
+	fille:=FigureNumero(i-1);
 	fille.InstallationDesPhrasesDeMenuEtAutres;
   fille.actualiseMenus;end;
 menuFrancais.checked:=false;menuAnglais.checked:=false;menuAllemand.checked:=false;
@@ -253,12 +446,23 @@ case GPtableDesVariablesPartagees^.langueEnCours of
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.CreateMDIChild(const Name: string);
-var filleActive,Child: TFenetreFigureGeoplace;
+var filleActive,Child: TFenetreFigureGeoplace;cadre:TCadreFigure;
 begin fermeFigure.enabled:=true;panel1.visible:=false;
 enregistrer.enabled:=true;enregistrerSous.enabled:=true; imprimer1.enabled:=true;
 enregistreImage.enabled:=true;
 Gfenetre_nomDuFichier:=name+#0;
+{portage : la figure va dans un nouveau cadre de ZoneFigures}
+cadre:=TCadreFigure.Create(self);
+with cadre do begin Parent:=ZoneFigures;Align:=alClient;BevelOuter:=bvNone;
+  BorderWidth:=1;Visible:=false;end;
+cadre.Entete:=TPanel.Create(cadre);
+with cadre.Entete do begin Parent:=cadre;Align:=alTop;Height:=20;BevelOuter:=bvNone;
+  Alignment:=taLeftJustify;Visible:=false;ParentColor:=false;
+  OnClick:=EnteteFigureClick;end;
+Gfenetre_conteneur:=cadre;
 Child := TFenetreFigureGeoplace.Create(self);
+Gfenetre_conteneur:=nil;
+cadre.Fille:=Child;CadresFigures.add(cadre);
 Child.Caption := Name;
 Child.nomCompletDeLaFigure:=Name;
 Child.figureInitialementVide:=Name='';
@@ -267,12 +471,14 @@ if name='' then with child do begin
 	else caption:='Geospace_'+chaine(numero);
 	end;
 Child.fenetreParent:=handle;
+OngletsFigures.Tabs.add(ExtractFileName(Child.caption));
+ActiveFigure(Child);
 end;
 {-----------------------------------------------------------------}
 function TFenetrePrincipale.changerFigure:boolean;
 var filleActive:TfenetreFigureGeoplace;
 begin result:=true;if not monoFenetre then exit;
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+filleActive:=FigureActive;
 if filleActive=nil then exit;
 fermeturePourChargement:=true;
 if filleActive.fermetureAutorisee then filleActive.close else result:=false;
@@ -319,14 +525,14 @@ begin if not changerFigure then exit;FutureFigureDuPlan:=false;CreateMDIChild(''
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.SauverlaFigureExecute(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
-begin filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+begin filleActive:=FigureActive;
 if filleActive=nil then exit;
 if filleActive.figureInitialementVide then SauverSousExecute(Sender) else
 filleActive.sauveFigure;end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.SauverSousExecute(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
-begin filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+begin filleActive:=FigureActive;
 if filleActive=nil then exit;
 if filleActive.sauverSous then noteFuturRecent(filleActive.nomCompletDeLaFigure);
 end;
@@ -334,7 +540,7 @@ end;
 procedure TFenetrePrincipale.ReponseBoutonOuItemStandard(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
 begin with sender as TtoolButton do if indeterminate then exit;
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+filleActive:=FigureActive;
 if filleActive=nil then exit;
 with filleActive,messageEnCours do begin msg:=wm_first+wm_command;
 with Sender as Tcomponent do wparam:=tag;
@@ -343,7 +549,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.Imprimer(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
-begin filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+begin filleActive:=FigureActive;
 if filleActive=nil then exit;
 filleActive.ImprimerLaFigure;end;
 {-----------------------------------------------------------------}
@@ -371,7 +577,7 @@ var filleActive:TfenetreFigureGeoplace;blocBoutons:PblocBoutons;
   boutonProjectionOblique.visible:=true;boutonPlanDeFaceMaintenu.visible:=true;
   boutonPlanIsole.visible:=true;end;
 begin
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+filleActive:=FigureActive;
 {on commence par cacher les boutons inutiles}
 if (filleActive=nil)and boutonTraceAlaDemande.visible then begin
   if espaceVisible then cacheBoutonsEspace;
@@ -540,6 +746,7 @@ if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+paramStr(i);
 if nomFic<>'' then suff:=majuscule(copy(nomFic,length(nomFic)-3,4)) else suff:='';
 GPtableDesVariablesPartagees^.ficheGeoplace:=self;
 GPtableDesVariablesPartagees^.fenetreAccueilGeoplace:=Handle;
+GPtableDesVariablesPartagees^.zoneFiguresGeoplace:=ZoneFigures.Handle;{portage}
 valProp:=LitProprieteGeoplace('Dossier');
 if valProp<>'' then begin valProp:=valProp+#0;setCurrentDirectory(@valProp[1]);end;
 langueLue:=litLangueInstallationOuPrecedente;
@@ -549,6 +756,8 @@ GPtableDesVariablesPartagees.fondNoirDansGeoplace:=valProp='Oui';}
 {valProp:=LitProprieteGeoplace('Affichage grossi');
 GPtableDesVariablesPartagees.GrosAffichageDansGeoplace:=valProp='Oui';}
 FigureSurFondNoir.checked:=GPtableDesVariablesPartagees.fondNoirDansGeoplace;
+if (GetEnvironmentVariable('GEOPLACE_ANTICRENELAGE')<>'0') then
+  AnticrenelageEcran:=LitProprieteGeoplace('Anticrenelage')<>'Non';{portage}
 menuFrancais.tag:=Francais;
 menuAnglais.tag:=Anglais;
 menuAllemand.tag:=Allemand;
@@ -614,6 +823,7 @@ if GPtableDesVariablesPartagees^.versionBridee then begin
 if suff='.G2W' then begin futureFigureDuPlan:=true;CreateMDIChild(nomFic);end
 else if suff='.G3W' then begin futureFigureDuPlan:=false;CreateMDIChild(nomFic);end;
 enregistreProprieteGeoplace('Fenetre',chaine(handle));
+DemarreServeurInstance;{portage : reçoit les fichiers ouverts depuis une autre instance}
 geoplace_fermetureEnCours:=false;
 timer1.interval:=100;timer1.enabled:=true;
 end;
@@ -621,7 +831,7 @@ end;
 {procedure TFenetrePrincipale.WMTimer(var Message: TMessage);
 var filleActive:TfenetreFigureGeoplace;
 begin if geoplace_fermetureEnCours then exit;
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+filleActive:=FigureActive;
 if filleActive=nil then begin
   if imprimer1.enabled then imprimer1.enabled:=false;
   if enregistreImage.enabled then enregistreImage.enabled:=false;
@@ -647,7 +857,7 @@ with GPtableDesVariablesPartagees^ do if fenetreannexeOuverte or fenetrePreferen
 with sender as TmenuItem do GEappliqueLangue(tag);
 ActualiseChainesSelonLangue;
 {pour obliger le menuFenêtre à se remettre à jour}
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+filleActive:=FigureActive;
 if filleActive<>nil then begin
 	NouvelleFigureDuPlanClick(nil);
 	FermeFigureClick(nil);
@@ -660,9 +870,9 @@ begin AppelAideGeoplanGeospace(handle,HELP_INDEX,0);end;
 procedure TFenetrePrincipale.FermeFigureClick(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
 begin
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+filleActive:=FigureActive;
 if filleActive<>nil then filleActive.close;
-{filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+{filleActive:=FigureActive;
 fermeFigure.enabled:=filleActive<>nil;
 enregistrer.enabled:=filleActive<>nil;
 enregistrerSous.enabled:=filleActive<>nil;
@@ -677,6 +887,7 @@ for i:=1 to NbFichiersRecentMax do fichierRecent[i]:='';
 for i:=1 to NbFichiersRecentMax do futurFichierRecent[i]:='';
 sansFichierRecent:=false;
 color:=$00F0FBFF;
+DisposeFigures;
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.ItemAssocierClick(Sender: TObject);
@@ -708,8 +919,8 @@ var i:integer;fille:TfenetreFigureGeoplace;
 begin with GPtableDesVariablesPartagees^ do begin
 FondNoirDansGeoplace:=not FondNoirDansGeoplace;
 FigureSurFondNoir.checked:=FondNoirDansGeoplace;
-if MDIChildCount>0 then for i:=1 to MDIChildCount do begin
-	fille:=TfenetreFigureGeoplace(MDIChildren[i-1]);
+for i:=1 to NombreDeFigures do begin
+	fille:=FigureNumero(i-1);
 	fille.metAjourFenetre;end;
 end;end;
 {-----------------------------------------------------------------}
@@ -738,13 +949,17 @@ end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.EnregistreImageClick(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
-begin filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+begin filleActive:=FigureActive;
 if filleActive=nil then exit;filleActive.sauverImageSous;end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.FormCloseQuery(Sender: TObject;
   var CanClose: Boolean);
 var F:TextFile;PFileName:array[0..256]of char;i:integer;
-begin geoplace_fermetureEnCours:=true;timer1.enabled:=false;
+begin
+{portage : sans MDI, il faut demander à chaque figure si elle peut être fermée}
+for i:=0 to NombreDeFigures-1 do if not FigureNumero(i).CloseQuery then begin
+  canClose:=false;exit;end;
+geoplace_fermetureEnCours:=true;timer1.enabled:=false;
 with GPtableDesVariablesPartagees^ do begin
   case langueEnCours of
   	Allemand:enregistreProprieteGeoplace('Langue','DE');
@@ -784,9 +999,16 @@ noteFuturRecent(fichierParametreBis);
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.Timer1Timer(Sender: TObject);
-var filleActive:TfenetreFigureGeoplace;
+var filleActive:TfenetreFigureGeoplace;texteInstance:ansistring;
 begin if geoplace_fermetureEnCours then exit;
-filleActive:=TfenetreFigureGeoplace(activeMDIchild);
+{portage : demande d'une autre instance (remplace wm_GeoplaceAGeoplaceDejaOuvert)}
+if LitMessageInstance(texteInstance) then begin
+  if WindowState=wsMinimized then WindowState:=wsMaximized;
+  Application.BringToFront;BringToFront;
+  if texteInstance<>'' then begin fichierParametreBis:=texteInstance;
+    postMessage(handle,wm_user+wm_lancerFichierParametreBis,0,0);end;
+  end;
+filleActive:=FigureActive;
 if filleActive=nil then begin
   if imprimer1.enabled then imprimer1.enabled:=false;
   if enregistreImage.enabled then enregistreImage.enabled:=false;
@@ -800,6 +1022,7 @@ if not boutonsAactualiser and(filleActive<>nil)and not boutonTraceAlaDemande.vis
 	then begin boutonsAactualiser:=true;exit;end;
 if boutonsAactualiser then actualiseBoutons;
 boutonsAactualiser:=false;
+ActualiseTitresFigures;
 end;
 {-----------------------------------------------------------------}
 

@@ -1237,7 +1237,7 @@ begin result:=(numFig<=numeroFigMax)and(numFig>0)and(TableDesFigures[numFig]<>ni
 {------------------------------------------------------------------}
 procedure InstalleFenetreAnnexe(numFig:integer;handle:Hwnd);
 begin with TableDesFigures[numFig]^ do if figureDeGeoplace then
-LCLIntf.setParent(handle,tableDesVariablesPartagees.fenetreAccueilGeoplace)
+LCLIntf.setParent(handle,tableDesVariablesPartagees.zoneFiguresGeoplace){portage : zone des figures}
 else if fenetrePageHTML<>0 then LCLIntf.setParent(handle,fenetrePageHTML);
 end;
 {------------------------------------------------------------------}
@@ -1250,7 +1250,7 @@ end;end;
 procedure getClientRectSelonFig(numFig:integer;var rectMax:Trect);
 begin with TableDesFigures[numFig]^ do
 if figureDeGeoplace then LCLIntf.getClientRect(
-	tableDesVariablesPartagees^.fenetreAccueilGeoplace,rectMax)
+	tableDesVariablesPartagees^.zoneFiguresGeoplace,rectMax)
 	else LCLIntf.getClientRect(fenetrePageHTML{getDeskTopWindow},rectMax);end;
 {------------------------------------------------------------------}
 procedure actualiserTexteSelonFig(numFig:integer;important:boolean);

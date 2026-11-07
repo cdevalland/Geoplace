@@ -47,7 +47,7 @@ type
   end;
 
   TSurfaceBGRA = class(TSurfaceDessin)
-  private
+  protected {portage phase 8 : la surface SVG (SurfaceSVG) dérive de celle-ci}
     FBitmap: TBGRABitmap;
     FEtat: TEtatSurface;
     FPile: array of TEtatSurface;
@@ -62,8 +62,8 @@ type
     procedure Prepare;
     function AvecCrayon: Boolean;
     function AvecPinceau: Boolean;
-    procedure Trace;
-    procedure Remplit(const Desc: TLogBrush);
+    procedure Trace; virtual;
+    procedure Remplit(const Desc: TLogBrush); virtual;
     procedure LibereHachure;
     procedure AppliquePolice;
     procedure AppliqueDecoupage;

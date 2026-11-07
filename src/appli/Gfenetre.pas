@@ -472,8 +472,16 @@ type
     procedure metAjourFenetre;
 	end;
 
+{portage : le MDI est remplacé par des onglets (phase 8). La fenêtre de figure est
+ placée dans un conteneur de la fenêtre principale dès sa création, avant que son
+ handle ne soit transmis au moteur ; la fenêtre principale est prévenue des activations
+ et des fermetures par les deux procédures ci-dessous.}
+type TnotificationFigure=procedure(fille:TFenetreFigureGeoplace) of object;
+
 var Gfenetre_nomDuFichier:string;futureFigureDuPlan,monoFenetre:boolean;
 	fermeturePourChargement:boolean;{cas monoFenetre}
+  Gfenetre_conteneur:TWinControl;{portage : parent de la prochaine fenêtre de figure}
+  Gfenetre_surActivation,Gfenetre_surFermeture:TnotificationFigure;
 
 implementation
 {$R *.lfm}
@@ -917,6 +925,10 @@ procedure TFenetreFigureGeoplace.FormCreate(Sender: TObject);
 var i:integer;
 begin fenetreParent:=0;figureDuPlan:=futureFigureDuPlan;
 if monoFenetre then borderIcons:=[];
+if Gfenetre_conteneur<>nil then begin {portage : onglets au lieu du MDI}
+  BorderStyle:=bsNone;Parent:=Gfenetre_conteneur;Align:=alClient;
+  Menu:=nil;{le menu de la figure est fusionné dans celui de la fenêtre principale}
+  end;
 {tri des menus entre le plan et l'espace}
 if figureDuPlan then begin
 	Vues1.visible:=false;
@@ -1024,7 +1036,10 @@ inherited;
 end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormClose(Sender: TObject; var Action: TCloseAction);
-begin detruitFigure;Action := caFree;end;
+begin detruitFigure;
+if assigned(Gfenetre_surFermeture) then begin {portage : la fenêtre principale libère la fenêtre et son onglet}
+  Action:=caHide;Gfenetre_surFermeture(self);end
+else Action := caFree;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormPaint(Sender: TObject);
 begin if figureDuPlan then repeintFigureGPparNumero(numero,canvas.handle)
@@ -1032,7 +1047,8 @@ else repeintFigureGEparNumero(numero,canvas.handle);end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseDown(Sender: TObject; Button: TMouseButton;
 	Shift: TShiftState; X, Y: Integer);
-begin with messageEnCours do begin if not Active then setFocus;
+begin if assigned(Gfenetre_surActivation) then Gfenetre_surActivation(self);{portage}
+with messageEnCours do begin if not Active and CanFocus then setFocus;
 case button of MbLeft:msg:=WM_LBUTTONDOWN;MbRight:msg:=WM_RBUTTONDOWN;end;
 LParamLo:=Word(X);LParamHi:=Word(Y);end;traiteMessage;end;
 {-----------------------------------------------------------------}
@@ -1193,7 +1209,7 @@ GPmetAjourPrinter;traiteMessage;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.DialogueSauverSousTypeChange(Sender: TObject);
 begin if copieDialogueSauverSous<>nil then with copiedialogueSauverSous do begin
-if filterIndex=2 then defaultExt:='emf' else defaultExt:='jpg';
+if filterIndex=2 then defaultExt:='svg'{portage : SVG au lieu d'EMF} else defaultExt:='jpg';
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseWheel(Sender: TObject;
@@ -1204,4 +1220,5 @@ begin handled:=true;end;
 initialization
 fermeturePourChargement:=false;monoFenetre:=false;
 copieDialogueSauverSous:=nil;
+Gfenetre_conteneur:=nil;Gfenetre_surActivation:=nil;Gfenetre_surFermeture:=nil;
 end.

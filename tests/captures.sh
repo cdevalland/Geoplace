@@ -4,7 +4,12 @@
 #   tests/captures.sh reference  : version Windows d'origine sous wine, exemples/cp1252  -> tests/reference/
 #   tests/captures.sh portage    : version Lazarus (bin/GeoplanGeospace), exemples/utf8 -> tests/sortie/portage/
 #   options : -f FILTRE (sous-chaîne du chemin de l'exemple), -l LISTE (fichier : un exemple par ligne,
-#             met à jour leurs lignes dans etat.tsv), -d DISPLAY (défaut :97 / :98)
+#             met à jour leurs lignes dans etat.tsv), -d DISPLAY (défaut :97 / :98),
+#             -o DOSSIER (portage : dossier des captures, défaut tests/sortie/portage)
+#
+# Portage : préférences isolées dans DOSSIER/.config (rien n'est écrit dans ~/.config) et instance
+# unique désactivée (une instance de Geoplace ouverte par ailleurs ne reçoit pas les exemples).
+# Le fichier DOSSIER/haut-figure indique à galerie.py où commence la figure dans les captures.
 #
 # Chaque exemple est ouvert seul dans un écran virtuel Xvfb 1280x1024, la figure en plein écran,
 # puis l'écran entier est capturé. Le fichier etat.tsv note, pour chaque exemple, les fenêtres
@@ -17,15 +22,19 @@
 set -u
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="${1:-}"; shift || true
-FILTRE=""; ECRAN=""; LISTE=""
-while getopts "f:d:l:" o; do case $o in f) FILTRE="$OPTARG";; d) ECRAN="$OPTARG";; l) LISTE="$OPTARG";; esac; done
+FILTRE=""; ECRAN=""; LISTE=""; DOSSIER=""
+while getopts "f:d:l:o:" o; do case $o in f) FILTRE="$OPTARG";; d) ECRAN="$OPTARG";; l) LISTE="$OPTARG";; o) DOSSIER="$OPTARG";; esac; done
 
 case "$MODE" in
   reference) SOURCE="$RACINE/exemples/cp1252"; SORTIE="$RACINE/tests/reference"; ECRAN="${ECRAN:-:98}";;
-  portage)   SOURCE="$RACINE/exemples/utf8";   SORTIE="$RACINE/tests/sortie/portage"; ECRAN="${ECRAN:-:97}";;
+  portage)   SOURCE="$RACINE/exemples/utf8";   SORTIE="${DOSSIER:-$RACINE/tests/sortie/portage}"; ECRAN="${ECRAN:-:97}";;
   *) echo "usage : $0 reference|portage [-f filtre] [-d :N]"; exit 1;;
 esac
 mkdir -p "$SORTIE"
+SORTIE="$(cd "$SORTIE" && pwd)"
+# Haut de la zone de figure dans les captures du portage (onglets depuis la phase 8 : sous la barre
+# d'outils ; 107 avec l'ancienne fenêtre MDI)
+[ "$MODE" = portage ] && echo 83 > "$SORTIE/haut-figure"
 export DISPLAY="$ECRAN" WINEDEBUG=-all
 [ -n "${GEOPLACE_WINEPREFIX:-}" ] && export WINEPREFIX="$GEOPLACE_WINEPREFIX"
 
@@ -62,15 +71,14 @@ capture_reference() {  # $1 = chemin du fichier, $2 = image
 
 capture_portage() {
   cd "$RACINE"
-  QT_QPA_PLATFORM=xcb timeout 40 bin/GeoplanGeospace "$1" >/dev/null 2>&1 &
+  QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$SORTIE/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
+    timeout 40 bin/GeoplanGeospace "$1" >/dev/null 2>&1 &
   local PID=$!   # arrêt par PID : « pkill -x GeoplanGeospace » viserait aussi la version wine (nom tronqué à 15 car.)
   sleep 7
   local W
   W=$(xdotool search --onlyvisible --name '^Geoplan-Geospace$' 2>/dev/null | head -1)
   if [ -n "$W" ]; then
-    xdotool windowsize "$W" 1280 1024; xdotool windowmove "$W" 0 0; sleep 1
-    xdotool mousemove 270 72 click 1   # bouton « agrandir » de la fenêtre de figure (MDI Qt)
-    sleep 3
+    xdotool windowsize "$W" 1280 1024; xdotool windowmove "$W" 0 0; sleep 3
   fi
   import -window root "$2"
   autres_fenetres

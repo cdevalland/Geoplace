@@ -175,8 +175,20 @@ const
   IDC_WAIT = PChar(crHourGlass);
   IDC_APPSTARTING = PChar(crAppStart);
   IDC_NO = PChar(crNo);
-{ LoadCursor(0, IDC_xxx) renvoie le curseur LCL correspondant (le « nom » porte le numéro TCursor). }
+{ LoadCursor(0, IDC_xxx) renvoie le curseur LCL correspondant (le « nom » porte le numéro TCursor).
+  LoadCursor(HInstance, 'NOM') renvoie un curseur de Geoplan ou Geospace (GE, GP, MAIN,
+  MAINPINCEE, MAINTOURNANTE, MAINPLATETOURNANTE, ECRITMATH, ECRITMATH0 : fichier curseurs.inc,
+  extrait des ressources d'origine). Ces curseurs sont demandés pendant l'initialisation des
+  unités, avant que la LCL puisse les créer : LoadCursor rend un numéro réservé, que SetCursor
+  remplace par le vrai curseur, chargé à la première utilisation. }
 function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;
+{ SetCursor : sous Qt, le curseur ainsi fixé s'impose à toute l'application (sous Windows, il ne
+  valait que jusqu'au mouvement suivant de la souris) ; la flèche rend donc la main aux curseurs
+  propres à chaque contrôle. }
+function SetCursor(hCursor: HCURSOR): HCURSOR;
+{ DestroyCursor : les curseurs rendus par LoadCursor sont partagés (Screen.Cursors), comme les
+  curseurs des ressources sous Windows ; il ne faut pas les détruire. }
+function DestroyCursor(hCursor: HCURSOR): Boolean;
 
 { ---------- Clavier [OK] ---------- }
 function GetAsyncKeyState(vKey: Integer): SmallInt;
@@ -804,9 +816,72 @@ begin
 end;
 
 { ---------- Curseurs ---------- }
-function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;
+{$I curseurs.inc}
+
+const
+  BaseCurseursGeoplace = $47500000; { numéros réservés rendus par LoadCursor }
+  PremierCurseurGeoplace = 100;     { numéros TCursor des curseurs dans Screen.Cursors }
+
+var
+  CurseursGeoplaceCharges: Boolean = False;
+
+procedure ChargeCurseursGeoplace;
+var
+  i, Taille: Integer;
+  P: Pointer;
+  Flux: TMemoryStream;
+  Image: TCursorImage;
 begin
-  Result := Screen.Cursors[TCursor(PtrInt(lpCursorName))];
+  CurseursGeoplaceCharges := True;
+  for i := 0 to NbCurseursGeoplace - 1 do
+  begin
+    P := DonneesCurseurGeoplace(i, Taille);
+    Flux := TMemoryStream.Create;
+    Image := TCursorImage.Create;
+    try
+      try
+        Flux.WriteBuffer(P^, Taille);
+        Flux.Position := 0;
+        Image.LoadFromStream(Flux);
+        Screen.Cursors[PremierCurseurGeoplace + i] := Image.ReleaseHandle;
+      except
+        Screen.Cursors[PremierCurseurGeoplace + i] := Screen.Cursors[crDefault];
+      end;
+    finally
+      Image.Free;
+      Flux.Free;
+    end;
+  end;
+end;
+
+function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;
+var
+  Nom: string;
+  i: Integer;
+begin
+  if Abs(PtrInt(lpCursorName)) <= $FFFF then
+    Exit(Screen.Cursors[TCursor(PtrInt(lpCursorName))]);
+  Nom := UpperCase(StrPas(lpCursorName));
+  for i := 0 to NbCurseursGeoplace - 1 do
+    if NomsCurseursGeoplace[i] = Nom then
+      Exit(BaseCurseursGeoplace + i);
+  Result := Screen.Cursors[crDefault];
+end;
+
+function SetCursor(hCursor: HCURSOR): HCURSOR;
+begin
+  if (hCursor >= BaseCurseursGeoplace) and (hCursor < BaseCurseursGeoplace + NbCurseursGeoplace) then
+  begin
+    if not CurseursGeoplaceCharges then ChargeCurseursGeoplace;
+    hCursor := Screen.Cursors[PremierCurseurGeoplace + Integer(hCursor - BaseCurseursGeoplace)];
+  end;
+  if hCursor = Screen.Cursors[crArrow] then hCursor := Screen.Cursors[crDefault];
+  Result := LCLIntf.SetCursor(hCursor);
+end;
+
+function DestroyCursor(hCursor: HCURSOR): Boolean;
+begin
+  Result := True;
 end;
 
 { ---------- Clavier ---------- }

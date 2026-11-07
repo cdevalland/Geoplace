@@ -10,12 +10,12 @@ Les éléments sont marqués `[SOUCHE]` dans le code.
 
 | Élément | Comportement actuel | À faire |
 |---|---|---|
-| Registre (`RegCreateKeyEx`, `RegSetValueEx`, `RegQueryValueEx`…) | échoue toujours : aucune préférence n'est lue ni enregistrée | préférences dans un fichier (`TIniFile`/`TXMLConfig` sous `GetAppConfigDir`) ; associations `.g2w`/`.g3w` confiées à l'installeur |
-| Instance unique (`CreateMutex`) | ne détecte jamais une autre instance | `UniqueInstance` ou un verrou, avec passage du fichier à ouvrir |
-| Metafile (`TMetafile`, `TMetafileCanvas`, `CreateMetafile`) | « copie vectorisée » = image bitmap | surface SVG pour la copie et l'export (phase 8, avec le presse-papiers) |
+| Registre (`RegCreateKeyEx`, `RegSetValueEx`, `RegQueryValueEx`…) | ✅ phase 8 : les préférences de Geoplace sont dans `GeoplanGeospace.ini` (`GPEimpor`) ; le registre ne sert plus qu'à `gpposte` (page d'accueil d'Internet Explorer, sans objet) | associations `.g2w`/`.g3w` confiées à l'installeur (phase 10) |
+| Instance unique (`CreateMutex`) | ✅ phase 8 : `appli/InstanceUnique.pas` (AdvancedIPC) ; `CreateMutex` n'est plus appelé | — |
+| Metafile (`TMetafile`, `TMetafileCanvas`, `CreateMetafile`) | ✅ phase 8 : copie vectorisée et image `.svg` par `SurfaceSVG` ; reste `hmetadessin` (non appelée) | — |
 | `OpenClipboard`/`SetClipboardData` | seul `CF_TEXT` est réellement copié | via le presse-papiers de la LCL |
 | Boucle `GetMessage`/`DispatchMessage` (`PurgeClavierSouris`) | un `Application.ProcessMessages` | vérifier les animations et la purge clavier/souris |
-| `WM_MDIACTIVATE` | jamais envoyé | disparaît avec les onglets |
+| `WM_MDIACTIVATE` | jamais envoyé ; l'activation passe par `Gfenetre_surActivation` (phase 8) | gestionnaire à supprimer |
 | `WinHelp` | message « aide non disponible » | aide HTML (décision : différée) |
 | `GetDesktopWindow`, `WindowFromDC` | renvoient 0 | à supprimer avec la suppression des `SetParent` |
 
@@ -41,15 +41,24 @@ Le marqueur `¶` (retour à la ligne dans les textes) est traité comme `#13#10`
 **Révélés par les tests de non-régression** (`tests/sortie/galerie.html`) :
 - **Textes mis en forme** (commentaires, rappels : `Destext`, `EcritMath`) :
   - ✅ phase 7 : les lettres accentuées s'affichaient `??` (texte dessiné octet par octet) ; corrigé dans `Destext.emessG`/`emessGStyle` ;
-  - la fenêtre de commentaire est trop grande et recouvre la figure.
+  - ✅ phase 8 : la fenêtre de commentaire se place en haut de la figure, à la même taille que sous wine.
   - **Reste à vérifier** : les calculs de largeur faits avec `length` (octets) dans `Arbana` et `Desexp` pour des expressions contenant des lettres accentuées.
 - ✅ phase 7 : **pointillés** (arêtes cachées en 3D) en gris clair sous Qt ; ils sont maintenant noirs et nets (motif du GDI, sans lissage).
-- **Menus de la figure** : sous wine, ils s'ajoutent à la barre principale (Créer, Piloter, Afficher, Divers, Editer…) ; dans le portage, un seul menu reste dans la fenêtre de figure. Le menu principal est à fusionner avec les onglets.
+- ✅ phase 8 : **menus de la figure** fusionnés dans la barre principale, comme sous wine.
 - **Lettres grecques** (police Symbol) : correctes dans le portage, alors que wine affiche des carrés (police Symbol absente).
 - **Chemins** : les traitements de noms de fichiers cherchant `'\'` sont passés à `PathDelim` (`gpcharge`, `GEcharge`, `GPtexFig`, `getexfig`, `Gfenetre`, `GfenPrin`, `BaseProc`). Un chemin écrit avec `\` **dans un fichier de figure** (figures liées, images de fond) n'est pas encore converti.
 - **`THandle`** est redéfini en `PtrUInt` dans WinCompat (handles graphiques 64 bits). WinCompat est placé **en fin de `uses`** dans chaque unité, pour que ses définitions l'emportent sur `Classes`/`SysUtils`.
 - **ShortString** : `{$H-}{$P+}` dans chaque unité, comme le projet Delphi d'origine.
-- **Fenêtre de figure** : elle s'ouvre trop petite (environ 300×300). Le MDI est encore là : Qt6 le gère de façon minimale. Il sera remplacé par des onglets (décision prise).
+- ✅ phase 8 : **fenêtre de figure** dans un onglet, à la taille de la zone des figures.
 - **Événements à rebrancher** : `…SelectionChange` (anciens `TRichEdit`) et `FormCanResize` (GPEdit, geedit, gpeditcom, GEEditCom).
 - **Avertissements du compilateur** à examiner (11), dont `lo/hi(dword)` et des résultats de fonction non affectés.
 - **Débogage** : `$R+`/`$Q+` sont actifs. Une erreur de bornes ouvre une boîte « Range check error » ; sous `gdb`, `break fpc_rangeerror` donne la ligne fautive.
+
+## 4. Points relevés pendant la phase 8
+- **Curseurs** : sous Qt, `SetCursor` impose le curseur à toute l'application jusqu'au suivant ; la flèche (`IDC_ARROW`) rend la main aux curseurs des contrôles. Un curseur de figure peut donc rester affiché hors de la figure tant que le code d'origine ne remet pas la flèche. Les mains du plan (`MAIN`, `MAINPINCEE` de `geoplan.res`) sont remplacées par celles de l'espace, presque identiques.
+- **Impression** : vérifiée jusqu'à la fenêtre de choix de l'imprimante (aucune impression réelle pendant les essais) ; la figure est imprimée comme image, comme dans l'original. À essayer sur papier.
+- **Fenêtre de dialogue de Qt en anglais** (impression, mise en page) : charger la traduction de Qt selon la langue choisie.
+- **Fenêtres annexes sans barre de titre** (commentaire, rappels, dialogues…) : sous Windows, une fenêtre fille gardait son titre et sa case de fermeture ; rattachée à la zone des figures, elle les perd sous Linux (c'est le gestionnaire de fenêtres qui les dessine). On les ferme par leurs boutons, le menu ou la barre d'outils. À reprendre si besoin : petite barre de titre dessinée par la LCL.
+- ✅ **Icônes de la barre d'outils** : la conversion `.dfm` → `.lfm` les avait mélangées (Delphi les range sur 4 colonnes) et privées de leur masque (fond noir). Liste d'images reconstruite à partir de l'image et du masque d'origine (`GfenPrin.dfm` du commit de la phase 2). Les icônes des boutons inactifs ne sont pas encore grisées.
+- **Compilation** : FPC ne recompile pas une unité quand seul son `.lfm` a changé ; après une modification de fiche, utiliser `lazbuild -B` (ou modifier le `.pas`).
+

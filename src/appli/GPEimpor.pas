@@ -37,7 +37,7 @@ unit GPEimpor;
 
 {unite d'importation pour Geoplan-Geospace}
 interface
-uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, WinCompat, SurfaceDessin;
+uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, IniFiles, WinCompat, SurfaceDessin;
 
 const {dllPlan='GP32.DLL';dllEspace='GE32.DLL';{}
       dllPlan='Geoplan.dll';dllEspace='Geospace.dll';{}
@@ -260,25 +260,30 @@ nomCompletAide:=nomCompletAide+#0;
 WinHelp(h,@nomCompletAide[1],Commande,NumeroItem);
 end;end;
 {-----------------------------------------------------------------}
+{portage : les propriétés de Geoplace (clé de registre HKCU\Software\Geoplace sous
+ Windows) sont rangées dans un fichier texte, section [Geoplace], dans le dossier de
+ configuration de l'utilisateur :
+   Linux   : ~/.config/GeoplanGeospace/GeoplanGeospace.ini
+   Windows : %LOCALAPPDATA%\GeoplanGeospace\GeoplanGeospace.ini
+   (dossier donné par GetAppConfigDir de FPC)}
+function FichierProprietes:ansistring;
+begin result:=GetAppConfigDir(false);ForceDirectories(result);
+result:=IncludeTrailingPathDelimiter(result)+'GeoplanGeospace.ini';end;
+
 procedure enregistreProprieteGeoplace(propriete,valeur:string);
-var cle:Hkey;resu:Dword;
-begin propriete:=propriete+#0;valeur:=valeur+#0;
-if regCreateKeyEx(HKEY_CURRENT_USER,'Software\Geoplace',0,@propriete[1],
-	REG_OPTION_NON_VOLATILE,KEY_ALL_ACCESS,nil,cle,@resu)<>error_success then exit;
-regSetValueEx(cle,@propriete[1],0,reg_sz,@valeur[1],length(valeur));
-regCloseKey(cle);end;
+var ini:TIniFile;
+begin try ini:=TIniFile.Create(FichierProprietes);
+  try ini.WriteString('Geoplace',propriete,valeur);finally ini.Free;end;
+except end;{une préférence non enregistrée ne doit pas bloquer le logiciel}
+end;
 {-----------------------------------------------------------------}
 function LitProprieteGeoplace(propriete:string):string;
-	var cle:Hkey;resu,resu2:Dword;lu:Pchar;
+var ini:TIniFile;
 begin result:='';
-if regOpenKeyEx(HKEY_CURRENT_USER,'Software\Geoplace',0,Key_Read,cle)<>error_success then
-	exit;
-propriete:=propriete+#0;
-resu2:=255;getmem(lu,255);
-if regQueryValueEx(cle,@propriete[1],nil,@resu,Pbyte(lu),@resu2)=error_success then
-  result:=strpas(lu);
-regCloseKey(cle);
-freemem(lu,255);end;
+try ini:=TIniFile.Create(FichierProprietes);
+  try result:=ini.ReadString('Geoplace',propriete,'');finally ini.Free;end;
+except end;
+end;
 {-----------------------------------------------------------------}
 function litLangueInstallation:integer;
 var texte:Pchar;nomComplet:string;
@@ -305,10 +310,8 @@ else result:=Francais;
 end;
 {-----------------------------------------------------------------}
 function droitDassociation:boolean;
-var cle:Hkey;resu:Dword;reussi:boolean;
-begin reussi:=regCreateKeyEx(HKEY_CLASSES_ROOT,'Geoplan',0,
-  	'',REG_OPTION_NON_VOLATILE,KEY_ALL_ACCESS,nil,cle,@resu)=error_success;
-if reussi then regCloseKey(cle);result:=reussi;end;
+begin result:=false;{portage : l'association des fichiers .g2w et .g3w est confiée à
+ l'installeur de chaque système (phase 10)}end;
 {-----------------------------------------------------------------}
 {function NomDuFichierAcharger(Filtre,titre:string):string;
 var OpenDialog:TOpenDialog;reussi:boolean;

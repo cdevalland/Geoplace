@@ -63,6 +63,14 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
+        <Filename Value="appli/InstanceUnique.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="commun/SurfaceSVG.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="commun/BaseProc.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>

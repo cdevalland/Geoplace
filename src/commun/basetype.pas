@@ -319,6 +319,8 @@ type
       languePermanente:word;{pour la remettre après passage d'une langue provisoire}
       numFigProprietaireDialogue:integer;
       fenetreAccueilGeoplace:Hwnd;
+      zoneFiguresGeoplace:Hwnd;{portage : zone des figures de la fenêtre principale (zone client
+        du MDI d'origine), parent des fenêtres annexes}
       ficheGeoplace:Tform;
       fondNoirDansGeoplace:boolean;
       dernierRepertoireUtilise:string;

@@ -18,6 +18,15 @@ python3 tests/galerie.py           # puis ouvrir tests/sortie/galerie.html
 
 Pour une partie seulement des exemples : `tests/captures.sh portage -f Exemple1Plan`.
 
+Pour garder une série de captures à part (comparer deux versions) : `-o` choisit le dossier, et `galerie.py` le prend en argument (la galerie s'écrit à côté, `galerie-<dossier>.html`) :
+
+```bash
+tests/captures.sh portage -o tests/sortie/phase8
+python3 tests/galerie.py tests/sortie/phase8
+```
+
+Le portage est lancé avec des préférences isolées (`<dossier>/.config`, rien n'est écrit dans `~/.config`) et sans instance unique (`GEOPLACE_INSTANCE_UNIQUE=0`) : un Geoplace ouvert par ailleurs ne gêne pas les captures. Le fichier `<dossier>/haut-figure` indique à `galerie.py` où commence la figure (83 pixels avec les onglets, 107 avec l'ancien MDI).
+
 Le portage dessine avec anticrénelage (traits lissés) ; l'original non. Les traits obliques fins comptent donc comme des écarts, même quand la figure est la même. Pour comparer sans lissage :
 
 ```bash

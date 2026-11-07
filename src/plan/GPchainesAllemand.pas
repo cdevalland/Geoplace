@@ -1613,7 +1613,7 @@ comme nouveau texte de la figure}
   itemAideGeoplace:P:='Hi&lfe für Geoplan-Geospace';
   itemAproposGeoplace:P:='Ü&ber Geoplan-Geospace';
   itemFenetreGeoplace:P:='&Fenster';
-  itemCascadeGeoplace:P:='&Staffeln';
+  itemCascadeGeoplace:P:='&Registerkarten';{portage : les onglets remplacent la cascade}
   itemMosaiqueHGeoplace:P:='&Waagrechte Anordnung ';
   itemMosaiqueVGeoplace:P:='&Vertikale Anordnung';
 	itemBarreDoutilsGeoplace:P:='Symbol&leiste';
@@ -1685,7 +1685,7 @@ comme nouveau texte de la figure}
 	phrHauteurDessinTropGrande:P:='Die Höhe des Textes ist zu gross.';
   phrEnregistrerUneImage:P:='Als &Bild Speichern';
 	phrFiltreEnregistrerImage:
-  P:='Punktweise und ziped (*.jpg)|*.jpg|vektorisierte Metadatei (*.emf)|*.emf';
+  P:='Punktweise und ziped (*.jpg)|*.jpg|Vektorgrafik SVG (*.svg)|*.svg';
 
 {Pour GP0}
   PhrGP0DessinPassif:P:='GEOPLAN'+chr(13)+'PASSIVE'+chr(13)+'ZEICHNUNG';

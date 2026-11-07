@@ -254,10 +254,10 @@ if fenetrePreferences<>nil then begin
 	FenetrePreferences.Show;exit;end;
 Application.CreateForm(TFenetrePreferences, FenetrePreferences);
 with fenetrePreferences do begin
-left:=0;top:=35;
+left:=0;top:=0;{portage : dans la zone des figures, sous la barre d'outils (35 dans la fenêtre principale)}
 color:=boiteFenetrePreferences.color;
 nomFichierPreferences:='';
-LCLIntf.setParent(handle,GPtableDesVariablesPartagees^.fenetreAccueilGeoplace);
+LCLIntf.setParent(handle,GPtableDesVariablesPartagees^.zoneFiguresGeoplace);
 show;
 end;end;
 {-----------------------------------------------------------------}

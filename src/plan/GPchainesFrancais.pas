@@ -1613,7 +1613,7 @@ comme nouveau texte de la figure}
   itemAideGeoplace:P:='Aide pour &Geoplan-Geospace';
   itemAproposGeoplace:P:='&A propos';
   itemFenetreGeoplace:P:='Fe&nêtre';
-  itemCascadeGeoplace:P:='&Cascade';
+  itemCascadeGeoplace:P:='&Onglets';{portage : les onglets remplacent la cascade}
   itemMosaiqueHGeoplace:P:='Mosaïque &horizontale';
   itemMosaiqueVGeoplace:P:='Mosaïque &verticale';
 	itemBarreDoutilsGeoplace:P:='&Barre d''outils';
@@ -1685,7 +1685,7 @@ comme nouveau texte de la figure}
 	phrHauteurDessinTropGrande:P:='La hauteur du texte est trop grande.';
   phrEnregistrerUneImage:P:='Enre&gistrer une image';
 	phrFiltreEnregistrerImage:
-  P:='Image point par point compressée (*.jpg)|*.jpg|Métafichier vectorisé (*.emf)|*.emf';
+  P:='Image point par point compressée (*.jpg)|*.jpg|Image vectorielle SVG (*.svg)|*.svg';
 
 {Pour GP0}
 	PhrGP0DessinPassif:P:='GEOPLAN'+chr(13)+'DESSIN'+chr(13)+'PASSIF';

@@ -11,13 +11,10 @@ object FenetreFigureGeoplace: TFenetreFigureGeoplace
   Font.Color = clWindowText
   Font.Height = -14
   Font.Name = 'MS Sans Serif'
-  FormStyle = fsMDIChild
-  Menu = MenuDeLaFigure
-  Position = poDefault
+  Position = poDesigned
   ShowHint = True
   LCLVersion = '4.8.0.0'
   Visible = True
-  WindowState = wsMaximized
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate

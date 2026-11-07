@@ -1613,7 +1613,7 @@ comme nouveau texte de la figure}
   itemAideGeoplace:P:='He&lp for Geoplan-Geospace';
   itemAproposGeoplace:P:='&About';
   itemFenetreGeoplace:P:='&Window';
-  itemCascadeGeoplace:P:='&Cascade';
+  itemCascadeGeoplace:P:='&Tabs';{portage : les onglets remplacent la cascade}
   itemMosaiqueHGeoplace:P:='Tile (&horizontal)';
   itemMosaiqueVGeoplace:P:='Tile (&vertical)';
 	itemBarreDoutilsGeoplace:P:='&Toolbar';
@@ -1685,7 +1685,7 @@ comme nouveau texte de la figure}
 	phrHauteurDessinTropGrande:P:='The height of the text is too large.';
   phrEnregistrerUneImage:P:='Sa&ve a picture';
 	phrFiltreEnregistrerImage:
-  P:='JPEG (*.jpg)|*.jpg|Enhanced metafile (*.emf)|*.emf';
+  P:='JPEG (*.jpg)|*.jpg|SVG vector image (*.svg)|*.svg';
 
 {Pour GP0}
 	PhrGP0DessinPassif:P:='GEOPLAN'+chr(13)+'PASSIVE'+chr(13)+'PICTURE';

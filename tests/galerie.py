@@ -3,16 +3,19 @@
 
 Lit tests/reference/*.png et tests/sortie/portage/*.png (produits par tests/captures.sh), calcule pour
 chaque exemple une image de différence et un taux de pixels différents (zone de la figure seulement,
-sous les barres de menus et d'outils, dont la hauteur diffère d'une version à l'autre), puis écrit
+sous les barres de menus et d'outils, dont la hauteur diffère d'une version à l'autre ; décalage
+vertical ajusté exemple par exemple), puis écrit
 tests/sortie/galerie.html, trié du plus différent au moins différent.
 
 Le taux n'est qu'un indicateur pour orienter l'examen visuel : les polices et le tracé des pointillés
 diffèrent forcément (décision : « à l'identique » = calculs et comportement, pas le rendu au pixel).
 
-Usage : python3 tests/galerie.py
+Usage : python3 tests/galerie.py [DOSSIER_PORTAGE]
+  DOSSIER_PORTAGE : captures du portage (défaut tests/sortie/portage) ; la galerie et les différences
+  sont écrites à côté (DOSSIER_PORTAGE/../galerie-<nom>.html, sauf pour le dossier par défaut).
 Prérequis : ImageMagick (convert, compare).
 """
-import os, subprocess, html, csv
+import os, subprocess, html, csv, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(ICI, 'reference')
@@ -20,8 +23,17 @@ PORT = os.path.join(ICI, 'sortie', 'portage')
 DIFF = os.path.join(ICI, 'sortie', 'diff')
 SORTIE = os.path.join(ICI, 'sortie', 'galerie.html')
 
-# Haut de la zone de figure dans chaque capture (1280x1024), mesuré sur LOSANGE.G2W et CUBE2.G3W.
+if len(sys.argv) > 1:
+    PORT = os.path.abspath(sys.argv[1])
+    nom = os.path.basename(PORT.rstrip('/'))
+    DIFF = os.path.join(os.path.dirname(PORT), 'diff-' + nom)
+    SORTIE = os.path.join(os.path.dirname(PORT), 'galerie-' + nom + '.html')
+
+# Haut de la zone de figure dans chaque capture (1280x1024), mesuré sur LOSANGE.G2W : 101 sous wine,
+# 107 dans le portage avec MDI, 83 avec les onglets (fichier haut-figure écrit par captures.sh).
 HAUT_REF, HAUT_PORT, HAUTEUR = 101, 107, 900
+if os.path.exists(os.path.join(PORT, 'haut-figure')):
+    HAUT_PORT = int(open(os.path.join(PORT, 'haut-figure')).read())
 
 
 def etat(dossier):
@@ -34,11 +46,38 @@ def etat(dossier):
     return d
 
 
+# La figure est centrée dans sa zone, dont la hauteur dépend de la version (MDI, onglets) : le
+# décalage vertical varie d'un exemple à l'autre. On retient celui, entre -DECALAGE et +DECALAGE
+# pixels, qui donne le moins de différences.
+DECALAGE = 20
+
+
+def meilleur_decalage(ref, port):
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        return 0
+    a = np.asarray(Image.open(ref).convert('RGB'), dtype=np.int32)[HAUT_REF:HAUT_REF + HAUTEUR]
+    p = np.asarray(Image.open(port).convert('RGB'), dtype=np.int32)
+    seuil = (0.2 * 255) ** 2 * 3
+    meilleur, n_min = 0, None
+    for d in range(-DECALAGE, DECALAGE + 1):
+        h = HAUT_PORT + d
+        if h < 0 or h + HAUTEUR > p.shape[0]:
+            continue
+        n = int((((a - p[h:h + HAUTEUR]) ** 2).sum(axis=2) > seuil).sum())
+        if n_min is None or n < n_min:
+            meilleur, n_min = d, n
+    return meilleur
+
+
 def taux(ref, port, diff):
     """Pourcentage de pixels différents (tolérance de couleur 20 %) dans la zone de figure."""
     a, b = diff + '.a.png', diff + '.b.png'
+    h = HAUT_PORT + meilleur_decalage(ref, port)
     subprocess.run(['convert', ref, '-crop', f'1280x{HAUTEUR}+0+{HAUT_REF}', '+repage', a], check=True)
-    subprocess.run(['convert', port, '-crop', f'1280x{HAUTEUR}+0+{HAUT_PORT}', '+repage', b], check=True)
+    subprocess.run(['convert', port, '-crop', f'1280x{HAUTEUR}+0+{h}', '+repage', b], check=True)
     r = subprocess.run(['compare', '-metric', 'AE', '-fuzz', '20%', a, b, diff],
                        capture_output=True, text=True)
     os.remove(a); os.remove(b)
@@ -47,6 +86,11 @@ def taux(ref, port, diff):
     except (ValueError, IndexError):
         return None
     return 100.0 * n / (1280 * HAUTEUR)
+
+
+def rel(dossier, nom):
+    """Lien relatif depuis la page de la galerie."""
+    return os.path.relpath(os.path.join(dossier, nom), os.path.dirname(SORTIE))
 
 
 def main():
@@ -81,9 +125,9 @@ def main():
         def img(chemin, rel):
             return f'<a href="{rel}"><img src="{rel}" loading="lazy"></a>' if os.path.exists(chemin) else '—'
         out.append(f'<tr><td><b>{exemple}</b><br>{info}{al}</td>'
-                   f'<td>{img(os.path.join(REF, nom), "../reference/" + nom)}</td>'
-                   f'<td>{img(os.path.join(PORT, nom), "portage/" + nom)}</td>'
-                   f'<td>{img(os.path.join(DIFF, nom), "diff/" + nom)}</td></tr>')
+                   f'<td>{img(os.path.join(REF, nom), rel(REF, nom))}</td>'
+                   f'<td>{img(os.path.join(PORT, nom), rel(PORT, nom))}</td>'
+                   f'<td>{img(os.path.join(DIFF, nom), rel(DIFF, nom))}</td></tr>')
     out.append('</table></body></html>')
     open(SORTIE, 'w', encoding='utf-8').write('\n'.join(out))
     print(f'{SORTIE} : {len(noms)} exemples')

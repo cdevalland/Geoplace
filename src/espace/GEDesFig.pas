@@ -38,7 +38,7 @@ unit GEDesFig;
 interface
 uses LCLIntf, LCLType, LMessages,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceDessin;
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}
@@ -2450,60 +2450,19 @@ begin ADC:=GetDC(0);echelleAappliquer:=2540/GetDeviceCaps(ADC,LogPixelsX);
 ReleaseDC(0,ADC);echelleSpecialeEnCours:=true;end;
 {-----------------------------------------------------------------}
 procedure copieVectoriseeWin32(fig:PfigureGeospace);
-var ADC:HDC;metafileAcopier:Tmetafile;metafileCanvasAcopier:TmetafileCanvas;
-	MyFormat:word;Adata:Thandle;Apalette:Hpalette;EMFHeader: TEnhMetaHeader;
+{portage : le métafichier Windows (EMF) est remplacé par une image SVG, accompagnée dans le
+ presse-papiers d'une image PNG du même dessin (voir GPDesFig)}
+var S:TSurfaceSVG;
 begin with fig^,PblocDessin(blocAdessiner)^,GPtableDesVariablesPartagees^ do begin
-{if pourFigurePassive then begin
-  metaFileAcopier:=Tmetafile.create;
-	metafileAcopier.width:=largCadre;metafileAcopier.height:=hautCadre;
-  metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-	DCdeLaFigure:=SurfaceDe(metafileCanvasAcopier.Handle);copieEnCours:=true;
-  setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-	DCdeLaFigure:=nil;copieEnCours:=false;
-  metafileCanvasAcopier.free;
-  metafileAcopier.SaveToClipboardFormat(MyFormat,Adata,Apalette);
-	clipboard.SetAsHandle(MyFormat,Adata);
-	metafileAcopier.free;
-  exit;end;}
-{essai à vide pour récupérer des données indispensables au calcul
-de l'échelle et que je ne sais pas récupérer autrement}
-	{création et dimensionnement du metafile}
-metaFileAcopier:=Tmetafile.create;
-metafileAcopier.MMwidth:=round(largeurImageVoulueEnMM*100);
-metafileAcopier.MMheight:=round(HauteurAimprimerCopier
-  /LargeurAimprimerCopier*metafileAcopier.MMwidth);
-  {création et dessin dans le metafileCanvas}
-metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-DC:=SurfaceDe(metafileCanvasAcopier.Handle);copieEnCours:=true;
-setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DC:=nil;copieEnCours:=false;
-	{transfert, calcul de l'échelle et libérations}
-metafileCanvasAcopier.free;
-GetEnhMetaFileHeader(metaFileAcopier.handle, Sizeof(EMFHeader), @EMFHeader);
-EchelleAappliquer:=LargeurImageVoulueEnMM/largeurAimprimerCopier
-	*EMFHeader.szlDevice.cx/EMFHeader.szlMillimeters.cx;
-metafileAcopier.free;
-{maintenant qu'on a l'échelle, on recommence pour de vrai}
-{création et dimensionnement du metafile}
-metaFileAcopier:=Tmetafile.create;
-metafileAcopier.MMwidth:=round(largeurImageVoulueEnMM*100);
-metafileAcopier.MMheight:=round(HauteurAimprimerCopier
-  /LargeurAimprimerCopier*metafileAcopier.MMwidth);
-  {création et dessin dans le metafileCanvas}
-metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-DC:=SurfaceDe(metafileCanvasAcopier.Handle);
-copieEnCours:=true;EchelleSpecialeEnCours:=true;
+S:=TSurfaceSVG.Create(largeurAimprimerCopier,HauteurAimprimerCopier);
+DC:=S;copieEnCours:=true;
 optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
-calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
-SetWindowOrgEx(DC,cadreTotal.left,cadreTotal.top,nil);{translation de l'origine}
+calculeCadresEcran(fig);
+SetWindowOrgEx(DC,gaucheAimprimerCopier,hautAimprimerCopier,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DC:=nil;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
-calculeCadresEcran(fig);{remise en état des cadres de clipping}
-{transfert, copie et libérations}
-metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
-metafileAcopier.SaveToClipboardFormat(MyFormat,Adata,Apalette);
-clipboard.SetAsHandle(MyFormat,Adata);
-metafileAcopier.free;
+DC:=nil;copieEnCours:=false;optionCopieNB:=false;
+calculeCadresEcran(fig);
+S.CopieDansPressePapiers(largeurImageVoulueEnMM);S.Free;
 end;end;
 {-----------------------------------------------------------------}
 procedure copieFigure(fig:PfigureGeospace;typeDeCopie:byte);
@@ -2681,30 +2640,19 @@ procedure basculeTaille(fig:PfigureGeospace);
 begin with fig^ do AvoirDeLoin:=not AvoirDeLoin;redessineBrutal(fig);end;
 {-----------------------------------------------------------------}
 function enregistreImageVectorisee(fig:PfigureGeospace;NomFichImage:Pchar):boolean;
-var ADC:HDC;metafileAcopier:Tmetafile;metafileCanvasAcopier:TmetafileCanvas;
+{portage : image SVG au lieu du métafichier EMF}
+var S:TSurfaceSVG;
 begin with fig^,PblocDessin(blocAdessiner)^,GPtableDesVariablesPartagees^ do begin
-{création et dimensionnement du metafile}
-metaFileAcopier:=Tmetafile.create;
-metafileAcopier.width:=LargeurAimprimerCopier;
-metafileAcopier.height:=HauteurAimprimerCopier;
-{création du metafileCanvas}
-ADC:=GetDC(fenetre);
-metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,ADC);
-ReleaseDC(0,ADC);
-{dessin dans le metafileCanvas}
-DC:=SurfaceDe(metafileCanvasAcopier.Handle);
-copieEnCours:=true;
+S:=TSurfaceSVG.Create(LargeurAimprimerCopier,HauteurAimprimerCopier);
+DC:=S;copieEnCours:=true;
 calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
 SetWindowOrgEx(DC,gaucheAimprimerCopier,
 	hautAimprimerCopier,nil);{translation de l'origine}
 SetSaveDCautorise(false);dessineFigure(fig);SetSaveDCautorise(true);
 DC:=nil;copieEnCours:=false;
 calculeCadresEcran(fig);{remise en état des cadres de clipping}
-{transfert, copie et libérations}
-metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
-result:=true;
-try metafileAcopier.SaveToFile(NomFichImage); except result:=false;end;
-metafileAcopier.free;
+result:=S.EnregistreSVG(strpas(NomFichImage),0);
+S.Free;
 end;end;
 {-----------------------------------------------------------------}
 function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
@@ -2714,7 +2662,7 @@ calculeCadreImpressionCopie(tableDesFigures[numFig]);
 suff:=majuscule(copy(NomFichImage,length(nomFichImage)-3,4));
 if suff='.JPG' then begin remplitBitmapImpressionCopie(PblocDessin(blocAdessiner)^.bitmapAdessiner);
 	result:=enregistreImageJpegFigureGeoplace(NomFichImage);end
-else if suff='.EMF' then
+else if (suff='.SVG')or(suff='.EMF') then {portage : SVG}
 	result:=enregistreImageVectorisee(tableDesFigures[numFig],NomFichImage)
 else result:=false;
 end;end;

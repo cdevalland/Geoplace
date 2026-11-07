@@ -39,7 +39,7 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
-  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers, Types, WinCompat, SurfaceDessin;
+  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers,PrintersDlgs, Types, WinCompat, SurfaceDessin;
 
 
 type
@@ -204,8 +204,16 @@ procedure imprimeFigureGeoplace;
 {toutes les données sont supposées se trouver dans la table des variables partagées}
 var {rectLocal,}rectLocal2:Trect;largeurRect,hauteurRect:integer;{bitmapLocal:Tbitmap;}
 	MyFormat:word;Adata:Thandle;Apalette:Hpalette;pcharLocal:array[0..201]of char;
+	dialogueImpression:TPrintDialog;choixFait:boolean;
 begin with tableDesVariablesPartagees^,printer do begin
-if bitMapAimprimerCopier=nil then exit;   
+if bitMapAimprimerCopier=nil then exit;
+{portage : sous Windows, l'imprimante se choisissait dans « Configurer l'imprimante » ;
+ sous Linux et macOS, cette fenêtre ne règle que la page. On propose donc le choix de
+ l'imprimante (ou d'un fichier PDF) au moment d'imprimer.}
+dialogueImpression:=TPrintDialog.Create(nil);
+try choixFait:=dialogueImpression.Execute;finally dialogueImpression.Free;end;
+if not choixFait then begin
+  bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;exit;end;
 {title:='Geoplan-Geospace';}
 {tests}
 {info(chaine(getDeviceCaps(handle,horzsize)),'Horzsize');
