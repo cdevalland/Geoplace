@@ -16,7 +16,6 @@ object FenetrePrincipale: TFenetrePrincipale
   OldCreateOrder = True
   Position = poDefault
   WindowState = wsMaximized
-  WindowMenu = Fenetre
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
