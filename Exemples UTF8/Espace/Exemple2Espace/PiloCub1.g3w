@@ -1,0 +1,45 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.3
+Rotations de Rxyz: verticale: 0 horizontale: 90 frontale: 90
+Paramètres de position de Rxyz: 0.3548, 0.5094
+
+a = 1
+A point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de A: marque non dessinée, non dessiné
+B point de coordonnées (a,0,0) dans le repère Rxyz
+   Dessin de B: marque non dessinée, non dessiné
+C point de coordonnées (a,a,0) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à droite, marque non dessinée, non dessiné
+D point de coordonnées (0,a,0) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée, non dessiné
+E image de A par la translation de vecteur avec(k)
+   Dessin de E: marque non dessinée, non dessiné
+F image de B par la translation de vecteur avec(k)
+   Dessin de F: nom au-dessus, nom à gauche, marque non dessinée, non dessiné
+G image de C par la translation de vecteur avec(k)
+   Dessin de G: marque non dessinée, non dessiné
+H image de D par la translation de vecteur avec(k)
+   Dessin de H: marque non dessinée, non dessiné
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: opaque, non dessiné
+P patron du polyèdre cube, coefficient d'ouverture 1
+M point libre dans le plan oxy
+   Objet libre M, paramètres: 0.5244040404, -1.56321616161
+   Dessin de M: rouge, nom non dessiné
+x abscisse du point M (repère Rxyz)
+y ordonnée du point M (repère Rxyz)
+c = 1/µ((0<=x<=a et -2a<=y<=2a)ou(-a<=x<=2a et 0<=y<=a))
+N image de M par la translation de vecteur cvec(M,M)
+   Dessin de N: bleu, marque épaisse
+
+Objet libre actif au clavier: M
+Parties cachées en pointillé
+Plan de face maintenu de face
+
+Commentaire
+Cette figure sert à piloter un point sur le cube dans la figure Pilocub1.
+Le point \M\ est libre dans le plan \o\\x\\y\. Quand il est dans le patron du cube,
+la figure Pilocub1 calcule à partir de ses coordonnées \x\ et \y\ le point \N\ correspondant
+sur le cube.

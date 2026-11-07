@@ -1,0 +1,143 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.06446089162
+Rotations de Rxyz: verticale: -54.802748271 horizontale: 26.756294704 frontale: 88.190127167
+
+a = 3
+phi = a*(1+rac(5))/2
+psi = a*2/(1+rac(5))
+A point de coordonnées (0,phi,psi) dans le repère Rxyz
+B point de coordonnées (0,phi,-psi) dans le repère Rxyz
+C point de coordonnées (0,-phi,psi) dans le repère Rxyz
+D point de coordonnées (0,-phi,-psi) dans le repère Rxyz
+E point de coordonnées (psi,0,phi) dans le repère Rxyz
+F point de coordonnées (psi,0,-phi) dans le repère Rxyz
+G point de coordonnées (-psi,0,phi) dans le repère Rxyz
+H point de coordonnées (-psi,0,-phi) dans le repère Rxyz
+I point de coordonnées (phi,psi,0) dans le repère Rxyz
+J point de coordonnées (phi,-psi,0) dans le repère Rxyz
+K point de coordonnées (-phi,psi,0) dans le repère Rxyz
+L point de coordonnées (-phi,-psi,0) dans le repère Rxyz
+M point de coordonnées (a,a,a) dans le repère Rxyz
+N point de coordonnées (a,a,-a) dans le repère Rxyz
+O point de coordonnées (a,-a,-a) dans le repère Rxyz
+P point de coordonnées (a,-a,a) dans le repère Rxyz
+Q point de coordonnées (-a,a,a) dans le repère Rxyz
+R point de coordonnées (-a,a,-a) dans le repère Rxyz
+S point de coordonnées (-a,-a,-a) dans le repère Rxyz
+T point de coordonnées (-a,-a,a) dans le repère Rxyz
+p polyèdre convexe de sommets ABCDEFGHIJKLMNOPQRST
+   Dessin de p: rouge, opaque
+p1 plan médiateur du segment [EG]
+p2 plan médiateur du segment [EP]
+p3 plan médiateur du segment [EM]
+d1 droite d'intersection des plans p1 et p2
+   Dessin de d1: non dessiné
+d2 droite d'intersection des plans p2 et p3
+   Dessin de d2: non dessiné
+d3 droite d'intersection des plans p3 et p1
+   Dessin de d3: non dessiné
+s1 sphère de centre E et de rayon 2psi (unité de longueur Uxyz)
+   Dessin de s1: non dessiné
+a1 point d'intersection 1 de la droite d1 et de la sphère s1
+a2 point d'intersection 2 de la droite d1 et de la sphère s1
+   Dessin de a2: non dessiné
+a'1 point d'intersection 1 de la droite d2 et de la sphère s1
+a'2 point d'intersection 2 de la droite d2 et de la sphère s1
+   Dessin de a'2: non dessiné
+a"1 point d'intersection 1 de la droite d3 et de la sphère s1
+a"2 point d'intersection 2 de la droite d3 et de la sphère s1
+   Dessin de a"2: non dessiné
+A' polyèdre convexe de sommets a1EGTCP
+   Dessin de A': rouge, opaque
+B' polyèdre convexe de sommets a'1EPJIM
+   Dessin de B': rouge, opaque
+C' polyèdre convexe de sommets a"1EMAQG
+   Dessin de C': rouge, opaque
+q1 plan médiateur du segment [LT]
+q2 plan médiateur du segment [LK]
+q3 plan médiateur du segment [LS]
+e1 droite d'intersection des plans q1 et q2
+   Dessin de e1: non dessiné
+e2 droite d'intersection des plans q2 et q3
+   Dessin de e2: non dessiné
+e3 droite d'intersection des plans q3 et q1
+   Dessin de e3: non dessiné
+s2 sphère de centre L et de rayon 2psi (unité de longueur Uxyz)
+   Dessin de s2: non dessiné
+b1 point d'intersection 1 de la droite e1 et de la sphère s2
+b2 point d'intersection 2 de la droite e1 et de la sphère s2
+   Dessin de b2: non dessiné
+b'1 point d'intersection 1 de la droite e2 et de la sphère s2
+b'2 point d'intersection 2 de la droite e2 et de la sphère s2
+   Dessin de b'2: non dessiné
+b"1 point d'intersection 1 de la droite e3 et de la sphère s2
+b"2 point d'intersection 2 de la droite e3 et de la sphère s2
+   Dessin de b"2: non dessiné
+D' polyèdre convexe de sommets b1LTGQK
+   Dessin de D': rouge, opaque
+E' polyèdre convexe de sommets b'1LKRHS
+   Dessin de E': rouge, opaque
+F' polyèdre convexe de sommets b"1LTCDS
+   Dessin de F': rouge, opaque
+r1 plan médiateur du segment [BN]
+r2 plan médiateur du segment [BA]
+r3 plan médiateur du segment [BR]
+f1 droite d'intersection des plans r1 et r2
+   Dessin de f1: non dessiné
+f2 droite d'intersection des plans r2 et r3
+   Dessin de f2: non dessiné
+f3 droite d'intersection des plans r3 et r1
+   Dessin de f3: non dessiné
+s3 sphère de centre B et de rayon 2psi (unité de longueur Uxyz)
+   Dessin de s3: non dessiné
+c1 point d'intersection 1 de la droite f1 et de la sphère s3
+   Dessin de c1: non dessiné
+c2 point d'intersection 2 de la droite f1 et de la sphère s3
+c'1 point d'intersection 1 de la droite f2 et de la sphère s3
+   Dessin de c'1: non dessiné
+c'2 point d'intersection 2 de la droite f2 et de la sphère s3
+c"1 point d'intersection 1 de la droite f3 et de la sphère s3
+   Dessin de c"1: non dessiné
+c"2 point d'intersection 2 de la droite f3 et de la sphère s3
+G' polyèdre convexe de sommets c2BNIMA
+   Dessin de G': rouge, opaque
+H' polyèdre convexe de sommets c'2BAQKR
+   Dessin de H': rouge, opaque
+I' polyèdre convexe de sommets c"2BRHFN
+   Dessin de I': rouge, opaque
+t1 plan médiateur du segment [OJ]
+t2 plan médiateur du segment [OF]
+t3 plan médiateur du segment [OD]
+g1 droite d'intersection des plans t1 et t2
+   Dessin de g1: non dessiné
+g2 droite d'intersection des plans t2 et t3
+   Dessin de g2: non dessiné
+g3 droite d'intersection des plans t3 et t1
+   Dessin de g3: non dessiné
+s4 sphère de centre O et de rayon 2psi (unité de longueur Uxyz)
+   Dessin de s4: non dessiné
+k1 point d'intersection 1 de la droite g1 et de la sphère s4
+   Dessin de k1: non dessiné
+k2 point d'intersection 2 de la droite g1 et de la sphère s4
+k'1 point d'intersection 1 de la droite g2 et de la sphère s4
+   Dessin de k'1: non dessiné
+k'2 point d'intersection 2 de la droite g2 et de la sphère s4
+k"1 point d'intersection 1 de la droite g3 et de la sphère s4
+   Dessin de k"1: non dessiné
+k"2 point d'intersection 2 de la droite g3 et de la sphère s4
+J' polyèdre convexe de sommets k2OFNIJ
+   Dessin de J': rouge, opaque
+K' polyèdre convexe de sommets k'2ODSHF
+   Dessin de K': rouge, opaque
+L' polyèdre convexe de sommets k"2OJPCD
+   Dessin de L': rouge, opaque
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+Petit DODÉCAÈDRE régulier étoilé : 
+polyèdre régulier non convexe.
+  

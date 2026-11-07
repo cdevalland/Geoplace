@@ -1,0 +1,67 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08227024748
+Rotations de Rxyz: verticale: -109.15520019 horizontale: 16.281064025 frontale: -0.09402521165
+Paramètres de position de Rxyz: 0.4003, 0.6112
+
+A point libre sur la droite ox
+   Objet libre A, paramètre: -3.5905526442
+   Dessin de A: nom à droite
+B point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de B: nom au-dessus, nom à gauche
+d1 droite parallèle à oy passant par A
+   Dessin de d1: non dessiné
+C point libre sur la droite d1
+   Objet libre C, paramètre: 4.8125331216
+   Dessin de C: nom au-dessous, nom à droite
+d droite perpendiculaire au plan ABC passant par B
+   Dessin de d: gris
+S point libre sur la droite d
+   Objet libre S, paramètre: 4.6760345858
+   Pas de pilotage au clavier de S: 0.5 (/ Uxyz,modifiable)
+   Dessin de S: rouge, marque épaisse
+tr polyèdre convexe de sommets SABC
+   Dessin de tr: opaque
+p plan passant par B et perpendiculaire à la droite (SC)
+C' point d'intersection de la droite (SC) et du plan p
+   Dessin de C': rouge, nom au-dessus, nom à droite
+A' point d'intersection de la droite (SA) et du plan p
+   Dessin de A': rouge
+c' cercle circonscrit au triangle BA'C'
+   Dessin de c': rouge
+O' centre du cercle circonscrit au triangle BA'C'
+   Dessin de O': bleu, nom au-dessus, nom à droite, marque épaisse
+
+Objet libre actif au clavier: S
+
+Sélection pour trace: O'
+
+Double cadre limitant l'image (impression ou copie) : (0.28 , 0.35) >> (0.63 , 0.94) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 45 mm
+
+Pas de rotation au clavier en degrés: 2
+Parties cachées en pointillé
+
+Plan de face par défaut: BA'C' en 1 étapes
+
+Plan BA'C isolé par défaut
+
+Commentaire
+Situation
+---------
+  ABC est un triangle rectangle en A. Pour chaque  
+point S de la perpendiculaire d à (ABC) en B, le plan 
+perpendiculaire à (SC) passant par B coupe (SC) en C'
+et (SA) en A'. 
+Déterminer l'ensemble des centres du cercle circonscrit
+au triangle BA'C' lorsque S décrit la droite d ainsi que
+l'ensemble de ces cercles.  
+
+Actions prévues
+---------------
+  Piloter S au clavier en mettant la figure en mode Trace
+pour voir l'ensemble des centres.
+  Changer la sélection pour la trace pour pouvoir observer
+l'ensemble des cercles.

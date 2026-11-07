@@ -1,0 +1,31 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 2
+b = a*sqrt(3)/2
+h = 4
+A point de coordonnées (a,0,-h) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (-a/2,b,-h) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a/2,-b,-h) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (a,0,h) dans le repère Rxyz
+   Dessin de D: nom à gauche, marque non dessinée
+E point de coordonnées (-a/2,b,h) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+F point de coordonnées (-a/2,-b,h) dans le repère Rxyz
+   Dessin de F: marque non dessinée
+P polyèdre convexe de sommets ABCDEF
+   Dessin de P: opaque
+Parties cachées en pointillé
+
+Commentaire
+Prisme droit d'isobarycentre o.
+Les plans de base ont pour équations : 
+z = \h\ et z = -\h\ ; 
+\vec(C,B)\ = \2bvec(j)\ ;
+\vec(C,A)\ = \(3/2)avec(i)\ + \bvec(j)\.

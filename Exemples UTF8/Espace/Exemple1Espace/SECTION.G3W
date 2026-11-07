@@ -1,0 +1,101 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.06139132535
+Rotations de Rxyz: verticale: 180 horizontale: 0 frontale: -0.06719192546
+Paramètres de position de Rxyz: 0.4573, 0.4355
+Projection oblique
+
+a = 2.5
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: nom au-dessus, nom à droite, marque non dessinée
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: nom à gauche, marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+v = 5
+t translation de vecteur vvec(k)
+E image du point A par la transformation t
+   Dessin de E: marque non dessinée
+F image du point B par la transformation t
+   Dessin de F: marque non dessinée
+G image du point C par la transformation t
+   Dessin de G: marque non dessinée
+H image du point D par la transformation t
+   Dessin de H: nom à droite, marque non dessinée
+cub polyèdre convexe de sommets ABCDEFGH
+   Dessin de cub: opaque
+M point libre sur le segment [EG]
+   Objet libre M, paramètre: 0.25585937498
+   Dessin de M: nom au-dessus, nom à droite, marque non dessinée
+P plan passant par M et perpendiculaire à la droite (AG)
+s1 section du polyèdre cub par le plan P
+   Dessin de s1: rouge, trait épais, hachures diagonales
+Segment [EG]
+
+Cm0 (touche I) vue mémorisée
+   Paramètres pour Cm0: 3.1415926536 0 -0.00117272033
+Cm1 (touche F) vue de face du plan P en 20 étape(s)
+
+Objet libre actif au clavier: M
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 60 mm
+
+Objets protégés à rappel limité: A, B, C, D, E, F, G, H, cub
+
+Objets d'accès interdit: a, v, t
+Parties cachées en pointillé
+
+Commentaire
+\Section\
+
+Section d'un cube par un plan variable.
+Ce fichier utilise l'option de création d'un polygone convexe comme 
+section d'un polyèdre et d'un plan. Le cube a été créé à partir d'une 
+figure de base (cf : fichiers de base) puis la construction a été cachée
+par l'intermédiaire du texte de la figure afin d'obtenir des rappels très 
+simples.
+
+Situation
+On considère un cube \ABCDEFGH\. Un point \M\ est libre sur le segment
+\[EG]\.\P\ est le plan passant par \M\ et orthogonal à la diagonale \[AG]\ du
+cube. On étudie la section du cube par le plan \P\.
+
+Commentaires sur la réalisation
+A partir d'un cube de base (voir remarque (2) ci-dessous), on a créé 
+successivement le point \M\, le plan \P\ puis le polygone convexe \s_1\, 
+section du cube et du plan \P\.
+Quand on pilote le point \M\, à la souris ou au clavier (dans ce dernier cas,
+il faut le rendre "pilotable au clavier" par le menu piloter ou par
+commande), on voit évoluer la section étudiée.
+Une commande de" changement de vue par choix d'un plan de face", 
+touche \F\, permet de mettre la section de face (on a choisi, ici,  de le 
+faire en 20 étapes pour des raisons esthétiques).
+Une autre commandede" changement de vue par mémorisation",
+touche \I\, permet de revenir à la position initiale (elle pourrait être
+remplacée par l'option Vue initiale du menu Vues).
+
+Remarques
+(1) On aurait pu construire la section étudiée en déterminant ses sommets
+par intersections convenablement choisies entre le plan et les arêtes du
+cube mais on ne peut pas obtenir, par cette méthode, toutes les sections
+possibles avec un seul polygone car la section n'a pas toujours le
+même nombre de sommets. 
+Autrement dit, ce ne sont pas les mêmes intersections qu'il faut construire
+dans tous les cas. L'option "polygone convexe intersection d'un
+polyèdre et d'un plan" se révèle donc ici particulièrement utile.
+(2) Pour faciliter la compréhension rapide de la situation, on a "caché" 
+la construction du cube de base.  Ceci a été fait en introduisant dans le 
+texte de la figure les deux phrases :
+Objets protégés à rappel limité: A, B, C, D, E, F, G, H, cub
+Objets d'accès interdit: a, v, t
+En éditant le texte de la figure (menu Editer), on peut facilement 
+supprimer ces deux phrases, exécuter ce nouveau texte (par le
+menu de la fenêtre de texte de la figure) et voir l'effet produit sur
+ les rappels (bouton RAP ou raccourci F2 ou menu Afficher). 
+On peut aussi placer les points \A, B, C, D, E, F, G, H\ dans les 
+objets d'accès interdit (exécuter le texte et constater à nouveau 
+l'effet produit sur les rappels).
+

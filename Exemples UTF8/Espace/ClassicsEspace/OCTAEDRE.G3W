@@ -1,0 +1,28 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -23.096303468 horizontale: 10.443114022 frontale: 13.639365529
+
+a = 3
+h = sqrt(2)*a
+A point de coordonnées (a,-a,0) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,0) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,0) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,-a,0) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+S point de coordonnées (0,0,h) dans le repère Rxyz
+   Dessin de S: marque non dessinée
+T point de coordonnées (0,0,-h) dans le repère Rxyz
+   Dessin de T: marque non dessinée
+P polyèdre convexe de sommets SABCDT
+   Dessin de P: opaque
+Parties cachées en pointillé
+
+Commentaire
+SABCDT est un octaèdre régulier de centre o, de côté : \2a\.
+Ses sommets sont les centres des faces d'un cube.
+L'octaèdre régulier est l'un des cinq solides de Platon.

@@ -1,0 +1,60 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 3
+b = 6
+c = 1
+A point de coordonnées (-a,-b,-c) dans le repère Rxyz
+   Dessin de A: bleu foncé, marque non dessinée
+B point de coordonnées (-a,b,-c) dans le repère Rxyz
+   Dessin de B: bleu foncé, marque non dessinée
+C point de coordonnées (a,b,-c) dans le repère Rxyz
+   Dessin de C: bleu foncé, marque non dessinée
+D point de coordonnées (a,-b,-c) dans le repère Rxyz
+   Dessin de D: bleu foncé, marque non dessinée
+E point de coordonnées (-a,-b,c) dans le repère Rxyz
+   Dessin de E: rouge, marque non dessinée
+F point de coordonnées (-a,b,c) dans le repère Rxyz
+   Dessin de F: rouge, marque non dessinée
+G point de coordonnées (a,b,c) dans le repère Rxyz
+   Dessin de G: rouge, marque non dessinée
+H point de coordonnées (a,-b,c) dans le repère Rxyz
+   Dessin de H: rouge, marque non dessinée
+P polygone convexe de sommets ABCD
+   Dessin de P: bleu foncé, opaque
+P' polygone convexe de sommets EFGH
+   Dessin de P': rouge, opaque
+I point libre dans le polygone P'
+   Objet libre I, paramètres: 0.20516198204, 0.2462551527
+   Dessin de I: marque épaisse, nom non dessiné
+J point libre dans le polygone P'
+   Objet libre J, paramètres: 0.76571668199, 0.70255088784
+   Dessin de J: marque épaisse, nom non dessiné
+K point libre dans le polygone P'
+   Objet libre K, paramètres: 0.21807406607, 0.78878782615
+   Dessin de K: vert foncé, marque épaisse, nom non dessiné
+L point libre dans le polygone P'
+   Objet libre L, paramètres: 0.70957221339, 0.28521310191
+   Dessin de L: marque épaisse, nom non dessiné
+Droite (IJ)
+   Dessin de (IJ): vert foncé
+Droite (KL)
+   Dessin de (KL): vert foncé
+U point libre dans le polygone P
+   Objet libre U, paramètres: 0.46725166687, 0.58606963985
+   Dessin de U: marque épaisse, nom non dessiné
+d droite parallèle à (IJ) passant par U
+   Dessin de d: vert foncé
+d' droite parallèle à (KL) passant par U
+   Dessin de d': vert foncé
+
+Dessins limités au convexe P: d, d'
+Dessins limités au convexe P': (IJ), (KL)
+Parties cachées en pointillé
+
+Commentaire
+Représentation de deux plans parallèles.
+AB = \2b\ ; AD = \2a\ ; DH = \2c\.

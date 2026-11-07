@@ -1,0 +1,39 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.32250999437
+Rotations de Rxyz: verticale: -90 horizontale: 0 frontale: 0
+Paramètres de position de Rxyz: 0.4444, 0.4484
+Dessin de o: non dessiné
+
+n entier libre de [2,16]
+   Objet libre n, paramètre: 4
+u fonction: t|->cos(t)sin(nt)
+v fonction: t|->cos(t)cos(nt)
+w fonction: t|->sin(t)
+s réel libre de [-pi,pi]
+   Objet libre s, paramètre: 1.3469215974
+   Pas de pilotage au clavier de s: 0.02 (modifiable)
+x1 = u(s)
+y1 = v(s)
+z1 = w(s)
+M point de coordonnées (x1,y1,z1) dans le repère Rxyz
+   Dessin de M: bleu, nom au-dessus, nom à gauche, marque épaisse
+L courbe paramétrée par X=u(t), Y=v(t), Z=w(t), t décrivant [-pi,pi] (50n points, repère Rxyz)
+   Dessin de L: points liés
+
+Pilotage en boucle pour: s
+
+Objet libre actif au clavier: s
+Parties cachées en pointillé
+
+Commentaire
+Cette courbe \L\, qui dépend de l'entier \n\, est tracée sur la sphère de centre \o\ 
+et de rayon 1  (la démonstration est très facile).
+On peut créer cette sphère pour le voir.
+
+La variable \s\ de [-\pi\,+\pi\] commande le point \M\ qui est sur la courbe.
+Le pilotage de \s\ est bouclé.
+
+En changeant la valeur de \n\, par exemple par affectation (menu piloter),
+on modifie la courbe.

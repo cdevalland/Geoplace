@@ -1,0 +1,30 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 3
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: marque non dessinée
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: marque non dessinée
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: marque non dessinée
+P polygone convexe de sommets ABCD
+   Dessin de P: bleu foncé, hachures diagonales
+P' polygone convexe de sommets CGHD
+   Dessin de P': hachures horizontales
+P" polygone convexe de sommets DHEA
+   Dessin de P": rouge, hachures horizontales
+Parties cachées en pointillé
+
+Commentaire
+Représentation d'un trièdre trirectangle.

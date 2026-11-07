@@ -1,0 +1,106 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.09523809524
+Rotations de Rxyz: verticale: 82 horizontale: 27 frontale: -10
+
+S point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de S: rouge, marque épaisse
+year = 365.25
+day = 8*time
+mois = 27.3
+Pnut = 18.61*year
+aT = 6
+exT = 0.017
+bT = aTsqrt(1-exT)
+xT fonction: d|->aTcos((2pi/year)*d)- sqrt(aT^2-bT^2)
+yT fonction: d|->bTsin((2pi/year)*d)
+T point de coordonnées (xT(day),yT(day),0) dans le repère Rxyz
+U point de coordonnées (cos((2pi/Pnut)time),-sin((2pi/Pnut)time),0) dans le repère Rxyz
+   Dessin de U: non dessiné
+v image de U par la rotation d'axe oz et d'angle 90 (degré)
+   Dessin de v: non dessiné
+u image de U par la rotation d'axe (Sv) et d'angle 6 (degré)
+   Dessin de u: non dessiné
+RTer repère (T,vec(S,u),vec(S,v),vec(S,u)§vec(S,v)) (unité de longueur Uxyz)
+aL = 0.5
+exL = 0.055
+bL = aLsqrt(1-exL)
+xL fonction: d|->bLsin((2pi/mois)*d)
+yL fonction: d|->aLcos((2pi/mois)*d)- sqrt(aL^2-bL^2)
+L point de coordonnées (xL(day),yL(day),0) dans le repère RTer
+   Dessin de L: bleu
+l milieu du segment [LL]
+   Dessin de l: bleu, marque épaisse, nom non dessiné
+t milieu du segment [TT]
+   Dessin de t: marque épaisse, nom non dessiné
+
+Sélection pour trace: T, L
+
+Double cadre limitant l'image (impression ou copie) : (0.04 , 0.15) >> (0.87 , 0.81) par rapport à la fenêtre
+
+Paramètres d'impression : couleur, largeur de l'image égale à 150 mm
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 100 mm
+
+Angles en degrés par défaut
+
+Commentaire
+ Système Soleil, Terre et Lune
+  -----------------------------
+
+ Le fichier représente le mouvement de la terre (T) et de la lune (L) par rapport 
+ au soleil (S).
+
+ Ce fichier est complété par le fichier planete2 
+
+			--------------------------------------
+ Actions prévues
+ -------------
+ Pour voir une animation de la figure, rendre le temps actif (menu piloter).
+
+ En se mettant ensuite en mode trace, on pourra voir les trajectoires de la terre et 
+ de la lune se dessiner.
+ 
+			--------------------------------------
+ Fondements théoriques
+ -------------------
+ Le repère dans lequel ce mouvement est représenté est centré au soleil,  le plan de 
+ cote nulle étant le plan de l'écliptique terrestre (c'est-à-dire le plan de l'orbite de la 
+ terre autour du soleil).
+
+ Dans ce plan, la terre décrit en un an (365,25 jours) une ellipse de très faible excentricité
+ (exT = 0.017), dont le soleil est un foyer.  
+
+ L'orbite de la lune par rapport à la terre est située dans un plan faisant un angle (variant 
+ faiblement) d'environ 5,9 degrés avec l'écliptique terrestre. 
+ La droite d'intersection du plan de cette orbite et de l'écliptique a un mouvement
+ rétrograde (opposé au mouvement de la terre par rapport au soleil dans l'écliptique) 
+ d'une période de 18,61 ans.
+ Cette trajectoire est une ellipse de très faible excentricité (exL=0,055), dont un des
+ foyers est la terre ; elle est décrite  dans le même sens que la rotation de  la terre
+ autour du soleil, en un mois sidéral de 27,3 jours.
+
+ De la combinaison des mouvements de la terre par rapport au soleil et de la lune par rapport 
+ à la terre  résulte le mouvement de la lune par rapport au soleil qui est représenté dans
+ le fichier. 
+
+ Dans ce fichier, les rapports de distance lune/terre et terre/soleil ne sont pas respectés 
+ (la distance lune/terre est bien sûr exagérée).  Les autres données numériques sont 
+ respectées.
+ 
+			--------------------------------------
+ Réalisation technique
+ ---------------------
+ Le soleil (S) est au centre du repère Rxyz. 
+ La position de la terre (T) est repérée par ses coordonnées en fonction de la variable day 
+ dans le repère prédéfini Rxyz, celle de la lune (L) est repérée dans un repère RTer centré 
+ en la terre, dont les axes forment des angles correctement choisis avec ceux de Rxyz. 
+ 
+ La variable day est pilotée par la variable time, ce qui permet une animation automatique
+ de la figure.
+
+ Une petite astuce : pour que l'on voit bien la terre et la lune, il était souhaitable de donner
+ aux points T et L le  style  "petit carré". Mais leur trace aurait alors été trop "épaisse". 
+ Une solution est apportée par la création de deux points  t et l confondus avec T et L (construits
+ comme milieux), de style  "petit carré".

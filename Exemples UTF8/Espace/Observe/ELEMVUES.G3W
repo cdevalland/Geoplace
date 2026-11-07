@@ -1,0 +1,52 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.07106813301
+Rotations de Rxyz: verticale: 0 horizontale: 0 frontale: 0
+
+a = 1.4
+b = 2
+c = 2
+r = 0.6
+A point de coordonnées (a,b,c) dans le repère Rxyz
+   Dessin de A: bleu, marque non dessinée
+B point de coordonnées (-a,b,c) dans le repère Rxyz
+   Dessin de B: bleu, marque non dessinée
+C point de coordonnées (-a,-b,c) dans le repère Rxyz
+   Dessin de C: bleu, marque non dessinée
+D point de coordonnées (a,-b,c) dans le repère Rxyz
+   Dessin de D: bleu, marque non dessinée
+t translation de vecteur 0.5vec(k)
+E image du point A par la transformation t
+   Dessin de E: bleu, marque non dessinée
+F image du point B par la transformation t
+   Dessin de F: bleu, marque non dessinée
+G image du point C par la transformation t
+   Dessin de G: bleu, marque non dessinée
+H image du point D par la transformation t
+   Dessin de H: bleu, marque non dessinée
+Tab polyèdre convexe de sommets ABCDEFGH
+   Dessin de Tab: opaque
+o' point de coordonnées (0,0,c) dans le repère Rxyz
+   Dessin de o': non dessiné
+Foot cylindre de rayon r et d'axe le segment [oo'] (unité de longueur Uxyz)
+   Dessin de Foot: opaque
+
+Double cadre limitant l'image (impression ou copie) : (0.39 , 0.27) >> (0.63 , 0.55) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+Noms des points non affichés
+
+Commentaire
+Situation
+---------
+  Observation des différentes vues d'une figures.
+
+Utilisation
+-----------
+  Changer de vues pour découvrir les éléments qui
+composent la figure. 
+L'utilisation est décrite dans la brochure qui
+accompagne le logiciel au chapitre "Premier contact
+avec les représentations planes dans GeospacW". 
+

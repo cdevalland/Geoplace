@@ -1,0 +1,73 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.121550625
+Rotations de Rxyz: verticale: -65 horizontale: 25 frontale: 0
+
+z0 = 1.5
+x0 = 1.5
+z1 = 3
+R = 2.5
+A point de coordonnées (x0,0,z0) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+C0 cercle de centre o et de rayon sqrt(z1^2+R^2) dans le plan ozx (unité Uxyz)
+   Dessin de C0: non dessiné
+W point libre sur le cercle C0
+   Objet libre W, paramètre: 2.84620797783
+   Pas de pilotage au clavier de W: 0.005 (/ cercle,modifiable)
+   Dessin de W: marque non dessinée
+c = vec(A,W)&vec(i)/AW (unité de longueur Uxyz)
+s = vec(A,W)&vec(k)/AW (unité de longueur Uxyz)
+t réel libre de [0,2pi]
+   Objet libre t, paramètre: 5.53670886633
+q = (x0s-z0c)/(Rscos(t)-z1c)
+p = 1/µ(-1<=q<=1)
+M point de coordonnées (qRcos(t),qRsin(t),pz1q) dans le repère Rxyz
+   Dessin de M: marque non dessinée, non dessiné
+E lieu du point M, pilote t (250 points)
+   Dessin de E: trait épais, points liés
+O1 point de coordonnées (0,0,z1) dans le repère Rxyz
+   Dessin de O1: marque non dessinée
+C1 cône de sommet o et de base de centre O1 et de rayon R (unité de longueur Uxyz)
+   Dessin de C1: rouge, opaque
+O2 image de O1 par la symétrie de centre o
+   Dessin de O2: marque non dessinée
+C2 cône de sommet o et de base de centre O2 et de rayon R (unité de longueur Uxyz)
+   Dessin de C2: rouge, opaque
+X = x0+(z1-z0)c/s
+U point de coordonnées (X,sqrt(R^2-X^2),z1) dans le repère Rxyz
+   Dessin de U: marque non dessinée
+X' = x0-(z1+z0)c/s
+U' point de coordonnées (X',sqrt(R^2-X'^2),-z1) dans le repère Rxyz
+   Dessin de U': marque non dessinée
+V image de U dans la symétrie par rapport au plan ozx
+   Dessin de V: marque non dessinée
+V' image de U' dans la symétrie par rapport au plan ozx
+   Dessin de V': marque non dessinée
+Segment [UV]
+   Dessin de [UV]: trait épais
+Segment [U'V']
+   Dessin de [U'V']: trait épais
+W' point d'intersection de la droite (AW) et du cercle C0 autre que W
+   Dessin de W': marque non dessinée
+H image de W par la translation de vecteur Rvec(j)
+   Dessin de H: marque non dessinée
+H' image de W' par la translation de vecteur Rvec(j)
+   Dessin de H': marque non dessinée
+K image de H dans la symétrie par rapport au plan ozx
+   Dessin de K: marque non dessinée
+K' image de H' dans la symétrie par rapport au plan ozx
+   Dessin de K': marque non dessinée
+P polygone convexe de sommets HH'KK'
+   Dessin de P: opaque
+
+Cm0 (touche C) dessin en bloc de C1, C2
+Cm1 (touche P) dessin en bloc de P
+
+Objet libre actif au clavier: W
+Noms des points non affichés
+
+Commentaire
+Sections planes d'un cône de révolution
+
+Le plan pivote, commandé par la variable numérique \u\ (flèches du clavier).

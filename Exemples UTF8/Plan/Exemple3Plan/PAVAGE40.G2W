@@ -1,0 +1,72 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Pavé]
+M point donné
+u transformation donnée
+A image de M par la translation de vecteur vec(i)
+B image de M par la transformation u
+C image de M par la translation de vecteur vec(i)+vec(j)
+D image de B par la rotation de centre C et d'angle -pi/2 (radian)
+A1 image de A par la rotation de centre M et d'angle pi/2 (radian)
+B1 image de B par la rotation de centre M et d'angle pi/2 (radian)
+C1 image de C par la rotation de centre M et d'angle pi/2 (radian)
+D1 image de D par la rotation de centre M et d'angle pi/2 (radian)
+A2 image de A1 par la rotation de centre M et d'angle pi/2 (radian)
+B2 image de B1 par la rotation de centre M et d'angle pi/2 (radian)
+C2 image de C1 par la rotation de centre M et d'angle pi/2 (radian)
+D2 image de D1 par la rotation de centre M et d'angle pi/2 (radian)
+A3 image de A2 par la rotation de centre M et d'angle pi/2 (radian)
+B3 image de B2 par la rotation de centre M et d'angle pi/2 (radian)
+C3 image de C2 par la rotation de centre M et d'angle pi/2 (radian)
+D3 image de D2 par la rotation de centre M et d'angle pi/2 (radian)
+P polygone ABCDA1B1C1D1A2B2C2D2A3B3C3D3
+Description de l'interface
+P pavé par M et u
+Antécédent 1 (point):
+Antécédent 2 (transformation):
+Résultat (polygone):
+Aide particulière non écrite.
+Fin de [Pavé]
+
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, avec quadrillage, non dessiné
+
+O point de coordonnées (0,0) dans le repère Roxy
+A image de O par la translation de vecteur vec(i)
+B' point libre
+   Objet libre B', paramètres: 0, 0.5
+   Objet dessinable B', particularités: rouge, nom au-dessous, marque épaisse
+u translation transformant O en B'
+B image de O par la transformation u
+   Objet dessinable B, particularités: rouge
+C image de O par la translation de vecteur vec(i)+vec(j)
+D image de B par la rotation de centre C et d'angle -pi/2 (radian)
+A1 image de A par la rotation de centre O et d'angle pi/2 (radian)
+B1 image de B par la rotation de centre O et d'angle pi/2 (radian)
+C1 image de C par la rotation de centre O et d'angle pi/2 (radian)
+D1 image de D par la rotation de centre O et d'angle pi/2 (radian)
+A2 image de A1 par la rotation de centre O et d'angle pi/2 (radian)
+B2 image de B1 par la rotation de centre O et d'angle pi/2 (radian)
+C2 image de C1 par la rotation de centre O et d'angle pi/2 (radian)
+D2 image de D1 par la rotation de centre O et d'angle pi/2 (radian)
+A3 image de A2 par la rotation de centre O et d'angle pi/2 (radian)
+B3 image de B2 par la rotation de centre O et d'angle pi/2 (radian)
+C3 image de C2 par la rotation de centre O et d'angle pi/2 (radian)
+D3 image de D2 par la rotation de centre O et d'angle pi/2 (radian)
+P polygone ABCDA1B1C1D1A2B2C2D2A3B3C3D3
+   Objet dessinable P, particularités: bleu
+M point libre à coordonnées entières (repère Roxy)
+   Objet libre M, paramètres: -5, 1
+P0 pavé par M et u
+
+Commentaire
+ Cette figure est destinée à montrer comment le prototype «Pavé» a été
+fabriqué à partir de la construction d'un polygone dans la figure.
+
+ Ce prototype est utilisé dans la figure «Pavage41.g2w»
+
+ Pour comprendre cet exemple, il vaut mieux avoir compris
+l'exemple Pavage20 qui est expliqué en détail dans la
+brochure.
+Fin de la figure

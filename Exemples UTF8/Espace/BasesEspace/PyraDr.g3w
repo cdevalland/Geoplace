@@ -1,0 +1,25 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 3
+h = 2
+A point de coordonnées (a,-a,-h) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,-h) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-h) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,-a,-h) dans le repère Rxyz
+   Dessin de D: bleu foncé, marque non dessinée
+S point de coordonnées (a,-a,2h) dans le repère Rxyz
+   Dessin de S: marque non dessinée
+pyra polyèdre convexe de sommets SABCD
+   Dessin de pyra: opaque
+Parties cachées en pointillé
+
+Commentaire
+SABCD est une pyramide à base carrée, de côté \2a\,
+de hauteur  SA = \3h\.

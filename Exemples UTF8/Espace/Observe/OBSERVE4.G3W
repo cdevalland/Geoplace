@@ -1,0 +1,45 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.14071004226
+Rotations de Rxyz: verticale: 95.237092217 horizontale: -13.331106797 frontale: 97.021286939
+Paramètres de position de Rxyz: 0.4621, 0.4159
+
+c = rac(2)/2
+A point de coordonnées (-c,c,-c) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+C point de coordonnées (c,-c,-c) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+B point de coordonnées (c,c,c) dans le repère Rxyz
+   Dessin de B: nom au-dessus, nom à droite, marque non dessinée
+D point de coordonnées (-c,-c,c) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+M centre de gravité du triangle CAB
+   Dessin de M: rouge, marque épaisse
+N centre de gravité du triangle CAD
+   Dessin de N: rouge, marque épaisse
+Q centre de gravité du triangle ABD
+   Dessin de Q: rouge, marque épaisse
+P centre de gravité du triangle CDB
+   Dessin de P: rouge, marque épaisse
+Tr polyèdre convexe de sommets ACBD
+   Dessin de Tr: opaque
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 30 mm
+
+Objets protégés à rappel limité: A, C, B, D, M, N, Q, P, Tr
+
+Objets d'accès interdit: c
+Parties cachées en pointillé
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5
+
+Commentaire
+     Enoncé du problème
+     ------------------
+• ABCD est un tétraèdre régulier d'arête de longueur 2. 
+
+Les points M, N, P et Q sont les centres respectifs
+des triangles ABC, ADC, BCD et ABD.
+• On s'intéresse à la nature de la figure formée par 
+les points M, N, P et Q.

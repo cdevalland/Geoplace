@@ -1,0 +1,33 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 7
+b = 3
+A point de coordonnées (-a,-b,0) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (-a,b,0) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (a,b,0) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (a,-b,0) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+P polygone convexe de sommets ABCD
+   Dessin de P: opaque
+I point libre dans l'espace
+   Objet libre I, paramètres: -3.6931356628, -0.84246992193, 2.8881157248
+   Dessin de I: rouge
+J point libre dans l'espace
+   Objet libre J, paramètres: -0.11431794644, 2.1237161701, -3.6676688389
+   Dessin de J: rouge
+Droite (IJ)
+   Dessin de (IJ): rouge
+M point d'intersection de la droite (IJ) et du plan ABC
+   Dessin de M: rouge
+Parties cachées en pointillé
+
+Commentaire
+Représentation fréquente d'un plan et d'une droite sécante à ce plan,
+ les points I et J sont libres et bougent "à la souris".

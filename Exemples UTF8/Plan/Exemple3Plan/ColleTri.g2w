@@ -1,0 +1,53 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -2.048, Xmax: 2.048, Ymax: 2.048
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+M point libre
+   Objet libre M, paramètres: 0.18785669926, 0.07253049555
+   Objet dessinable M, particularités: rouge, marque épaisse
+xM abscisse de M (repère Roxy)
+yM ordonnée de M (repère Roxy)
+A point libre
+   Objet libre A, paramètres: -0.03132695985, 1.1395181644
+B point libre
+   Objet libre B, paramètres: 0.68136137667, 0.0195793499
+C point libre
+   Objet libre C, paramètres: -1.1434340344, 0.21537284895
+O centre de gravité du triangle ABC
+   Objet dessinable O, particularités: non dessiné
+R1 repère (O,vec(O,A),vec(O,B)) (graduations: 1,1)
+   Objet dessinable R1, particularités: non dessiné
+x1 abscisse de M (repère R1)
+y1 ordonnée de M (repère R1)
+vec(u1) = (µ(x1>0)µ(y1>0)/(x1+y1))vec(O,M)
+R2 repère (O,vec(O,B),vec(O,C)) (graduations: 1,1)
+   Objet dessinable R2, particularités: non dessiné
+x2 abscisse de M (repère R2)
+y2 ordonnée de M (repère R2)
+vec(u2) = (µ(x2>0)µ(y2>0)/(x2+y2))vec(O,M)
+R3 repère (O,vec(O,C),vec(O,A)) (graduations: 1,1)
+   Objet dessinable R3, particularités: non dessiné
+x3 abscisse de M (repère R3)
+y3 ordonnée de M (repère R3)
+vec(u3) = (µ(x3>0)µ(y3>0)/(x3+y3))vec(O,M)
+P image de O par la translation de vecteur vec(u1)+vec(u2)+vec(u3)
+   Objet dessinable P, particularités: non dessiné
+T polygone ABC
+
+Le point M doit coller au point P
+
+Commentaire
+ $GExemple de "point collé"
+
+ Le point \M\ a été créé comme point libre.
+ Le point \P\ (non dessiné) est l'intersection de la demi-droite
+$g[oM)$N avec le triangle.
+
+ Le point M est astreint à coller au point P.
+ Voir le texte de la figure pour y repérer la phrase:
+$n$SLe point M doit coller au point P.
+
+ Consulter la brochure pour des explications sur "les points collés".
+Fin de la figure

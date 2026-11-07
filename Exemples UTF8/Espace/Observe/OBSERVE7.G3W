@@ -1,0 +1,36 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08638375985
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+A point libre dans l'espace
+   Objet libre A, paramètres: -1.5919321757, -1.2182649262, 2.1186477523
+B point libre dans l'espace
+   Objet libre B, paramètres: 0.74424343778, 0.52998583762, 0.47169890376
+   Dessin de B: nom à droite
+C point libre dans l'espace
+   Objet libre C, paramètres: -0.68356246523, 1.2351593267, 2.6449976112
+   Dessin de C: nom au-dessous, nom à droite
+D point libre dans l'espace
+   Objet libre D, paramètres: 0.37884698848, -3.3618925573, 0.14670729881
+I point libre sur le segment [AB]
+   Objet libre I, paramètre: 0.36037459244
+   Dessin de I: rouge, nom au-dessus, nom à droite, marque épaisse
+Segment [DB]
+   Dessin de [DB]: rouge
+Segment [BC]
+   Dessin de [BC]: rouge
+Segment [CD]
+   Dessin de [CD]: rouge
+Segment [AB]
+Segment [AC]
+Segment [AD]
+
+Objet libre actif au clavier: I
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+
+Objets protégés: A, B, C, D, I, [DB], [BC], [CD], [AB], [AC], [AD]
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5

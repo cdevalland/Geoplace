@@ -1,0 +1,282 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Pavé0]
+O point donné
+u transformation donnée
+v transformation donnée
+R repère (O,vec(i),vec(j)) (graduations: 1,1)
+A0 point de coordonnées (-2,-1) dans le repère R
+A1 image de O par la transformation u
+A2 point de coordonnées (2,-1) dans le repère R
+A3 image de O par la transformation v
+x1 abscisse de A1 (repère R)
+x3 abscisse de A3 (repère R)
+y1 ordonnée de A1 (repère R)
+y3 ordonnée de A3 (repère R)
+A4 point de coordonnées (2,1) dans le repère R
+A5 point de coordonnées (-x1,y1+2) dans le repère R
+A6 point de coordonnées (-2,1) dans le repère R
+A7 point de coordonnées (x3-4,-y3) dans le repère R
+P0 polygone A0A1A2A3A4A5A6A7
+Description de l'interface
+P0 pavé0 en O,u,v
+Antécédent 1 (point):
+Antécédent 2 (transformation):
+Antécédent 3 (transformation):
+Résultat (polygone):
+Aide particulière non écrite.
+Fin de [Pavé0]
+
+Début de [Pavé1]
+O point donné
+u transformation donnée
+v transformation donnée
+R repère (O,vec(i),vec(j)) (graduations: 1,1)
+A0 point de coordonnées (-2,-1) dans le repère R
+A1 image de O par la transformation u
+A2 point de coordonnées (2,-1) dans le repère R
+A3 image de O par la transformation v
+x1 abscisse de A1 (repère R)
+x3 abscisse de A3 (repère R)
+y1 ordonnée de A1 (repère R)
+y3 ordonnée de A3 (repère R)
+A4 point de coordonnées (2,1) dans le repère R
+A6 point de coordonnées (-2,1) dans le repère R
+B1 point de coordonnées (-x1,y1) dans le repère R
+B3 point de coordonnées (4-x3,-y3) dans le repère R
+B5 point de coordonnées (x1,y1+2) dans le repère R
+B7 point de coordonnées (-x3,y3) dans le repère R
+P1 polygone A0B1A2B3A4B5A6B7
+Description de l'interface
+P1 pavé1 en O,u,v
+Antécédent 1 (point):
+Antécédent 2 (transformation):
+Antécédent 3 (transformation):
+Résultat (polygone):
+Aide particulière non écrite.
+Fin de [Pavé1]
+
+Début de [Pavé2]
+O point donné
+u transformation donnée
+v transformation donnée
+R repère (O,vec(i),vec(j)) (graduations: 1,1)
+A0 point de coordonnées (-2,-1) dans le repère R
+A1 image de O par la transformation u
+A2 point de coordonnées (2,-1) dans le repère R
+A3 image de O par la transformation v
+x1 abscisse de A1 (repère R)
+x3 abscisse de A3 (repère R)
+y1 ordonnée de A1 (repère R)
+y3 ordonnée de A3 (repère R)
+A4 point de coordonnées (2,1) dans le repère R
+A6 point de coordonnées (-2,1) dans le repère R
+C1 point de coordonnées (-x1,-y1-2) dans le repère R
+C3 point de coordonnées (x3,-y3) dans le repère R
+C5 point de coordonnées (x1,-y1) dans le repère R
+C7 point de coordonnées (x3-4,y3) dans le repère R
+P2 polygone A0C1A2C3A4C5A6C7
+Description de l'interface
+P2 pavé2 en O,u,v
+Antécédent 1 (point):
+Antécédent 2 (transformation):
+Antécédent 3 (transformation):
+Résultat (polygone):
+Aide particulière non écrite.
+Fin de [Pavé2]
+
+Début de [Pavé3]
+O point donné
+u transformation donnée
+v transformation donnée
+R repère (O,vec(i),vec(j)) (graduations: 1,1)
+A0 point de coordonnées (-2,-1) dans le repère R
+A1 image de O par la transformation u
+A2 point de coordonnées (2,-1) dans le repère R
+A3 image de O par la transformation v
+x1 abscisse de A1 (repère R)
+x3 abscisse de A3 (repère R)
+y1 ordonnée de A1 (repère R)
+y3 ordonnée de A3 (repère R)
+A4 point de coordonnées (2,1) dans le repère R
+A6 point de coordonnées (-2,1) dans le repère R
+D1 point de coordonnées (x1,-y1-2) dans le repère R
+D3 point de coordonnées (4-x3,y3) dans le repère R
+D5 point de coordonnées (-x1,-y1) dans le repère R
+D7 point de coordonnées (-x3,-y3) dans le repère R
+P3 polygone A0D1A2D3A4D5A6D7
+Description de l'interface
+P3 pavé3 en O,u,v
+Antécédent 1 (point):
+Antécédent 2 (transformation):
+Antécédent 3 (transformation):
+Résultat (polygone):
+Aide particulière non écrite.
+Fin de [Pavé3]
+
+
+Position de Roxy: Xmin: 0.39049236882, Xmax: 30.908070493, Ymax: 5.4582241818
+Objet dessinable Roxy, particularités: rouge, avec quadrillage, non dessiné
+
+O point libre
+   Objet libre O, paramètres: -3.3731477631, -0.20182376858
+   Objet dessinable O, particularités: rouge, marque épaisse
+R repère (O,vec(i),vec(j)) (graduations: 1,1)
+   Objet dessinable R, particularités: non dessiné
+A'1 point libre
+   Objet libre A'1, paramètres: -5.0638070499, -0.08992451837
+   Objet dessinable A'1, particularités: rose, marque épaisse
+A'3 point libre
+   Objet libre A'3, paramètres: -2.3587395244, 0.57254099808
+   Objet dessinable A'3, particularités: bleu, marque épaisse
+u translation transformant O en A'1
+v translation transformant O en A'3
+M01 point libre à coordonnées entières (repère Roxy)
+   Objet libre M01, paramètres: 9, 0
+   Objet dessinable M01, particularités: rouge, marque épaisse, nom non dessiné
+M02 point libre à coordonnées entières (repère Roxy)
+   Objet libre M02, paramètres: -2, -15
+   Objet dessinable M02, particularités: rouge, marque épaisse, nom non dessiné
+M03 point libre à coordonnées entières (repère Roxy)
+   Objet libre M03, paramètres: 21, -4
+   Objet dessinable M03, particularités: rouge, marque épaisse, nom non dessiné
+M04 point libre à coordonnées entières (repère Roxy)
+   Objet libre M04, paramètres: 34, -9
+   Objet dessinable M04, particularités: rouge, marque épaisse, nom non dessiné
+P01 pavé0 en M01,u,v
+   Objet dessinable P01, particularités: rose, hachures diagonales
+P02 pavé1 en M02,u,v
+   Objet dessinable P02, particularités: vert foncé, hachures diagonales
+P03 pavé2 en M03,u,v
+   Objet dessinable P03, particularités: bleu, hachures verticales
+P04 pavé3 en M04,u,v
+   Objet dessinable P04, particularités: gris foncé, hachures horizontales
+M11 point libre à coordonnées entières (repère Roxy)
+   Objet libre M11, paramètres: 21, 0
+   Objet dessinable M11, particularités: rouge, marque épaisse, nom non dessiné
+M12 point libre à coordonnées entières (repère Roxy)
+   Objet libre M12, paramètres: 13, -15
+   Objet dessinable M12, particularités: rouge, marque épaisse, nom non dessiné
+M13 point libre à coordonnées entières (repère Roxy)
+   Objet libre M13, paramètres: 15, -4
+   Objet dessinable M13, particularités: rouge, marque épaisse, nom non dessiné
+M14 point libre à coordonnées entières (repère Roxy)
+   Objet libre M14, paramètres: 21, -9
+   Objet dessinable M14, particularités: rouge, marque épaisse, nom non dessiné
+P11 pavé0 en M11,u,v
+   Objet dessinable P11, particularités: rose, hachures diagonales
+P12 pavé1 en M12,u,v
+   Objet dessinable P12, particularités: vert foncé, hachures diagonales
+P13 pavé2 en M13,u,v
+   Objet dessinable P13, particularités: bleu, hachures verticales
+P14 pavé3 en M14,u,v
+   Objet dessinable P14, particularités: gris foncé, hachures horizontales
+M21 point libre à coordonnées entières (repère Roxy)
+   Objet libre M21, paramètres: 33, 0
+   Objet dessinable M21, particularités: rouge, marque épaisse, nom non dessiné
+M22 point libre à coordonnées entières (repère Roxy)
+   Objet libre M22, paramètres: 20, -15
+   Objet dessinable M22, particularités: rouge, marque épaisse, nom non dessiné
+M23 point libre à coordonnées entières (repère Roxy)
+   Objet libre M23, paramètres: 27, -4
+   Objet dessinable M23, particularités: rouge, marque épaisse, nom non dessiné
+M24 point libre à coordonnées entières (repère Roxy)
+   Objet libre M24, paramètres: 0, -9
+   Objet dessinable M24, particularités: rouge, marque épaisse, nom non dessiné
+P21 pavé0 en M21,u,v
+   Objet dessinable P21, particularités: rose, hachures diagonales
+P22 pavé1 en M22,u,v
+   Objet dessinable P22, particularités: vert foncé, hachures diagonales inverses
+P23 pavé2 en M23,u,v
+   Objet dessinable P23, particularités: bleu, hachures verticales
+P24 pavé3 en M24,u,v
+   Objet dessinable P24, particularités: gris foncé, hachures horizontales
+M31 point libre à coordonnées entières (repère Roxy)
+   Objet libre M31, paramètres: 3, 0
+   Objet dessinable M31, particularités: rouge, marque épaisse, nom non dessiné
+M32 point libre à coordonnées entières (repère Roxy)
+   Objet libre M32, paramètres: 5, -15
+   Objet dessinable M32, particularités: rouge, marque épaisse, nom non dessiné
+M33 point libre à coordonnées entières (repère Roxy)
+   Objet libre M33, paramètres: 2, -4
+   Objet dessinable M33, particularités: rouge, marque épaisse, nom non dessiné
+M34 point libre à coordonnées entières (repère Roxy)
+   Objet libre M34, paramètres: 27, -9
+   Objet dessinable M34, particularités: rouge, marque épaisse, nom non dessiné
+P31 pavé0 en M31,u,v
+   Objet dessinable P31, particularités: rose, hachures diagonales
+P32 pavé1 en M32,u,v
+   Objet dessinable P32, particularités: vert foncé, hachures diagonales
+P33 pavé2 en M33,u,v
+   Objet dessinable P33, particularités: bleu, hachures verticales
+P34 pavé3 en M34,u,v
+   Objet dessinable P34, particularités: gris foncé, hachures horizontales
+M41 point libre à coordonnées entières (repère Roxy)
+   Objet libre M41, paramètres: 27, 0
+   Objet dessinable M41, particularités: rouge, marque épaisse, nom non dessiné
+M42 point libre à coordonnées entières (repère Roxy)
+   Objet libre M42, paramètres: 33, -15
+   Objet dessinable M42, particularités: rouge, marque épaisse, nom non dessiné
+M43 point libre à coordonnées entières (repère Roxy)
+   Objet libre M43, paramètres: 9, -4
+   Objet dessinable M43, particularités: rouge, marque épaisse, nom non dessiné
+M44 point libre à coordonnées entières (repère Roxy)
+   Objet libre M44, paramètres: 14, -9
+   Objet dessinable M44, particularités: rouge, marque épaisse, nom non dessiné
+P41 pavé0 en M41,u,v
+   Objet dessinable P41, particularités: rose, hachures diagonales
+P42 pavé1 en M42,u,v
+   Objet dessinable P42, particularités: vert foncé, hachures diagonales inverses
+P43 pavé2 en M43,u,v
+   Objet dessinable P43, particularités: bleu, hachures verticales
+P44 pavé3 en M44,u,v
+   Objet dessinable P44, particularités: gris foncé, hachures horizontales
+M51 point libre à coordonnées entières (repère Roxy)
+   Objet libre M51, paramètres: 15, 0
+   Objet dessinable M51, particularités: rouge, marque épaisse, nom non dessiné
+M52 point libre à coordonnées entières (repère Roxy)
+   Objet libre M52, paramètres: 26, -15
+   Objet dessinable M52, particularités: rouge, marque épaisse, nom non dessiné
+M53 point libre à coordonnées entières (repère Roxy)
+   Objet libre M53, paramètres: 34, -4
+   Objet dessinable M53, particularités: bleu, marque épaisse, nom non dessiné
+M54 point libre à coordonnées entières (repère Roxy)
+   Objet libre M54, paramètres: 7, -9
+   Objet dessinable M54, particularités: rouge, marque épaisse, nom non dessiné
+P51 pavé0 en M51,u,v
+   Objet dessinable P51, particularités: rose, hachures diagonales
+P52 pavé1 en M52,u,v
+   Objet dessinable P52, particularités: vert foncé, hachures diagonales inverses
+P53 pavé2 en M53,u,v
+   Objet dessinable P53, particularités: bleu, hachures verticales
+P54 pavé3 en M54,u,v
+   Objet dessinable P54, particularités: gris foncé, hachures horizontales
+P pavé0 en O,u,v
+
+Cm0 (touche 1) position mémorisée de M01, M02, M03, M04, M11, M12, M13, M14, M21, M22, M23, M24, M31, M32
+   Paramètres pour Cm0: 9 0 -2 -15 21 -4 34 -9 21 0 13 -15 15 -4 21 -9 33 0 20 -15 27 -4 0 -9 3 0 5 -15
+Cm1 (touche 1) position mémorisée de M33, M34, M41, M42, M43, M44, M51, M52, M53, M54
+   Paramètres pour Cm1: 2 -4 27 -9 27 0 33 -15 9 -4 14 -9 15 0 26 -15 34 -4 7 -9
+Cm2 (touche 0) position mémorisée de M01, M02, M03, M04, M11, M12, M13, M14, M21, M22, M23, M24, M31, M32
+   Paramètres pour Cm2: 6 -8 6 -6 18 -8 10 -10 22 -4 22 -6 18 -4 18 -10 22 -8 6 -10 2 -8 2 -6 6 -4 14 -6
+Cm3 (touche 0) position mémorisée de M33, M34, M41, M42, M43, M44, M51, M52, M53, M54
+   Paramètres pour Cm3: 2 -4 2 -10 14 -8 22 -10 10 -4 18 -6 14 -4 14 -10 10 -8 10 -6
+
+Repère par défaut: R
+
+Commentaire
+ Quatre prototypes sont utilisés ici pour créer des exemplaires
+des quatre types de pavés (voir le texte de la figure pour leur
+description).
+
+ Chaque pavé est déplaçable par le point rouge qui est libre
+sur une grille.
+
+ Commandes
+ Touche \0\ pour paver,
+ Touche \1\ pour espacer les pavés
+
+ Pour comprendre cet exemple, il vaut mieux avoir compris
+l'exemple Pavage20 qui est expliqué en détail dans la
+brochure.
+Fin de la figure

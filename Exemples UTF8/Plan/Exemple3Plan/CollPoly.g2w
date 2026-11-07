@@ -1,0 +1,44 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A1 point libre
+   Objet libre A1, paramètres: 1.8668596237, -0.03617945007
+   Objet dessinable A1, particularités: rouge, marque épaisse
+n entier libre de [3,40]
+   Objet libre n, paramètre: 8
+P polygone régulier à n sommets de centre o passant par A1
+M point libre
+   Objet libre M, paramètres: 0.81113691588, 1.5281240112
+   Objet dessinable M, particularités: bleu, marque épaisse
+t' mesure de l'angle de vecteurs (vec(o,A1),vec(o,M)) en radian
+t = t'+2piµ(-pi<t'<0)
+r = 2piint(nt/(2pi))/n
+M0 image de M par la rotation de centre o et d'angle -r (radian)
+   Objet dessinable M0, particularités: non dessiné
+A2 image de A1 par la rotation de centre o et d'angle 2pi/n (radian)
+   Objet dessinable A2, particularités: non dessiné
+Q0 point d'intersection des droites (A1A2) et (oM0)
+   Objet dessinable Q0, particularités: non dessiné
+Q image de Q0 par la rotation de centre o et d'angle r (radian)
+   Objet dessinable Q, particularités: non dessiné
+
+Objet libre actif au clavier: n
+
+Le point M doit coller au point Q
+
+Commentaire
+ $GExemple de "point collé"
+ \P\ est le polygone régulier de centre \o\, de sommet \A1\ à \n\ côtés.
+ Le point \M\ a été créé comme point libre.
+ Le point \Q\ est égal à l'intersection de la demi-droite $g[oM)$N avec
+le polygone \P\.
+
+ Le point \M\ est astreint à coller au point \Q\.
+ Voir le texte de la figure pour y repérer la phrase:
+$n$SLe point M doit coller au point Q.
+
+ Consulter la brochure pour des explications sur "les points collés".
+Fin de la figure

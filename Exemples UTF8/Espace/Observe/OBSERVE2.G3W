@@ -1,0 +1,51 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -19.958339756 horizontale: 25.004693126 frontale: -0.0177644588
+Paramètres de position de Rxyz: 0.4848, 0.4465
+
+A point de coordonnées (-1,1,-1) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (1,1,-1) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (1,-1,-1) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-1,-1,-1) dans le repère Rxyz
+   Dessin de D: nom à gauche, marque non dessinée
+E point de coordonnées (-1,1,1) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+F point de coordonnées (1,1,1) dans le repère Rxyz
+   Dessin de F: nom au-dessous, nom à droite, marque non dessinée
+G point de coordonnées (1,-1,1) dans le repère Rxyz
+   Dessin de G: marque non dessinée
+H point de coordonnées (-1,-1,1) dans le repère Rxyz
+   Dessin de H: marque non dessinée
+Cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de Cube: opaque
+M milieu du segment [GH]
+   Dessin de M: rouge, marque épaisse
+N milieu du segment [HE]
+   Dessin de N: rouge, marque épaisse
+Q milieu du segment [CG]
+   Dessin de Q: rouge, marque épaisse
+P milieu du segment [EA]
+   Dessin de P: rouge, marque épaisse
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 30 mm
+
+Objets protégés à rappel limité: A, B, C, D, E, F, G, H, Cube, M, N, Q, P
+Parties cachées en pointillé
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5
+
+Commentaire
+     Enoncé du problème
+     ------------------
+• ABCDEFGH est un cube d'arête de longueur 2. 
+ABCD carré et (AE) // (BF) // (CG) // (DH).
+Les points M, N, P et Q sont les milieux respectifs
+de [HG], [HE], [AE] et [GC]. 
+
+• On s'intéresse à la nature de la figure formée par 
+les points M, N, P et Q.

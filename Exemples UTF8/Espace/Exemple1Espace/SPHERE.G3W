@@ -1,0 +1,60 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20.997606492 horizontale: 12.721593483 frontale: 0.07721125387
+Paramètres de projection: -1, -0.4
+
+S sphère de centre o et de rayon 2 (unité de longueur Uxyz)
+   Dessin de S: rouge, opaque
+c cercle de centre o et de rayon 2 dans le plan oxy (unité Uxyz)
+   Dessin de c: rouge, opaque
+
+Cm0 (touche A) projection oblique de paramètres -0.4, -0.4
+Cm2 (touche B) projection oblique de paramètres -1, -0.4
+Cm1 (touche C) projection oblique de paramètres -1, -1
+Cm3 (touche D) projection oblique de paramètres 0, 0
+
+Double cadre limitant l'image (impression ou copie) : (0.26 , 0.21) >> (0.76 , 0.8) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 60 mm
+Parties cachées en pointillé
+
+Commentaire
+\Sphere\
+
+Utilisation de commandes de projections obliques paramétrées.
+
+Situation
+Une sphère est représentée successivement avec différents paramètres 
+de projection :
+(1) projection orthogonale
+(2) projection oblique A
+(3) projection oblique B
+(4) projection oblique C
+
+Commentaire sur la réalisation
+Trois commandes de projection oblique paramétrée ont été créées : 
+chacune d'elle remplace l'utilisation successive de deux articles 
+du menu " Vues" : l'article "paramètres de projection", 
+suivi de l'article "projection oblique".
+Une quatrième commande permet de revenir en projection orthogonale.
+
+La figure s'ouvre avec une représentation d'une sphère en projection 
+orthogonale.
+La commande correspondant à l'appui sur la touche \A\ fait passer en 
+projection oblique avec les paramètres : -0.4 et -0.4 (voir l'aide pour 
+la signification de ces paramètres).
+La commande correspondant à l'appui sur la touche \B\ fait passer en 
+projection oblique avec les paramètres : -1 et -0.4.
+La commande correspondant à l'appui sur la touche \C\ fait passer en 
+projection oblique avec les paramètres : -1 et -1.
+La commande correspondant à l'appui sur la touche \D\ permet de
+revenir en projection orthogonale ; c'est, en fait, une commande de
+projection oblique paramétrée (comme les précédentes) avec les
+paramètres : 0 et 0.
+
+Modifications possibles
+On peut illustrer sur le même principe le changement de projection pour 
+d'autres objets de l'espace : un cube, par exemple (dans ce cas, il sera 
+intéressant de choisir une représentation où ce cube a une face "de face").

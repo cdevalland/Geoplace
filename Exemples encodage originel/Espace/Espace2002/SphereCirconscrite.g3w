@@ -1,0 +1,63 @@
+Figure Géospace
+Numéro de version: 1
+
+Début de [centre sphère circonscrite]
+A point donné
+B point donné
+C point donné
+D point donné
+P1 plan médiateur du segment [AB]
+P2 plan médiateur du segment [AC]
+P3 plan médiateur du segment [AD]
+D1 droite d'intersection des plans P1 et P2
+I point d'intersection de la droite D1 et du plan P3
+Description de l'interface
+I centre de la sphère circonscrite à A, B, C, D
+Antécédent 1 (point):
+Antécédent 2 (point):
+Antécédent 3 (point):
+Antécédent 4 (point):
+Nom du centre:
+Aide particulière non écrite.
+Fin de [centre sphère circonscrite]
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -60.23827013839 horizontale: -4.04883569237 frontale: 8.934686042
+
+A point libre dans l'espace
+   Objet libre A, paramètres: 0.07658277828, 1.32110290605, 3.41569904235
+B point libre dans l'espace
+   Objet libre B, paramètres: -2.58803038059, -0.96329937469, -0.89171405791
+C point libre dans l'espace
+   Objet libre C, paramètres: 1.57923109378, 1.8639461123, -2.08088919304
+D point libre dans l'espace
+   Objet libre D, paramètres: 1.75168904008, -3.24213603946, -0.4455867373
+T polyèdre convexe de sommets ABCD
+I centre de la sphère circonscrite à A, B, C, D
+S sphère de centre I et de rayon IA (unité de longueur Uxyz)
+   Dessin de S: bleu, hachures diagonales
+Parties cachées en pointillé
+
+Commentaire
+$g$r SphereCirconscrite $n$N
+
+exemple de prototype
+
+$G$kSituation$N$n
+
+Un prototype a été créé pour déterminer le centre de la sphère circonscrite à un
+tétraèdre. Pour utiliser ce prototype, on a créé quatre points dans l'espace 
+(quatre points libres, ici) puis on a créé le centre cherché par prototype et, 
+enfin, la sphère centrée en ce point et passant par l'un des quatre points.
+
+
+$G$kActions prévues$N$n
+
+Les quatre sommets du tétraèdre étant libres dans l'espace, on peut les modifier
+à la souris.
+
+$G$kCommentaire sur la réalisation$N$n
+
+Le texte du prototype utilise, comme on pouvait s'en douter, des plans 
+médiateurs.
+Fin de la figure

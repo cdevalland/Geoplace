@@ -1,0 +1,37 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 3
+A point de coordonnées (a,0,-a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (0,a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,0,-a) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (0,-a,-a) dans le repère Rxyz
+I point de coordonnées (a,-a,0) dans le repère Rxyz
+J point de coordonnées (a,a,0) dans le repère Rxyz
+K point de coordonnées (-a,a,0) dans le repère Rxyz
+L point de coordonnées (-a,-a,0) dans le repère Rxyz
+P image de A par la translation de vecteur 2avec(k)
+   Dessin de P: nom au-dessous
+Q image de B par la translation de vecteur 2avec(k)
+   Dessin de Q: marque non dessinée
+R image de C par la translation de vecteur 2avec(k)
+   Dessin de R: marque non dessinée
+S image de D par la translation de vecteur 2avec(k)
+   Dessin de S: marque non dessinée
+p polyèdre convexe de sommets ABCDPQRSIJKL
+   Dessin de p: opaque
+O point de coordonnées (0,0,0) dans le repère Rxyz
+Parties cachées en pointillé
+
+Plan de face par défaut: APJ en 1 étapes
+
+Commentaire
+Cuboctaèdre de centre o : solide ayant 14 faces :
+6 carrés et 8 triangles équilatéraux de côté \arac(2)\ .
+

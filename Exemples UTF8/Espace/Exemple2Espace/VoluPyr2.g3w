@@ -1,0 +1,83 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 17.298772948 horizontale: 26.860532361 frontale: -4.9913421024
+
+A point libre dans le plan oyz
+   Objet libre A, paramètres: 2, -2
+   Dessin de A: gris
+O projeté orthogonal de A sur la droite oz
+   Dessin de O: non dessiné
+S image de O par la symétrie de centre o
+   Dessin de S: non dessiné
+Ncot entier libre de [3,40]
+   Objet libre Ncot, paramètre: 4
+Ndiv entier libre de [2,40]
+   Objet libre Ndiv, paramètre: 2
+h = SO/Ndiv (unité de longueur Uxyz)
+h' = AS/Ndiv (unité de longueur Uxyz)
+A1 point sur demi-droite [SA), distance à l'origine AS-h' (unité de longueur Uxyz)
+   Dessin de A1: non dessiné
+P1 prisme régulier d'axe (SO), hauteur h, base de sommet A1 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P1: rouge, opaque
+pyra pyramide régulière d'axe (OS), hauteur OS, base de sommet A à Ncot côtés (unité de longueur Uxyz)
+   Dessin de pyra: trait épais
+Vpyr volume du solide pyra (unité de longueur Uxyz)
+VP1 volume du solide P1 (unité de longueur Uxyz)
+V = (VP1*Ndiv*(2Ndiv-1))/(6(Ndiv-1))
+Erel = ((Vpyr-V)/Vpyr)*100
+n = Ndiv-1
+
+Hauteur de la zone des affichages: 29
+Af0 affichage du scalaire Ncot (0 décimales)
+   Dessin de Af0: non dessiné
+   Position de l'affichage Af0: (2,1)
+Af1 affichage du scalaire n (0 décimales)
+   Dessin de Af1: rouge
+   Position de l'affichage Af1: (271,2)
+Af2 affichage du scalaire Vpyr (2 décimales)
+   Position de l'affichage Af2: (97,1)
+Af3 affichage du scalaire V (2 décimales)
+   Dessin de Af3: rouge
+   Position de l'affichage Af3: (373,1)
+Af4 affichage du scalaire Erel (2 décimales)
+   Dessin de Af4: bleu
+   Position de l'affichage Af4: (471,1)
+
+Cm0 (touche C) sélection de Ncot pour pilotage au clavier
+Cm1 (touche T) sélection de Ndiv pour pilotage au clavier
+Cm2 (touche C) dessin en bloc de Af0
+Cm3 (touche ESPACE) itération: A1, P1 en remplaçant A respectivement par A1
+
+Objet libre actif au clavier: Ndiv
+
+Double cadre limitant l'image (impression ou copie) : (0.34 , 0.27) >> (0.68 , 0.77) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+
+Pas de rotation au clavier en degrés: 2
+
+Commentaire
+Situation
+---------
+  Ce fichier donne la même situation que
+VolPyra. Mais alors que la figure VolPyra
+contient déjà les 39 prismes que l'on peut
+voir dessinés, cette figure permet de les
+créer à l'aide d'une commande itérative.
+
+Actions prévues
+---------------
+  Commencer par augmenter n à l'aide du
+clavier pour voir qu'un seul prisme est créé.
+Appuyer sur la barre d'espace pour créer
+les prismes suivants.
+  Bien noter que la commande de création itérative
+activée par la barre d'espace ajoute de nouveaux
+objets dans la figure. Pour garder la figure dans 
+l'état initial, il ne faut pas la sauver sous le même
+nom après avoir ajouté les prismes.  
+
+
+Les commandes sont les mêmes que dans VolPyra

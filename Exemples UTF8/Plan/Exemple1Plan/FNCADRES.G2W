@@ -1,0 +1,82 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -2.7716729655, Xmax: 27.74590516, Ymax: 13.741662807
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+x réel libre
+   Objet libre x, paramètre: -1.8681132553
+A point de coordonnées (0,3) dans le repère Roxy
+   Objet dessinable A, particularités: marque épaisse, nom non dessiné
+U point de coordonnées (0,0) dans le repère Roxy
+   Objet dessinable U, particularités: marque épaisse, nom non dessiné
+d droite munie du repère (U,vec(i)) graduation 1
+   Objet dessinable d, particularités: trait épais, avec marques numériques
+X point d'abscisse x dans le repère d
+   Objet dessinable X, particularités: marque épaisse
+C1 point de coordonnées (-10,-10) dans le repère Roxy
+   Objet dessinable C1, particularités: non dessiné
+C2 point de coordonnées (11,10) dans le repère Roxy
+   Objet dessinable C2, particularités: non dessiné
+C cadre de diagonale [C1C2]
+f fonction: x|->(x-1)^2-3
+y = f(x)
+d' droite munie du repère (A,vec(i)) graduation 1
+   Objet dessinable d', particularités: bleu, trait épais, avec marques numériques
+Y point d'abscisse y dans le repère d'
+   Objet dessinable Y, particularités: bleu, marque épaisse
+Segment [XY]
+   Objet dessinable [XY], particularités: rouge
+O point de coordonnées (23,0) dans le repère Roxy
+R repère (O,vec(i),vec(j)) (graduations: 1,1)
+   Objet dessinable R, particularités: bleu foncé, avec marques numériques
+D1 point de coordonnées (-9,-10) dans le repère R
+   Objet dessinable D1, particularités: non dessiné
+D2 point de coordonnées (11,10) dans le repère R
+   Objet dessinable D2, particularités: non dessiné
+D cadre de diagonale [D1D2]
+X' point de coordonnées (x,0) dans le repère R
+   Objet dessinable X', particularités: marque épaisse
+Y' point de coordonnées (0,y) dans le repère R
+   Objet dessinable Y', particularités: bleu, marque épaisse
+M point de coordonnées (x,y) dans le repère R
+   Objet dessinable M, particularités: rouge, marque épaisse
+Segment [X'M]
+   Objet dessinable [X'M], particularités: rouge
+Segment [MY']
+   Objet dessinable [MY'], particularités: rouge
+D' droite d'équation Y=0 (repère R)
+   Objet dessinable D', particularités: trait épais
+D" droite d'équation X=0 (repère R)
+   Objet dessinable D", particularités: bleu, trait épais
+
+Objet libre actif au clavier: x
+
+Sélection pour trace: M
+
+Dessins limités au cadre C: d, X, d', Y, [XY]
+Dessins limités au cadre D: R, X', Y', M, [X'M], [MY'], D', D"
+
+Repère par défaut: R
+
+Commentaire
+ f, une fonction (au départ f(x)=\(x-1)^2-3\).
+ Dans le cadre de gauche, une représentation dynamique  "à plat" de f:
+ X a pour abscisse x sur un axe et Y pour abscisse f(x) sur un axe parallèle.
+  
+ Dans le cadre de droite, une représentation dynamique  "ordinaire" de f:
+ X'  a pour abscisse x sur un axe et Y' pour abscisse f(x) sur un axe perpendiculaire
+de même origine.
+ M est le point de coordonnées (x,f(x)).
+  
+ ACTIONS PREVUES
+ ---------------
+ Piloter x avec le clavier. demander éventuellement la trace de M.
+ 
+ SUGGESTION
+ ----------
+
+ Changer f, prendre f(x)= 3sin(x) par exemple.
+ 
+ Cet exemple montre l'utilisation des cadres et de  la limitation des
+dessins aux cadres.

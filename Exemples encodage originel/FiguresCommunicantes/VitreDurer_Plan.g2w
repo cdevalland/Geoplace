@@ -1,0 +1,80 @@
+Figure Géoplan
+Numéro de version: 2
+
+Position de Roxy: Xmin: -5.64418442547, Xmax: 5.38081557453, Ymax: 11.6044807719
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+xd1 réel libre
+   Objet libre xd1, paramètre: 5.26849272813
+d1 point de coordonnées (xd1,0) dans le repère Roxy
+   Objet dessinable d1, particularités: non dessiné
+yo3 réel libre
+   Objet libre yo3, paramètre: 12.15262017125
+d3 point de coordonnées (-xd1,yo3) dans le repère Roxy
+   Objet dessinable d3, particularités: non dessiné
+d0 rectangle de diagonale [d1d3]
+   Objet dessinable d0, particularités: couleur RVB(224,237,224), trait épais
+xQ1 réel libre
+   Objet libre xQ1, paramètre: 100
+yQ1 réel libre
+   Objet libre yQ1, paramètre: 45
+Q1 point de coordonnées (xQ1,yQ1) dans le repère Roxy
+   Objet dessinable Q1, particularités: couleur RVB(161,25,138), nom non dessiné
+xQ2 réel libre
+   Objet libre xQ2, paramètre: 100
+yQ2 réel libre
+   Objet libre yQ2, paramètre: 45
+Q2 point de coordonnées (xQ2,yQ2) dans le repère Roxy
+   Objet dessinable Q2, particularités: couleur RVB(218,34,187), nom non dessiné
+xQ3 réel libre
+   Objet libre xQ3, paramètre: 100
+yQ3 réel libre
+   Objet libre yQ3, paramètre: 45
+Q3 point de coordonnées (xQ3,yQ3) dans le repère Roxy
+   Objet dessinable Q3, particularités: couleur RVB(232,106,211), nom non dessiné
+xQ4 réel libre
+   Objet libre xQ4, paramètre: 100
+yQ4 réel libre
+   Objet libre yQ4, paramètre: 45
+Q4 point de coordonnées (xQ4,yQ4) dans le repère Roxy
+   Objet dessinable Q4, particularités: couleur RVB(239,153,225), nom non dessiné
+xS1 réel libre
+   Objet libre xS1, paramètre: 100
+yS1 réel libre
+   Objet libre yS1, paramètre: 45
+S1 point de coordonnées (xS1,yS1) dans le repère Roxy
+   Objet dessinable S1, particularités: couleur RVB(161,25,138), nom non dessiné
+xS2 réel libre
+   Objet libre xS2, paramètre: 100
+yS2 réel libre
+   Objet libre yS2, paramètre: 45
+S2 point de coordonnées (xS2,yS2) dans le repère Roxy
+   Objet dessinable S2, particularités: couleur RVB(218,34,187), nom non dessiné
+xS3 réel libre
+   Objet libre xS3, paramètre: 100
+yS3 réel libre
+   Objet libre yS3, paramètre: 45
+S3 point de coordonnées (xS3,yS3) dans le repère Roxy
+   Objet dessinable S3, particularités: couleur RVB(232,106,211), nom non dessiné
+xS4 réel libre
+   Objet libre xS4, paramètre: 100
+yS4 réel libre
+   Objet libre yS4, paramètre: 45
+S4 point de coordonnées (xS4,yS4) dans le repère Roxy
+   Objet dessinable S4, particularités: couleur RVB(239,153,225), nom non dessiné
+
+Sélection pour trace: Q1, Q2, Q3, Q4, S1, S2, S3, S4
+Importation active
+Démarrer en mode trace
+
+Commentaire
+Situation
+--------------------------------
+Cette figure doit être ouverte en même temps que
+VitreDurer_Espace.
+
+Utilisation
+--------------------------------
+Se reporter au commentaire de la figure de l'espace
+associée.
+Fin de la figure

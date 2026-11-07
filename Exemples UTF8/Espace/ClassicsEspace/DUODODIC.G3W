@@ -1,0 +1,128 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08227024748
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.5127, 0.5223
+
+a = 3
+phi = a*(1+rac(5))/2
+psi = a*2/(1+rac(5))
+A point de coordonnées (0,phi,psi) dans le repère Rxyz
+   Dessin de A: rouge
+B point de coordonnées (0,phi,-psi) dans le repère Rxyz
+   Dessin de B: rouge
+C point de coordonnées (0,-phi,psi) dans le repère Rxyz
+   Dessin de C: rouge
+D point de coordonnées (0,-phi,-psi) dans le repère Rxyz
+   Dessin de D: rouge
+E point de coordonnées (psi,0,phi) dans le repère Rxyz
+   Dessin de E: rouge
+F point de coordonnées (psi,0,-phi) dans le repère Rxyz
+   Dessin de F: rouge
+G point de coordonnées (-psi,0,phi) dans le repère Rxyz
+   Dessin de G: rouge
+H point de coordonnées (-psi,0,-phi) dans le repère Rxyz
+   Dessin de H: rouge
+I point de coordonnées (phi,psi,0) dans le repère Rxyz
+   Dessin de I: rouge
+J point de coordonnées (phi,-psi,0) dans le repère Rxyz
+   Dessin de J: rouge
+K point de coordonnées (-phi,psi,0) dans le repère Rxyz
+   Dessin de K: rouge
+L point de coordonnées (-phi,-psi,0) dans le repère Rxyz
+   Dessin de L: rouge
+M point de coordonnées (a,a,a) dans le repère Rxyz
+   Dessin de M: rouge
+N point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de N: rouge
+O point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de O: rouge
+P point de coordonnées (a,-a,a) dans le repère Rxyz
+   Dessin de P: rouge
+Q point de coordonnées (-a,a,a) dans le repère Rxyz
+   Dessin de Q: rouge
+R point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de R: rouge
+S point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de S: rouge
+T point de coordonnées (-a,-a,a) dans le repère Rxyz
+   Dessin de T: rouge
+p polyèdre convexe de sommets ABCDEFGHIJKLMNOPQRST
+   Dessin de p: rouge
+c1 centre du cercle circonscrit au triangle RHN
+   Dessin de c1: bleu
+c2 centre du cercle circonscrit au triangle DSH
+   Dessin de c2: bleu
+c3 centre du cercle circonscrit au triangle CDS
+   Dessin de c3: bleu
+c4 centre du cercle circonscrit au triangle TGE
+   Dessin de c4: bleu
+c5 centre du cercle circonscrit au triangle EPJ
+   Dessin de c5: bleu
+c6 centre du cercle circonscrit au triangle TLK
+   Dessin de c6: bleu
+c7 centre du cercle circonscrit au triangle GEM
+   Dessin de c7: bleu
+c8 centre du cercle circonscrit au triangle MAB
+   Dessin de c8: bleu
+c9 centre du cercle circonscrit au triangle PJO
+   Dessin de c9: bleu
+c10 centre du cercle circonscrit au triangle JOF
+   Dessin de c10: bleu
+c11 centre du cercle circonscrit au triangle KRB
+   Dessin de c11: bleu
+c12 centre du cercle circonscrit au triangle HRK
+   Dessin de c12: bleu
+ico polyèdre convexe de sommets c1c2c3c4c5c6c7c8c9c10c11c12
+   Dessin de ico: bleu
+a1 centre du cercle circonscrit au triangle c1c8c10
+   Dessin de a1: vert foncé
+a2 centre du cercle circonscrit au triangle c1c8c11
+   Dessin de a2: vert foncé
+a3 centre du cercle circonscrit au triangle c1c10c2
+   Dessin de a3: vert foncé
+a4 centre du cercle circonscrit au triangle c1c12c11
+   Dessin de a4: vert foncé
+a5 centre du cercle circonscrit au triangle c9c2c3
+   Dessin de a5: vert foncé
+a6 centre du cercle circonscrit au triangle c2c9c10
+   Dessin de a6: vert foncé
+a7 centre du cercle circonscrit au triangle c9c10c5
+   Dessin de a7: vert foncé
+a8 centre du cercle circonscrit au triangle c10c8c5
+   Dessin de a8: vert foncé
+a9 centre du cercle circonscrit au triangle c8c5c7
+   Dessin de a9: vert foncé
+a10 centre du cercle circonscrit au triangle c7c11c6
+   Dessin de a10: vert foncé
+b1 centre du cercle circonscrit au triangle c11c6c12
+   Dessin de b1: vert foncé
+b2 centre du cercle circonscrit au triangle c6c12c3
+   Dessin de b2: vert foncé
+b3 centre du cercle circonscrit au triangle c4c7c5
+   Dessin de b3: vert foncé
+b4 centre du cercle circonscrit au triangle c4c5c9
+   Dessin de b4: vert foncé
+b5 centre du cercle circonscrit au triangle c4c3c9
+   Dessin de b5: vert foncé
+b6 centre du cercle circonscrit au triangle c4c6c3
+   Dessin de b6: vert foncé
+b7 centre du cercle circonscrit au triangle c4c6c7
+   Dessin de b7: vert foncé
+b8 centre du cercle circonscrit au triangle c7c8c11
+   Dessin de b8: vert foncé
+b9 centre du cercle circonscrit au triangle c3c12c2
+   Dessin de b9: vert foncé
+b10 centre du cercle circonscrit au triangle c1c12c2
+   Dessin de b10: vert foncé
+dod polyèdre convexe de sommets a1a2a3a4a5a6a7a8a9a10b1b2b3b4b5b6b7b8b9b10
+   Dessin de dod: vert foncé, opaque
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+Les centres des faces du DODÉCAÈDRE régulier sont 
+les sommets du polyèdre dual : l' icosaèdre régulier
+dont les centres des faces....

@@ -1,0 +1,79 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13400956406
+Rotations de Rxyz: verticale: 122.43784278 horizontale: 33.0859161 frontale: 167.65565145
+Paramètres de position de Rxyz: 0.4848, 0.4598
+
+C courbe paramétrée par X=cos(t)(2+sin(t/2)), Y=sin(t)(2+sin(t/2)), Z=cos(t/2), t décrivant [-2pi,2pi] (500 points, repère Rxyz)
+   Dessin de C: points liés
+v réel libre de [-1,1]
+   Objet libre v, paramètre: 0
+u réel libre de [-2pi,2pi]
+   Objet libre u, paramètre: -0.49505852377
+   Pas de pilotage au clavier de u: 0.05 (modifiable)
+A point de coordonnées (cos(u)(2+sin(u/2)),sin(u)(2+sin(u/2)),cos(u/2)) dans le repère Rxyz
+   Dessin de A: rouge, non dessiné
+B point de coordonnées (cos(u)(2-sin(u/2)),sin(u)(2-sin(u/2)),-cos(u/2)) dans le repère Rxyz
+   Dessin de B: rouge, non dessiné
+Segment [AB]
+   Dessin de [AB]: rouge, non dessiné
+L courbe paramétrée par X=cos(t)(2+vsin(t/2)), Y=sin(t)(2+vsin(t/2)), Z=vcos(t/2), t décrivant [-2pi,2pi] (500 points, repère Rxyz)
+   Dessin de L: bleu, points liés, non dessiné
+N point de coordonnées (cos(u)(2+(1/3)sin(u/2)),sin(u)(2+(1/3)sin(u/2)),(1/3)cos(u/2)) dans le repère Rxyz
+   Dessin de N: rose, non dessiné
+Segment [AN]
+   Dessin de [AN]: rose, non dessiné
+
+Cm0 (touche S) dessin en bloc de A, B, [AB]
+Cm1 (touche U) sélection de u pour pilotage au clavier
+Cm2 (touche U) garder la trace de [AB]
+Cm3 (touche L) valeur(s) de 0 affectée(s) à v
+Cm4 (touche L) dessin en bloc de L
+Cm5 (touche V) sélection de v pour pilotage au clavier
+Cm6 (touche V) garder la trace de L
+Cm7 (touche N) dessin en bloc de N, A, [AN]
+Cm8 (touche C) sélection de u pour pilotage au clavier
+Cm9 (touche C) garder la trace de N, [AN]
+
+Pilotage en boucle pour: u
+
+Objet libre actif au clavier: u
+
+Commentaire
+Situation
+---------
+  Ruban de Moebius dont le bord est défini comme
+courbe paramétrée. On peut visualiser la surface soit
+en gardant les traces d'un segment soit en gardant
+les traces d'une courbe.
+
+Actions prévues 
+---------------
+  Pour obtenir 
+
+• les traces d'un segment : appuyer successivement
+sur les touches \S\ et \U\ puis piloter la variable \u\
+au clavier.  Un nouvel appui sur \S\ efface le segment. 
+
+• les traces d'une courbe : appuyer successivement
+sur les touches \L\ et \v\ puis piloter la variable \v\ au clavier.
+
+• Une coupe en trois de la bande : appuyer successivement
+sur les touches \N\ et \C\ puis piloter \u\ au clavier.
+
+Les commandes
+-------------
+\S\ : commande de dessin en bloc.
+\U\ regroupe une commande de sélection de \u\ pour le
+pilotage au clavier et une commande d'entrée en mode
+trace avec [AB] sélectionné pour la trace.
+\L\ : commande de dessin en bloc.
+\U\ regroupe une commande de sélection de \v\ pour le
+pilotage au clavier et une commande d'entrée en mode
+trace avec L sélectionné pour la trace.
+\N\ : commande de dessin en bloc.
+\C\ regroupe une commande de sélection de \u\ pour le
+pilotage au clavier et une commande d'entrée en mode
+trace avec [AN] sélectionné pour la trace.
+

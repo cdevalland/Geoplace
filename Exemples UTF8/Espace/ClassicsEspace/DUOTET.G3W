@@ -1,0 +1,44 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08638375985
+Rotations de Rxyz: verticale: -146.31514813 horizontale: 48.889917271 frontale: -68.248200163
+Paramètres de position de Rxyz: 0.5174, 0.6142
+
+a = 3.5
+A point de coordonnées (a,a,a) dans le repère Rxyz
+   Dessin de A: rouge
+B point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de B: rouge
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: rouge
+D point de coordonnées (-a,-a,a) dans le repère Rxyz
+   Dessin de D: rouge
+ttra polyèdre convexe de sommets ABCD
+   Dessin de ttra: rouge, opaque
+d centre de gravité du triangle ABC
+   Dessin de d: bleu
+c centre de gravité du triangle ABD
+   Dessin de c: bleu
+a1 centre de gravité du triangle BCD
+   Dessin de a1: bleu
+b centre de gravité du triangle ADC
+   Dessin de b: bleu
+t' polyèdre convexe de sommets cbda1
+   Dessin de t': bleu
+a2 centre de gravité du triangle bdc
+   Dessin de a2: rouge
+c2 centre de gravité du triangle da1b
+   Dessin de c2: rouge
+d2 centre de gravité du triangle ca1b
+   Dessin de d2: rouge
+b2 centre de gravité du triangle da1c
+   Dessin de b2: rouge
+t" polyèdre convexe de sommets a2b2c2d2
+   Dessin de t": rouge
+Parties cachées en pointillé
+
+Commentaire
+ABCD est uu tétraèdre régulier de côté a, de centre o.
+Les centres des faces du tétraèdre sont les sommets 
+d'un autre tétraèdre régulier.(polyèdre dual)

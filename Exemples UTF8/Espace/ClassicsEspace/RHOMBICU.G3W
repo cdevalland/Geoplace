@@ -1,0 +1,43 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -172.46732192 horizontale: -32.29111169 frontale: 18.738970692
+
+a = 3
+b = a/2
+A point de coordonnées (b,0,-a) dans le repère Rxyz
+B point de coordonnées (0,b,-a) dans le repère Rxyz
+C point de coordonnées (-b,0,-a) dans le repère Rxyz
+D point de coordonnées (0,-b,-a) dans le repère Rxyz
+I point de coordonnées (b,a,0) dans le repère Rxyz
+J point de coordonnées (0,a,-b) dans le repère Rxyz
+K point de coordonnées (-b,a,0) dans le repère Rxyz
+L point de coordonnées (0,a,b) dans le repère Rxyz
+P point de coordonnées (a,-b,0) dans le repère Rxyz
+Q point de coordonnées (a,0,-b) dans le repère Rxyz
+R point de coordonnées (a,b,0) dans le repère Rxyz
+S point de coordonnées (a,0,b) dans le repère Rxyz
+a' image de A par la translation de vecteur 2avec(k)
+b' image de B par la translation de vecteur 2avec(k)
+c image de C par la translation de vecteur 2avec(k)
+d image de D par la translation de vecteur 2avec(k)
+i' image de I par la translation de vecteur -2avec(j)
+j' image de J par la translation de vecteur -2avec(j)
+k' image de K par la translation de vecteur -2avec(j)
+l' image de L par la translation de vecteur -2avec(j)
+p image de P par la translation de vecteur -2avec(i)
+q image de Q par la translation de vecteur -2avec(i)
+r image de R par la translation de vecteur -2avec(i)
+s image de S par la translation de vecteur -2avec(i)
+H polyèdre convexe de sommets ABCDIJKLPQRSa'b'cdi'j'k'l'pqrs
+   Dessin de H: opaque
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+Rhombicuboctaèdre : solide ayant 14 faces
+6 carrés et 8 hexagones réguliers.
+Isobarycentre o.
+(voir aussi le polyèdre de Lord Kelvin.)

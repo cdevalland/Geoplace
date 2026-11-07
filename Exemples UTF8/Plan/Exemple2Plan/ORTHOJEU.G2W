@@ -1,0 +1,83 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5.5210918114, Xmax: 4.4789081886, Ymax: 6.0918114144
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre
+   Objet libre A, paramètres: -1.7617866005, 2.8908188586
+   Pas de pilotage au clavier de A: 0.1 (/ Roxy,modifiable)
+   Objet dessinable A, particularités: vert foncé, marque épaisse
+B point libre
+   Objet libre B, paramètres: -3, -1
+   Objet dessinable B, particularités: vert foncé, marque épaisse
+C point libre
+   Objet libre C, paramètres: 3, -1
+   Objet dessinable C, particularités: vert foncé, marque épaisse
+T polygone ABC
+   Objet dessinable T, particularités: vert foncé
+H orthocentre du triangle ABC
+   Objet dessinable H, particularités: vert foncé, marque épaisse
+I point libre
+   Objet libre I, paramètres: 4, 3
+   Objet dessinable I, particularités: rouge, marque épaisse
+O point libre
+   Objet libre O, paramètres: -6.4516129032, 4.5285359801
+   Objet dessinable O, particularités: marque épaisse, nom non dessiné
+w cercle de centre O et de rayon 1 (unité Uoxy)
+a point libre
+   Objet libre a, paramètres: -6.7493796526, 4.8759305211
+   Objet dessinable a, particularités: ciel, marque épaisse, nom non dessiné
+c1 cercle de centre a et de rayon 0.2 (unité Uoxy)
+a' point libre
+   Objet libre a', paramètres: -6.1538461539, 4.9007444169
+   Objet dessinable a', particularités: ciel, marque épaisse, nom non dessiné
+c'1 cercle de centre a' et de rayon 0.2 (unité Uoxy)
+b1 point libre
+   Objet libre b1, paramètres: -6.9727047146, 4.2803970223
+   Objet dessinable b1, particularités: nom non dessiné, non dessiné
+b2 image de b1 par la translation de vecteur vec(i)/µ(dist(I,H)<0.1) (unité de longueur Uoxy)
+   Objet dessinable b2, particularités: nom non dessiné, non dessiné
+d1 demi-cercle d'origine b1 et d'extrémité b2
+   Objet dessinable d1, particularités: rouge, trait épais
+m1 point libre
+   Objet libre m1, paramètres: -5.9801488834, 3.8337468983
+   Objet dessinable m1, particularités: nom non dessiné, non dessiné
+m2 image de m1 par la translation de vecteur -vec(i)/µ(dist(I,H)>=0.1) (unité de longueur Uoxy)
+   Objet dessinable m2, particularités: nom non dessiné, non dessiné
+d2 demi-cercle d'origine m1 et d'extrémité m2
+   Objet dessinable d2, particularités: rose, trait épais
+
+Cm0 (touche I) affectation aléatoire de I
+
+Objets libres bloqués: B, C, I, O, a, a', b1, m1
+
+Objet libre actif au clavier: A
+
+Objets d'accès interdit: O, w, a, c1, a', c'1, b1, b2, d1, m1, m2, d2
+
+Commentaire
+JEU DE CIBLE AVEC L'ORTHOCENTRE D'UN TRIANGLE.
+---------------------------------------------- 
+ B et C sont deux points fixes.
+ A est un point libre, pilotable au clavier ou à la souris.
+ H est l'othocentre du triangle ABC.
+ I est un point libre que l'on peut changer par une commande
+d'affectation aléatoire (touche I).
+ L'objectif est de placer H en I (ou assez près) en agissant sur A.
+ 
+ACTIONS PREVUES
+---------------
+ Déplacer A à la souris ou au clavier. Attention, il faudra peut-être
+que A soit hors écran pour atteindre la cible et il sera nécessaire 
+de réfléchir à une stratégie. On peut modifier le pas de pilotage
+lorsqu'on pilote A au clavier (menu Piloter).
+ 
+Comme la réalisation d'un tel fichier est très facile, nous avons
+ajouté une tête qui manifeste l'échec ou la réussite.
+ Le but est de montrer comment on peut utiliser la fonction µ
+(et le fait que si un objet est HS ses descendants le sont aussi)
+pour faire apparaître ou disparaître des objets.
+ La description de cette partie de la figure (la tête) a été filtrée.
+ Pour la rétablir, utiliser l'article "Autoriser accès" du sous-menu
+"Filtrer" du menu "Divers".

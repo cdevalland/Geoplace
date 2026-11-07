@@ -1,0 +1,36 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.5016, 0.4851
+
+r = 3
+h = 3
+P plan d'équation Z=-h dans le repère Rxyz
+O point de coordonnées (0,0,-h) dans le repère Rxyz
+   Dessin de O: non dessiné
+c cercle de centre O et de rayon r dans le plan P (unité Uxyz)
+   Dessin de c: non dessiné
+A point libre sur le cercle c
+   Objet libre A, paramètre: -0.86576628692
+B image de A par la rotation d'axe oz et d'angle pi/3 (radian)
+C image de B par la rotation d'axe oz et d'angle pi/3 (radian)
+D image de C par la rotation d'axe oz et d'angle pi/3 (radian)
+   Dessin de D: nom au-dessus, nom à droite
+E image de D par la rotation d'axe oz et d'angle pi/3 (radian)
+   Dessin de E: nom au-dessus, nom à gauche
+F image de E par la rotation d'axe oz et d'angle pi/3 (radian)
+t translation de vecteur 2hvec(k)
+A' image du point A par la transformation t
+B' image du point B par la transformation t
+C' image du point C par la transformation t
+D' image du point D par la transformation t
+E' image du point E par la transformation t
+F' image du point F par la transformation t
+pris polyèdre convexe de sommets ABCDEFA'B'C'D'E'F'
+   Dessin de pris: opaque
+Parties cachées en pointillé
+
+Commentaire
+Prisme droit à base hexagonale.

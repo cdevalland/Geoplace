@@ -1,0 +1,70 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -3.4987784152, Xmax: 3.4456660292, Ymax: 3.6315593796
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+rs réel libre de [0,5]
+   Objet libre rs, paramètre: 2.5
+rm = 0.8rs
+rh = 0.7rs
+S point de coordonnées (rssin(2pitime/60),rscos(2pitime/60)) dans le repère Roxy
+   Objet dessinable S, particularités: non dessiné
+Segment [oS]
+   Objet dessinable [oS], particularités: jaune foncé
+m0 = time/60
+M point de coordonnées (rmsin(2pim0/60),rmcos(2pim0/60)) dans le repère Roxy
+   Objet dessinable M, particularités: non dessiné
+Segment [oM]
+   Objet dessinable [oM], particularités: bleu
+h0 = m0/60
+H point de coordonnées (rhsin(2pih0/12),rhcos(2pih0/12)) dans le repère Roxy
+   Objet dessinable H, particularités: non dessiné
+Segment [oH]
+   Objet dessinable [oH], particularités: rouge
+C cercle de centre o et de rayon 1.1rs (unité Uoxy)
+A0 point de coordonnées (0,rs) dans le repère Roxy
+   Objet dessinable A0, particularités: nom non dessiné
+A1 image de A0 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A1, particularités: nom non dessiné
+A2 image de A1 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A2, particularités: nom non dessiné
+A3 image de A2 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A3, particularités: nom non dessiné
+A4 image de A3 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A4, particularités: nom non dessiné
+A5 image de A4 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A5, particularités: nom non dessiné
+A6 image de A5 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A6, particularités: nom non dessiné
+A7 image de A6 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A7, particularités: nom non dessiné
+A8 image de A7 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A8, particularités: nom non dessiné
+A9 image de A8 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A9, particularités: nom non dessiné
+A10 image de A9 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A10, particularités: nom non dessiné
+A11 image de A10 par la rotation de centre o et d'angle -pi/6 (radian)
+   Objet dessinable A11, particularités: nom non dessiné
+
+Objet libre actif au clavier: rs
+
+Objets d'accès interdit: o, ox, oy, Roxy, vec(i), vec(j), Uoxy, S, m0, M, h0, H, A0, A1
+Objets d'accès interdit: A2, A3, A4, A5, A6, A7, A8, A9, A10, A11
+
+Heure mise à jour toutes les 1000 ms
+
+Commentaire
+La variable \time;s:time\ représente l'heure (en seconde depuis 0h).
+ 
+ ACTIONS PREVUES
+ ---------------
+ Pour faire fonctionner la montre, activer le temps (menu piloter).
+ 
+ Comprendre comment a été construite cette montre est un exercice de
+mathématique.
+ \S\, \M\ et \H\ sont les extrémités des aiguilles (secondes, minutes et heures)
+(la construction des points \S\, \M\ et \H\ et des marques du cadran a été cachée).
+ 
+ Ce fichier montre l'utilisation du temps.

@@ -1,0 +1,61 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.05303213506
+Rotations de Rxyz: verticale: -6.21878251981 horizontale: 22.88688185599 frontale: 0.63710605906
+
+R1 réel libre de [0,5]
+   Objet libre R1, paramètre: 4.19999999998
+R2 réel libre de [0,5]
+   Objet libre R2, paramètre: 2.32488862122
+h réel libre de [0,5]
+   Objet libre h, paramètre: 4.44398059743
+O1 point de coordonnées (0,0,-h/2) dans le repère Rxyz
+   Dessin de O1: rouge
+O2 point de coordonnées (0,0,h/2) dans le repère Rxyz
+   Dessin de O2: bleu
+T tronc de cône de bases (O1, R1) et (O2, R2) (unité de longueur Uxyz)
+   Dessin de T: hachures diagonales
+S point de coordonnées (0,0,h(1/2+R2/(R1-R2))) dans le repère Rxyz
+   Dessin de S: non dessiné
+C2 cône de sommet S et de base de centre O2 et de rayon R2 (unité de longueur Uxyz)
+   Dessin de C2: bleu, hachures horizontales, non dessiné
+A2 point de coordonnées (0,R2,h/2) dans le repère Rxyz
+   Dessin de A2: bleu
+A1 point de coordonnées (0,R1,-h/2) dans le repère Rxyz
+   Dessin de A1: rouge
+Segment [SA1]
+   Dessin de [SA1]: non dessiné
+Segment [O1A1]
+   Dessin de [O1A1]: rouge
+Segment [O2A2]
+   Dessin de [O2A2]: bleu
+Segment [SO1]
+   Dessin de [SO1]: non dessiné
+C1 cône de sommet S et de base de centre O1 et de rayon R1 (unité de longueur Uxyz)
+   Dessin de C1: rouge, hachures diagonales, non dessiné
+Segment [SA2]
+   Dessin de [SA2]: non dessiné
+Segment [SO2]
+   Dessin de [SO2]: non dessiné
+Segment [A1A2]
+Segment [O1O2]
+
+Cm1 (touche 1) dessin en bloc de C1
+Cm2 (touche 2) dessin en bloc de C2
+Cm0 (touche 0) dessin en bloc de T
+Cm3 (touche 3) dessin en bloc de S, [SO1], [SO2], [SA1], [SA2]
+
+Objet libre actif au clavier: R1
+
+Commentaire
+\T\ est un tronc de cône de révolution de bases les cercles \C1;s:C1\ et \C2;s:C2\
+de rayons \R1;s:R1\ et \R2;s:R2\ et de hauteur \h\.
+Quel est le volume de ce tronc de cône?
+On peut l'obtenir par différence...
+
+Commandes:
+Touche \0\ bascule dessin du tronc de cône
+Touche \1\ bascule dessin du grand cône
+Touche \2\ bascule dessin du petit cône
+Touche \3\ bascule dessin des segments

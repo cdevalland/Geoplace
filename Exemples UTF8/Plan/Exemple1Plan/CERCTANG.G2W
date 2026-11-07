@@ -1,0 +1,41 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -2.4928476199, Xmax: 7.5071523801, Ymax: 4.5805360371
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre
+   Objet libre A, paramètres: 2.5645137568, -1.6718540203
+   Objet dessinable A, particularités: rose
+B point libre
+   Objet libre B, paramètres: 1.7040931067, 1.8654308746
+   Objet dessinable B, particularités: rouge
+C point libre
+   Objet libre C, paramètres: -1.0301325147, 0.87116701224
+   Objet dessinable C, particularités: bleu
+CA cercle de centre A et de rayon (AB+AC-BC)/2 (unité Uoxy)
+   Objet dessinable CA, particularités: rose
+CB cercle de centre B et de rayon (BC+BA-AC)/2 (unité Uoxy)
+   Objet dessinable CB, particularités: rouge
+CC cercle de centre C et de rayon (CA+CB-AB)/2 (unité Uoxy)
+   Objet dessinable CC, particularités: bleu
+
+Objets d'accès interdit: o, ox, oy, Roxy, vec(i), vec(j), time
+
+Commentaire
+La situation
+------------
+  Trois cercles tangents deux à deux. 
+ 
+Actions prévues
+---------------
+  Les points A, B et C sont libres dans le plan. Les faire 
+bouger avec la souris.
+ 
+Utilisation
+-----------
+  Faire résoudre par les élèves (niveau collège) le système
+d'équations puis faire construire la figure.
+  La simplicité de la construction est due au fait que GeoplanW
+permet d'utiliser des expressions algébriques dans la 
+définition d'un objet.

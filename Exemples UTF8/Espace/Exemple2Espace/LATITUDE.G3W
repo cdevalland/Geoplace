@@ -1,0 +1,121 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.0676839362
+Rotations de Rxyz: verticale: -47.778048487 horizontale: 17.569722895 frontale: 0.10007639307
+
+Rter = 6370
+S point d'abscisse -Rter/1000 dans le repère oz
+   Dessin de S: marque non dessinée
+E point d'abscisse Rter/1000 dans le repère ox
+   Dessin de E: nom au-dessous, nom à droite, marque non dessinée
+a entier libre de [0,88]
+   Objet libre a, paramètre: 28
+   Pas de pilotage au clavier de a: 4 (modifiable)
+A image de E par la rotation d'axe oy et d'angle -a (degré)
+   Dessin de A: nom au-dessus, marque non dessinée
+H projeté orthogonal de A sur la droite oz
+   Dessin de H: nom au-dessous, nom à droite, marque non dessinée
+Rver rotation d'axe oy et d'angle (90+a)/12 (degré)
+A1 image du point A par la transformation Rver
+   Dessin de A1: non dessiné
+A2 image du point A1 par la transformation Rver
+   Dessin de A2: non dessiné
+A3 image du point A2 par la transformation Rver
+   Dessin de A3: non dessiné
+A4 image du point A3 par la transformation Rver
+   Dessin de A4: non dessiné
+A5 image du point A4 par la transformation Rver
+   Dessin de A5: non dessiné
+A6 image du point A5 par la transformation Rver
+   Dessin de A6: non dessiné
+A7 image du point A6 par la transformation Rver
+   Dessin de A7: non dessiné
+A8 image du point A7 par la transformation Rver
+   Dessin de A8: non dessiné
+A9 image du point A8 par la transformation Rver
+   Dessin de A9: non dessiné
+A10 image du point A9 par la transformation Rver
+   Dessin de A10: non dessiné
+A11 image du point A10 par la transformation Rver
+   Dessin de A11: non dessiné
+p1 polygone convexe de sommets SHAA1A2A3A4A5A6A7A8A9A10A11
+   Dessin de p1: non dessiné
+Rhor rotation d'axe oz et d'angle -10 (degré)
+p2 image du polygone p1 par la transformation Rhor
+   Dessin de p2: non dessiné
+p3 image du polygone p2 par la transformation Rhor
+   Dessin de p3: non dessiné
+p4 image du polygone p3 par la transformation Rhor
+   Dessin de p4: non dessiné
+p5 image du polygone p4 par la transformation Rhor
+   Dessin de p5: non dessiné
+p6 image du polygone p5 par la transformation Rhor
+   Dessin de p6: non dessiné
+p7 image du polygone p6 par la transformation Rhor
+   Dessin de p7: non dessiné
+m1 polyèdre enveloppe convexe de p1, p2, p3, p4, p5, p6, p7
+   Dessin de m1: bleu, opaque
+Rho2 rotation d'axe oz et d'angle -60 (degré)
+m2 image du polyèdre m1 par la transformation Rho2
+   Dessin de m2: bleu, opaque
+m3 image du polyèdre m2 par la transformation Rho2
+   Dessin de m3: bleu, opaque
+Segment [oA]
+Segment [oE]
+O point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de O: nom à droite, marque non dessinée
+b1 point sur demi-droite [OA), distance à l'origine OS/10 (unité de longueur Uxyz)
+   Dessin de b1: non dessiné
+b2 point sur demi-droite [OE), distance à l'origine OS/10 (unité de longueur Uxyz)
+   Dessin de b2: non dessiné
+a2 arc de cercle d'axe oy, d'origine b1 et d'extrémité b2
+b3 point sur demi-droite [AO), distance à l'origine OS/10 (unité de longueur Uxyz)
+   Dessin de b3: non dessiné
+b4 point sur demi-droite [AH), distance à l'origine OS/10 (unité de longueur Uxyz)
+   Dessin de b4: non dessiné
+D2 droite munie du repère (A,vec(j)) graduation 1 sur [0,1]
+   Dessin de D2: non dessiné
+a3 arc de cercle d'axe D2, d'origine b3 et d'extrémité b4
+b5 point sur demi-droite [HA), distance à l'origine OS/15 (unité de longueur Uxyz)
+   Dessin de b5: non dessiné
+b6 point sur demi-droite [HO), distance à l'origine OS/15 (unité de longueur Uxyz)
+   Dessin de b6: non dessiné
+b7 image de b6 par la translation transformant H en b5
+   Dessin de b7: non dessiné
+Segment [b5b7]
+Segment [b6b7]
+R = 1000*AH (unité de longueur Uxyz)
+L = 2piR
+
+Hauteur de la zone des affichages: 21
+Af0 affichage du scalaire a (0 décimales)
+   Position de l'affichage Af0: (0,0)
+Af1 affichage du scalaire R (0 décimales)
+   Position de l'affichage Af1: (96,0)
+Af2 affichage du scalaire L (0 décimales)
+   Position de l'affichage Af2: (209,0)
+
+Objet libre actif au clavier: a
+
+Paramètres d'impression : noir et blanc, largeur de l'image égale à 180 mm
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 75 mm
+
+Angles en degrés par défaut
+
+Pas de rotation au clavier en degrés: 0.5
+
+Commentaire
+     Situation
+     ----------
+    La figure représente la Terre, supposée sphérique d'un rayon de 6370 km, coupée par un plan
+diamétral passant par les poles et par un plan parallèle à l'équateur de latitude Nord variable
+(a entier de 0° à 88°).
+    Sont affichés la latitude a, le rayon du parallèle R et la longueur du parallèle L (en km).
+
+    Action
+    ------
+    Piloter au clavier la latitude, faire construire un tableau de valeurs par les élèves, et leur
+faire calculer certaines de ces valeurs. On peut aussi profiter de l'occasion pour construire
+point par point un graphique donnant la longueur du parallèle en fonction de la latitude.

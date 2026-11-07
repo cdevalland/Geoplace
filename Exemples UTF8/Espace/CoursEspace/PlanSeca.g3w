@@ -1,0 +1,64 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 25.343525361 horizontale: 8.3152459679 frontale: -1.0560413638
+
+a = 3
+b = 6
+h = 3
+A point de coordonnées (-a,-b,0) dans le repère Rxyz
+   Dessin de A: bleu foncé, marque non dessinée
+B point de coordonnées (-a,b,0) dans le repère Rxyz
+   Dessin de B: bleu foncé, marque non dessinée
+C point de coordonnées (a,b,0) dans le repère Rxyz
+   Dessin de C: bleu foncé, marque non dessinée
+D point de coordonnées (a,-b,0) dans le repère Rxyz
+   Dessin de D: bleu foncé, marque non dessinée
+E point de coordonnées (a,b/2,h) dans le repère Rxyz
+   Dessin de E: rouge, marque non dessinée
+F point de coordonnées (-a,b/2,h) dans le repère Rxyz
+   Dessin de F: rouge, marque non dessinée
+G point de coordonnées (-a,-b/2,-h) dans le repère Rxyz
+   Dessin de G: rouge, marque non dessinée
+H point de coordonnées (a,-b/2,-h) dans le repère Rxyz
+   Dessin de H: rouge, marque non dessinée
+P polygone convexe de sommets ABCD
+   Dessin de P: bleu, opaque
+P' polygone convexe de sommets EFGH
+   Dessin de P': rouge, opaque
+I point libre dans le polygone P'
+   Objet libre I, paramètres: 0.12144893312, 0.14860899694
+   Dessin de I: rouge, marque épaisse, nom non dessiné
+J point libre dans le polygone P'
+   Objet libre J, paramètres: 0.53879969701, 0.86297414835
+   Dessin de J: rouge, marque épaisse, nom non dessiné
+Droite (IJ)
+   Dessin de (IJ): rouge
+K point libre dans le polygone P
+   Objet libre K, paramètres: 0.95165333134, 0.18305491786
+   Dessin de K: bleu, marque épaisse, nom non dessiné
+L point libre dans le polygone P
+   Objet libre L, paramètres: 0.11131755177, 0.52975729375
+   Dessin de L: bleu, marque épaisse, nom non dessiné
+Droite (KL)
+   Dessin de (KL): bleu
+d droite d'intersection des plans ABC et EFG
+   Dessin de d: non dessiné
+u point d'intersection des droites d et (FG)
+   Dessin de u: vert foncé
+v point d'intersection des droites d et (EH)
+   Dessin de v: vert foncé
+Segment [uv]
+   Dessin de [uv]: vert foncé
+
+Dessins limités au convexe P: (KL)
+Dessins limités au convexe P': (IJ)
+Parties cachées en pointillé
+
+Commentaire
+Représentation de deux plans sécants.
+A, B, C et D sont dans le plan oxy. 
+AD = EF =. \2a\
+AB = \2b\.
+\vec(G,F)\ = \bvec(j)\ + \2hvec(k)\.

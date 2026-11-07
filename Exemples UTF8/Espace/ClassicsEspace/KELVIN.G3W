@@ -1,0 +1,121 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -17.726591352 horizontale: 19.818652955 frontale: -0.81772212456
+
+a = 3
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à droite, marque non dessinée
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: marque non dessinée
+F image de B par la translation de vecteur 2avec(k)
+   Dessin de F: nom au-dessus, nom à gauche, marque non dessinée
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: marque non dessinée
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: marque non dessinée
+cube polyèdre convexe de sommets ABCDEFGH
+I milieu du segment [AB]
+   Dessin de I: marque fine, nom non dessiné
+J milieu du segment [BC]
+   Dessin de J: non dessiné
+K milieu du segment [CD]
+   Dessin de K: marque fine, nom non dessiné
+L milieu du segment [DA]
+   Dessin de L: marque fine, nom non dessiné
+M milieu du segment [AE]
+   Dessin de M: marque fine, nom non dessiné
+N milieu du segment [BF]
+   Dessin de N: marque fine, nom non dessiné
+O milieu du segment [CG]
+   Dessin de O: marque fine, nom non dessiné
+P milieu du segment [DH]
+   Dessin de P: marque fine, nom non dessiné
+Q milieu du segment [EF]
+   Dessin de Q: marque fine, nom non dessiné
+R milieu du segment [FG]
+   Dessin de R: marque fine, nom non dessiné
+S milieu du segment [GH]
+   Dessin de S: marque fine, nom non dessiné
+T milieu du segment [HE]
+   Dessin de T: marque fine, nom non dessiné
+c1 centre du cercle circonscrit au triangle ABC
+   Dessin de c1: marque fine, nom non dessiné
+c2 centre du cercle circonscrit au triangle BCG
+   Dessin de c2: marque fine, nom non dessiné
+c3 centre du cercle circonscrit au triangle GCD
+   Dessin de c3: marque fine, nom non dessiné
+c4 centre du cercle circonscrit au triangle AED
+   Dessin de c4: marque fine, nom non dessiné
+c5 centre du cercle circonscrit au triangle EFG
+   Dessin de c5: marque fine, nom non dessiné
+c6 centre du cercle circonscrit au triangle AEB
+   Dessin de c6: marque fine, nom non dessiné
+i' milieu du segment [Ic1]
+   Dessin de i': rouge
+j' milieu du segment [Jc1]
+   Dessin de j': rouge
+k' milieu du segment [Kc1]
+   Dessin de k': marque fine, nom non dessiné
+l milieu du segment [Lc1]
+   Dessin de l: marque fine, nom non dessiné
+o' milieu du segment [c2O]
+   Dessin de o': rouge
+r milieu du segment [c2R]
+   Dessin de r: rouge
+n milieu du segment [c2N]
+   Dessin de n: rouge
+j" milieu du segment [c2J]
+   Dessin de j": rouge
+o" milieu du segment [c3O]
+   Dessin de o": marque fine, nom non dessiné
+s milieu du segment [c3S]
+   Dessin de s: marque fine, nom non dessiné
+p milieu du segment [c3P]
+   Dessin de p: marque fine, nom non dessiné
+k" milieu du segment [c3K]
+   Dessin de k": marque fine, nom non dessiné
+m milieu du segment [c4M]
+   Dessin de m: rouge
+t milieu du segment [c4T]
+   Dessin de t: rouge
+p' milieu du segment [c4P]
+   Dessin de p': marque fine, nom non dessiné
+l' milieu du segment [c4L]
+   Dessin de l': marque fine, nom non dessiné
+t' milieu du segment [c5T]
+   Dessin de t': rouge
+q milieu du segment [c5Q]
+   Dessin de q: rouge
+r' milieu du segment [c5R]
+   Dessin de r': rouge
+s' milieu du segment [c5S]
+   Dessin de s': rouge
+m' milieu du segment [c6M]
+   Dessin de m': rouge
+q' milieu du segment [c6Q]
+   Dessin de q': rouge
+n' milieu du segment [c6N]
+   Dessin de n': rouge
+i" milieu du segment [c6I]
+   Dessin de i": rouge
+lk polyèdre convexe de sommets i'j'k'lo'rnj"o"spk"mtp'l't'qr's'm'q'n'i"
+   Dessin de lk: rouge, opaque
+Parties cachées en pointillé
+
+Commentaire
+ABCDEFGH est un cube de côté \2a\, centré en o.
+A l'intérieur on a construit le polyèdre de Lord Kelvin ou 
+rhombicuboctaèdre : ses sommets sont les milieux des 
+segments obtenus en joignant les centres des faces aux 
+milieux des arêtes.
+
+Il a 14 faces : 6 carrés et 8 hexagones réguliers de côté :
+c = \arac(2)/2\

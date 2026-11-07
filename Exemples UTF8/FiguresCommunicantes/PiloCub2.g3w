@@ -1,0 +1,73 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.3
+Rotations de Rxyz: verticale: -28.29570711698 horizontale: 23.38124398052 frontale: 3.79799633082
+Paramètres de position de Rxyz: 0.4811, 0.4751
+
+a = 1
+A point de coordonnées (a,0,0) dans le repère Rxyz
+   Dessin de A: marque non dessinée, non dessiné
+B point de coordonnées (a,a,0) dans le repère Rxyz
+   Dessin de B: marque non dessinée, non dessiné
+C point de coordonnées (0,a,0) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à droite, marque non dessinée, non dessiné
+D point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée, non dessiné
+E image de A par la translation de vecteur avec(k)
+   Dessin de E: marque non dessinée, non dessiné
+F image de B par la translation de vecteur avec(k)
+   Dessin de F: nom au-dessus, nom à gauche, marque non dessinée, non dessiné
+G image de C par la translation de vecteur avec(k)
+   Dessin de G: marque non dessinée, non dessiné
+H image de D par la translation de vecteur avec(k)
+   Dessin de H: marque non dessinée, non dessiné
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: gris, opaque
+x réel libre
+   Objet libre x, paramètre: 0.5244040404
+y réel libre
+   Objet libre y, paramètre: -1.56321616161
+c1 = µ(0<=x<=a et -2a<=y<=-a)
+c2 = µ(0<=x<=a et -a<=y<=-0)
+c3 = µ(0<=x<=a et a<=y<=2a)
+c4 = µ(a<=x<=2a et 0<=y<=a)
+c5 = µ(-a<=x<=0 et 0<=y<=a)
+c0 = µ(0<=x<=a et 0<=y<=a)
+c = 1/µ((0<=x<=a et -2a<=y<=2a)ou(-a<=x<=2a et 0<=y<=a))
+u = c(xc0+xc1+xc2+xc3+ac4)
+v = yc0-(y+a)c1+ac3+yc4+yc5
+w = ac1-yc2+(y-a)c3+(x-a)c4-xc5
+N point de coordonnées (u,v,w) dans le repère Rxyz
+   Dessin de N: bleu, marque épaisse
+b réel libre de [0,a]
+   Objet libre b, paramètre: 0.2
+S sphère de centre N et de rayon b (unité de longueur Uxyz)
+   Dessin de S: non dessiné
+C0 section de la sphère S par le plan ABC
+   Dessin de C0: rouge
+C1 section de la sphère S par le plan ABF
+   Dessin de C1: rouge
+C2 section de la sphère S par le plan ADE
+   Dessin de C2: rouge
+C3 section de la sphère S par le plan BCG
+   Dessin de C3: rouge
+C4 section de la sphère S par le plan CDG
+   Dessin de C4: rouge
+C5 section de la sphère S par le plan EFG
+   Dessin de C5: rouge
+
+Cm0 (touche ESPACE) dessin en bloc de C0, C1, C2, C3, C4, C5
+
+Objet libre actif au clavier: b
+
+Dessins limités au convexe cube: C0, C1, C2, C3, C4, C5
+Importation active
+Figure en fil de fer
+
+Commentaire
+Cette figure doit importer les variables \x\ et \y\ de la figure Pilocub0 qui doit donc
+être aussi ouverte dans GeospacW.
+Dans Pilocub0, \x\ et \y\ sont les coordonnées d'un point libre \M\ du plan \o\\x\\y\.
+Ici le nombre \c\ n'existe que si \M\ de Pilocub0 est dans le patron du cube.
+Dans ce cas \u\, \v\ et \w\ sont les coordonnées du point correspondant \N\ sur le cube.

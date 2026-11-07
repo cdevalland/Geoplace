@@ -1,0 +1,32 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.07835261665
+Rotations de Rxyz: verticale: -28.021726304 horizontale: 8.2635385208 frontale: 1.3232833176
+
+a = 4
+b = 3
+h = 2
+A point de coordonnées (a,-b,-h) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,b,-h) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,b,-h) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,-b,-h) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+E point de coordonnées (a,-b,h) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+F point de coordonnées (a,b,h) dans le repère Rxyz
+   Dessin de F: marque non dessinée
+G point de coordonnées (-a,b,h) dans le repère Rxyz
+   Dessin de G: marque non dessinée
+H point de coordonnées (-a,-b,h) dans le repère Rxyz
+   Dessin de H: marque non dessinée
+P polyèdre convexe de sommets ABCDEFGH
+   Dessin de P: opaque
+Parties cachées en pointillé
+
+Commentaire
+ABCDEFGH est un pavé de centre o.
+AB = \2b\ ; AD = \2a\ et AE = \2h\.

@@ -1,0 +1,114 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Flèche sur un bipoint]
+A point donné
+B point donné
+tail réel donné
+b1 image de A dans la similitude (centre B angle 25 (degré) rapport tail/AB (unité de longueur Uoxy))
+b2 image de b1 par la symétrie d'axe (AB)
+f1 polygone ABb1b2B
+Description de l'interface
+f1 flèche de taille tail sur le bipoint (A,B)
+Origine:
+Extrémité:
+taille:
+Nom de la flèche:
+Taille standard: 0.3
+Fin de [Flèche sur un bipoint]
+
+Début de [Flèche double]
+C point donné
+D point donné
+tail réel donné
+d1 image de C dans la similitude (centre D angle 25 (degré) rapport tail/CD (unité de longueur Uoxy))
+d2 image de d1 par la symétrie d'axe (CD)
+c1 image de C par la translation transformant d2 en D
+c2 image de c1 par la symétrie d'axe (CD)
+f2 polygone Cc1c2CDd1d2D
+Description de l'interface
+f2 flèche double de taille tail sur le segment [CD]
+Premier point:
+Deuxième point:
+taille:
+Nom de la flèche:
+Taille standard: 0.3
+Fin de [Flèche double]
+
+Début de [Arc fléché]
+O point donné
+F point donné
+ang réel donné
+R rotation de centre O et d'angle ang/10 (degré)
+A0 image de F par la transformation R
+A1 image de A0 par la transformation R
+A2 image de A1 par la transformation R
+A3 image de A2 par la transformation R
+A4 image de A3 par la transformation R
+A5 image de A4 par la transformation R
+A6 image de A5 par la transformation R
+A7 image de A6 par la transformation R
+A8 image de A7 par la transformation R
+A9 image de A8 par la transformation R
+F1 image de A8 par la rotation de centre A9 et d'angle 25 (degré)
+F2 image de F1 par la symétrie d'axe (A8A9)
+f3 polygone FA0A1A2A3A4A5A6A7A8A9F1F2A9A8A7A6A5A4A3A2A1A0
+Description de l'interface
+f3 arc fléché de centre O, d'origine F et d'angle en degrés ang 
+Centre du cercle portant l'arc:
+Origine de l'arc:
+Angle orienté en degrés:
+Nom de la flèche:
+Ce prototype est utile pour indiquer le sens des rotations en 3°.
+Ne pas prendre un angle trop grand sinon, le polygone se verra.
+Fin de [Arc fléché]
+
+
+Position de Roxy: Xmin: -3.5072051712, Xmax: 3.7307720347, Ymax: 3.618988603
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+O point libre
+   Objet libre O, paramètres: 0.15296367113, -0.25812619503
+F point libre
+   Objet libre F, paramètres: 3.3065490581, -0.91653112226
+A point libre
+   Objet libre A, paramètres: -0.87954110899, 2.9541108987
+B point libre
+   Objet libre B, paramètres: 2.4057298979, 1.5764335304
+f1 flèche de taille 0.3 sur le bipoint (A,B)
+   Objet dessinable f1, particularités: rose, rempli avec la couleur du bord
+C point libre
+   Objet libre C, paramètres: -2.3707065795, -1.7649770755
+D point libre
+   Objet libre D, paramètres: 0.69836335003, -2.4039302008
+f2 flèche double de taille 0.3 sur le segment [CD]
+   Objet dessinable f2, particularités: vert, rempli avec la couleur du bord
+f3 arc fléché de centre O, d'origine F et d'angle en degrés 35
+   Objet dessinable f3, particularités: bleu, rempli avec la couleur du bord
+m1 milieu du segment [CD]
+   Objet dessinable m1, particularités: nom au-dessous, marque non dessinée
+m2 milieu du segment [AB]
+   Objet dessinable m2, particularités: marque non dessinée
+m3 image de F par la rotation de centre O et d'angle 17 (degré)
+   Objet dessinable m3, particularités: marque non dessinée
+
+Angles en degrés par défaut
+
+A la place de m1, afficher: x + 5
+A la place de m2, afficher: \vec(u)\
+A la place de m3, afficher: \hat(u)\
+
+Commentaire
+ Ce fichier donne des exemples de flèches
+ Ces dessins sont définis par des $Gprototypes$N.
+
+ Vous pouvez les utiliser dans d'autres figures en ayant d'abord
+copié le paragraphe consacré au prototype voulu dans le texte 
+de votre figure, après le titre "Figure Géoplan", et avant le reste
+du texte de votre figure.
+ Vous pouvez inclure plusieurs définitions de prototypes dans le 
+même fichier.
+
+ Pour créer des objets selon ces prototypes, il suffit d'utiliser
+la rubrique "$GObjets selon prototype$N" qui apparait alors dans le 
+menu créer, comme vous pouvez le constater sur cette figure.
+Fin de la figure

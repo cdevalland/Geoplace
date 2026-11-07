@@ -1,0 +1,161 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Marque d'angle orienté simple]
+C point donné
+A point donné
+B point donné
+tail réel donné
+f1 sur demi-droite [CA), distance à l'origine tail (unité Uoxy)
+f2 sur demi-droite [CB), distance à l'origine tail (unité Uoxy)
+m2 arc d'origine f1 et d'extrémité f2 sur un cercle de centre C
+Description de l'interface
+m2 marque simple de rayon tail sur l'angle ([CA),[CB))
+Sommet de l'angle:
+Point de la première demi-droite:
+Point de la deuxième demi-droite:
+rayon de la marque:
+Nom de la marque:
+La marque sera tracée dans le sens trigonométrique.
+Le rayon est lié à l'unité de longueur Uoxy.
+Fin de [Marque d'angle orienté simple]
+
+Début de [Marque double sur angle orienté]
+A point donné
+C point donné
+D point donné
+tail réel donné
+ang mesure de l'angle de vecteurs (vec(A,C),vec(A,D)) en degré
+R rotation de centre A et d'angle ang/19 (degré)
+A0 sur demi-droite [AC), distance à l'origine tail (unité Uoxy)
+A1 image de A0 par la transformation R
+A2 image de A1 par la transformation R
+A3 image de A2 par la transformation R
+A4 image de A3 par la transformation R
+A5 image de A4 par la transformation R
+A6 image de A5 par la transformation R
+A7 image de A6 par la transformation R
+A8 image de A7 par la transformation R
+A9 image de A8 par la transformation R
+E0 image de A9 par la transformation R
+E1 image de E0 par la transformation R
+E2 image de E1 par la transformation R
+E3 image de E2 par la transformation R
+E4 image de E3 par la transformation R
+E5 image de E4 par la transformation R
+E6 image de E5 par la transformation R
+E7 image de E6 par la transformation R
+E8 image de E7 par la transformation R
+E9 image de E8 par la transformation R
+H homothétie de centre A et de rapport 1.2
+G image de A0 par la transformation H
+B1 image de A1 par la transformation H
+B2 image de A2 par la transformation H
+B3 image de A3 par la transformation H
+B4 image de A4 par la transformation H
+B5 image de A5 par la transformation H
+B6 image de A6 par la transformation H
+B7 image de A7 par la transformation H
+B8 image de A8 par la transformation H
+B9 image de A9 par la transformation H
+F0 image de E0 par la transformation H
+F1 image de E1 par la transformation H
+F2 image de E2 par la transformation H
+F3 image de E3 par la transformation H
+F4 image de E4 par la transformation H
+F5 image de E5 par la transformation H
+F6 image de E6 par la transformation H
+F7 image de E7 par la transformation H
+F8 image de E8 par la transformation H
+F9 image de E9 par la transformation H
+m5 polygone A0A1A2A3A4A5A6A7A8A9E0E1E2E3E4E5E6E7E8E9F9F8F7F6F5F4F3F2F1F0B9B8B7B6B5B4B3B2B1G
+Description de l'interface
+m5 marque double de rayon tail sur l'angle ([CA),[CD))
+Sommet de l'angle:
+Point de la première demi-droite:
+Point de la deuxième demi-droite:
+rayon de la marque:
+Nom de la marque:
+La marque sera tracée dans le sens trigonométrique.
+Le rayon est lié à l'unité de longueur Uoxy.
+Fin de [Marque double sur angle orienté]
+
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre
+   Objet libre A, paramètres: -3.3460803059, -4.1013384321
+O point libre
+   Objet libre O, paramètres: -1.5678776291, -1.1567877629
+C1 cercle de centre O passant par A
+   Objet dessinable C1, particularités: bleu
+m1 point libre sur le cercle C1
+   Objet libre m1, paramètre: 2.6909313275
+   Objet dessinable m1, particularités: bleu, marque non dessinée
+B point libre sur le cercle C1
+   Objet libre B, paramètre: -0.64350110879
+Segment [OA]
+   Objet dessinable [OA], particularités: rose
+Segment [OB]
+   Objet dessinable [OB], particularités: rose
+arc1 arc d'origine A et d'extrémité B sur un cercle de centre O
+   Objet dessinable arc1, particularités: rose
+arc2 arc d'origine B et d'extrémité A sur un cercle de centre O
+   Objet dessinable arc2, particularités: non dessiné
+C point libre sur l'arc arc2
+   Objet libre C, paramètre: 0.26989294116
+D point libre sur l'arc arc2
+   Objet libre D, paramètre: 0.61155001454
+Segment [BC]
+Segment [CA]
+Segment [BD]
+Segment [DA]
+m2 marque simple de rayon 0.5 sur l'angle ([CA),[CB))
+   Objet dessinable m2, particularités: vert foncé, rempli avec la couleur du bord
+m3 marque simple de rayon 0.5 sur l'angle ([DA),[DB))
+   Objet dessinable m3, particularités: vert foncé, rempli avec la couleur du bord
+H homothétie de centre A et de rapport 1.2
+m5 marque double de rayon 0.5 sur l'angle ([CA),[CD))
+   Objet dessinable m5, particularités: vert, rempli avec la couleur du bord
+m4 marque double de rayon 0.5 sur l'angle ([CB),[CD))
+   Objet dessinable m4, particularités: vert, rempli avec la couleur du bord
+m6 marque double de rayon 0.6 sur l'angle ([AO),[AB))
+   Objet dessinable m6, particularités: rose
+d mesure de l'angle de vecteurs (vec(D,A),vec(D,B)) en degré
+c mesure de l'angle de vecteurs (vec(C,A),vec(C,B)) en degré
+e mesure de l'angle de vecteurs (vec(O,A),vec(O,B)) en degré
+
+Hauteur de la zone des affichages: 101
+Af0 affichage du texte: \hat(ADB)\:val(d,1)°
+   Position de l'affichage Af0: (2,1)
+Af1 affichage du texte: \hat(ACB)\:val(c,1)°
+   Position de l'affichage Af1: (269,1)
+Af2 affichage du texte: \hat(AOB)\:val(e,1)°
+   Position de l'affichage Af2: (471,1)
+
+Objets libres bloqués: m1
+
+Angles en degrés par défaut
+Noms des points non affichés
+
+A la place de m1, afficher: (\~G\)
+
+Commentaire
+ Ce fichier donne des exemples de marques sur des angles. Ces
+marques sont définies par des prototypes.
+
+ On peut les utiliser dans d'autres figures en ayant d'abord
+copié le paragraphe consacré au prototype voulu dans le texte 
+de sa figure, après le titre "Figure Géoplan", et avant le reste
+ du texte.
+ On peut inclure plusieurs définitions de prototypes dans le 
+même fichier.
+ Pour créer des objets selon ces prototypes, il suffit d'utiliser
+la rubrique "Objets selon prototype" qui apparait alors dans le 
+menu créer, comme on peut le constater sur cette figure.
+
+ Pour différencier les angles, on peut aussi jouer sur les styles:
+ L'arc simple peut être rempli.
+ L'arc double (en réalité un polygone) peut aussi être rempli.
+ On peut aussi jouer sur les couleurs.
+Fin de la figure

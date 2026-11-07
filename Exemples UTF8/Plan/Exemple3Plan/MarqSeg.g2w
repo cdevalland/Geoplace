@@ -1,0 +1,145 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Marque simple sur segment]
+x réel donné
+A point donné
+B point donné
+I milieu du segment [AB]
+I1 image de I par la translation de vecteur (x/(6AB))vec(A,B) (unité de longueur Uoxy)
+I2 image de I1 dans la similitude (centre I angle 75 (degré) rapport 3 (unité de longueur Uoxy))
+I3 image de I2 par la symétrie de centre I
+
+m polygone II3I2
+Description de l'interface
+m marque simple de taille x sur [AB]
+Taille:
+Premier point:
+Deuxième point:
+Nom de la marque:
+En général, prendre une taille de 0.2 à 0.5
+Fin de [Marque simple sur segment]
+
+Début de [Marque double sur segment]
+x réel donné
+A point donné
+B point donné
+I milieu du segment [AB]
+I1 image de I par la translation de vecteur (x/(6AB))vec(A,B) (unité de longueur Uoxy)
+I2 image de I1 par la symétrie de centre I
+I3 image de I dans la similitude (centre I1 angle 75 (degré) rapport 3 (unité de longueur Uoxy))
+I4 image de I3 par la symétrie de centre I1
+I5 image de I3 par la symétrie de centre I
+I6 image de I4 par la symétrie de centre I
+m polygone I1I3I4I1I2I5I6I2
+Description de l'interface
+m marque double de taille x sur [AB]
+Taille:
+Premier point:
+Deuxième point:
+Nom de la marque:
+En général, prendre une taille de 0.2 à 0.5
+Fin de [Marque double sur segment]
+
+Début de [Marque triple sur segment]
+x réel donné
+A point donné
+B point donné
+I milieu du segment [AB]
+I1 image de I par la translation de vecteur (x/(3AB))vec(A,B) (unité de longueur Uoxy)
+I2 image de I1 par la symétrie de centre I
+I3 image de I dans la similitude (centre I1 angle 75 (degré) rapport 1.5 (unité de longueur Uoxy))
+I4 image de I3 par la symétrie de centre I1
+I5 image de I3 par la symétrie de centre I
+I6 image de I4 par la symétrie de centre I
+I7 milieu du segment [I4I5]
+I8 milieu du segment [I3I6]
+m polygone I1I3I4I1II7I8II2I5I6I2
+Description de l'interface
+m marque triple de taille x sur [AB]
+Taille:
+Premier point:
+Deuxième point:
+Nom de la marque:
+En général, prendre une taille de 0.2 à 0.5
+Fin de [Marque triple sur segment]
+
+Début de [Marque croisée sur segment]
+x réel donné
+A point donné
+B point donné
+I milieu du segment [AB]
+I1 image de I par la translation de vecteur (x/(6AB))vec(A,B) (unité de longueur Uoxy)
+I2 image de I1 par la symétrie de centre I
+I3 image de I dans la similitude (centre I1 angle 90 (degré) rapport 3 (unité de longueur Uoxy))
+I4 image de I3 par la symétrie de centre I1
+I5 image de I3 par la symétrie de centre I
+I6 image de I4 par la symétrie de centre I
+m polygone I3I5II4I6I
+Description de l'interface
+m marque croisée de taille x sur [AB]
+Taille:
+Premier point:
+Deuxième point:
+Nom de la marque:
+En général, prendre une taille de 0.2 à 0.5
+Fin de [Marque croisée sur segment]
+
+
+Position de Roxy: Xmin: -5.9099236641, Xmax: 3.8900763359, Ymax: 4.0022900763
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre
+   Objet libre A, paramètres: -4.6080305927, -0.46845124283
+   Objet dessinable A, particularités: marque non dessinée
+C point libre
+   Objet libre C, paramètres: 2.5812619503, -2.1510516252
+   Objet dessinable C, particularités: marque non dessinée
+D médiatrice du segment [AC]
+B point libre sur la droite D
+   Objet libre B, paramètre: 4.5889101338
+   Objet dessinable B, particularités: nom à droite, marque non dessinée
+m1 marque double de taille 0.3 sur [AB]
+   Objet dessinable m1, particularités: bleu
+m2 marque double de taille 0.3 sur [BC]
+   Objet dessinable m2, particularités: bleu
+T polygone ABC
+E point libre sur la droite D
+   Objet libre E, paramètre: -3.2313575526
+   Objet dessinable E, particularités: nom au-dessous, nom à droite
+I milieu du segment [AC]
+   Objet dessinable I, particularités: nom au-dessous, nom à droite, marque non dessinée
+Segment [EA]
+Segment [EC]
+m3 marque triple de taille 0.3 sur [AE]
+   Objet dessinable m3, particularités: bleu
+m4 marque triple de taille 0.3 sur [EC]
+   Objet dessinable m4, particularités: bleu
+m5 marque simple de taille 0.3 sur [AI]
+   Objet dessinable m5, particularités: bleu
+m6 marque simple de taille 0.3 sur [IC]
+   Objet dessinable m6, particularités: bleu
+F point libre sur la droite D
+   Objet libre F, paramètre: 1.8164435946
+   Objet dessinable F, particularités: nom au-dessus, nom à gauche, marque non dessinée
+Segment [AF]
+Segment [FC]
+m7 marque croisée de taille 0.3 sur [AF]
+   Objet dessinable m7, particularités: bleu
+m8 marque croisée de taille 0.3 sur [FC]
+   Objet dessinable m8, particularités: bleu
+
+Angles en degrés par défaut
+
+Commentaire
+Ce fichier donne des exemples de marques sur des segments
+définies par des prototypes.
+Vous pouvez les utiliser dans d'autres figures en ayant d'abord
+copié le paragraphe consacré au prototype voulu dans le texte 
+de votre figure, après le titre "Figure Géoplan", et avant le reste
+ du texte de votre figure.
+Vous pouvez inclure plusieurs définitions de prototypes dans le 
+même fichier.
+Pour créer des objets selon ces prototypes, il suffit d'utiliser
+la rubrique "Objets selon prototype" qui apparait alors dans le 
+menu créer, comme vous pouvez le constater sur cette figure.
+Fin de la figure

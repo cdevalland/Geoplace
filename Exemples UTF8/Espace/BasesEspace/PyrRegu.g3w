@@ -1,0 +1,33 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+r = 3
+h = 3
+n entier libre de [3,40]
+   Objet libre n, paramètre: 10
+P plan d'équation Z=-h dans le repère Rxyz
+O point de coordonnées (0,0,-h) dans le repère Rxyz
+   Dessin de O: non dessiné
+c cercle de centre O et de rayon r dans le plan P (unité Uxyz)
+   Dessin de c: non dessiné
+A point libre sur le cercle c
+   Objet libre A, paramètre: -0.97255295212
+Pyr pyramide régulière d'axe oz, hauteur 2h, base de sommet A à n côtés (unité de longueur Uxyz)
+   Dessin de Pyr: opaque
+S point de coordonnées (0,0,h) dans le repère Rxyz
+
+Hauteur de la zone des affichages: 26
+Af0 affichage du scalaire n (0 décimales)
+   Position de l'affichage Af0: (120,1)
+
+Objet libre actif au clavier: n
+Parties cachées en pointillé
+
+Commentaire
+Pyramide régulière ayant pour base un polygone régulier convexe de \n\ côtés (n variant de 3 à 40), de hauteur \2h\.
+Dans le plan d'équation z = - \h\, on a construit le cercle de centre O(0, 0,- h)
+et de rayon \r\, la point A est libre sur ce cercle, le polygone de base est défini à partir de A.
+Le sommet de la pyramide est le point S(0, 0, h).

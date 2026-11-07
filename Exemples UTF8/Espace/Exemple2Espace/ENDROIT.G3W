@@ -1,0 +1,67 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.07462153966
+Rotations de Rxyz: verticale: 40.77158650354 horizontale: 26.27891192643 frontale: 9.15314565084
+Paramètres de position de Rxyz: 0.4811, 0.5096
+
+m réel libre de [0,0.2]
+   Objet libre m, paramètre: 0.2
+u réel libre de [-3pi,3pi]
+   Objet libre u, paramètre: -9.42477796077
+s = -u
+O point de coordonnées (-s,0,1) dans le repère Rxyz
+   Dessin de O: marque non dessinée
+vec(I) (cos(s),0,sin(s)) (repère Rxyz)
+R repère (O,vec(I),vec(j),vec(j)§vec(I)) (unité de longueur Uxyz)
+A3 point de coordonnées (0,2,0) dans le repère R
+   Dessin de A3: marque non dessinée
+A'3 point de coordonnées (0,-2,0) dans le repère R
+   Dessin de A'3: marque non dessinée
+C cylindre de rayon 1 et d'axe le segment [A3A'3] (unité de longueur Uxyz)
+   Dessin de C: gris, opaque
+E courbe paramétrée par X=sin(t), Y=mt, Z=cos(t), t décrivant [u,3pi] (int(10(3pi-u+10m)) points, repère R)
+   Dessin de E: rouge, points liés
+z0 = -0.01
+F1 point de coordonnées (-3pi,-2,z0) dans le repère Rxyz
+   Dessin de F1: marque non dessinée
+F2 point de coordonnées (3pi,-2,z0) dans le repère Rxyz
+   Dessin de F2: marque non dessinée
+F3 point de coordonnées (3pi,2,z0) dans le repère Rxyz
+   Dessin de F3: marque non dessinée
+F4 point de coordonnées (-3pi,2,z0) dans le repère Rxyz
+   Dessin de F4: marque non dessinée
+P polygone convexe de sommets F1F2F3F4
+   Dessin de P: bleu, opaque
+D1 point de coordonnées (-3pi,-3mpi,0) dans le repère Rxyz
+   Dessin de D1: marque non dessinée
+D2 point de coordonnées (-s,-ms,0) dans le repère Rxyz
+   Dessin de D2: marque non dessinée
+Segment [D1D2]
+   Dessin de [D1D2]: rouge
+U' point de coordonnées (1,-2,0) dans le repère R
+   Dessin de U': marque non dessinée
+Segment [A'3U']
+
+Cm4 (touche C) dessin en bloc de C, [A'3U']
+Cm6 (touche P) dessin en bloc de P
+Cm0 (touche 0) valeur(s) de 0 affectée(s) à m
+Cm1 (touche 1) valeur(s) de 1/20 affectée(s) à m
+Cm2 (touche 2) valeur(s) de 2/20 affectée(s) à m
+Cm3 (touche 3) valeur(s) de 3/20 affectée(s) à m
+Cm5 (touche 4) valeur(s) de 4/20 affectée(s) à m
+
+Objet libre actif au clavier: u
+Parties cachées en pointillé
+Noms des points non affichés
+
+Commentaire
+ Le cylindre \C\ de rayon 1 roule sur le plan \o\\x\\y\. \m\ est un réel fixe.
+ La courbe \E\ dessinée sur le cylindre marque le plan en donnant une droite
+  d'équation \y=mx\. Autrement dit, \E\ est "l'enroulement" de cette droite sur le cylindre,
+ c'est-à-dire une hélice circulaire droite ("ressort à boudin")
+
+Touches de commandes :
+ \1\, \2\, \3\ ou \4\ pour affecter \m\ à \1\, \2\, \3\ ou \4\ vingtièmes.
+ \C\ pour basculer le dessin du cylindre
+ \P\ pour basculer le dessin du plan

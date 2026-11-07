@@ -1,0 +1,33 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 2
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à droite, marque non dessinée
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: marque non dessinée
+F image de B par la translation de vecteur 2avec(k)
+   Dessin de F: nom au-dessus, nom à gauche, marque non dessinée
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: marque non dessinée
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: marque non dessinée
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: opaque
+
+
+Parties cachées en pointillé
+
+Commentaire
+ABCDEFGH est un cube de côté \2a\, centré en o.
+Un cube est un hexaèdre régulier, c'est l'un des cinq solides de Platon.
+

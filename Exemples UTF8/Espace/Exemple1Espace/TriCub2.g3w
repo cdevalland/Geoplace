@@ -1,0 +1,44 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08638375985
+Rotations de Rxyz: verticale: 0 horizontale: 90 frontale: 90.15186076821
+Paramètres de position de Rxyz: 0.1881, 0.7802
+
+a réel libre
+   Objet libre a, paramètre: 5.29750677277
+b réel libre
+   Objet libre b, paramètre: 5.65805292459
+c réel libre
+   Objet libre c, paramètre: 3.35843341785
+N point de coordonnées (0,0,0) dans le repère Rxyz
+P point de coordonnées (c,0,0) dans le repère Rxyz
+c1 cercle de centre N et de rayon a dans le plan oxy (unité Uxyz)
+   Dessin de c1: non dessiné
+c2 cercle de centre P et de rayon b dans le plan oxy (unité Uxyz)
+   Dessin de c2: non dessiné
+M point d'intersection 1 des cercles c1 et c2
+T polygone convexe de sommets MNP
+   Dessin de T: rouge
+M' point d'intersection 2 des cercles c1 et c2
+   Dessin de M': non dessiné
+
+Hauteur de la zone des affichages: 27
+Af0 affichage de la longueur du segment [MN] (unité Uxyz) (2 décimales)
+   Position de l'affichage Af0: (18,1)
+Af1 affichage de la longueur du segment [MP] (unité Uxyz) (2 décimales)
+   Position de l'affichage Af1: (259,0)
+Af2 affichage de la longueur du segment [NP] (unité Uxyz) (2 décimales)
+   Position de l'affichage Af2: (124,1)
+Importation active
+Plan de face maintenu de face
+
+Commentaire
+ Charger la figure \vg1\ et mettre les figures
+\vg1\ et \vg2\ en mosaïque.
+
+ La figure \vg2\ montre de face le triangle
+\MNP\ de la figure \vg1\.
+Elle se contente d'importer les longueurs
+des côtés du triangle et de le reconstituer.
+ 

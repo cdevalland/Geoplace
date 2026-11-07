@@ -1,0 +1,35 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.17103393581
+Rotations de Rxyz: verticale: 0 horizontale: 90 frontale: 90
+Paramètres de position de Rxyz: 0.474, 0.5505
+Repère Rxyz affiché
+
+x réel libre
+   Objet libre x, paramètre: 0.8
+h réel libre
+   Objet libre h, paramètre: 1.6264462345
+m point de coordonnées (x,h,0) dans le repère Rxyz
+   Dessin de m: bleu
+
+Sélection pour trace: m
+Importation active
+Plan de face maintenu de face
+
+Commentaire
+\CubEau2\
+
+Utilisation de deux figures communiquant entre elles pour illustrer le 
+passage d'une situation géométrique à l'étude d'une fonction affine.
+
+Un point m de coordonnées \(x,h,0)\ est représenté dans le repère Rxyz.
+On a mis le plan oxy de face avec l'option "plan de face maintenu de face"
+afin d'avoir l'illusion d'une figure plane. 
+Cette figure doit être ouverte simultanément avec CubEau1 puiqu'elle
+en importe les valeurs des variables \x\ et \h\.
+Ainsi, lorsque le cube est déplacé sur la figure CubEau1, le point \m\ 
+décrit une trajectoire constituée de deux segments de droites du plan 
+\oxy\. On peut visualiser cette trajectoire en se plaçant en mode trace 
+sur la figure CubEau2, puis en revenant déplacer le point \M\ sur la figure
+CubEau1.

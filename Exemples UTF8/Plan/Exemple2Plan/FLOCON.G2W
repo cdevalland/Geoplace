@@ -1,0 +1,70 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -0.75683624996, Xmax: 0.76438573874, Ymax: 0.63226968513
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A0 point de coordonnées (-0.5,-0.5) dans le repère Roxy
+   Objet dessinable A0, particularités: non dessiné
+B0 point de coordonnées (0.5,-0.5) dans le repère Roxy
+   Objet dessinable B0, particularités: non dessiné
+C0 image de B0 par la rotation de centre A0 et d'angle 60 (degré)
+   Objet dessinable C0, particularités: non dessiné
+T0 polygone A0B0C0
+   Objet dessinable T0, particularités: vert, rempli avec la couleur du bord
+A point libre
+   Objet libre A, paramètres: -0.5, -0.5
+   Objet dessinable A, particularités: non dessiné
+B point libre
+   Objet libre B, paramètres: 0, 0.36602540378
+   Objet dessinable B, particularités: non dessiné
+C point d'abscisse 1/3 dans le repère (AB)
+   Objet dessinable C, particularités: non dessiné
+D point d'abscisse 2/3 dans le repère (AB)
+   Objet dessinable D, particularités: non dessiné
+E image de D par la rotation de centre C et d'angle 60 (degré)
+   Objet dessinable E, particularités: non dessiné
+T polygone CDE
+   Objet dessinable T, particularités: vert, rempli avec la couleur du bord
+Ntap entier libre de [1,4]
+   Objet libre Ntap, paramètre: 1
+Ntot = 3*4^(Ntap-1)
+n entier libre de [1,Ntot]
+   Objet libre n, paramètre: 1
+en fonction: x|->µ(int(x)=x)
+n1 = 3n/Ntot
+Kr2 = en(n1)+en(n1-0.5)+en(4n1-0.5)+en(16n1-0.5)
+Knto = µ(n=Ntot)
+ang = (-120+180Kr2)
+B2 image de D par la rotation de centre B et d'angle 60 (degré)
+   Objet dessinable B2, particularités: non dessiné
+B1 image de A par la rotation de centre B et d'angle ang (degré)
+   Objet dessinable B1, particularités: non dessiné
+B' point d'abscisse Knto dans le repère (B1B2)
+   Objet dessinable B', particularités: non dessiné
+n' = n(1-Knto)+1-Knto*µ(Ntap=4)
+Nta2 = Ntap+Knto*µ(Ntap<4)
+
+Cm0 (touche I) valeur(s) de A0, C0, 1, 1 affectée(s) à A, B, Ntap, n
+Cm1 (touche ESPACE) valeur(s) de B, B', Nta2, n' affectée(s) à A, B, Ntap, n
+Cm2 (touche I) garder la trace de T
+
+Sélection pour trace: T
+
+Angles en degrés par défaut
+
+Commentaire
+ 
+C'est une illustration d'un problème classique sur les 
+suites. On s'intéresse généralement aux limites du périmètre
+et de l'aire du "flocon" obtenu.
+ 
+Actions prévues :
+----------------
+Pour initialiser la construction et entrer en mode Trace
+appuyer sur la touche I.
+  
+Pour obtenir la construction pas à pas du "flocon", taper
+sur la touche ESPACE.
+ 
+

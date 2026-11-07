@@ -1,0 +1,86 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.19799315995
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.5142, 0.634
+
+A point de coordonnées (1,1,0) dans le repère Rxyz
+   Dessin de A: nom à droite, marque non dessinée
+B point de coordonnées (1,-1,0) dans le repère Rxyz
+   Dessin de B: nom à gauche, marque non dessinée
+C point de coordonnées (-1,-1,0) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à gauche, marque non dessinée
+D point de coordonnées (-1,1,0) dans le repère Rxyz
+   Dessin de D: nom à droite, marque non dessinée
+p polygone convexe de sommets ABCD
+   Dessin de p: opaque
+M point libre dans le polygone p
+   Objet libre M, paramètres: 0.80341329263, 0.36196398479
+   Dessin de M: nom à droite, marque épaisse
+E point de coordonnées (0,0,3) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+N point libre sur le segment [oE]
+   Objet libre N, paramètre: 0.72135383217
+   Dessin de N: nom à droite, marque épaisse
+I milieu du segment [MN]
+   Dessin de I: rouge, marque épaisse
+Segment [oE]
+a point de coordonnées (1/2,1/2,0) dans le repère Rxyz
+   Dessin de a: nom à droite, non dessiné
+b point de coordonnées (1/2,-1/2,0) dans le repère Rxyz
+   Dessin de b: nom à gauche, non dessiné
+c point de coordonnées (-1/2,-1/2,0) dans le repère Rxyz
+   Dessin de c: nom au-dessus, nom à gauche, non dessiné
+d point de coordonnées (-1/2,1/2,0) dans le repère Rxyz
+   Dessin de d: nom à droite, non dessiné
+a' image de a par la translation de vecteur (1/2)vec(o,E)
+   Dessin de a': non dessiné
+b' image de b par la translation de vecteur (1/2)vec(o,E)
+   Dessin de b': non dessiné
+c' image de c par la translation de vecteur (1/2)vec(o,E)
+   Dessin de c': non dessiné
+d' image de d par la translation de vecteur (1/2)vec(o,E)
+   Dessin de d': non dessiné
+para polyèdre convexe de sommets abcda'b'c'd'
+   Dessin de para: bleu, opaque, non dessiné
+Segment [MN]
+   Dessin de [MN]: gris foncé
+
+Cm0 (touche A) affectation aléatoire de M, N
+Cm1 (touche B) répéter 500 fois: Cm0 (délai 50 ms)
+Cm2 (touche I) garder la trace de I
+Cm3 (touche P) dessin en bloc de para
+
+Sélection pour trace: I
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 42 mm
+Parties cachées en pointillé
+
+Commentaire
+\ParaLieu\
+
+Ce fichier donne un exemple d'utilisation d'un point libre dans polygone.
+Il utilise aussi diverses commandes : entrée en mode trace, affectations 
+aléatoires, répétition de commandes, dessin en bloc.
+
+Situation
+Lieu des points \I\ milieu de \[MN]\, avec \M\ point libre dans un carré \ABCD\ 
+de centre \o\ et \N\ libre sur un segment \[oE]\ tel que la droite \(oE)\ soit 
+perpendiculaire au plan du carré \ABCD\.
+
+Réalisation
+Quatre commandes ont été créées :
+touche \I\ : permet d'entrer en mode trace pour le point \I\,
+touche \A\ : affecte aléatoirement les points \M\ et \N\,
+touche \B\ : répétition 500 fois de la commande \A\,
+touche \P\ : visualisation du parallélépipède rectangle, lieu des points \I\.
+
+Utilisation
+La figure permet de poser le problème et de faire des conjectures en 
+explorant de façon adéquate  la figure obtenue avec suffisamment de 
+traces de \I\ (mise de certains plans de face par les touches \F7\, \F8\, \F9\).
+
+Prolongements
+On peut obtenir par des procédés analogues un cube, un pavé oblique 
+ou encore un cylindre

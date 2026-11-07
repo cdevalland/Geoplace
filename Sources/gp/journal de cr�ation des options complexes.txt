@@ -1,0 +1,105 @@
+Journal de création des options complexes dans GP32
+
+Dans GCconst
+cm_pointRepereAffixe=183;{GP}
+cm_vecteurRepereAffixe=184;{GP}
+cm_affixePoint=185;{GP}
+cm_affixeVecteur=186;{GP}
+cm_expressionComplexe=187;{GP}
+cm_fonctionDeCdansC=188;{GP}
+cm_dansPlanComplexe = baseSousMenu+31;
+maxMenuModifiableGP=baseSousMenu+31;
+BaseCmObjetsDonnes=226;
+cm_complexeDonne=BaseCmObjetsDonnes+26;
+cm_fonctionDeCdansCDonnee=BaseCmObjetsDonnes+27;
+cm_fonctionDeCdansCParPrototype=BaseCmObjetsDonnes+28;{pour l'objet résultat}
+cm_variableComplexeMuette=BaseCmObjetsDonnes+29;
+
+phrInvAffixe=PhrInvCommunesMin+100; 
+phrInvNomDeLaffixe=PhrInvCommunesMin+101;
+phrInvExpressionAlgebriqueComplexe=PhrInvCommunesMin+102;
+phrInvNomDuComplexe=PhrInvCommunesMin+103;
+
+phrInfoNombreComplexe=BasePhrInfo+42;
+phrInfoFonctionDeCdansC=BasePhrInfo+43;
+
+ge_complexe=35;
+ge_fonctionDeCdansC=36;
+
+dans GPconst
+phrRapComplexe=phrRapTransformation+15;
+phrRapExpressionComplexe=phrRapComplexe;
+phrRapPointRepereParAffixe=phrRapComplexe+1;
+phrRapVecteurDaffixeDonnee=phrRapComplexe+2;
+phrRapAffixeDunPoint=phrRapComplexe+3;
+phrRapAffixeDunVecteur=phrRapComplexe+4;
+phrRapFonctionDeCdansC=phrRapComplexe+5;
+
+phrRapCommande=phrRapExpressionComplexe+6;
+
+phrRapComplexeDonne=numPhraseRapObjetDonneMin+15;
+phrRapFonctionDeCdansCdonnee=numPhraseRapObjetDonneMin+16;
+
+dans les GPchaines : phrases en fin de unit
+
+
+dans GPnumero 10 cm_xxx et 9 phrRapxxx  et 2 numeroMotGenre
+
+dans GPensCm modifs nombreuses et subtiles (menu hétéroclite)
+avec conséquences dans GPmenu (points et vecteurs)
+
+dans gpctexpr
+voir antiproblèmes pour forcer le genre complexe
+chercheSelongenre(ge_fonctionDeCdandsC);
+
+dans GPdesfig correction pour cm_F9scalaireDejaDefini
+
+dans GPctrl
+remplacement de ct_scalaire par ct_reelOuComplexe (pour affichage) ++
+modif dans controleNomObjet
+modif dans controleDonneeElementaire
+nombreuses modifs dans controleEnsembleDeDonnees
+modifs dans le contrôle des objets donnés
+
+dans GPconstr
+correction dans valeurExpression
+paragraphe {dans le plan complexe} de construitNonLieu
+modifs dans construitObjet pour les prototypes
+correction sur l'appel à construitpoint (pb de menu)
+correction dans construitExpression (4 corrections)
+
+dans GPfonction
+modifs dans construitFonctionParExpression
+
+
+dansGPanobj
+paragraphe {dans le plan complexe}
+ge_complexe dans les pseudos antecedents
+
+dans GPselect
+modif pour sel_scalaire (affichage) et Sel_Expression
+
+dans GPinterf
+procedure InitialisationsComplexes et appel
+selection fonction de C dans C
+
+dans GPmenu
+cm_dansPlanComplexe dans la procedure ensembleOptionsDeCM
+function nomRationnel     + 2 paragraphes
+
+dans GPbascal
+correction sur puissance réelle d'un complexe
+création de remplaceConjBar et utilisation dans GPctrl
+
+dans GPmodele
+divers ajouts
+
+dans GPcreobj
+ge_fonctionDeCdansC puis cm_fonctionDeCdansC
+
+rejout de ge_fonctionDeCdansC en recherchant ge_fonctionA3variables
+
+dans GPctexpr
+rajout d'un nouveau opertyp pour les fonctions de C dans C 
+
+dans GPedit, mise à jour des phrases

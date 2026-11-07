@@ -1,0 +1,110 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13410603284
+Rotations de Rxyz: verticale: 28.04786109 horizontale: 11.801889226 frontale: 1.3233194302
+
+i0 point de coordonnées (1,0,0) dans le repère Rxyz
+   Dessin de i0: non dessiné
+j0 point de coordonnées (0,1,0) dans le repère Rxyz
+   Dessin de j0: non dessiné
+t entier libre de [-180,180]
+   Objet libre t, paramètre: 42
+   Pas de pilotage au clavier de t: 10 (modifiable)
+R2 rotation d'axe oz et d'angle t (degré)
+i1 image du point i0 par la transformation R2
+   Dessin de i1: non dessiné
+j1 image du point j0 par la transformation R2
+   Dessin de j1: non dessiné
+R' repère (o,vec(o,i1),vec(o,j1),vec(k))
+A point de coordonnées (3,0,0) dans le repère Rxyz
+   Dessin de A: non dessiné
+E image de o par la symétrie de centre A
+   Dessin de E: non dessiné
+B point libre sur le segment [AE]
+   Objet libre B, paramètre: 0.29596082391
+phi = arcsin(AB/oA) (unité de longueur Uxyz)
+P1 plan d'équation -Ysin(phi)+Zcos(phi)=0 dans le repère R'
+w point de coordonnées (AB,0,0) dans le repère R' (unité de longueur Uxyz)
+   Dessin de w: non dessiné
+C1 cercle de centre w et de rayon oA dans le plan P1 (unité Uxyz)
+   Dessin de C1: bleu
+a1 point d'abscisse 0.98 dans le repère (AB)
+   Dessin de a1: non dessiné
+Ncot entier libre de [3,30]
+   Objet libre Ncot, paramètre: 12
+D droite parallèle à oy passant par A
+   Dessin de D: non dessiné
+P2 polygone régulier d'axe D, de sommet a1, à Ncot côtés
+   Dessin de P2: non dessiné
+Ator entier libre de [90,360]
+   Objet libre Ator, paramètre: 270
+   Pas de pilotage au clavier de Ator: 30 (modifiable)
+Rtor rotation d'axe oz et d'angle Ator/15 (degré)
+P3 image du polygone P2 par la transformation Rtor
+   Dessin de P3: non dessiné
+m1 polyèdre enveloppe convexe de P2, P3
+   Dessin de m1: rouge, opaque
+m2 image du polyèdre m1 par la transformation Rtor
+   Dessin de m2: rouge, opaque
+m3 image du polyèdre m2 par la transformation Rtor
+   Dessin de m3: rouge, opaque
+m4 image du polyèdre m3 par la transformation Rtor
+   Dessin de m4: rouge, opaque
+m5 image du polyèdre m4 par la transformation Rtor
+   Dessin de m5: rouge, opaque
+m6 image du polyèdre m5 par la transformation Rtor
+   Dessin de m6: rouge, opaque
+m7 image du polyèdre m6 par la transformation Rtor
+   Dessin de m7: rouge, opaque
+m8 image du polyèdre m7 par la transformation Rtor
+   Dessin de m8: rouge, opaque
+m9 image du polyèdre m8 par la transformation Rtor
+   Dessin de m9: rouge, opaque
+m10 image du polyèdre m9 par la transformation Rtor
+   Dessin de m10: rouge, opaque
+m11 image du polyèdre m10 par la transformation Rtor
+   Dessin de m11: rouge, opaque
+m12 image du polyèdre m11 par la transformation Rtor
+   Dessin de m12: rouge, opaque
+m13 image du polyèdre m12 par la transformation Rtor
+   Dessin de m13: rouge, opaque
+m14 image du polyèdre m13 par la transformation Rtor
+   Dessin de m14: rouge, opaque
+m15 image du polyèdre m14 par la transformation Rtor
+   Dessin de m15: rouge, opaque
+nCe = 24
+
+Cm1 (touche K) valeur(s) de t+360/nCe affectée(s) à t
+Cm2 (touche I) quitter un mode trace
+Cm3 (touche I) valeur(s) de 0 affectée(s) à t
+Cm4 (touche I) garder la trace de C1
+Cm5 (touche I) répéter nCe-1 fois: Cm1 (délai 50 ms)
+Cm0 (touche 1) dessin en bloc de m1, m2, m3, m4, m5
+Cm6 (touche 2) dessin en bloc de m6, m7, m8, m9, m10
+Cm7 (touche 3) dessin en bloc de m11, m12, m13, m14, m15
+Cm9 (touche C) sélection de Ncot pour pilotage au clavier
+Cm10 (touche V) sélection de t pour pilotage au clavier
+Cm8 (touche T) sélection de Ator pour pilotage au clavier
+
+Pilotage en boucle pour: t
+
+Objet libre actif au clavier: t
+
+Sélection pour trace: C1
+
+Angles en degrés par défaut
+
+Pas de rotation au clavier en degrés: 10
+Noms des points non affichés
+
+Commentaire
+Commandes:
+Pour le pilotage au clavier:
+	T pour modifier l'angle de la partie visualisée du tore.
+	V pour piloter le paramètre qui permet de faire tourner le cercle de Villarceau (en bleu)
+	C pour modifier le nombre de côtés de la section du tore
+Pour l'animation:
+	I pour laisser des traces du cercle "engendrer" le tore
+
+On peut par ailleurs modifier le petit rayon du tore en déplaçant le point B

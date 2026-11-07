@@ -1,0 +1,183 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.4937, 0.5174
+
+a = 2
+phi = a*(1+rac(5))/2
+A point de coordonnées (0,phi,a) dans le repère Rxyz
+   Dessin de A: non dessiné
+B point de coordonnées (0,phi,-a) dans le repère Rxyz
+   Dessin de B: non dessiné
+C point de coordonnées (0,-phi,a) dans le repère Rxyz
+   Dessin de C: non dessiné
+D point de coordonnées (0,-phi,-a) dans le repère Rxyz
+   Dessin de D: non dessiné
+E point de coordonnées (a,0,phi) dans le repère Rxyz
+   Dessin de E: non dessiné
+F point de coordonnées (a,0,-phi) dans le repère Rxyz
+   Dessin de F: non dessiné
+G point de coordonnées (-a,0,phi) dans le repère Rxyz
+   Dessin de G: non dessiné
+H point de coordonnées (-a,0,-phi) dans le repère Rxyz
+   Dessin de H: non dessiné
+I point de coordonnées (phi,a,0) dans le repère Rxyz
+   Dessin de I: non dessiné
+J point de coordonnées (phi,-a,0) dans le repère Rxyz
+   Dessin de J: non dessiné
+K point de coordonnées (-phi,a,0) dans le repère Rxyz
+   Dessin de K: non dessiné
+L point de coordonnées (-phi,-a,0) dans le repère Rxyz
+   Dessin de L: non dessiné
+P polyèdre convexe de sommets ABCDEFGHIJKL
+   Dessin de P: opaque, non dessiné
+e1 image de E par l'homothétie de centre A et de rapport 1/3
+   Dessin de e1: rouge, marque fine, nom non dessiné
+g1 image de G par l'homothétie de centre A et de rapport 1/3
+   Dessin de g1: marque fine, nom non dessiné
+i1 image de I par l'homothétie de centre A et de rapport 1/3
+   Dessin de i1: marque fine, nom non dessiné
+a1 image de A par l'homothétie de centre B et de rapport 1/3
+   Dessin de a1: marque fine, nom non dessiné
+f1 image de F par l'homothétie de centre B et de rapport 1/3
+   Dessin de f1: marque fine, nom non dessiné
+i2 image de I par l'homothétie de centre B et de rapport 1/3
+   Dessin de i2: rouge, marque fine, nom non dessiné
+e2 image de E par l'homothétie de centre C et de rapport 1/3
+   Dessin de e2: marque fine, nom non dessiné
+d1 image de D par l'homothétie de centre C et de rapport 1/3
+   Dessin de d1: marque fine, nom non dessiné
+j1 image de J par l'homothétie de centre C et de rapport 1/3
+   Dessin de j1: marque fine, nom non dessiné
+h1 image de H par l'homothétie de centre D et de rapport 1/3
+   Dessin de h1: marque fine, nom non dessiné
+l1 image de L par l'homothétie de centre D et de rapport 1/3
+   Dessin de l1: marque fine, nom non dessiné
+c1 image de C par l'homothétie de centre D et de rapport 1/3
+   Dessin de c1: marque fine, nom non dessiné
+c2 image de C par l'homothétie de centre E et de rapport 1/3
+   Dessin de c2: marque fine, nom non dessiné
+j2 image de J par l'homothétie de centre E et de rapport 1/3
+   Dessin de j2: marque fine, nom non dessiné
+a2 image de A par l'homothétie de centre E et de rapport 1/3
+   Dessin de a2: marque fine, nom non dessiné
+d2 image de D par l'homothétie de centre F et de rapport 1/3
+   Dessin de d2: marque fine, nom non dessiné
+h2 image de H par l'homothétie de centre F et de rapport 1/3
+   Dessin de h2: marque fine, nom non dessiné
+b1 image de B par l'homothétie de centre F et de rapport 1/3
+   Dessin de b1: marque fine, nom non dessiné
+a3 image de A par l'homothétie de centre G et de rapport 1/3
+   Dessin de a3: marque fine, nom non dessiné
+k1 image de K par l'homothétie de centre G et de rapport 1/3
+   Dessin de k1: rouge, marque fine, nom non dessiné
+l2 image de L par l'homothétie de centre G et de rapport 1/3
+   Dessin de l2: marque fine, nom non dessiné
+l3 image de L par l'homothétie de centre H et de rapport 1/3
+   Dessin de l3: marque fine, nom non dessiné
+k2 image de K par l'homothétie de centre H et de rapport 1/3
+   Dessin de k2: marque fine, nom non dessiné
+b3 image de B par l'homothétie de centre H et de rapport 1/3
+   Dessin de b3: marque fine, nom non dessiné
+e3 image de E par l'homothétie de centre I et de rapport 1/3
+   Dessin de e3: marque fine, nom non dessiné
+j3 image de J par l'homothétie de centre I et de rapport 1/3
+   Dessin de j3: marque fine, nom non dessiné
+f2 image de F par l'homothétie de centre I et de rapport 1/3
+   Dessin de f2: marque fine, nom non dessiné
+i3 image de I par l'homothétie de centre J et de rapport 1/3
+   Dessin de i3: marque fine, nom non dessiné
+c3 image de C par l'homothétie de centre J et de rapport 1/3
+   Dessin de c3: rouge, marque fine, nom non dessiné
+f3 image de F par l'homothétie de centre J et de rapport 1/3
+   Dessin de f3: marque fine, nom non dessiné
+b2 image de B par l'homothétie de centre K et de rapport 1/3
+   Dessin de b2: marque fine, nom non dessiné
+h3 image de H par l'homothétie de centre K et de rapport 1/3
+   Dessin de h3: marque fine, nom non dessiné
+g3 image de G par l'homothétie de centre K et de rapport 1/3
+   Dessin de g3: marque fine, nom non dessiné
+k3 image de K par l'homothétie de centre L et de rapport 1/3
+   Dessin de k3: marque fine, nom non dessiné
+d3 image de D par l'homothétie de centre L et de rapport 1/3
+   Dessin de d3: marque fine, nom non dessiné
+g2 image de G par l'homothétie de centre L et de rapport 1/3
+   Dessin de g2: marque fine, nom non dessiné
+p1 intersection du polyèdre P et du demi-espace (e1g1i1,D)
+   Dessin de p1: non dessiné
+p2 intersection du polyèdre p1 et du demi-espace (a1i2f1,C)
+   Dessin de p2: non dessiné
+p3 intersection du polyèdre p2 et du demi-espace (d1j1e2,B)
+   Dessin de p3: non dessiné
+p4 intersection du polyèdre p3 et du demi-espace (h1l1c1,B)
+   Dessin de p4: non dessiné
+p5 intersection du polyèdre p4 et du demi-espace (c2j2a2,H)
+   Dessin de p5: non dessiné
+p6 intersection du polyèdre p5 et du demi-espace (d2h2b1,B)
+   Dessin de p6: non dessiné
+p7 intersection du polyèdre p6 et du demi-espace (a3k1l2,A)
+   Dessin de p7: non dessiné
+p8 intersection du polyèdre p7 et du demi-espace (l3k2b3,L)
+   Dessin de p8: non dessiné
+p9 intersection du polyèdre p8 et du demi-espace (e3j3f2,L)
+   Dessin de p9: non dessiné
+p10 intersection du polyèdre p9 et du demi-espace (i3c3f3,L)
+   Dessin de p10: non dessiné
+p11 intersection du polyèdre p10 et du demi-espace (b2h3g3,A)
+   Dessin de p11: non dessiné
+p12 intersection du polyèdre p11 et du demi-espace (k3g2d3,A)
+   Dessin de p12: rouge, opaque
+P1 polyèdre convexe de sommets AEGIBK
+   Dessin de P1: opaque, non dessiné
+P2 polyèdre convexe de sommets BAIFHK
+   Dessin de P2: opaque, non dessiné
+P3 polyèdre convexe de sommets CDJEGL
+   Dessin de P3: opaque, non dessiné
+P4 polyèdre convexe de sommets DHLCJF
+   Dessin de P4: opaque, non dessiné
+P5 polyèdre convexe de sommets ECJIAG
+   Dessin de P5: opaque, non dessiné
+P6 polyèdre convexe de sommets FDHBIJ
+   Dessin de P6: opaque, non dessiné
+P7 polyèdre convexe de sommets GCEAKL
+   Dessin de P7: opaque, non dessiné
+P8 polyèdre convexe de sommets HDLKBF
+   Dessin de P8: opaque, non dessiné
+P9 polyèdre convexe de sommets IAEJFB
+   Dessin de P9: opaque, non dessiné
+P10 polyèdre convexe de sommets JIECDF
+   Dessin de P10: opaque, non dessiné
+P11 polyèdre convexe de sommets KABHLG
+   Dessin de P11: opaque, non dessiné
+P12 polyèdre convexe de sommets LKHDCG
+   Dessin de P12: opaque, non dessiné
+p'1 section du polyèdre P1 par le plan e1g1i1
+   Dessin de p'1: rouge, hachures diagonales
+p'2 section du polyèdre P2 par le plan a1i2f1
+   Dessin de p'2: rouge, hachures diagonales
+p'3 section du polyèdre P3 par le plan d1j1e2
+   Dessin de p'3: rouge, hachures diagonales
+p'4 section du polyèdre P4 par le plan h1l1c1
+   Dessin de p'4: rouge, hachures diagonales
+p'5 section du polyèdre P5 par le plan c2a2j2
+   Dessin de p'5: rouge, hachures diagonales
+p'6 section du polyèdre P6 par le plan d2h2b1
+   Dessin de p'6: rouge, hachures diagonales
+p'7 section du polyèdre P7 par le plan a3k1l2
+   Dessin de p'7: rouge, hachures diagonales
+p'8 section du polyèdre P8 par le plan l3k2b3
+   Dessin de p'8: rouge, hachures diagonales
+p'9 section du polyèdre P9 par le plan e3j3f2
+   Dessin de p'9: rouge, hachures diagonales
+p'10 section du polyèdre P10 par le plan i3c3f3
+   Dessin de p'10: rouge, hachures diagonales
+p'11 section du polyèdre P11 par le plan b2h3g3
+   Dessin de p'11: rouge, hachures diagonales
+p'12 section du polyèdre P12 par le plan k3d3g2
+   Dessin de p'12: rouge, hachures diagonales
+
+Commentaire
+Le ballon de football : on a coupé un icosaèdre 
+au tiers de chaque arête à partir des sommets.

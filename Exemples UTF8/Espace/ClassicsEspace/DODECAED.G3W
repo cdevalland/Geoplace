@@ -1,0 +1,60 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08227024748
+Rotations de Rxyz: verticale: -13.867131102 horizontale: -72.539862241 frontale: -20.528551451
+
+a = 3
+phi = a*(1+rac(5))/2
+psi = a*2/(1+rac(5))
+A point de coordonnées (0,phi,psi) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (0,phi,-psi) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (0,-phi,psi) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (0,-phi,-psi) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+E point de coordonnées (psi,0,phi) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+F point de coordonnées (psi,0,-phi) dans le repère Rxyz
+   Dessin de F: marque non dessinée
+G point de coordonnées (-psi,0,phi) dans le repère Rxyz
+   Dessin de G: marque non dessinée
+H point de coordonnées (-psi,0,-phi) dans le repère Rxyz
+   Dessin de H: marque non dessinée
+I point de coordonnées (phi,psi,0) dans le repère Rxyz
+   Dessin de I: marque non dessinée
+J point de coordonnées (phi,-psi,0) dans le repère Rxyz
+   Dessin de J: marque non dessinée
+K point de coordonnées (-phi,psi,0) dans le repère Rxyz
+   Dessin de K: marque non dessinée
+L point de coordonnées (-phi,-psi,0) dans le repère Rxyz
+   Dessin de L: marque non dessinée
+M point de coordonnées (a,a,a) dans le repère Rxyz
+   Dessin de M: marque non dessinée
+N point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de N: marque non dessinée
+O point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de O: marque non dessinée
+P point de coordonnées (a,-a,a) dans le repère Rxyz
+   Dessin de P: marque non dessinée
+Q point de coordonnées (-a,a,a) dans le repère Rxyz
+   Dessin de Q: marque non dessinée
+R point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de R: marque non dessinée
+S point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de S: marque non dessinée
+T point de coordonnées (-a,-a,a) dans le repère Rxyz
+   Dessin de T: marque non dessinée
+p polyèdre convexe de sommets ABCDEFGHIJKLMNOPQRST
+   Dessin de p: opaque
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+DODÉCAÈDRE régulier :  ses12 faces sont des pentagones réguliers.
+Il est inscrit dans la sphère de centre o et de rayon r =  \arac(3)\.
+Le dodécaèdre est l'un des cinq solides de Platon.
+

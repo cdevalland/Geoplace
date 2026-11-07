@@ -1,0 +1,29 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.09523809524
+Rotations de Rxyz: verticale: -7.3535202783 horizontale: 4.5487545391 frontale: -4.0210850775
+
+A point libre dans l'espace
+   Objet libre A, paramètres: 0.85742402269, -0.25604597626, 3.5123521348
+B point libre dans l'espace
+   Objet libre B, paramètres: -0.82870363296, -0.33929766822, -2.5553219813
+a réel libre de [0,10]
+   Objet libre a, paramètre: 1.8922528182
+b réel libre de [0,10]
+   Objet libre b, paramètre: 4.1242699288
+Trc tronc de cône de bases (A, a) et (B, b) (unité de longueur Uxyz)
+   Dessin de Trc: opaque
+
+Hauteur de la zone des affichages: 25
+Af0 affichage du scalaire a (2 décimales)
+   Position de l'affichage Af0: (1,1)
+Af1 affichage du scalaire b (2 décimales)
+   Position de l'affichage Af1: (336,1)
+
+Objet libre actif au clavier: b
+Parties cachées en pointillé
+
+Commentaire
+A et B sont libres, \a\ et \b\ sont les rayons des bases
+et varient entre 0 et 10.

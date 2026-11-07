@@ -1,0 +1,112 @@
+[Compiler]
+A=1
+B=0
+C=0
+D=1
+E=0
+F=0
+G=1
+H=0
+I=1
+J=1
+K=0
+L=1
+M=0
+N=1
+O=1
+P=1
+Q=1
+R=1
+S=0
+T=0
+U=0
+V=1
+W=0
+X=1
+Y=2
+Z=1
+ShowHints=0
+ShowWarnings=0
+UnitAliases=
+[Linker]
+MapFile=0
+OutputObjs=0
+ConsoleApp=1
+DebugInfo=0
+RemoteSymbols=0
+MinStackSize=16384
+MaxStackSize=1048576
+ImageBase=4194304
+ExeDescription=
+[Directories]
+OutputDir=C:\Documents and Settings\seres\Mes documents\Philippe\D4\GG2004
+UnitOutputDir=C:\Documents and Settings\seres\Mes documents\Philippe\D4\GE2004\dcu
+PackageDLLOutputDir=
+PackageDCPOutputDir=
+SearchPath=
+Packages=VCL40;VCLX40;VCLDB40;VCLDBX40;VCLSMP40;QRPT40;TEEUI40;TEEDB40;TEE40;ibevnt40;nmfast40;SE
+Conditionals=
+DebugSourceDirs=
+UsePackages=0
+[Parameters]
+RunParams=
+HostApplication=C:\Windows\system\GEOPLACE.exe
+[Version Info]
+IncludeVerInfo=1
+AutoIncBuild=0
+MajorVer=1
+MinorVer=4
+Release=0
+Build=0
+Debug=0
+PreRelease=0
+Special=0
+Private=0
+DLL=0
+Locale=1036
+CodePage=1252
+[Version Info Keys]
+CompanyName=Association pour l'Innovation Didactique
+FileDescription=Dll des figures-Geospace
+FileVersion=1.4.0.0
+InternalName=
+LegalCopyright=
+LegalTrademarks=
+OriginalFilename=
+ProductName=
+ProductVersion=0.0.0.0
+Comments=Dll des figures-Géospace. A placer dans C:\Windows\System
+[Excluded Packages]
+$(DELPHI)\Bin\dcldb40.bpl=Composants base de données Borland
+$(DELPHI)\Bin\dcltee40.bpl=Composants TeeChart Borland
+[HistoryLists\hlUnitAliases]
+Count=1
+Item0=WinTypes=Windows;WinProcs=Windows;DbiTypes=BDE;DbiProcs=BDE;DbiErrs=BDE;
+[HistoryLists\hlSearchPath]
+Count=3
+Item0=E:\Borland\espace
+Item1=E:\Borland\espace;
+Item2=E:\Borland\espace;E:\Borland\commun
+[HistoryLists\hlUnitOutputDirectory]
+Count=7
+Item0=C:\Documents and Settings\seres\Mes documents\Philippe\D4\GE2004\dcu
+Item1=M:\Phil\D4\GE2004\dcu
+Item2=M:\Phil\D4\GE\dcu
+Item3=E:\Borland\dcu
+Item4=E:\Borland\espace\dcu
+Item5=D:\Borland\espace\dcu
+Item6=D:\Borland\dcu
+[HistoryLists\hlOutputDirectorry]
+Count=5
+Item0=C:\Documents and Settings\seres\Mes documents\Philippe\D4\GG2004
+Item1=M:\Phil\D4\GG2004
+Item2=M:\Phil\D4\GG
+Item3=M:\Phil\D4\GE
+Item4=C:\windows\system
+[HistoryLists\hlHostApplication]
+Count=5
+Item0=C:\Windows\system\GEOPLACE.exe
+Item1=C:\Windows\system\GEprojtest.exe
+Item2=E:\Borland\espace\sources\Projtest.exe
+Item3=D:\Borland\espace\sources\Projtest.exe
+Item4=D:\GEDelfi\Projtest.exe

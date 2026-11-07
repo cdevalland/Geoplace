@@ -1,0 +1,92 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.0505067953
+Rotations de Rxyz: verticale: -58.82975923107 horizontale: 22.69135471256 frontale: 15.06419223025
+Paramètres de position de Rxyz: 0.2715, 0.6434
+
+t réel libre de [0.0001,2pi]
+   Objet libre t, paramètre: 0.0001
+P1 plan d'équation X=2 dans le repère Rxyz
+K1 point de coordonnées (2,0,0) dans le repère Rxyz
+   Dessin de K1: marque non dessinée
+K0 point de coordonnées (2,0,3) dans le repère Rxyz
+   Dessin de K0: marque non dessinée
+A3 point libre sur le segment [K0K1]
+   Objet libre A3, paramètre: 0.24344093755
+   Dessin de A3: bleu, marque épaisse, nom non dessiné
+r = A3K1 (unité de longueur Uxyz)
+O point de coordonnées (0,rt,r) dans le repère Rxyz
+   Dessin de O: marque non dessinée
+vec(I) (0,sin(t),cos(t)) (repère Rxyz)
+R repère (O,vec(I),vec(i)§vec(I),vec(i)) (unité de longueur Uxyz)
+A'3 image de A3 par la translation de vecteur -4vec(i)
+   Dessin de A'3: marque non dessinée
+A point de coordonnées (0,0,2) dans le repère R
+   Dessin de A: gris, marque non dessinée
+B point de coordonnées (0,0,-2) dans le repère R
+   Dessin de B: marque non dessinée
+C cylindre de rayon r-0.003 et d'axe le segment [AB] (unité de longueur Uxyz)
+   Dessin de C: gris, opaque
+z0 = -0.01
+F1 point de coordonnées (3,-1,z0) dans le repère Rxyz
+   Dessin de F1: marque non dessinée
+F2 point de coordonnées (3,19,z0) dans le repère Rxyz
+   Dessin de F2: marque non dessinée
+F3 point de coordonnées (-3,19,z0) dans le repère Rxyz
+   Dessin de F3: marque non dessinée
+F4 point de coordonnées (-3,-1,z0) dans le repère Rxyz
+   Dessin de F4: marque non dessinée
+P polygone convexe de sommets F1F2F3F4
+   Dessin de P: gris, opaque
+U point de coordonnées (-r,0,2) dans le repère R
+   Dessin de U: bleu, marque non dessinée
+V point de coordonnées (-r,0,-2) dans le repère R
+   Dessin de V: marque non dessinée
+Segment [AU]
+   Dessin de [AU]: gris
+Segment [UV]
+   Dessin de [UV]: rouge
+Segment [BV]
+   Dessin de [BV]: gris
+K2 point de coordonnées (2,2pir,0) dans le repère Rxyz
+   Dessin de K2: marque non dessinée
+K3 point de coordonnées (-2,2pir,0) dans le repère Rxyz
+   Dessin de K3: marque non dessinée
+K4 point de coordonnées (-2,0,0) dans le repère Rxyz
+   Dessin de K4: rouge, marque non dessinée
+Q1 polygone convexe de sommets K1K2K3K4
+   Dessin de Q1: gris, non dessiné
+T point de coordonnées (2,rt,0) dans le repère Rxyz
+   Dessin de T: marque non dessinée
+T' point de coordonnées (-2,rt,0) dans le repère Rxyz
+   Dessin de T': marque non dessinée
+Segment [TT']
+   Dessin de [TT']: rose, non dessiné
+L1 arc de cercle d'axe (AB), d'origine U et d'extrémité T
+   Dessin de L1: rouge
+L2 arc de cercle d'axe (AB), d'origine V et d'extrémité T'
+   Dessin de L2: rouge
+P2 polygone convexe de sommets K1K4T'T
+   Dessin de P2: rouge, non dessiné
+Segment [TK1]
+   Dessin de [TK1]: rouge
+Segment [K1K4]
+   Dessin de [K1K4]: rouge
+Segment [K4T']
+   Dessin de [K4T']: rouge
+
+Cm0 (touche ESPACE) dessin en bloc de C, [AU], [BV]
+
+Objet libre actif au clavier: t
+Noms des points non affichés
+
+Commentaire
+ Développement du cylindre
+La variable \t\, pilotée par les flèches du clavier est l'angle dont le
+cylindre a tourné en roulant.
+
+Le rayon du cylindre peut être changé en agissant sur le point \A_3\ figuré en bleu.
+
+Commande
+ Touche \ESPACE\ pour cacher ou montrer le cylindre.

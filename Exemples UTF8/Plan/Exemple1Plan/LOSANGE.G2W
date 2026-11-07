@@ -1,0 +1,114 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5.1335, Xmax: 4.8665, Ymax: 5.2295
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+a11 point de coordonnées (-7.5,5) dans le repère Roxy
+   Objet dessinable a11, particularités: non dessiné
+a12 point de coordonnées (2.6,-4.2) dans le repère Roxy
+   Objet dessinable a12, particularités: non dessiné
+b12 point de coordonnées (11,5) dans le repère Roxy
+   Objet dessinable b12, particularités: non dessiné
+h homothétie de centre b12 et de rapport 0.45
+a21 image de a11 par la transformation h
+   Objet dessinable a21, particularités: non dessiné
+a22 image de a12 par la transformation h
+   Objet dessinable a22, particularités: non dessiné
+c1 cadre de diagonale [a11a12]
+c2 cadre de diagonale [a21a22]
+A point libre dans le cadre c1
+   Objet libre A, paramètres: 0.24, 0.36
+   Objet dessinable A, particularités: bleu, marque épaisse
+B point libre dans le cadre c1
+   Objet libre B, paramètres: 0.37, 0.32
+   Objet dessinable B, particularités: bleu, marque épaisse
+C point libre dans le cadre c1
+   Objet libre C, paramètres: 0.17, 0.51
+   Objet dessinable C, particularités: bleu, marque épaisse
+D point libre dans le cadre c1
+   Objet libre D, paramètres: 0.35, 0.66
+   Objet dessinable D, particularités: bleu, marque épaisse
+Segment [AB]
+   Objet dessinable [AB], particularités: bleu
+Segment [CD]
+   Objet dessinable [CD], particularités: bleu
+M point libre dans le cadre c1
+   Objet libre M, paramètres: 0.61, 0.67
+   Objet dessinable M, particularités: bleu, marque épaisse
+A' image de A par la transformation h
+   Objet dessinable A', particularités: rouge
+B' image de B par la transformation h
+   Objet dessinable B', particularités: rouge
+C' image de C par la transformation h
+   Objet dessinable C', particularités: rouge
+D' image de D par la transformation h
+   Objet dessinable D', particularités: rouge
+M' image de M par la transformation h
+   Objet dessinable M', particularités: rouge, marque épaisse
+Segment [C'D']
+   Objet dessinable [C'D'], particularités: rouge, trait épais
+Segment [A'B']
+   Objet dessinable [A'B'], particularités: rouge, trait épais
+I' point d'intersection des droites (A'B') et (C'D')
+   Objet dessinable I', particularités: marque fine
+d20 bissectrice de l'angle A'I'C'
+   Objet dessinable d20, particularités: non dessiné
+d21 droite parallèle à (A'B') passant par M'
+   Objet dessinable d21, particularités: non dessiné
+K' point d'intersection des droites d20 et d21
+   Objet dessinable K', particularités: marque fine
+J' point d'intersection des droites d21 et (C'D')
+   Objet dessinable J', particularités: marque fine
+L' image de J' par la symétrie d'axe d20
+   Objet dessinable L', particularités: marque fine
+F polygone I'J'K'L'
+
+Cm0 (touche I) position mémorisée de Roxy, A, B, C, D, M
+   Paramètres pour Cm0: 20 2.67 4.59 0.24 0.36 0.37 0.32 0.17 0.51 0.35 0.66 0.61 0.67
+
+Dessins limités au cadre c2: A', B', C', D', M', I', K', J', L', F
+
+Objets protégés: A, B, C, D, M, Cm0
+
+Objets protégés à rappel limité: A', B', C', D', M', I', K', J', L'
+
+Objets d'accès interdit: a11, a12, b12, h, a21, a22, c1, c2, d20, d21
+
+Options interdites: 2-1-1-2,2-1-1-8,2-1-1-9,2-1-2,2-1-8,2-1-9-1,2-1-9-4
+Options interdites: 2-1-9-6,2-1-9-7,2-1-9-8,2-1-9-9,2-1-9-10,2-1-9-11,2-1-9-12
+Options interdites: 2-2-1-6,2-2-1-7,2-2-1-8,2-2-1-9,2-2-4-5,2-2-4-7,2-2-5
+Options interdites: 2-2-6,2-2-7-2,2-2-8,2-3,2-4-1,2-4-2,2-4-3,2-4-4,2-4-5-2
+Options interdites: 2-4-5-3,2-4-5-4,2-4-5-5,2-4-5-6,2-4-5-7,2-4-5-8,2-4-5-9
+Options interdites: 2-4-5-10,2-4-5-11,2-4-5-12,2-4-5-13,2-4-6,2-4-7,2-4-8
+Options interdites: 2-4-9,2-4-10,2-5,2-6,2-7,2-8,2-9,2-10-2,2-10-3,2-10-4
+Options interdites: 2-11,3-3,3-4,3-5,3-6,3-7,3-8,3-9,3-10,4-1,4-2,4-3,4-8
+Options interdites: 4-10,4-11,5-2,5-3,5-9,5-10,5-11,5-12
+
+Commentaire
+Exercice : (niveau collège)
+========
+Retrouver, si c'est possible, un losange dont il ne reste que
+les segments [AB] et [CD] et un point M.
+ 
+Description de la figure :
+========================
+- La figure proposée comporte deux cadres homothétiques contenant l'un un
+fond de figure et l'autre une construction possible.
+- Les points A, B, C, D et M sont libres dans le premier cadre. 
+- Les points A', B', C' et D' et M' homothétiques des précédents 
+sont protégés. 
+- La construction du losange I'J'K'L' est cachée (interdite d'accès)
+mais ses sommets, qui sont protégés et à rappel limité, sont 
+utilisables comme antécédents d'autres objets.
+- Les menus ont été modifiés pour des élèves de collège. 
+Le menu Editer n'est présent que pour permettre la lecture du
+texte de la figure.
+ 
+Actions prévues :
+================
+- En appuyant sur la touche I, on revient à la position initiale 
+(mémorisée au moment de la création de la commande) des 
+points et des cadres. 
+- Les points A, B, C, D et M sont déplaçables à la souris.
+ 

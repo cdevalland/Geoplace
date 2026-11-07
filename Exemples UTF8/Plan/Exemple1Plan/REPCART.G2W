@@ -1,0 +1,36 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -6.25, Xmax: 6.25, Ymax: 6.2624069479
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+f fonction: x|->x^2sin(x)/5
+Cf graphe de f sur [-10,10] (300 points, repère Roxy)
+   Objet dessinable Cf, particularités: points liés
+x réel libre
+   Objet libre x, paramètre: -2.08139163
+y = f(x)
+M point de coordonnées (x,y) dans le repère Roxy
+
+Hauteur de la zone des affichages: 26
+Af0 affichage du scalaire x (2 décimales)
+   Position de l'affichage Af0: (35,6)
+Af1 affichage du scalaire y (2 décimales)
+   Position de l'affichage Af1: (150,4)
+
+Objet libre actif au clavier: x
+
+Commentaire
+Point mobile sur une courbe
+---------------------------
+ Cet exemple est destiné à montrer comment on peut déplacer
+un point sur une courbe représentant une fonction et faire
+afficher les valeurs de x et f(x).
+ 
+Actions prévues
+---------------
+Modifier la valeur de x à l'aide des touches du clavier.
+ 
+Modifications possibles
+-----------------------
+Changer la fonction.

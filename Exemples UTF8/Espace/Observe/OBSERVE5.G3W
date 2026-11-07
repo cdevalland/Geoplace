@@ -1,0 +1,45 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 126.83057992 horizontale: 44.906252381 frontale: 156.60083697
+Paramètres de position de Rxyz: 0.4027, 0.5058
+
+A point de coordonnées (-1,1,-1) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (1,1,-1) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-1,-1,-1) dans le repère Rxyz
+   Dessin de C: nom à gauche, marque non dessinée
+D point de coordonnées (-1,1,1) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+M milieu du segment [DC]
+   Dessin de M: rouge, nom au-dessus, nom à gauche, marque épaisse
+N point sur demi-droite [CA), distance à l'origine 0.5 (unité de longueur Uxyz)
+   Dessin de N: rouge, nom au-dessous, nom à droite, marque épaisse
+Q milieu du segment [BD]
+   Dessin de Q: rouge, marque épaisse
+P point sur demi-droite [BA), distance à l'origine 0.5 (unité de longueur Uxyz)
+   Dessin de P: rouge, nom à droite, marque épaisse
+Tr polyèdre convexe de sommets ABDC
+   Dessin de Tr: opaque
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 30 mm
+
+Objets protégés à rappel limité: A, B, C, D, M, N, Q, P, Tr
+Parties cachées en pointillé
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5
+
+Commentaire
+     Enoncé du problème
+     ------------------
+• ABCD est un tétraèdre tel que AB = AC = AD = 2,
+ABC, ABD et ACD sont rectangles en A. 
+
+Les points M et Q sont les milieux respectifs
+de [CD] et [BD]. N est sur [AC] tel que CN = 0.5
+et P est sur [BA] tel que BP = 0.5.
+
+• On s'intéresse à la nature de la figure formée par 
+les points M, N, P et Q.

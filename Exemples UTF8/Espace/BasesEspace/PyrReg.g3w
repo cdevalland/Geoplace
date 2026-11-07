@@ -1,0 +1,19 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -33.464189319 horizontale: 17.062969913 frontale: 6.0851458931
+
+a = 3
+A point de coordonnées (a,-a,-arac(2)/5) dans le repère Rxyz
+B point de coordonnées (a,a,-arac(2)/5) dans le repère Rxyz
+C point de coordonnées (-a,a,-arac(2)/5) dans le repère Rxyz
+D point de coordonnées (-a,-a,-arac(2)/5) dans le repère Rxyz
+S point de coordonnées (0,0,4arac(2)/5) dans le repère Rxyz
+pyr polyèdre convexe de sommets SABCD
+   Dessin de pyr: opaque
+Parties cachées en pointillé
+
+Commentaire
+Pyramide régulière à base carrée, de centre o et dont toutes
+ les arêtes ont pour longueur \2a\. 

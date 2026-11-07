@@ -1,0 +1,245 @@
+Figure Géoplan
+Numéro de version: 2
+Début de [Boite à moustache]
+mi réel donné
+q1 réel donné
+me réel donné
+q3 réel donné
+ma réel donné
+h réel donné
+R repère donné
+A point de coordonnées (q1,h*0.1) dans le repère R
+B point de coordonnées (q3,h*0.1) dans le repère R
+C point de coordonnées (q1,h*1.1) dans le repère R
+D point de coordonnées (q3,h*1.1) dans le repère R
+E point de coordonnées (me,h*1.1) dans le repère R
+F point de coordonnées (me,h*0.1) dans le repère R
+G point de coordonnées (mi,h*0.6) dans le repère R
+H point de coordonnées (mi,h*0.5) dans le repère R
+I point de coordonnées (mi,h*0.7) dans le repère R
+J point de coordonnées (ma,h*0.6) dans le repère R
+K point de coordonnées (ma,h*0.7) dans le repère R
+L point de coordonnées (ma,h*0.5) dans le repère R
+M point d'intersection des droites (GJ) et (AC)
+N point d'intersection des droites (GJ) et (BD)
+p polygone HIGMABNJLKJNDEFECMG
+Description de l'interface
+p boite à moustache mi, q1, me, q3, ma, h dans R
+Minimum :
+1er quartille :
+Médiane :
+3ème quartille :
+Maximum :
+Hauteur :
+Dans le repère :
+Nom de la boite (Polygone)
+Le repère par défaut est Roxy.
+Les extrémités de la boite sont le minimum et le maxiumum
+Fin de [Boite à moustache]
+Début de [Angle droit conditionnel]
+B point donné
+A point donné
+C point donné
+m mesure de l'angle géométrique BAC en degré
+B' image de A par la translation de vecteur min(0.4,min(AB,AC)/3)*(vec(A,B)/AB)/µ(abs(m-90)<0.000001) (unité de longueur Uoxy)
+C' image de A par la translation de vecteur min(0.4,min(AB,AC)/3)*(vec(A,C)/AC)/µ(abs(m-90)<0.000001) (unité de longueur Uoxy)
+A' image de A par la symétrie d'axe (B'C')
+M polygone AB'A'C'
+Description de l'interface
+M est la marque conditionnelle de l'angle B et A et C.
+Point d'un côté de l'angle :
+Sommet de l'angle :
+Point de l'autre côté de l'angle :
+Marque (polygone):
+Marque un angle droit, à condition que celui-ci soit droit.
+La taille est automatique.
+Fin de [Angle droit conditionnel]
+Début de [Marque d'angle orienté simple]
+C point donné
+A point donné
+B point donné
+tail réel donné
+f1 sur demi-droite [CA), distance à l'origine tail (unité Uoxy)
+f2 sur demi-droite [CB), distance à l'origine tail (unité Uoxy)
+m2 arc d'origine f1 et d'extrémité f2 sur un cercle de centre C
+Description de l'interface
+m2 marque simple de rayon tail sur l'angle ([CA),[CB))
+Sommet de l'angle:
+Point de la première demi-droite:
+Point de la deuxième demi-droite:
+rayon de la marque:
+Nom de la marque :
+La marque sera tracée dans le sens trigonométrique.
+Le rayon est lié à l'unité de longueur Uoxy.
+Fin de [Marque d'angle orienté simple]
+Début de [Lignage pour grands carreaux]
+c1 point donné
+c2 point donné
+R repère (o,vec(i),0.25vec(j)) (graduations: 1,1)
+Xmi abscisse de c1 (repère R)
+Xma abscisse de c2 (repère R)
+Ymi ordonnée de c1 (repère R)
+Yma ordonnée de c2 (repère R)
+Xma2 = max(Xmi,Xma)
+Xmi2 = min(Xmi,Xma)
+Yma2 = max(Ymi,Yma)
+Ymi2 = min(Ymi,Yma)
+larg = Xma2-Xmi2
+haut = Yma2-Ymi2
+pair fonction: x|->µ(abs(int(x/2+0.0001)-x/2)<0.1)
+hi = 1-pair(haut)
+Nb1 = 2*haut+hi+1
+NbSg = Nb1+2*larg+1
+n entier libre de [0,NbSg]
+n2 = n-Nb1
+k1 = µ(n<Nb1+0.0001)
+k2 = 1-k1
+xG = pair(int(n/2+0.51))-hi*µ(n>Nb1-0.1)
+xD = 1-xG
+xM = k1(Xmi2*xG+Xma2*xD)+k2(Xma2-int(n2/2+0.001))
+yH = pair(int(n2/2+0.51))
+yB = 1-yH
+yM = k1(Ymi2+int(n/2+0.001)-hi*µ(n>Nb1-0.1))+k2(Ymi2*yB+Yma2*yH)
+M point de coordonnées (xM,yM) dans le repère R
+C lieu du point M, pilote n (NbSg+1 points)
+Description de l'interface
+C lignage pour grands carreaux de diagonale [c1c2]
+coin 1 (point):
+coint 2 (point):
+Résultat (courbe):
+Le quadrillage est défini comme une courbe, lieu d'un point
+piloté par une variable entière. Utiliser pour les coins des
+ points à coordonnées entières dans Roxy.
+Lier les points de la pseudo-courbe pour voir le quadrillage.
+Fin de [Lignage pour grands carreaux]
+Début de [Quadrillage]
+c1 point donné
+c2 point donné
+R repère (o,vec(i),vec(j)) (graduations: 1,1)
+Xmi abscisse de c1 (repère R)
+Xma abscisse de c2 (repère R)
+Ymi ordonnée de c1 (repère R)
+Yma ordonnée de c2 (repère R)
+Xma2 = max(Xmi,Xma)
+Xmi2 = min(Xmi,Xma)
+Yma2 = max(Ymi,Yma)
+Ymi2 = min(Ymi,Yma)
+larg = Xma2-Xmi2
+haut = Yma2-Ymi2
+pair fonction: x|->µ(abs(int(x/2+0.0001)-x/2)<0.1)
+hi = 1-pair(haut)
+Nb1 = 2*haut+hi+1
+NbSg = Nb1+2*larg+1
+n entier libre de [0,NbSg]
+n2 = n-Nb1
+k1 = µ(n<Nb1+0.0001)
+k2 = 1-k1
+xG = pair(int(n/2+0.51))-hi*µ(n>Nb1-0.1)
+xD = 1-xG
+xM = k1(Xmi2*xG+Xma2*xD)+k2(Xma2-int(n2/2+0.001))
+yH = pair(int(n2/2+0.51))
+yB = 1-yH
+yM = k1(Ymi2+int(n/2+0.001)-hi*µ(n>Nb1-0.1))+k2(Ymi2*yB+Yma2*yH)
+M point de coordonnées (xM,yM) dans le repère R
+C lieu du point M, pilote n (NbSg+1 points)
+Description de l'interface
+C quadrillage de diagonale [c1c2]
+coin 1 (point):
+coint 2 (point):
+Résultat (courbe):
+Le quadrillage est défini comme une courbe, lieu d'un point
+piloté par une variable entière. Utiliser pour les coins des
+ points à coordonnées entières dans Roxy.
+Lier les points de la pseudo-courbe pour voir le quadrillage.
+Fin de [Quadrillage]
+Début de [Côte : |<----->|]
+A point donné
+B point donné
+h réel donné
+C image de B dans la similitude (centre A angle 90 (degré) rapport h/AB (unité de longueur Uoxy))
+D image de C par l'homothétie de centre A et de rapport 5/4
+d médiatrice du segment [AB]
+E image de C par la symétrie d'axe d
+F image de D par la symétrie d'axe d
+G image de E dans la similitude (centre C angle 30 (degré) rapport min(1/(3AB),1/3) (unité de longueur Uoxy))
+H image de G par la symétrie d'axe (CE)
+I image de G par la symétrie d'axe d
+J image de H par la symétrie d'axe d
+c polygone ADCGCHCEIEJEFBEC
+Description de l'interface
+c représente la côte du segment A,B à une distance de h
+1ère extémité du segment
+2ème extrémité du segment
+Distance de la côte
+Nom de la côte
+Trace la côté du segment de la manière suivante |<----->|
+La distance est l'écart entre le segment et la double flèche.
+Inversez l'ordre des points pour definir la côte dessus ou dessous.
+Fin de [Côte : |<----->|]
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+A point libre
+   Objet libre A, paramètres: 1.07902735562, 1.93009118541
+B point libre
+  Objet libre B, paramètres: -2.294, -1.092
+P300 cercle de centre B et de rayon 5 (unité Uoxy)
+   Objet dessinable P300, particularités: non dessiné
+C point libre sur le cercle P300
+   Objet libre C, paramètre: 1.103
+P301 cercle de centre B et de rayon 8 (unité Uoxy)
+   Objet dessinable P301, particularités: non dessiné
+P302 cercle de centre C et de rayon 6 (unité Uoxy)
+   Objet dessinable P302, particularités: non dessiné
+D point d'intersection 1 des cercles P301 et P302
+Segment [BC]
+Segment [CD]
+Segment [DB]
+E point libre
+  Objet libre E, paramètres: -1.067, -1.414
+P303 cercle de centre E et de rayon 2 (unité Uoxy)
+   Objet dessinable P303, particularités: non dessiné
+F point libre sur le cercle P303
+   Objet libre F, paramètre: 0.741
+P304 cercle de centre E et de rayon 6 (unité Uoxy)
+   Objet dessinable P304, particularités: non dessiné
+P305 cercle de centre F et de rayon 5 (unité Uoxy)
+   Objet dessinable P305, particularités: non dessiné
+G point d'intersection 1 des cercles P304 et P305
+Segment [EF]
+Segment [FG]
+Segment [GE]
+P306 milieu du segment [EF]
+A la place de P306, afficher: EF= val(EF,2) cm
+P307 milieu du segment [FG]
+A la place de P307, afficher: FG= val(FG,2) cm
+H point libre
+  Objet libre H, paramètres: 2.546, 0.142
+P308 cercle de centre H et de rayon 6 (unité Uoxy)
+   Objet dessinable P308, particularités: non dessiné
+J point libre sur le cercle P308
+   Objet libre J, paramètre: -2.275
+I image de H dans la similitude (centre J angle 90 (degré) rapport 5/6)
+Segment [HI]
+Segment [IJ]
+Segment [JH]
+P309 milieu du segment [HI]
+A la place de P309, afficher: HI= val(HI,2) cm
+P310 milieu du segment [IJ]
+A la place de P310, afficher: IJ= val(IJ,2) cm
+P311 mesure de l'angle géométrique IHJ en degré
+P312 image de I dans la similitude (centre H angle P311/2 (degré) rapport (0.5/HI)/µ(abs(P311-90)>0.0000001)  (unité de longueur Uoxy))
+  Objet dessinable P312, particularités: marque non dessinée
+A la place de P312, afficher:  val(P311,0) °
+P313 mesure de l'angle géométrique JIH en degré
+P314 image de J dans la similitude (centre I angle P313/2 (degré) rapport (0.5/IJ)/µ(abs(P313-90)>0.0000001)  (unité de longueur Uoxy))
+  Objet dessinable P314, particularités: marque non dessinée
+A la place de P314, afficher:  val(P313,0) °
+P315 est la marque conditionnelle de l'angle I et H et J.
+P316 est la marque conditionnelle de l'angle H et I et J.
+P317 est la marque conditionnelle de l'angle I et J et H.
+
+Commentaire
+
+Fin de la figure

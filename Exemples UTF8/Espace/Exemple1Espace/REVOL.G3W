@@ -1,0 +1,57 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 0 horizontale: 0 frontale: 0
+
+d droite perpendiculaire au plan oxy passant par o
+r réel libre de [0,5]
+   Objet libre r, paramètre: 2.06480747979
+c cercle de centre o et de rayon r dans le plan oxy (unité Uxyz)
+   Dessin de c: non dessiné
+O point libre sur le cercle c
+   Objet libre O, paramètre: 17.36671152798
+P plan défini par le point O et la droite oz
+A point libre dans le plan P
+   Objet libre A, paramètres: 1.17087374564, 0.14340344168
+   Dessin de A: bleu
+Q droite perpendiculaire au plan P passant par O
+   Dessin de Q: non dessiné
+W point libre sur la droite Q
+   Objet libre W, paramètre: 0.74191855779
+   Dessin de W: non dessiné
+rot rotation d'axe (OW) et d'angle 90 (degré)
+B image du point A par la transformation rot
+   Dessin de B: bleu
+C image du point B par la transformation rot
+   Dessin de C: bleu
+D image du point C par la transformation rot
+   Dessin de D: bleu
+K polygone convexe de sommets ABCD
+   Dessin de K: bleu
+
+Cm0 (touche O) sélection de O pour pilotage au clavier
+Cm1 (touche R) sélection de r pour pilotage au clavier
+Cm2 (touche T) garder la trace de K
+
+Objet libre actif au clavier: O
+
+Sélection pour trace: K
+
+Angles en degrés par défaut
+Noms des points non affichés
+
+Commentaire
+Surface de révolution engendrée par un carré tournant
+autour d'une droite contenue dans son plan.
+
+Le centre du carré ABCD est libre sur un cercle d'axe oz
+et de rayon r.
+A est libre dans le plan( O, oz).
+
+Touche T pour entrer en mode trace et piloter O au clavier.
+Sortir du mode trace pour modifier A.
+Modifier le rayon du cercle : touche R et clavier.
+Revenir ensuite au pilotage de O : touche O.
+
+Explorer en changeant les paramètres.

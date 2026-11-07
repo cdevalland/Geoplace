@@ -1,0 +1,51 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.01352816022
+Rotations de Rxyz: verticale: 20.34527005331 horizontale: 14.76688960457 frontale: -2.66398761342
+Paramètres de position de Rxyz: 0.5, 0.586
+Repère Rxyz affiché
+
+a127 = 1000
+T40 point de coordonnées (a127,0,0) dans le repère Rxyz
+T41 point de coordonnées (0,a127,0) dans le repère Rxyz
+T42 point de coordonnées (0,0,a127) dans le repère Rxyz
+T000 polyèdre convexe de sommets oT40T41T42
+   Dessin de T000: non dessiné
+P1 plan d'équation X+Y+3Z=100 dans le repère Rxyz
+T001 intersection du polyèdre T000 et du demi-espace (P1,o)
+   Dessin de T001: hachures diagonales, non dessiné
+P2 plan d'équation 3X+2Y+Z=80 dans le repère Rxyz
+T002 intersection du polyèdre T001 et du demi-espace (P2,o)
+   Dessin de T002: bleu foncé, hachures horizontales, non dessiné
+P3 plan d'équation X+6Y+Z=120 dans le repère Rxyz
+T003 intersection du polyèdre T002 et du demi-espace (P3,o)
+   Dessin de T003: hachures diagonales
+a réel libre de [0,1000]
+   Objet libre a, paramètre: 39.99999999959
+   Pas de pilotage au clavier de a: 0.25 (modifiable)
+P plan d'équation X+Y+Z=a dans le repère Rxyz
+S section du polyèdre T003 par le plan P
+   Dessin de S: bleu
+S000 section du polyèdre T000 par le plan P
+   Dessin de S000: bleu, opaque
+
+Hauteur de la zone des affichages: 23
+Af1 affichage d'une équation du plan P (repère Rxyz) (2 décimales)
+   Position de l'affichage Af1: (9,2)
+
+Objet libre actif au clavier: a
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 100 mm
+
+Commentaire
+ Contraintes:
+
+  \x>=0\	   \y>=0\	   \z>=0\
+  \x+y+3z<=100\	
+  \3x+2y+z<= 80\
+  \x+6y+z<=120\
+
+On veut maximiser  \ x+y+z\.
+Le plan matérialisé en bleu a pour équation \x+y+z=a\.
+la variable \a\ peut être piloté au clavier.

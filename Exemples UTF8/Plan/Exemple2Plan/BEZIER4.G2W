@@ -1,0 +1,56 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+M0 point libre
+   Objet libre M0, paramètres: -3.3250620347, -3.5359801489
+x0 abscisse de M0 (repère Roxy)
+y0 ordonnée de M0 (repère Roxy)
+M1 point libre
+   Objet libre M1, paramètres: -6.1786600496, 1.0794044665
+x1 abscisse de M1 (repère Roxy)
+y1 ordonnée de M1 (repère Roxy)
+Segment [M0M1]
+M2 point libre
+   Objet libre M2, paramètres: 3.2258064516, 3.6848635236
+x2 abscisse de M2 (repère Roxy)
+y2 ordonnée de M2 (repère Roxy)
+Segment [M1M2]
+M3 point libre
+   Objet libre M3, paramètres: 3.0024813896, -3.1389578164
+x3 abscisse de M3 (repère Roxy)
+y3 ordonnée de M3 (repère Roxy)
+Segment [M2M3]
+n = 3
+a1 = cnp(n,1)(x1-x0)
+b1 = cnp(n,1)(y1-y0)
+a2 = cnp(n,2)(x2-2x1+x0)
+b2 = cnp(n,2)(y2-2y1+y0)
+a3 = cnp(n,3)(x3-3x2+3x1-x0)
+b3 = cnp(n,3)(y3-3y2+3y1-y0)
+C courbe paramétrée par X=x0+t(a1+t(a2+ta3)), Y=y0+t(b1+t(b2+tb3)), t décrivant [0,1] (200 points, repère Roxy)
+   Objet dessinable C, particularités: bleu, points liés
+
+Cm0 (touche 0) sélection de M0 pour pilotage au clavier
+Cm1 (touche 1) sélection de M1 pour pilotage au clavier
+Cm2 (touche 2) sélection de M2 pour pilotage au clavier
+Cm3 (touche 3) sélection de M3 pour pilotage au clavier
+
+Objet libre actif au clavier: M0
+
+Commentaire
+Exemple d'utilisation d'une courbe paramétrée en coordonnées
+cartésiennes : Courbe de BEZIER avec 4 points de base.
+ 
+La méthode utilisée permet de construire la courbe le plus
+rapidement possible à partir des points de base.
+ 
+Actions prévues :
+---------------
+Déplacer les quatre points de base à la souris ou au clavier.
+Les touches 0, 1, 2 ou 3 permettent de sélectionner les quatre 
+points de base M0, M1, M2 ou M3 pour piloter les points au
+clavier.
+

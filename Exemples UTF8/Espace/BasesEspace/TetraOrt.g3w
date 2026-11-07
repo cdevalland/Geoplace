@@ -1,0 +1,26 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -12.83663513 horizontale: 20.017024958 frontale: -3.9206291133
+
+h = 2
+a = 2
+B point de coordonnées (2a,-8a/3,-h) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+D point de coordonnées (-2a,0,-h) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+C point de coordonnées (2a,3a,-h) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+A point de coordonnées (0,0,2h) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+teor polyèdre convexe de sommets ABCD
+   Dessin de teor: opaque
+Parties cachées en pointillé
+
+Commentaire
+ABCD est un tétraèdre orthocentrique.
+BCD sont dans le plan d'équation z = -\ h\ ;
+l'orthocentre du triangle ABC est le point de coordonnées(0, 0, -h) ;
+A a pour coordonnées (0, 0, 2h) ;
+(BC) est parallèle à (oy), D est dans le plan xoz.

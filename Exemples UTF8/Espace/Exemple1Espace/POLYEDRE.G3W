@@ -1,0 +1,33 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+A point de coordonnées (1,1) dans le repère oxy
+B point de coordonnées (0,-1) dans le repère oxy
+C point de coordonnées (-2,2) dans le repère oxy
+D point libre dans le plan oxy
+   Objet libre D, paramètres: 0.01156848699, 2.28313812827
+E point de coordonnées (-3,0,2) dans le repère Rxyz
+P polyèdre convexe de sommets ABCDE
+   Dessin de P: opaque
+Parties cachées en pointillé
+
+Commentaire
+Polyèdre convexe
+
+ Le polyèdre convexe de sommets ABCDE est non valide
+lorsque l'un des points A, B, C ou D est à l'intérieur du triangle
+formé par les trois autres.
+
+ Déplacez le point D pour le constater.
+ Consultez les rappels dans différentes situations.
+
+ Remarquez que les faces du polyèdre ne sont pas toujours
+les mêmes : selon la position de D on peut avoir :
+  ABCD et EAB, EBC, ECD et EDA
+             ou
+  ABDC et EAB, EBD, EDC, et ECA. 
+
+ Consultez l'aide.

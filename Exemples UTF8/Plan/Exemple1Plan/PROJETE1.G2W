@@ -1,0 +1,89 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre
+   Objet libre A, paramètres: 0, 1
+   Objet dessinable A, particularités: vert foncé
+B point libre
+   Objet libre B, paramètres: -4, -2
+   Objet dessinable B, particularités: vert foncé
+C point libre
+   Objet libre C, paramètres: 2, -2
+   Objet dessinable C, particularités: vert foncé
+Droite (BC)
+   Objet dessinable (BC), particularités: vert foncé
+Segment [BA]
+   Objet dessinable [BA], particularités: vert foncé
+Segment [AC]
+   Objet dessinable [AC], particularités: vert foncé
+M point libre sur la droite (BC)
+   Objet libre M, paramètre: 1.3333333333
+   Objet dessinable M, particularités: bleu
+N projeté orthogonal de C sur (AM)
+   Objet dessinable N, particularités: rouge
+Segment [NC]
+   Objet dessinable [NC], particularités: rouge
+Droite (AM)
+   Objet dessinable (AM), particularités: rouge
+
+Cm0 (touche ESPACE) dessin par étapes de M, (AM), [NC], N
+
+Objets libres bloqués: A, B, C
+
+Objet libre actif au clavier: M
+
+Sélection pour trace: N
+
+Commentaire
+ 
+        Ce fichier est à examiner EN MÊME TEMPS que le fichier          
+       PROJETE2 (Les charger tous deux et mettre les figures en mosaïque)   
+  
+********************************************************************************************
+            ILLUSTRATION D'UN TRAVAIL A FAIRE REALISER PAR LES ELEVES  
+                A PROPOS DE LA RECHERCHE D'UN LIEU GEOMETRIQUE        
+                (Travail sur la méthode de double inclusion)           
+********************************************************************************************
+ 
+               OBJECTIF pédagogique
+               --------------------    
+   Travailler à la compréhension de la notion de réciproque dans 
+un problème de lieu géométrique en faisant construire des figures 
+distinctes pour la partie directe et la réciproque. 
+ 
+               SITUATION à illustrer 
+              -----------------------
+    ABC est un triangle donné. On cherche le lieu du projeté orthogonal N
+de C sur la droite (AM) lorsque M décrit la droite (BC). 
+ 
+               FIGURES sur les fichiers Projete1 et Projete2
+              -----------------------------------------------
+   Ce fichier permet d'illustrer la "partie directe" de la 
+recherche, Projete2 illustre la "partie réciproque".
+ 
+ ACTIONS PREVUES
+ ---------------
+   Déplacer M à la souris ou au clavier.
+   Pour "lire"  les constructions relatives à cette partie :
+un premier appui sur la touche Espace efface les objets spécifiques
+à cette partie, 4 autres appuis donnent la construction par étapes  
+de la figure de la partie directe.
+   Un appui sur T met en mode Trace, et permet d'observer les traces de N 
+quand M varie. 
+ 
+               UTILISATION pédagogique 
+              ------------------------
+    Les figures n'ont PAS été construites pour ETRE UTILISEES TELLES 
+QUELLES, mais pour donner un aperçu d'un travail que l'on peut FAIRE
+REALISER PAR LES ELEVES .
+   On peut leur fournir un fond de figure comportant les éléments fixes 
+du problème, ou leur demander de le réaliser. 
+    A partir de ce fond de figure, on peut faire réaliser la figure de la 
+partie directe, et l'utiliser pour faire les conjectures nécessaires.
+   Les élèves peuvent ensuite réaliser une deuxième figure à partir du 
+même fond de figure, pour construire la figure de la réciproque et mettre
+en évidence le point "non atteint".
+   

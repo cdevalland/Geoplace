@@ -1,0 +1,123 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.21828745884
+Rotations de Rxyz: verticale: 0 horizontale: 0 frontale: 0
+
+U point libre dans l'espace
+   Objet libre U, paramètres: 1, 0, 0
+   Dessin de U: non dessiné
+u réel libre de [-180,180]
+   Objet libre u, paramètre: -9.99999999985
+R rotation d'axe (oU) et d'angle u (degré)
+I point de coordonnées (1,0,0) dans le repère Rxyz
+   Dessin de I: non dessiné
+J point de coordonnées (0,1,0) dans le repère Rxyz
+   Dessin de J: non dessiné
+K point de coordonnées (0,0,1) dans le repère Rxyz
+   Dessin de K: non dessiné
+A point libre dans l'espace
+   Objet libre A, paramètres: 0.67013160624, -0.01623466343, 0.74206473137
+   Dessin de A: non dessiné
+B point libre dans l'espace
+   Objet libre B, paramètres: -0.38935537701, -0.85885465263, 0.3328228893
+   Dessin de B: non dessiné
+C point libre dans l'espace
+   Objet libre C, paramètres: 0.63192247959, -0.51196203084, -0.58186670151
+   Dessin de C: non dessiné
+A' image du point A par la transformation R
+   Dessin de A': non dessiné
+B' image du point B par la transformation R
+   Dessin de B': non dessiné
+C' image du point C par la transformation R
+   Dessin de C': non dessiné
+D image de C par la translation de vecteur vec(o,A)
+   Dessin de D: non dessiné
+E image de A par la translation de vecteur vec(o,B)
+   Dessin de E: non dessiné
+F image de B par la translation de vecteur vec(o,C)
+   Dessin de F: non dessiné
+G image de F par la translation de vecteur vec(o,A)
+   Dessin de G: non dessiné
+P polyèdre convexe de sommets oABCDEFG
+   Dessin de P: rouge, hachures diagonales
+E1 point de coordonnées (0,4,-3) dans le repère Rxyz
+   Dessin de E1: non dessiné
+E2 point de coordonnées (0,4,3) dans le repère Rxyz
+   Dessin de E2: non dessiné
+E3 point de coordonnées (0,-4,3) dans le repère Rxyz
+   Dessin de E3: non dessiné
+E4 point de coordonnées (0,-4,-3) dans le repère Rxyz
+   Dessin de E4: non dessiné
+E5 image de E1 par la translation de vecteur -vec(i)
+   Dessin de E5: non dessiné
+E6 image de E2 par la translation de vecteur -vec(i)
+   Dessin de E6: non dessiné
+E7 image de E3 par la translation de vecteur -vec(i)
+   Dessin de E7: non dessiné
+E8 image de E4 par la translation de vecteur -vec(i)
+   Dessin de E8: non dessiné
+F1 point de coordonnées (-6,2,-1.5) dans le repère Rxyz
+   Dessin de F1: non dessiné
+F2 point de coordonnées (-6,2,1.5) dans le repère Rxyz
+   Dessin de F2: non dessiné
+F3 point de coordonnées (-6,-2,1.5) dans le repère Rxyz
+   Dessin de F3: non dessiné
+F4 point de coordonnées (-6,-2,-1.5) dans le repère Rxyz
+   Dessin de F4: non dessiné
+S1 polyèdre convexe de sommets E1E2E3E4E5E6E7E8F1F2F3F4
+   Dessin de S1: opaque, non dessiné
+G1 image de E1 par l'homothétie de centre o et de rapport 0.9
+   Dessin de G1: non dessiné
+G2 image de E2 par l'homothétie de centre o et de rapport 0.9
+   Dessin de G2: non dessiné
+G3 image de E3 par l'homothétie de centre o et de rapport 0.9
+   Dessin de G3: non dessiné
+G4 image de E4 par l'homothétie de centre o et de rapport 0.9
+   Dessin de G4: non dessiné
+P1 polygone convexe de sommets G1G2G3G4
+L section du polyèdre P par le plan oyz
+   Dessin de L: non dessiné
+X1 point de coordonnées (2,0,0) dans le repère Rxyz
+   Dessin de X1: non dessiné
+X2 point de coordonnées (-2,0,0) dans le repère Rxyz
+   Dessin de X2: non dessiné
+Y1 point de coordonnées (0,2,0) dans le repère Rxyz
+   Dessin de Y1: non dessiné
+Y2 point de coordonnées (0,-2,0) dans le repère Rxyz
+   Dessin de Y2: non dessiné
+Z1 point de coordonnées (0,0,2) dans le repère Rxyz
+   Dessin de Z1: non dessiné
+Z2 point de coordonnées (0,0,-2) dans le repère Rxyz
+   Dessin de Z2: non dessiné
+Segment [X1X2]
+   Dessin de [X1X2]: non dessiné
+Segment [Y1Y2]
+   Dessin de [Y1Y2]: non dessiné
+Segment [Z1Z2]
+   Dessin de [Z1Z2]: non dessiné
+
+Cm1 (touche X) valeur(s) de I, A', B', C' affectée(s) à U, A, B, C
+Cm2 (touche Y) valeur(s) de J, A', B', C' affectée(s) à U, A, B, C
+Cm3 (touche Z) valeur(s) de K, A', B', C' affectée(s) à U, A, B, C
+Cm0 (touche ESPACE) dessin en bloc de L, S1
+Cm4 (touche N) valeur(s) de -u affectée(s) à u
+Cm6 (touche A) valeur(s) de I, J, K affectée(s) à A, B, C
+
+Double cadre limitant l'image (impression ou copie) : (0.32 , 0.35) >> (0.58 , 0.72) par rapport à la fenêtre
+
+Angles en degrés par défaut
+
+Commentaire
+Cette figure sert à expliquer le mode de représentation utilisé dans GeospacW.
+Voir la brochure accompagnant le logiciel pour des explications.
+Commandes:
+\X\, \Y\, \Z\ : rotation du cube avec \ox\, \oy\ ou \oz\ pour axe de la rotation
+\N\ : changement de sens de la rotation
+
+Après avoir fait tourné par les commandes ci-dessus, utiliser la commande :
+\D\ : dessin de l'ensemble
+
+Refaire des essais de rotation, puis zoomer par la touche < jusqu'à voir le cadre.
+
+Utiliser alors les MAJ-Flèches ou MAJ-PgUp pour faire tourner l'ensemble

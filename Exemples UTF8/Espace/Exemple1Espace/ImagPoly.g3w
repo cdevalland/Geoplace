@@ -1,0 +1,65 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 67.897371131 horizontale: -45.071087163 frontale: -14.556946489
+
+a = 2
+A point de coordonnées (a,a,a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,-a,a) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+ttra polyèdre convexe de sommets ABCD
+   Dessin de ttra: opaque
+ang réel libre de [-180,180]
+   Objet libre ang, paramètre: 0
+   Pas de pilotage au clavier de ang: 1 (modifiable)
+r0 rotation d'axe (AB) et d'angle ang (degré)
+t0 image du polyèdre ttra par la transformation r0
+   Dessin de t0: rouge, hachures diagonales
+r1 rotation d'axe (CB) et d'angle ang (degré)
+t1 image du polyèdre ttra par la transformation r1
+   Dessin de t1: bleu, hachures verticales, non dessiné
+r2 rotation d'axe (CD) et d'angle ang (degré)
+t2 image du polyèdre ttra par la transformation r2
+   Dessin de t2: rose, hachures diagonales inverses, non dessiné
+r3 rotation d'axe (AD) et d'angle ang (degré)
+t3 image du polyèdre ttra par la transformation r3
+   Dessin de t3: ciel foncé, hachures diagonales, non dessiné
+
+Hauteur de la zone des affichages: 31
+Af0 affichage du scalaire ang (0 décimales)
+   Position de l'affichage Af0: (1,1)
+
+Cm0 (touche ESPACE) dessin en bloc de t1, t2, t3
+
+Pilotage en boucle pour: ang
+
+Objet libre actif au clavier: ang
+
+Angles en degrés par défaut
+Noms des points non affichés
+
+Commentaire
+Situation
+---------
+  \ABCD\ est un tétraèdre régulier. On
+définit le polyèdre image de \ABCD\ par
+la rotation d'axe (\AB\) et d'angle
+variable. 
+
+Actions prévues
+---------------
+  Piloter au clavier la variable \a_(ng)\
+angle de la rotation. Chercher pour
+quelles valeurs de \a_(ng)\ le polyèdre
+image et le tétraèdre \ABCD\ ont une face
+commune. 
+  Appuyer sur la barre d'espace pour
+faire apparaître trois autres
+tétraèdres images du premier par des
+rotations de même angle.

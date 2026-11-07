@@ -1,0 +1,53 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -23.03638151885 horizontale: 17.25006728162 frontale: -1.15218717971
+
+A1 point de coordonnées (2,1,0) dans le repère Rxyz
+   Dessin de A1: non dessiné
+A2 point de coordonnées (-2,1,0) dans le repère Rxyz
+   Dessin de A2: non dessiné
+B1 point de coordonnées (2,-1,0) dans le repère Rxyz
+   Dessin de B1: non dessiné
+B2 point de coordonnées (-2,-1,0) dans le repère Rxyz
+   Dessin de B2: non dessiné
+Segment [A1A2]
+Segment [B1B2]
+P2 plan d'équation X=2 dans le repère Rxyz
+A point libre dans le plan P2
+   Objet libre A, paramètres: -1.74359108905, 1.1804554408
+   Dessin de A: marque épaisse
+B point libre dans le plan P2
+   Objet libre B, paramètres: -0.55713343827, 2.22871492838
+   Dessin de B: marque épaisse
+B' image de B par la symétrie de centre B1
+   Dessin de B': non dessiné
+A' image de A par la symétrie de centre A1
+   Dessin de A': non dessiné
+C image de A par la translation de vecteur vec(A1,A2)
+   Dessin de C: non dessiné
+C' image de A' par la translation de vecteur vec(A1,A2)
+   Dessin de C': non dessiné
+D image de B par la translation de vecteur vec(A1,A2)
+   Dessin de D: non dessiné
+D' image de B' par la translation de vecteur vec(A1,A2)
+   Dessin de D': non dessiné
+P polygone convexe de sommets AA'CC'
+   Dessin de P: bleu, hachures diagonales inverses
+P' polygone convexe de sommets BB'DD'
+   Dessin de P': rouge, hachures diagonales
+U point d'intersection des droites (AA') et (BB')
+   Dessin de U: non dessiné
+U' image de U par la translation de vecteur vec(A1,A2)
+   Dessin de U': non dessiné
+Segment [UU']
+
+Commentaire
+ Illustration du théorème dit "du toit"
+  "Si deux plans sécants contiennent des droites parallèles, alors leur intersection
+ est parallèle à ces deux droites"
+
+Les deux plans, mobiles et matérialisés par des parallélogrammes, 
+contiennent deux droites fixes parallèles entre elles.
+L'intersection des deux plans est parallèle aux droites fixes.

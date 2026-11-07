@@ -1,0 +1,38 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.4874, 0.5
+
+A point de coordonnées (3,4,3) dans le repère Rxyz
+B point de coordonnées (-3,-4,3) dans le repère Rxyz
+C point de coordonnées (3,0,-2) dans le repère Rxyz
+D point de coordonnées (-3,0,-2) dans le repère Rxyz
+Segment [AB]
+   Dessin de [AB]: rouge, trait épais
+Segment [CD]
+   Dessin de [CD]: rouge, trait épais
+H point libre sur le segment [AB]
+   Objet libre H, paramètre: 0.81896847766
+K point libre sur le segment [CD]
+   Objet libre K, paramètre: 0.39785428275
+M milieu du segment [HK]
+Segment [KH]
+   Dessin de [KH]: vert foncé
+
+Cm0 (touche ESPACE) affectation aléatoire de H, K
+Cm3 (touche A) répéter 1000 fois: Cm0 (délai 50 ms)
+Cm4 (touche A) garder la trace de M
+
+Sélection pour trace: M
+Parties cachées en pointillé
+
+Commentaire
+[\AB\] et [\CD\] sont deux segments fixes.
+\H\ est un point libre de [\AB\] et \K\ un point libre de [\CD\].
+Quel est l'ensemble des positions des milieux du segment [\HK\] ?
+
+Commandes :
+ \Espace\ pour une affectation aléatoire de \H\ et \K\
+ \A\ pour la répétition en mode trace d'une telle affectation aléatoire.

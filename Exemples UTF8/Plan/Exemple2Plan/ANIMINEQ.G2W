@@ -1,0 +1,38 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, avec quadrillage, dessiné
+
+y réel libre de [-5,5]
+   Objet libre y, paramètre: 4.6000000019
+f fonction: x|->y/µ(y<2-x^2/2 et y>x-1)
+C graphe de f sur [-8,8] (250 points, repère Roxy)
+   Objet dessinable C, particularités: bleu, points liés
+
+Cm0 (touche S) valeur(s) de y+0.1 affectée(s) à y
+Cm3 (touche I) quitter un mode trace
+Cm1 (touche I) garder la trace de C
+Cm2 (touche I) répéter 100 fois: Cm0 (délai 50 ms)
+
+Pilotage en boucle pour: y
+
+Sélection pour trace: C
+
+Commentaire
+Ce fichier donne un exemple d'utilisation de la fonction µ
+pour illustrer un système d'inéquations à 2 inconnues.
+Ici: \y  <  2-x^2/2 et y  >  x-1\
+ 
+Le principe consiste à définir une fonction numérique f 
+de variable x paramétrée par une variable y de sorte que :
+     f(x) soit égale à y lorsque l'expression est définie,
+     f(x) soit non définie sinon. 
+Son graphe donne alors une ligne horizontale, dont il
+reste à demander la trace pour obtenir, en faisant varier y,
+le graphe de la condition étudiée.
+ 
+Actions prévues :
+----------------
+Pour lancer l'animation, appuyer sur la touche I.
+ 

@@ -1,0 +1,25 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.37334563225
+Rotations de Rxyz: verticale: 77.99107033184 horizontale: 35.73215275834 frontale: 50.05503747279
+Dessin de oz: couleur RVB(255,255,192)
+
+m réel libre de [-pi/2,pi/2]
+   Objet libre m, paramètre: 0.67079632679
+x réel libre de [0,2pi]
+   Objet libre x, paramètre: 3.66582341955
+y réel libre de [-pi/2,m]
+   Objet libre y, paramètre: -0.9650844811
+M point de coordonnées (cos(y)cos(x),cos(y)sin(x),sin(y)) dans le repère Rxyz
+   Dessin de M: non dessiné
+L lieu du point M, pilotes x et y (36 x 24 points)
+   Dessin de L: couleur RVB(192,0,192), points liés
+S sphère de centre o et de rayon 1 (unité de longueur Uxyz)
+   Dessin de S: couleur RVB(192,0,192), opaque, non dessiné
+
+Objet libre actif au clavier: m
+
+Couleur du fond: couleur RVB(255,255,192)
+
+Fin de la figure

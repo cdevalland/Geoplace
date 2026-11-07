@@ -1,0 +1,35 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -3.4987784152, Xmax: 3.4456660292, Ymax: 3.6315593796
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+m0 = time/60
+h0 = m0/60
+h = int(h0-24int(h0/24))
+m = int(m0-60int(m0/60))
+s = int(time-60int(time/60))
+
+Hauteur de la zone des affichages: 52
+AF4 affichage du scalaire h (0 décimales)
+   Objet dessinable AF4, particularités: rouge
+   Position de l'affichage AF4: (75,18)
+AF5 affichage du scalaire m (0 décimales)
+   Objet dessinable AF5, particularités: bleu
+   Position de l'affichage AF5: (201,19)
+AF6 affichage du scalaire s (0 décimales)
+   Objet dessinable AF6, particularités: jaune foncé
+   Position de l'affichage AF6: (308,20)
+
+Commentaire
+ La variable \time;s:time\ représente l'heure (en seconde depuis 0h).
+   
+ACTIONS PREVUES
+---------------
+Pour faire fonctionner la montre, activer le temps (menu piloter).
+  
+ Quand le temps est actif, \h\, \m\ et \s\ représentent l'heure, la minute et la
+seconde actuelle.
+ 
+ Comprendre comment ont été construites ces variables à partir de  \time;s:time\ 
+est un exercice simple de mathématique.

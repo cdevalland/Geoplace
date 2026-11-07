@@ -1,0 +1,41 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 56.12104303 horizontale: 50.951479135 frontale: 3.1629377943
+Paramètres de position de Rxyz: 0.4571, 0.5114
+
+A point de coordonnées (-1,1,0) dans le repère Rxyz
+   Dessin de A: rouge, nom à gauche, marque épaisse
+B point de coordonnées (-1,-1,0) dans le repère Rxyz
+   Dessin de B: rouge, nom au-dessous, nom à gauche, marque épaisse
+C point de coordonnées (1,-1,0) dans le repère Rxyz
+   Dessin de C: nom au-dessous, nom à droite, marque non dessinée
+D point de coordonnées (1,1,0) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+S point de coordonnées (1,1,3) dans le repère Rxyz
+   Dessin de S: marque non dessinée
+Pyra polyèdre convexe de sommets SABCD
+   Dessin de Pyra: opaque
+I milieu du segment [SD]
+   Dessin de I: rouge, marque épaisse
+J milieu du segment [SC]
+   Dessin de J: rouge, nom au-dessus, nom à gauche, marque épaisse
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 40 mm
+
+Objets protégés à rappel limité: A, B, C, D, S, Pyra, I, J
+Parties cachées en pointillé
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5
+
+Commentaire
+     Enoncé du problème
+     ------------------
+• SABCD est une pyramide dont la base ABCD est un carré
+de côté 2, (SD) est perpendiculaire au plan ABCD
+et SD = 3.  Les points I et J sont les milieux respectifs
+de [SD] et [SC]. 
+
+• On s'intéresse à la nature de la figure formée par 
+les points A, B, J et I.

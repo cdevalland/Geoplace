@@ -1,0 +1,48 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -4.5533498759, Xmax: 5.4466501241, Ymax: 5.0744416873
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+O point de coordonnées (0,0) dans le repère Roxy
+   Objet dessinable O, particularités: vert foncé
+I point libre sur la demi-droite ox
+   Objet libre I, paramètre: 3.7468982631
+   Objet dessinable I, particularités: vert foncé
+J point libre sur la demi-droite oy
+   Objet libre J, paramètre: 2.5186104218
+   Objet dessinable J, particularités: vert foncé
+R repère (O,vec(O,I),vec(O,J)) (graduations: 1,1)
+   Objet dessinable R, particularités: vert foncé
+A point libre sur la droite ox
+   Objet libre A, paramètre: -7.0719602977
+   Objet dessinable A, particularités: rouge
+B point libre sur la droite ox
+   Objet libre B, paramètre: 7.1464019851
+   Objet dessinable B, particularités: rouge
+a abscisse de A (repère R)
+b abscisse de B (repère R)
+C courbe définie par Y=0.5+1/(1+(X+3)^2), X décrivant [a,b] (200 points, repère R)
+   Objet dessinable C, particularités: bleu foncé, points liés
+
+Repère par défaut: R
+
+Commentaire
+Action sur les paramètres de représentation d'une fonction
+==========================================================
+ 
+Ce fichier est destiné à montrer comme il est facile de jouer sur
+les paramètres de représentation d'une fonction:
+   intervalle [a,b] sur lequel on représente,
+   unités des axes.
+ 
+ Actions prévues:
+ ---------------
+  Déplacer A ou B pour changer l'intervalle [a,b] dans lequel on
+représente la fonction.
+ Déplacer I ou J pour changer les unités sur les axes.
+ 
+ Suggestion
+ ----------
+ Changer de courbe.
+ 

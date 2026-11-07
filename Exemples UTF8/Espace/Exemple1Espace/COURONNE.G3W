@@ -1,0 +1,84 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 2
+h réel libre de [0.5,5]
+   Objet libre h, paramètre: 1.1747006808
+b = 1
+O point de coordonnées (0,0,-h) dans le repère Rxyz
+   Dessin de O: non dessiné
+O' point de coordonnées (0,0,h) dans le repère Rxyz
+   Dessin de O': non dessiné
+P point de coordonnées (a,0,-h) dans le repère Rxyz
+   Dessin de P: non dessiné
+P' point de coordonnées (b,0,h) dans le repère Rxyz
+   Dessin de P': non dessiné
+tr tronc de cône de bases (O, a) et (O', b) (unité de longueur Uxyz)
+   Dessin de tr: opaque
+c cercle d'axe oz passant par P
+   Dessin de c: non dessiné
+c' cercle d'axe oz passant par P'
+   Dessin de c': non dessiné
+M point libre sur le cercle c
+   Objet libre M, paramètre: 0.02610404834
+M' point libre sur le cercle c'
+   Objet libre M', paramètre: 0.123636804
+   Pas de pilotage au clavier de M': 0.025 (/ cercle,modifiable)
+I milieu du segment [MM']
+   Dessin de I: rouge, marque épaisse
+Segment [MM']
+O" image de O par l'homothétie de centre M' et de rapport 0.5
+   Dessin de O": non dessiné
+c" cercle de centre O" et de rayon 0.5a dans le plan oxy (unité Uxyz)
+   Dessin de c": rouge, non dessiné
+
+Cm0 (touche A) affectation aléatoire de M, M'
+Cm1 (touche ESPACE) répéter 500 fois: Cm0 (délai 50 ms)
+Cm2 (touche I) dessin en bloc de M, I, [MM'], c"
+Cm3 (touche B) sélection de M' pour pilotage au clavier
+Cm5 (touche B) garder la trace de c"
+
+Objet libre actif au clavier: M'
+
+Sélection pour trace: I
+
+Double cadre limitant l'image (impression ou copie) : (0.35 , 0.3) >> (0.65 , 0.73) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+
+Pas de rotation au clavier en degrés: 0.0872664626
+Parties cachées en pointillé
+
+Commentaire
+Situation
+---------
+  M et M' décrivent chacun une des bases
+d'un tronc de cône. On s'intéresse à
+l'ensemble des milieux de [MM'].
+
+Actions prévues
+---------------
+  Mettre la figure en mode Trace puis
+appuyer sur la barre d'espace pour lancer
+la construction de l'ensemble des points I.
+  Utiliser les différentes commandes pour
+construire l'ensemble des points I avec
+des cercles (dans l'ordre, touches I et B)
+puis piloter M' au clavier
+
+Commandes
+---------
+\A\ : affectation aléatoire de M et M'.
+\espace\ : répétition de la commande
+précédente (500 fois). 
+Pour arrêter la répétition, \espace\ ou \ESC\.
+\I\ : effacer (ou dessiner) I, M et [MM']
+et dessiner (ou effacer) le cercle image
+du cercle décrit par M dans l'homothétie
+de centre M'.
+\B\ : sélection du point M' pour le
+pilotage au clavier et entrée en mode
+Trace.

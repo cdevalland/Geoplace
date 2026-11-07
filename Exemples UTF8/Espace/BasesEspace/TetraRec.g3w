@@ -1,0 +1,24 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+b = 3
+c = 5
+a = 6
+B point de coordonnées (3b/4,-c/4,-a/4) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+A point de coordonnées (-b/4,-c/4,3a/4) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+C point de coordonnées (-b/4,3c/4,-a/4) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-b/4,-c/4,-a/4) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée
+ttra polyèdre convexe de sommets DBCA
+   Dessin de ttra: opaque
+Parties cachées en pointillé
+
+Commentaire
+ABCD est un tétraèdre trirectangle, d'isobarycentre o.
+AD = a ; DB = b  et  DC = c.

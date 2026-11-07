@@ -1,0 +1,54 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -4.0038240918, Xmax: 7.9961759082, Ymax: 5.7017208413
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre
+   Objet libre A, paramètres: -0.86238488585, 2.1880731986
+   Objet dessinable A, particularités: marque épaisse, nom non dessiné
+B point libre
+   Objet libre B, paramètres: -2.144174969, 0.85961557815
+   Objet dessinable B, particularités: marque épaisse, nom non dessiné
+C point libre
+   Objet libre C, paramètres: 2, 0
+   Objet dessinable C, particularités: marque épaisse, nom non dessiné
+D point libre
+   Objet libre D, paramètres: -0.19120458891, -1.9598470363
+   Objet dessinable D, particularités: marque épaisse, nom non dessiné
+E point libre
+   Objet libre E, paramètres: 1.4006424094, 3.7364602954
+   Objet dessinable E, particularités: marque épaisse, nom non dessiné
+C1 cercle circonscrit au triangle ABo
+   Objet dessinable C1, particularités: non dessiné
+A1 arc d'origine A et d'extrémité o sur le cercle C1
+   Objet dessinable A1, particularités: rouge
+Segment [CD]
+   Objet dessinable [CD], particularités: rouge, trait épais
+C2 cercle circonscrit au triangle DEA
+   Objet dessinable C2, particularités: non dessiné
+A2 arc d'origine D et d'extrémité A sur le cercle C2
+C3 cercle inscrit dans le triangle AEo
+   Objet dessinable C3, particularités: bleu, trait épais
+F point libre
+   Objet libre F, paramètres: -0.40152963671, -1.1185468451
+   Objet dessinable F, particularités: marque épaisse, nom non dessiné
+Segment [oF]
+Segment [FC]
+   Objet dessinable [FC], particularités: rouge, trait épais
+S point de coordonnées (2,0) dans le repère Roxy
+   Objet dessinable S, particularités: non dessiné
+M point de coordonnées (1,-2) dans le repère Roxy
+   Objet dessinable M, particularités: non dessiné
+U centre du cercle inscrit dans le triangle AEo
+   Objet dessinable U, particularités: marque épaisse, nom non dessiné
+C4 cercle de centre U et de rayon 0.1 (unité Uoxy)
+
+Cm0 (touche S) valeur(s) de S affectée(s) à C
+Cm1 (touche M) valeur(s) de M affectée(s) à C
+
+Commentaire
+Commandes:
+ touche S: "Ah!"
+ touche M: "Bof!"
+Bougez les points libres...

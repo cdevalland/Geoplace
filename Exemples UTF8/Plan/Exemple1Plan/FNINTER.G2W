@@ -1,0 +1,13 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -6.4412045889, Xmax: 6.0587954111, Ymax: 10.002390057
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+f fonction: x|->sin(x)µ(x<0)+xµ(x>=0)
+C graphe de f sur [-9,9] (500 points, repère Roxy)
+   Objet dessinable C, particularités: points liés
+
+Commentaire
+Exemple de fonction définie par intervalles.
+Ce fichier utilise la fonction µ.

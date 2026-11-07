@@ -1,0 +1,107 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.14071004227
+Rotations de Rxyz: verticale: -111.681059899 horizontale: -52.86894443981 frontale: -22.66020752926
+Paramètres de position de Rxyz: 0.5, 0.5138
+
+t réel libre de [-2,2]
+   Objet libre t, paramètre: 0.08234141786
+a = sqrt(8)-2
+K point de coordonnées (t,(t^2/4-1)µ(abs(t)<a)-tµ(t>a)+tµ(t<-a),0) dans le repère Rxyz
+   Dessin de K: marque épaisse, non dessiné
+H point de coordonnées (t,-2,0) dans le repère Rxyz
+   Dessin de H: marque épaisse, non dessiné
+m réel libre de [0,10]
+   Objet libre m, paramètre: 1
+S image de K par la translation de vecteur mHKvec(k) (unité de longueur Uxyz)
+   Dessin de S: marque épaisse, non dessiné
+M1 point libre sur le segment [HS]
+   Objet libre M1, paramètre: 0.89871583227
+   Dessin de M1: marque épaisse, non dessiné
+u réel libre de [-a,a]
+   Objet libre u, paramètre: 0.42412784787
+K' point de coordonnées (u,u^2/4-1,0) dans le repère Rxyz
+   Dessin de K': marque épaisse, non dessiné
+S' image de K' par la translation de vecteur moK'vec(k) (unité de longueur Uxyz)
+   Dessin de S': marque épaisse, non dessiné
+M'1 point libre sur le segment [oS']
+   Objet libre M'1, paramètre: 0.08613434411
+   Dessin de M'1: non dessiné
+M2 image de M1 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de M2: non dessiné
+M3 image de M2 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de M3: non dessiné
+M4 image de M3 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de M4: non dessiné
+M'2 image de M'1 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de M'2: non dessiné
+M'3 image de M'2 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de M'3: non dessiné
+M'4 image de M'3 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de M'4: non dessiné
+h réel libre de [0,2m]
+   Objet libre h, paramètre: 1.01354030311
+   Pas de pilotage au clavier de h: 0.04 (modifiable)
+A1 point sur demi-droite [HS), distance à l'origine h/µ(h<HS) (unité de longueur Uxyz)
+   Dessin de A1: non dessiné
+Z1 lieu du point A1, pilote t (400 points)
+   Dessin de Z1: rouge, trait épais, points non liés
+A2 image de A1 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de A2: non dessiné
+A3 image de A2 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de A3: non dessiné
+A4 image de A3 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de A4: non dessiné
+Z2 lieu du point A2, pilote t (400 points)
+   Dessin de Z2: rouge, trait épais, points non liés
+Z3 lieu du point A3, pilote t (400 points)
+   Dessin de Z3: rouge, trait épais, points non liés
+Z4 lieu du point A4, pilote t (400 points)
+   Dessin de Z4: rouge, trait épais, points non liés
+B1 point sur demi-droite [oS'), distance à l'origine h/µ(h<oS') (unité de longueur Uxyz)
+   Dessin de B1: non dessiné
+Y1 lieu du point B1, pilote u (400 points)
+   Dessin de Y1: rouge, trait épais, points non liés
+B2 image de B1 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de B2: non dessiné
+B3 image de B2 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de B3: non dessiné
+B4 image de B3 par la rotation d'axe oz et d'angle pi/2 (radian)
+   Dessin de B4: non dessiné
+Y2 lieu du point B2, pilote u (400 points)
+   Dessin de Y2: rouge, trait épais, points non liés
+Y3 lieu du point B3, pilote u (400 points)
+   Dessin de Y3: rouge, trait épais, points non liés
+Y4 lieu du point B4, pilote u (400 points)
+   Dessin de Y4: rouge, trait épais, points non liés
+L1 lieu du point M1, pilotes t et M1 (30 x 30 points)
+   Dessin de L1: points liés
+L2 lieu du point M2, pilotes t et M1 (30 x 30 points)
+   Dessin de L2: points liés
+L3 lieu du point M3, pilotes t et M1 (30 x 30 points)
+   Dessin de L3: points liés
+L4 lieu du point M4, pilotes t et M1 (30 x 30 points)
+   Dessin de L4: points liés
+L'1 lieu du point M'1, pilotes u et M'1 (30 x 30 points)
+   Dessin de L'1: points liés
+L'2 lieu du point M'2, pilotes u et M'1 (30 x 30 points)
+   Dessin de L'2: points liés
+L'3 lieu du point M'3, pilotes u et M'1 (30 x 30 points)
+   Dessin de L'3: points liés
+L'4 lieu du point M'4, pilotes u et M'1 (30 x 30 points)
+   Dessin de L'4: points liés
+F1 point de coordonnées (0,0,2m) dans le repère Rxyz
+   Dessin de F1: non dessiné
+J1 cône de sommet o et de base de centre F1 et de rayon 2 (unité de longueur Uxyz)
+A8 point de coordonnées (2,2,0) dans le repère Rxyz
+   Dessin de A8: non dessiné
+P8 pyramide régulière d'axe oz, hauteur 2m, base de sommet A8 à 4 côtés (unité de longueur Uxyz)
+
+Objet libre actif au clavier: h
+
+Commentaire
+Tas de sable sur une plaque carrée percée d'un trou en son centre.
+Le tas de sable est limité par une pyramide et un cône.
+La ligne rouge est une section horizontale (flèches du clavier).
+Fin de la figure

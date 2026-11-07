@@ -1,0 +1,89 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -3.9081885856, Xmax: 6.0918114144, Ymax: 8.4739454094
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+A point libre à coordonnées entières (repère Roxy)
+   Objet libre A, paramètres: -6, 0
+B point libre à coordonnées entières (repère Roxy)
+   Objet libre B, paramètres: 0, 0
+M point libre sur le segment [AB]
+   Objet libre M, paramètre: 0.38
+   Pas de pilotage au clavier de M: 0.02 (/ fenêtre,modifiable)
+N image de M par la rotation de centre A et d'angle 90 (degré)
+   Objet dessinable N, particularités: jaune foncé
+P polygone AMN
+   Objet dessinable P, particularités: rose foncé, trait épais
+C image de M par la rotation de centre B et d'angle -90 (degré)
+D image de B par la rotation de centre M et d'angle 90 (degré)
+Q polygone MBCD
+   Objet dessinable Q, particularités: vert foncé, trait épais
+x longueur du segment [AM] (unité de longueur Uoxy)
+P1 = dist(A,M)+dist(A,N)+dist(M,N) (unité de longueur Uoxy)
+P2 = 4*dist(M,B) (unité de longueur Uoxy)
+O point libre
+   Objet libre O, paramètres: 2.0347394541, 0.01240694786
+   Pas de pilotage au clavier de O: 0.01 (/ Roxy,modifiable)
+   Objet dessinable O, particularités: non dessiné
+R repère (O,vec(i),0.2vec(j)) (graduations: 1,1)
+   Objet dessinable R, particularités: non dessiné
+J point de coordonnées (x,P1) dans le repère R
+   Objet dessinable J, particularités: rose foncé, marque épaisse, non dessiné
+V point de coordonnées (x,P2) dans le repère R
+   Objet dessinable V, particularités: vert foncé, marque épaisse, non dessiné
+a point libre
+   Objet libre a, paramètres: 0.96774193551, 7.3573200992
+   Objet dessinable a, particularités: non dessiné
+b point libre
+   Objet libre b, paramètres: 9.3300248139, -1.7741935484
+   Objet dessinable b, particularités: non dessiné
+c cadre de diagonale [ab]
+   Objet dessinable c, particularités: non dessiné
+
+Hauteur de la zone des affichages: 26
+Af0 affichage du scalaire x (2 décimales)
+   Objet dessinable Af0, particularités: non dessiné
+   Position de l'affichage Af0: (47,0)
+Af1 affichage du scalaire P1 (2 décimales)
+   Objet dessinable Af1, particularités: rose foncé, non dessiné
+   Position de l'affichage Af1: (139,2)
+Af2 affichage du scalaire P2 (2 décimales)
+   Objet dessinable Af2, particularités: vert foncé, non dessiné
+   Position de l'affichage Af2: (235,0)
+
+Cm0 (touche G) dessin en bloc de O, R, J, V
+Cm1 (touche V) dessin en bloc de Af0, Af1, Af2
+
+Objet libre actif au clavier: M
+
+Sélection pour trace: J, V
+
+Dessins limités au cadre c: R
+
+Angles en degrés par défaut
+
+Commentaire
+ENONCE (niveau collège):
+------
+[AB] est un segment de longueur 6. M est un point libre sur [AB].
+On construit du même côté de (AB) un triangle AMN rectangle et
+isocèle en A de périmètre P1 et un carré BMDC de périmètre P2.
+On compare P1 et P2. On pose x=AM.
+ 
+ACTIONS PREVUES
+---------------
+ Déplacer M au clavier ou à la souris.
+ Appuyer sur la touche V pour faire afficher x, P1 et P2.
+ Appuyer sur G pour faire apparaître les points T de coordonnées (x,P1)
+ et C de coordonnées (x,P2) dans un repère R (il suffit alors d'appuyer
+ sur le bouton de trace pour garder les traces de T et C).
+ 
+MODIFICATIONS POSSIBLES
+-----------------------
+  Remplacer les périmètres par les aires en redéfinissant P1
+comme aire du triangle MAN et P2 comme \(dist(B,M))^2\.
+ 
+ Cet exemple montre l'utilisation des cadres de GeoplanW pour changer
+de cadre (géométrie <-> analyse), celle des affichages et celle des
+commandes de dessin.

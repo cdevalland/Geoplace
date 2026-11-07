@@ -1,0 +1,34 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -2.048, Xmax: 2.048, Ymax: 2.048
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+C courbe paramétrée par X=2cos(t), Y=sin(t), t décrivant [0,2pi] (200 points, repère Roxy)
+   Objet dessinable C, particularités: points liés
+M point libre
+   Objet libre M, paramètres: -0.97113575526, 0.13705544933
+   Objet dessinable M, particularités: rouge, marque épaisse
+xM abscisse de M (repère Roxy)
+yM ordonnée de M (repère Roxy)
+k = min(1,1/sqrt(xM^2/4+yM^2))
+P point de coordonnées (kxM,kyM) dans le repère Roxy
+   Objet dessinable P, particularités: non dessiné
+
+Objet libre actif au clavier: M
+
+Sélection pour trace: M
+
+Le point M doit coller au point P
+
+Commentaire
+ $GExemple de "point collé"
+ Le point \P\ (non dessiné) est égal à \M\ si \M\ est à l'intérieur de l'ellipse
+et sinon il est égal à l'intersection de la demi-droite $g[oM)$N avec l'ellipse.
+
+ Le point M est astreint à coller au point P.
+ Voir le texte de la figure pour y repérer la phrase:
+$n$SLe point M doit coller au point P.
+
+ Consulter la brochure pour des explications sur "les points collés".
+Fin de la figure

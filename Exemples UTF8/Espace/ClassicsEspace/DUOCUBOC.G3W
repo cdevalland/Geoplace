@@ -1,0 +1,67 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1551328216
+Rotations de Rxyz: verticale: -19.429410149 horizontale: 9.9151992924 frontale: 1.982226205
+
+a = 2
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: rouge
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: rouge
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: rouge, nom au-dessus, nom à droite
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: rouge
+F image de B par la translation de vecteur 2avec(k)
+   Dessin de F: rouge, nom au-dessus, nom à gauche
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: rouge
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: rouge
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: rouge
+c1 centre du cercle circonscrit au triangle ABC
+   Dessin de c1: bleu
+c2 centre du cercle circonscrit au triangle CBF
+   Dessin de c2: bleu
+c4 centre du cercle circonscrit au triangle EAD
+   Dessin de c4: bleu
+c3 centre du cercle circonscrit au triangle DCG
+   Dessin de c3: bleu
+c5 centre du cercle circonscrit au triangle ABF
+   Dessin de c5: bleu
+c6 centre du cercle circonscrit au triangle EFG
+   Dessin de c6: bleu
+oct polyèdre convexe de sommets c1c2c3c4c5c6
+   Dessin de oct: bleu, opaque
+g1 centre de gravité du triangle c1c2c3
+   Dessin de g1: rouge
+g2 centre de gravité du triangle c1c3c4
+   Dessin de g2: rouge
+g3 centre de gravité du triangle c1c4c5
+   Dessin de g3: rouge
+g4 centre de gravité du triangle c1c5c2
+   Dessin de g4: rouge
+g5 centre de gravité du triangle c6c2c3
+   Dessin de g5: rouge
+g6 centre de gravité du triangle c6c3c4
+   Dessin de g6: rouge
+g7 centre de gravité du triangle c6c4c5
+   Dessin de g7: rouge
+g8 centre de gravité du triangle c6c5c2
+   Dessin de g8: rouge
+c polyèdre convexe de sommets g1g2g3g4g5g6g7g8
+   Dessin de c: rouge
+Parties cachées en pointillé
+
+Commentaire
+ABCDEFGH est un cube de côté \2a\, centré en o.
+Les centres des faces du cube sont les sommets du 
+polyèdre dual : l'octaèdre
+	et ainsi de suite.
+
+
+

@@ -1,0 +1,43 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13400956406
+Rotations de Rxyz: verticale: 115.68728127 horizontale: -36.987115797 frontale: 151.95327896
+
+A point de coordonnées (1,1,-1) dans le repère Rxyz
+B point de coordonnées (1,-1,-1) dans le repère Rxyz
+C point de coordonnées (-1,-1,-1) dans le repère Rxyz
+D point de coordonnées (-1,1,-1) dans le repère Rxyz
+E point de coordonnées (1,1,1) dans le repère Rxyz
+F point de coordonnées (1,-1,1) dans le repère Rxyz
+G point de coordonnées (-1,-1,1) dans le repère Rxyz
+H point de coordonnées (-1,1,1) dans le repère Rxyz
+Cub polyèdre convexe de sommets ABCDEFGH
+   Dessin de Cub: opaque
+M point libre dans l'espace
+   Objet libre M, paramètres: -1.4, 0.5, 0.8
+   Dessin de M: rouge, marque épaisse
+N point libre dans l'espace
+   Objet libre N, paramètres: 0.5, 0.8, 0.1
+   Dessin de N: rouge, marque épaisse
+P point libre dans l'espace
+   Objet libre P, paramètres: 0.01, -0.25, -2
+   Dessin de P: rouge, marque épaisse
+Q point libre dans l'espace
+   Objet libre Q, paramètres: -0.35, -0.4, -0.2
+   Dessin de Q: rouge, marque épaisse
+R point libre dans l'espace
+   Objet libre R, paramètres: -1, -1.6, -0.6
+   Dessin de R: rouge, marque épaisse
+S point libre dans l'espace
+   Objet libre S, paramètres: 0.4, 2, -0.1
+   Dessin de S: rouge, marque épaisse
+
+Objets libres bloqués: M, N, P, Q, R, S
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+
+Objets protégés: A, B, C, D, E, F, G, H, Cub, M, N, P, Q, R, S
+Parties cachées en pointillé
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5

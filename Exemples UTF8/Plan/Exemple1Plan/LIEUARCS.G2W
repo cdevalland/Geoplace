@@ -1,0 +1,69 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -1.7117367436, Xmax: 2.3842632564, Ymax: 2.1052501291
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+O point de coordonnées (0,0) dans le repère Roxy
+   Objet dessinable O, particularités: gris foncé, nom non dessiné
+C cercle de centre O et de rayon 1 (unité Uoxy)
+M point libre sur le cercle C
+   Objet libre M, paramètre: -1.3543045325
+   Pas de pilotage au clavier de M: 0.02 (/ cercle,modifiable)
+   Objet dessinable M, particularités: bleu
+a entier libre de [0,360]
+   Objet libre a, paramètre: 130
+I point sur le cercle C, angle /ox: a (degré)
+   Objet dessinable I, particularités: ciel foncé
+J point de coordonnées (1,0) dans le repère Roxy
+   Objet dessinable J, particularités: gris foncé
+M' sur demi-droite [IM), distance à l'origine JM (unité Uoxy)
+   Objet dessinable M', particularités: rouge, marque épaisse
+Demi-droite [IM)
+   Objet dessinable [IM), particularités: gris foncé, tireté
+Segment [JM]
+   Objet dessinable [JM], particularités: bleu, trait épais
+Segment [IM']
+   Objet dessinable [IM'], particularités: bleu, trait épais
+L lieu du point M', pilote M (200 points)
+   Objet dessinable L, particularités: rouge, trait épais, points non liés
+
+Hauteur de la zone des affichages: 19
+Af0 affichage du scalaire a (0 décimales)
+   Objet dessinable Af0, particularités: ciel foncé
+   Position de l'affichage Af0: (245,0)
+
+Objet libre actif au clavier: a
+
+Sélection pour trace: M'
+
+Angles en degrés par défaut
+
+Commentaire
+Ensemble de points non classique
+================================
+  Le point M est libre sur un cercle C fixe de centre O.
+J est un point fixe du cercle C et I un point repéré sur
+C par l'angle a (en degré).
+  A chaque point M de C on associe le point M'
+de la demi-droite [IM) tel que IM'=JM.
+  L'ensemble L des points M' lorsque M décrit C est
+formé de deux arcs de cercles. 
+ 
+ 
+Actions prévues
+===============
+  • On peut faire varier M sur le cercle C à la souris
+et observer que le point M' décrit le lieu L.
+  • On peut faire varier \a\ au clavier et observer
+les modifications de ce lieu.
+ 
+
+ 
+Intérêt du fichier en tant que figure GeoplanW
+===============================================
+  Ce fichier très simple comporte un lieu de
+points et sa présence parmi les exemples
+est essentiellement due au fait qu'il a servi
+à illustrer le texte qui accompagne GeoplanW.
+ 

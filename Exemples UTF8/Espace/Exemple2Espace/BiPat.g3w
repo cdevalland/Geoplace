@@ -1,0 +1,66 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.22920183178
+Rotations de Rxyz: verticale: 76.00966072304 horizontale: 24.59476659031 frontale: -4.62933826994
+Paramètres de position de Rxyz: 0.5, 0.6243
+
+z réel libre de [0.707,3]
+   Objet libre z, paramètre: 2.107
+A0 point de coordonnées (1,0,0) dans le repère Rxyz
+   Dessin de A0: marque non dessinée
+A1 point de coordonnées (0,1,0) dans le repère Rxyz
+   Dessin de A1: marque non dessinée
+A3 point de coordonnées (0,-1,0) dans le repère Rxyz
+   Dessin de A3: marque non dessinée
+A2 point de coordonnées (-1,0,0) dans le repère Rxyz
+   Dessin de A2: marque non dessinée
+A4 point de coordonnées (0,0,0.01) dans le repère Rxyz
+   Dessin de A4: marque non dessinée
+P0 polyèdre convexe de sommets A0A1A2A3A4
+   Dessin de P0: non dessiné
+a réel libre de [0.5,1]
+   Objet libre a, paramètre: 0.70999999999
+   Pas de pilotage au clavier de a: 0.01 (non modifiable)
+Q0 patron du polyèdre P0, coefficient d'ouverture a
+   Dessin de Q0: rouge, opaque
+B0 point de coordonnées (0.5,0.5,z) dans le repère Rxyz
+   Dessin de B0: marque non dessinée
+B1 point de coordonnées (0.5,-0.5,z) dans le repère Rxyz
+   Dessin de B1: marque non dessinée
+B2 point de coordonnées (-0.5,-0.5,z) dans le repère Rxyz
+   Dessin de B2: marque non dessinée
+B3 point de coordonnées (-0.5,0.5,z) dans le repère Rxyz
+   Dessin de B3: marque non dessinée
+B4 point de coordonnées (0,0,z-0.707) dans le repère Rxyz
+   Dessin de B4: marque non dessinée
+P1 polyèdre convexe de sommets B0B1B2B3B4
+   Dessin de P1: non dessiné
+b réel libre de [0.563,1]
+   Objet libre b, paramètre: 0.8
+   Pas de pilotage au clavier de b: 0.01 (non modifiable)
+Q1 patron du polyèdre P1, coefficient d'ouverture b
+   Dessin de Q1: bleu, opaque
+P3 polyèdre convexe de sommets A0A1A2A3B0B1B2B3
+   Dessin de P3: opaque, non dessiné
+
+Cm0 (touche B) sélection de b pour pilotage au clavier
+Cm1 (touche R) sélection de a pour pilotage au clavier
+Cm2 (touche Z) sélection de z pour pilotage au clavier
+
+Objet libre actif au clavier: z
+Noms des points non affichés
+
+Plan de face par défaut: A1B1B2 en 12 étapes
+
+Plan A0B0B1 isolé par défaut
+
+Commentaire
+  Solide constitué de deux patrons qui se raccordent.
+Le patron rouge, développé est un carré de côté 2.
+On plie suivant les segments joignant les milieux des côtés.
+
+ Commandes
+Touche \R\: l'ouverture du patron \R\ouge est commandée par les flèches du clavier.
+Touche \B\: l'ouverture du patron \B\leu est commandée par les flèches du clavier.
+Touche \Z\:  la position du patron bleu est commandée par les flèches du clavier.

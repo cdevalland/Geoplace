@@ -1,0 +1,52 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 2
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: rouge
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: rouge
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: rouge, nom au-dessus, nom à droite
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: rouge, nom au-dessus, nom à gauche, marque épaisse
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: rouge
+F image de B par la translation de vecteur 2avec(k)
+   Dessin de F: rouge, nom au-dessus, nom à gauche
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: rouge
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: rouge
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: bleu, opaque, non dessiné
+O point d'intersection des droites (AG) et (HB)
+   Dessin de O: marque épaisse, nom non dessiné, non dessiné
+o1 image de O dans la symétrie par rapport au plan FGC
+   Dessin de o1: rouge
+o4 image de O dans la symétrie par rapport au plan BCD
+   Dessin de o4: rouge
+o2 image de O dans la symétrie par rapport au plan FGH
+   Dessin de o2: rouge
+o3 image de O dans la symétrie par rapport au plan EHD
+   Dessin de o3: rouge
+o5 image de O dans la symétrie par rapport au plan FBA
+   Dessin de o5: rouge
+o6 image de O dans la symétrie par rapport au plan GCD
+   Dessin de o6: rouge
+rbd polyèdre convexe de sommets ABCDEFGHo1o2o3o4o5o6
+   Dessin de rbd: rouge, opaque
+Parties cachées en pointillé
+
+Commentaire
+Rhombododecaèdre :  Polyèdre dont les douze faces sont des
+losanges identiques mais assemblés par trois autour de certains 
+sommets et par quatre autour de certains autres.
+(ce qui l'empêche d'être classé dans les polyèdres réguliers).
+On l'obtient à partir d'un cube : on construit les symétriques
+du centre du cube par rapport à ses faces et on  joint les quatorze
+points (les 8 sommets du cube + les 6 symétriques du centre)
+

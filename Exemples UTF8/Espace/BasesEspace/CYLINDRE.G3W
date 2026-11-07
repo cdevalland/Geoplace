@@ -1,0 +1,28 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.07835261665
+Rotations de Rxyz: verticale: -145.69115634 horizontale: 10.278693041 frontale: -13.75062195
+
+a réel libre de [0,10]
+   Objet libre a, paramètre: 3.2292148029
+A point libre dans l'espace
+   Objet libre A, paramètres: -0.38421493094, -0.65744773947, 3.7413628829
+   Dessin de A: bleu foncé
+B point libre dans l'espace
+   Objet libre B, paramètres: -0.89041459959, -2.4907793333, -3.6022139407
+   Dessin de B: bleu foncé
+C cylindre de rayon a et d'axe le segment [AB] (unité de longueur Uxyz)
+   Dessin de C: bleu foncé, opaque
+
+Hauteur de la zone des affichages: 24
+Af0 affichage du scalaire a (2 décimales)
+   Position de l'affichage Af0: (1,1)
+
+Objet libre actif au clavier: a
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+A et B sont libres, le rayon de la base est \a\, libre dans [0 , 10]

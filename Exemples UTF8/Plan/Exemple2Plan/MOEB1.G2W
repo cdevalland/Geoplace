@@ -1,0 +1,38 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -2.8424772766, Xmax: 2.3015556452, Ymax: 2.612922643
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+u réel libre
+   Objet libre u, paramètre: 2.5095376464
+v réel libre
+   Objet libre v, paramètre: 0.67479554827
+D droite d'équation cos(u)X+sin(u)Y=v (repère Roxy)
+   Objet dessinable D, particularités: ciel foncé
+C cercle de centre o et de rayon 1 (unité Uoxy)
+
+Objet libre actif au clavier: v
+Importation active
+Noms des points non affichés
+
+Commentaire
+*******************************************************************
+            Ce fichier est associé au fichier Moeb2.
+Charger Moeb1 et Moeb2 ensemble et les mettre en mosaïque.
+*******************************************************************
+ 
+  Il est destiné à illustrer la communication entre deux figures.
+ 
+La situation
+------------
+  Dans Moeb2 un point M se déplace dans un cadre, u et v
+sont ses coordonnées.
+  Dans Moeb1, u et v sont deux réels libres et on a construit 
+la droite d'équation cos(u) X + sin(u) Y = v.
+ 
+Actions prévues
+---------------
+  Activer l'article Importer de Moeb1 et déplacer le point M
+à la souris dans Moeb2. La droite de Moeb1 se modifie.
+ 

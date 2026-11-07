@@ -1,0 +1,99 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: vert foncé, dessiné
+
+r réel libre de [-pi,pi]
+   Objet libre r, paramètre: -0.38554367728
+x = 2cos(r)-cos(2r)
+y = 2sin(r)+sin(2r)
+x' = -2sin(r)+2sin(2r)
+y' = 2cos(r)+2cos(2r)
+C courbe paramétrée par X=2cos(t)-cos(2t), Y=2sin(t)+sin(2t), t décrivant [-pi,pi] (500 points, repère Roxy)
+   Objet dessinable C, particularités: bleu, points liés
+M point de coordonnées (2cos(r)-cos(2r),2sin(r)+sin(2r)) dans le repère Roxy
+   Objet dessinable M, particularités: rouge foncé
+vec(v) (x',y') (repère Roxy)
+T image de M par la translation de vecteur vec(v)
+   Objet dessinable T, particularités: non dessiné
+l longueur du segment [MT] (unité de longueur Uoxy)
+T' point d'abscisse 1-0.2/l dans le repère (MT)
+   Objet dessinable T', particularités: rouge foncé, non dessiné
+Segment [MT]
+   Objet dessinable [MT], particularités: rouge foncé, trait épais
+T1 image de T' par la rotation de centre T et d'angle 40 (degré)
+   Objet dessinable T1, particularités: non dessiné
+T2 image de T' par la rotation de centre T et d'angle -40 (degré)
+   Objet dessinable T2, particularités: non dessiné
+Segment [TT1]
+   Objet dessinable [TT1], particularités: rouge foncé, trait épais
+Segment [TT2]
+   Objet dessinable [TT2], particularités: rouge foncé, trait épais
+M' image de M par la rotation de centre o et d'angle 2pi/3 (radian)
+   Objet dessinable M', particularités: rouge foncé, non dessiné
+Segment [oM]
+   Objet dessinable [oM], particularités: rouge foncé, trait épais, non dessiné
+Segment [oM']
+   Objet dessinable [oM'], particularités: rouge foncé, trait épais, non dessiné
+lM1 longueur du segment [oM] (unité de longueur Uoxy)
+lM2 longueur du segment [oM'] (unité de longueur Uoxy)
+M1 point d'abscisse 0.4/lM1 dans le repère (oM)
+   Objet dessinable M1, particularités: non dessiné
+M'1 point d'abscisse 0.4/lM2 dans le repère (oM')
+   Objet dessinable M'1, particularités: non dessiné
+a arc d'origine M1 et d'extrémité M'1 sur un cercle de centre o
+   Objet dessinable a, particularités: rouge foncé, rempli avec la couleur du fond, non dessiné
+
+Cm0 (touche V) dessin en bloc de [MT], [TT1], [TT2]
+Cm1 (touche R) dessin en bloc de [oM], M', [oM'], a
+
+Pilotage en boucle pour: r
+
+Objet libre actif au clavier: r
+
+Angles en degrés par défaut
+
+Heure mise à jour toutes les 50 ms
+
+Commentaire
+Un exemple de courbe paramétrée
+================================
+La courbe paramétrée C dessinée est  de représentation paramétrique
+x(t) = 2 cost - cos(2t)
+y(t) = 2 sint + sin(2t)
+pour t variant dans [-\pi\,\pi\]
+Elle nous fournit le prétexte pour deux illustrations.
+ 
+                      Illustration 1
+                      ==============
+Le dessin montre un point M de cette courbe. Ce point a été défini
+par ses coordonnées, dépendant d'une variable réelle r de l'intervalle
+[-\pi\,\pi\].
+Par le point M, on a tracé un représentant d'un vecteur \vec(u)\ égal 
+au vecteur dérivé du vecteur \vec(o,M)\.
+On illustre ici un point du cours, le fait que le vecteur dérivé, quand il
+n'est pas nul, dirige la tangente à la courbe paramétrée C.
+ 
+Actions prévues :
+================
+M est pilotable au clavier (par l'intermédiaire de la variable r).
+ 
+ 
+                      Illustration 2
+                      ==============
+Cette seconde illustration met en évidence une propriété géométrique
+de la courbe C, son invariance par la rotation de centre o et d'angle
+\2pi/3\.
+ 
+Actions prévues :
+================
+Effacer les éléments de la première illustration en appuyant sur la touche
+V (la même touche pourra les faire réapparaître).
+Appuyer sur la touche R pour voir les éléments de la seconde illustration
+(la même touche pour les faire disparaitre).
+Ces deux touches sont associées à deux commandes Cm0 et Cm1.
+
+Quand on déplace M au clavier, on peut voir le point M', image de M 
+par la rotation de centre o et d'angle \2pi/3\, se déplacer sur la courbe C.
+ 

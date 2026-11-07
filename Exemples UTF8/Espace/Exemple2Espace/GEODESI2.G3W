@@ -1,0 +1,99 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.06139132535
+Rotations de Rxyz: verticale: -85.391229896 horizontale: 10.391881701 frontale: 0.06659423456
+Paramètres de position de Rxyz: 0.4659, 0.4771
+Dessin de o: gris, non dessiné
+Dessin de ox: gris, non dessiné
+Dessin de oy: gris, non dessiné
+Dessin de oz: gris, non dessiné
+
+r = 4
+S sphère de centre o et de rayon r (unité de longueur Uxyz)
+   Dessin de S: opaque
+B point libre sur la sphère S
+   Objet libre B, paramètres: 112.82898786, 4.5181642534
+   Dessin de B: rouge, nom au-dessous, marque épaisse
+A point libre sur la sphère S
+   Objet libre A, paramètres: 42.182281625, 34.004194385
+   Dessin de A: rouge, nom au-dessous, marque épaisse
+p1 plan médiateur du segment [BA]
+I milieu du segment [BA]
+   Dessin de I: gris, non dessiné
+c1 cercle de centre I et de rayon 1 dans le plan p1 (unité Uxyz)
+   Dessin de c1: gris, non dessiné
+m point libre sur le cercle c1
+   Objet libre m, paramètre: 35.860878298
+   Dessin de m: gris, non dessiné
+C section de la sphère S par le plan BAm
+   Dessin de C: gris foncé
+O' centre du cercle C
+   Dessin de O': rouge, nom à droite, marque épaisse, non dessiné
+a = r+0.5+rac(r^2-BA^2/4) (unité de longueur Uxyz)
+A' point sur demi-droite [IB), distance à l'origine r+0.5 (unité de longueur Uxyz)
+   Dessin de A': non dessiné
+A1 image de A' par la translation de vecteur avec(I,m)
+   Dessin de A1: non dessiné
+B' point sur demi-droite [IA), distance à l'origine r+0.5 (unité de longueur Uxyz)
+   Dessin de B': non dessiné
+B1 image de B' par la translation de vecteur avec(I,m)
+   Dessin de B1: non dessiné
+A2 image de A1 par la symétrie d'axe (BA)
+   Dessin de A2: non dessiné
+B2 image de B1 par la symétrie d'axe (BA)
+   Dessin de B2: non dessiné
+p polygone convexe de sommets A1A2B2B1
+   Dessin de p: opaque
+Segment [A'B']
+   Dessin de [A'B']: gris
+O" image de O' par la translation de vecteur vec(O',B)§vec(O',A) (unité de longueur Uxyz)
+   Dessin de O": non dessiné
+Arc arc de cercle d'axe (O'O"), d'origine B et d'extrémité A
+   Dessin de Arc: rouge, trait épais
+vec(n) = vec(O',B)§vec(O',A) (unité de longueur Uxyz)
+ray rayon de C (unité de longueur Uxyz)
+Ang mesure de l'angle géométrique BO'A en radian
+L = ray*Ang
+Adeg mesure de l'angle géométrique AO'B en degré
+O point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de O: non dessiné
+
+Hauteur de la zone des affichages: 30
+Af0 affichage du scalaire L (3 décimales)
+   Dessin de Af0: rouge
+   Position de l'affichage Af0: (314,2)
+Af1 affichage du scalaire Adeg (3 décimales)
+   Position de l'affichage Af1: (14,1)
+
+Cm0 (touche C) dessin en bloc de O, O'
+
+Objet libre actif au clavier: m
+
+Sélection pour trace: O'
+
+Double cadre limitant l'image (impression ou copie) : (0.25 , 0.01) >> (0.65 , 0.43) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+
+Angles en degrés par défaut
+Parties cachées en pointillé
+
+Commentaire
+Situation
+---------
+  Longueur des chemins plans tracés sur une sphère
+entre deux points donnés de la sphère.
+  \L\ est cette longueur et \A_(deg)\ est la mesure en 
+degrés de l'angle \AO'B\ où \O'\ est le centre du cercle
+contenant l'arc \AB\.
+
+Actions prévues
+---------------
+  Piloter au clavier le plan variable qui tourne
+autour de la droite (\AB\).
+  Lorsqu'on a trouvé la plus petite valeur de \L\, on
+peut faire dessiner le centre de la sphère et le
+centre du cercle passant par \A\ et \B\ en appuyant sur
+la touche \C\.
+

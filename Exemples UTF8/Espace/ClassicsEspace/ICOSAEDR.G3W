@@ -1,0 +1,42 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -6.1570303505 horizontale: 23.784555071 frontale: -4.1984676875
+
+a = 2
+phi = a*(1+rac(5))/2
+A point de coordonnées (0,phi,a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (0,phi,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (0,-phi,a) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (0,-phi,-a) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+E point de coordonnées (a,0,phi) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+F point de coordonnées (a,0,-phi) dans le repère Rxyz
+   Dessin de F: marque non dessinée
+G point de coordonnées (-a,0,phi) dans le repère Rxyz
+   Dessin de G: marque non dessinée
+H point de coordonnées (-a,0,-phi) dans le repère Rxyz
+   Dessin de H: marque non dessinée
+I point de coordonnées (phi,a,0) dans le repère Rxyz
+   Dessin de I: marque non dessinée
+J point de coordonnées (phi,-a,0) dans le repère Rxyz
+   Dessin de J: marque non dessinée
+K point de coordonnées (-phi,a,0) dans le repère Rxyz
+   Dessin de K: marque non dessinée
+L point de coordonnées (-phi,-a,0) dans le repère Rxyz
+   Dessin de L: marque non dessinée
+P polyèdre convexe de sommets ABCDEFGHIJKL
+   Dessin de P: opaque
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+ICOSAÈDRE régulier de centre o : ses 20 faces sont des
+triangles équilatéraux.
+L'icosaèdre régulier est l'un des cinq solides de Platon.

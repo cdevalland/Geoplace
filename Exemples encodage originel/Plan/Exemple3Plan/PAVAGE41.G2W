@@ -1,0 +1,225 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Pavé]
+M point donné
+u transformation donnée
+A image de M par la translation de vecteur 2vec(i)
+B image de M par la transformation u
+C image de M par la translation de vecteur 2(vec(i)+vec(j))
+D image de B par la rotation de centre C et d'angle -pi/2 (radian)
+A1 image de A par la rotation de centre M et d'angle pi/2 (radian)
+B1 image de B par la rotation de centre M et d'angle pi/2 (radian)
+C1 image de C par la rotation de centre M et d'angle pi/2 (radian)
+D1 image de D par la rotation de centre M et d'angle pi/2 (radian)
+A2 image de A1 par la rotation de centre M et d'angle pi/2 (radian)
+B2 image de B1 par la rotation de centre M et d'angle pi/2 (radian)
+C2 image de C1 par la rotation de centre M et d'angle pi/2 (radian)
+D2 image de D1 par la rotation de centre M et d'angle pi/2 (radian)
+A3 image de A2 par la rotation de centre M et d'angle pi/2 (radian)
+B3 image de B2 par la rotation de centre M et d'angle pi/2 (radian)
+C3 image de C2 par la rotation de centre M et d'angle pi/2 (radian)
+D3 image de D2 par la rotation de centre M et d'angle pi/2 (radian)
+P polygone BCDB1C1D1B2C2D2B3C3D3
+Description de l'interface
+P pavé par M et u
+Antécédent 1 (point):
+Antécédent 2 (transformation):
+Résultat (polygone):
+Aide particulière non écrite.
+Fin de [Pavé]
+
+
+Position de Roxy: Xmin: -17.514298726, Xmax: 13.003279399, Ymax: 18.47771996
+Objet dessinable Roxy, particularités: bleu, avec quadrillage, dessiné
+
+M point libre
+   Objet libre M, paramètres: 0.52684550523, 0.94446595737
+   Objet dessinable M, particularités: rouge, nom à gauche, marque épaisse
+u translation transformant o en M
+M01 point libre à coordonnées entières (repère Roxy)
+   Objet libre M01, paramètres: 0, 0
+   Objet dessinable M01, particularités: bleu, marque épaisse, nom non dessiné
+P01 pavé par M01 et u
+   Objet dessinable P01, particularités: rempli avec la couleur du fond
+M02 point libre à coordonnées entières (repère Roxy)
+   Objet libre M02, paramètres: 0, 0
+   Objet dessinable M02, particularités: bleu, marque épaisse, nom non dessiné
+P02 pavé par M02 et u
+   Objet dessinable P02, particularités: rempli avec la couleur du fond
+M03 point libre à coordonnées entières (repère Roxy)
+   Objet libre M03, paramètres: 0, 0
+   Objet dessinable M03, particularités: bleu, marque épaisse, nom non dessiné
+P03 pavé par M03 et u
+   Objet dessinable P03, particularités: rempli avec la couleur du fond
+M04 point libre à coordonnées entières (repère Roxy)
+   Objet libre M04, paramètres: 0, 0
+   Objet dessinable M04, particularités: bleu, marque épaisse, nom non dessiné
+P04 pavé par M04 et u
+   Objet dessinable P04, particularités: rempli avec la couleur du fond
+M05 point libre à coordonnées entières (repère Roxy)
+   Objet libre M05, paramètres: 0, 0
+   Objet dessinable M05, particularités: bleu, marque épaisse, nom non dessiné
+P05 pavé par M05 et u
+   Objet dessinable P05, particularités: rempli avec la couleur du fond
+M06 point libre à coordonnées entières (repère Roxy)
+   Objet libre M06, paramètres: 0, 0
+   Objet dessinable M06, particularités: bleu, marque épaisse, nom non dessiné
+P06 pavé par M06 et u
+   Objet dessinable P06, particularités: rempli avec la couleur du fond
+M07 point libre à coordonnées entières (repère Roxy)
+   Objet libre M07, paramètres: 0, 0
+   Objet dessinable M07, particularités: bleu, marque épaisse, nom non dessiné
+P07 pavé par M07 et u
+   Objet dessinable P07, particularités: rempli avec la couleur du fond
+M10 point libre à coordonnées entières (repère Roxy)
+   Objet libre M10, paramètres: 0, 0
+   Objet dessinable M10, particularités: bleu, marque épaisse, nom non dessiné
+P10 pavé par M10 et u
+   Objet dessinable P10, particularités: rempli avec la couleur du fond
+M11 point libre à coordonnées entières (repère Roxy)
+   Objet libre M11, paramètres: 0, 0
+   Objet dessinable M11, particularités: bleu, marque épaisse, nom non dessiné
+P11 pavé par M11 et u
+   Objet dessinable P11, particularités: rempli avec la couleur du fond
+M12 point libre à coordonnées entières (repère Roxy)
+   Objet libre M12, paramètres: 0, 0
+   Objet dessinable M12, particularités: bleu, marque épaisse, nom non dessiné
+P12 pavé par M12 et u
+   Objet dessinable P12, particularités: rempli avec la couleur du fond
+M13 point libre à coordonnées entières (repère Roxy)
+   Objet libre M13, paramètres: 0, 0
+   Objet dessinable M13, particularités: bleu, marque épaisse, nom non dessiné
+P13 pavé par M13 et u
+   Objet dessinable P13, particularités: rempli avec la couleur du fond
+M14 point libre à coordonnées entières (repère Roxy)
+   Objet libre M14, paramètres: 0, 0
+   Objet dessinable M14, particularités: bleu, marque épaisse, nom non dessiné
+P14 pavé par M14 et u
+   Objet dessinable P14, particularités: rempli avec la couleur du fond
+M15 point libre à coordonnées entières (repère Roxy)
+   Objet libre M15, paramètres: 0, 0
+   Objet dessinable M15, particularités: bleu, marque épaisse, nom non dessiné
+P15 pavé par M15 et u
+   Objet dessinable P15, particularités: rempli avec la couleur du fond
+M16 point libre à coordonnées entières (repère Roxy)
+   Objet libre M16, paramètres: 0, 0
+   Objet dessinable M16, particularités: marque épaisse, nom non dessiné
+P16 pavé par M16 et u
+   Objet dessinable P16, particularités: rempli avec la couleur du fond
+M17 point libre à coordonnées entières (repère Roxy)
+   Objet libre M17, paramètres: 0, 0
+   Objet dessinable M17, particularités: bleu, marque épaisse, nom non dessiné
+P17 pavé par M17 et u
+   Objet dessinable P17, particularités: rempli avec la couleur du fond
+M20 point libre à coordonnées entières (repère Roxy)
+   Objet libre M20, paramètres: 0, 0
+   Objet dessinable M20, particularités: bleu, marque épaisse, nom non dessiné
+P20 pavé par M20 et u
+   Objet dessinable P20, particularités: rempli avec la couleur du fond
+M21 point libre à coordonnées entières (repère Roxy)
+   Objet libre M21, paramètres: 0, 0
+   Objet dessinable M21, particularités: bleu, marque épaisse, nom non dessiné
+P21 pavé par M21 et u
+   Objet dessinable P21, particularités: rempli avec la couleur du fond
+M22 point libre à coordonnées entières (repère Roxy)
+   Objet libre M22, paramètres: 0, 0
+   Objet dessinable M22, particularités: bleu, marque épaisse, nom non dessiné
+P22 pavé par M22 et u
+   Objet dessinable P22, particularités: rempli avec la couleur du fond
+M23 point libre à coordonnées entières (repère Roxy)
+   Objet libre M23, paramètres: 0, 0
+   Objet dessinable M23, particularités: bleu, marque épaisse, nom non dessiné
+P23 pavé par M23 et u
+   Objet dessinable P23, particularités: rempli avec la couleur du fond
+M24 point libre à coordonnées entières (repère Roxy)
+   Objet libre M24, paramètres: 0, 0
+   Objet dessinable M24, particularités: bleu, marque épaisse, nom non dessiné
+P24 pavé par M24 et u
+   Objet dessinable P24, particularités: rempli avec la couleur du fond
+M25 point libre à coordonnées entières (repère Roxy)
+   Objet libre M25, paramètres: 0, 0
+   Objet dessinable M25, particularités: bleu, marque épaisse, nom non dessiné
+P25 pavé par M25 et u
+   Objet dessinable P25, particularités: rempli avec la couleur du fond
+M26 point libre à coordonnées entières (repère Roxy)
+   Objet libre M26, paramètres: 0, 0
+   Objet dessinable M26, particularités: bleu, marque épaisse, nom non dessiné
+P26 pavé par M26 et u
+   Objet dessinable P26, particularités: rempli avec la couleur du fond
+M27 point libre à coordonnées entières (repère Roxy)
+   Objet libre M27, paramètres: 0, 0
+   Objet dessinable M27, particularités: bleu, marque épaisse, nom non dessiné
+P27 pavé par M27 et u
+   Objet dessinable P27, particularités: rempli avec la couleur du fond
+M30 point libre à coordonnées entières (repère Roxy)
+   Objet libre M30, paramètres: 0, 0
+   Objet dessinable M30, particularités: bleu, marque épaisse, nom non dessiné
+P30 pavé par M30 et u
+   Objet dessinable P30, particularités: rempli avec la couleur du fond
+M31 point libre à coordonnées entières (repère Roxy)
+   Objet libre M31, paramètres: 0, 0
+   Objet dessinable M31, particularités: bleu, marque épaisse, nom non dessiné
+P31 pavé par M31 et u
+   Objet dessinable P31, particularités: rempli avec la couleur du fond
+M32 point libre à coordonnées entières (repère Roxy)
+   Objet libre M32, paramètres: 0, 0
+   Objet dessinable M32, particularités: bleu, marque épaisse, nom non dessiné
+P32 pavé par M32 et u
+   Objet dessinable P32, particularités: rempli avec la couleur du fond
+M33 point libre à coordonnées entières (repère Roxy)
+   Objet libre M33, paramètres: 0, 0
+   Objet dessinable M33, particularités: bleu, marque épaisse, nom non dessiné
+P33 pavé par M33 et u
+   Objet dessinable P33, particularités: rempli avec la couleur du fond
+M34 point libre à coordonnées entières (repère Roxy)
+   Objet libre M34, paramètres: 0, 0
+   Objet dessinable M34, particularités: bleu, marque épaisse, nom non dessiné
+P34 pavé par M34 et u
+   Objet dessinable P34, particularités: rempli avec la couleur du fond
+M35 point libre à coordonnées entières (repère Roxy)
+   Objet libre M35, paramètres: 0, 0
+   Objet dessinable M35, particularités: bleu, marque épaisse, nom non dessiné
+P35 pavé par M35 et u
+   Objet dessinable P35, particularités: rempli avec la couleur du fond
+M36 point libre à coordonnées entières (repère Roxy)
+   Objet libre M36, paramètres: 0, 0
+   Objet dessinable M36, particularités: bleu, marque épaisse, nom non dessiné
+P36 pavé par M36 et u
+   Objet dessinable P36, particularités: rempli avec la couleur du fond
+M37 point libre à coordonnées entières (repère Roxy)
+   Objet libre M37, paramètres: 0, 0
+   Objet dessinable M37, particularités: bleu, marque épaisse, nom non dessiné
+P37 pavé par M37 et u
+   Objet dessinable P37, particularités: rempli avec la couleur du fond
+Q0 pavé par o et u
+   Objet dessinable Q0, particularités: gris, rempli avec la couleur du bord
+Q1 pavé par o et u
+
+Cm0 (touche 1) position mémorisée de M01, M02, M03, M04, M05, M06, M07, M10, M11, M12, M13, M14, M15, M16, M17
+   Paramètres pour Cm0: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Cm1 (touche 1) position mémorisée de M20, M21, M22, M23, M24, M25, M26, M27, M30, M31, M32, M33, M34, M35, M36, M37
+   Paramètres pour Cm1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Cm2 (touche 2) position mémorisée de M01, M02, M03, M04, M05, M06, M07, M10, M11, M12, M13, M14, M15, M16, M17
+   Paramètres pour Cm2: -20 -5 -15 -5 -10 -5 15 -5 10 -5 5 -5 -5 -5 0 -5 15 10 10 10 5 10 0 10 -5 10 -10 10 -15 10
+Cm3 (touche 2) position mémorisée de M20, M21, M22, M23, M24, M25, M26, M27, M30, M31, M32, M33, M34, M35, M36, M37
+   Paramètres pour Cm3: -20 10 -20 5 -15 5 -10 5 15 5 10 5 5 5 -5 5 0 5 15 0 10 0 5 0 -20 0 -10 0 -5 0 -15 0
+Cm4 (touche 0) position mémorisée de M01, M02, M03, M04, M05, M06, M07, M10, M11, M12, M13, M14, M15, M16, M17
+   Paramètres pour Cm4: -16 -4 -12 -4 -8 -4 12 -4 8 -4 4 -4 -4 -4 0 -4 12 8 8 8 4 8 0 8 -16 8 -4 8 -8 8
+Cm5 (touche 0) position mémorisée de M20, M21, M22, M23, M24, M25, M26, M27, M30, M31, M32, M33, M34, M35, M36, M37
+   Paramètres pour Cm5: -12 8 -16 4 -12 4 -8 4 12 4 8 4 4 4 -4 4 0 4 12 0 8 0 4 0 -16 0 -8 0 -4 0 -12 0
+
+Commentaire
+ Sur le pavé gris sont empilés de nombreux pavés de même forme.
+On peut les déplacer en utilisant leur centre (bleu) qui est libre sur
+la grille.
+ Essayer de commencer ainsi un pavage du plan.
+ 
+La forme commune des pavés dépend de la position du point libre \M\.
+ 
+ Commandes
+Touches 0, 1 ou 2
+
+ Pour comprendre cet exemple, il vaut mieux avoir compris
+l'exemple Pavage20 qui est expliqué en détail dans la
+brochure.
+Fin de la figure 

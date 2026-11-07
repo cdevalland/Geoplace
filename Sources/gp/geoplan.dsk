@@ -1,0 +1,45 @@
+[Main Window]
+Create=1
+Visible=1
+State=0
+Left=0
+Top=0
+Width=800
+Height=112
+MaxLeft=-1
+MaxTop=-1
+ClientWidth=792
+ClientHeight=78
+
+[Closed Files]
+File_0=SourceModule,'M:\Phil\D4\GP\gpctrl.pas',0,1,2271,3,2284,0,0
+File_1=SourceModule,'M:\Phil\D4\GP\GPAnobj.pas',0,1,80,33,83,0,0
+File_2=SourceModule,'M:\Phil\D4\GP\GPfonction.pas',0,1,587,35,598,0,0
+File_3=SourceModule,'M:\Phil\D4\GP\GPDeTest.pas',0,1,1,26,1,0,0
+
+[Modules]
+Count=0
+EditWindowCount=0
+
+[C:\Program Files\Borland\Delphi4\Projects\ProjectGroup1.bpg]
+FormState=0
+FormOnTop=0
+
+[C:\Documents and Settings\seres\Mes documents\Philippe\D4\GP\geoplan.dpr]
+FormState=0
+FormOnTop=0
+SymbolFile=C:\Documents and Settings\seres\Mes documents\Philippe\D4\GP\geoplan.dsm
+ModSinceCompile=0
+
+[DockHosts]
+DockHostCount=0
+
+[Watches]
+Count=0
+
+[Breakpoints]
+Count=0
+
+[AddressBreakpoints]
+Count=0
+

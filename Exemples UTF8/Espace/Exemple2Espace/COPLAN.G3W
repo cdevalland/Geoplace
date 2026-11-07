@@ -1,0 +1,166 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20.546473826 horizontale: 22.259371175 frontale: 0.58526955472
+
+a = 2
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à droite, marque non dessinée
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: marque non dessinée
+F image de B par la translation de vecteur 2avec(k)
+   Dessin de F: nom au-dessus, nom à gauche, marque non dessinée
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: marque non dessinée
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: marque non dessinée
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: opaque
+u entier libre de [2,6]
+   Objet libre u, paramètre: 4
+R repère (A,vec(A,B)/u,vec(A,D)/u,vec(A,E)/u)
+n entier libre
+   Objet libre n, paramètre: -588
+h = n-4uint(n/(4u))
+p entier libre
+   Objet libre p, paramètre: 5
+v entier libre de [0,u]
+   Objet libre v, paramètre: 1
+M point de coordonnées ((hµ(h<u)+uµ(u<=h<2u)+(u-(h-2u))µ(2u<=h<3u)),(h-u)µ(u<=h<2u)+uµ(2u<=h<3u)+(u-(h-3u))µ(3u<=h<4u),v) dans le repère R
+   Dessin de M: bleu, marque épaisse
+n1 = n-µ(v=0 ou v=u)
+n2 = n+µ(v=0 ou v=u)
+p1 = p-µ(h=0 ou h=u)
+p2 = p+µ(h=0 ou h=u)
+v1 = v-µ(h=0 ou h=u ou h=2u ou h=3u)
+v2 = v+µ(h=0 ou h=u ou h=2u ou h=3u)
+nx entier libre de [1,20]
+   Objet libre nx, paramètre: 7
+x1 = 2aµ(nx=1 ou nx=4 ou nx=6 ou nx=9 ou nx=11 ou nx=13 ou nx=16 ou nx=18)
+x2 = aµ(nx=2 ou nx=7 ou nx=14 ou nx=19)
+ny entier libre de [1,20]
+   Objet libre ny, paramètre: 14
+y1 = 2aµ(ny=1 ou ny=4 ou ny=6 ou ny=9 ou ny=11 ou ny=13 ou ny=16 ou ny=18)
+y2 = aµ(ny=2 ou ny=7 ou ny=14 ou ny=19)
+nz entier libre de [1,20]
+   Objet libre nz, paramètre: 11
+z1 = 2aµ(nz=1 ou nz=4 ou nz=6 ou nz=9 ou nz=11 ou nz=13 ou nz=16 ou nz=18)
+z2 = aµ(nz=2 ou nz=7 ou nz=14 ou nz=19)
+X point de coordonnées (aµ(nx<13)-aµ(nx>8),aµ(nx<6)-aµ(3<nx<9)+aµ(8<nx<11)-aµ(10<nx<13)+aµ(12<nx<18)-aµ(15<nx),-a+x1+x2) dans le repère Rxyz
+   Dessin de X: rouge, marque épaisse
+Y point de coordonnées (aµ(ny<13)-aµ(ny>8),aµ(ny<6)-aµ(3<ny<9)+aµ(8<ny<11)-aµ(10<ny<13)+aµ(12<ny<18)-aµ(15<ny),-a+y1+y2) dans le repère Rxyz
+   Dessin de Y: rouge, marque épaisse
+Z point de coordonnées (aµ(nz<13)-aµ(nz>8),aµ(nz<6)-aµ(3<nz<9)+aµ(8<nz<11)-aµ(10<nz<13)+aµ(12<nz<18)-aµ(15<nz),-a+z1+z2) dans le repère Rxyz
+   Dessin de Z: rouge, marque épaisse
+P polygone convexe de sommets XYZ
+   Dessin de P: rouge, hachures diagonales, non dessiné
+Segment [YX]
+   Dessin de [YX]: rouge, trait épais
+Segment [ZM]
+   Dessin de [ZM]: bleu, trait épais
+S polygone convexe de sommets XYZM
+   Dessin de S: bleu, trait épais, hachures diagonales inverses
+s section du polyèdre cube par le plan XYZ
+   Dessin de s: vert foncé, hachures diagonales, non dessiné
+e polyèdre enveloppe convexe de CAMY
+   Dessin de e: hachures diagonales, non dessiné
+
+Hauteur de la zone des affichages: 22
+Af8 affichage du scalaire u (0 décimales)
+   Position de l'affichage Af8: (5,2)
+
+Cm0 (touche 4) valeur(s) de n1 affectée(s) à n
+Cm1 (touche 6) valeur(s) de n2 affectée(s) à n
+Cm2 (touche 4) sélection de n pour pilotage au clavier
+Cm3 (touche 6) sélection de n pour pilotage au clavier
+Cm4 (touche 2) valeur(s) de v1 affectée(s) à v
+Cm5 (touche 8) valeur(s) de v2 affectée(s) à v
+Cm6 (touche A) affectation aléatoire de nx, ny, nz
+Cm8 (touche S) dessin en bloc de s
+Cm9 (touche U) valeur(s) de u+1 affectée(s) à u
+Cm10 (touche CTRL-U) valeur(s) de u-1 affectée(s) à u
+Cm12 (touche V) dessin en bloc de e
+Cm13 (touche B) valeur(s) de 1, 20, 5 affectée(s) à nx, ny, nz
+Cm14 (touche C) valeur(s) de 4, 17, 5 affectée(s) à nx, ny, nz
+Cm15 (touche D) valeur(s) de 8, 18, 9 affectée(s) à nx, ny, nz
+Cm16 (touche E) valeur(s) de 7, 14, 11 affectée(s) à nx, ny, nz
+Cm17 (touche F) valeur(s) de 19, 5, 16 affectée(s) à nx, ny, nz
+Cm18 (touche G) valeur(s) de 11, 2, 8 affectée(s) à nx, ny, nz
+Cm19 (touche H) valeur(s) de 11, 14, 8 affectée(s) à nx, ny, nz
+
+Objets libres bloqués: n
+
+Sélection pour trace: M
+
+Double cadre limitant l'image (impression ou copie) : (0.28 , 0.1) >> (0.71 , 0.9) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+Parties cachées en pointillé
+
+Commentaire
+Situation
+--------------
+\X, Y et Z\ sont trois points donnés aux sommets 
+ou aux milieux des arêtes d'un cube \ABCDEFGH\. 
+Un point \M\ est déplaçable  avec un pas régulier
+(que l'on peut modifier) sur les arêtes du cube.
+Le but est de placer \M\ de telle manière que 
+les droites \(XY)\ et \(ZM)\ soient coplanaires. 
+Lorsque cela est le cas, la réponse est validée
+par le dessin du polygone \XYZM\.
+
+Actions prévues
+--------------------------
+Déplacement de \M\ et modification du pas de déplacement.
+Affectation aléatoire ou calculée (mémorisation de 7 situations
+de base) des points \X Y\ et \ Z\.
+Dessin de la section du cube par \XYZ\.
+Dessin de l'enveloppe convexe de \XYZM\.
+
+Commandes
+--------------------
+\2 4 6 8\ : déplacement de \M\
+\U et Ctrl-U\ : modification du pas de déplacement
+\A\ : affectation aléatroire de \X, Y et Z\
+\B à H\ : affectations calculées de 7 situations.
+\S\ : dessin de la section du cube par \XYZ\
+\V\ : dessin de l'enveloppe convexe de \XYZM\
+
+Commentaire sur la réalisation
+--------------------------------------------------
+Le point \M\ est "piloter" à l'aide des touches 2, 4, 6 et 8
+correspondant aux  flèches du pavé numérique. 
+Ce sont en fait des commandes d'affectation calculée
+(et de sélection pour pilotage au clavier) qui augmentent
+ou diminuent de une unité (fraction du côté en fonction
+d'un paramètre u modifiable) les coordonnées de \M\ 
+dans un repère \R\, repère "naturel" du cube.
+Le point \M\ se déplace avec les touches "horizontales" (4 et 6)
+sur les carrés \ABCD\ et \EFGH\ 
+et avec les touches verticales (2 et 8) 
+sur les arêtes \AE\ \BF\ \CG\ et \DH\. 
+Lorsque le point \M\ est "à l'intérieur" d'un arête, 
+seul le déplacement légitime ("horizontal" ou "vertical") 
+est autorisé. Ceci est rendu possible par l'usage de fonction \µ\ 
+qui rendent inopérantes les affectations non souhaitées.
+En revanche lorsque \M\ est sur un sommet, à un croisement ,
+toutes les directions sont possibles.
+
+Pour ce qui est de l'affectation aléatoire ou calculée 
+des points \X, Y et Z\, nous avons donné un numéro 
+à chacune des 20 positions possibles pour chaque point 
+et (en utilisant des fonctions \µ\) 
+calculé les coordonnées de \X Y et Z\ dans \Rxyz\ 
+en fonction de ce numéro. 
+En cas d'affectation aléatoire, 
+il n'est donc pas impossible que deux de ces points
+ (ou les trois ! ) soient confondus,
+ mais la probabilité est faible (de l'ordre de 0.14).
+

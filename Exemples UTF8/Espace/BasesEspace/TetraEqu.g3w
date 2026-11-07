@@ -1,0 +1,32 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 19.086503693 horizontale: 37.000620153 frontale: -25.500351966
+
+a = 1
+b = 2
+c = 3
+A point de coordonnées (-a,-b,c) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,-b,-c) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (a,b,c) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a,b,-c) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+ttra polyèdre convexe de sommets ABCD
+   Dessin de ttra: opaque
+Parties cachées en pointillé
+
+Plan de face par défaut: ABC en 1 étapes
+
+Commentaire
+ABCD est un tétraèdre équifacial ( côtés opposés isométriques)
+d'isobarycentre o.
+\vec(A,B)\ = \2avec(i)\ - \2cvec(k)\
+\vec(C,D)\ = - \2avec(i)\ - \2cvec(k)\
+\vec(A,C)\ = \2avec(i)\ + \2bvec(j)\
+\vec(B,D)\= - \2avec(i)\ + \2bvec(j)\
+\vec(A,D)\= \2bvec(j)\ - \2cvec(k)\
+\vec(B,C)\ = \2bvec(j)\ + \2cvec(k)\

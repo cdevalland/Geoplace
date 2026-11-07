@@ -1,0 +1,55 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08638375985
+Rotations de Rxyz: verticale: -27.92136093686 horizontale: 31.36268271104 frontale: 3.60915534989
+
+A point de coordonnées (2,-2,-2) dans le repère Rxyz
+   Dessin de A: bleu foncé, marque non dessinée
+B point de coordonnées (2,2,-2) dans le repère Rxyz
+   Dessin de B: bleu foncé, marque non dessinée
+C point de coordonnées (-2,2,-2) dans le repère Rxyz
+   Dessin de C: bleu foncé, marque non dessinée
+D point de coordonnées (-2,-2,-2) dans le repère Rxyz
+   Dessin de D: bleu foncé, marque non dessinée
+E image de A par la translation de vecteur 4vec(k)
+   Dessin de E: bleu foncé, marque non dessinée
+F image de B par la translation de vecteur 4vec(k)
+   Dessin de F: bleu foncé, marque non dessinée
+G image de C par la translation de vecteur 4vec(k)
+   Dessin de G: bleu foncé, marque non dessinée
+H image de D par la translation de vecteur 4vec(k)
+   Dessin de H: bleu foncé, marque non dessinée
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: bleu foncé
+p1 polygone convexe de sommets EFGH
+M point libre dans le polygone p1
+   Objet libre M, paramètres: 0.70959300709, 0.36265214009
+p2 polygone convexe de sommets ABCD
+N point libre dans le polygone p2
+   Objet libre N, paramètres: 0.43670847893, 0.67057478516
+p3 polygone convexe de sommets BCGF
+P point libre dans le polygone p3
+   Objet libre P, paramètres: 0.81999786469, 0
+T polygone convexe de sommets MNP
+   Dessin de T: rouge, opaque
+a = NM (unité de longueur Uxyz)
+b = PM (unité de longueur Uxyz)
+c = PN (unité de longueur Uxyz)
+Parties cachées en pointillé
+
+Commentaire
+$g$rTricub1$N$n
+ M, N et P sont trois points libres dans des
+faces d'un cube.
+ On s'intéresse au triangle MNP.
+
+ Charger la figure  $rTricub2$n et mettre les figures
+$rTricub1$n et $rTricub2$n en mosaïque.
+ La figure $rTricub2$n montre le triangle MNP de
+ face.
+
+ Déplacer les points M, N et P sur $rTricub1$n et
+observer les propriétés du triangle MNP
+sur $rTricub2$n.
+Fin de la figure

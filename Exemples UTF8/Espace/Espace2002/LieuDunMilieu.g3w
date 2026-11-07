@@ -1,0 +1,57 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -94.13562861207 horizontale: -10.87034188054 frontale: 50.39099579819
+Paramètres de position de Rxyz: 0.5012, 0.368
+
+c1 point libre dans l'espace
+   Objet libre c1, paramètres: 0.72088122102, -0.44667624536, 3.55903791119
+   Dessin de c1: non dessiné
+c2 point libre dans l'espace
+   Objet libre c2, paramètres: -1.0571225499, 1.26313979721, 0.33317176284
+   Dessin de c2: bleu, non dessiné
+m1 point libre dans l'espace
+   Objet libre m1, paramètres: 1.9020574193, -1.77660014766, -0.02364578014
+   Dessin de m1: non dessiné
+m2 point libre dans l'espace
+   Objet libre m2, paramètres: 3.92093986087, 1.47225110978, 0.26060094871
+   Dessin de m2: non dessiné
+C1 cercle d'axe (oc1) passant par m1
+   Dessin de C1: non dessiné
+C2 cercle d'axe (oc2) passant par m2
+   Dessin de C2: non dessiné
+M1 point libre sur le cercle C1
+   Objet libre M1, paramètre: 1.20879795613
+   Dessin de M1: non dessiné
+M2 point libre sur le cercle C2
+   Objet libre M2, paramètre: -1.20938912864
+   Dessin de M2: non dessiné
+I milieu du segment [M1M2]
+   Dessin de I: non dessiné
+L lieu du point I, pilotes M1 et M2 (30 x 20 points)
+   Dessin de L: bleu, points liés
+
+Commentaire
+$g$r LieuDunMilieu $n$N
+
+$G$kSituation$N$n
+
+Une surface de l'espace est représentée par un maillage 
+obtenu comme lieu de point. Les pilotes sont des points
+libres de l'espace.
+
+$G$kActions prévues$N$n
+
+Comme  toujours, la souris ou une combinaison de touches 
+du clavier permettent d'observer différentes vues de la figure.
+
+$G$kCommentaire sur la réalisation$N$n
+
+A partir de quatre points libres de l'espace, on a construit 
+deux cercles \C_1\ et \C_2\.
+Deux points \M_1\ et \M_2\ sont respectivement libres sur ces deux 
+cercles. I est le milieu de [\M_1M_2\].
+Le maillage L est le lieu du point I, piloté par les deux points \M_1\ et \M_2\,
+réalisé avec respectivement 30 valeurs pour \M_1\ et 20 valeurs pour \M_2\.
+Fin de la figure

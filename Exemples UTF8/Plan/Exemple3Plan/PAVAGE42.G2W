@@ -1,0 +1,193 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Pavé]
+M point donné
+u transformation donnée
+v transformation donnée
+k réel donné
+B image de M par la translation de vecteur 10vec(i)
+C image de M par la transformation u
+D image de M par la translation de vecteur 10vec(i)+10vec(j)
+E image de C par la rotation de centre D et d'angle -pi/2 (radian)
+F image de B par la rotation de centre M et d'angle pi/2 (radian)
+A image de M par la transformation v
+G image de A par la rotation de centre M et d'angle pi/2 (radian)
+A' image de A par la rotation de centre M et d'angle kpi/2 (radian) 
+B' image de B par la rotation de centre M et d'angle kpi/2 (radian) 
+C' image de C par la rotation de centre M et d'angle kpi/2 (radian) 
+D' image de D par la rotation de centre M et d'angle kpi/2 (radian) 
+E' image de E par la rotation de centre M et d'angle kpi/2 (radian) 
+F' image de F par la rotation de centre M et d'angle kpi/2 (radian) 
+G' image de G par la rotation de centre M et d'angle kpi/2 (radian) 
+P polygone MA'B'C'D'E'F'G'
+Description de l'interface
+P Pavé en M,u,v,k
+Centre de rotation (point):
+Antécédent 2 (transformation):
+Antécédent 3 (transformation):
+Type de pavé [0..3] (réel):
+Nom du pavé (polygone):
+Aide particulière non écrite.
+Fin de [Pavé]
+
+
+Position de Roxy: Xmin: -41.580730686, Xmax: 51.551526777, Ymax: 49.017768693
+Objet dessinable Roxy, particularités: rouge, avec quadrillage, non dessiné
+
+M point libre à coordonnées entières (repère Roxy)
+   Objet libre M, paramètres: -51, 30
+C point libre
+   Objet libre C, paramètres: -42.861130752, 37.426778618
+   Objet dessinable C, particularités: bleu, marque épaisse
+u translation transformant M en C
+A point libre
+   Objet libre A, paramètres: -44.613257158, 39.04412607
+   Objet dessinable A, particularités: bleu, marque épaisse
+v translation transformant M en A
+M01 point libre à coordonnées entières (repère Roxy)
+   Objet libre M01, paramètres: 32, 18
+   Objet dessinable M01, particularités: rouge, marque épaisse, nom non dessiné
+M02 point libre à coordonnées entières (repère Roxy)
+   Objet libre M02, paramètres: 12, 15
+   Objet dessinable M02, particularités: rouge, marque épaisse, nom non dessiné
+M03 point libre à coordonnées entières (repère Roxy)
+   Objet libre M03, paramètres: 40, 0
+   Objet dessinable M03, particularités: rouge, marque épaisse, nom non dessiné
+M04 point libre à coordonnées entières (repère Roxy)
+   Objet libre M04, paramètres: -3, 26
+   Objet dessinable M04, particularités: rouge, marque épaisse, nom non dessiné
+P01 Pavé en M01,u,v,1
+   Objet dessinable P01, particularités: gris foncé
+P02 Pavé en M02,u,v,2
+   Objet dessinable P02, particularités: gris foncé
+P03 Pavé en M03,u,v,3
+   Objet dessinable P03, particularités: gris foncé
+P04 Pavé en M04,u,v,0
+   Objet dessinable P04, particularités: gris foncé
+M11 point libre à coordonnées entières (repère Roxy)
+   Objet libre M11, paramètres: -46, -10
+   Objet dessinable M11, particularités: rouge, marque épaisse, nom non dessiné
+M12 point libre à coordonnées entières (repère Roxy)
+   Objet libre M12, paramètres: 63, 10
+   Objet dessinable M12, particularités: rouge, marque épaisse, nom non dessiné
+M13 point libre à coordonnées entières (repère Roxy)
+   Objet libre M13, paramètres: 15, 38
+   Objet dessinable M13, particularités: rouge, marque épaisse, nom non dessiné
+M14 point libre à coordonnées entières (repère Roxy)
+   Objet libre M14, paramètres: 40, 20
+   Objet dessinable M14, particularités: rouge, marque épaisse, nom non dessiné
+P11 Pavé en M11,u,v,1
+   Objet dessinable P11, particularités: gris foncé
+P12 Pavé en M12,u,v,2
+   Objet dessinable P12, particularités: gris foncé
+P13 Pavé en M13,u,v,3
+   Objet dessinable P13, particularités: gris foncé
+P14 Pavé en M14,u,v,0
+   Objet dessinable P14, particularités: gris foncé
+M21 point libre à coordonnées entières (repère Roxy)
+   Objet libre M21, paramètres: -44, 14
+   Objet dessinable M21, particularités: rouge, marque épaisse, nom non dessiné
+M22 point libre à coordonnées entières (repère Roxy)
+   Objet libre M22, paramètres: -23, 3
+   Objet dessinable M22, particularités: rouge, marque épaisse, nom non dessiné
+M23 point libre à coordonnées entières (repère Roxy)
+   Objet libre M23, paramètres: 24, -19
+   Objet dessinable M23, particularités: rouge, marque épaisse, nom non dessiné
+M24 point libre à coordonnées entières (repère Roxy)
+   Objet libre M24, paramètres: 10, -26
+   Objet dessinable M24, particularités: rouge, marque épaisse, nom non dessiné
+P21 Pavé en M21,u,v,1
+   Objet dessinable P21, particularités: gris foncé
+P22 Pavé en M22,u,v,2
+   Objet dessinable P22, particularités: gris foncé
+P23 Pavé en M23,u,v,3
+   Objet dessinable P23, particularités: gris foncé
+P24 Pavé en M24,u,v,0
+   Objet dessinable P24, particularités: gris foncé
+M31 point libre à coordonnées entières (repère Roxy)
+   Objet libre M31, paramètres: 65, 29
+   Objet dessinable M31, particularités: rouge, marque épaisse, nom non dessiné
+M32 point libre à coordonnées entières (repère Roxy)
+   Objet libre M32, paramètres: 20, 0
+   Objet dessinable M32, particularités: rouge, marque épaisse, nom non dessiné
+M33 point libre à coordonnées entières (repère Roxy)
+   Objet libre M33, paramètres: -28, 37
+   Objet dessinable M33, particularités: rouge, marque épaisse, nom non dessiné
+M34 point libre à coordonnées entières (repère Roxy)
+   Objet libre M34, paramètres: 27, -2
+   Objet dessinable M34, particularités: rouge, marque épaisse, nom non dessiné
+P31 Pavé en M31,u,v,1
+   Objet dessinable P31, particularités: gris foncé
+P32 Pavé en M32,u,v,2
+   Objet dessinable P32, particularités: gris foncé
+P33 Pavé en M33,u,v,3
+   Objet dessinable P33, particularités: gris foncé
+P34 Pavé en M34,u,v,0
+   Objet dessinable P34, particularités: gris foncé
+M41 point libre à coordonnées entières (repère Roxy)
+   Objet libre M41, paramètres: 55, -32
+   Objet dessinable M41, particularités: rouge, marque épaisse, nom non dessiné
+M42 point libre à coordonnées entières (repère Roxy)
+   Objet libre M42, paramètres: -24, 19
+   Objet dessinable M42, particularités: rouge, marque épaisse, nom non dessiné
+M43 point libre à coordonnées entières (repère Roxy)
+   Objet libre M43, paramètres: -12, 10
+   Objet dessinable M43, particularités: rouge, marque épaisse, nom non dessiné
+M44 point libre à coordonnées entières (repère Roxy)
+   Objet libre M44, paramètres: 58, -19
+   Objet dessinable M44, particularités: rouge, marque épaisse, nom non dessiné
+P41 Pavé en M41,u,v,1
+   Objet dessinable P41, particularités: gris foncé
+P42 Pavé en M42,u,v,2
+   Objet dessinable P42, particularités: gris foncé
+P43 Pavé en M43,u,v,3
+   Objet dessinable P43, particularités: gris foncé
+P44 Pavé en M44,u,v,0
+   Objet dessinable P44, particularités: gris foncé
+M51 point libre à coordonnées entières (repère Roxy)
+   Objet libre M51, paramètres: -6, -16
+   Objet dessinable M51, particularités: rouge, marque épaisse, nom non dessiné
+M52 point libre à coordonnées entières (repère Roxy)
+   Objet libre M52, paramètres: -18, -28
+   Objet dessinable M52, particularités: rouge, marque épaisse, nom non dessiné
+M53 point libre à coordonnées entières (repère Roxy)
+   Objet libre M53, paramètres: 9, -34
+   Objet dessinable M53, particularités: rouge, marque épaisse, nom non dessiné
+M54 point libre à coordonnées entières (repère Roxy)
+   Objet libre M54, paramètres: -33, -24
+   Objet dessinable M54, particularités: rouge, marque épaisse, nom non dessiné
+P51 Pavé en M51,u,v,1
+   Objet dessinable P51, particularités: gris foncé
+P52 Pavé en M52,u,v,2
+   Objet dessinable P52, particularités: gris foncé
+P53 Pavé en M53,u,v,3
+   Objet dessinable P53, particularités: gris foncé
+P54 Pavé en M54,u,v,0
+   Objet dessinable P54, particularités: gris foncé
+P Pavé en M,u,v,0
+
+Cm0 (touche 1) position mémorisée de M01, M02, M03, M04, M11, M12, M13, M14, M21, M22, M23, M24, M31, M32
+   Paramètres pour Cm0: 32 18 12 15 40 0 -3 26 -46 -10 63 10 15 38 40 20 -44 14 -23 3 24 -19 10 -26 65 29 20 0
+Cm1 (touche 1) position mémorisée de M33, M34, M41, M42, M43, M44, M51, M52, M53, M54
+   Paramètres pour Cm1: -28 37 27 -2 55 -32 -24 19 -12 10 58 -19 -6 -16 -18 -28 9 -34 -33 -24
+Cm2 (touche 0) position mémorisée de M01, M02, M03, M04, M11, M12, M13, M14, M21, M22, M23, M24, M31, M32
+   Paramètres pour Cm2: 20 0 0 0 0 20 40 0 0 20 40 0 20 20 0 20 40 20 20 20 20 0 20 0 20 20 20 0
+Cm3 (touche 0) position mémorisée de M33, M34, M41, M42, M43, M44, M51, M52, M53, M54
+   Paramètres pour Cm3: 40 20 0 0 40 0 0 20 0 0 40 20 0 0 40 20 40 0 20 20
+
+Commentaire
+ Un seul  prototype est utilisé ici pour créer des exemplaires
+des quatre types de pavés (voir le texte de la figure pour leur
+description).
+
+ Chaque pavé est déplaçable par le point rouge qui est libre
+sur une grille.
+
+ Commandes
+ Touche \0\ pour paver,
+ Touche \1\ pour espacer les pavés.
+
+ Pour comprendre cet exemple, il vaut mieux avoir compris
+l'exemple Pavage20 qui est expliqué en détail dans la
+brochure.
+Fin de la figure

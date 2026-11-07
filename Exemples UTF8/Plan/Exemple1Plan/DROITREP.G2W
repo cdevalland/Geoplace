@@ -1,0 +1,48 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -5, Xmax: 5, Ymax: 5
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+O point libre
+   Objet libre O, paramètres: -1.1166253102, 0.73200992556
+   Pas de pilotage au clavier de O: 0.01 (/ Roxy,modifiable)
+T cercle de centre O et de rayon 1 (unité Uoxy)
+   Objet dessinable T, particularités: non dessiné
+I point libre sur le cercle T
+   Objet libre I, paramètre: 0.76426753005
+J image de I par la rotation de centre O et d'angle pi/2 (radian)
+R repère (O,vec(O,I),vec(O,J)) (graduations: 1,1)
+   Objet dessinable R, particularités: bleu, avec marques numériques
+D droite d'équation Y=X (repère Roxy)
+   Objet dessinable D, particularités: trait épais
+
+Hauteur de la zone des affichages: 24
+Af0 affichage de l'équation réduite de la droite D (repère R) (2 décimales)
+   Position de l'affichage Af0: (254,3)
+
+Objet libre actif au clavier: O
+
+Repère par défaut: R
+
+Commentaire
+ Equation d'une droite dans un repère variable
+ =============================================
+ 
+ D'habitude, on observe l'équation d'une droite variable dans
+un repère fixe. Ici la droite est fixe et le repère variable.
+ 
+
+ Actions prévues:
+ ---------------
+ Déplacer les points O et I à la souris ou au clavier (O est libre dans
+le plan, I est libre sur un cercle de centre O).
+ 
+ Utilisation:
+ -------------
+Observer l'équation de D dans le repère R selon les positions de R.
+Jeu de cible: choisir R pour que D ait telle équation.
+ 
+ Cet exemple montre l'utilisation d'un affichage et la possibilité de
+créer un repère variable.
+ 

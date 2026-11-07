@@ -1,0 +1,47 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 0 horizontale: 90 frontale: 90
+Paramètres de position de Rxyz: 0.3376, 0.6754
+
+x réel libre
+   Objet libre x, paramètre: 2.21
+V réel libre
+   Objet libre V, paramètre: 4.8639943564
+M point de coordonnées (x,V) dans le repère oxy
+   Dessin de M: rouge, marque épaisse
+d1 droite munie du repère (o,vec(i)) graduation 1 sur [-0.5,5.5]
+d2 droite munie du repère (o,vec(j)) graduation 1 sur [-0.5,7.2]
+
+Hauteur de la zone des affichages: 19
+Af0 affichage du scalaire x (2 décimales)
+   Position de l'affichage Af0: (38,0)
+Af1 affichage du scalaire V (2 décimales)
+   Dessin de Af1: rouge
+   Position de l'affichage Af1: (252,0)
+
+Sélection pour trace: M
+
+Double cadre limitant l'image (impression ou copie) : (0.28 , 0.13) >> (0.89 , 0.72) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+Importation active
+Plan de face maintenu de face
+
+Commentaire
+Situation
+---------
+  Cette figure accompagne la figure cylcone1 et
+doit être chargée en même temps qu'elle.
+Elles illustrent la recherche du cylindre de volume
+maximal inscrit dans le cône en utilisant la
+communication entre deux figures
+
+Utilisation
+-----------
+  Placer les deux figures en mosaïque. Mettre
+éventuellement la figure cylcone2 en mode "trace"
+et dans la figure cylcone1 déplacer le point H au
+clavier ou à la souris. 
+

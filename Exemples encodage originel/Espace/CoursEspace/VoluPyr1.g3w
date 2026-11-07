@@ -1,0 +1,238 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 17.298772948 horizontale: 26.860532361 frontale: -4.9913421024
+
+A point libre dans le plan oyz
+   Objet libre A, paramètres: 2, -2
+   Dessin de A: gris
+O projeté orthogonal de A sur la droite oz
+   Dessin de O: non dessiné
+S image de O par la symétrie de centre o
+   Dessin de S: non dessiné
+Ncot entier libre de [3,40]
+   Objet libre Ncot, paramètre: 4
+Ndiv entier libre de [2,40]
+   Objet libre Ndiv, paramètre: 6
+h = SO/Ndiv (unité de longueur Uxyz)
+T translation de vecteur (1/Ndiv)*vec(A,S)
+A1 image du point A par la transformation T
+   Dessin de A1: non dessiné
+A2 image du point A1 par la transformation T
+   Dessin de A2: non dessiné
+A3 image du point A2 par la transformation T
+   Dessin de A3: non dessiné
+A4 image du point A3 par la transformation T
+   Dessin de A4: non dessiné
+A5 image du point A4 par la transformation T
+   Dessin de A5: non dessiné
+A6 image du point A5 par la transformation T
+   Dessin de A6: non dessiné
+A7 image du point A6 par la transformation T
+   Dessin de A7: non dessiné
+A8 image du point A7 par la transformation T
+   Dessin de A8: non dessiné
+A9 image du point A8 par la transformation T
+   Dessin de A9: non dessiné
+A10 image du point A9 par la transformation T
+   Dessin de A10: non dessiné
+A11 image du point A10 par la transformation T
+   Dessin de A11: non dessiné
+A12 image du point A11 par la transformation T
+   Dessin de A12: non dessiné
+A13 image du point A12 par la transformation T
+   Dessin de A13: non dessiné
+A14 image du point A13 par la transformation T
+   Dessin de A14: non dessiné
+A15 image du point A14 par la transformation T
+   Dessin de A15: non dessiné
+A16 image du point A15 par la transformation T
+   Dessin de A16: non dessiné
+A17 image du point A16 par la transformation T
+   Dessin de A17: non dessiné
+A18 image du point A17 par la transformation T
+   Dessin de A18: non dessiné
+A19 image du point A18 par la transformation T
+   Dessin de A19: non dessiné
+A20 image du point A19 par la transformation T
+   Dessin de A20: non dessiné
+A21 image du point A20 par la transformation T
+   Dessin de A21: non dessiné
+A22 image du point A21 par la transformation T
+   Dessin de A22: non dessiné
+A23 image du point A22 par la transformation T
+   Dessin de A23: non dessiné
+A24 image du point A23 par la transformation T
+   Dessin de A24: non dessiné
+A25 image du point A24 par la transformation T
+   Dessin de A25: non dessiné
+A26 image du point A25 par la transformation T
+   Dessin de A26: non dessiné
+A27 image du point A26 par la transformation T
+   Dessin de A27: non dessiné
+A28 image du point A27 par la transformation T
+   Dessin de A28: non dessiné
+A29 image du point A28 par la transformation T
+   Dessin de A29: non dessiné
+A30 image du point A29 par la transformation T
+   Dessin de A30: non dessiné
+A31 image du point A30 par la transformation T
+   Dessin de A31: non dessiné
+A32 image du point A31 par la transformation T
+   Dessin de A32: non dessiné
+A33 image du point A32 par la transformation T
+   Dessin de A33: non dessiné
+A34 image du point A33 par la transformation T
+   Dessin de A34: non dessiné
+A35 image du point A34 par la transformation T
+   Dessin de A35: non dessiné
+A36 image du point A35 par la transformation T
+   Dessin de A36: non dessiné
+A37 image du point A36 par la transformation T
+   Dessin de A37: non dessiné
+A38 image du point A37 par la transformation T
+   Dessin de A38: non dessiné
+A39 image du point A38 par la transformation T
+   Dessin de A39: non dessiné
+P1 prisme régulier d'axe (SO), hauteur h, base de sommet A1 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P1: rouge, opaque
+P2 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>2), base de sommet A2 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P2: rouge, opaque
+P3 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>3), base de sommet A3 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P3: rouge, opaque
+P4 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>4), base de sommet A4 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P4: rouge, opaque
+P5 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>5), base de sommet A5 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P5: rouge, opaque
+P6 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>6), base de sommet A6 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P6: rouge, opaque
+P7 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>7), base de sommet A7 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P7: rouge, opaque
+P8 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>8), base de sommet A8 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P8: rouge, opaque
+P9 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>9), base de sommet A9 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P9: rouge, opaque
+P10 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>10), base de sommet A10 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P10: rouge, opaque
+P11 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>11), base de sommet A11 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P11: rouge, opaque
+P12 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>12), base de sommet A12 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P12: rouge, opaque
+P13 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>13), base de sommet A13 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P13: rouge, opaque
+P14 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>14), base de sommet A14 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P14: rouge, opaque
+P15 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>15), base de sommet A15 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P15: rouge, opaque
+P16 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>16), base de sommet A16 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P16: rouge, opaque
+P17 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>17), base de sommet A17 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P17: rouge, opaque
+P18 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>18), base de sommet A18 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P18: rouge, opaque
+P19 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>19), base de sommet A19 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P19: rouge, opaque
+P20 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>20), base de sommet A20 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P20: rouge, opaque
+P21 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>21), base de sommet A21 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P21: rouge, opaque
+P22 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>22), base de sommet A22 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P22: rouge, opaque
+P23 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>23), base de sommet A23 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P23: rouge, opaque
+P24 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>24), base de sommet A24 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P24: rouge, opaque
+P25 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>25), base de sommet A25 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P25: rouge, opaque
+P26 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>26), base de sommet A26 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P26: rouge, opaque
+P27 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>27), base de sommet A27 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P27: rouge, opaque
+P28 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>28), base de sommet A28 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P28: rouge, opaque
+P29 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>29), base de sommet A29 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P29: rouge, opaque
+P30 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>30), base de sommet A30 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P30: rouge, opaque
+P31 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>31), base de sommet A31 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P31: rouge, opaque
+P32 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>32), base de sommet A32 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P32: rouge, opaque
+P33 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>33), base de sommet A33 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P33: rouge, opaque
+P34 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>34), base de sommet A34 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P34: rouge, opaque
+P35 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>35), base de sommet A35 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P35: rouge, opaque
+P36 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>36), base de sommet A36 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P36: rouge, opaque
+P37 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>37), base de sommet A37 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P37: rouge, opaque
+P38 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>38), base de sommet A38 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P38: rouge, opaque
+P39 prisme régulier d'axe (SO), hauteur h/µ(Ndiv>39), base de sommet A39 à Ncot côtés (unité de longueur Uxyz)
+   Dessin de P39: rouge, opaque
+pyra pyramide régulière d'axe (OS), hauteur OS, base de sommet A à Ncot côtés (unité de longueur Uxyz)
+   Dessin de pyra: trait épais
+Vpyr volume du solide pyra (unité de longueur Uxyz)
+VP1 volume du solide P1 (unité de longueur Uxyz)
+V = (VP1*Ndiv*(2Ndiv-1))/(6(Ndiv-1))
+Erel = ((Vpyr-V)/Vpyr)*100
+n = Ndiv-1
+
+Hauteur de la zone des affichages: 29
+Af0 affichage du scalaire Ncot (0 décimales)
+   Dessin de Af0: non dessiné
+   Position de l'affichage Af0: (2,1)
+Af1 affichage du scalaire n (0 décimales)
+   Dessin de Af1: rouge
+   Position de l'affichage Af1: (271,2)
+Af2 affichage du scalaire Vpyr (2 décimales)
+   Position de l'affichage Af2: (97,1)
+Af3 affichage du scalaire V (2 décimales)
+   Dessin de Af3: rouge
+   Position de l'affichage Af3: (373,1)
+Af4 affichage du scalaire Erel (2 décimales)
+   Dessin de Af4: bleu
+   Position de l'affichage Af4: (528,1)
+
+Cm0 (touche C) sélection de Ncot pour pilotage au clavier
+Cm1 (touche T) sélection de Ndiv pour pilotage au clavier
+Cm2 (touche C) dessin en bloc de Af0
+
+Objet libre actif au clavier: Ndiv
+
+Double cadre limitant l'image (impression ou copie) : (0.34 , 0.27) >> (0.68 , 0.77) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 50 mm
+
+Pas de rotation au clavier en degrés: 2
+
+Commentaire
+Situation
+---------
+  Illustration de l'approximation du volume d'une
+pyramide régulière par des prismes inscrits.
+  La pyramide a pour volume \V_(pyr)\, \V\ est la somme
+des volumes des prismes et \E_(rel)\ est l'erreur relative.
+
+Actions prévues
+---------------
+  • Modifier le nombre \n\ de prismes à l'aide du
+clavier. Observer les valeurs de \V\ et de \E_(rel)\.
+  • En appuyant sur la touche \C\ faire apparaître la
+valeur du nombre \N_(cot)\ de côtés de la base de la
+pyramide et le faire varier au clavier.
+
+Illustration de fonctionnalités de GeospacW
+-------------------------------------------
+  Ce fichier comprend deux commandes 
+• \T\ : commande de sélection pour le pilotage de \n\
+au clavier.
+• \C\ : cette touche regroupe deux commandes,
+commande de dessin en bloc pour l'affichage de la
+valeur de \N_(cot)\ et commande de sélection de \N_(cot)\ 
+pour le pilotage au clavier. 
+
+ 

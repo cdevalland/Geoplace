@@ -1,0 +1,28 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 0 horizontale: 90 frontale: 90
+
+A point de coordonnées (1,1) dans le repère oxy
+B point de coordonnées (0,-1) dans le repère oxy
+C point de coordonnées (-2,2) dans le repère oxy
+D point libre dans le plan oxy
+   Objet libre D, paramètres: 0.11472275334, 2.74378585086
+P polygone convexe de sommets ABCD
+
+Commentaire
+Poygone convexe
+
+ Le polygone convexe de sommets ABCD est non valide
+lorsque l'un des point A, B, C ou D est à l'intérieur du
+triangle formé par les trois autres.
+
+ Déplacez le point D pour le constater. Observez les rappels
+dans différentes situations.
+
+ Remarquez aussi qu'en suivant le bord du polygone, lorsqu'il
+est valide, on ne rencontre pas les points toujours dans le même
+ordre.
+
+ Consultez l'aide.

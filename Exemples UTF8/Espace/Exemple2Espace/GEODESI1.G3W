@@ -1,0 +1,71 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.09070294785
+Rotations de Rxyz: verticale: 136.88519182 horizontale: -37.86098484 frontale: -30.946758602
+Dessin de ox: non dessiné
+Dessin de oy: non dessiné
+Dessin de oz: non dessiné
+
+r = 4
+S sphère de centre o et de rayon r (unité de longueur Uxyz)
+   Dessin de S: opaque
+A point libre sur la sphère S
+   Objet libre A, paramètres: 132.78342763, -17.464189109
+   Dessin de A: rouge, marque épaisse
+B point libre sur la sphère S
+   Objet libre B, paramètres: -121.26417268, -20.533601601
+   Dessin de B: rouge, marque épaisse
+p1 plan médiateur du segment [AB]
+I milieu du segment [AB]
+   Dessin de I: gris, non dessiné
+c1 cercle de centre I et de rayon 1 dans le plan p1 (unité Uxyz)
+   Dessin de c1: gris, non dessiné
+m point libre sur le cercle c1
+   Objet libre m, paramètre: 10.507305201
+   Dessin de m: gris, non dessiné
+C section de la sphère S par le plan ABm
+   Dessin de C: rouge
+O centre du cercle C
+   Dessin de O: rouge, marque épaisse
+a = r+0.5+rac(r^2-AB^2/4) (unité de longueur Uxyz)
+A' point sur demi-droite [IA), distance à l'origine r+0.5 (unité de longueur Uxyz)
+   Dessin de A': non dessiné
+A1 image de A' par la translation de vecteur avec(I,m)
+   Dessin de A1: non dessiné
+B' point sur demi-droite [IB), distance à l'origine r+0.5 (unité de longueur Uxyz)
+   Dessin de B': non dessiné
+B1 image de B' par la translation de vecteur avec(I,m)
+   Dessin de B1: non dessiné
+A2 image de A1 par la symétrie d'axe (AB)
+   Dessin de A2: non dessiné
+B2 image de B1 par la symétrie d'axe (AB)
+   Dessin de B2: non dessiné
+p polygone convexe de sommets A1A2B2B1
+   Dessin de p: opaque
+Segment [A'B']
+
+Cm0 (touche ESPACE) vue de face du plan p1 en 10 étape(s)
+
+Objet libre actif au clavier: m
+
+Sélection pour trace: O
+Parties cachées en pointillé
+
+Commentaire
+Situation
+---------
+  Ensemble des centres des cercles tracés sur une
+sphère et passant par deux points donnés de la
+sphère.
+
+Actions prévues
+---------------
+  Mettre la figure en mode Trace et piloter au
+clavier le plan variable qui tourne autour de la
+droite (\AB\).
+  Une commande de changement de vue  (barre d'\espace\) 
+permet de mettre de face le plan intéressant
+après avoir observé que toutes les traces sont dans
+un même plan.
+

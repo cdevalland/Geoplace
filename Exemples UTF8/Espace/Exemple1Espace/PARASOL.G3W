@@ -1,0 +1,65 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.39201291384
+Rotations de Rxyz: verticale: -35 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.5051, 0.5133
+
+O point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de O: rouge, nom au-dessous, nom à gauche
+C cercle de centre O et de rayon 1 dans le plan oxy (unité Uxyz)
+   Dessin de C: rouge, opaque
+d droite passant par O et de vecteur directeur vec(j)
+   Dessin de d: rouge
+B point de coordonnées (0,0,-1) dans le repère Rxyz
+   Dessin de B: rouge, nom au-dessous, nom à gauche, marque épaisse
+A point de coordonnées (0,0,1) dans le repère Rxyz
+   Dessin de A: rouge, nom au-dessus, nom à gauche, marque non dessinée
+P point libre sur le cercle C
+   Objet libre P, paramètre: 0.26221865411
+   Dessin de P: nom au-dessus, nom à droite, marque épaisse
+J image de P par l'homothétie de centre O et de rapport 2
+H projeté orthogonal de P sur la droite d
+   Dessin de H: nom au-dessous, nom à droite
+M projeté orthogonal de A sur le plan BJH
+   Dessin de M: nom au-dessous, marque épaisse
+L lieu du point M, pilote P (1000 points)
+   Dessin de L: points liés
+S sphère de centre o et de rayon 1 (unité de longueur Uxyz)
+   Dessin de S: rouge, opaque, non dessiné
+Droite (AB)
+   Dessin de (AB): rouge
+
+Cm0 (touche S) dessin en bloc de S
+
+Double cadre limitant l'image (impression ou copie) : (0.19 , 0.01) >> (0.82 , 0.99) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 38 mm
+
+Angles en degrés par défaut
+Parties cachées en pointillé
+
+Options interdites: 2-1-1-10
+
+Commentaire
+ Situation
+ --------- 
+  C est un cercle centré en un point O et de rayon 1, et A et B sont les deux points
+ de l'axe de C situés à la distance 1 de O.
+  Un point P décrit C. On construit le symétrique J de O par rapport à C, le projeté H
+ de P sur un diamètre de C, puis le projeté orthogonal M de A sur le plan (BJH).
+
+  On s'intéresse au lieu L de M.
+
+ Commentaire sur la réalisation
+ -------------------------------
+  Le repère prédéfini a servi à définir les éléments fixes de la figure (le cercle est 
+ dans le plan oxy, le diamètre utilisé étant oy).
+
+ Actions prévues
+ ---------------
+  On peut montrer que  L est inclus dans la sphère S de centre O et de rayon 1  : une
+ commande de dessin en bloc (touche S) permet de voir cette sphère.
+   Les vues standards avec oyz, ozx et oxy de face (obtenues à l'aide des touches F7,
+ F8 et F9) peuvent permettre d'analyser certaines propriétés de la figure. 
+

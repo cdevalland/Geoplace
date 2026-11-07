@@ -1,0 +1,165 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -7.3672290547, Xmax: 5.1327709454, Ymax: 6.6830356873
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+a point de coordonnées (-1,3) dans le repère Roxy
+   Objet dessinable a, particularités: marque non dessinée, nom non dessiné, non dessiné
+b point de coordonnées (-1,-3) dans le repère Roxy
+   Objet dessinable b, particularités: marque non dessinée, nom non dessiné, non dessiné
+Segment [ab]
+   Objet dessinable [ab], particularités: gris, trait épais
+c demi-cercle d'origine b et d'extrémité a
+   Objet dessinable c, particularités: gris, rempli avec la couleur du bord
+I milieu du segment [ab]
+   Objet dessinable I, particularités: non dessiné
+j0 point de coordonnées (-9,0) dans le repère Roxy
+   Objet dessinable j0, particularités: non dessiné
+Droite (Ij0)
+   Objet dessinable (Ij0), particularités: bleu, tireté
+a' point de coordonnées (-1.1,-4) dans le repère Roxy
+   Objet dessinable a', particularités: marque non dessinée, nom non dessiné, non dessiné
+b' point de coordonnées (-1.1,4) dans le repère Roxy
+   Objet dessinable b', particularités: marque non dessinée, nom non dessiné, non dessiné
+c' arc d'origine b' et d'extrémité a' sur un cercle de centre I
+   Objet dessinable c', particularités: non dessiné
+S point libre sur l'arc c'
+   Objet libre S, paramètre: 0.23540307267
+   Objet dessinable S, particularités: ciel, marque épaisse, nom non dessiné
+N1 réel libre de [0.5,2.5]
+   Objet libre N1, paramètre: 0.8
+N2 réel libre de [0.5,2.5]
+   Objet libre N2, paramètre: 1.4
+j' point de coordonnées (4,0) dans le repère Roxy
+   Objet dessinable j', particularités: marque non dessinée, nom non dessiné, non dessiné
+Demi-droite [IS)
+   Objet dessinable [IS), particularités: rose, trait épais
+i11 mesure de l'angle de vecteurs (vec(I,S),vec(I,j0)) en degré
+i22 = -arcsin((N1/N2)*sin(i11*(pi/180)))
+i21 = -i22*(180/pi)
+S' image de j' par la rotation de centre I et d'angle i22 (radian)
+   Objet dessinable S', particularités: rouge foncé, marque fine, nom non dessiné
+Demi-droite [IS')
+   Objet dessinable [IS'), particularités: rouge foncé, trait épais
+w point libre sur la demi-droite [IS)
+   Objet libre w, paramètre: 0.3
+   Objet dessinable w, particularités: non dessiné
+C cercle de centre I passant par w
+   Objet dessinable C, particularités: non dessiné
+c1 point d'intersection 1 de la droite (Ij0) et du cercle C
+   Objet dessinable c1, particularités: non dessiné
+c2 point d'intersection 2 de la droite (Ij0) et du cercle C
+   Objet dessinable c2, particularités: rouge, non dessiné
+c3 point d'intersection 1 de la droite (IS') et du cercle C
+   Objet dessinable c3, particularités: rouge, non dessiné
+c4 point d'intersection 2 de la droite (IS') et du cercle C
+   Objet dessinable c4, particularités: jaune, non dessiné
+xw abscisse de w (repère Roxy)
+yw ordonnée de w (repère Roxy)
+xc1 abscisse de c1 (repère Roxy)
+yc1 ordonnée de c1 (repère Roxy)
+xw1 = xw*µ(i11>=0)+xc1*µ(i11<=0)
+yw1 = yw*µ(i11>=0)+yc1*µ(i11<=0)
+w1 point de coordonnées (xw1,yw1) dans le repère Roxy
+   Objet dessinable w1, particularités: non dessiné
+xw2 = xw*µ(i11<=0)+xc1*µ(i11>=0)
+yw2 = yw*µ(i11<=0)+yc1*µ(i11>=0)
+w2 point de coordonnées (xw2,yw2) dans le repère Roxy
+   Objet dessinable w2, particularités: non dessiné
+c5 arc d'origine w1 et d'extrémité w2 sur un cercle de centre I
+   Objet dessinable c5, particularités: rose, rempli avec la couleur du bord
+xc3 abscisse de c3 (repère Roxy)
+yc3 ordonnée de c3 (repère Roxy)
+xc2 abscisse de c2 (repère Roxy)
+yc2 ordonnée de c2 (repère Roxy)
+xz1 = xc3*µ(i11>=0)+xc2*µ(i11<=0)
+yz1 = yc3*µ(i11>=0)+yc2*µ(i11<=0)
+z1 point de coordonnées (xz1,yz1) dans le repère Roxy
+   Objet dessinable z1, particularités: non dessiné
+xz2 = xc3*µ(i11<=0)+xc2*µ(i11>=0)
+yz2 = yc3*µ(i11<=0)+yc2*µ(i11>=0)
+z2 point de coordonnées (xz2,yz2) dans le repère Roxy
+   Objet dessinable z2, particularités: non dessiné
+c6 arc d'origine z1 et d'extrémité z2 sur un cercle de centre I
+   Objet dessinable c6, particularités: rouge foncé, rempli avec la couleur du bord
+M1 point libre
+   Objet libre M1, paramètres: -9.1191066998, -1.6284119107
+   Objet dessinable M1, particularités: marque non dessinée
+M2 point libre
+   Objet libre M2, paramètres: -0.5272952854, -1.8455334988
+   Objet dessinable M2, particularités: marque non dessinée
+p point d'abscisse 0.125 dans le repère (SI)
+   Objet dessinable p, particularités: non dessiné
+q image de p par la rotation de centre S et d'angle 130 (degré)
+   Objet dessinable q, particularités: jaune, non dessiné
+r image de q par la rotation de centre S et d'angle 100 (degré)
+   Objet dessinable r, particularités: jaune, non dessiné
+p' point d'abscisse 1.125 dans le repère (IS')
+   Objet dessinable p', particularités: non dessiné
+q' image de p' par la rotation de centre S' et d'angle 130 (degré)
+   Objet dessinable q', particularités: jaune, non dessiné
+r' image de q' par la rotation de centre S' et d'angle 100 (degré)
+   Objet dessinable r', particularités: non dessiné
+Segment [qS]
+   Objet dessinable [qS], particularités: rose, trait épais
+Segment [rS]
+   Objet dessinable [rS], particularités: rose, trait épais
+Segment [q'S']
+   Objet dessinable [q'S'], particularités: rouge foncé, trait épais
+Segment [r'S']
+   Objet dessinable [r'S'], particularités: rouge foncé, trait épais
+i1 = abs(i11)
+i2 = abs(i21)
+
+Hauteur de la zone des affichages: 56
+Af0 affichage du scalaire N1 (2 décimales)
+   Position de l'affichage Af0: (0,0)
+Af1 affichage du scalaire N2 (2 décimales)
+   Position de l'affichage Af1: (0,27)
+Af2 affichage du scalaire i1 (0 décimales)
+   Objet dessinable Af2, particularités: rose
+   Position de l'affichage Af2: (173,5)
+Af3 affichage du scalaire i2 (0 décimales)
+   Objet dessinable Af3, particularités: rouge foncé
+   Position de l'affichage Af3: (175,28)
+
+Cm0 (touche A) sélection de N1 pour pilotage au clavier
+Cm1 (touche C) sélection de N2 pour pilotage au clavier
+
+Objet libre actif au clavier: N2
+
+Angles en degrés par défaut
+
+Commentaire
+Simulation du phénomène de réfraction
+=====================================
+  Ce fichier a été utilisé dans une classe de BEP deuxième année en 
+complément de l'étude expérimentale de la réfraction.
+ 
+  Les élèves ont réalisé sous Géoplan une simulation partielle (omission du
+rayon réfléchi) du phénomène physique dont ils avaient étudié la loi (avec 
+un guidage par le professeur, entre autres pour l'utilisation de l'arcsinus).
+  
+  Nous proposons ici un "enjolivement" du fichier obtenu par les élèves.
+  On pourra se rendre compte du travail effectivement accompli par ceux-ci 
+en supprimant du texte de la figure tout ce qui suit les deux lignes :
+  "Demi-droite [IS')
+  Objet dessinable [IS'), particularités: rouge foncé, trait épais".
+ 
+  Un rayon lumineux est envoyé sur un milieu transparent limité par un
+demi-cylindre (milieu M2) d'indice de réfraction N2 ; l'indice de réfraction
+du milieu ambiant M1 est N1.
+  La figure permet de visualiser le rayon réfracté quand il existe (dans le cas
+de la réflexion totale, on notera l'absence du rayon réfracté).
+ 
+Actions prévues :
+================
+ 
+  L'angle d'incidence du rayon est i1, modifiable en pilotant à la souris le
+point S repéré par un gros point sur le rayon incident.
+  L'angle de réfraction est i2.
+  On peut faire varier N1 et N2 dans l'intervalle [0.5;2.5] (en appuyant sur la 
+touche A, on peut ensuite modifier N1 par les flèches du clavier ; de même 
+la touche C donne accès  à N2 variant dans le même intervalle).
+ 

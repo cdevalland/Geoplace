@@ -1,0 +1,164 @@
+Figure Géoplan
+Numéro de version: 1
+Début de [Bézier4]
+M0 point donné
+M3 point donné
+M1 point donné
+M2 point donné
+x0 abscisse de M0 (repère Roxy)
+y0 ordonnée de M0 (repère Roxy)
+x1 abscisse de M1 (repère Roxy)
+y1 ordonnée de M1 (repère Roxy)
+x2 abscisse de M2 (repère Roxy)
+y2 ordonnée de M2 (repère Roxy)
+x3 abscisse de M3 (repère Roxy)
+y3 ordonnée de M3 (repère Roxy)
+n = 3
+a1 = cnp(n,1)(x1-x0)
+b1 = cnp(n,1)(y1-y0)
+a2 = cnp(n,2)(x2-2x1+x0)
+b2 = cnp(n,2)(y2-2y1+y0)
+a3 = cnp(n,3)(x3-3x2+3x1-x0)
+b3 = cnp(n,3)(y3-3y2+3y1-y0)
+C courbe paramétrée par X=x0+t(a1+t(a2+ta3)), Y=y0+t(b1+t(b2+tb3)), t décrivant [0,1] (100 points, repère Roxy)
+
+Description de l'interface
+C Courbe passant par M0 et M3 lissée avec M1 et M2
+Point de départ:
+Point d'arrivée:
+Premier point pour lisser:
+Deuxième point pour lisser:
+Nom de la courbe:
+Aide particulière non écrite.
+Fin de [Bézier4]
+
+
+Position de Roxy: Xmin: -6.553101108, Xmax: 10.033024626, Ymax: 10.109506462
+Objet dessinable Roxy, particularités: gris foncé, dessiné
+
+A1 point libre à coordonnées entières (repère Roxy)
+   Objet libre A1, paramètres: -6, 0
+   Objet dessinable A1, particularités: rouge, marque épaisse
+A2 point libre à coordonnées entières (repère Roxy)
+   Objet libre A2, paramètres: -3, 3
+   Objet dessinable A2, particularités: rouge, marque épaisse
+A3 point libre à coordonnées entières (repère Roxy)
+   Objet libre A3, paramètres: -1, 5
+   Objet dessinable A3, particularités: rouge, marque épaisse
+A4 point libre à coordonnées entières (repère Roxy)
+   Objet libre A4, paramètres: 1, 3
+   Objet dessinable A4, particularités: rouge, nom au-dessus, marque épaisse
+A5 point libre à coordonnées entières (repère Roxy)
+   Objet libre A5, paramètres: 4, -1
+   Objet dessinable A5, particularités: rouge, marque épaisse
+A6 point libre à coordonnées entières (repère Roxy)
+   Objet libre A6, paramètres: 6, 2
+   Objet dessinable A6, particularités: rouge, marque épaisse
+A7 point libre à coordonnées entières (repère Roxy)
+   Objet libre A7, paramètres: 8, -1
+   Objet dessinable A7, particularités: rouge, nom à gauche, marque épaisse
+A8 point libre à coordonnées entières (repère Roxy)
+   Objet libre A8, paramètres: 10, -3
+   Objet dessinable A8, particularités: rouge, nom au-dessus, marque épaisse
+c1 point libre
+   Objet libre c1, paramètres: -4.9198592814, 0.27834206868
+   Objet dessinable c1, particularités: bleu, nom non dessiné
+q1 point libre
+   Objet libre q1, paramètres: -3.7781756745, 1.7371600109
+   Objet dessinable q1, particularités: ciel foncé, marque épaisse, nom non dessiné
+c2 point libre
+   Objet libre c2, paramètres: -1.2093875589, 3.4179719881
+   Objet dessinable c2, particularités: rose, marque épaisse, nom non dessiné
+q2 point libre
+   Objet libre q2, paramètres: -2.002223397, 4.7816496294
+   Objet dessinable q2, particularités: ciel foncé, marque épaisse, nom non dessiné
+c3 point libre
+   Objet libre c3, paramètres: -0.16284425247, 4.4962287277
+   Objet dessinable c3, particularités: rose, marque épaisse, nom non dessiné
+q3 point libre
+   Objet libre q3, paramètres: -1.1142472583, 4.0522406583
+   Pas de pilotage au clavier de q3: 0.000625 (/ fenêtre,modifiable)
+   Objet dessinable q3, particularités: ciel foncé, marque épaisse, nom non dessiné
+c4 point libre
+   Objet libre c4, paramètres: 1.8668154932, 0.65890327099
+   Objet dessinable c4, particularités: rose, marque épaisse, nom non dessiné
+q4 point libre
+   Objet libre q4, paramètres: 1.3276871233, -0.35592660184
+   Objet dessinable q4, particularités: ciel foncé, marque épaisse, nom non dessiné
+c5 point libre
+   Objet libre c5, paramètres: 5.1967260135, -0.32421316832
+   Objet dessinable c5, particularités: rose, marque épaisse, nom non dessiné
+q5 point libre
+   Objet libre q5, paramètres: 4.9113051117, 1.2931719415
+   Objet dessinable q5, particularités: ciel foncé, marque épaisse, nom non dessiné
+c6 point libre
+   Objet libre c6, paramètres: 7.3215260597, 1.261458508
+   Objet dessinable c6, particularités: rose, marque épaisse, nom non dessiné
+q6 point libre
+   Objet libre q6, paramètres: 7.9875081636, 1.3248853754
+   Pas de pilotage au clavier de q6: 0.00125 (/ fenêtre,modifiable)
+   Objet dessinable q6, particularités: ciel foncé, marque épaisse, nom non dessiné
+c7 point libre
+   Objet libre c7, paramètres: 7.9875081636, -2.1001654454
+   Pas de pilotage au clavier de c7: 0.00125 (/ fenêtre,modifiable)
+   Objet dessinable c7, particularités: rose, marque épaisse, nom non dessiné
+q7 point libre
+   Objet libre q7, paramètres: 9.3511858052, -1.5610370755
+   Objet dessinable q7, particularités: ciel foncé, marque épaisse, nom non dessiné
+C1 Courbe passant par A1 et A2 lissée avec c1 et q1
+   Objet dessinable C1, particularités: bleu, points liés
+C2 Courbe passant par A2 et A3 lissée avec c2 et q2
+   Objet dessinable C2, particularités: bleu, points liés
+C3 Courbe passant par A3 et A4 lissée avec c3 et q3
+   Objet dessinable C3, particularités: bleu, points liés
+C4 Courbe passant par A4 et A5 lissée avec c4 et q4
+   Objet dessinable C4, particularités: bleu, points liés
+C5 Courbe passant par A5 et A6 lissée avec c5 et q5
+   Objet dessinable C5, particularités: bleu, points liés
+C6 Courbe passant par A6 et A7 lissée avec c6 et q6
+   Objet dessinable C6, particularités: bleu, points liés
+C7 Courbe passant par A7 et A8 lissée avec c7 et q7
+   Objet dessinable C7, particularités: bleu, points liés
+Segment [A1c1]
+   Objet dessinable [A1c1], particularités: rose
+Segment [q1A2]
+   Objet dessinable [q1A2], particularités: ciel foncé
+Segment [A2c2]
+   Objet dessinable [A2c2], particularités: rose
+Segment [q2A3]
+   Objet dessinable [q2A3], particularités: ciel foncé
+Segment [A3c3]
+   Objet dessinable [A3c3], particularités: rose
+Segment [q3A4]
+   Objet dessinable [q3A4], particularités: ciel foncé
+Segment [A4c4]
+   Objet dessinable [A4c4], particularités: rose
+Segment [q4A5]
+   Objet dessinable [q4A5], particularités: ciel foncé
+Segment [A5c5]
+   Objet dessinable [A5c5], particularités: rose
+Segment [q5A6]
+Segment [A6c6]
+   Objet dessinable [A6c6], particularités: rose
+Segment [q6A7]
+Segment [A7c7]
+   Objet dessinable [A7c7], particularités: rose
+Segment [q7A8]
+   Objet dessinable [q7A8], particularités: ciel foncé
+
+Commentaire
+
+Courbe composée de sept morceaux, chacun d'eux étant une courbe 
+de Bézier à quatre points de base.
+
+
+Actions prévues
+==================
+Définir la forme de chacun des morceaux en déplaçant tous les points.
+
+
+Intérêt du fichier en tant que figure GeoplanW
+=============================================
+Ce fichier utilise un prototype dont on peut voir la définition 
+uniquement dans l'éditeur de texte.
+Fin de la figure

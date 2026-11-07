@@ -1,0 +1,91 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -29.68639862412 horizontale: 11.89800615361 frontale: 6.51750922451
+
+A1 point de coordonnées (3,-3,0) dans le repère Rxyz
+   Dessin de A1: non dessiné
+A2 point de coordonnées (-3,-3,0) dans le repère Rxyz
+   Dessin de A2: non dessiné
+A3 point de coordonnées (-3,3,0) dans le repère Rxyz
+   Dessin de A3: non dessiné
+A4 point de coordonnées (3,3,0) dans le repère Rxyz
+   Dessin de A4: non dessiné
+P1 polygone convexe de sommets A1A2A3A4
+   Dessin de P1: bleu, opaque
+B1 point de coordonnées (3,-3,-3) dans le repère Rxyz
+   Dessin de B1: non dessiné
+B2 point de coordonnées (-3,-3,-3) dans le repère Rxyz
+   Dessin de B2: non dessiné
+B3 point de coordonnées (-3,3,-3) dans le repère Rxyz
+   Dessin de B3: non dessiné
+B4 point de coordonnées (3,3,-3) dans le repère Rxyz
+   Dessin de B4: non dessiné
+P2 polygone convexe de sommets B1B2B3B4
+   Dessin de P2: bleu, opaque
+C1 point de coordonnées (3,-3,2) dans le repère Rxyz
+   Dessin de C1: non dessiné
+C2 point de coordonnées (-3,-3,2) dans le repère Rxyz
+   Dessin de C2: non dessiné
+C3 point de coordonnées (-3,3,2) dans le repère Rxyz
+   Dessin de C3: non dessiné
+C4 point de coordonnées (3,3,2) dans le repère Rxyz
+   Dessin de C4: non dessiné
+P3 polygone convexe de sommets C1C2C3C4
+   Dessin de P3: bleu, opaque
+A point libre dans le polygone P1
+   Objet libre A, paramètres: 0.27958548835, 0.58577640476
+   Dessin de A: marque épaisse
+A' point libre dans le polygone P1
+   Objet libre A', paramètres: 0.82381809852, 0.47745003126
+   Dessin de A': marque épaisse
+C point libre dans le polygone P3
+   Objet libre C, paramètres: 0.2278154399, 0.81295538883
+   Dessin de C: nom au-dessus, nom à gauche, marque épaisse
+C' point libre dans le polygone P3
+   Objet libre C', paramètres: 0.77607363473, 0.23480667221
+   Dessin de C': nom à gauche, marque épaisse
+Droite (CA)
+Droite (C'A')
+B point d'intersection de la droite (CA) et du plan B1B2B3
+   Dessin de B: marque épaisse
+B' point d'intersection de la droite (C'A') et du plan B1B2B3
+   Dessin de B': marque épaisse
+Segment [AA']
+   Dessin de [AA']: rouge
+Segment [BB']
+   Dessin de [BB']: rouge
+Segment [CC']
+   Dessin de [CC']: rouge
+D droite parallèle à (A'C') passant par A
+   Dessin de D: non dessiné
+B" point d'intersection de la droite D et du plan B1B2B3
+   Dessin de B": non dessiné
+C" point d'intersection de la droite D et du plan C1C2C3
+   Dessin de C": non dessiné
+Segment [BB"]
+   Dessin de [BB"]: non dessiné
+Segment [CC"]
+   Dessin de [CC"]: non dessiné
+Segment [B'B"]
+   Dessin de [B'B"]: non dessiné
+Segment [C'C"]
+   Dessin de [C'C"]: non dessiné
+
+Cm0 (touche ESPACE) dessin en bloc de D, [BB"], [B'B"], [CC"], [C'C"], B", C"
+
+Double cadre limitant l'image (impression ou copie) : (0.21 , 0.1) >> (0.81 , 0.92) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 64 mm
+
+Commentaire
+Illustration du théorème de Thalès
+ Deux droites coupent trois plans parallèles
+ L'abscisse de \C\ dans le repère (\A\,\vec(A,B)\) est la même que
+l'abscisse de \C'\ dans le repère (\A'\,\vec(A',B')\).
+Ici les plans sont fixes, \A\, \A'\, \C\ et \C'\ sont libres dans leurs plans.
+Commande
+Touche \ESPACE\ pour faire apparaître la parallèle passant par A à la deuxième droite.
+C'est grâce à cette parallèle qu'on peut ramener le théorème de Thalès dans l'espace
+à celui dans le plan.

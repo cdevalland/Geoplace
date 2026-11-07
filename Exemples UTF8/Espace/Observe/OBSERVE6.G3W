@@ -1,0 +1,22 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+P point libre dans le plan oxy
+   Objet libre P, paramètres: -3.0167974833, 0.55012846872
+   Dessin de P: bleu
+Q point libre dans le plan oxy
+   Objet libre Q, paramètres: -2.9908237079, -2.960547002
+   Dessin de Q: ciel foncé
+A point libre dans l'espace
+   Objet libre A, paramètres: 1.0389571544, -0.8464987874, -2.2757678609
+   Dessin de A: rouge
+B point libre dans l'espace
+   Objet libre B, paramètres: -0.24686080735, 0.60196730407, -2.2801025957
+   Dessin de B: rose
+
+Objets protégés: P, Q, A, B
+
+Options interdites: 5-9,5-10,5-11,5-12,6-5

@@ -1,0 +1,114 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.06446089162
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+
+a = 2
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: nom au-dessus, nom à droite, marque non dessinée
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: nom au-dessus, nom à gauche, marque non dessinée
+E image de A par la translation de vecteur 2avec(k)
+   Dessin de E: rouge, marque non dessinée, non dessiné
+F image de B par la translation de vecteur 2avec(k)
+   Dessin de F: rouge, nom au-dessus, nom à gauche, marque non dessinée, non dessiné
+G image de C par la translation de vecteur 2avec(k)
+   Dessin de G: rouge, marque non dessinée, non dessiné
+H image de D par la translation de vecteur 2avec(k)
+   Dessin de H: rouge, marque non dessinée, non dessiné
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: rouge, opaque, non dessiné
+c réel libre de [0,pi/2]
+   Objet libre c, paramètre: 1.5707963268
+rAB rotation d'axe (AB) et d'angle c (radian)
+rCD rotation d'axe (CD) et d'angle c (radian)
+rDA rotation d'axe (DA) et d'angle c (radian)
+rEF rotation d'axe (EF) et d'angle c (radian)
+rFB rotation d'axe (FB) et d'angle c (radian)
+s1 composée: rEF suivie de rAB
+s2 composée: rFB suivie de rAB
+G3 image du point G par la transformation s1
+   Dessin de G3: marque non dessinée
+C2 image du point C par la transformation s2
+   Dessin de C2: marque non dessinée
+H3 image du point H par la transformation s1
+   Dessin de H3: marque non dessinée
+E1 image du point E par la transformation rAB
+   Dessin de E1: marque non dessinée
+F1 image du point F par la transformation rAB
+   Dessin de F1: marque non dessinée
+G2 image du point G par la transformation s2
+   Dessin de G2: marque non dessinée
+G1 image du point G par la transformation rCD
+   Dessin de G1: marque non dessinée
+H1 image du point H par la transformation rCD
+   Dessin de H1: marque non dessinée
+H2 image du point H par la transformation rDA
+   Dessin de H2: marque non dessinée
+E2 image du point E par la transformation rDA
+   Dessin de E2: marque non dessinée
+f1 polygone convexe de sommets ABE1F1
+   Dessin de f1: opaque
+f3 polygone convexe de sommets CDH1G1
+   Dessin de f3: opaque
+f4 polygone convexe de sommets ADH2E2
+   Dessin de f4: opaque
+f5 polygone convexe de sommets E1F1G3H3
+   Dessin de f5: opaque
+f0 polygone convexe de sommets ABCD
+   Dessin de f0: hachures diagonales
+f2 polygone convexe de sommets BC2G2F1
+   Dessin de f2: opaque
+
+Cm0 (touche C) dessin en bloc de cube, E, H, G, F
+
+Objet libre actif au clavier: c
+
+Double cadre limitant l'image (impression ou copie) : (0.24 , 0.07) >> (0.94 , 0.91) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 30 mm
+
+Objets d'accès interdit: A, B, C, D, E, F, G, H
+Noms des points non affichés
+
+Commentaire
+Situation
+---------------
+
+\ABCDEFGH\ est un cube de côté \2a\, centré en \o\.
+Son patron est obtenu par  différentes rotations 
+(d'angle variable) de ses sommets, 
+la face \ABCD\ (hachurée) restant fixe.
+
+Actions prévues
+--------------------------
+Ouverture et fermeture du patron par pilotage 
+de \c\ au clavier.
+Dessin ou effacement du cube de départ : \commande\ \c\.
+
+Commentaires sur la réalisation
+----------------------------------------------------
+Les sommets des polygones constituant le patron 
+ont été obtenus par différentes rotations d'angle variable \c\ 
+des sommets du cube. 
+Ces rotations ont à chaque fois comme axe une
+arête (\rAB\ pour la rotation d'axe \(AB)\) et toutes 
+le même angle, \c\ variable entre \0\ et \pi/2\, 
+ce qui permet de simuler l'ouverture et la fermeture
+du patron.
+
+Pour déterminer la rotation nécessaire pour 
+chaque face, on considère la composition de :
+- la rotation d'axe sa "charnière" 
+(arête par laquelle la face est attachée au patron)
+- la rotation (éventuelle) correspondante 
+de la face à laquelle elle est attachée.
+Les points définissant les axes des rotations 
+sont ceux du cube de départ (\ABCDEFGH\).
+
+(voir \patcub1\ pour un exemple détaillé)

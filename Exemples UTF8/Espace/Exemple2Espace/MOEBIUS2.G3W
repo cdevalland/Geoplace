@@ -1,0 +1,81 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.14774554438
+Rotations de Rxyz: verticale: -27.551553674 horizontale: 21.835596702 frontale: -24.767631088
+
+v = 0.5
+t réel libre de [0,2pi]
+   Objet libre t, paramètre: 0
+M point de coordonnées (2cos(t)+vsin(t/2)cos(t),2sin(t)+vsin(t/2)sin(t),vcos(t/2)) dans le repère Rxyz
+   Dessin de M: non dessiné
+f1 fonction: x|->cos(x)(2+sin(x/2))
+g1 fonction: x|->sin(x)(2+sin(x/2))
+f2 fonction: x|->cos(x)(2-sin(x/2))
+g2 fonction: x|->sin(x)(2-sin(x/2))
+h fonction: x|->cos(x/2)
+u0 = 0
+A point de coordonnées (f1(u0),g1(u0),h(u0)) dans le repère Rxyz
+   Dessin de A: rose, non dessiné
+B point de coordonnées (f2(u0),g2(u0),-h(u0)) dans le repère Rxyz
+P point de coordonnées (2cos(t),2sin(t),0) dans le repère Rxyz
+   Dessin de P: rouge
+vec(V1) (cos(t)sin(t/2),sin(t)sin(t/2),cos(t/2)) (repère Rxyz)
+vec(U1) (-sin(t),cos(t),0) (repère Rxyz)
+P' image de P par la translation de vecteur 1.2vec(U1)§vec(V1) (unité de longueur Uxyz)
+   Dessin de P': rouge
+Segment [PP']
+   Dessin de [PP']: rouge, trait épais
+L lieu du point M, pilote t (250 points)
+   Dessin de L: points non liés, non dessiné
+C courbe paramétrée par X=cos(t)(2+sin(t/2)), Y=sin(t)(2+sin(t/2)), Z=cos(t/2), t décrivant [-2pi,2pi] (500 points, repère Rxyz)
+   Dessin de C: points liés
+du = pi/8
+u1 = u0+du
+A' point de coordonnées (f1(u1),g1(u1),h(u1)) dans le repère Rxyz
+B' point de coordonnées (f2(u1),g2(u1),-h(u1)) dans le repère Rxyz
+p1 polygone convexe de sommets ABA'
+   Dessin de p1: bleu, hachures diagonales
+p2 polygone convexe de sommets A'B'B
+   Dessin de p2: rouge, opaque
+p plan muni du repère (P',vec(U1)/norm(vec(U1)),vec(V1)/norm(vec(V1))) (unité de longueur Uxyz)
+a point de coordonnées (0.1,0.1) dans le repère p
+   Dessin de a: non dessiné
+b point de coordonnées (-0.1,0.1) dans le repère p
+   Dessin de b: rouge, non dessiné
+c point de coordonnées (-0.1,-0.1) dans le repère p
+   Dessin de c: non dessiné
+d point de coordonnées (0.1,-0.1) dans le repère p
+   Dessin de d: non dessiné
+p' polygone convexe de sommets abcd
+   Dessin de p': rouge, trait épais, opaque
+
+Cm0 (touche ESPACE) itération: u1, A, B, A', B', p1, p2 en remplaçant u0 respectivement par u1
+
+Objet libre actif au clavier: t
+
+Pas de rotation au clavier en degrés: 10
+Noms des points non affichés
+
+Commentaire
+Situation
+---------
+  Triangulation d'un ruban de Moebius et illustration
+du fait que cette surface "n'a qu'un coté". Ce fichier
+utilise une commande de création itérative pour
+trianguler le ruban.
+
+Actions prévues
+---------------
+  En appuyant sur la touche \espace\ autant de fois
+qu'il est nécessaire, on obtient une triangulation de
+la surface, pour pouvoir opacifier. 
+  On pilote ensuite au clavier (avec les flèches) le
+segment épais qui est normal à la surface.
+
+Modification éventuelle
+-----------------------
+  On peut modifier la variable \du\ pour changer le
+nombre de triangles (augmenter du pour diminuer ce
+nombre et ainsi améliorer la vitesse des changements
+de vue). 

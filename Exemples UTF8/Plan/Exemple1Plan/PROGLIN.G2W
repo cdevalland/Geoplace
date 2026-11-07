@@ -1,0 +1,129 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: 1.5183044316, Xmax: 9.5183044316, Ymax: 7.1290944123
+Objet dessinable Roxy, particularités: jaune foncé, non gradué, dessiné
+
+r repère (o,(1/15)vec(i),(1/20)vec(j)) (graduations: 10,10)
+   Objet dessinable r, particularités: gris, avec quadrillage, avec marques numériques
+p1 demi-plan d'inéquation X<0 dans le repère r
+   Objet dessinable p1, particularités: jaune foncé, hachures horizontales
+p2 demi-plan d'inéquation Y<0 dans le repère r
+   Objet dessinable p2, particularités: vert, hachures verticales
+p3 demi-plan d'inéquation X+1.5Y>=150 dans le repère r
+   Objet dessinable p3, particularités: bleu foncé, hachures diagonales inverses
+p4 demi-plan d'inéquation 4X+2Y>=400 dans le repère r
+   Objet dessinable p4, particularités: rouge foncé, hachures diagonales inverses
+M point libre à coordonnées entières (repère r)
+   Objet libre M, paramètres: 40, 30
+   Objet dessinable M, particularités: rose, marque épaisse
+x abscisse de M (repère r)
+y ordonnée de M (repère r)
+B = 24x+16y
+d droite d'équation X=0 (repère r)
+   Objet dessinable d, particularités: non dessiné
+b droite d'équation 24X+16Y=B (repère r)
+   Objet dessinable b, particularités: ciel foncé, trait épais
+m point d'intersection des droites d et b
+   Objet dessinable m, particularités: rose foncé
+S point de coordonnées (75,50) dans le repère r
+
+Hauteur de la zone des affichages: 50
+Af0 affichage des coordonnées du point M (repère r) (0 décimales)
+   Objet dessinable Af0, particularités: rose foncé
+   Position de l'affichage Af0: (5,0)
+Af1 affichage du scalaire B (2 décimales)
+   Objet dessinable Af1, particularités: rose foncé
+   Position de l'affichage Af1: (403,23)
+Af3 affichage de l'équation réduite de la droite (mM) (repère r) (2 décimales)
+   Objet dessinable Af3, particularités: ciel foncé
+   Position de l'affichage Af3: (364,0)
+Af2 affichage des coordonnées du point m (repère r) (2 décimales)
+   Objet dessinable Af2, particularités: rose foncé
+   Position de l'affichage Af2: (6,24)
+Af4 affichage des coordonnées du point S (repère r) (2 décimales)
+   Position de l'affichage Af4: (192,0)
+
+Cm0 (touche Z) zoom sur le point S, rapport 4
+Cm1 (touche S) valeur(s) de S affectée(s) à M
+Cm2 (touche E) dessin par étapes de r, p1, p2, p3, p4, M, Af0, b, Af1, Af3, m, Af2, S, Af4
+
+Objet libre actif au clavier: M
+
+Repère par défaut: r
+
+Commentaire
+Le problème : un exercice classique de programmation linéaire
+===========
+ (d'après un T.P. du livre DIMATHÈME 1res.ES éditions DIDIER)
+                      (voir énoncé en annexe ci-desous) 
+ 
+Les contraintes se traduisent par :
+=================================
+          x et y sont des entiers
+          x >= 0
+          y >= 0
+          x + 1,5 y <= 150
+          4x + 2y   <= 400
+ 
+          Le bénéfice est B = 24 x + 16 y.
+          On cherche x et y pour optimiser B.
+ 
+Sur la traduction  graphique sont représentés ou affichés :
+=========================================================
+       - un repère orthogonal r dont les unités sont adaptées 
+         aux données (axes gradués).
+       - le point M dont les coordonnées (entières) 
+         correspondent à un choix particulier de  x et y,
+       - la valeur particulière du bénéfice B associé à ce choix,
+       - la droite "du bénéfice" d'équation B = 24 x + 16 y
+         (ensemble des points "M" associés au même bénéfice B),
+       - l'équation réduite de cette droite,   
+       - le point m de l'axe des ordonnées dont l'ordonnée est  B/16,
+       - les demi-plans, ensembles des points dont les coordonnées 
+         ne sont pas solutions de chacune des inéquations ci-dessus
+         (convention faite pour des raisons de lisibilité),
+       - Le point S dont les coordonnées donnent la production optimale.
+ 
+Actions prévues :
+=============== 
+        - le point M peut être déplacé à la souris ou au clavier
+        (déplacement avec un pas de 1 unité relative au repère r,
+        ce pas est modifiable avec les touches + et -)
+        la droite des bénéfices suivant le déplacement.
+        - on peut faire dessiner les éléments de la figure
+        un à un en appuyant une fois sur la touche E pour chaque 
+        objet, mais attention, s'arrêter après l'affichage des
+        coordonnées du point S, sinon tous les objets s'effacent et
+        il faut tout recommencer.
+ 
+Commandes :
+==========
+        - E : dessin par étapes
+        - Z : zoom sur le point S, rapport 4.
+        - S : affectation de S à M.
+ 
+Annexe : 
+=======
+Un atelier de confection fabrique deux modèles de chemises :
+ 
+         - Le modèle 1 nécessite 1 m de tissu et 4 h de travail,
+           il rapporte 24 F.
+         - Le modèle 2 nécessite 1,5 m de tissu et 2 h de travail,
+           il rapporte 16 F.
+ 
+         - L'atelier dispose quotidiennement de 150 m de tissu et
+          de 400 h de travail.
+ 
+Il peut vendre toute sa fabrication.
+ 
+On cherche à déterminer le nombre de chemises de
+chaque type à fabriquer pour que le bénéfice soit
+maximum.
+ 
+On appelle x le nombre de chemises du modèle 1 
+fabriquées quotidiennement.
+On appelle y le nombre de chemises du modèle 2
+fabriquées quotidiennement.
+
+

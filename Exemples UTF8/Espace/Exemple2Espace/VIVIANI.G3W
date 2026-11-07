@@ -1,0 +1,70 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1710339358
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Paramètres de position de Rxyz: 0.4731, 0.4827
+Paramètres de projection: -0.7, -0.5
+
+S sphère de centre o et de rayon 1 (unité de longueur Uxyz)
+   Dessin de S: rouge, hachures diagonales
+A point de coordonnées (0.5,0,1) dans le repère Rxyz
+   Dessin de A: non dessiné
+B point de coordonnées (0.5,0,-1) dans le repère Rxyz
+   Dessin de B: non dessiné
+cyl cylindre de rayon 0.5 et d'axe le segment [AB] (unité de longueur Uxyz)
+   Dessin de cyl: bleu, hachures diagonales
+C point de coordonnées (1,0,0) dans le repère Rxyz
+   Dessin de C: non dessiné
+D point de coordonnées (1,0,1) dans le repère Rxyz
+   Dessin de D: non dessiné
+E point de coordonnées (1,0,-1) dans le repère Rxyz
+   Dessin de E: non dessiné
+C1 cône de sommet C et de base de centre D et de rayon 1 (unité de longueur Uxyz)
+   Dessin de C1: rouge, hachures diagonales inverses, non dessiné
+V courbe paramétrée par X=(1+cos(t))/2, Y=sin(t)/2, Z=sin(t/2), t décrivant [0,4pi] (200 points, repère Rxyz)
+   Dessin de V: trait épais, points liés
+C2 cône de sommet C et de base de centre E et de rayon 1 (unité de longueur Uxyz)
+   Dessin de C2: rouge, hachures verticales, non dessiné
+
+Cm2 (touche 1) dessin en bloc de S
+Cm3 (touche 2) dessin en bloc de cyl
+Cm0 (touche 3) dessin en bloc de C1, C2
+Cm1 (touche 4) dessin en bloc de V
+Cm4 (touche A) vue mémorisée
+   Paramètres pour Cm4: -0.64257763877 0.4289080408 -0.95071676028
+Cm5 (touche B) vue mémorisée
+   Paramètres pour Cm5: -1.4977431272 0.4623176639 0.42154221856
+
+Double cadre limitant l'image (impression ou copie) : (0.32 , 0.26) >> (0.68 , 0.77) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 60 mm
+
+Commentaire
+\Viviani\
+
+Outre des solides usuels et une courbe paramétrée, ce fichier 
+utilise des commandes de dessin en bloc permettant de faire 
+apparaître les uns après les autres les éléments significatifs de 
+la figure.
+
+Situation
+Visualisation de la fenêtre de Viviani, courbe de l'espace qui est à
+l'intersection d'une sphère, d'un cylindre et d'un cône. 
+
+Réalisation
+La courbe a été définie comme courbe paramétrée.
+Trois commandes de dessin en bloc permettent de faire apparaître les 
+éléments de la figure :
+touche \1\ pour la sphère,
+touche \2\ pour le cylindre,
+touche \3\ pour le cône,
+touche \4\ pour la courbe.
+
+Utilisation
+Il est conseillé d'effectuer de nombreux changements de vue pour bien
+appréhender cette courbe.
+
+Prolongements possibles
+On peut s'intéresser aux courbes planes obtenues en projetant la fenêtre
+de Viviani sur les plans de coordonnées.

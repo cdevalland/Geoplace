@@ -1,0 +1,142 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -4.0882194338, Xmax: 15.443030567, Ymax: 16.340414077
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+P point libre sur la droite oy
+   Objet libre P, paramètre: 5.352006744
+   Pas de pilotage au clavier de P: 0.5 (/ repère de la droite,modifiable)
+   Objet dessinable P, particularités: ciel, marque épaisse, nom non dessiné
+yP ordonnée de P (repère Roxy)
+c cercle de centre o et de rayon 1 (unité Uoxy)
+   Objet dessinable c, particularités: gris
+Q point libre sur le cercle c
+   Objet libre Q, paramètre: -0.5235987756
+   Pas de pilotage au clavier de Q: 5/360 (/ fenêtre,modifiable)
+   Objet dessinable Q, particularités: ciel, marque épaisse, nom non dessiné
+xQ abscisse de Q (repère Roxy)
+yQ ordonnée de Q (repère Roxy)
+f fonction: x|->xyQ/xQ+yP
+C droite d'équation Y=XyQ/xQ+yP (repère Roxy)
+   Objet dessinable C, particularités: bleu, trait épais
+d droite d'équation Y=X (repère Roxy)
+   Objet dessinable d, particularités: rouge
+D point libre sur la droite ox
+   Objet libre D, paramètre: -3.1359309538
+   Objet dessinable D, particularités: ciel foncé
+k abscisse de D (repère Roxy)
+u suite définie à partir de 0 par u(n)=f(u(n-1)) et le premier terme k
+p entier libre
+   Objet libre p, paramètre: 10
+n1 entier libre de [0,2p-1]
+   Objet libre n1, paramètre: 19
+n = int(n1/2)
+x = u(n)µ(n=n1/2)+u(n+1)µ(n<>n1/2)
+Z point de coordonnées (x,u(n+1)) dans le repère Roxy
+   Objet dessinable Z, particularités: non dessiné
+z lieu du point Z, pilote n1 (2p points)
+   Objet dessinable z, particularités: ciel foncé, trait épais, points liés
+Ud = u(0)
+Uf = u(p)
+D0 point de coordonnées (u(0),u(1)) dans le repère Roxy
+   Objet dessinable D0, particularités: non dessiné
+F0 point de coordonnées (u(p),u(p)) dans le repère Roxy
+   Objet dessinable F0, particularités: non dessiné
+F point de coordonnées (u(p),0) dans le repère Roxy
+   Objet dessinable F, particularités: rouge foncé
+Segment [F0F]
+   Objet dessinable [F0F], particularités: rouge foncé, trait épais, tireté
+Segment [DD0]
+   Objet dessinable [DD0], particularités: ciel foncé, tireté
+
+Hauteur de la zone des affichages: 24
+Af0 affichage du scalaire p (0 décimales)
+   Position de l'affichage Af0: (32,1)
+Af2 affichage du scalaire Ud (6 décimales)
+   Objet dessinable Af2, particularités: ciel foncé
+   Position de l'affichage Af2: (240,0)
+Af3 affichage du scalaire Uf (6 décimales)
+   Objet dessinable Af3, particularités: rouge foncé
+   Position de l'affichage Af3: (441,0)
+
+Objets libres bloqués: n1
+
+Objet libre actif au clavier: p
+
+Commentaire
+Etude des suites récurrentes linéaires d'ordre 1
+================================================
+ 
+   Ce fichier n'est utilisable que lorsque les élèves ont 
+bien compris la représentation dite en "escalier". 
+Il permet d'explorer tous les cas de convergence
+d'une telle suite.
+ 
+  La suite est définie à partir du rang 0, son premier
+terme est l'abscisse d'un point libre D sur (ox)
+(pour faciliter les manipulations à la souris).
+  La fonction affine est bâtie à partir d'un point P libre
+sur (oy) et d'un point Q libre sur le cercle de
+centre o et de rayon 1. 
+  Le nombre de "marches" de l'escalier est un 
+entier libre p. Le nombre de termes représentés est 
+donc p+1 (p est pilotable au clavier).
+ 
+  Lorsqu'on agit sur ces différents paramètres, 
+l'"escalier" se modifie en conséquence. 
+Pour cela, il a été défini comme lieu d'un point piloté
+par une variable entière. 
+Le nombre de points du lieu doit donc être calculé
+en fonction du nombre de "marches".
+ 
+ 
+Actions prévues
+================
+ 
+  • Déplacer le point D à la souris pour modifier
+le premier terme de la suite et observer les 
+modifications des propriétés de la suite.
+  • Modifier la fonction affine en pilotant à la souris
+le point d'intersection de la droite C avec l'axe des
+ordonnées ou le point situé sur le cercle de rayon 1.
+  • Modifier le nombre de termes représentés en
+faisant varier l'entier p avec le clavier.
+ 
+ 
+Intérêt du fichier en tant que figure GeoplanW
+==============================================
+ 
+  En tant que programme de construction d'une figure
+GeoplanW, c'est la ligne brisée définie en tant que
+lieu piloté par une variable entière qui est "exemplaire". 
+  Les lignes de création (que l'on peut retrouver en éditant
+le texte de la figure) qui concernent ce lieu sont
+les suivantes :
+   \n_1\ entier libre de [\0\,\2p-1\]
+     Objet libre \n_1\, paramètre: 8
+   \n = int(n_1/2)\
+   \x = u_(n)µ(n=n_1/2)+u_(n+1)µ(n<>n_1/2)\
+  \Z\ point de coordonnées (\x\,\u_(n+1)\) dans le repère \Roxy\
+     Objet dessinable \Z\, particularités: non dessiné
+  \z\ lieu du point \Z\, pilote \n_1\ (\2p\ points)
+     Objet dessinable \z\, particularités:
+        ciel foncé, trait épais, points liés
+ 
+ 
+  Lorsque l'entier \n_1\ décrit l'intervalle [\0\,\2p-1\], 
+le point \Z\ occupe \2p\ positions. En donnant au
+lieu \z\ le style "points liés" on obtient
+la ligne brisée.
+  Remarque : le lieu \z\ doit comporter au minimum \2p\ points.
+Pour s'en convaincre essayer de diminuer...
+  
+ 
+ 
+Modifications possibles
+=======================
+ 
+  On peut bien sûr adapter le fichier en remplacer 
+la droite C par la courbe représentative d'une fonction
+non affine.
+ 

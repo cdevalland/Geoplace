@@ -1,0 +1,43 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.09523809525
+Rotations de Rxyz: verticale: 34.23351365513 horizontale: 60.37106211117 frontale: -117.01757370937
+Dessin de oz: couleur RVB(255,255,192)
+
+u réel libre de [0,pi]
+   Objet libre u, paramètre: 1.66582341955
+v réel libre de [-pi,pi]
+   Objet libre v, paramètre: 0.329137481
+M point de coordonnées ((1-2cos(v))cos(u),(1-2cos(v))sin(u),3sin(v)) dans le repère Rxyz
+   Dessin de M: non dessiné
+L lieu du point M, pilotes u et v (40 x 40 points)
+   Dessin de L: bleu, points liés
+Plan de face maintenu de face
+
+Commentaire
+$g$r Panier $n$N
+
+$G$kSituation$N$n
+
+Une surface de l'espace est représentée par un maillage 
+obtenu comme lieu de point avec deux pilotes réels.
+
+$G$kActions prévues$N$n
+
+La souris permet de faire tourner la représentation du panier 
+dans un plan maintenu de face.
+C'est un choix purement esthétique que l'on peut modifier 
+en décochant cette option dans le menu Vues.
+
+$G$kCommentaire sur la réalisation$N$n
+
+u et v sont deux réels libres respectivement dans les intervalles 
+[0 ; ~p] et [-~p ; ~p]. 
+Le point M est défini comme point repéré de coordonnées :
+x = (1-2cosv)cosu
+y = (1-2cosv)sinu
+z = 3 sinv 
+Le maillage L est le lieu du point M, réalisé avec 40 valeurs 
+pour chacun des deux pilotes u et v.
+Fin de la figure

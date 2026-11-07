@@ -1,0 +1,98 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.105
+Rotations de Rxyz: verticale: -84.82456077298 horizontale: 14.94158761123 frontale: -1.3378029836
+
+K1 point de coordonnées (2,0,0) dans le repère Rxyz
+   Dessin de K1: non dessiné
+K image de o par la symétrie de centre K1
+   Dessin de K: non dessiné
+K2 image de K1 par la translation de vecteur vec(j)
+   Dessin de K2: non dessiné
+L1 arc de cercle d'axe (K1K2), d'origine o et d'extrémité K
+   Dessin de L1: non dessiné
+M point libre sur l'arc L1
+   Objet libre M, paramètre: 0.74084115422
+   Dessin de M: rouge, marque épaisse
+A image de M par l'homothétie de centre o et de rapport 0.8
+   Dessin de A: bleu, marque épaisse, nom non dessiné, non dessiné
+P1 plan passant par A et perpendiculaire à la droite (oA)
+T1 point d'intersection de la droite ox et du plan P1
+   Dessin de T1: marque non dessinée
+a = 2piAT1/oT1 (unité de longueur Uxyz)
+t réel libre de [0.001,a]
+   Objet libre t, paramètre: 0.001
+R rotation d'axe oz et d'angle t (radian)
+B image du point A par la transformation R
+   Dessin de B: marque non dessinée
+T image du point T1 par la transformation R
+   Dessin de T: marque non dessinée
+d = oT1 (unité de longueur Uxyz)
+z0 = -0.01
+F1 point de coordonnées (d,d,z0) dans le repère Rxyz
+   Dessin de F1: marque non dessinée
+F2 point de coordonnées (-d,d,z0) dans le repère Rxyz
+   Dessin de F2: marque non dessinée
+F3 point de coordonnées (-d,-d,z0) dans le repère Rxyz
+   Dessin de F3: marque non dessinée
+F4 point de coordonnées (d,-d,z0) dans le repère Rxyz
+   Dessin de F4: marque non dessinée
+F polygone convexe de sommets F1F2F3F4
+   Dessin de F: gris, opaque
+C cône de sommet o et de base de centre B et de rayon BT (unité de longueur Uxyz)
+   Dessin de C: bleu, opaque, non dessiné
+R2 rotation d'axe (oB) et d'angle -td/AT1 (radian) (unité de longueur Uxyz)
+U image du point T par la transformation R2
+   Dessin de U: marque non dessinée
+A2 arc de cercle d'axe oz, d'origine T1 et d'extrémité T
+   Dessin de A2: bleu
+Segment [BU]
+   Dessin de [BU]: gris
+B1 image de B par l'homothétie de centre o et de rapport 1.25
+   Dessin de B1: gris, marque épaisse, nom non dessiné, non dessiné
+Segment [oB1]
+   Dessin de [oB1]: gris
+h réel libre de [0,1]
+   Objet libre h, paramètre: 0.5
+A' image de A par l'homothétie de centre o et de rapport h
+   Dessin de A': marque non dessinée
+T'1 image de T1 par l'homothétie de centre o et de rapport h
+   Dessin de T'1: bleu, marque non dessinée
+B' image de B par l'homothétie de centre o et de rapport h
+   Dessin de B': marque non dessinée
+T' image de T par l'homothétie de centre o et de rapport h
+   Dessin de T': gris, marque non dessinée
+U' image de U par l'homothétie de centre o et de rapport h
+   Dessin de U': marque non dessinée
+C3 tronc de cône de bases (B, AT1) et (B', A'T'1) (unité de longueur Uxyz)
+   Dessin de C3: gris, opaque
+Segment [T1T'1]
+   Dessin de [T1T'1]: bleu
+Segment [UU']
+   Dessin de [UU']: bleu
+A3 arc de cercle d'axe oz, d'origine T'1 et d'extrémité T'
+   Dessin de A3: bleu
+Segment [TT']
+   Dessin de [TT']: bleu
+T0 translation de vecteur vec(o,o)/µ(t<a)
+U1 image du point U par la transformation T0
+S1 arc de cercle d'axe (oB), d'origine T et d'extrémité U1
+   Dessin de S1: bleu
+U'1 image du point U' par la transformation T0
+S2 arc de cercle d'axe (oB), d'origine T' et d'extrémité U'1
+   Dessin de S2: bleu
+
+Cm0 (touche ESPACE) dessin en bloc de C3, [BU], [oB1], [TT']
+
+Objet libre actif au clavier: t
+Parties cachées en pointillé
+Noms des points non affichés
+
+Commentaire
+Le tronc de cône roule quand on pilote la variable \t\.
+(\t\ est piloté par les flèches du clavier à l'ouverture de la figure).
+Le point rouge \M\ permet de jouer sur l'ouverture du cône.
+
+Commande
+Touche \Espace\ pour cacher ou montrer le solide.

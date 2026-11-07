@@ -1,0 +1,35 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -18.716745428 horizontale: 9.2475344428 frontale: -0.22625106127
+
+a = 3.5
+b = 3
+h = 2
+e1 = 4
+e2 = 3
+A point de coordonnées (a+(e2)/2,-b-(e2)/2,-h) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a-e1+(e2)/2,b-(e2)/2,-h) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (-a-e1+(e2)/2,b-(e2)/2,-h) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (-a+(e2)/2,-b-(e2)/2,-h) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+E point de coordonnées (a+e1-(e2)/2,-b+(e2)/2,h) dans le repère Rxyz
+   Dessin de E: marque non dessinée
+F point de coordonnées (a-(e2)/2,b+(e2)/2,h) dans le repère Rxyz
+   Dessin de F: marque non dessinée
+G point de coordonnées (-a-(e2)/2,b+(e2)/2,h) dans le repère Rxyz
+   Dessin de G: marque non dessinée
+H point de coordonnées (-a+e1-(e2)/2,-b+(e2)/2,h) dans le repère Rxyz
+   Dessin de H: marque non dessinée
+P polyèdre convexe de sommets ABCDEFGH
+   Dessin de P: opaque
+Parties cachées en pointillé
+
+Commentaire
+ABCDEFGH est un parallélépipède d'isobarycentre o. 
+\vec(A,D)\ = \2avec(i)\ ; \vec(A,B)\ = - \e1vec(i)\ + \2bvec(j)\
+et \vec(A,E)\ = \(e1 - e2)vec(i)\ + \e2vec(j)\ + \2hvec(k)\

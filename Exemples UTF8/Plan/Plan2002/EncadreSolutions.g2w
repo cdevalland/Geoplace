@@ -1,0 +1,44 @@
+Figure Géoplan
+Numéro de version: 2
+
+Position de Roxy: Xmin: -4, Xmax: 4, Ymax: 4
+Objet dessinable Roxy, particularités: ciel foncé, dessiné
+
+f fonction: x|->x^3-3x+1
+C graphe de f sur [-10,10] (200 points, repère Roxy)
+   Objet dessinable C, particularités: bleu, points liés
+t réel libre
+   Objet libre t, paramètre: -1
+y = f(t)
+
+Cm0 (touche ESPACE) tableau de (t,2) (y,2) à partir de 0 (pas 0.01) (100 lignes)
+
+Commentaire
+$g$r EncadreSolutions $n$N
+
+$G$kSituation$N$n
+
+Ce fichier utilise une commande de tableau de valeurs. Le tableau de valeurs est,
+ici, mis au service de la résolution d'une équation du type f(x) = 0.
+La fonction f (aisément modifiable) est définie sur IR par f(x) = \x^3\ - 3x + 1.
+La courbe de f permet de conjecturer l'existence d'une solution de l'équation 
+f(x) = 0 dans l'intervalle [0 ; 1]. Pour déterminer un encadrement d'amplitude 
+\10 ^(-2)\ de la solution qui se trouve dans l'intervalle[0 ; 1], on a créé une
+commande d'affichage de tableau de valeurs dans lequel on balaie l'intervalle 
+[0 ; 1] de \10 ^(-2)\ en \10 ^(-2)\.
+
+$G$kActions prévues$N$n
+
+La touche "espace" permet de faire afficher le tableau de valeurs.
+
+$G$kCommentaire sur la réalisation$N$n
+
+Pour créer une telle commande, il faut créer autant de variables que de colonnes
+dans le tableau, la première étant une variable libre (ici t) et les suivantes liées
+à la première (ici y = f(t)).
+La commande correspond alors à la ligne suivante du texte de la figure 
+"Cm0 (touche ESPACE) tableau de (t,2) (y,2) à partir de 0 (pas 0.01) (100 lignes)".
+Si l'option "Traits épais" du menu "Afficher" est cochée dans la figure, le tableau est
+affiché en gros caractères.
+
+Fin de la figure

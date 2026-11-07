@@ -1,0 +1,41 @@
+Figure Géoplan
+Numéro de version: 2
+
+Position de Roxy: Xmin: -0.45206106915, Xmax: 6.65475223215, Ymax: 6.67768787612
+Objet dessinable Roxy, particularités: non dessiné
+
+x réel libre
+   Objet libre x, paramètre: 2.2125
+V réel libre
+   Objet libre V, paramètre: 4.86077382588
+M point de coordonnées (x,V) dans le repère Roxy
+   Objet dessinable M, particularités: rouge, nom au-dessus, nom à droite, marque épaisse
+d1 droite munie du repère (o,vec(i)) graduation 1
+d2 droite munie du repère (o,vec(j)) graduation 1
+
+Hauteur de la zone des affichages: 35
+Af0 affichage du scalaire x (2 décimales)
+   Position de l'affichage Af0: (45,6)
+Af1 affichage du scalaire V (2 décimales)
+   Objet dessinable Af1, particularités: rouge
+   Position de l'affichage Af1: (249,6)
+
+Sélection pour trace: M
+Importation active
+
+Commentaire
+Situation
+---------
+  Cette figure accompagne la figure cylcone1 et
+doit être chargée en même temps qu'elle.
+Elles illustrent la recherche du cylindre de volume
+maximal inscrit dans le cône en utilisant la
+communication entre deux figures
+
+Utilisation
+-----------
+  Placer les deux figures en mosaïque. Mettre
+éventuellement la figure cylcone2 en mode "trace"
+et dans la figure cylcone1 déplacer le point H au
+clavier ou à la souris.
+Fin de la figure

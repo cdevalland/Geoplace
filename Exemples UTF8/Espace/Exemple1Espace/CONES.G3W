@@ -1,0 +1,114 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.17958563259
+Rotations de Rxyz: verticale: -66.250446126 horizontale: 63.43718435 frontale: 168.59705899
+Paramètres de position de Rxyz: 0.5032, 0.4628
+
+a = 1
+A point de coordonnées (a,-a,-a) dans le repère Rxyz
+   Dessin de A: bleu, marque non dessinée, non dessiné
+B point de coordonnées (a,a,-a) dans le repère Rxyz
+   Dessin de B: bleu, marque non dessinée, non dessiné
+C point de coordonnées (-a,a,-a) dans le repère Rxyz
+   Dessin de C: bleu, marque non dessinée, non dessiné
+D point de coordonnées (-a,-a,-a) dans le repère Rxyz
+   Dessin de D: bleu, marque non dessinée, non dessiné
+v = 2*a
+t translation de vecteur vvec(k)
+E image du point A par la transformation t
+   Dessin de E: marque non dessinée, non dessiné
+F image du point B par la transformation t
+   Dessin de F: bleu, marque non dessinée, non dessiné
+G image du point C par la transformation t
+   Dessin de G: bleu, non dessiné
+H image du point D par la transformation t
+   Dessin de H: marque non dessinée, non dessiné
+cub1 polyèdre convexe de sommets ABCDEFGH
+   Dessin de cub1: non dessiné
+O point d'intersection des droites (AG) et (FD)
+   Dessin de O: non dessiné
+o1 point d'intersection des droites (AF) et (EB)
+   Dessin de o1: non dessiné
+o2 point d'intersection des droites (FC) et (BG)
+   Dessin de o2: non dessiné
+o3 point d'intersection des droites (EG) et (FH)
+   Dessin de o3: non dessiné
+C1 cône de sommet O et de base de centre o1 et de rayon a (unité de longueur Uxyz)
+   Dessin de C1: rouge, hachures diagonales
+C2 cône de sommet O et de base de centre o2 et de rayon a (unité de longueur Uxyz)
+   Dessin de C2: rouge, hachures diagonales
+C3 cône de sommet O et de base de centre o3 et de rayon a (unité de longueur Uxyz)
+   Dessin de C3: rouge, hachures diagonales
+m1 milieu du segment [FE]
+   Dessin de m1: non dessiné
+m2 milieu du segment [BF]
+   Dessin de m2: non dessiné
+m3 milieu du segment [FG]
+   Dessin de m3: non dessiné
+Segment [Fm1]
+   Dessin de [Fm1]: trait épais
+Segment [Fm2]
+   Dessin de [Fm2]: trait épais
+Segment [Fm3]
+   Dessin de [Fm3]: trait épais
+o4 milieu du segment [AC]
+   Dessin de o4: non dessiné
+o5 milieu du segment [HC]
+   Dessin de o5: non dessiné
+o6 milieu du segment [AH]
+   Dessin de o6: non dessiné
+C4 cône de sommet O et de base de centre o4 et de rayon a (unité de longueur Uxyz)
+   Dessin de C4: bleu, hachures diagonales inverses, non dessiné
+C5 cône de sommet O et de base de centre o5 et de rayon a (unité de longueur Uxyz)
+   Dessin de C5: bleu, hachures diagonales inverses, non dessiné
+C6 cône de sommet O et de base de centre o6 et de rayon a (unité de longueur Uxyz)
+   Dessin de C6: bleu, hachures diagonales inverses, non dessiné
+cub2 polyèdre convexe de sommets m1o3m3FOo2m2o1
+   Dessin de cub2: non dessiné
+
+Cm1 (touche 1) dessin en bloc de cub1
+Cm2 (touche 3) dessin par étapes de C4, C5, C6
+Cm3 (touche 2) dessin en bloc de cub2
+
+Double cadre limitant l'image (impression ou copie) : (0.28 , 0.15) >> (0.72 , 0.82) par rapport à la fenêtre
+
+Paramètres de copie ajustée : couleur, largeur de l'image égale à 60 mm
+
+Commentaire
+\Cones\
+
+Utilisation de commandes de dessin en bloc et de dessin par 
+étapes pour le guidage du travail des élèves.
+
+Situation
+Il s'agit de calculer le volume restant entre trois cônes ayant leur 
+sommet au centre d'un cube et dont les bases sont trois cercles 
+inscrits dans trois faces deux à deux adjacentes du cube et un
+"coin" du cube.
+
+Réalisation
+A partir d'un cube de base, on a construit les trois cônes et les 
+segments destinés à faire apparaître le "coin" du cube.
+On a ensuite construit d'autres objets destinés à guider 
+la recherche d'une méthode de calcul.
+Ces constructions sont accessibles par commandes :
+touche \1\ : pour le cube à partir duquel est construit la figure,
+touche \2\ : pour un cube d'arête moitié du précédent,
+touche \3\ : pour introduire successivement les cônes symétriques
+des cônes de départ par rapport au centre du cube.
+
+Utilisation
+La figure initiale permet de poser le problème. On peut 
+éventuellement faire apparaître le cube pour mieux comprendre 
+la construction effectuée et le volume demandé.
+On peut ensuite faire rechercher aux élèves un moyen de calculer
+ce volume. Deux méthodes sont proposées utilisant des objets 
+rajoutés au dessin par commandes :
+première méthode : le volume cherché est  égal au huitième de
+la différence entre le volume du grand cube et de six volumes 
+de l'un des cônes.
+deuxième méthode : le volume cherché est égal à celui du petit
+cube auquel on retire trois fois un quart de volume de cône.
+Une fois adoptée une méthode, il reste à organiser 
+les calculs.

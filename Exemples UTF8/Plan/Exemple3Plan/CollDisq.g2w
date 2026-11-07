@@ -1,0 +1,26 @@
+Figure Géoplan
+Numéro de version: 1
+
+Position de Roxy: Xmin: -2.048, Xmax: 2.048, Ymax: 2.048
+Objet dessinable Roxy, particularités: rouge, dessiné
+
+T cercle de centre o et de rayon 1 (unité Uoxy)
+M point libre
+   Objet libre M, paramètres: 0.18013001912, 0.17621414914
+   Objet dessinable M, particularités: rouge, marque épaisse
+P sur demi-droite [oM), distance à l'origine min(oM,1) (unité Uoxy)
+   Objet dessinable P, particularités: non dessiné
+
+Le point M doit coller au point P
+
+Commentaire
+ $GExemple de "point collé"
+ Le point \P\ (non dessiné) est égal à \M\ si \M\ est à l'intérieur du disque
+et sinon il est égal à l'intersection de la demi-droite $g[oM)$N avec le cercle.
+
+ Le point M est astreint à coller au point P.
+ Voir le texte de la figure pour y repérer la phrase:
+$n$SLe point M doit coller au point P.
+
+ Consulter la brochure pour des explications sur "les points collés".
+Fin de la figure

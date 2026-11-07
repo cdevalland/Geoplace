@@ -1,0 +1,26 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -22.482404701 horizontale: 70.355078192 frontale: 2.3564877964
+Paramètres de position de Rxyz: 0.5032, 0.6985
+
+a réel libre de [0,10]
+   Objet libre a, paramètre: 3.0290999978
+A point libre dans l'espace
+   Objet libre A, paramètres: 0.7887085499, -0.57604292219, -0.07044491332
+S point libre dans l'espace
+   Objet libre S, paramètres: -3.5950182797, -2.0352249241, 4.0518917642
+c cône de sommet S et de base de centre A et de rayon a (unité de longueur Uxyz)
+   Dessin de c: opaque
+
+Hauteur de la zone des affichages: 21
+Af0 affichage du scalaire a (2 décimales)
+   Position de l'affichage Af0: (1,1)
+
+Objet libre actif au clavier: a
+Parties cachées en pointillé
+
+Commentaire
+A et S sont des points libres, le rayon de la base est \a\, 
+réel libre compris entre 0 et 10
