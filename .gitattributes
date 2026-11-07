@@ -1,5 +1,5 @@
 # Par défaut, aucun fichier n'est normalisé : octets et fins de ligne d'origine conservés
-# (binaires, fiches .dfm, exemples .g2w/.g3w en CRLF, configurations Delphi .dof/.cfg).
+# (binaires, exemples .g2w/.g3w en CRLF, configurations Delphi .dof/.cfg).
 * -text
 
 # Sources du portage : texte UTF-8 avec fins de ligne LF.
@@ -9,6 +9,8 @@ src/**/*.inc text eol=lf
 src/**/*.lpr text eol=lf
 src/**/*.lpi text eol=lf
 src/**/*.lfm text eol=lf
+src/**/*.dfm text eol=lf
 src/**/*.txt text eol=lf
 *.md         text eol=lf
 *.py         text eol=lf
+*.pas        text eol=lf
