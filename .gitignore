@@ -11,3 +11,5 @@ backup/
 /bin/
 # Sorties de tests générées
 /tests/sortie/
+# Python
+__pycache__/
