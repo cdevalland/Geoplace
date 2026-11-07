@@ -37,7 +37,7 @@ unit GEexetes;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,SysUtils,BaseProc,basetype,GEensCm,GEnumero,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,BaseProc,basetype,GEensCm,GEnumero,
 	gEAtome,GEtype,GEctrl,gcconst,Geconst,GEctExpr,GeDetrob,GEcreobj;
  {les numéros de phrases sont dans GEincH et les phrases dans GERappel.RC}
 const

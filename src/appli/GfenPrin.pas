@@ -37,8 +37,8 @@ unit GfenPrin;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
-	StdCtrls, Buttons, Messages, ExtCtrls, ComCtrls, StdActns,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Forms, Controls, Menus,
+	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
   Dialogs;
 

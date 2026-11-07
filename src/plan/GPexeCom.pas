@@ -36,8 +36,8 @@ unit GPexeCom;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,gcconst,gpconst,baseType,BaseProc,GPatome,GPbasCal,GPnumero,GPType,
-	GPconstr,GPpreDes,GPDesFig,GPctrl,GPpremob,GPmenu,messages,GPTabVal;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,gpconst,baseType,BaseProc,GPatome,GPbasCal,GPnumero,GPType,
+	GPconstr,GPpreDes,GPDesFig,GPctrl,GPpremob,GPmenu,GPTabVal;
 
 procedure executeCommande(fig:PfigureGeoplan;numero:byte);
 function executeCommandesFigure(fig:PfigureGeoplan;c:char):boolean; export;

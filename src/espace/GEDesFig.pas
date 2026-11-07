@@ -36,7 +36,7 @@ unit GEDesFig;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,SysUtils,Messages,clipbrd,gcconst,Geconst,basetype,BaseProc,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
 	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr;
 

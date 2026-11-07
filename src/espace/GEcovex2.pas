@@ -36,7 +36,7 @@ unit GEcovex2;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
 	geEnsCm,GEnumero,GEcovex0,geTronc;
 
 procedure DisposeBlocConvexe(var P:pointer);

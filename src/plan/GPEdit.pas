@@ -38,7 +38,7 @@ unit GPEdit;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls, ComCtrls, Menus,GcConst,GPconst,Basetype,BaseProc,GPType,GPfrigo,GPtexFig,
   GPmodele,GPctExpr,GPExeTex,GPmenu,GPcreObj,GPDesFig,GPClose,GPpremob,GPnumero,
   GPatome,ExtCtrls,fenExpr;

@@ -36,7 +36,7 @@ unit GPtexFig;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,dialogs,SysUtils,Controls,Forms,GCconst,GPconst,BaseProc,BaseType,gpAtome,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,dialogs,SysUtils,Controls,Forms,GCconst,GPconst,BaseProc,BaseType,gpAtome,
 	gpctexpr,GPnumero,GPType,GPAnobj,GPDesFig,GPctrl,GPmenu,GPmodele,fenExpr;
 
 type PlisteLignes=^TlisteLignes;

@@ -37,7 +37,7 @@ unit Preferences;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, FileCtrl,Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, FileCtrl, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   ExtCtrls, StdCtrls,BaseProc,GPEimpor,gcconst, Menus, CheckLst,baseType;
 
 const
@@ -257,7 +257,7 @@ with fenetrePreferences do begin
 left:=0;top:=35;
 color:=boiteFenetrePreferences.color;
 nomFichierPreferences:='';
-windows.setParent(handle,GPtableDesVariablesPartagees^.fenetreAccueilGeoplace);
+setParent(handle,GPtableDesVariablesPartagees^.fenetreAccueilGeoplace);
 show;
 end;end;
 {-----------------------------------------------------------------}

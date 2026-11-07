@@ -36,7 +36,7 @@ unit GEfrigo;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,
 	GEctexpr,GEpreDes,GEDesFig,GEatome,GEtexFig,GEexetex,GElibre,GEcovex2
 	,GEmenu,GEfonction,GEmodele,GPGEimpor,GEmaillage;
 

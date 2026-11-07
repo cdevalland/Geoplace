@@ -38,7 +38,7 @@ unit GEFenFig;
 {La fenetre de la figure pour un contrôle ActiveX, peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
 interface
-uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,
 	 Dialogs,ExtCtrls, StdCtrls, Menus,gcconst,Geconst,GPGEimpor,
    basetype,BaseProc,GEType,GEctExpr,GEposte,GEDesFig,GEdialog,GEexeCom,
    GEpremob,GEmenu,GESouris,GEExecLig,GEstyle,GETriMen,GERaPour,
@@ -180,13 +180,13 @@ with GPtableDesVariablesPartagees^ do if fenetreAnnexeOuverte
   then begin montreFenetreAnnexe(handle);exit;end;
 nePasReagirAdeactivate:=true;
 if fenetrePageHTML=0 then fenetrePageHTML:=fenetreParent(fenetreControle);
-windows.GetWindowRect(FenetreParentAussi,RParentUtilise);
+GetWindowRect(FenetreParentAussi,RParentUtilise);
 width:=RParentUtilise.Right-RParentUtilise.left;
 height:=RParentUtilise.bottom-RParentUtilise.top;
 fenetre:=handle;
 if onSaccroche then begin {si on s'accroche à la fenêtre du contrôle}
-	windows.setParent(handle,0);left:=0;top:=0;
-	windows.setParent(handle,fenetreParentAussi);
+	setParent(handle,0);left:=0;top:=0;
+	setParent(handle,fenetreParentAussi);
 end else begin {si on ne s'accroche pas}
 	left:=RparentUtilise.Left;top:=RparentUtilise.top;end;
 ignorerLeProchainMouseDown:=false;

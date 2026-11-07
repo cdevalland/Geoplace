@@ -36,7 +36,7 @@ unit BaseProc;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,dialogs,Forms,GCconst,baseType;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,dialogs,Forms,GCconst,baseType;
 
 var InfosSuspendues:boolean;
 
@@ -573,7 +573,11 @@ function isoleLigne(var posDansTexte:Pchar):string;
 	et non le début de la ligne suivante}
 var finLigne:pchar;c:char;ligne:string;postab:byte;
 begin finLigne:=posDansTexte;
-while not (finLigne^ in [#13,#10,#0,'¶']) do inc(finligne); //SH
+{portage UTF-8 : le marqueur de retour à la ligne '¶' fait 2 octets ($C2 $B6) ;
+ il est remplacé sur place par #13#10 (même longueur), que les appelants traitent déjà}
+while not ((finLigne^ in [#13,#10,#0])
+	or ((finLigne^=#$C2) and ((finLigne+1)^=#$B6))) do inc(finligne); //SH
+if finLigne^=#$C2 then begin finLigne^:=#13;(finLigne+1)^:=#10;end;
 //repeat inc(finLigne) until finLigne^ in [#13,#10,#0,'¶'];
 c:=finLigne^;finLigne^:=#0;
 if finLigne=posDansTexte then Ligne:='' else Ligne:=strpas(posdansTexte);
@@ -765,7 +769,7 @@ Procedure MoveTo(DC:hDC;X,Y:integer); {D2}
  Function GetWindowExt(DC:hDC):LongInt;       {D2}
  var Taille:Tsize;
  begin
-  GetWindowExtEx(DC,Taille);
+  GetWindowExtEx(DC,@Taille);
   GetWindowExt:=Taille.cx+65536*Taille.cy;
  end;
 
@@ -799,34 +803,34 @@ Procedure SetWindowExt(DC:hDC;X,Y:integer); {D2}
  end;
 
  function PtInRect(var Rect: TRect; Point: TPoint): Boolean;
- var WPoint:Windows.Tpoint;
+ var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- PtInRect:=Windows.PtInRect(Rect,WPoint);
+ PtInRect:=PtInRect(Rect,WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
 function ClientToScreen(h:hwnd;var Point: TPoint): TPoint;
- var WPoint:Windows.Tpoint;
+ var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- Windows.ClientToScreen(h,WPoint);
+ ClientToScreen(h,WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
 function ScreenToClient(h:hwnd;var Point: TPoint): TPoint;
- var WPoint:Windows.Tpoint;
+ var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- Windows.ScreenToClient(h,WPoint);
+ ScreenToClient(h,WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
 function GetCursorPos(var Point: TPoint): Boolean;
- var WPoint:Windows.Tpoint;
+ var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- Result:=Windows.GetCursorPos(WPoint);
+ Result:=GetCursorPos(WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
@@ -842,13 +846,13 @@ Procedure SetViewportExt(DC:hDC;W,H:integer); {D2}
  {-----------------------------------------------------------------}
 procedure cacheFiche(fiche:Tform);
 begin fiche.hide;
-if windows.getParent(fiche.handle)<>0 then windows.setParent(fiche.handle,0);end;
+if getParent(fiche.handle)<>0 then setParent(fiche.handle,0);end;
 {-----------------------------------------------------------------}
 function fenetreParent(fenetre:Hwnd):Hwnd;
 var conteneur:Hwnd;
-begin conteneur:=windows.getParent(fenetre);
+begin conteneur:=getParent(fenetre);
 if conteneur<>0 then begin
-  	while (windows.getParent(conteneur)<>0) do conteneur:=windows.getParent(conteneur);
+  	while (getParent(conteneur)<>0) do conteneur:=getParent(conteneur);
     end;
 result:=conteneur;
 end;

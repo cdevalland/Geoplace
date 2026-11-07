@@ -36,7 +36,7 @@ unit Gphisto;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,BaseProc,BaseType,GCconst,GPnumero,GPType,GPpreDes,GPDesFig,GPAnobj,GPmenu,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseProc,BaseType,GCconst,GPnumero,GPType,GPpreDes,GPDesFig,GPAnobj,GPmenu,
 	GPatome;
 
 procedure basculeHistorique(fig:PfigureGeoplan);

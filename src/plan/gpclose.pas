@@ -36,7 +36,7 @@ unit GPclose;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,fenExpr,GPatome,GPType,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,baseType,BaseProc,fenExpr,GPatome,GPType,
 	GPconstr,GPDesFig,GPctexpr,GPfrigo,GPmodele,GPfenCom,GPfenRap,GPfonction;
 
 procedure detruitFigure(var fig:PfigureGeoplan);

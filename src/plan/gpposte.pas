@@ -36,7 +36,7 @@ unit GPposte;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,Messages,GCconst,GPconst,BaseType,BaseProc,GPbasCal,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,BaseType,BaseProc,GPbasCal,
 	 GPatome,GPnumero,GPType,GPctrl,
 	 GPconstr,GPDesFig,GPpremob,GPsouris,Gpdetrob,GPexeCom,GPfrigo,GPselect,
 	 GPctExpr,GPtexFig,GPexeTex,GPCharge,GpCreObj,GPAnobj,Gpenscm,GPmenu,Gphisto,

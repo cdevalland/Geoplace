@@ -36,7 +36,7 @@ unit GEctExpr;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,gcconst,Geconst,basetype,BaseProc,GPGEimpor,GEnumero,GEtype,GPbasCal,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,Geconst,basetype,BaseProc,GPGEimpor,GEnumero,GEtype,GPbasCal,
 	GEatome,GEprecon,GEconstr;
 
 {****    PÏLE DES BYTES-CALCUL    ****

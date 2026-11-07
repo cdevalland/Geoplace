@@ -36,7 +36,7 @@ unit GPobjcli;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,BaseType,BaseProc,GPbasCal,GPnumero,GPType,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,GCconst,GPconst,BaseType,BaseProc,GPbasCal,GPnumero,GPType,
 	GPconstr,GPpredes,GPDesFig,GPSelect,fenExpr;
 
 procedure rechercheObjet(Fig:Pfiguregeoplan;Xsouris,Ysouris:integer;var numero:byte);

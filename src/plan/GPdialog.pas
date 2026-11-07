@@ -37,7 +37,7 @@ unit GPdialog;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,baseType,GCconst,GPconst,GPatome,GPType,MsgBx,
   GPraPour,Gpenscm,ExtCtrls,GPstyle,fenExpr,Printers,infObj;
 

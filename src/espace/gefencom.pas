@@ -37,7 +37,7 @@ unit GEFenCom;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls,basetype,BaseProc,GPGEimpor,GEatome,GEtype,Geconst, ExtCtrls;
 
 type

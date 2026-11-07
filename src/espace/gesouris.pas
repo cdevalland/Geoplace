@@ -36,7 +36,7 @@ unit GEsouris;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,Messages,SysUtils,gcconst,Geconst,BaseProc,GEatome,GPbasCal,GEnumero,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,gcconst,Geconst,BaseProc,GEatome,GPbasCal,GEnumero,
 	GEtype,basetype,GEprecon,GEconstr,GEDesFig,GEpremob,GEobjCli,GEctrl,
 	Gebascal,GEpreDes,GEcovex0,GEcreobj,GEanobj,geLibre,GPGEimpor;
 

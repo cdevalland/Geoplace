@@ -38,7 +38,7 @@ unit GPGEimpor;
 {unite d'importation pour GE32}
 interface
 
-uses LCLIntf, LCLType, LMessages,graphics,basetype;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,graphics,basetype;
 
 type PItemChaineMath=^TItemChaineMath;
 		TItemChaineMath=object
@@ -52,122 +52,425 @@ type PItemChaineMath=^TItemChaineMath;
   const {dllPlan='GP32.DLL';{}
   dllPlan='Geoplan.dll';{}
 
-function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;external dllPlan;
-procedure inscription(blocImportRecu:PblocImport);external dllPlan;
-procedure desinscription(numeroDinscription:integer);external dllPlan;
-function GPalerteEnCours:boolean;external dllPlan;
-function larg:byte;external dllPlan;
-function haut:byte;external dllPlan;
+function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;
+procedure inscription(blocImportRecu:PblocImport);
+procedure desinscription(numeroDinscription:integer);
+function GPalerteEnCours:boolean;
+function larg:byte;
+function haut:byte;
 procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;scolExp:integer);
 {procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
-					var TypExp:FontType;var colExp:integer);}external dllPlan;
+					var TypExp:FontType;var colExp:integer);};
 procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
-ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);external dllPlan;
+ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);
 {procedure ExpForm(DC:HDC;m:string;ht,vt:real);external dllPlan;}
-procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);external dllPlan;
-function CouleurTexte:integer;external dllPlan;
-procedure EmessG(DC:HDC;m:string;x,y:real);external dllPlan;
-procedure EncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);external dllPlan;
-procedure SetTexteCoul(DC:hDC;col:integer);external dllPlan;
-procedure SetFontTailleEtType(Taille:FontTaille;aFontType:FontType);external dllPlan;
-procedure SetFontTaille(Taille:FontTaille);external dllPlan;
+procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
+function CouleurTexte:integer;
+procedure EmessG(DC:HDC;m:string;x,y:real);
+procedure EncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);
+procedure SetTexteCoul(DC:hDC;col:integer);
+procedure SetFontTailleEtType(Taille:FontTaille;aFontType:FontType);
+procedure SetFontTaille(Taille:FontTaille);
 procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
-	 colTexte,colFond:integer;aFontType:FontType);external dllPlan;
-procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);external dllPlan;
-procedure EncombrementExp(m:string;var audessus,audessous,longueur:real;var OKsyntax:boolean);external dllPlan;
-procedure EncomBrementTexteG(texte:Pchar;var yHaut,yBas,xLong:integer);external dllPlan;
+	 colTexte,colFond:integer;aFontType:FontType);
+procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+procedure EncombrementExp(m:string;var audessus,audessous,longueur:real;var OKsyntax:boolean);
+procedure EncomBrementTexteG(texte:Pchar;var yHaut,yBas,xLong:integer);
 procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;
-					var ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);external dllPlan;
-procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);external dllPlan;
-procedure montreExpression(fenetreAppelante:hwnd;expression:string;xg,yh:integer);external dllPlan;
-procedure fermeFenetreExpression;external dllPlan;
-function expressionSecondaireActive:boolean;external dllPlan;
-procedure afficheInfoObj(Xsouris,Ysouris:integer;texte:string);external dllPlan;
-procedure fermeInfoObj;external dllPlan;
-function testeEgaliteEnsembles(chA,chB:string;tolerance:byte):byte;external dllPlan;
-function GPphraseDeNumero(numeroPhrase:word):string;external dllPlan;
-function GPEnregistreTexte(texte:pchar;NomComplet:string):boolean;external dllPlan;
-function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;external dllPlan;
-procedure GPappliqueLangue(langue:word);external dllPlan;
-function GPalerte(TexteAafficher:Pchar;Titre,texteBoutons:string):smallint;external dllPlan;
+					var ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);
+procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);
+procedure montreExpression(fenetreAppelante:hwnd;expression:string;xg,yh:integer);
+procedure fermeFenetreExpression;
+function expressionSecondaireActive:boolean;
+procedure afficheInfoObj(Xsouris,Ysouris:integer;texte:string);
+procedure fermeInfoObj;
+function testeEgaliteEnsembles(chA,chB:string;tolerance:byte):byte;
+function GPphraseDeNumero(numeroPhrase:word):string;
+function GPEnregistreTexte(texte:pchar;NomComplet:string):boolean;
+function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;
+procedure GPappliqueLangue(langue:word);
+function GPalerte(TexteAafficher:Pchar;Titre,texteBoutons:string):smallint;
 {procedures et fonctions de GP32 destinées à être exportées immédiatement
 pour GP0 et GE0 sans être utilisées par GE32 (elles sont en stdcall)}
-Function GP32NumeroVersion:LongInt;stdcall;external dllPlan;
+{Function GP32NumeroVersion:LongInt; portage : définie dans le .dpr de geoplan.dll, abandonnée avec l'API DLL}
 Function GPCreeFigEtRenvoieNumero(FenetreHote:Hwnd;NomDuFichier,TexteDeLaFigure,
-	Initialisation:PChar):smallint;stdcall;external dllPlan;
+	Initialisation:PChar):smallint;
 procedure GPCreeFig(NumeroFig:smallint;NomDuFichier,TexteDeLaFigure,
-	Initialisation:PChar);stdcall;external dllPlan;
-Procedure GPDetruitFigure(NumeroFig:smallint);stdcall;external dllPlan;
-procedure GPSize(NumeroFig:smallint;FenetreControle:hwnd);stdcall;external dllPlan;
-Procedure GPRedessineBrutal(NumeroFig:smallint);stdcall;external dllPlan;
-procedure GPExecuteCommande(NumeroFig:smallint;NomCommande:Pchar);stdcall;external dllPlan;
-function GPValeurScalaireDouble(NumeroFig:smallint;Scal:Pchar):Double;stdcall;external dllPlan;
-procedure GPCopierDessin(NumeroFig:smallint);stdcall;external dllPlan;
-procedure GPCopierDessinAjuste(NumeroFig,LargeurImage:smallint);stdcall;external dllPlan;
-function GPTexteFigure(NumeroFig:smallint):LongInt;stdcall;external dllPlan;
-procedure EcritExpr(DC:HDC;P:Pchar;x,y:word);stdcall;external dllPlan;
-function ParamEncombr(Expr:Pchar):LongInt;stdcall;external dllPlan;
-function GPAffecteScalaire(NumeroFig:smallint;NomScalaire:Pchar;Valeur:Double):word;stdcall;external dllPlan;
-Procedure GPChangeCouleurFondFigure(NumeroFig:smallint;Couleur:LongInt);stdcall;external dllPlan;
-function GPNomLibreActif(NumeroFig:smallint):LongInt;stdcall;external dllPlan;
-function GPDernierLibreBouge(NumeroFig:smallint):LongInt;stdcall;external dllPlan;
-function GPObjetValide(NumeroFig:smallint;NomObjet:Pchar):byte;stdcall;external dllPlan;
-procedure GPRepeintFigure(numFig:smallint;DCfourni:hDC);stdcall;external dllPlan;
-procedure GPMouseDown(numFig,button,Shift:smallint;X,Y:single);stdcall;external dllPlan;
-Procedure GPDessineFigureEnTexte(DC:hDC;Largeur,hauteur:Longint;texte:Pchar);stdcall;external dllPlan;
-Procedure CurseurGP(NomCurseur:Pchar);stdcall;external dllPlan;
-function GPHandleSurPhraseDeNumero(NumeroPhrase:word):LongInt;stdcall;external dllPlan;
-function GPHandleSurligneCreation(NumeroFigure:SmallInt;NomObjet:Pchar):LongInt;stdcall;external dllPlan;
-function GPfournitHandleSurTexte(numeroFigure:smallInt;texte:Pchar):Longint;stdcall;external dllPlan;
+	Initialisation:PChar);
+Procedure GPDetruitFigure(NumeroFig:smallint);
+procedure GPSize(NumeroFig:smallint;FenetreControle:hwnd);
+Procedure GPRedessineBrutal(NumeroFig:smallint);
+procedure GPExecuteCommande(NumeroFig:smallint;NomCommande:Pchar);
+function GPValeurScalaireDouble(NumeroFig:smallint;Scal:Pchar):Double;
+procedure GPCopierDessin(NumeroFig:smallint);
+procedure GPCopierDessinAjuste(NumeroFig,LargeurImage:smallint);
+function GPTexteFigure(NumeroFig:smallint):LongInt;
+procedure EcritExpr(DC:HDC;P:Pchar;x,y:word);
+function ParamEncombr(Expr:Pchar):LongInt;
+function GPAffecteScalaire(NumeroFig:smallint;NomScalaire:Pchar;Valeur:Double):word;
+Procedure GPChangeCouleurFondFigure(NumeroFig:smallint;Couleur:LongInt);
+function GPNomLibreActif(NumeroFig:smallint):LongInt;
+function GPDernierLibreBouge(NumeroFig:smallint):LongInt;
+function GPObjetValide(NumeroFig:smallint;NomObjet:Pchar):byte;
+procedure GPRepeintFigure(numFig:smallint;DCfourni:hDC);
+procedure GPMouseDown(numFig,button,Shift:smallint;X,Y:single);
+Procedure GPDessineFigureEnTexte(DC:hDC;Largeur,hauteur:Longint;texte:Pchar);
+Procedure CurseurGP(NomCurseur:Pchar);
+function GPHandleSurPhraseDeNumero(NumeroPhrase:word):LongInt;
+function GPHandleSurligneCreation(NumeroFigure:SmallInt;NomObjet:Pchar):LongInt;
+function GPfournitHandleSurTexte(numeroFigure:smallInt;texte:Pchar):Longint;
 Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;
-	Couleur,IndicTaille:byte);stdcall;external dllPlan;
+	Couleur,IndicTaille:byte);
 Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;
-	Couleur,IndicTaille:byte);stdcall;external dllPlan;
-Function HauteurExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;external dllPlan;
-Function AudessusExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;external dllPlan;
-Function AudessousExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;external dllPlan;
-Function LargeurExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;external dllPlan;
-function EnregistreTexteSous(texte,extension:pchar):LongInt;stdcall;external dllPlan;
-Procedure GPGEChangeLangue(NomLangue:Pchar);stdcall;external dllPlan;
-function Syntax(Expression:PChar):smallint;stdcall;external dllPlan;
-Function ListeDesVariables(E:Pchar):LongInt;stdcall;external dllPlan;
-function GPTestParTexte(numFig:smallint;texte:Pchar):smallint;stdcall;external dllPlan;
-function HmetaDessin(numFig:smallint):LongInt;stdcall;external dllPlan;
-procedure GPAfficheEditeurFigure(NumeroFig:smallint);stdcall;external dllPlan;
-Procedure GPExecuteLigneFigEtRedessine(NumeroFig:SmallInt;LigneOuTexte:PChar);stdcall;external dllPlan;
-procedure GPExecuterTexte(NumeroFig:SmallInt;Texte:PChar);stdcall;external dllPlan;
-Procedure GPExecuteLigneFig(NumeroFig:SmallInt;LigneOuTexte:PChar);stdcall;external dllPlan;
-procedure GPAfficheCommentaire(NumeroFig:smallint);stdcall;external dllPlan;
-procedure GPAfficheRappels(NumeroFig:smallint);stdcall;external dllPlan;
-Function Alerte(TexteAafficher,Titre,Boutons:PChar):smallint;stdcall;external dllPlan;
-function AfficheEditeurExpression(fenetreEcritMath:Hwnd;texteInitial:Pchar):Longint;stdcall;external dllPlan;
-function TermineEditeurExpression:Longint;stdcall;external dllPlan;
+	Couleur,IndicTaille:byte);
+Function HauteurExpression(Expression:Pchar;IndicTaille:byte):longint;
+Function AudessusExpression(Expression:Pchar;IndicTaille:byte):longint;
+Function AudessousExpression(Expression:Pchar;IndicTaille:byte):longint;
+Function LargeurExpression(Expression:Pchar;IndicTaille:byte):longint;
+function EnregistreTexteSous(texte,extension:pchar):LongInt;
+Procedure GPGEChangeLangue(NomLangue:Pchar);
+function Syntax(Expression:PChar):smallint;
+Function ListeDesVariables(E:Pchar):LongInt;
+function GPTestParTexte(numFig:smallint;texte:Pchar):smallint;
+function HmetaDessin(numFig:smallint):LongInt;
+procedure GPAfficheEditeurFigure(NumeroFig:smallint);
+Procedure GPExecuteLigneFigEtRedessine(NumeroFig:SmallInt;LigneOuTexte:PChar);
+procedure GPExecuterTexte(NumeroFig:SmallInt;Texte:PChar);
+Procedure GPExecuteLigneFig(NumeroFig:SmallInt;LigneOuTexte:PChar);
+procedure GPAfficheCommentaire(NumeroFig:smallint);
+procedure GPAfficheRappels(NumeroFig:smallint);
+Function Alerte(TexteAafficher,Titre,Boutons:PChar):smallint;
+function AfficheEditeurExpression(fenetreEcritMath:Hwnd;texteInitial:Pchar):Longint;
+function TermineEditeurExpression:Longint;
 function AfficheEditeurTexteMathematique(fenetreEcritMath:Hwnd;
-	texteInitial:Pchar):Longint;stdcall;external dllPlan;
-function TermineEditeurTexteMathematique:Longint;stdcall;external dllPlan;
-procedure DemandeFermetureFenetreDuTableauDeValeurs;stdcall;external dllPlan;
-function LitFichierTexteEtRenvoieHandle(Filtre:Pchar):LongInt;stdcall;external dllPlan;
-function RenvoieHandleNomFichier(RepertoireInitial,Filtre:pchar):LongInt;stdcall;external dllPlan;
-procedure GPInstalleTexteFigureNouvelleEspace(texte:Pchar);external dllPlan;
-function GPphraseSansEtCommercial(numero:word):string;external dllPlan;
-function copieDessinTexte(texte:Pchar):boolean;external dllPlan;
-procedure setSaveDCautorise(vraiOuFaux:boolean);external dllPlan;
-procedure remplitBitmapImpressionCopie(bitmapRecu:graphics.Tbitmap);external dllPlan;
-function enregistreImageJpegFigureGeoplace(nomDuFichier:Pchar):boolean;external dllPlan;
-procedure copieBitmapFigureGeoplace;external dllPlan;
-procedure copieAjusteeBitmapFigureGeoplace;external dllPlan;
-procedure imprimeFigureGeoplace;external dllPlan;
-function impressionPossible:boolean;external dllPlan;
-function largeurCombo(reponse:string):integer;external dllPlan;
-function NomDuFichierAcharger(Filtre,titre:string):string;external dllPlan;
-function getVersionComprise:integer;external dllPlan;
+	texteInitial:Pchar):Longint;
+function TermineEditeurTexteMathematique:Longint;
+procedure DemandeFermetureFenetreDuTableauDeValeurs;
+function LitFichierTexteEtRenvoieHandle(Filtre:Pchar):LongInt;
+function RenvoieHandleNomFichier(RepertoireInitial,Filtre:pchar):LongInt;
+procedure GPInstalleTexteFigureNouvelleEspace(texte:Pchar);
+function GPphraseSansEtCommercial(numero:word):string;
+function copieDessinTexte(texte:Pchar):boolean;
+procedure setSaveDCautorise(vraiOuFaux:boolean);
+procedure remplitBitmapImpressionCopie(bitmapRecu:graphics.Tbitmap);
+function enregistreImageJpegFigureGeoplace(nomDuFichier:Pchar):boolean;
+procedure copieBitmapFigureGeoplace;
+procedure copieAjusteeBitmapFigureGeoplace;
+procedure imprimeFigureGeoplace;
+function impressionPossible:boolean;
+function largeurCombo(reponse:string):integer;
+function NomDuFichierAcharger(Filtre,titre:string):string;
+function getVersionComprise:integer;
 {pour connaître les compétences du GG ou GP0 ou GE0 utilisateur}
-procedure setVersionCompriseGP0GE0Defaut;external dllPlan;
+procedure setVersionCompriseGP0GE0Defaut;
 {pour initialiser au niveau maximum pour un contrôle
  qui ignore l'existence de cette variable}
 
 implementation
+{portage : appels directs aux unités du projet, à la place des DLL d'origine}
+uses BaseProc, Arbana, Desexp, Destext, EcritMath, GPBase, GPDesFig, GPEdit, GPFenCom, GPatome, GPctExpr, GPexeTex, GPexeclig, GPfenMer, GPfenRap, GPtabVal, MsgBx, Partiesr, fenEditExpr, fenEditTM, fenExpr, gpexetes, infobj;
+
+function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;
+begin result:=GPctExpr.GPTableDesVariablesPartagees;end;
+
+procedure inscription(blocImportRecu:PblocImport);
+begin GPctExpr.inscription(blocImportRecu);end;
+
+procedure desinscription(numeroDinscription:integer);
+begin GPctExpr.desinscription(numeroDinscription);end;
+
+function GPalerteEnCours:boolean;
+begin result:=MsgBx.GPalerteEnCours;end;
+
+function larg:byte;
+begin result:=Destext.larg;end;
+
+function haut:byte;
+begin result:=Destext.haut;end;
+
+procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+					TypExp:FontType;scolExp:integer);
+{procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+					var TypExp:FontType;var colExp:integer);};
+begin Desexp.GEexpformTailleTypCol(DC,m,ht,vt,Taille,TypExp,scolExp);end;
+
+procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
+ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);
+begin Desexp.expformTexteColExpColTxtTypExpTypTxtTaille(DC,texte,ht,vt,ColExp,ColTxt,TypExp,TypTxt,Taille);end;
+
+procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
+begin Desexp.expformTexte(DC,texte,ht,vt);end;
+
+function CouleurTexte:integer;
+begin result:=Destext.CouleurTexte;end;
+
+procedure EmessG(DC:HDC;m:string;x,y:real);
+begin Destext.EmessG(DC,m,x,y);end;
+
+procedure EncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);
+begin Arbana.EncombrementExpG(m,yHaut,yBas,xLong,OKsyntax);end;
+
+procedure SetTexteCoul(DC:hDC;col:integer);
+begin Destext.SetTexteCoul(DC,col);end;
+
+procedure SetFontTailleEtType(Taille:FontTaille;aFontType:FontType);
+begin Destext.SetFontTailleEtType(Taille,aFontType);end;
+
+procedure SetFontTaille(Taille:FontTaille);
+begin Destext.SetFontTaille(Taille);end;
+
+procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
+	 colTexte,colFond:integer;aFontType:FontType);
+begin Destext.EmessStylePave(Dc,m,X1,Y1,X2,Y2,colTexte,colFond,aFontType);end;
+
+procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+begin Destext.DessineRectangle(DC,X1,Y1,X2,Y2,epaisseur,col);end;
+
+procedure EncombrementExp(m:string;var audessus,audessous,longueur:real;var OKsyntax:boolean);
+begin Arbana.EncombrementExp(m,audessus,audessous,longueur,OKsyntax);end;
+
+procedure EncomBrementTexteG(texte:Pchar;var yHaut,yBas,xLong:integer);
+begin Arbana.EncomBrementTexteG(texte,yHaut,yBas,xLong);end;
+
+procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;
+					var ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);
+begin Desexp.ExpFormColExpColTxtTypExpTypTxtTaille(DC,m,ht,vt,ColExp,ColTxt,TypExp,TypTxt,Taille);end;
+
+procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);
+begin Destext.DessineSegment(DC,X1,Y1,X2,Y2,epaisseur,col);end;
+
+procedure montreExpression(fenetreAppelante:hwnd;expression:string;xg,yh:integer);
+begin fenExpr.montreExpression(fenetreAppelante,expression,xg,yh);end;
+
+procedure fermeFenetreExpression;
+begin fenExpr.fermeFenetreExpression;end;
+
+function expressionSecondaireActive:boolean;
+begin result:=fenExpr.expressionSecondaireActive;end;
+
+procedure afficheInfoObj(Xsouris,Ysouris:integer;texte:string);
+begin infobj.afficheInfoObj(Xsouris,Ysouris,texte);end;
+
+procedure fermeInfoObj;
+begin infobj.fermeInfoObj;end;
+
+function testeEgaliteEnsembles(chA,chB:string;tolerance:byte):byte;
+begin result:=Partiesr.testeEgaliteEnsembles(chA,chB,tolerance);end;
+
+function GPphraseDeNumero(numeroPhrase:word):string;
+begin result:=GPBase.GPphraseDeNumero(numeroPhrase);end;
+
+function GPEnregistreTexte(texte:pchar;NomComplet:string):boolean;
+begin result:=GPatome.GPEnregistreTexte(texte,NomComplet);end;
+
+function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;
+begin result:=GPatome.GPEnregistreTexteSous(texte,NomDorigine,suffixe);end;
+
+procedure GPappliqueLangue(langue:word);
+begin GPatome.GPappliqueLangue(langue);end;
+
+function GPalerte(TexteAafficher:Pchar;Titre,texteBoutons:string):smallint;
+begin result:=MsgBx.GPalerte(TexteAafficher,Titre,texteBoutons);end;
+
+
+Function GPCreeFigEtRenvoieNumero(FenetreHote:Hwnd;NomDuFichier,TexteDeLaFigure,
+	Initialisation:PChar):smallint;
+begin result:=GPBase.GPCreeFigEtRenvoieNumero(FenetreHote,NomDuFichier,TexteDeLaFigure,Initialisation);end;
+
+procedure GPCreeFig(NumeroFig:smallint;NomDuFichier,TexteDeLaFigure,
+	Initialisation:PChar);
+begin GPBase.GPCreeFig(NumeroFig,NomDuFichier,TexteDeLaFigure,Initialisation);end;
+
+Procedure GPDetruitFigure(NumeroFig:smallint);
+begin GPBase.GPDetruitFigure(NumeroFig);end;
+
+procedure GPSize(NumeroFig:smallint;FenetreControle:hwnd);
+begin GPBase.GPSize(NumeroFig,FenetreControle);end;
+
+Procedure GPRedessineBrutal(NumeroFig:smallint);
+begin GPBase.GPRedessineBrutal(NumeroFig);end;
+
+procedure GPExecuteCommande(NumeroFig:smallint;NomCommande:Pchar);
+begin GPBase.GPExecuteCommande(NumeroFig,NomCommande);end;
+
+function GPValeurScalaireDouble(NumeroFig:smallint;Scal:Pchar):Double;
+begin result:=GPBase.GPValeurScalaireDouble(NumeroFig,Scal);end;
+
+procedure GPCopierDessin(NumeroFig:smallint);
+begin GPBase.GPCopierDessin(NumeroFig);end;
+
+procedure GPCopierDessinAjuste(NumeroFig,LargeurImage:smallint);
+begin GPBase.GPCopierDessinAjuste(NumeroFig,LargeurImage);end;
+
+function GPTexteFigure(NumeroFig:smallint):LongInt;
+begin result:=GPBase.GPTexteFigure(NumeroFig);end;
+
+procedure EcritExpr(DC:HDC;P:Pchar;x,y:word);
+begin GPBase.EcritExpr(DC,P,x,y);end;
+
+function ParamEncombr(Expr:Pchar):LongInt;
+begin result:=GPBase.ParamEncombr(Expr);end;
+
+function GPAffecteScalaire(NumeroFig:smallint;NomScalaire:Pchar;Valeur:Double):word;
+begin result:=GPBase.GPAffecteScalaire(NumeroFig,NomScalaire,Valeur);end;
+
+Procedure GPChangeCouleurFondFigure(NumeroFig:smallint;Couleur:LongInt);
+begin GPBase.GPChangeCouleurFondFigure(NumeroFig,Couleur);end;
+
+function GPNomLibreActif(NumeroFig:smallint):LongInt;
+begin result:=GPBase.GPNomLibreActif(NumeroFig);end;
+
+function GPDernierLibreBouge(NumeroFig:smallint):LongInt;
+begin result:=GPBase.GPDernierLibreBouge(NumeroFig);end;
+
+function GPObjetValide(NumeroFig:smallint;NomObjet:Pchar):byte;
+begin result:=GPBase.GPObjetValide(NumeroFig,NomObjet);end;
+
+procedure GPRepeintFigure(numFig:smallint;DCfourni:hDC);
+begin GPBase.GPRepeintFigure(numFig,DCfourni);end;
+
+procedure GPMouseDown(numFig,button,Shift:smallint;X,Y:single);
+begin GPBase.GPMouseDown(numFig,button,Shift,X,Y);end;
+
+Procedure GPDessineFigureEnTexte(DC:hDC;Largeur,hauteur:Longint;texte:Pchar);
+begin GPBase.GPDessineFigureEnTexte(DC,Largeur,hauteur,texte);end;
+
+Procedure CurseurGP(NomCurseur:Pchar);
+begin GPBase.CurseurGP(NomCurseur);end;
+
+function GPHandleSurPhraseDeNumero(NumeroPhrase:word):LongInt;
+begin result:=GPBase.GPHandleSurPhraseDeNumero(NumeroPhrase);end;
+
+function GPHandleSurligneCreation(NumeroFigure:SmallInt;NomObjet:Pchar):LongInt;
+begin result:=GPBase.GPHandleSurligneCreation(NumeroFigure,NomObjet);end;
+
+function GPfournitHandleSurTexte(numeroFigure:smallInt;texte:Pchar):Longint;
+begin result:=GPBase.GPfournitHandleSurTexte(numeroFigure,texte);end;
+
+Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;
+	Couleur,IndicTaille:byte);
+begin EcritMath.PeindreFenEcritMath(hFenEcritMath,DC,Expression,Couleur,IndicTaille);end;
+
+Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;
+	Couleur,IndicTaille:byte);
+begin EcritMath.PeindreFenEcritMathDansWord(hFenEcritMath,DC,Expression,Couleur,IndicTaille);end;
+
+Function HauteurExpression(Expression:Pchar;IndicTaille:byte):longint;
+begin result:=EcritMath.HauteurExpression(Expression,IndicTaille);end;
+
+Function AudessusExpression(Expression:Pchar;IndicTaille:byte):longint;
+begin result:=EcritMath.AudessusExpression(Expression,IndicTaille);end;
+
+Function AudessousExpression(Expression:Pchar;IndicTaille:byte):longint;
+begin result:=EcritMath.AudessousExpression(Expression,IndicTaille);end;
+
+Function LargeurExpression(Expression:Pchar;IndicTaille:byte):longint;
+begin result:=EcritMath.LargeurExpression(Expression,IndicTaille);end;
+
+function EnregistreTexteSous(texte,extension:pchar):LongInt;
+begin result:=GPatome.EnregistreTexteSous(texte,extension);end;
+
+Procedure GPGEChangeLangue(NomLangue:Pchar);
+begin GPatome.GPGEChangeLangue(NomLangue);end;
+
+function Syntax(Expression:PChar):smallint;
+begin result:=Arbana.Syntax(Expression);end;
+
+Function ListeDesVariables(E:Pchar):LongInt;
+begin result:=Arbana.ListeDesVariables(E);end;
+
+function GPTestParTexte(numFig:smallint;texte:Pchar):smallint;
+begin result:=gpexetes.GPTestParTexte(numFig,texte);end;
+
+function HmetaDessin(numFig:smallint):LongInt;
+begin result:=GPDesFig.HmetaDessin(numFig);end;
+
+procedure GPAfficheEditeurFigure(NumeroFig:smallint);
+begin GPEdit.GPAfficheEditeurFigure(NumeroFig);end;
+
+Procedure GPExecuteLigneFigEtRedessine(NumeroFig:SmallInt;LigneOuTexte:PChar);
+begin GPexeclig.GPExecuteLigneFigEtRedessine(NumeroFig,LigneOuTexte);end;
+
+procedure GPExecuterTexte(NumeroFig:SmallInt;Texte:PChar);
+begin GPexeclig.GPExecuterTexte(NumeroFig,Texte);end;
+
+Procedure GPExecuteLigneFig(NumeroFig:SmallInt;LigneOuTexte:PChar);
+begin GPexeclig.GPExecuteLigneFig(NumeroFig,LigneOuTexte);end;
+
+procedure GPAfficheCommentaire(NumeroFig:smallint);
+begin GPFenCom.GPAfficheCommentaire(NumeroFig);end;
+
+procedure GPAfficheRappels(NumeroFig:smallint);
+begin GPfenRap.GPAfficheRappels(NumeroFig);end;
+
+Function Alerte(TexteAafficher,Titre,Boutons:PChar):smallint;
+begin result:=MsgBx.Alerte(TexteAafficher,Titre,Boutons);end;
+
+function AfficheEditeurExpression(fenetreEcritMath:Hwnd;texteInitial:Pchar):Longint;
+begin result:=fenEditExpr.AfficheEditeurExpression(fenetreEcritMath,texteInitial);end;
+
+function TermineEditeurExpression:Longint;
+begin result:=fenEditExpr.TermineEditeurExpression;end;
+
+function AfficheEditeurTexteMathematique(fenetreEcritMath:Hwnd;
+	texteInitial:Pchar):Longint;
+begin result:=fenEditTM.AfficheEditeurTexteMathematique(fenetreEcritMath,texteInitial);end;
+
+function TermineEditeurTexteMathematique:Longint;
+begin result:=fenEditTM.TermineEditeurTexteMathematique;end;
+
+procedure DemandeFermetureFenetreDuTableauDeValeurs;
+begin GPtabVal.DemandeFermetureFenetreDuTableauDeValeurs;end;
+
+function LitFichierTexteEtRenvoieHandle(Filtre:Pchar):LongInt;
+begin result:=BaseProc.LitFichierTexteEtRenvoieHandle(Filtre);end;
+
+function RenvoieHandleNomFichier(RepertoireInitial,Filtre:pchar):LongInt;
+begin result:=BaseProc.RenvoieHandleNomFichier(RepertoireInitial,Filtre);end;
+
+procedure GPInstalleTexteFigureNouvelleEspace(texte:Pchar);
+begin GPexeTex.GPInstalleTexteFigureNouvelleEspace(texte);end;
+
+function GPphraseSansEtCommercial(numero:word):string;
+begin result:=GPatome.GPphraseSansEtCommercial(numero);end;
+
+function copieDessinTexte(texte:Pchar):boolean;
+begin result:=GPatome.copieDessinTexte(texte);end;
+
+procedure setSaveDCautorise(vraiOuFaux:boolean);
+begin Desexp.setSaveDCautorise(vraiOuFaux);end;
+
+procedure remplitBitmapImpressionCopie(bitmapRecu:graphics.Tbitmap);
+begin fenExpr.remplitBitmapImpressionCopie(bitmapRecu);end;
+
+function enregistreImageJpegFigureGeoplace(nomDuFichier:Pchar):boolean;
+begin result:=fenExpr.enregistreImageJpegFigureGeoplace(nomDuFichier);end;
+
+procedure copieBitmapFigureGeoplace;
+begin fenExpr.copieBitmapFigureGeoplace;end;
+
+procedure copieAjusteeBitmapFigureGeoplace;
+begin fenExpr.copieAjusteeBitmapFigureGeoplace;end;
+
+procedure imprimeFigureGeoplace;
+begin fenExpr.imprimeFigureGeoplace;end;
+
+function impressionPossible:boolean;
+begin result:=fenExpr.impressionPossible;end;
+
+function largeurCombo(reponse:string):integer;
+begin result:=GPfenMer.largeurCombo(reponse);end;
+
+function NomDuFichierAcharger(Filtre,titre:string):string;
+begin result:=GPatome.NomDuFichierAcharger(Filtre,titre);end;
+
+function getVersionComprise:integer;
+begin result:=fenExpr.getVersionComprise;end;
+
+procedure setVersionCompriseGP0GE0Defaut;
+begin fenExpr.setVersionCompriseGP0GE0Defaut;end;
+
 
 Constructor TItemChaineMath.Init(m:ANSIstring);
 var	OkSyntax:boolean;

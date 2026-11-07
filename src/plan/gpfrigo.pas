@@ -36,7 +36,7 @@ unit GPfrigo;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,GPnumero,GPType,GPconstr,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,baseType,BaseProc,GPnumero,GPType,GPconstr,
 	GPDesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenExpr;
 
 procedure reInitFigure(fig:PfigureGeoplan);

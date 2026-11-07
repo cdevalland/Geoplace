@@ -36,7 +36,7 @@ Unit GpMenu;
 {$MODE Delphi}
 
 Interface
-Uses LCLIntf, LCLType, LMessages,SysUtils,messages,controls,
+Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,controls,
 	GCConst,gpconst,Basetype,BaseProc,fenExpr,GPatome,GPType,Gpenscm,GpModele;
 
 procedure GPdetruitMenufigure(numero:integer);

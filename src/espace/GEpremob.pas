@@ -36,7 +36,7 @@ unit GEpremob;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,gcconst,Geconst,basetype,BaseProc,GPbasCal,GPGEimpor,GEnumero,GEtype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,Geconst,basetype,BaseProc,GPbasCal,GPGEimpor,GEnumero,GEtype,
 	GEconstr,GEpreDes,GEDesFig,GEctexpr,GEctrl,Gebascal,GEcovex0,GEcovex2,GEprecon;
 
 procedure recolleCollesSaufLibreActif(fig:PfigureGeospace;var ens:byteSet);  

@@ -36,10 +36,10 @@ unit GPcreObj;
 
  {06-04-2004}
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,Printers,GCconst,GPconst,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Printers,GCconst,GPconst,
 	baseType,BaseProc,GPatome,Gpenscm,GPnumero,GPType,GPbasCal,GPmodele,
 	GPconstr,GPpreDes,GPDesFig,GPctExpr,GPctrl,GPAnobj,GPpremob,GPtexFig,
-  GPfonction,fenExpr,messages;
+  GPfonction,fenExpr;
 
 var frigoProvisoire:PfigureGeoplan;
     signalerProblemes:boolean;

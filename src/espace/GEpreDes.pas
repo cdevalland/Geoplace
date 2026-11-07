@@ -37,7 +37,7 @@ unit GEpreDes;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Geconst,gcconst,basetype,BaseProc,GPbasCal,GEensCm,GEnumero,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,Geconst,gcconst,basetype,BaseProc,GPbasCal,GEensCm,GEnumero,
 	Gebascal,GEtype,GEcovex0,GEtronc,GEcovex2,GEmaillage;
 
 type

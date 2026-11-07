@@ -39,7 +39,7 @@ unit EcritMath;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,SysUtils,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,
   baseType,BaseProc,Destext,Arbana,Desexp;
 
 Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;

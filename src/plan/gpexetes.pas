@@ -39,7 +39,7 @@ unit gpexetes;
 les phrases sont dans GPChai
 nesFrancais}
 interface
-uses LCLIntf, LCLType, LMessages,Messages,SysUtils,BaseProc,BaseType,Gpenscm,GPnumero,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,BaseProc,BaseType,Gpenscm,GPnumero,
 	gPAtome,GPType,GPctrl,GCconst,GPconst,GPctExpr,GPcreobj,Gptest,Gpdetrob,Partiesr;
 
 const

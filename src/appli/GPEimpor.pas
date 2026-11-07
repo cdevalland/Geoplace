@@ -37,60 +37,60 @@ unit GPEimpor;
 
 {unite d'importation pour Geoplan-Geospace}
 interface
-uses LCLIntf, LCLType, LMessages,messages,sysutils,forms,baseType,BaseProc,GCconst,dialogs;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,sysutils,forms,baseType,BaseProc,GCconst,dialogs;
 
 const {dllPlan='GP32.DLL';dllEspace='GE32.DLL';{}
       dllPlan='Geoplan.dll';dllEspace='Geospace.dll';{}
 function creeFigureGPPourFenetreExterne(fenetreExterne:Hwnd;
-	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;external dllPlan;
+	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;
 function creeFigureGEPourFenetreExterne(fenetreExterne:Hwnd;
-	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;external dllEspace;
-procedure GEdetruitFigureMeme(numFig:integer);external dllEspace;
-procedure GPdetruitFigureMeme(numFig:integer);external dllPlan;
+	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;
+procedure GEdetruitFigureMeme(numFig:integer);
+procedure GPdetruitFigureMeme(numFig:integer);
 procedure repeintFigureGEparNumero
-	(numFig:integer;DCfourni:hDC);external dllEspace;
+	(numFig:integer;DCfourni:hDC);
 procedure repeintFigureGPparNumero
-	(numFig:integer;DCfourni:hDC);external dllPlan;
+	(numFig:integer;DCfourni:hDC);
 function traiteMessageGEParNumero
-	(numFig:integer;var tmsg:Tmessage):boolean;external dllEspace;
+	(numFig:integer;var tmsg:Tmessage):boolean;
 function traiteMessageGPParNumero
-	(numFig:integer;var tmsg:Tmessage):boolean;external dllPlan;
-procedure GPimporteMouvement(numFig:integer);external dllPlan;
-procedure GEimporteMouvement(numFig:integer);external dllEspace;
-function GPfigureModifiee(numero:integer):integer;external dllPlan;
-function GEfigureModifiee(numero:integer):integer;external dllEspace;
-function GPsauveFigure(numero:integer;nomDuFichier:Pchar):integer;external dllPlan;
-function GEsauveFigure(numero:integer;nomDuFichier:Pchar):integer;external dllEspace;
-procedure GEAfficheMenu(numero:integer);external dllEspace;
-procedure GPAfficheMenu(numero:integer);external dllPlan;
-function GPphraseDeNumero(numero:word):string; external dllPlan;
-function GEPhraseDeNumero(numero:word):string; external dllEspace;
-procedure GPmiseAjourMenus(numero:integer;blocMenus:PblocMenus); external dllPlan;
-procedure GPmiseAjourBoutons(numero:integer;blocBoutons:PblocBoutons); external dllPlan;
-procedure GEmiseAjourMenus(numero:integer;blocMenus:PblocMenus); external dllEspace;
-procedure GEmiseAjourBoutons(numero:integer;blocBoutons:PblocBoutons); external dllEspace;
-function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;external dllPlan;
-procedure GEappliqueLangue(langue:word);external dllEspace;
-procedure AppelAideGP32(h:THandle;Commande,NumeroItem:word);external dllPlan;
-procedure AppelAideGE32(h:THandle;Commande,NumeroItem:word);external dllEspace;
-procedure installeLangueProvisoire(langue:word);external dllPlan;
-procedure desinstalleLangueProvisoire;external dllPlan;
-function GPphraseSansEtCommercial(numero:word):string;external dllPlan;
-function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;external dllPlan;
-function GPEnregistreTexte(texte:pchar;NomComplet:string):boolean;external dllPlan;
-function GPInstalleTexteFigureNouvelle(nomComplet:string):boolean;external dllPlan;
-function GEInstalleTexteFigureNouvelle(nomComplet:string):boolean;external dllEspace;
-procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);external dllPlan;
-procedure imprimeFigureGeoplace;external dllPlan;
-procedure GPconfigureImprimante;external dllPlan;
-procedure GPmetAjourPrinter;external dllPlan;
-function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;external dllPlan;
-function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;external dllEspace;
-procedure GPmetAjourFenetre(numFig:integer);external dllPlan;
-procedure GEmetAjourFenetre(numFig:integer);external dllEspace;
-function GPsauveFigureSous(numero:integer;nomInitial:string):pchar;external dllPlan;
-function GEsauveFigureSous(numero:integer;nomInitial:string):pchar;external dllEspace;
-function NomDuFichierAcharger(Filtre,titre:string):string;external dllPlan;
+	(numFig:integer;var tmsg:Tmessage):boolean;
+procedure GPimporteMouvement(numFig:integer);
+procedure GEimporteMouvement(numFig:integer);
+function GPfigureModifiee(numero:integer):integer;
+function GEfigureModifiee(numero:integer):integer;
+function GPsauveFigure(numero:integer;nomDuFichier:Pchar):integer;
+function GEsauveFigure(numero:integer;nomDuFichier:Pchar):integer;
+procedure GEAfficheMenu(numero:integer);
+procedure GPAfficheMenu(numero:integer);
+function GPphraseDeNumero(numero:word):string;
+function GEPhraseDeNumero(numero:word):string;
+procedure GPmiseAjourMenus(numero:integer;blocMenus:PblocMenus);
+procedure GPmiseAjourBoutons(numero:integer;blocBoutons:PblocBoutons);
+procedure GEmiseAjourMenus(numero:integer;blocMenus:PblocMenus);
+procedure GEmiseAjourBoutons(numero:integer;blocBoutons:PblocBoutons);
+function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;
+procedure GEappliqueLangue(langue:word);
+procedure AppelAideGP32(h:THandle;Commande,NumeroItem:word);
+procedure AppelAideGE32(h:THandle;Commande,NumeroItem:word);
+procedure installeLangueProvisoire(langue:word);
+procedure desinstalleLangueProvisoire;
+function GPphraseSansEtCommercial(numero:word):string;
+function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;
+function GPEnregistreTexte(texte:pchar;NomComplet:string):boolean;
+function GPInstalleTexteFigureNouvelle(nomComplet:string):boolean;
+function GEInstalleTexteFigureNouvelle(nomComplet:string):boolean;
+procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
+procedure imprimeFigureGeoplace;
+procedure GPconfigureImprimante;
+procedure GPmetAjourPrinter;
+function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
+function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
+procedure GPmetAjourFenetre(numFig:integer);
+procedure GEmetAjourFenetre(numFig:integer);
+function GPsauveFigureSous(numero:integer;nomInitial:string):pchar;
+function GEsauveFigureSous(numero:integer;nomInitial:string):pchar;
+function NomDuFichierAcharger(Filtre,titre:string):string;
 
 Procedure AppelAideGeoplanGeospace(h:THandle;Commande,NumeroItem:word);
 procedure enregistreProprieteGeoplace(propriete,valeur:string);
@@ -98,6 +98,147 @@ function LitProprieteGeoplace(propriete:string):string;
 function litLangueInstallationOuPrecedente:integer;
 function droitDassociation:boolean;
 implementation
+{portage : appels directs aux unités du projet, à la place des DLL d'origine}
+uses Desexp, GEBase, GEDesFig, GEatome, GEcharge, GEclose, GEexeTex, GEmenu, GEposte, GEpremob, GEtexFig, GPBase, GPDesFig, GPatome, GPcharge, GPclose, GPctExpr, GPexeTex, GPfenMer, GPposte, GPpremob, GPtexFig, GpMenu, fenExpr;
+
+function creeFigureGPPourFenetreExterne(fenetreExterne:Hwnd;
+	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;
+begin result:=GPcharge.creeFigureGPPourFenetreExterne(fenetreExterne,nomComplet,couleurDuFond);end;
+
+function creeFigureGEPourFenetreExterne(fenetreExterne:Hwnd;
+	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;
+begin result:=GEcharge.creeFigureGEPourFenetreExterne(fenetreExterne,nomComplet,couleurDuFond);end;
+
+procedure GEdetruitFigureMeme(numFig:integer);
+begin GEclose.GEdetruitFigureMeme(numFig);end;
+
+procedure GPdetruitFigureMeme(numFig:integer);
+begin GPclose.GPdetruitFigureMeme(numFig);end;
+
+procedure repeintFigureGEparNumero
+	(numFig:integer;DCfourni:hDC);
+begin GEDesFig.repeintFigureGEparNumero(numFig,DCfourni);end;
+
+procedure repeintFigureGPparNumero
+	(numFig:integer;DCfourni:hDC);
+begin GPDesFig.repeintFigureGPparNumero(numFig,DCfourni);end;
+
+function traiteMessageGEParNumero
+	(numFig:integer;var tmsg:Tmessage):boolean;
+begin result:=GEposte.traiteMessageGEParNumero(numFig,tmsg);end;
+
+function traiteMessageGPParNumero
+	(numFig:integer;var tmsg:Tmessage):boolean;
+begin result:=GPposte.traiteMessageGPParNumero(numFig,tmsg);end;
+
+procedure GPimporteMouvement(numFig:integer);
+begin GPpremob.GPimporteMouvement(numFig);end;
+
+procedure GEimporteMouvement(numFig:integer);
+begin GEpremob.GEimporteMouvement(numFig);end;
+
+function GPfigureModifiee(numero:integer):integer;
+begin result:=GPtexFig.GPfigureModifiee(numero);end;
+
+function GEfigureModifiee(numero:integer):integer;
+begin result:=GEtexFig.GEfigureModifiee(numero);end;
+
+function GPsauveFigure(numero:integer;nomDuFichier:Pchar):integer;
+begin result:=GPtexFig.GPsauveFigure(numero,nomDuFichier);end;
+
+function GEsauveFigure(numero:integer;nomDuFichier:Pchar):integer;
+begin result:=GEtexFig.GEsauveFigure(numero,nomDuFichier);end;
+
+procedure GEAfficheMenu(numero:integer);
+begin GEmenu.GEAfficheMenu(numero);end;
+
+procedure GPAfficheMenu(numero:integer);
+begin GpMenu.GPAfficheMenu(numero);end;
+
+function GPphraseDeNumero(numero:word):string;
+begin result:=GPBase.GPphraseDeNumero(numero);end;
+
+function GEPhraseDeNumero(numero:word):string;
+begin result:=GEBase.GEPhraseDeNumero(numero);end;
+
+procedure GPmiseAjourMenus(numero:integer;blocMenus:PblocMenus);
+begin GpMenu.GPmiseAjourMenus(numero,blocMenus);end;
+
+procedure GPmiseAjourBoutons(numero:integer;blocBoutons:PblocBoutons);
+begin GpMenu.GPmiseAjourBoutons(numero,blocBoutons);end;
+
+procedure GEmiseAjourMenus(numero:integer;blocMenus:PblocMenus);
+begin GEmenu.GEmiseAjourMenus(numero,blocMenus);end;
+
+procedure GEmiseAjourBoutons(numero:integer;blocBoutons:PblocBoutons);
+begin GEmenu.GEmiseAjourBoutons(numero,blocBoutons);end;
+
+function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;
+begin result:=GPctExpr.GPTableDesVariablesPartagees;end;
+
+procedure GEappliqueLangue(langue:word);
+begin GEatome.GEappliqueLangue(langue);end;
+
+procedure AppelAideGP32(h:THandle;Commande,NumeroItem:word);
+begin GPatome.AppelAideGP32(h,Commande,NumeroItem);end;
+
+procedure AppelAideGE32(h:THandle;Commande,NumeroItem:word);
+begin GEatome.AppelAideGE32(h,Commande,NumeroItem);end;
+
+procedure installeLangueProvisoire(langue:word);
+begin GPatome.installeLangueProvisoire(langue);end;
+
+procedure desinstalleLangueProvisoire;
+begin GPatome.desinstalleLangueProvisoire;end;
+
+function GPphraseSansEtCommercial(numero:word):string;
+begin result:=GPatome.GPphraseSansEtCommercial(numero);end;
+
+function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;
+begin result:=GPatome.GPEnregistreTexteSous(texte,NomDorigine,suffixe);end;
+
+function GPEnregistreTexte(texte:pchar;NomComplet:string):boolean;
+begin result:=GPatome.GPEnregistreTexte(texte,NomComplet);end;
+
+function GPInstalleTexteFigureNouvelle(nomComplet:string):boolean;
+begin result:=GPexeTex.GPInstalleTexteFigureNouvelle(nomComplet);end;
+
+function GEInstalleTexteFigureNouvelle(nomComplet:string):boolean;
+begin result:=GEexeTex.GEInstalleTexteFigureNouvelle(nomComplet);end;
+
+procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
+begin Desexp.expformTexte(DC,texte,ht,vt);end;
+
+procedure imprimeFigureGeoplace;
+begin fenExpr.imprimeFigureGeoplace;end;
+
+procedure GPconfigureImprimante;
+begin GPfenMer.GPconfigureImprimante;end;
+
+procedure GPmetAjourPrinter;
+begin fenExpr.GPmetAjourPrinter;end;
+
+function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
+begin result:=GPDesFig.GPenregistreImageFigure(numFig,NomFichImage);end;
+
+function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
+begin result:=GEDesFig.GEenregistreImageFigure(numFig,NomFichImage);end;
+
+procedure GPmetAjourFenetre(numFig:integer);
+begin GPDesFig.GPmetAjourFenetre(numFig);end;
+
+procedure GEmetAjourFenetre(numFig:integer);
+begin GEDesFig.GEmetAjourFenetre(numFig);end;
+
+function GPsauveFigureSous(numero:integer;nomInitial:string):pchar;
+begin result:=GPtexFig.GPsauveFigureSous(numero,nomInitial);end;
+
+function GEsauveFigureSous(numero:integer;nomInitial:string):pchar;
+begin result:=GEtexFig.GEsauveFigureSous(numero,nomInitial);end;
+
+function NomDuFichierAcharger(Filtre,titre:string):string;
+begin result:=GPatome.NomDuFichierAcharger(Filtre,titre);end;
+
 
 Procedure AppelAideGeoplanGeospace(h:THandle;Commande,NumeroItem:word);
 var nomFichierAide,nomCompletAide:string;nomLangue:chaine10;

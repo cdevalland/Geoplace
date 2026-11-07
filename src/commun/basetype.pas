@@ -36,7 +36,7 @@ unit BaseType;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,messages,forms,printers,graphics,clipbrd;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,forms,printers,graphics,clipbrd;
 
 const
   EnsLettres=['A'..'Z','a'..'z'];
@@ -47,7 +47,8 @@ const
 	EnsLettresChiffres=EnsLettres+EnsChiffres;
 	EnsLettresPrimeChiffres=EnsLettres+EnsPrimeChiffres;
   EnsLettresPrimeChiffresLettresAccentuees=EnsLettresPrimeChiffres
-  	+['é','è','ê','à','ù','ô'];
+  	+[#$80..#$FF];{portage UTF-8 : à l'origine ['é','è','ê','à','ù','ô'] (1 octet en CP1252) ;
+  	  en UTF-8 une lettre accentuée fait 2 octets >= $80, tous acceptés ici}
 	EnsLettresPrimeIndice=EnsLettres+EnsPrimeIndice;
 	sp_Indice='_';{pour écrire des indices: variables de l'expression à une lettre seulement}
 	NumeroFigMax=64;

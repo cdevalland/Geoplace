@@ -36,7 +36,7 @@ unit GEBase;
 {$MODE Delphi}
 
 interface
-Uses LCLIntf, LCLType, LMessages,SysUtils,Messages,Forms,Controls,StdCtrls,
+Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Forms,Controls,StdCtrls,
 	gcconst,Geconst,BaseProc,basetype,GEatome,GEType,GENumero,GEDesFig,GEClose,
 	GEstyle,GEsouris,GEcharge,GEposte,GEExeTex,GETexFig,GEexeCom,GEmenu,GPGEimpor,
 	GEdialog,GEctExpr,Graphics,GEEdit,GEFenFig,GEpreDes,

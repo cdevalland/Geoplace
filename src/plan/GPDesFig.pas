@@ -36,7 +36,7 @@ unit GPDesFig;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,Messages,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,
 clipbrd,{provisoire}
 	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,fenExpr;
 

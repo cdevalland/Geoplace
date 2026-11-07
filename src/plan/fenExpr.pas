@@ -38,7 +38,7 @@ unit fenExpr;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
   StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers;
 
 
@@ -143,8 +143,8 @@ boutonOK.top:=clientHeight-boutonOk.height-3;
 boutonOk.left:=round(clientWidth/2-boutonOk.width/2);
 ydessin:=-auDessusG;
 tableDesVariablesPartagees^.fenExpressionOuverte:=true;
-if windows.getParent(fenetreAppelante)<>0 then
-	windows.setParent(handle,windows.getParent(fenetreAppelante));
+if getParent(fenetreAppelante)<>0 then
+	setParent(handle,getParent(fenetreAppelante));
 show;
 end;end;
 {-----------------------------------------------------------------}

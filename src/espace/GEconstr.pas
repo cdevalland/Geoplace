@@ -36,7 +36,7 @@ unit GEconstr;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,GeensCm,Genumero,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,GeensCm,Genumero,
 	Getype,GEcovex0,GEtronc,GEcovex2,GEprecon,geLibre,GEfonction,GEmodele,GEmaillage;
 
 procedure ConstruitObjet(fig:PfigureGeospace;num:byte);

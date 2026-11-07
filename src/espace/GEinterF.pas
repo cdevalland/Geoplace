@@ -37,7 +37,7 @@ unit GEinterF;
 
 interface
 
-uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEensCm,GENumero,GEtype,GPbasCal,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,BaseProc,GEensCm,GENumero,GEtype,GPbasCal,
 	GEatome,GEconstr,GEcovex0,GEpreDes,GEDesFig,GECtExpr,GEctrl,GEcreobj,GEanobj,GEmodele;
 
 {concerne le style}

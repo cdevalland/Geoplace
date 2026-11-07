@@ -36,7 +36,7 @@ unit GEposte;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,gcconst,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,
 	Geconst,BaseProc,basetype,GEatome,GPbasCal,GEnumero,GEtype,SysUtils,GEctrl,
 	GEconstr,GEpreDes,GEDesFig,GEcovex2,GEpremob,GEsouris,GEDetrob,GEexeCom,
 	GEfrigo,GEctExpr,GEtexFig,GEexeTex,GEcharge,GEcreobj,GEanobj,GEcovex0,GEhisto,

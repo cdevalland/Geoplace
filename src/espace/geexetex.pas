@@ -36,7 +36,7 @@ unit GEexeTex;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,gcconst,Geconst,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,Geconst,
 	 BaseProc,basetype,GEensCm,GEnumero,gEAtome,GEtype,GEcovex0,GEcovex2,GEpreDes,
 	 GEctrl,GEcreobj,SysUtils,GEFenCom,GEsouris,GEexeCom,GEDesFig,GEctExpr,GPGEimpor,
    GEconstr,GEpremob,GEmenu,GEdetrob,GEexetes,GEmodele,GEfonction,GEanobj,GEtexFig;

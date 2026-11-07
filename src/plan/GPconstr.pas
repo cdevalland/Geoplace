@@ -36,7 +36,7 @@ unit GPconstr;
 
   {06-04-2004}
 interface
-uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,baseType,BaseProc,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,GCconst,GPconst,baseType,BaseProc,
 	GPbasCal,Gpenscm,GPnumero,GPType,GPmodele,GPfonction;
 
 {pour être utilisé, un blocCalcul doit être initialisé avec

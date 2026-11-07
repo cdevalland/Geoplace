@@ -37,7 +37,7 @@ unit GPfenRap;
 
 interface
 uses
-	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls,BaseProc,baseType,GCconst,GPconst,Arbana,Destext,Desexp,fenExpr,
   GPatome,GPType,GPAnobj,GPselect;
   

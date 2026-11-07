@@ -37,7 +37,7 @@ unit GEfenRap;
 
 interface
 uses
-	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
+	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
 	BaseProc,basetype,gcconst,Geconst,GPGEimpor,GEatome,GEtype,GEanobj,GESelect,GEnumero;
 
 const NbItemMax=NbOCmax+5;{marge pour les sous-titres}
@@ -151,9 +151,9 @@ if ensembleAffichages<>[] then begin
 if ensembleCommandes<>[] then begin
   installeChaine('$r'+phraseDeNumero(MotGoRappelCommandes));
   completeListeAvec(ensembleCommandes);end;
-if figureDeGeoplace then  windows.getClientRect(
+if figureDeGeoplace then  getClientRect(
 	GPtableDesVariablesPartagees^.fenetreAccueilGeoplace,rectMax)
-	else windows.getWindowRect(getDeskTopWindow,rectMax);
+	else getWindowRect(getDeskTopWindow,rectMax);
 clientwidth:=largeurMaxItem+15;
 if left+width>rectMax.right then
   width:=rectMax.right-left;

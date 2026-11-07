@@ -36,7 +36,7 @@ unit GEobjCli;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,basetype,BaseProc,gcconst,Geconst,GPbasCal,GEnumero,GEtype,GEconstr,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,basetype,BaseProc,gcconst,Geconst,GPbasCal,GEnumero,GEtype,GEconstr,
 	GEpreDes,GEDesFig,GESelect,GEcovex0,GPGEimpor;
 
 procedure rechercheObjet(Fig:PfigureGeospace;Xsouris,Ysouris:integer;var numero:byte);

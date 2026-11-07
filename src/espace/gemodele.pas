@@ -36,7 +36,7 @@ unit GEmodele;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,Messages,basetype,BaseProc,GPbasCal,gcconst,Geconst,GEensCm,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,basetype,BaseProc,GPbasCal,gcconst,Geconst,GEensCm,
 	GEnumero,GEtype,GEatome;
 
 const

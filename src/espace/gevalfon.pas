@@ -37,7 +37,7 @@ unit GEValFon;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,
   Dialogs,Menus, ExtCtrls, ImgList,StdCtrls, Grids,
   gcconst,Geconst,basetype,BaseProc,GEatome,getype,GPGEimpor,geNumero,gefonction;
 

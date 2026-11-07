@@ -37,7 +37,7 @@ unit GEmaillage;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,basetype,BaseProc,GPbasCal,Gebascal,gcconst,Geconst,GEtype,
 	geEnsCm,GEnumero,GEfonction,GEcovex0;
 
 const

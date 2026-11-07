@@ -36,7 +36,7 @@ unit GEcreobj;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,SysUtils,gcconst,Geconst,GPGEimpor,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,GPGEimpor,
 	basetype,BaseProc,GEatome,GEensCm,GEnumero,GEtype,GPbasCal,GEcovex0,
 	GEcovex2,GElibre,GEprecon,GEconstr,GEpreDes,GEDesFig,GEctExpr,GEctrl,GEanobj,
 	GEpremob,GEtexfig,Gebascal,GEmenu,GEfonction,GEmodele,GEmaillage;

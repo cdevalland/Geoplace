@@ -36,7 +36,7 @@ unit GPsouris;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,Messages,SysUtils,gcconst,gpconst,BaseProc,GPbasCal,GPnumero,GPType,basetype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,gcconst,gpconst,BaseProc,GPbasCal,GPnumero,GPType,basetype,
 	GPatome,GPconstr,GPpredes,GPDesFig,GPpremob,GPobjcli,
   GpCreobj,GPAnobj,fenExpr,infobj;
 
@@ -307,7 +307,7 @@ if numeroAimant<>0 then begin reconstruitPartieMobile(fig);
   else begin if (CR[nuCR]>CR[7])and(CR[nuCR]<CR[8])and(CR[nuCR+1]>CR[9])and(CR[nuCR+1]<CR[10])
 		then begin P.X:=Xecra(CR[nuCR]);P.Y:=Yecra(CR[nuCR+1]);
 		PsourisApplique:=P;
-			windows.clientToScreen(fenetre,windows.Tpoint(P));setCursorPos(P.X,P.Y);end;
+			clientToScreen(fenetre,Tpoint(P));setCursorPos(P.X,P.Y);end;
 		recolleCollesSaufLibreActif(fig,ens);
 		redessineEnsemble(fig,ens);
 		{reDessinePartieMobile(fig);}

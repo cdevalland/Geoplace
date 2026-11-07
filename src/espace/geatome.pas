@@ -36,7 +36,7 @@ unit GEatome;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,Dialogs,Forms,basetype,BaseProc,gcconst,Geconst,GPGEimpor,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Dialogs,Forms,basetype,BaseProc,gcconst,Geconst,GPGEimpor,
 	GEchainesFrancais,GEChainesAnglais,GEChainesAllemand,GEchainesItalien;
 
 type

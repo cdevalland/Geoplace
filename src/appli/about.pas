@@ -34,7 +34,7 @@ unit About;
 
 interface
 
-uses Windows, Classes, Graphics, Forms, Controls, StdCtrls,
+uses Classes, Graphics, Forms, Controls, StdCtrls,
   Buttons, ExtCtrls;
 
 type

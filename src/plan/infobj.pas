@@ -38,7 +38,7 @@ unit infobj;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr;
 
 type

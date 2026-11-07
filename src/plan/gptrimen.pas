@@ -36,7 +36,7 @@ unit GPtriMen;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,ComCtrls,Dialogs,StdCtrls,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,ComCtrls,Dialogs,StdCtrls,
 	baseType,GCconst,GPconst,BaseProc,GPatome,GPType,GPmenu,GPfrigo,fenExpr;
 
 type

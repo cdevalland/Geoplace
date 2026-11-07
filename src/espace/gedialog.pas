@@ -38,7 +38,7 @@ unit GEdialog;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Printers,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Printers,
   StdCtrls,ExtCtrls,Geconst,gcconst,basetype,GEatome,GEtype,GEenscm,GERaPour,GEstyle;
 
 Const NbBnOutil=9;
@@ -228,7 +228,7 @@ else with TableDesFigures[numeroFigureClienteDialogue]^ do begin
       postMessage(fenetre,wm_user+wm_lancerImpression,0,0);exit;end;
     else redessineBrutal(TableDesFigures[numeroFigureClienteDialogue]);
     end;{of case}
-  if commandePrecedente=cm_modifierDupliquer then windows.setFocus(fenetre);
+  if commandePrecedente=cm_modifierDupliquer then setFocus(fenetre);
   actualiserTexteSelonFig(numeroFigureClienteDialogue,true);
 	end;
 executeDialogue:=reussi;

@@ -36,7 +36,7 @@ unit GEhisto;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,BaseProc,basetype,gcconst,GEnumero,GEtype,GEpreDes,GEDesFig,GEanobj,GEmenu,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseProc,basetype,gcconst,GEnumero,GEtype,GEpreDes,GEDesFig,GEanobj,GEmenu,
 	GEatome,GEcovex2;
 
 procedure basculeHistorique(fig:PfigureGeospace);

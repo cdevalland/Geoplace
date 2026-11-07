@@ -36,9 +36,9 @@ unit GPpremob;
 {$MODE Delphi}
 
 interface
-uses GCconst,GPconst,baseType,BaseProc,Messages,GPbasCal,fenExpr,GPnumero,GPType,
+uses GCconst,GPconst,baseType,BaseProc,GPbasCal,fenExpr,GPnumero,GPType,
 	GPconstr,GPDesFig,
-	GPctExpr,GPctrl,LCLIntf, LCLType, LMessages,SysUtils;
+	GPctExpr,GPctrl,LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils;
 
 procedure reConstruitPartieMobile(fig:PfigureGeoplan);
 procedure ReCalculeMobilite(fig:PfigureGeoplan);

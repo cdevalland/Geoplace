@@ -36,7 +36,7 @@ unit gedetrob;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,basetype,gcconst,Geconst,GEType,GEctExpr,GEconstr,GEctrl,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,basetype,gcconst,Geconst,GEType,GEctExpr,GEconstr,GEctrl,
 	GEcovex0,GEpreDes,GEDesFig,GEmenu;
 
 procedure detruitSelectionParProgramme(fig:PfigureGeospace;sel:byteSet);

@@ -38,7 +38,7 @@ unit GEExecLig;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Dialogs,Graphics, Controls, Forms,
+	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Dialogs,Graphics, Controls, Forms,
 	StdCtrls, ComCtrls,basetype,GEType,gcconst,Geconst,GEExeTex,BaseProc, Menus,GEfenRap,
 	GEcharge,GPGEimpor,GEDesFig,GEEdit,GEconstr,GEAtome,GEmenu,GEctexpr,GEposte;
 
@@ -143,7 +143,7 @@ La langue en cours doit être respectée}
 		if strPos(copie,PhraseActiverLaFigure)<>NIL then begin
 		 with TableDesFigures[NumeroFig]^ do if not figureDeGeoplace then  begin
       if fenetre=GPtableDesVariablesPartagees^.fenetreDelphiVisible then
-        begin windows.setActiveWindow(fenetre);
+        begin setActiveWindow(fenetre);
 				tabGEfenFig[numeroFig].repaint;end
       else if (fenetre=fenetreControle) then
 			GEmontreFenetreDelphi(numeroFig);

@@ -36,7 +36,7 @@ unit GPBase;
 {$MODE Delphi}
 
 interface
-Uses LCLIntf, LCLType, LMessages,SysUtils,Messages,Forms,Controls,StdCtrls,GcConst,GPconst,
+Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Forms,Controls,StdCtrls,GcConst,GPconst,
 	BaseProc,Basetype,fenExpr,GPatome,GPType,GPnumero,GPDesFig,GPClose,GPstyle,GPsouris,
 	GPCharge,GPPoste,GPExeTex,GPtexFig,GPexeCom,GPMenu,Destext,Arbana,
 	Desexp,GPdialog,GPctExpr,Graphics,GPEdit,GPFenFig,GPPreDes,

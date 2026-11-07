@@ -38,7 +38,7 @@ unit MsgBx;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr;
 
 type

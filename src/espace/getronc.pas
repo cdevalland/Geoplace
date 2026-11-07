@@ -36,7 +36,7 @@ unit GEtronc;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal,Gebascal,Geconst,GEtype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,basetype,BaseProc,GPbasCal,Gebascal,Geconst,GEtype,
 	geEnsCm,GEnumero,GEcovex0;
 
 type

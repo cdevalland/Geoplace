@@ -36,7 +36,7 @@ unit GEexeCom;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,Messages,gcconst,Geconst,basetype,GPbasCal,GEatome,GEnumero,GEtype,GEprecon,GEconstr,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,GPbasCal,GEatome,GEnumero,GEtype,GEprecon,GEconstr,
 	GEpreDes,GEDesFig,GEctrl,GEmenu,geLibre,geEnsCm,GEcovex0,GEcovex2,BaseProc,GEpremob,
   GEtabval;
 

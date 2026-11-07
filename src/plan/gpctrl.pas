@@ -36,7 +36,7 @@ unit GPctrl;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPatome,GPfonction,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPatome,GPfonction,
 		 Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,GPmodele;
 {constantes de code de contrôle pour les donnees partielles, ces constantes
 sont utilisées par la procédure contrôle donnee partielle.}

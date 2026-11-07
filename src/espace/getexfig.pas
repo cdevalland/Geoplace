@@ -36,7 +36,7 @@ unit GEtexFig;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,dialogs,SysUtils,Controls,Forms,gcconst,Geconst,GEensCm,gEctexpr,gEnumero,BaseProc,basetype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,dialogs,SysUtils,Controls,Forms,gcconst,Geconst,GEensCm,gEctexpr,gEnumero,BaseProc,basetype,
 	GPGEimpor,gEAtome,GEtype,GEanobj,GEpreDes,GEDesFig,GEctrl,GEmenu,GEmodele;
 
 type PlisteLignes=^TlisteLignes;

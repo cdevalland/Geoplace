@@ -36,7 +36,7 @@ Unit GEmenu;
 {$MODE Delphi}
 
 Interface
-Uses LCLIntf, LCLType, LMessages,messages,SysUtils,Controls,
+Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Controls,
 	gcconst,Geconst,basetype,BaseProc,GEatome,GEType,GEensCm,GEmodele,GPGEimpor;
 
 function GEMenuDeLaFigure(numero:integer):hMenu;export;

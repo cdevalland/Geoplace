@@ -38,7 +38,7 @@ unit GPexeclig;
 interface
 
 uses
-	LCLIntf, LCLType, LMessages, Messages, SysUtils, Dialogs,Graphics,
+	LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Dialogs,Graphics,
 	 GCconst,GPconst,BaseType,GPType,GPExeTex,BaseProc, Menus,GPfenRap,
 	GPconstr,GPcharge,fenExpr,GPDesFig,GPEdit,GPPoste,gpmenu,gpatome,GPctexpr;
 
@@ -147,7 +147,7 @@ La langue en cours doit être respectée}
     if strPos(copie,PhraseActiverLaFigure)<>NIL then begin
 		 with TableDesFigures[NumeroFig]^ do if not figureDeGeoplace then  begin
       if fenetre=tableDesVariablesPartagees^.fenetreDelphiVisible then
-        begin windows.setActiveWindow(fenetre);
+        begin setActiveWindow(fenetre);
         tabGPfenFig[numeroFig].repaint;end
 			else if (fenetre=fenetreControle) then
 			GPmontreFenetreDelphi(numeroFig);

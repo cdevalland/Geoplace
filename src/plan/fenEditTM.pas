@@ -37,7 +37,7 @@ unit fenEditTM;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,GCconst,GPconst,baseType,BaseProc,
   GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr;
 
@@ -180,7 +180,7 @@ ybBnOutil:=yhBnOutil+hBnOutil;
 		Slectionnertout1.Caption:=PhraseDeNumero(cm_ToutSelectionner);
 		ExpressionEnLigne.Caption:=PhraseDeNumero(MotLabelTexteEnLigne);
 		ExpressionDessinee.Caption:=PhraseDeNumero(MotLabelTexteDessine);
-windows.setparent(handle,fenetreParent(fenetreClient));
+setparent(handle,fenetreParent(fenetreClient));
 show;memo1.setFocus;
 end;
 {-----------------------------------------------------------------}
@@ -235,7 +235,7 @@ if handleTexte<>0 then begin strcopy(globalLock(handleTexte),copieTexte);
   globalUnLock(handleTexte);end;
 freeMem(copieTexte,5000);freeMem(texteInitialMemorise,5000);
 copieTexte:=nil;texteInitialMemorise:=nil;
-windows.setActiveWindow(fenetreParent(fenetreClient));hide;
+setActiveWindow(fenetreParent(fenetreClient));hide;
 PostMessage(FenetreClient,WM_KEYUP,BasePourKeyUp+1,0);
 end;
 {-----------------------------------------------------------------}

@@ -36,7 +36,7 @@ unit GPctExpr;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,messages,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPnumero,GPType,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPnumero,GPType,
 	GPatome,GPconstr,fenExpr;
 
 

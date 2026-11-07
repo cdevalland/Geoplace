@@ -37,7 +37,7 @@ unit Gfenetre;
 
 interface
 uses
-	LCLIntf, LCLType, LMessages,Messages,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
+	LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
 	GCconst,basetype,BaseProc,GPEimpor,Preferences, ExtCtrls, ComCtrls,
   ToolWin, ImgList, Buttons,printers;
 type

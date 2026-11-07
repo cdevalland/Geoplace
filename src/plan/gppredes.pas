@@ -36,7 +36,7 @@ unit GPpreDes;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,classes,graphics,SysUtils,Messages,GCconst,GPconst,baseType,BaseProc,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,classes,graphics,SysUtils,GCconst,GPconst,baseType,BaseProc,
 	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,fenExpr,GPAnobj;
 
 const typ_point=1;

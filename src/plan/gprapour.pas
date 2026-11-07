@@ -38,7 +38,7 @@ unit GPRaPour;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,GCConst,GPconst,BaseProc,baseType,Desexp,GPType,GPselect,GPAnobj,Gpenscm,
   GPatome,GPposte,GPinterF,fenExpr;
 

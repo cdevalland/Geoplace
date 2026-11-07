@@ -38,7 +38,7 @@ unit GPfenMer;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls,
   Forms, Dialogs, GCconst, GPconst, baseType, BaseProc, fenExpr, GPType,
   GPDesFig, GPexeTex, GPtrimen, GPRaPour, GPstyle, GPdialog, GPfenRap, GPFenCom,
   GPEdit, GPexeclig, GPtabVal, GPValFon, ExtCtrls, GPEditCom, PrintersDlgs;
@@ -144,7 +144,7 @@ begin with tableDesVariablesPartagees^ do begin
 if message.wparam=wParamDemandeParFenetreAnnexe then
   with tableDesFigures[numFigProprietaireDialogue]^ do begin
   if onGardeUneFenetreDelphiVisible and(fenetreDelphiVisible<>0) then
-    windows.setActiveWindow(fenetreDelphiVisible) else
+    setActiveWindow(fenetreDelphiVisible) else
   if not figureDeGeoplace then montrePageHTMLSelonFig(numFigProprietaireDialogue);
   fermeFenetreAnnexe;
   if not onGardeUneFenetreDelphiVisible then

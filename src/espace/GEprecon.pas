@@ -36,7 +36,7 @@ unit GEprecon;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GeensCm,Genumero,Getype,GEcovex0,GEcovex2,GEfonction;
 
 {pour être utilisé, un blocCalcul doit être initialisé avec

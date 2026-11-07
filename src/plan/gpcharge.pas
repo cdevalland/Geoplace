@@ -36,7 +36,7 @@ unit GPcharge;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,
 		 GPbasCal,GPType,GPconstr,GPpredes,GPDesFig,GPpremob,
 		 gpctexpr,gpCtrl,gpAtome,gPcreObj,gpExeTex,GPclose,GPfrigo,GPmodele,
 		 gpmenu,GPfenCom,GPfenRap;

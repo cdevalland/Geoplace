@@ -36,7 +36,7 @@ unit gcconst;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat;
 const
 {0:réservé pour langue non détectée}
 Francais=1;Anglais=2;Allemand=3;Italien=4;Espagnol=5;

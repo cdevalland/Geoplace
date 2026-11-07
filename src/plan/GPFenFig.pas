@@ -38,7 +38,7 @@ unit GPFenFig;
 {La fenetre de la figure peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
 interface
-uses LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms,
 	 Dialogs,ExtCtrls, StdCtrls, Menus,MsgBx,
    GCconst,GPconst,baseType,BaseProc,fenExpr,GPType,GPPoste,GPDesFig,GPdialog,GPexeCom,
    GPpremob,GPmenu,GPSouris,GPexeclig,GPstyle,GPtriMen,GPRaPour,
@@ -181,15 +181,15 @@ with tableDesVariablesPartagees^ do if fenetreAnnexeOuverte
   then begin montreFenetreAnnexe(handle);exit;end;
 if fenetrePageHTML=0 then fenetrePageHTML:=fenetreParent(fenetreControle);  
 nePasReagirAdeactivate:=true;
-windows.GetWindowRect(FenetreParentAussi,RParentUtilise);
+GetWindowRect(FenetreParentAussi,RParentUtilise);
 width:=RParentUtilise.Right-RParentUtilise.left;
 height:=RParentUtilise.bottom-RParentUtilise.top;
 fenetre:=handle;
 if onSaccroche then begin {on s'accroche à la fenêtre du contrôle}
-	windows.setParent(handle,0);{cette instruction est là parce que sinon,
+	setParent(handle,0);{cette instruction est là parce que sinon,
   par la suite, à partir de la deuxième activation, la fenêtre est décalée vers la droite}
   left:=0;top:=0;
-	windows.setParent(handle,fenetreParentAussi);
+	setParent(handle,fenetreParentAussi);
 end else begin {si on ne s'accroche pas}
 	left:=RparentUtilise.Left;top:=RparentUtilise.top;end;
 ignorerLeProchainMouseDown:=false;

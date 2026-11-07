@@ -38,7 +38,7 @@ unit GPtabVal;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,Grids,
   GCconst,GPconst,BaseProc,baseType,GPatome,GPType,fenExpr,GPconstr, Menus, StdCtrls;
 
 const NbLignesMax=500;

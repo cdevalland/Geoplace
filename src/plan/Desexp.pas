@@ -53,7 +53,7 @@ Unit Desexp;
 {$MODE Delphi}
 
 Interface
- Uses Arbana,Partiesr,LCLIntf, LCLType, LMessages,Destext,BaseType,BaseProc,SysUtils;
+ Uses Arbana,Partiesr,LCLIntf, LCLType, LMessages, Types, WinCompat,Destext,BaseType,BaseProc,SysUtils;
 
 procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);export;
 {procedure ExpForm(DC:HDC;m:string;ht,vt:real);export;}

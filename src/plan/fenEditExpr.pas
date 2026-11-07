@@ -37,7 +37,7 @@ unit fenEditExpr;
 
 interface
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,GCConst,GPconst,baseType,BaseProc,GPatome,Arbana,Destext,Desexp,Menus,fenExpr;
 
 Const NbBnOutil=11;
@@ -185,7 +185,7 @@ ybBnOutil:=yhBnOutil+hBnOutil;
 		Slectionnertout1.Caption:=PhraseDeNumero(cm_ToutSelectionner);
 		ExpressionEnLigne.Caption:=PhraseDeNumero(MotLabelExpressionEnLigne);
 		ExpressionDessinee.Caption:=PhraseDeNumero(MotLabelExpressionDessinee);
-windows.setparent(handle,fenetreParent(fenetreClient));
+setparent(handle,fenetreParent(fenetreClient));
 show;edit1.setFocus;
 end;
 {-----------------------------------------------------------------}
@@ -246,7 +246,7 @@ else begin {cas appliquer}
 handleTexte:=globalAlloc(GMEM_fixed,length(copieTexte)+1);
 if handleTexte<>0 then begin strPcopy(globalLock(handleTexte),copieTexte);
   globalUnLock(handleTexte);end;
-windows.setActiveWindow(fenetreParent(fenetreClient));hide;  
+setActiveWindow(fenetreParent(fenetreClient));hide;  
 PostMessage(FenetreClient,WM_KEYUP,BasePourKeyUp+1,0);
 end;
 {-----------------------------------------------------------------}

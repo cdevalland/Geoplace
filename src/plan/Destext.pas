@@ -44,7 +44,7 @@ unit Destext;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,baseType,BaseProc;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,baseType,BaseProc;
 
 {variables à utiliser uniquement dans les autres unit de la dll}
 var  largL,hautL,OldLargL,OldHautL:byte;

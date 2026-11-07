@@ -36,7 +36,7 @@ unit GPmodele;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,Messages,GCconst,GPconst,baseType,BaseProc,GPbasCal,Gpenscm,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,baseType,BaseProc,GPbasCal,Gpenscm,
 	GPnumero,GPType,GPatome;
 
 const

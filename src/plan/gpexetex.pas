@@ -36,7 +36,7 @@ unit GPexeTex;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,GCconst,GPconst,BaseProc,BaseType,Gpenscm,GPnumero,gpAtome,GPType,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,BaseProc,BaseType,Gpenscm,GPnumero,gpAtome,GPType,
 	GPctrl,GPcreObj,SysUtils,GPexeCom,GPpreDes,GPDesFig,GPctExpr,GPconstr,GPpremob,fenExpr,
 	GPmenu,Gpdetrob,GPmodele,GPFenCom,GPfonction,GPsouris,GPtexFig,GPAnobj,Partiesr;
 

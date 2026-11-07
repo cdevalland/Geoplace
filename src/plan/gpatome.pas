@@ -36,7 +36,7 @@ unit GPatome;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,messages,SysUtils,Dialogs,Forms,GCconst,GPconst,BaseType,BaseProc,fenExpr,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Dialogs,Forms,GCconst,GPconst,BaseType,BaseProc,fenExpr,
 	GPchainesFrancais,GPChainesAnglais,GPchainesAllemand,GPchainesEspagnol,GPchainesItalien,
   Destext,Desexp,Arbana,graphics,clipbrd;
 

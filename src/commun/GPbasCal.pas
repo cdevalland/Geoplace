@@ -36,7 +36,7 @@ unit GPbasCal;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,baseType,BaseProc,gcconst;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,baseType,BaseProc,gcconst;
 
 const {codes des caractères spéciaux (provisoire?)}
       sp_SupEgal=#242;

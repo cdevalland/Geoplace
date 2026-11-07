@@ -38,7 +38,7 @@ unit GERaPour;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
   gcconst,Geconst,BaseProc,basetype,GEatome,GPGEimpor,GEtype,GESelect,GEanobj,GEensCm,
   GEposte,GEinterF;
 

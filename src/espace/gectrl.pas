@@ -36,7 +36,7 @@ unit gectrl;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,GPbasCal,Gebascal,
 		 GEatome,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,
 		 GElibre,GEcovex0,GEtronc,GEcovex2,GEctExpr,GEmodele,GEfonction,GEmaillage;
 {constantes de code de contrôle pour les donnees partielles, ces constantes

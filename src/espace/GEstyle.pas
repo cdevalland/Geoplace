@@ -38,7 +38,7 @@ unit GEstyle;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls,gcconst,Geconst,BaseProc,basetype,GEatome,GEtype,GEinterF,GESelect,GPGEimpor;
 
 const

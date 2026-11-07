@@ -37,7 +37,7 @@ unit GEAnim;
 
 Interface
 
-uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,BaseProc,GEType,GEconstr,Gebascal,GPbasCal,GEpremob,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,BaseProc,GEType,GEconstr,Gebascal,GPbasCal,GEpremob,
 	GEDesFig,GEctrl,GEcreobj,GEctExpr,basetype,GEnumero;
 
 {-------------------------------------}

@@ -36,7 +36,7 @@ unit GEcharge;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,Messages,SysUtils,Graphics,gcconst,Geconst,basetype,BaseProc,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Graphics,gcconst,Geconst,basetype,BaseProc,
 		 GPbasCal,GEtype,GEconstr,GEpreDes,GEDesFig,GEpremob,GElibre,GEexeCom,
 		 geCtexpr,geCtrl,gEAtome,GEcreobj,gEExeTex,GEclose,GEfrigo,GEcovex2,
 		 GEmenu,GEmodele,GPGEimpor,GEmaillage;

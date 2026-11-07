@@ -38,7 +38,7 @@ unit GPValFon;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   basetype,BaseProc,gcconst,GPconst,GPatome,GPType,fenExpr, StdCtrls, Grids, GPfonction,
   Menus, ExtCtrls, ImgList;
 

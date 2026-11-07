@@ -36,7 +36,7 @@ unit GEclose;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,GPGEimpor,GEtype,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,GPGEimpor,GEtype,
 	GEcovex0,GEcovex2,GEconstr,GEpreDes,GEDesFig,GEmaillage,
 	GEctexpr,GElibre,GEfrigo,GEmenu,GEsouris,GEfenCom,GEfenRap;
 

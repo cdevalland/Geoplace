@@ -36,7 +36,7 @@ unit GPAnobj;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,GCconst,GPconst,BaseProc,baseType,GPatome,Gpenscm,GPnumero,
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,BaseProc,baseType,GPatome,Gpenscm,GPnumero,
 	GPType,GPbasCal,GPconstr,GPctExpr,GPctrl,Destext,GPmodele,GPfonction;
 
 {ces deux fonctions sont reportées dans BaseProc

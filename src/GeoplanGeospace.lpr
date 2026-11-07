@@ -8,8 +8,7 @@ program GeoplanGeospace;
 
 uses
   Forms,
-  LCLIntf, LCLType, LMessages, Interfaces,
-  Messages,
+  LCLIntf, LCLType, LMessages, Types, WinCompat, Interfaces,
   SysUtils,
   GfenPrin in 'appli/GfenPrin.pas',
   Gfenetre in 'appli/Gfenetre.pas',

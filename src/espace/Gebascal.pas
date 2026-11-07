@@ -36,7 +36,7 @@ unit Gebascal;
 {$MODE Delphi}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,basetype,BaseProc,GPbasCal;
+uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,basetype,BaseProc,GPbasCal;
 
 procedure CoordonneesV3DR3D(X1,Y1,Z1,X2,Y2,Z2,X3,Y3,Z3,Xa,Ya,Za:real;
 	var Xn,Yn,Zn:real;var valable:boolean);
