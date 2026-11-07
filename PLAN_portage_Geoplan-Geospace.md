@@ -77,8 +77,26 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
 4. Ajouter un `.gitignore` pour les produits de compilation futurs (`lib/`, `*.o`, `*.ppu`, `backup/`) sans retirer les `.dcu` d'origine.
 
 ### Phase 2 : réorganisation minimale (½ journée, commit séparé)
-- Choisir la base (recommandé : 2008, celle de l'exe de référence). Garder 2004 dans l'historique uniquement, ou dans `archives/`.
-- Nouvelle arborescence : `src/commun` (basetype, gcconst, baseProc : une seule copie), `src/plan` (gp), `src/espace` (ge), `src/appli` (gg). Sous git, utiliser `git mv` pour garder l'historique.
+**✅ Faite le 07/11/2026.** Arborescence obtenue :
+
+| Chemin | Contenu |
+|---|---|
+| `src/commun/` | `basetype`, `gcconst`, `BaseProc` (identiques dans gg, gp et ge : une seule copie), `GPbasCal` (version de gp, identique à celle de ge) |
+| `src/plan/` | ex-`Sources/gp` (Geoplan) avec `geoplan.dpr/.dof/.cfg/.res` |
+| `src/espace/` | ex-`Sources/ge` (Geospace) avec `Geospace.dpr/.dof/.cfg/.res`, `gecursor.res` |
+| `src/appli/` | ex-`Sources/gg` (coquille) avec `GeoplanGeospace.dpr/.dof/.cfg/.res` |
+| `reference-windows/` | ex-`Éxecutables/compilés avec complexes (codage non valide)/`, avec un `LISEZMOI.md` |
+| `exemples/utf8/`, `exemples/cp1252/` | ex-`Exemples UTF8/` et ex-`Exemples encodage originel/` |
+
+- **Retirés** de l'arbre, mais récupérables par `git checkout origine -- <chemin>` :
+  - les sources 2004 ;
+  - les projets `gp32`/`Ge32` ;
+  - les `.dcu`, `.dsk`, `.GID` et `GEAnim.pas~` ;
+  - les copies de l'exe et des DLL qui se trouvaient dans `Sources/gg` (identiques à `reference-windows/`) ;
+  - `gg/GPbasCal.pas` (ancienne version, inutilisée par gg) ;
+  - les copies des licences et des LISEZMOI dans chaque sous-dossier (identiques à celles de la racine).
+- `src/plan/journal de création des options complexes.txt` : seul le nom du fichier a été recodé de Latin-1 en UTF-8.
+- Le contenu de tous les fichiers déplacés est identique (renommages à 100 %). Les `.dpr` ne sont pas modifiés : leurs chemins `in '…'` ne correspondent plus à l'arborescence, ce qui est sans conséquence puisqu'un projet Lazarus unique les remplacera en phase 4.
 
 ### Phase 3 : conversion en UTF-8 (1 à 2 jours)
 1. Script Python avec une **table de codage par fichier** : CP1252 par défaut, CP850 pour les commentaires des 5 fichiers d'origine DOS. Relecture manuelle de ces 5 fichiers et des 2 fichiers contenant des octets de contrôle.
