@@ -55,7 +55,7 @@ type
     Selectionnertout: TMenuItem;
     Fichier: TMenuItem;
 		Enregistrersous: TMenuItem;
-    Memo: TRichEdit;
+    Memo: TMemo;
     AideEtPhrases: TMenuItem;
     Aide1: TMenuItem;
     ListeDesPhrases: TMenuItem;
@@ -65,7 +65,7 @@ type
     Imprimer: TMenuItem;
     PanelAutreTexte: TPanel;
     labelNomAutreTexte: TLabel;
-    MemoAutreTexte: TRichEdit;
+    MemoAutreTexte: TMemo;
     AutreTexte: TMenuItem;
     OuvrirAutreTexte: TMenuItem;
     FermerAutreTexte: TMenuItem;
@@ -594,7 +594,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreEditeur.AppliquerClick(Sender: TObject);
 var StoCouleurFond:TColorRef;reussi:boolean;
-    SkipChars,i:integer;memoL:TrichEdit;
+    SkipChars,i:integer;memoL:TMemo;
 begin if sender=appliquerAutreTexte then memoL:=memoAutreTexte else memoL:=memo;
 with memoL do begin
 ligneErreur:=0;
@@ -632,7 +632,7 @@ if nomComplet<>'' then begin
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreEditeur.EnregistrerClick(Sender: TObject);
-var memoL:TrichEdit;
+var memoL:TMemo;
 begin if sender=enregistrerAutreTexte then begin memoL:=memoAutreTexte;
  bout:=nomFichierAutreTexte;end
 else begin memoL:=memo;bout:=figureDemandeuse^.nomFichierComplet;end;
@@ -645,7 +645,7 @@ GPenregistreTexte(Pchar(MemoL.Lines.text),bout);
 end;
 {-----------------------------------------------------------------}
 procedure TFenetreEditeur.EnregistrersousClick(Sender: TObject);
-var memoL:TrichEdit;
+var memoL:TMemo;
 begin if sender=enregistrerAutreTexte then begin memoL:=memoAutreTexte;end
 else begin memoL:=memo;end;
 if not(GEtexteExecutable(Pchar(MemoL.Lines.text))=0) then
@@ -765,7 +765,7 @@ begin if fenetreEditeur=nil then exit;cacheFiche(fenetreEditeur);
 fenetreEditeur.free;fenetreEditeur:=nil;end;
 {-----------------------------------------------------------------}
 procedure TFenetreEditeur.MemoKeyPress(Sender: TObject; var Key: Char);
-begin  if Key=#1 then with sender as TrichEdit do selectAll;end;
+begin  if Key=#1 then with sender as TMemo do selectAll;end;
 {-----------------------------------------------------------------}
 procedure TFenetreEditeur.ImprimerClick(Sender: TObject);
 var i:integer;
@@ -876,7 +876,7 @@ begin memoAuxiliaireModifie:=true;end;
 {-----------------------------------------------------------------}
 procedure TFenetreEditeur.MemoSelectionChange(Sender: TObject);
 begin
-if GPtableDesVariablesPartagees^.versionBridee then with sender as TrichEdit do selLength:=0;
+if GPtableDesVariablesPartagees^.versionBridee then with sender as TMemo do selLength:=0;
 end;
 
 initialization

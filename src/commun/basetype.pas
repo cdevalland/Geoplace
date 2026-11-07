@@ -167,13 +167,14 @@ const
 	NbMaxVar=31;
 
 type
-{}Arbre=^Oper;
+{}TOperTyp=-6..9; {type nommé : CodeTools de Lazarus refuse "case Opertyp:-6..9 of"}
+	Arbre=^Oper;
 	Oper=record
 	 Long,Top,Bas,Ligne,Colonne:real;
 	 Parenthese:boolean;
 	 FacteurGauche:boolean;
 	 Bool:boolean;
-		 case Opertyp:-6..9 of
+		 case Opertyp:TOperTyp of
 			{les OperTyp négatifs pour les expressions vectorielles}
 		 -6:(NumVect,DenomScal:arbre);{expression vectorielle divisée par un scalaire}
 		 -5:(BlocV:Arbre); {expr vectorielle entre parenthèses}

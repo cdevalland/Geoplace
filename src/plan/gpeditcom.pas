@@ -57,7 +57,7 @@ type
     Memo2: TMemo;
     ScrollBox1: TScrollBox;
     PaintBox1: TPaintBox;
-    Memo1: TRichEdit;
+    Memo1: TMemo;
     procedure PeintBoiteDeDialogue(Sender: TObject);
 		procedure EditKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
@@ -363,12 +363,12 @@ repaint;
 end;
 {-----------------------------------------------------------------}
 procedure TFenEditCom.Memo1KeyPress(Sender: TObject; var Key: Char);
-begin if Key=#1 then with sender as TrichEdit do selectAll;end;
+begin if Key=#1 then with sender as TMemo do selectAll;end;
 {-----------------------------------------------------------------}
 
 procedure TFenEditCom.Memo1SelectionChange(Sender: TObject);
 begin if tableDesVariablesPartagees^.versionBridee then
-	with sender as TrichEdit do selLength:=0;end;
+	with sender as TMemo do selLength:=0;end;
 {-----------------------------------------------------------------}
 procedure TFenEditCom.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);

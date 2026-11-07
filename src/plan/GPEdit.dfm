@@ -29,7 +29,7 @@ object FenetreEditeur: TFenetreEditeur
     ParentColor = False
     ResizeStyle = rsUpdate
   end
-  object memo: TRichEdit
+  object memo: TMemo
     Left = 3
     Top = 0
     Width = 86
@@ -45,7 +45,6 @@ object FenetreEditeur: TFenetreEditeur
     )
     MaxLength = 65000
     ParentFont = False
-    PlainText = True
     ScrollBars = ssBoth
     TabOrder = 0
     WordWrap = False
@@ -75,7 +74,7 @@ object FenetreEditeur: TFenetreEditeur
       Font.Style = []
       ParentFont = False
     end
-    object MemoAutreTexte: TRichEdit
+    object MemoAutreTexte: TMemo
       Left = 1
       Top = 14
       Width = 391
@@ -92,7 +91,6 @@ object FenetreEditeur: TFenetreEditeur
       )
       MaxLength = 65000
       ParentFont = False
-      PlainText = True
       ScrollBars = ssBoth
       TabOrder = 0
       WordWrap = False

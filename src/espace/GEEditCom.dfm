@@ -78,7 +78,7 @@ object FenEditCom: TFenEditCom
       OnPaint = PaintBox1Paint
     end
   end
-  object Memo1: TRichEdit
+  object Memo1: TMemo
     Left = 24
     Top = 72
     Width = 97
@@ -86,7 +86,6 @@ object FenEditCom: TFenEditCom
     Lines.Strings = (
       'Memo1'
     )
-    PlainText = True
     ScrollBars = ssVertical
     TabOrder = 2
     WordWrap = False

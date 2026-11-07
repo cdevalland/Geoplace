@@ -27,7 +27,7 @@ object FenetreEditeur: TFenetreEditeur
     Cursor = crHSplit
     ResizeStyle = rsUpdate
   end
-  object Memo: TRichEdit
+  object Memo: TMemo
     Left = 0
     Top = 0
     Width = 137
@@ -43,7 +43,6 @@ object FenetreEditeur: TFenetreEditeur
     )
     MaxLength = 65000
     ParentFont = False
-    PlainText = True
     ScrollBars = ssBoth
     TabOrder = 0
     WordWrap = False
@@ -67,7 +66,7 @@ object FenetreEditeur: TFenetreEditeur
       Align = alTop
       Caption = 'Nom autre texte'
     end
-    object MemoAutreTexte: TRichEdit
+    object MemoAutreTexte: TMemo
       Left = 1
       Top = 14
       Width = 466

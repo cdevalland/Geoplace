@@ -288,7 +288,7 @@ object FenetrePrincipale: TFenetrePrincipale
     Color = 15780518
     TabOrder = 1
     Visible = False
-    object RichEditMessage: TRichEdit
+    object RichEditMessage: TMemo
       Left = 8
       Top = 8
       Width = 257
@@ -303,7 +303,6 @@ object FenetrePrincipale: TFenetrePrincipale
         'Texte '#224' '#233'crire'
       )
       ParentFont = False
-      PlainText = True
       ReadOnly = True
       TabOrder = 0
     end
@@ -490,7 +489,7 @@ object FenetrePrincipale: TFenetrePrincipale
       ImageIndex = 7
       OnExecute = ChargerPlanExecute
     end
-    object FileClose1: TWindowClose
+    object FileClose1: TAction
       Category = 'Fichier'
       Caption = '&Fermer'
       Hint = 'Fermer|Fermer le fichier en cours'
@@ -501,19 +500,19 @@ object FenetrePrincipale: TFenetrePrincipale
       Hint = 'Quitter|Quitter l''application'
       OnExecute = FileExit1Execute
     end
-    object WindowCascade1: TWindowCascade
+    object WindowCascade1: TAction
       Category = 'Fen'#234'tre'
       Caption = '&Cascade'
       Hint = 'Cascade'
       ImageIndex = 17
     end
-    object WindowTileHorizontal1: TWindowTileHorizontal
+    object WindowTileHorizontal1: TAction
       Category = 'Fen'#234'tre'
       Caption = 'Mosa'#239'que &horizontale'
       Hint = 'Mosa'#239'que horizontale'
       ImageIndex = 15
     end
-    object WindowTileVertical1: TWindowTileVertical
+    object WindowTileVertical1: TAction
       Category = 'Fen'#234'tre'
       Caption = 'Mosa'#239'que &verticale'
       Hint = 'Mosa'#239'que verticale'

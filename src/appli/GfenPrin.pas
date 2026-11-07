@@ -57,11 +57,11 @@ type
 		ActionList1: TActionList;
 		FileExit1: TAction;
 		ChargerPlan: TAction;
-		WindowCascade1: TWindowCascade;
-		WindowTileHorizontal1: TWindowTileHorizontal;
+		WindowCascade1: TAction;
+		WindowTileHorizontal1: TAction;
 		HelpAbout1: TAction;
-		WindowTileVertical1: TWindowTileVertical;
-		fileclose1:TwindowClose;
+		WindowTileVertical1: TAction;
+		fileclose1:TAction;
 		WindowTileItem2: TMenuItem;
     BarreDeBoutons: TToolBar;
     BoutonSauver: TToolButton;
@@ -109,7 +109,7 @@ type
     OuvrirEspace: TMenuItem;
     Barredoutils1: TMenuItem;
     Panel1: TPanel;
-    RichEditMessage: TRichEdit;
+    RichEditMessage: TMemo;
     SepRecent: TMenuItem;
     Recent1: TMenuItem;
     Recent2: TMenuItem;
