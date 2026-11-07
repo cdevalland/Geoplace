@@ -163,6 +163,10 @@ type
   TWMEraseBkgnd = TLMEraseBkgnd;
 
 { ---------- Fenêtres [SOUCHE] ---------- }
+{ Filtre de fenêtre d'ouverture ou d'enregistrement : sous Linux et macOS, les masques (*.g2w)
+  distinguent majuscules et minuscules, contrairement à Windows ; chaque masque est complété
+  par ses variantes en minuscules et en majuscules (*.g2w;*.G2W). }
+function FiltreToutesCasses(const Filtre: string): string;
 function GetDesktopWindow: HWND;
 function MoveWindow(AWnd: HWND; X, Y, nWidth, nHeight: Integer; bRepaint: Boolean): Boolean;
 function WindowFromDC(DC: HDC): HWND;
@@ -328,6 +332,8 @@ function LoByte(w: Word): Byte; inline;
 function HiByte(w: Word): Byte; inline;
 
 implementation
+
+uses StrUtils;
 
 { ---------- Mémoire globale ---------- }
 type
@@ -795,6 +801,50 @@ begin
 end;
 
 { ---------- Fenêtres ---------- }
+function FiltreToutesCasses(const Filtre: string): string;
+var
+  Parties, Masques: TStringList;
+  i, k: Integer;
+  Liste: string;
+  procedure Ajoute(const M: string);
+  begin
+    if (M <> '') and (Masques.IndexOf(M) < 0) then Masques.Add(M);
+  end;
+begin
+  Parties := TStringList.Create;
+  Masques := TStringList.Create;
+  try
+    Masques.CaseSensitive := True;
+    Parties.StrictDelimiter := True;
+    Parties.Delimiter := '|';
+    Parties.DelimitedText := Filtre;
+    for i := 0 to Parties.Count - 1 do
+      if Odd(i) then
+      begin
+        Masques.Clear;
+        Liste := Parties[i];
+        for k := 1 to WordCount(Liste, [';']) do
+        begin
+          Ajoute(Trim(ExtractWord(k, Liste, [';'])));
+          Ajoute(LowerCase(Trim(ExtractWord(k, Liste, [';']))));
+          Ajoute(UpperCase(Trim(ExtractWord(k, Liste, [';']))));
+        end;
+        Masques.Delimiter := ';';
+        Masques.StrictDelimiter := True;
+        Parties[i] := Masques.DelimitedText;
+      end;
+    Result := '';
+    for i := 0 to Parties.Count - 1 do
+    begin
+      if i > 0 then Result := Result + '|';
+      Result := Result + Parties[i];
+    end;
+  finally
+    Masques.Free;
+    Parties.Free;
+  end;
+end;
+
 function GetDesktopWindow: HWND;
 begin
   Result := 0;

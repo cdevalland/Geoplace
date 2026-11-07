@@ -551,7 +551,7 @@ result:=nomLoc<>'';end;
 function TfenetreFigureGeoplace.sauverImageSous:boolean;
 var reussi:boolean;nomLoc:ANSIstring;
 begin dialogueSauverSous.DefaultExt:='jpg';
-dialogueSauverSous.Filter:=GPphraseDeNumero(phrFiltreEnregistrerImage);
+dialogueSauverSous.Filter:=FiltreToutesCasses(GPphraseDeNumero(phrFiltreEnregistrerImage));
 dialogueSauverSous.FilterIndex:=1;
 dialogueSauverSous.fileName:='';
 dialogueSauverSous.title:=GPphraseSansEtCommercial(phrEnregistrerUneImage);

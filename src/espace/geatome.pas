@@ -307,7 +307,7 @@ DebutDuTexte:Pchar;htxt:LongInt;
 begin
  SaveDialog:=TSaveDialog.Create(Application);
  Suffixe:=StrPas(Extension);
- SaveDialog.Filter := PhraseDeNumero(PhrSuppFichiers)+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe;
+ SaveDialog.Filter := FiltreToutesCasses(PhraseDeNumero(PhrSuppFichiers)+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe);
  SaveDialog.DefaultExt:=Suffixe;
  DebutDuTexte:=StrPos(texte,'<HTML>');{Page HTML à enregistrer? NIL sinon}
  if (DebutDuTexte<>texte)and(DebutDuTexte<>NIL) then {le début peut contenir le nom du fichier}

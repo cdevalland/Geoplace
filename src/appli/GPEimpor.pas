@@ -316,7 +316,7 @@ begin result:=false;{portage : l'association des fichiers .g2w et .g3w est confi
 {function NomDuFichierAcharger(Filtre,titre:string):string;
 var OpenDialog:TOpenDialog;reussi:boolean;
 begin result:='';OpenDialog:=TOpenDialog.Create(nil);
-OpenDialog.Filter := Filtre;
+OpenDialog.Filter := FiltreToutesCasses(Filtre);
 OpenDialog.title:=titre;
 OpenDialog.initialDir:=getCurrentDir;
 openDialog.options:=[ofFileMustExist,ofHideReadOnly,ofEnableSizing];

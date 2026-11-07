@@ -338,7 +338,7 @@ function GPEnregistreTexteSous(texte:pchar;NomDorigine,suffixe:string):string;
 var SaveDialog:TSaveDialog;
 begin result:='';
 SaveDialog:=TSaveDialog.Create(Application);
-SaveDialog.Filter := PhraseDeNumero(PhrSuppFichiers)+' '+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe;
+SaveDialog.Filter := FiltreToutesCasses(PhraseDeNumero(PhrSuppFichiers)+' '+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe);
 SaveDialog.DefaultExt:=Suffixe;
 SaveDialog.fileName:=NomDorigine;
 if SaveDialog.Execute then begin
@@ -375,7 +375,7 @@ end;
 function NomDuFichierAcharger(Filtre,titre:string):string;
 var OpenDialog:TOpenDialog;reussi:boolean;
 begin result:='';OpenDialog:=TOpenDialog.Create(nil);
-OpenDialog.Filter := Filtre;
+OpenDialog.Filter := FiltreToutesCasses(Filtre);
 OpenDialog.title:=titre;
 OpenDialog.initialDir:=getCurrentDir;
 openDialog.options:=[ofFileMustExist,ofHideReadOnly,ofEnableSizing];
@@ -392,7 +392,7 @@ function NomduFichierAsauver(nomInitial,suffixe,titre:string):string;
 var SaveDialog:TSaveDialog;
 begin result:='';
 SaveDialog:=TSaveDialog.Create(Application);
-SaveDialog.Filter := PhraseDeNumero(PhrSuppFichiers)+' '+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe;
+SaveDialog.Filter := FiltreToutesCasses(PhraseDeNumero(PhrSuppFichiers)+' '+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe);
 SaveDialog.DefaultExt:=Suffixe;
 SaveDialog.title:=titre;
 SaveDialog.fileName:=NomInitial;
@@ -413,7 +413,7 @@ DebutDuTexte:Pchar;htxt:LongInt;
 begin
  SaveDialog:=TSaveDialog.Create(Application);
  Suffixe:=StrPas(Extension);
- SaveDialog.Filter := PhraseDeNumero(PhrSuppFichiers)+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe;
+ SaveDialog.Filter := FiltreToutesCasses(PhraseDeNumero(PhrSuppFichiers)+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe);
  SaveDialog.DefaultExt:=Suffixe;
  DebutDuTexte:=StrPos(texte,'<HTML>');{Page HTML à enregistrer? NIL sinon}
  if (DebutDuTexte<>texte)and(DebutDuTexte<>NIL) then {le début peut contenir le nom du fichier}

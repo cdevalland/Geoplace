@@ -641,7 +641,7 @@ TexteFigure[i]:=#0;closeFile(F);result:=0;end else result:=1;end;
 function LitFichierTexte(Texte,Filtre:Pchar;tailleMax:integer):integer;
 var OpenDialog:TOpenDialog;
 begin result:=1;OpenDialog:=TOpenDialog.Create(Application);
-OpenDialog.Filter := Filtre;
+OpenDialog.Filter := FiltreToutesCasses(Filtre);
 if OpenDialog.Execute then result:=chargeTexte(OpenDialog.FileName,texte,tailleMax);
 OpenDialog.Free;end;
 {-----------------------------------------------------------------}
@@ -661,7 +661,7 @@ var OpenDialog:TOpenDialog;PFileName:array[0..256]of char;htxt:LongInt;
 begin
  htxt:=0;OpenDialog:=TOpenDialog.Create(Application);
  OpenDialog.InitialDir:=RepertoireInitial;
- OpenDialog.Filter := Filtre; {ex 'fichiers bmp (*.bmp)|*.bmp';}
+ OpenDialog.Filter := FiltreToutesCasses(Filtre); {ex 'fichiers bmp (*.bmp)|*.bmp';}
  if OpenDialog.Execute then
   begin
   if FileExists(OpenDialog.FileName) then

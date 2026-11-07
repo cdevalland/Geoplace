@@ -702,8 +702,8 @@ begin result:='';
 dialogueSauverSousLocal:=TSaveDialog.Create(Application);
 dialogueSauverSousLocal.options:=[ofOverwritePrompt,ofHideReadOnly,ofEnableSizing];
 dialogueSauverSousLocal.DefaultExt:='g3w';
-dialogueSauverSousLocal.Filter:=GPphraseSansEtCommercial(phrFigureGeoplanPourOuvrir)
-	+' (*.g3w)|*.g3w';
+dialogueSauverSousLocal.Filter:=FiltreToutesCasses(GPphraseSansEtCommercial(phrFigureGeoplanPourOuvrir)
+	+' (*.g3w)|*.g3w');
 dialogueSauverSousLocal.fileName:=nomInitial;
 dialogueSauverSousLocal.title:=dialogueSauverSousLocal.fileName+' : '+GPphraseSansEtCommercial(cm_FileSaveAs);
 repeat reussi:=dialogueSauverSousLocal.execute;
