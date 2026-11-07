@@ -10,6 +10,8 @@ uses
   Forms,
   LCLIntf, LCLType, LMessages, Types, WinCompat, Interfaces,
   SysUtils,
+  SurfaceDessin in 'commun/SurfaceDessin.pas',
+  SurfaceBGRA in 'commun/SurfaceBGRA.pas',
   GfenPrin in 'appli/GfenPrin.pas',
   Gfenetre in 'appli/Gfenetre.pas',
   GPEimpor in 'appli/GPEimpor.pas',

@@ -18,6 +18,12 @@ python3 tests/galerie.py           # puis ouvrir tests/sortie/galerie.html
 
 Pour une partie seulement des exemples : `tests/captures.sh portage -f Exemple1Plan`.
 
+Le portage dessine avec anticrénelage (traits lissés) ; l'original non. Les traits obliques fins comptent donc comme des écarts, même quand la figure est la même. Pour comparer sans lissage :
+
+```bash
+GEOPLACE_ANTICRENELAGE=0 tests/captures.sh portage
+```
+
 ### Régénérer les références (rarement)
 Il faut un préfixe wine où la version d'origine affiche sa fenêtre, par exemple une **copie** de `~/.wine` contenant les préférences Geoplace (`Langue`, `MultiLancement`) :
 

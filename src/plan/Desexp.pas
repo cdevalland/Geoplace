@@ -313,8 +313,10 @@ var saveDCautorise:boolean;
 	begin
 	 if majuscule(Nom)='PI' then begin emessG1(symb+'p',x,y);EXIT;end;
    if Nom[1]=Code_DebutChaine then begin EcritChaine(Nom,x,y);EXIT;end;
-	 if Nom[1]<>Symb then emessG1(Nom[1],x,y)
-	 else begin emessG1(copy(Nom,1,2),x,y);Delete(Nom,1,1);end;
+	 {portage UTF-8 : le premier caractère peut faire plusieurs octets ; on en efface tous sauf le
+	  dernier, que le « Delete(Nom,1,1) » ci-dessous efface comme dans l'original}
+	 if Nom[1]<>Symb then begin emessG1(copy(Nom,1,OctetsCar(Nom[1])),x,y);Delete(Nom,1,OctetsCar(Nom[1])-1);end
+	 else begin emessG1(copy(Nom,1,1+OctetsCar(Nom[2])),x,y);Delete(Nom,1,OctetsCar(Nom[2]));end;
 	 {variable en police Symbol}
 	 if length(Nom)>1 then
 		begin

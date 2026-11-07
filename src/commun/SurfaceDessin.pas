@@ -6,9 +6,12 @@
   « DC:TSurfaceDessin ». Cette unité fournit, pour une surface, des fonctions de mêmes noms et de mêmes
   paramètres que celles du GDI (LineTo(DC,X,Y)…), qui appellent les méthodes de la surface.
 
-  Les crayons, pinceaux et polices restent des objets de la LCL (CreatePen, CreateFontIndirect,
-  DeleteObject inchangés) : une surface qui ne dessine pas par la LCL lit leurs caractéristiques
-  avec GetObject au moment de SelectObject.
+  Les crayons, pinceaux et polices restent des objets de la LCL, utilisables sur tout contexte.
+  Mais cette unité redéfinit leurs fonctions de création (CreatePen, CreateBrushIndirect,
+  CreateFontIndirect, GetStockObject…) et DeleteObject : elles appellent la LCL et retiennent en plus
+  la description d'origine de chaque objet (TLogPen, TLogBrush, TLogFont), que les surfaces
+  dessinant sans la LCL lisent par DescriptionObjet. Pour un objet créé ailleurs, la description
+  est demandée à la LCL (GetObject), moins fidèle.
 
   Implémentations :
     TSurfaceHDC   transmet chaque appel tel quel à un contexte de la LCL (TCanvas, imprimante,
@@ -24,7 +27,7 @@ unit SurfaceDessin;
 interface
 
 uses
-  Classes, SysUtils, Types, Math, LCLType, LCLIntf, Graphics, WinCompat;
+  Classes, SysUtils, Types, Math, Generics.Collections, LCLType, LCLIntf, Graphics, WinCompat;
 
 type
   { Surface de dessin abstraite : mêmes opérations et même sémantique que le GDI de Windows
@@ -146,6 +149,29 @@ var
   L'objet renvoyé est pris dans une réserve tournante de 32 objets : il ne vaut que le temps de
   l'appel où il est passé et ne doit pas être conservé ni libéré. }
 function SurfaceDe(DC: HDC): TSurfaceDessin;
+
+{ ---------- Objets graphiques (crayons, pinceaux, polices) ----------
+  Ces fonctions masquent celles de LCLIntf et WinCompat dans les unités où SurfaceDessin est la
+  dernière de la clause uses. }
+type
+  TGenreObjetGDI = (ogInconnu, ogCrayon, ogPinceau, ogPolice);
+  TDescriptionObjetGDI = record
+    Genre: TGenreObjetGDI;
+    Crayon: TLogPen;
+    Pinceau: TLogBrush;
+    Police: TLogFont;
+  end;
+
+function CreatePen(Style, Width: Integer; Color: TColorRef): HPEN;
+function CreatePenIndirect(const LogPen: TLogPen): HPEN;
+function CreateSolidBrush(Color: TColorRef): HBRUSH;
+function CreateBrushIndirect(const LogBrush: TLogBrush): HBRUSH;
+function CreateHatchBrush(fnStyle: Integer; clrref: TColorRef): HBRUSH;
+function CreateFontIndirect(const LogFont: TLogFont): HFONT;
+function GetStockObject(Value: Integer): TLCLHandle;
+function DeleteObject(GDIObject: HGDIOBJ): Boolean;
+{ description d'un objet : celle retenue à sa création, sinon celle que donne la LCL }
+function DescriptionObjet(GDIObject: HGDIOBJ): TDescriptionObjetGDI;
 
 { ---------- Fonctions de type GDI sur une surface ---------- }
 function SelectObject(DC: TSurfaceDessin; GDIObj: HGDIOBJ): HGDIOBJ; overload;
@@ -382,6 +408,142 @@ begin
   ProchaineReserve := (ProchaineReserve + 1) mod TAILLE_RESERVE;
 end;
 
+{ ---------- Objets graphiques ---------- }
+
+var
+  Objets: TDictionary<HGDIOBJ, TDescriptionObjetGDI> = nil;
+
+procedure Retient(H: HGDIOBJ; const D: TDescriptionObjetGDI);
+begin
+  if H <> 0 then Objets.AddOrSetValue(H, D);
+end;
+
+function CreatePenIndirect(const LogPen: TLogPen): HPEN;
+var
+  D: TDescriptionObjetGDI;
+begin
+  Result := LCLIntf.CreatePenIndirect(LogPen);
+  D := Default(TDescriptionObjetGDI);
+  D.Genre := ogCrayon;
+  D.Crayon := LogPen;
+  Retient(Result, D);
+end;
+
+function CreatePen(Style, Width: Integer; Color: TColorRef): HPEN;
+var
+  LP: TLogPen;
+begin
+  LP.lopnStyle := Style;
+  LP.lopnWidth := Point(Width, 0);
+  LP.lopnColor := Color;
+  Result := CreatePenIndirect(LP);
+end;
+
+function CreateBrushIndirect(const LogBrush: TLogBrush): HBRUSH;
+var
+  D: TDescriptionObjetGDI;
+begin
+  Result := LCLIntf.CreateBrushIndirect(LogBrush);
+  D := Default(TDescriptionObjetGDI);
+  D.Genre := ogPinceau;
+  D.Pinceau := LogBrush;
+  Retient(Result, D);
+end;
+
+function CreateSolidBrush(Color: TColorRef): HBRUSH;
+var
+  LB: TLogBrush;
+begin
+  LB.lbStyle := BS_SOLID;
+  LB.lbColor := Color;
+  LB.lbHatch := 0;
+  Result := CreateBrushIndirect(LB);
+end;
+
+function CreateHatchBrush(fnStyle: Integer; clrref: TColorRef): HBRUSH;
+var
+  LB: TLogBrush;
+begin
+  LB.lbStyle := BS_HATCHED;
+  LB.lbColor := clrref;
+  LB.lbHatch := fnStyle;
+  Result := CreateBrushIndirect(LB);
+end;
+
+function CreateFontIndirect(const LogFont: TLogFont): HFONT;
+var
+  D: TDescriptionObjetGDI;
+begin
+  Result := LCLIntf.CreateFontIndirect(LogFont);
+  D := Default(TDescriptionObjetGDI);
+  D.Genre := ogPolice;
+  D.Police := LogFont;
+  Retient(Result, D);
+end;
+
+function DescriptionStock(Value: Integer): TDescriptionObjetGDI;
+begin
+  Result := Default(TDescriptionObjetGDI);
+  case Value of
+    WHITE_BRUSH, LTGRAY_BRUSH, GRAY_BRUSH, DKGRAY_BRUSH, BLACK_BRUSH, NULL_BRUSH:
+      begin
+        Result.Genre := ogPinceau;
+        Result.Pinceau.lbStyle := BS_SOLID;
+        case Value of
+          WHITE_BRUSH: Result.Pinceau.lbColor := $FFFFFF;
+          LTGRAY_BRUSH: Result.Pinceau.lbColor := $C0C0C0;
+          GRAY_BRUSH: Result.Pinceau.lbColor := $808080;
+          DKGRAY_BRUSH: Result.Pinceau.lbColor := $404040;
+          BLACK_BRUSH: Result.Pinceau.lbColor := 0;
+          NULL_BRUSH: Result.Pinceau.lbStyle := BS_NULL;
+        end;
+      end;
+    WHITE_PEN, BLACK_PEN, NULL_PEN:
+      begin
+        Result.Genre := ogCrayon;
+        Result.Crayon.lopnWidth := Point(1, 0);
+        case Value of
+          WHITE_PEN: Result.Crayon.lopnColor := $FFFFFF;
+          BLACK_PEN: Result.Crayon.lopnColor := 0;
+          NULL_PEN: Result.Crayon.lopnStyle := PS_NULL;
+        end;
+      end;
+  else
+    begin
+      { polices de stock (SYSTEM_FONT, ANSI_VAR_FONT, DEFAULT_GUI_FONT…) : police par défaut }
+      Result.Genre := ogPolice;
+      Result.Police.lfHeight := 16;
+      Result.Police.lfWeight := FW_BOLD * Ord(Value = SYSTEM_FONT) + FW_NORMAL * Ord(Value <> SYSTEM_FONT);
+    end;
+  end;
+end;
+
+function GetStockObject(Value: Integer): TLCLHandle;
+begin
+  Result := LCLIntf.GetStockObject(Value);
+  if (Result <> 0) and not Objets.ContainsKey(Result) then
+    Retient(Result, DescriptionStock(Value));
+end;
+
+function DeleteObject(GDIObject: HGDIOBJ): Boolean;
+begin
+  Objets.Remove(GDIObject);
+  Result := LCLIntf.DeleteObject(GDIObject);
+end;
+
+function DescriptionObjet(GDIObject: HGDIOBJ): TDescriptionObjetGDI;
+begin
+  if Objets.TryGetValue(GDIObject, Result) then Exit;
+  Result := Default(TDescriptionObjetGDI);
+  if GDIObject = 0 then Exit;
+  if LCLIntf.GetObject(GDIObject, SizeOf(TLogFont), @Result.Police) = SizeOf(TLogFont) then
+    Result.Genre := ogPolice
+  else if LCLIntf.GetObject(GDIObject, SizeOf(TLogPen), @Result.Crayon) = SizeOf(TLogPen) then
+    Result.Genre := ogCrayon
+  else if LCLIntf.GetObject(GDIObject, SizeOf(TLogBrush), @Result.Pinceau) = SizeOf(TLogBrush) then
+    Result.Genre := ogPinceau;
+end;
+
 { ---------- Fonctions de type GDI ---------- }
 
 function SelectObject(DC: TSurfaceDessin; GDIObj: HGDIOBJ): HGDIOBJ;
@@ -547,8 +709,10 @@ var
 
 initialization
   CreeSurfaceImage := CreeSurfaceImageLCL;
+  Objets := TDictionary<HGDIOBJ, TDescriptionObjetGDI>.Create;
 
 finalization
   for i := 0 to TAILLE_RESERVE - 1 do
     Reserve[i].Free;
+  Objets.Free;
 end.

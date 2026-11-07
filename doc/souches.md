@@ -12,7 +12,7 @@ Les éléments sont marqués `[SOUCHE]` dans le code.
 |---|---|---|
 | Registre (`RegCreateKeyEx`, `RegSetValueEx`, `RegQueryValueEx`…) | échoue toujours : aucune préférence n'est lue ni enregistrée | préférences dans un fichier (`TIniFile`/`TXMLConfig` sous `GetAppConfigDir`) ; associations `.g2w`/`.g3w` confiées à l'installeur |
 | Instance unique (`CreateMutex`) | ne détecte jamais une autre instance | `UniqueInstance` ou un verrou, avec passage du fichier à ouvrir |
-| Metafile (`TMetafile`, `TMetafileCanvas`, `CreateMetafile`) | « copie vectorisée » = image bitmap | export et copie en SVG (phase 7) |
+| Metafile (`TMetafile`, `TMetafileCanvas`, `CreateMetafile`) | « copie vectorisée » = image bitmap | surface SVG pour la copie et l'export (phase 8, avec le presse-papiers) |
 | `OpenClipboard`/`SetClipboardData` | seul `CF_TEXT` est réellement copié | via le presse-papiers de la LCL |
 | Boucle `GetMessage`/`DispatchMessage` (`PurgeClavierSouris`) | un `Application.ProcessMessages` | vérifier les animations et la purge clavier/souris |
 | `WM_MDIACTIVATE` | jamais envoyé | disparaît avec les onglets |
@@ -23,7 +23,7 @@ Les éléments sont marqués `[SOUCHE]` dans le code.
 - la mémoire globale (`GlobalAlloc`…) ;
 - les fonctions de fichiers ;
 - les repères du contexte de dessin (`OffsetWindowOrgEx`…) ;
-- les primitives Win32 `Arc`, `Chord`, `Polygon`, `PolyLine`, `SetPixel`. Elles iront dans `TSurfaceDessin` en phase 7.
+- les primitives Win32 `Arc`, `Chord`, `Polygon`, `PolyLine`, `SetPixel`. Depuis la phase 7, le dessin des figures passe par `TSurfaceDessin` ; elles ne servent plus qu'aux fenêtres de dialogue (aperçus des styles).
 
 **À garder** : l'émulation des menus Win32 (`AppendMenu`, `TrackPopupMenu`…) et `TMessage`. Le menu contextuel des figures reste à tester (clic droit, commandes).
 
@@ -40,9 +40,10 @@ Le marqueur `¶` (retour à la ligne dans les textes) est traité comme `#13#10`
 
 **Révélés par les tests de non-régression** (`tests/sortie/galerie.html`) :
 - **Textes mis en forme** (commentaires, rappels : `Destext`, `EcritMath`) :
-  - les lettres accentuées s'affichent `??`, parce que le texte est dessiné caractère par caractère et que chaque octet UTF-8 est envoyé seul (exemple `Napoléon.g2w`). À reprendre avec le moteur graphique : découper le texte par caractère UTF-8 ;
+  - ✅ phase 7 : les lettres accentuées s'affichaient `??` (texte dessiné octet par octet) ; corrigé dans `Destext.emessG`/`emessGStyle` ;
   - la fenêtre de commentaire est trop grande et recouvre la figure.
-- **Pointillés** (arêtes cachées en 3D) : dessinés en gris clair sous Qt au lieu de pointillés noirs.
+  - **Reste à vérifier** : les calculs de largeur faits avec `length` (octets) dans `Arbana` et `Desexp` pour des expressions contenant des lettres accentuées.
+- ✅ phase 7 : **pointillés** (arêtes cachées en 3D) en gris clair sous Qt ; ils sont maintenant noirs et nets (motif du GDI, sans lissage).
 - **Menus de la figure** : sous wine, ils s'ajoutent à la barre principale (Créer, Piloter, Afficher, Divers, Editer…) ; dans le portage, un seul menu reste dans la fenêtre de figure. Le menu principal est à fusionner avec les onglets.
 - **Lettres grecques** (police Symbol) : correctes dans le portage, alors que wine affiche des carrés (police Symbol absente).
 - **Chemins** : les traitements de noms de fichiers cherchant `'\'` sont passés à `PathDelim` (`gpcharge`, `GEcharge`, `GPtexFig`, `getexfig`, `Gfenetre`, `GfenPrin`, `BaseProc`). Un chemin écrit avec `\` **dans un fichier de figure** (figures liées, images de fond) n'est pas encore converti.

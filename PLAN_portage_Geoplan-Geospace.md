@@ -187,6 +187,28 @@ bin/GeoplanGeospace exemples/utf8/Plan/Exemple1Plan/LOSANGE.G2W
 - Traiter ensuite les marqueurs internes et les longueurs de noms (UTF-8) : remplacer `•†‡¶#255` par des caractères de contrôle ASCII (`#1`…`#8`) et transformer les tests caractère par caractère accentué en tests de chaîne. Lecture des anciens fichiers en CP1252 : détection et conversion au chargement.
 
 ### Phase 7 : moteur graphique (2 à 4 semaines, voir 3.2)
+**✅ Faite le 07/11/2026** (décisions en 4, fin).
+
+**Compilation** (prérequis : Lazarus 4.x avec le paquet BGRABitmapPack installé) :
+```bash
+lazbuild --ws=qt6 src/GeoplanGeospace.lpi
+```
+
+- **`src/commun/SurfaceDessin.pas`** : classe abstraite `TSurfaceDessin`, aux opérations du GDI.
+  - Fonctions de mêmes noms que le GDI sur une surface (`LineTo(DC,…)`…), en surcharge.
+  - Création des crayons, pinceaux et polices : la description d'origine (`TLogPen`, `TLogBrush`, `TLogFont`) est retenue.
+  - `TSurfaceHDC` transmet à un contexte LCL : imprimante, copie, fenêtres de dialogue via `SurfaceDe(Canvas.Handle)`.
+- **`src/commun/SurfaceBGRA.pas`** : `TSurfaceBGRA` reproduit le GDI sur une image BGRABitmap.
+  - Crayons : plein, tirets, points ; pointillés fins sans lissage, fond OPAQUE dans les intervalles.
+  - Hachures : motifs 8×8 du GDI, posés au pixel près.
+  - Polices `TLogFont`, origines et étendues, `SaveDC`/`RestoreDC`, découpage.
+- La figure est dessinée dans une surface puis recopiée dans `bitmapAdessiner` (TBitmap utilisé par le reste du programme). Les traces ont leur propre surface.
+- **Textes mis en forme** (`Destext.emessG`, `emessGStyle`) : un caractère UTF-8 est écrit d'un seul tenant, et la colonne compte les caractères et non les octets. Les accents s'affichent correctement.
+- Étape intermédiaire 7a (`TSurfaceHDC` seule) : rendu identique au pixel près à celui de la phase 6.
+- **Galerie de non-régression** : aucune nouvelle fenêtre d'erreur ; écart moyen 1,7 % (1,9 % avant). Hachures et pointillés identiques à l'original au pixel près. Les plus gros écarts (surfaces 3D très denses en traits fins, jusqu'à 18 %) viennent du lissage : sans lui (`GEOPLACE_ANTICRENELAGE=0`), on retrouve les valeurs d'avant.
+
+Restent pour plus tard : la surface SVG (copie vectorielle, phase 8 avec le presse-papiers), l'affichage direct de la surface dans la fenêtre (sans recopie dans un TBitmap) et le rendu de figures sans fenêtre pour les tests.
+
 
 ### Phase 8 : interface et finitions (2 à 3 semaines)
 Fenêtres de figures (remplacement du MDI), menus dynamiques, préférences, impression (`Printer4Lazarus`), presse-papiers, aide, langues, curseurs (`LoadCursor` → ressources LCL), raccourcis clavier.
@@ -266,6 +288,12 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
   Les images (wine contre port) servent seulement au contrôle visuel, dans une galerie HTML côte à côte, sans seuil bloquant. Une comparaison d'images avec seuil pourra être ajoutée plus tard si besoin.
 
 **Toutes les décisions de la phase 0 sont prises** (reste l'installation des outils).
+
+### Prises pendant la phase 7 (07/11/2026)
+- **BGRABitmap installé à part** : paquet `BGRABitmapPack`, installé dans Lazarus par le gestionnaire de paquets en ligne (menu *Paquet → Gestionnaire de paquets en ligne*). Il n'est pas copié dans le dépôt. C'est la seule étape préalable à la compilation.
+- **Méthode : surface à appels GDI.** Le code de dessin d'origine garde ses appels `CreatePen`, `SelectObject`, `LineTo`, `TextOut`… ; seuls ses paramètres `DC:HDC` deviennent `DC:TSurfaceDessin`.
+- **Anticrénelage activé, désactivable** (préférence en phase 8 ; variable d'environnement `GEOPLACE_ANTICRENELAGE=0` en attendant).
+- **Caractères en police Symbol** (préfixe `~` : lettres grecques, ∞, ∅…) : convertis en Unicode et écrits dans la police courante, car la police Symbol de Windows et son codage n'existent pas sous Linux ni macOS.
 
 ## 5. Risques principaux
 - **Codage et ShortString** : erreurs silencieuses dans l'analyseur de phrases (longueurs, indices, `majuscule` sur les accents, marqueurs internes). C'est le risque n°1. Il est atténué par les tests aller-retour sur les 210 exemples.

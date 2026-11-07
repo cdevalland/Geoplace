@@ -112,8 +112,60 @@ procedure EmessStylePave(Dc:TSurfaceDessin;m:string;X1,Y1,X2,Y2:real;
 procedure accolade(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);export;
 procedure CrochetOuvrant(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
 procedure CrochetFermant(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
+{portage UTF-8 : nombre d'octets du caractère UTF-8 qui commence par l'octet c}
+function OctetsCar(c:char):integer;
+{portage : caractère qui suit le préfixe Symb ('~'), écrit pour la police Symbol de Windows
+ (codage Adobe Symbol : G = Γ, p = π, Æ = ∅…), converti en Unicode (UTF-8)}
+function SymboleEnUnicode(const car:string):string;
 
 implementation
+
+uses LazUTF8, LConvEncoding;
+
+function OctetsCar(c:char):integer;
+begin
+if c<#$C0 then result:=1 else if c<#$E0 then result:=2
+else if c<#$F0 then result:=3 else result:=4;
+end;
+
+function SymboleEnUnicode(const car:string):string;
+var b:string;code:cardinal;
+begin
+result:=car;
+if length(car)=1 then b:=car else b:=UTF8ToCP1252(car);
+if length(b)<>1 then exit;
+case b[1] of
+  'A':code:=$0391;'B':code:=$0392;'C':code:=$03A7;'D':code:=$0394;'E':code:=$0395;
+  'F':code:=$03A6;'G':code:=$0393;'H':code:=$0397;'I':code:=$0399;'J':code:=$03D1;
+  'K':code:=$039A;'L':code:=$039B;'M':code:=$039C;'N':code:=$039D;'O':code:=$039F;
+  'P':code:=$03A0;'Q':code:=$0398;'R':code:=$03A1;'S':code:=$03A3;'T':code:=$03A4;
+  'U':code:=$03A5;'V':code:=$03C2;'W':code:=$03A9;'X':code:=$039E;'Y':code:=$03A8;
+  'Z':code:=$0396;
+  'a':code:=$03B1;'b':code:=$03B2;'c':code:=$03C7;'d':code:=$03B4;'e':code:=$03B5;
+  'f':code:=$03C6;'g':code:=$03B3;'h':code:=$03B7;'i':code:=$03B9;'j':code:=$03D5;
+  'k':code:=$03BA;'l':code:=$03BB;'m':code:=$03BC;'n':code:=$03BD;'o':code:=$03BF;
+  'p':code:=$03C0;'q':code:=$03B8;'r':code:=$03C1;'s':code:=$03C3;'t':code:=$03C4;
+  'u':code:=$03C5;'v':code:=$03D6;'w':code:=$03C9;'x':code:=$03BE;'y':code:=$03C8;
+  'z':code:=$03B6;
+  '"':code:=$2200;'$':code:=$2203;'''':code:=$220B;'*':code:=$2217;'-':code:=$2212;
+  '@':code:=$2245;'\':code:=$2234;'^':code:=$22A5;'~':code:=$223C;
+  #$A1:code:=$03D2;#$A2:code:=$2032;#$A3:code:=$2264;#$A4:code:=$2044;#$A5:code:=$221E;
+  #$A6:code:=$0192;#$A7:code:=$2663;#$A8:code:=$2666;#$A9:code:=$2665;#$AA:code:=$2660;
+  #$AB:code:=$2194;#$AC:code:=$2190;#$AD:code:=$2191;#$AE:code:=$2192;#$AF:code:=$2193;
+  #$B0:code:=$00B0;#$B1:code:=$00B1;#$B2:code:=$2033;#$B3:code:=$2265;#$B4:code:=$00D7;
+  #$B5:code:=$221D;#$B6:code:=$2202;#$B7:code:=$2022;#$B8:code:=$00F7;#$B9:code:=$2260;
+  #$BA:code:=$2261;#$BB:code:=$2248;#$BC:code:=$2026;
+  #$C0:code:=$2135;#$C1:code:=$2111;#$C2:code:=$211C;#$C3:code:=$2118;#$C4:code:=$2297;
+  #$C5:code:=$2295;#$C6:code:=$2205;#$C7:code:=$2229;#$C8:code:=$222A;#$C9:code:=$2283;
+  #$CA:code:=$2287;#$CB:code:=$2284;#$CC:code:=$2282;#$CD:code:=$2286;#$CE:code:=$2208;
+  #$CF:code:=$2209;#$D0:code:=$2220;#$D1:code:=$2207;#$D5:code:=$220F;#$D6:code:=$221A;
+  #$D7:code:=$22C5;#$D8:code:=$00AC;#$D9:code:=$2227;#$DA:code:=$2228;#$DB:code:=$21D4;
+  #$DC:code:=$21D0;#$DD:code:=$21D1;#$DE:code:=$21D2;#$DF:code:=$21D3;#$E0:code:=$25CA;
+  #$E1:code:=$2329;#$E5:code:=$2211;#$F1:code:=$232A;#$F2:code:=$222B;
+else exit;
+end;
+result:=UnicodeToUTF8(code);
+end;
 
 
 function larg:Byte; begin larg:=LargL;end;
@@ -271,7 +323,7 @@ begin	with TheLogFont do begin
 end;end;
 {-----------------------------------------------------------------}
 procedure emessG(DC:TSurfaceDessin;m:string;x,y:real);
-var c:char;i:byte;IndicSymb:boolean;
+var i,k,n:integer;car:string;IndicSymb:boolean;
 {		FaceNameMemo:String[Lf_FACESIZE];} {inutile si on ne prend
 	que les polices Courier et Symbol ?}
 		OldFontType:fontType;OldFontTaille:FontTaille;
@@ -280,18 +332,19 @@ begin
  OldFontType:=getFontType;OldFontTaille:=getFontTaille;
  SelectFontTailleEtType(DC,OldFontTaille,OldFontType);{pour sélectionner  TheLogFont avec
 	la FontTaille et le FontType en cours}
+ {portage UTF-8 : i est le rang de l'octet, k celui du caractère, qui donne la colonne ; un
+  caractère accentué (plusieurs octets) est écrit d'un seul tenant. Le caractère qui suit Symb
+  est converti en Unicode et écrit dans la police courante (la police Symbol de Windows et son
+  codage n'existent pas ailleurs).}
+ k:=0;
  repeat
-		c:=m[i];IndicSymb:=(c=Symb); {true si m[i]=symb}
-		if IndicSymb then begin
-{			FaceNameMemo:=StrPas(TheLogFont.lfFaceName);}
-			SelectFontType(DC,Symbol);delete(m,i,1);c:=m[i];
-			TextOut(DC,round(x)+(i-1)*largL,round(y-2),@c,1);
-{			StrPCopy(TheLogFont.lfFaceName,FaceNameMemo);}
-			SelectFontTailleEtType(DC,OldFontTaille,OldFontType);
-		end	else TextOut(DC,round(x)+(i-1)*largL,round(y),@c,1);
-		{provisoire: on remonte les car en symbole...}
-    {Rectangle(DC,round(x),round(y),round(x+LargL),round(y+HautL));}
-		inc(i);
+		IndicSymb:=(m[i]=Symb); {true si m[i]=symb}
+		if IndicSymb then delete(m,i,1);
+		if i>length(m) then break;
+		n:=OctetsCar(m[i]);car:=copy(m,i,n);
+		if IndicSymb then car:=SymboleEnUnicode(car);
+		TextOut(DC,round(x)+k*largL,round(y),@car[1],length(car));
+		inc(i,n);inc(k);
  until i>length(m);
  DeleteObject(SelectObject(DC,GetStockObject(SYSTEM_FONT)));
 end;
@@ -300,7 +353,7 @@ procedure emess(DC:TSurfaceDessin;m:string;ht,vt:real);
 begin	EmessG(DC,m,ht*largL,vt*hautL);end;
 {-----------------------------------------------------------------}
 procedure emessGStyle(DC:TSurfaceDessin;m:string;x,y:real;var col:integer;var aFontType:FontType);
-var c:char;i,j:byte;
+var c:char;i,j,k,n:integer;car:string;IndicSymb:boolean;
 		OldFontType:FontType;
 		OldFontTaille:FontTaille;
 		OldCoul:integer;
@@ -324,24 +377,20 @@ SelectFontTailleEtType(DC,OldFontTaille,aFontType);SetTexteCoul(DC,col);
 repeat
  j:=pos('$',m);
  if j=1 then mm:='' else if j>1 then mm:=copy(m,1,j-1) else mm:=m;
- i:=1;
+ i:=1;k:=0;{portage UTF-8 : voir emessG}
  if mm<>'' then repeat
-			c:=mm[i];{true si mm[i]=symb}
-			if c=Symb then begin  {m[i]=symb='~'}
-				OldFontType:=getFontType;
-{				FaceNameMemo:=StrPas(TheLogFont.lfFaceName);}
-				SelectFontType(DC,Symbol);delete(mm,i,1);c:=mm[i];
-				TextOut(DC,round(x)+(i-1)*largL,round(y-2),@c,1);
-{				StrPCopy(TheLogFont.lfFaceName,FaceNameMemo);}
-				SelectFontType(DC,OldFontType);
-			end	else TextOut(DC,round(x)+(i-1)*largL,round(y),@c,1);
-			{provisoire: on remonte de 1 point les car en symbole...}
-			inc(i);
+			IndicSymb:=(mm[i]=Symb);
+			if IndicSymb then delete(mm,i,1);
+			if i>length(mm) then break;
+			n:=OctetsCar(mm[i]);car:=copy(mm,i,n);
+			if IndicSymb then car:=SymboleEnUnicode(car);
+			TextOut(DC,round(x)+k*largL,round(y),@car[1],length(car));
+			inc(i,n);inc(k);
  until i>length(mm);
  if j<>0 then begin  {changement de style ou de couleur ou de ligne}
 	 c:=m[j+1];delete(m,1,j+1);{on prend le caractère qui suit le '$' et on
 	 efface tout le début de la chaine}
-	 x:=round(x)+(i-1)*largL;{actualisation du x}
+	 x:=round(x)+k*largL;{actualisation du x}
 	 case c of
 		 '$':begin y:=y+hautL;x:=xMemo;end;
 		 'N':SelectFontTailleEtType(DC,TailleNormale,Normal);'m':SelectFontType(DC,Normal);
@@ -409,14 +458,14 @@ begin
 		if m[1]='$' then begin
 			delete(m,1,1);
 			if m[1]='$' then begin {on demande un changement de ligne}
-				lg:=round(max(lg,length(S)));inc(ht);S:='';
+				lg:=round(max(lg,UTF8Length(S)));inc(ht);S:='';
 			end else if m[1] in ['G','S','I'] then Souligner:=true;
 			delete(m,1,1);
 		end else begin
 			S:=S+m[1];delete(m,1,1);
 		end;
 	end;
-	lgT:=round(max(lg,length(S)));
+	lgT:=round(max(lg,UTF8Length(S)));{portage : nombre de caractères, pas d'octets}
 	hgT:=ht;
 end;
 {-----------------------------------------------------------------}
