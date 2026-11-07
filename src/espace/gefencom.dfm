@@ -1,13 +1,9 @@
 object GEFenCommentaire: TGEFenCommentaire
   Left = 207
   Top = 232
-  HorzScrollBar.ButtonSize = 15
   HorzScrollBar.Increment = 40
-  HorzScrollBar.Size = 16
   HorzScrollBar.Tracking = True
-  VertScrollBar.ButtonSize = 16
   VertScrollBar.Increment = 30
-  VertScrollBar.Size = 16
   VertScrollBar.Tracking = True
   AutoScroll = False
   BorderIcons = [biSystemMenu, biMaximize]

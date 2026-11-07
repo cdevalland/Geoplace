@@ -48,7 +48,6 @@ object FenetreEditeur: TFenetreEditeur
     WordWrap = False
     OnChange = MemoChange
     OnKeyPress = MemoKeyPress
-    OnSelectionChange = MemoSelectionChange
   end
   object PanelAutreTexte: TPanel
     Left = 140
@@ -84,7 +83,6 @@ object FenetreEditeur: TFenetreEditeur
       TabOrder = 0
       WordWrap = False
       OnChange = MemoAutreTexteChange
-      OnSelectionChange = MemoSelectionChange
     end
   end
   object ArborescenceDesPhrases: TTreeView

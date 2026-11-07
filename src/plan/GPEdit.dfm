@@ -50,7 +50,6 @@ object FenetreEditeur: TFenetreEditeur
     WordWrap = False
     OnChange = memoChange
     OnKeyPress = memoKeyPress
-    OnSelectionChange = memoSelectionChange
   end
   object PanelAutreTexte: TPanel
     Left = 89
@@ -96,7 +95,6 @@ object FenetreEditeur: TFenetreEditeur
       WordWrap = False
       OnChange = MemoAutreTexteChange
       OnKeyPress = memoKeyPress
-      OnSelectionChange = memoSelectionChange
     end
   end
   object ArborescenceDesPhrases: TTreeView

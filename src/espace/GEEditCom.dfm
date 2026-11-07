@@ -14,7 +14,6 @@ object FenEditCom: TFenEditCom
   Font.Style = []
   Menu = MainMenu1
   OldCreateOrder = False
-  OnCanResize = FormCanResize
   OnCloseQuery = FormCloseQuery
   OnKeyDown = EditKeyDown
   OnMouseDown = FormMouseDown
@@ -90,7 +89,6 @@ object FenEditCom: TFenEditCom
     TabOrder = 2
     WordWrap = False
     OnChange = Memo1Change
-    OnSelectionChange = Memo1SelectionChange
   end
   object MainMenu1: TMainMenu
     Left = 440

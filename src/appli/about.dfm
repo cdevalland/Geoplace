@@ -25,7 +25,6 @@ object AboutBox: TAboutBox
       Top = 8
       Width = 65
       Height = 57
-      IsControl = True
     end
     object ProductName: TLabel
       Left = 88
@@ -33,7 +32,6 @@ object AboutBox: TAboutBox
       Width = 165
       Height = 13
       Caption = 'Nom du produit'
-      IsControl = True
     end
     object Version: TLabel
       Left = 88
@@ -41,7 +39,6 @@ object AboutBox: TAboutBox
       Width = 119
       Height = 13
       Caption = 'Version'
-      IsControl = True
     end
     object Copyright: TLabel
       Left = 8
@@ -49,7 +46,6 @@ object AboutBox: TAboutBox
       Width = 46
       Height = 13
       Caption = 'Copyright'
-      IsControl = True
     end
     object Comments: TLabel
       Left = 8
@@ -58,7 +54,6 @@ object AboutBox: TAboutBox
       Height = 13
       Caption = 'Commentaires'
       WordWrap = True
-      IsControl = True
     end
   end
   object OKButton: TButton
@@ -70,6 +65,5 @@ object AboutBox: TAboutBox
     Default = True
     ModalResult = 1
     TabOrder = 1
-    IsControl = True
   end
 end
