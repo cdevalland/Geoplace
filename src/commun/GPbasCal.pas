@@ -1440,6 +1440,23 @@ while not trouve and (posi<length(texte)) do begin inc(posi);c:=texte[posi];
 	trouve:=c in ['A'..'Z','a'..'z',sp_Unmoins1,sp_Unmoins2];end;
 IlResteDesLettres:=trouve;end;
 {-----------------------------------------------------------------}
+procedure remplaceTout(var texte:shortString;const ancien,nouveau:string);
+{portage UTF-8 : remplacement d'une sous-chaîne par une autre (longueurs différentes possibles)}
+var posi:integer;
+begin posi:=pos(ancien,texte);
+while posi>0 do begin delete(texte,posi,length(ancien));insert(nouveau,texte,posi);
+	posi:=pos(ancien,texte);end;end;
+{-----------------------------------------------------------------}
+procedure remplaceOctetIsole(var texte:shortString;octet:char;const nouveau:string);
+{portage UTF-8 : remplace l'octet seulement s'il n'est pas la suite d'un caractère UTF-8
+ (ç = $C3 $A7, õ = $C3 $B5… contiennent aussi ces octets)}
+var i:integer;
+begin i:=length(texte);
+while i>=1 do begin
+	if (texte[i]=octet) and ((i=1) or (texte[i-1]<#$C0)) then begin
+		delete(texte,i,1);insert(nouveau,texte,i);end;
+	dec(i);end;end;
+{-----------------------------------------------------------------}
 procedure camoufleNomsDeFonction(var texte:shortString);
 var copie:mot;
 	procedure changeF(nomFonction,code:chaine10);
@@ -1461,7 +1478,11 @@ var copie:mot;
 		insert(code,texte,posi);insert(code,copie,posi);
 		posi:=pos(nomFonction,copie);
 	end;end;
-begin copie:=texte;minusculise(copie);
+begin
+{portage UTF-8 : µ, § et ² sont des opérateurs codés sur 1 octet (CP1252) dans l'analyseur ;
+ les textes étant en UTF-8 (2 octets), on les ramène à leur code d'origine, comme dans Delphi}
+remplaceTout(texte,'µ',#$B5);remplaceTout(texte,'§',#$A7);remplaceTout(texte,'²',#$B2);
+copie:=texte;minusculise(copie);
 changeF('arccosh',sp_arcCosh);changeF('arcsinh',sp_arcSinh);
 changeF('arctanh',sp_arcTanh);changeF('arccos',sp_arcCos);
 changeF('arcsin',sp_arcSin);changeF('arctan',sp_arcTan);
@@ -1499,12 +1520,19 @@ remet('pi',sp_pi);remet('vec',sp_vec);remet('sqrt',sp_sqrt);
 remet('et',sp_et);remet('ou',sp_ou);remet('non',sp_non);
 remet('<=',sp_infEgal);remet('>=',sp_supEgal);remet('<>',sp_nonEgal);
 remet('vec',sp_bipoint);remet('rac',sp_rac);
+{portage UTF-8 : retour des opérateurs codés sur 1 octet vers l'UTF-8}
+remplaceOctetIsole(texte,#$B5,'µ');remplaceOctetIsole(texte,#$A7,'§');remplaceOctetIsole(texte,#$B2,'²');
 end;
 {-----------------------------------------------------------------}
 procedure remplacePetit2(var texteExpression:shortString);
 var i:byte;
-begin i:=0;repeat i:=pos('²',texteExpression);
-	if i>0 then begin delete(texteExpression,i,1);insert('^2',texteExpression,i);end;
+{portage UTF-8 : '²' arrive soit en code interne #$B2 (après camoufleNomsDeFonction),
+ soit en UTF-8 sur 2 octets ; les deux sont remplacés par ^2}
+begin i:=0;repeat i:=pos(#$B2,texteExpression);
+	if i>0 then begin
+		if (i>1) and (texteExpression[i-1]=#$C2) then begin dec(i);delete(texteExpression,i,2);end
+		else delete(texteExpression,i,1);
+		insert('^2',texteExpression,i);end;
 	until i=0;end;
 {-----------------------------------------------------------------}
 procedure remplaceSp_i(var texteExpression:shortString);

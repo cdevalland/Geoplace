@@ -30,3 +30,20 @@ espace/gectexpr.pas	332	§	#$A7	else if trouve([#$A7])or trouve(['*','/']) or tr
 espace/gectexpr.pas	334	²	#$B2	else if texte[L] in ['!',#$B2] then begin opertyp:=4;position:=L;
 espace/gectexpr.pas	336	µ	#$B5	else if (c in [#1..#31,#$B5,sp_conj,sp_arg,sp_Re,sp_Im,
 espace/gectexpr.pas	635	§	#$A7	'&',#$A7:ULnecessaireExp:=true;
+plan/gpctexpr.pas	724	µ	#$B5	if (genreV1=ge_condition) and not (sep=#$B5) then begin
+plan/gpctexpr.pas	726	µ	#$B5	if not(genreV1=ge_condition) and(sep=#$B5) then begin
+plan/gpctexpr.pas	745	µ	#$B5	if sep=#$B5 then begin dec(NbBranches);dec(PtInt);
+plan/gpctexpr.pas	758	²	#$B2	if (sep='!')or(sep=#$B2) then delete(texte,length(texte),1) else delete(texte,1,1);
+espace/gectexpr.pas	672	µ	#$B5	if (genreV1=ge_condition) and not (sep=#$B5) then begin
+espace/gectexpr.pas	674	µ	#$B5	if not(genreV1=ge_condition) and(sep=#$B5) then begin
+espace/gectexpr.pas	693	µ	#$B5	if sep=#$B5 then begin dec(NbBranches);dec(PtInt);
+espace/gectexpr.pas	706	²	#$B2	if (sep='!')or(sep=#$B2) then delete(texte,length(texte),1) else delete(texte,1,1);
+plan/Partiesr.pas	135	Æ	#$C6	begin retireCaracteres(cha,[' ','\']);remplace(cha,'vide',#$C6);
+plan/Partiesr.pas	136	¥	#$A5	remplace(cha,'inf',#$A5);remplace(cha,'inter',#$C7);
+plan/Partiesr.pas	136	Ç	#$C7	remplace(cha,'inf',#$A5);remplace(cha,'inter',#$C7);
+plan/Partiesr.pas	362	ì	#$EC	if pos(#$EC,expr)>0 then begin numerr:=20;inc(poserr,pos(#$EC,expr)-1);exit;end;
+plan/Partiesr.pas	362	ì	#$EC	if pos(#$EC,expr)>0 then begin numerr:=20;inc(poserr,pos(#$EC,expr)-1);exit;end;
+plan/Partiesr.pas	402	Ç	#$C7	if pos(#$C7{inter},ch)>0 then begin numerr:=21;inc(poserr,pos(#$C7,ch)-1);exit;end;
+plan/Partiesr.pas	402	Ç	#$C7	if pos(#$C7{inter},ch)>0 then begin numerr:=21;inc(poserr,pos(#$C7,ch)-1);exit;end;
+plan/Partiesr.pas	403	Æ	#$C6	if pos(#$C6{vide},ch)>0 then begin numerr:=22;inc(poserr,pos(#$C6,ch)-1);exit;end;
+plan/Partiesr.pas	403	Æ	#$C6	if pos(#$C6{vide},ch)>0 then begin numerr:=22;inc(poserr,pos(#$C6,ch)-1);exit;end;

@@ -721,9 +721,9 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 			if codeErreur>er_lim then exit;
       if EQDRaControler and(numR1 in  ensResXY) then begin
 				codeerreur:=er_equationDeDroiteIncorrecte;exit;end;
-			if (genreV1=ge_condition) and not (sep='µ') then begin
+			if (genreV1=ge_condition) and not (sep=#$B5) then begin
 				codeErreur:=er_utiliserMuPourUneRelation;exit;end;
-			if not(genreV1=ge_condition) and(sep='µ') then begin
+			if not(genreV1=ge_condition) and(sep=#$B5) then begin
 				codeErreur:=er_argumentDeMuDoitEtreRelation;exit;end;
 				{µ exige une condition et vice versa}
 			if sep=sp_vec then begin
@@ -742,7 +742,7 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 					if sep in ['A'..'Z'] then dec(codOp,NbVarMu);
 						{si fonction, B correspond en fait au premier antécédent}
 					end;
-				if sep='µ' then begin dec(NbBranches);dec(PtInt);
+				if sep=#$B5 then begin dec(NbBranches);dec(PtInt);
 					numRes:=numR1;genreV:=ge_scalaire;exit;end;
         inc(PtInt,taille(genreV)-1);
 				genreR:=genreV;
@@ -755,7 +755,7 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 			genreV:=geVar[sep];end;
     3:{constante}begin ajouteConstante(nbre,numRes);genreV:=ge_scalaire;end;
 		4:{opération unaire}begin
-			if (sep='!')or(sep='²') then delete(texte,length(texte),1) else delete(texte,1,1);
+			if (sep='!')or(sep=#$B2) then delete(texte,length(texte),1) else delete(texte,1,1);
 			empileBranche(texte,numR1,numDr1,genreV1,sep1);
 			inc(NbBranches);inc(PtInt);
 			with branche[NbBranches] do begin

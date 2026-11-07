@@ -132,8 +132,8 @@ var zero:coupure;
 {----------------------------------------------------------------------------}
 procedure prepareEnsemblePourCalcul(var cha:shortString);
 {retire les antislash et les espaces,remplace vide, inter et inf par des symboles}
-begin retireCaracteres(cha,[' ','\']);remplace(cha,'vide','Æ');
-remplace(cha,'inf','¥');remplace(cha,'inter','Ç');
+begin retireCaracteres(cha,[' ','\']);remplace(cha,'vide',#$C6);
+remplace(cha,'inf',#$A5);remplace(cha,'inter',#$C7);
 remplace(cha,'[-¥',']-¥');remplace(cha,'+¥]','+¥[');end;
 {----------------------------------------------------------------------------}
 procedure prepareEnsemblePourDessin(var cha:shortString;var OkSyntaxe:boolean);
@@ -359,7 +359,7 @@ var G,D:partieR;ch:string;
       dessus,dessous,lr,resul:real;
   begin
     expr:=copy(ch,1,lnexpr);
-    if pos('ì',expr)>0 then begin numerr:=20;inc(poserr,pos('ì',expr)-1);exit;end;
+    if pos(#$EC,expr)>0 then begin numerr:=20;inc(poserr,pos(#$EC,expr)-1);exit;end;
     if pos(',',expr)>0 then begin numerr:=12;exit;end;
     if expr='' then begin numerr:=9;exit;end;
     if lnexpr>lmaxexpr then begin numerr:=14;exit;end;
@@ -399,8 +399,8 @@ var G,D:partieR;ch:string;
      {------------codage de l'intervalle (ch donne A) ------------}
     A:=vide;delete(ch,1,1);dec(lch);inc(poserr);
     if pos('U',ch)>0 then begin numerr:=23;inc(poserr,pos('U',ch)-1);exit;end;
-    if pos('Ç'{inter},ch)>0 then begin numerr:=21;inc(poserr,pos('Ç',ch)-1);exit;end;
-    if pos('Æ'{vide},ch)>0 then begin numerr:=22;inc(poserr,pos('Æ',ch)-1);exit;end;
+    if pos(#$C7{inter},ch)>0 then begin numerr:=21;inc(poserr,pos(#$C7,ch)-1);exit;end;
+    if pos(#$C6{vide},ch)>0 then begin numerr:=22;inc(poserr,pos(#$C6,ch)-1);exit;end;
     case typint of
     1: begin       {valeur(s) isolee(s)}
           repeat begin

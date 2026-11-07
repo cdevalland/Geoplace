@@ -81,7 +81,7 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes:integer;
     repeat
       FinColonne:=Pos('‡',E); {marqueur de fin de colonne}
       if FinColonne>0 then  {ce n'est pas la dernière colonne}
-       begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne);end
+       begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne+length('‡')-1);end{portage UTF-8 : '‡' fait 3 octets}
       else E1:=E; {dernière colonne}
       NumeroLigne:=1;i:=1;
         Repeat
@@ -89,7 +89,7 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes:integer;
          if i>0 then {fin d'élément de la colonne}
           begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tête à '†'}
           inc(NumeroLigne);if NumeroLigne>NbMaxLig then begin Erreur:=True;EXIT;end;
-          delete(E1,1,i);end; {on retire la tête y compris '†}
+          delete(E1,1,i+length('†')-1);end; {on retire la tête y compris '† (portage UTF-8 : 3 octets)}
         until i=0;{plus de '†' dans E1}
         MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier élément: ce qui reste}
         if FinColonne>0 then inc(NumeroColonne);
@@ -147,7 +147,7 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes:integer;
     repeat
       FinColonne:=Pos('‡',E); {marqueur de fin de colonne}
       if FinColonne>0 then  {ce n'est pas la dernière colonne}
-       begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne);end
+       begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne+length('‡')-1);end{portage UTF-8 : '‡' fait 3 octets}
       else E1:=E; {dernière colonne}
       NumeroLigne:=1;i:=1;
         Repeat
@@ -155,7 +155,7 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes:integer;
          if i>0 then {fin d'élément de la colonne}
           begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tête à '†'}
           inc(NumeroLigne);if NumeroLigne>NbMaxLig then begin Erreur:=True;EXIT;end;
-          delete(E1,1,i);end; {on retire la tête y compris '†}
+          delete(E1,1,i+length('†')-1);end; {on retire la tête y compris '† (portage UTF-8 : 3 octets)}
         until i=0;{plus de '†' dans E1}
         MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier élément: ce qui reste}
         if FinColonne>0 then inc(NumeroColonne);
@@ -224,7 +224,7 @@ end;
     repeat
       FinColonne:=Pos('‡',E); {marqueur de fin de colonne}
       if FinColonne>0 then  {ce n'est pas la dernière colonne}
-       begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne);end
+       begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne+length('‡')-1);end{portage UTF-8 : '‡' fait 3 octets}
       else E1:=E; {dernière colonne}
       NumeroLigne:=1;i:=1;
         Repeat
@@ -232,7 +232,7 @@ end;
          if i>0 then {fin d'élément de la colonne}
           begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tête à '†'}
           inc(NumeroLigne);if NumeroLigne>NbMaxLig then begin Erreur:=True;EXIT;end;
-          delete(E1,1,i);end; {on retire la tête y compris '†}
+          delete(E1,1,i+length('†')-1);end; {on retire la tête y compris '† (portage UTF-8 : 3 octets)}
         until i=0;{plus de '†' dans E1}
         MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier élément: ce qui reste}
         if FinColonne>0 then inc(NumeroColonne);
