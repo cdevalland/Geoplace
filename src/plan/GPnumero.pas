@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 03-04-2004}
 Unit GpNumero;
@@ -69,7 +69,7 @@ cm_PointMobileSurArc:begin phrRap:=phrRapPointMobileSurArc;
 	NbCR:=4;NbAN:=1;NbEX:=1;genre:=ge_point;end;
 cm_PointaAbscisseEntiere:begin phrRap:=phrRapPointaAbscisseEntiere;
 	NbCR:=4;NbAN:=2;NbEX:=1;genre:=ge_point;end;
-{points repérés}
+{points repÃ©rÃ©s}
 cm_PointRepereDansPlan:begin phrRap:=phrRapPointReperePlan;
 	NbCR:=4;NbAN:=1;NbEX:=2;genre:=ge_point;end;
 cm_PointRepereSurDroite:begin phrRap:=phrRapPointRepereDroite;
@@ -104,7 +104,7 @@ cm_CentreCerclePredefini:begin phrRap:=phrRapCentreCercle;
 	NbCR:=2;NbAN:=1;NbEX:=0;genre:=ge_point;end;
 cm_Barycentre:begin phrRap:=phrRapBarycentre;
 	NbCR:=0;NbAN:=0;NbEX:=0;genre:=ge_point;end;
-{points transformés}
+{points transformÃ©s}
 cm_ParTranslation:begin phrRap:=phrRapPointImageParTranslation;
 	NbCR:=4;NbAN:=1;NbEX:=1;genre:=ge_point;end;
 cm_ParSymetrieAxiale:begin phrRap:=phrRapPointImageParSymetrieAxiale;
@@ -197,7 +197,7 @@ cm_GrapheSuite:begin phrRap:=phrRapGrapheSuite;
 	NbCR:=4;NbAN:=2;NbEX:=2;genre:=ge_courbe;end;
 {rectangles, polygones}
 cm_PolygoneParSommets:begin phrRap:=phrRapPolygoneDefiniParSommets;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_polygone;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_polygone;end;
 cm_PolygoneRegulier:begin phrRap:=phrRapPolygoneRegulier;
 	NbCR:=1;NbAN:=2;NbEX:=1;genre:=ge_polygone;end;
 cm_RectDiagonale:begin phrRap:=phrRapRectangleDonneParDiagonale;
@@ -268,7 +268,7 @@ cm_CalculAlgebrique:begin phrRap:=phrRapCalculAlgebrique;
 	NbCR:=1;NbAN:=0;NbEX:=1;genre:=ge_scalaire;end;
 cm_indicePremierNul:begin phrRap:=phrRapIndicePremierNul;
 	NbCR:=1;NbAN:=1;NbEX:=0;genre:=ge_scalaire;end;
-{cadres, repères, vecteurs, unités, fonctions, demi-plans, suites}
+{cadres, repÃ¨res, vecteurs, unitÃ©s, fonctions, demi-plans, suites}
 cm_Cadre:begin phrRap:=phrRapCadre;
 	NbCR:=4;NbAN:=2;NbEX:=0;genre:=ge_cadre;end;
 cm_Repere:begin phrRap:=phrRapRepere;
@@ -322,36 +322,36 @@ cm_AffichageTexte:begin  phrRap:=phrRapAffichageTexte;
 	NbCR:=2;NbAN:=0;NbEX:=0;genre:=ge_affichage;end;
 {commandes}
 cm_ComDessin:begin phrRap:=phrRapComDessin;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComDessinParEtapes:begin phrRap:=phrRapComDessinParEtapes;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComAffectation:begin phrRap:=phrRapComAffectation;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComAleatoire:begin phrRap:=phrRapComAleatoire;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComPosition:begin phrRap:=phrRapComPosition;
-	NbCR:=0{calculé plus tard};NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0{calculÃ© plus tard};NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComTrace:begin phrRap:=phrRapComTrace;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComTraceAlaDemande:begin phrRap:=phrRapComTraceAlaDemande;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComCreationIterative:begin phrRap:=phrRapComCreationIterative;
-	NbCR:=0;NbAN:=0{calculé plus tard};NbEX:=0;genre:=ge_commande;end;
+	NbCR:=0;NbAN:=0{calculÃ© plus tard};NbEX:=0;genre:=ge_commande;end;
 cm_ComZoomSurPoint:begin phrRap:=phrRapComZoomSurPoint;
 	NbCR:=1;NbAN:=1;NbEX:=1;genre:=ge_commande;end;
 cm_ComSelection:begin phrRap:=phrRapComselection;
 	NbCR:=0;NbAN:=1;NbEX:=0;genre:=ge_commande;end;
 cm_ComRepetition:begin phrRap:=phrRapComRepetition;
-	NbCR:=3;NbAN:=0{calculé plus tard};NbEX:=2;genre:=ge_commande;end;
+	NbCR:=3;NbAN:=0{calculÃ© plus tard};NbEX:=2;genre:=ge_commande;end;
 cm_ComNettoyageTraces:begin phrRap:=phrRapComNettoyageTraces;
 	NbCR:=0;NbAN:=0;NbEX:=0;genre:=ge_commande;end;
 cm_comTableauDeValeurs:begin phrRap:=phrRapComTableauDeValeurs;
-	NbCR:=3;NbAN:=0;NbEX:=3;{augmentés plus tard du nombre de colonnes}genre:=ge_commande;end;
+	NbCR:=3;NbAN:=0;NbEX:=3;{augmentÃ©s plus tard du nombre de colonnes}genre:=ge_commande;end;
 {objetsDonnesDansMacro}
 cm_pointDonne:begin phrRap:=phrRapPointDonne;
 	NbCR:=2;NbAN:=0;NbEX:=0;genre:=ge_point;end;
 cm_droiteDonnee:begin phrRap:=phrRapDroiteDonnee;
-	NbCR:=6;NbAN:=0;NbEX:=0;genre:=ge_droite;end;{CR5,CR6 pour si repérée}
+	NbCR:=6;NbAN:=0;NbEX:=0;genre:=ge_droite;end;{CR5,CR6 pour si repÃ©rÃ©e}
 cm_demiDroiteDonnee:begin phrRap:=phrRapDemiDroiteDonnee;
 	NbCR:=4;NbAN:=0;NbEX:=0;genre:=ge_demiDroite;end;
 cm_cercleDonne:begin phrRap:=phrRapCercleDonne;
@@ -437,7 +437,7 @@ phrRapPointMobileSurDroite:codeObjetDePhrRap:=cm_PointMobileSurDroite;
 phrRapPointMobileSurCercle:codeObjetDePhrRap:=cm_PointMobileSurCercle;
 phrRapPointMobileSurArc:codeObjetDePhrRap:=cm_PointMobileSurArc;
 phrRapPointaAbscisseEntiere,phrRapBisPointaAbscisseEntiere:codeObjetDePhrRap:=cm_PointaAbscisseEntiere;
-{points repérés, intersections}
+{points repÃ©rÃ©s, intersections}
 phrRapPointReperePlan,phrRapPointReperePlanUL:codeObjetDePhrRap:=cm_PointRepereDansPlan;
 phrRapPointRepereDroite,phrRapPointRepereDroiteUL:codeObjetDePhrRap:=cm_PointRepereSurDroite;
 phrRapPointSurDemiDroite:codeObjetDePhrRap:=cm_PointRepereSurDemiDroite;
@@ -456,7 +456,7 @@ phrRapCentreDuCercleCirconscrit:codeObjetDePhrRap:=cm_CentreCercleCirconscrit;
 phrRapOrthocentre:codeObjetDePhrRap:=cm_Orthocentre;
 phrRapCentreCercle:codeObjetDePhrRap:=cm_CentreCerclePredefini;
 phrRapBarycentre,phrRapBarycentreUL:codeObjetDePhrRap:=cm_Barycentre;
-{points transformés}
+{points transformÃ©s}
 phrRapPointImageParTranslation,phrRapPointImageParTranslationUL:
 	codeObjetDePhrRap:=cm_ParTranslation;
 phrRapPointImageParSymetrieAxiale:codeObjetDePhrRap:=cm_ParSymetrieAxiale;
@@ -557,7 +557,7 @@ phrRapCalOrdonneePointOuVecteur,phrRapCalOrdonneePointOuVecteurUL:
 	codeObjetDePhrRap:=cm_CalOrdonneePointDansPlan;
 phrRapCalculAlgebrique,phrRapCalculAlgebriqueUL:codeObjetDePhrRap:=cm_CalculAlgebrique;
 phrRapIndicePremierNul:codeObjetDePhrRap:=cm_indicePremierNul;
-{cadres, repères, vecteurs, unités, fonctions}
+{cadres, repÃ¨res, vecteurs, unitÃ©s, fonctions}
 phrRapCadre:codeObjetDePhrRap:=cm_Cadre;
 phrRapRepere,phrRapRepereUL:codeObjetDePhrRap:=cm_Repere;
 phrRapSuiteNonRecurrente,phrRapSuiteNonRecurrenteUL:codeObjetDePhrRap:=cm_suiteNonRecurrente;
@@ -593,7 +593,7 @@ phrRapComSelection:codeObjetDePhrRap:=cm_ComSelection;
 phrRapComRepetition,phrRapComRepetitionUL:codeObjetDePhrRap:=cm_ComRepetition;
 phrRapComNettoyageTraces:codeObjetDePhrRap:=cm_ComNettoyageTraces;
 phrRapComTableauDeValeurs:codeObjetDePhrRap:=cm_comTableauDeValeurs;
-{objets donnés dans les macros}
+{objets donnÃ©s dans les macros}
 phrRapPointDonne:codeObjetDePhrRap:=cm_pointDonne;
 phrRapDroiteDonnee:codeObjetDePhrRap:=cm_DroiteDonnee;
 phrRapDemiDroiteDonnee:codeObjetDePhrRap:=cm_DemiDroiteDonnee;

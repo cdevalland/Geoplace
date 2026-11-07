@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 12-12-2001}
 unit Partiesr;
@@ -62,22 +62,22 @@ type coupure=record
          vzone1:boolean;
          Cp:array[1..15] of coupure;
          end;
-var style,     {vrai au depart,  ]-inf,2[U]2,+inf[ s'‚crit alors R -{2}
+var style,     {vrai au depart,  ]-inf,2[U]2,+inf[ s'Ã©crit alors R -{2}
     ReductionObligatoire,{vrai au depart} EnsembleReductible,
     BornesOrdonneesObligatoire,{vrai au depart} BornesOrdonnees:boolean; {vrais au depart}
     ListeDesVariablesAutorisees,  {[] au depart}
     ListeDesVariablesLues:charSet;
     degaucheadroite,dedroiteagauche:set of 0..15;
-{0 U,U  1 ï,U  2 -,U  3 D,U  4 U,ï  5 ï,ï  6 -,ï  7 D,ï  8 U,-  9 ï,-  10 -,- }
-{11 D,-  12 U,D  13 ï,D  14 -,D  15 D,D        a l'initialisation             }
-{ degaucheadroite=[0,5,15,1,9,13]  UU,ïï,DD, ïU,ï-,ïD                         }
-{ dedroiteagauche=[4,6,7]  Uï,-ï,Dï  les autres cas sont ambigus (parentheser)}
-     finesse:real;{0.00001 à l'initialisation}
+{0 U,U  1 Ã¯,U  2 -,U  3 D,U  4 U,Ã¯  5 Ã¯,Ã¯  6 -,Ã¯  7 D,Ã¯  8 U,-  9 Ã¯,-  10 -,- }
+{11 D,-  12 U,D  13 Ã¯,D  14 -,D  15 D,D        a l'initialisation             }
+{ degaucheadroite=[0,5,15,1,9,13]  UU,Ã¯Ã¯,DD, Ã¯U,Ã¯-,Ã¯D                         }
+{ dedroiteagauche=[4,6,7]  UÃ¯,-Ã¯,DÃ¯  les autres cas sont ambigus (parentheser)}
+     finesse:real;{0.00001 Ã  l'initialisation}
                  vide:partieR;
      {pour traduire}
 function corrigeSiTrouveEnsemble(cha:string;var OkSyntaxe:boolean):string;
 procedure codpartR(cha:string;var A:partieR); {code (en reduisant)}
-function ensembleReduitDe(cha:shortString):shortString;{analyse et réduit}
+function ensembleReduitDe(cha:shortString):shortString;{analyse et rÃ©duit}
      {pour calculer}
  procedure complemC(A:partieR;var B:partieR);
  procedure interC(A,B:partieR;var C:partieR);
@@ -90,7 +90,7 @@ function ensembleReduitDe(cha:shortString):shortString;{analyse et réduit}
 function NombreDeBornes(cha:string):integer; {si codee: A.NbCp}
 function borneNumero(i:integer;cha:string):string;
  {si codee: A.Cp[i].valnum donne la valeur numerique}
- {A.Cp[i].formule donne la chaine. Rajouter des slash si à dessiner (expform)}
+ {A.Cp[i].formule donne la chaine. Rajouter des slash si Ã  dessiner (expform)}
  function inclusC(A,B:partieR):boolean;
 function egale(cha,chb:string):boolean;
  function egaleC(A,B:partieR):boolean;
@@ -129,20 +129,20 @@ var zero:coupure;
 {----------------------------------------------------------------------------}
 procedure prepareEnsemblePourCalcul(var cha:shortString);
 {retire les antislash et les espaces,remplace vide, inter et inf par des symboles}
-begin retireCaracteres(cha,[' ','\']);remplace(cha,'vide','Æ');
-remplace(cha,'inf','¥');remplace(cha,'inter','Ç');
-remplace(cha,'[-¥',']-¥');remplace(cha,'+¥]','+¥[');end;
+begin retireCaracteres(cha,[' ','\']);remplace(cha,'vide','Ã†');
+remplace(cha,'inf','Â¥');remplace(cha,'inter','Ã‡');
+remplace(cha,'[-Â¥',']-Â¥');remplace(cha,'+Â¥]','+Â¥[');end;
 {----------------------------------------------------------------------------}
 procedure prepareEnsemblePourDessin(var cha:shortString;var OkSyntaxe:boolean);
 {retire les antislash et les espaces, en met autour de chaque expression,
-remplace vide, inf , U, inter par des codes acceptés par desexp}
+remplace vide, inf , U, inter par des codes acceptÃ©s par desexp}
 var i:integer;po:byte;chb:shortString;dehors:boolean;c:char;A:partieR;
 begin
 chb:=cha;prepareEnsemblePourCalcul(chb);numErr:=0;codPartR(chB,A);
 if numErr<>0 then OkSyntaxe:=false;
-if not OkSyntaxe then begin {on remet comme ç'était}cha:='\'+cha+'\';exit;end;
-retireCaracteres(cha,[' ','\']);remplace(cha,'inf','~¥ ');
-remplace(cha,'inter',' ~Ç ');remplace(cha,'vide','~Æ');
+if not OkSyntaxe then begin {on remet comme Ã§'Ã©tait}cha:='\'+cha+'\';exit;end;
+retireCaracteres(cha,[' ','\']);remplace(cha,'inf','~Â¥ ');
+remplace(cha,'inter',' ~Ã‡ ');remplace(cha,'vide','~Ã†');
 chb:='';dehors:=true;
 for i:=1 to length(cha) do begin c:=cha[i];
   case c of
@@ -150,14 +150,14 @@ for i:=1 to length(cha) do begin c:=cha[i];
       dehors:=not dehors;end;
     ',':chb:=chb+'\,\';
     ';':chb:=chb+'\;\';
-    'U':if dehors then chb:=chb+' ~È ' else chb:=chb+c;
+    'U':if dehors then chb:=chb+' ~Ãˆ ' else chb:=chb+c;
     '-':if dehors then chb:=chb+' -' else chb:=chb+c;
     else chb:=chb+c;end;
   end;
-while pos('\+~¥ \',chb)<>0 do begin
-  po:=pos('\+~¥ \',chb);delete(chb,po+5,1);delete(chb,po,1);end;
-while pos('\-~¥ \',chb)<>0 do begin
-  po:=pos('\-~¥ \',chb);delete(chb,po+5,1);delete(chb,po,1);end;
+while pos('\+~Â¥ \',chb)<>0 do begin
+  po:=pos('\+~Â¥ \',chb);delete(chb,po+5,1);delete(chb,po,1);end;
+while pos('\-~Â¥ \',chb)<>0 do begin
+  po:=pos('\-~Â¥ \',chb);delete(chb,po+5,1);delete(chb,po,1);end;
 cha:=chb;end;
 {---------------------------------------------------------------------------}
 procedure corrigeSiEnsemble(var bout:shortString;var OkSyntaxe:boolean);
@@ -169,19 +169,19 @@ var chb,bout:shortString;po1,po2:byte;
 begin result:=cha;
 if (cha='')or((pos('[',cha)=0)and(pos(']',cha)=0)and(pos('{',cha)=0)and(pos('}',cha)=0)and
   (pos('vide',cha)=0)or(pos('\',cha)=0)) then exit;
-{balayer la chaine en recherchant les bouts susceptibles d'être des ensembles}
-{corriger ces bouts et les réinsérer après correction}
+{balayer la chaine en recherchant les bouts susceptibles d'Ãªtre des ensembles}
+{corriger ces bouts et les rÃ©insÃ©rer aprÃ¨s correction}
 chb:='';
 while cha<>'' do begin
   po1:=pos('\',cha);
-  if po1=0 then begin {on récupère ce qui est après le dernier antislash}
+  if po1=0 then begin {on rÃ©cupÃ¨re ce qui est aprÃ¨s le dernier antislash}
   	chb:=chb+cha;result:=chb;exit;end;
-  if po1>1 then begin {on récupère la partie avant l'antislash}
+  if po1>1 then begin {on rÃ©cupÃ¨re la partie avant l'antislash}
   	chb:=chb+copy(cha,1,po1-1);delete(cha,1,po1-1);end;
   delete(cha,1,1);{on retire l'antislash initial}
   po2:=pos('\',cha);
   if po2=0 then exit;{il y a un nombre impair d'antislash donc une erreur}
-  if po2>1 then begin {on corrige l'expression si c'est un ensemble, et on récupère}
+  if po2>1 then begin {on corrige l'expression si c'est un ensemble, et on rÃ©cupÃ¨re}
   	bout:=copy(cha,1,po2-1);corrigeSiEnsemble(bout,OkSyntaxe);chb:=chb+bout;
     delete(cha,1,po2-1);end;
   delete(cha,1,1);{on retire l'antislash final}
@@ -344,7 +344,7 @@ var G,D:partieR;ch:string;
 
   var   vcoupinf,vcoupsup:boolean; {inclusion des bornes de l'intervalle}
         typint,lnexpr,lch,i:integer; {typint=1 pour des valeurs isolees,
-                               2 en general,  3 pour ]-ì,..   4 pour ..,+ì[}
+                               2 en general,  3 pour ]-Ã¬,..   4 pour ..,+Ã¬[}
         d,expr:mot;  {expr expression evaluee par calcul, lnexpr sa longueur}
         coupe:coupure;  { remplie par calcul     lch longueur de ch}
         C,E:partieR;
@@ -356,7 +356,7 @@ var G,D:partieR;ch:string;
       dessus,dessous,lr,resul:real;
   begin
     expr:=copy(ch,1,lnexpr);
-    if pos('ì',expr)>0 then begin numerr:=20;inc(poserr,pos('ì',expr)-1);exit;end;
+    if pos('Ã¬',expr)>0 then begin numerr:=20;inc(poserr,pos('Ã¬',expr)-1);exit;end;
     if pos(',',expr)>0 then begin numerr:=12;exit;end;
     if expr='' then begin numerr:=9;exit;end;
     if lnexpr>lmaxexpr then begin numerr:=14;exit;end;
@@ -384,20 +384,20 @@ var G,D:partieR;ch:string;
     if d='{' then typint:=1;
     if d='[' then begin typint:=2;vcoupinf:=true;end;
     if d=']' then begin typint:=2;vcoupinf:=false;end;
-    if copy(ch,1,4)={-inf}']-¥,' then typint:=3;
+    if copy(ch,1,4)={-inf}']-Â¥,' then typint:=3;
     d:=copy(ch,lch,1);
     case typint of
     2: if d=']' then vcoupsup:=true else begin
       vcoupsup:=false;
-      if pos(',+¥['{+inf},ch)>0 then typint:=4;
+      if pos(',+Â¥['{+inf},ch)>0 then typint:=4;
       end;
     3: if d=']' then vcoupsup:=true else vcoupsup:=false;
     end;
      {------------codage de l'intervalle (ch donne A) ------------}
     A:=vide;delete(ch,1,1);dec(lch);inc(poserr);
     if pos('U',ch)>0 then begin numerr:=23;inc(poserr,pos('U',ch)-1);exit;end;
-    if pos('Ç'{inter},ch)>0 then begin numerr:=21;inc(poserr,pos('Ç',ch)-1);exit;end;
-    if pos('Æ'{vide},ch)>0 then begin numerr:=22;inc(poserr,pos('Æ',ch)-1);exit;end;
+    if pos('Ã‡'{inter},ch)>0 then begin numerr:=21;inc(poserr,pos('Ã‡',ch)-1);exit;end;
+    if pos('Ã†'{vide},ch)>0 then begin numerr:=22;inc(poserr,pos('Ã†',ch)-1);exit;end;
     case typint of
     1: begin       {valeur(s) isolee(s)}
           repeat begin
@@ -425,7 +425,7 @@ var G,D:partieR;ch:string;
           lnexpr:=lch-1;
           calcul;
           if numerr>0 then exit;
-          {prévoir ici le cas de deux bornes confondues}
+          {prÃ©voir ici le cas de deux bornes confondues}
           if abs(coupe.valnum-A.Cp[1].valnum)<1E-10 then begin
             if not A.Cp[1].vcoupure{crochet initial ouvert}
             	or (d<>']') then begin numErr:=13;exit;end;
@@ -481,13 +481,13 @@ var G,D:partieR;ch:string;
                  if (p1=0)and(p2=0) then begin numerr:=18;poserr:=poserr+lch;exit;end;
                  if p1=0 then posop:=p2+2 else if p2=0 then posop:=p1+2 else
                  if p1<p2 then posop:=p1+2 else posop:=p2+2;end;
-      'Æ','R':posop:=2;
+      'Ã†','R':posop:=2;
     else begin numerr:=1;exit;end;
     end;
     if posop>lch then begin typop:=4;exit;end;   {bloc unique}
     case cha[posop] of       {recherche de l'operation}
       'U':typop:=0;
-      {symbInter}'Ç':typop:=1;
+      {symbInter}'Ã‡':typop:=1;
       '-':typop:=2;
       {diffSym}#127:typop:=3;
     else begin numerr:=2;inc(poserr,posop-1);exit;end;
@@ -524,10 +524,10 @@ begin                {partie principale de codpartR}
             inc(poserr);exit;end;
   {#200:begin inc(poserr);codpartR(copy(cha,2,length(cha)-1),A);
             complemcode(A);exit;end;}
-  'Æ'{symbVide}:begin;inc(poserr);exit;end;
+  'Ã†'{symbVide}:begin;inc(poserr);exit;end;
   'R':begin A.vzone1:=true;inc(poserr);exit;end;
   '[',']':begin
-          if cha=']-¥,+¥[' then begin A.vzone1:=true;inc(poserr,7);exit;end;
+          if cha=']-Â¥,+Â¥[' then begin A.vzone1:=true;inc(poserr,7);exit;end;
           ch:=cha;codintervalle;if numerr>0 then exit;end;
   '{':begin ch:=cha;codintervalle;if numerr>0 then exit;end;
   end;
@@ -775,7 +775,7 @@ begin with A do begin numerr:=0;prepareEnsemblePourCalcul(chaineEnsemble);
 codPartR(chaineEnsemble,A);
 if numerr>0 then begin result:='???';exit;end;
 if NbCp=0 {R ou vide}then begin if vzone1 then ch:='1>0' else ch:='1<0';end
-else if NbCp=1 {intervalle semi-infini ou valeur isolée ou tout sauf valeur isolée}
+else if NbCp=1 {intervalle semi-infini ou valeur isolÃ©e ou tout sauf valeur isolÃ©e}
 	then with Cp[1] do begin
   if Vzone1 then begin
   	if Vcoupure then ch:=nomVar+'<='+formule
@@ -791,7 +791,7 @@ else if (NbCp=2)and(not Vzone1)and(Cp[1].VzonSuiv)and(not Cp[2].VzonSuiv) then b
   ch:=ch+nomVar+'<';if Cp[2].Vcoupure then ch:=ch+'=';
   ch:=ch+Cp[2].formule;
   end
-else begin ch:='';{réunions de conditions}
+else begin ch:='';{rÃ©unions de conditions}
       if vzone1 then begin ch:='('+nomVar;nca:=0;typrec:=2;end
       else begin
         nca:=1;

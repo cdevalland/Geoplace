@@ -1,44 +1,44 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {$F+} {PS le 06-04-2004}
 Unit Arbana;
-{à faire: EXPRESSIONS AVEC DES SYMBOLES DE FONCTION SANS LISTE DE VAR}
+{Ã  faire: EXPRESSIONS AVEC DES SYMBOLES DE FONCTION SANS LISTE DE VAR}
 {3 avril 99:plus de variables globales}
 {SH 3 juin 99: version compatible Delphi..
 14 juin 99;16 sept 99}
-{SH 9 janv 00: codage RC par ¶
+{SH 9 janv 00: codage RC par Â¶
 25 janv 00 (mon anniversaire) Syntax en Stdcall
-28 mars 00 ~»
+28 mars 00 ~Â»
 26 sept 00 PS le 15-11-00 pour espace ligne 2045
 PS le 8-05-2002 ajout d'une copie de Pchar dans encombrementTexteG}
 
@@ -47,14 +47,14 @@ Uses Windows,BaseType,Baseproc,DesText,SysUtils;
 
 const
 Code_SupEgal=#242;Code_InfEgal=#243;Code_et=#244;Code_ou=#245;Code_non=#246;Code_NonEgal=#247;
-Code_Vecteur=#248;Code_DebutChaine=#249;Code_FinChaine=#250;{code pour « et » encadrant chaîne traitée comme un scalaire}
-Code_ProduitVectoriel=#251;{§ est codé #251 car ord(§)=167, dans la zone pour coder des fonctions}
+Code_Vecteur=#248;Code_DebutChaine=#249;Code_FinChaine=#250;{code pour Â« et Â» encadrant chaÃ®ne traitÃ©e comme un scalaire}
+Code_ProduitVectoriel=#251;{Â§ est codÃ© #251 car ord(Â§)=167, dans la zone pour coder des fonctions}
 ChaineEt='et';ChaineOu='ou';ChaineNon='non';
 CodePourRien=#254;{pour coder les arguments vides}
 
 NbMaxSymboles=14;
 TableSymboles:Array[1..NbMaxSymboles]of string=('>=','<=','<>',ChaineEt,ChaineOu,ChaineNon
-      ,'infini','inf','pi','vecteur','vec','rac','²','§');
+      ,'infini','inf','pi','vecteur','vec','rac','Â²','Â§');
 TableCodesSymboles:Array[1..NbMaxSymboles]of string=(Code_SupEgal,Code_InfEgal,Code_NonEgal
     ,Code_et,Code_ou,Code_non,symb+#165,symb+#165,symb+'p',Code_Vecteur,Code_Vecteur,'sqrt','^2',Code_ProduitVectoriel);
 
@@ -72,14 +72,14 @@ CodeExp=#15;CodeIntegr=#16; CodeInt=#17; CodeLn=#18;
  CodeRacn=#19;CodeDist=#20;CodeSigma=#21;CodeProd=#22;CodeLim=#23;CodeBar=#24;
  CodeFleche=#25;CodeHat=#26;CodeArcor=#27;CodeArc=#28;
  codeArg=29;codeRe=30;codeIm=31;codeConj=32;}
-{codage des noms de fonctions par le caractère de code ASCI leur indice dans le tableau +128}
+{codage des noms de fonctions par le caractÃ¨re de code ASCI leur indice dans le tableau +128}
 TableNomsFonctStandard:Array[0..NbMaxFonctStandard-1] of String=
   ('arccosh','arcsinh','arctanh','arccos','arcsin','arctan','min','max','abs',
   'cosh','sinh','tanh','cos','sin','tan','exp','integrale',
-  'int','ln','anp','cnp','sqrt','µ','norm','angle','root','dist','sigma','prod','lim',
+  'int','ln','anp','cnp','sqrt','Âµ','norm','angle','root','dist','sigma','prod','lim',
   'bar','fleche','hat','arcor','arc','arg','re','im','conj');
  { ('arccos','arcsin','arctan','min','max','abs','cos','sin','tan','exp','integrale',
-  'int','ln','anp','cnp','sqrt','µ','norm','angle','root','dist','sigma','prod','lim',
+  'int','ln','anp','cnp','sqrt','Âµ','norm','angle','root','dist','sigma','prod','lim',
   'bar','fleche','hat','arcor','arc','arg','re','im','conj');}
 PetitEspace=0.1;
 var
@@ -87,10 +87,10 @@ var
  (*
  fonc:function(x:real):real;
  AvecLesEtoiles,Deparenthesage:boolean;
- {true: expressions dessinées avec étoiles écrites}
+ {true: expressions dessinÃ©es avec Ã©toiles Ã©crites}
  LaLigne:real;
  Errno:-4..200;
- {n° erreur de syntaxe}
+ {nÂ° erreur de syntaxe}
  *)
 function LengthSansTildaNiDollar(m:string):integer;
 Procedure RetireLineFeedEtc(var E:string);
@@ -100,7 +100,7 @@ Procedure CheckSyntax(m:string;var Oksyntax,NonAmbigu:boolean);export;
 Procedure ArbredeCalculExt(F:PArbreExt);export;{Construit l'Arbre de F}
 procedure LibereExt(F:PArbreExt);export;
 function NomVarExt(F:PArbreExt;CodeVariable:Char):String;
-function Etoilise(expr:string):string; {ajoute * pour marquer le produit; chaine déja codée}
+function Etoilise(expr:string):string; {ajoute * pour marquer le produit; chaine dÃ©ja codÃ©e}
 procedure PreparePourDessin(F:PArbreExt;ht,vt:real);
 procedure EncombrementG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);export;
 procedure Encombrement(m:string;var audessus,audessous,longueur:real;var OKsyntax:boolean);export;
@@ -115,22 +115,22 @@ implementation
 uses partiesR;{PS}
 
 Procedure RetireLineFeedEtc(var E:string);
-{retire les #10 et remplace ¶ par #13}
+{retire les #10 et remplace Â¶ par #13}
 var i:integer;
 begin
  while pos(#10,E)>0 do delete(E,pos(#10,E),1);
- For i:=1 to length(E) do if E[i]='¶' then E[i]:=#13;
+ For i:=1 to length(E) do if E[i]='Â¶' then E[i]:=#13;
 end;
 
 Procedure RetireLineFeedEtcTexte(var P:pchar);
-{retire les #10 et remplace ¶ par #13 pour un Pchar}
+{retire les #10 et remplace Â¶ par #13 pour un Pchar}
 var i:integer;Q:Pchar;
 begin
  Repeat
   Q:=StrPos(P,#10);
   if Q<>NIL then for i:=0 to StrLen(Q)-1 do  (Q+i)^:=(Q+i+1)^;
  until StrPos(P,#10)=NIL;
- For i:=0 to StrLen(P)-1 do if (P+i)^='¶' then (P+i)^:=#13;
+ For i:=0 to StrLen(P)-1 do if (P+i)^='Â¶' then (P+i)^:=#13;
 end;
 
 function LengthSansTildaNiDollar(m:string):integer;
@@ -148,16 +148,16 @@ begin for i:=1 to length(texte) do if (texte[i]>='A')and(texte[i]<='Z') then
 inc(texte[i],32);end;
 
 procedure CamoufleSymbolesEtRetireBlancs(var texte:string);
-{remplace les noms de fonctions par leur code: car de #0 à #31}
+{remplace les noms de fonctions par leur code: car de #0 Ã  #31}
 var i,j,niveau:integer;morceau:string;
  begin
-  i:=1;niveau:=0;{niveau dans les chaînes}
+  i:=1;niveau:=0;{niveau dans les chaÃ®nes}
   repeat
    case texte[i]of
     ' ':if niveau=0 then begin delete(texte,i,1);dec(i);end; {retire blanc sauf dans les chaines}
     SymboleDebutChaine:begin texte[i]:=Code_DebutChaine;inc(niveau);end;
     SymboleFinChaine:begin if (i>0) and (texte[i-1]<>symb) then texte[i]:=Code_FinChaine;dec(niveau);end;
-    {la groupement ~» signifie le car 187 en symbol}
+    {la groupement ~Â» signifie le car 187 en symbol}
     else
      if niveau=0 then  {ne pas toucher aux chaines}
       begin
@@ -176,7 +176,7 @@ var i,j,niveau:integer;morceau:string;
    until i>length(texte);
  end;
 
-function Etoilise(expr:string):string; {ajoute * pour marquer le produit; chaine déja codée}
+function Etoilise(expr:string):string; {ajoute * pour marquer le produit; chaine dÃ©ja codÃ©e}
 var i:byte;ci,cj:char;
 begin i:=1;
 while i<length(expr) do
@@ -187,9 +187,9 @@ while i<length(expr) do
 	  ci:=expr[i];
 		cj:=expr[i+1];
 	  if ((ci in ['0'..'9',')'])and(cj in [#0..#31,#128..#180,'(',Code_Vecteur]))
-    {chiffre suivi de variable (#0..#31), fonction (#128..#180), parenthèse ou vecteur}
+    {chiffre suivi de variable (#0..#31), fonction (#128..#180), parenthÃ¨se ou vecteur}
     or ((ci in [#0..#31,')','!'])and(cj in ['0'..'9',#0..#31,#128..#180,'(',Code_Vecteur]))
-    {variable (#0..#31) suivie de chiffre, variable (#0..#31), fonction (#128..#180) parenthèse ou vect}
+    {variable (#0..#31) suivie de chiffre, variable (#0..#31), fonction (#128..#180) parenthÃ¨se ou vect}
 		  then begin inc(i);Insert('*',expr,i);end;
    end;
 	inc(i);
@@ -211,9 +211,9 @@ Procedure RangeNomVarExt(NomVar:String;F:PArbreExt);
 		for i:=0 to NbMaxVar do if F^.TableNomsVar[i]=NomVar then EXIT;
 		i:=0;
 		While length(F^.TableNomsVar[i])>length(NomVar) do inc(i);
-		{chercher le numero du 1° nom plus court dans la table}
+		{chercher le numero du 1Â° nom plus court dans la table}
 		for j:=NbMaxVar-1 downto i do F^.TableNomsVar[j+1]:=F^.TableNomsVar[j];
-		{décaler de 1 tous les noms à partir de i}
+		{dÃ©caler de 1 tous les noms Ã  partir de i}
 		F^.TableNomsVar[i]:=NomVar;
 		{mettre NomVar en i}
  end;
@@ -225,7 +225,7 @@ var i,j,niveau:integer;
 	for i:=0 to NbMaxVar do F^.TableNomsVar[i]:='';
 	F^.TableNomsVar[0]:=symb+'p';
   i:=1;niveau:=0;j:=0;
-  repeat {range les chaines entre «» comme var numériques}
+  repeat {range les chaines entre Â«Â» comme var numÃ©riques}
    case texte[i] of
     Code_DebutChaine:begin if niveau=0 then j:=i;inc(niveau);end;
     Code_FinChaine:begin dec(niveau);
@@ -236,7 +236,7 @@ var i,j,niveau:integer;
 end;
 
  Procedure RangeNomFonctExt(NomFonct:String;F:PArbreExt);
-{Complète la table des noms de fonctions en les rangeant par longueur croissante
+{ComplÃ¨te la table des noms de fonctions en les rangeant par longueur croissante
  afin de chercher dans la formule d'abord les noms longs}
  var i,j:byte;
  begin
@@ -247,16 +247,16 @@ end;
 		for i:=NbMaxFonctStandard to NbMaxFonct do if F^.TableNomsFonct[i]=NomFonct then EXIT;
 		i:=NbMaxFonctStandard-1;
 		repeat inc(i) until length(F^.TableNomsFonct[i])<=length(NomFonct);
-		{chercher le numero du 1° nom plus court dans la table}
+		{chercher le numero du 1Â° nom plus court dans la table}
 		for j:=NbMaxFonct-1 downto i do F^.TableNomsFonct[j+1]:=F^.TableNomsFonct[j];
-		{décaler de 1 tous les noms à partir de i}
+		{dÃ©caler de 1 tous les noms Ã  partir de i}
 		F^.TableNomsFonct[i]:=NomFonct;
 		{mettre NomFonct en i}
 	 end;
  end;
 
 procedure CamoufleNomsDeFonctionsExt(var texte:string;F:PArbreExt);
-{remplace les noms de fonctions par leur code: car de #128 à #180}
+{remplace les noms de fonctions par leur code: car de #128 Ã  #180}
 var i,j,niveau:integer;morceau:string;
  begin
   i:=1;niveau:=0;
@@ -271,7 +271,7 @@ var i,j,niveau:integer;morceau:string;
          begin
           morceau:=copy(texte,i,length(TableNomsFonctStandard [j])+1);minusculise(morceau);
           if (morceau=TableNomsFonctStandard[j]+'(')then
-           begin {morceau: bout de texte débutant en i et de longueur la fn std d'indice j}
+           begin {morceau: bout de texte dÃ©butant en i et de longueur la fn std d'indice j}
            delete(texte,i,length(TableNomsFonctStandard[j]));
            insert(chr(j+128),texte,i);break;
            end;
@@ -345,11 +345,11 @@ procedure RangeNomsVarEtCamoufleNomsFonctions(var texte:string;F:PArbreExt);
 begin
  ListeFonct:='';ListeVar:='';indicSuffixeVide:=False;
  copie:=texte;
- while pos(Code_FinChaine,copie)>0 do {retire tout jusqu'au dernier » inclus}
+ while pos(Code_FinChaine,copie)>0 do {retire tout jusqu'au dernier Â» inclus}
   delete(copie,1,pos(Code_FinChaine,copie));
  if pos(';',copie)>0 then
   begin
-   delete(copie,1,pos(';',copie)-1); {retire tout avant le 1° ;}
+   delete(copie,1,pos(';',copie)-1); {retire tout avant le 1Â° ;}
    texte:=copy(texte,1,length(texte)-length(copie));
   end;
  If pos(';',copie)=0 then SuffixeVide
@@ -368,11 +368,11 @@ begin
 	 if posi=0 then begin RangeNomVarExt(ListeVar,F);ListeVar:='';end
 	 else begin RangeNomVarExt(copy(ListeVar,1,posi-1),F);Delete(ListeVar,1,posi);end;
 	end;
-  if not indicSuffixeVide then CamoufleNomsDeFonctionsExt(texte,F);{déjà fait si indicSuffixeVide}
+  if not indicSuffixeVide then CamoufleNomsDeFonctionsExt(texte,F);{dÃ©jÃ  fait si indicSuffixeVide}
  end;
 
 procedure CamoufleNomsDeVariablesExt(var texte:string;F:PArbreExt);
-{remplace les noms de variables par leur code: car de #0 à #31}
+{remplace les noms de variables par leur code: car de #0 Ã  #31}
 var i,j:integer;morceau:string;
  begin
   i:=1;
@@ -419,7 +419,7 @@ procedure typise(var P:arbre;typ:integer);
  begin P^.Parenthese:=false;P^.FacteurGauche:=false;P^.Opertyp:=typ;P^.Bool:=false;end;
 
 function GenZero(SigneOperation:char;P1,P2:Arbre):Arbre;
-{joint P1 et P2: cas opération binaire entre scalaires}
+{joint P1 et P2: cas opÃ©ration binaire entre scalaires}
 var P:Arbre;
 begin
  NEW(P);typise(P,0);
@@ -451,7 +451,7 @@ var P:Arbre;
 begin NEW(P);typise(P,3);P^.ChaineNb:=U;GenTrois:=P;end;
 
 function GenQuatre(SigneOperation:char;T:Arbre):Arbre;
-{opération unaire}
+{opÃ©ration unaire}
 var P:Arbre;
 begin NEW(P);typise(P,4);P^.Sigun:=SigneOperation;P^.OperUn:=T;
 if SigneOperation=Code_Non then P^.Bool:=true else P^.Bool:=false;
@@ -502,7 +502,7 @@ var P:Arbre;
 begin NEW(P);typise(P,-1);P^.Sigun1:=C;P^.OperUn1:=T;GenMoinsUn:=P;end;
 
 function GenMoinsDeux(Signe:char;P1,P2:Arbre):Arbre;
-{somme ou différence de vecteurs ou produit vectoriel}
+{somme ou diffÃ©rence de vecteurs ou produit vectoriel}
 var P:Arbre;
 begin
  NEW(P);typise(P,-2);
@@ -547,15 +547,15 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 	sp,
 	{niv de la pile}
 	ind:byte;
-	{pos courante dans la chaine à analyser}
+	{pos courante dans la chaine Ã  analyser}
 	YesSyntax,
-	{indicateurs de quotient,produit ou puissance: pour l'ambiguïté}
+	{indicateurs de quotient,produit ou puissance: pour l'ambiguÃ¯tÃ©}
 	scalaire:boolean;
 
  procedure Preparation(F:PArbreExt;var OKSyntax:boolean);
  var  NiveauDeParenthese:integer;i:byte;
  begin
-  F^.NumeroErreur:=0;{n° de l'erreur à 0 au début}
+  F^.NumeroErreur:=0;{nÂ° de l'erreur Ã  0 au dÃ©but}
   CamoufleSymbolesEtRetireBlancs(S);
   InitNomsVarEtFonc(S,F);
 	RangeNomsVarEtCamoufleNomsFonctions(S,F);
@@ -565,7 +565,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 	NiveauDeParenthese:=0;
 	for i:=1 to length(S) do
 	 begin
-		{vérifie parenthésage}
+		{vÃ©rifie parenthÃ©sage}
 		if S[i]='(' then inc(NiveauDeParenthese)
 		else if S[i]=')' then dec(NiveauDeParenthese);
 	 end;
@@ -573,7 +573,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 	 begin
 		OKSyntax:=false;
 		F^.NumeroErreur:=1;
-		{Erreur de parenthésage}
+		{Erreur de parenthÃ©sage}
 	 end
 	else
 	 begin
@@ -606,12 +606,12 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 	end;
 
  procedure Lirenb(S:string;var N:byte;var U:Chaine10);
- {Renvoie dans U la chaine numérique à partir de S[N]
- ne prend pas les blancs en queue; Pt décimal et non virgule}
+ {Renvoie dans U la chaine numÃ©rique Ã  partir de S[N]
+ ne prend pas les blancs en queue; Pt dÃ©cimal et non virgule}
  var pt,i:byte;
  begin
 	pt:=0;
-	{compteur de pts décimaux}
+	{compteur de pts dÃ©cimaux}
 	i:=N;
 	while S[i+1] IN (['0'..'9','.']) DO
 	 begin
@@ -619,11 +619,11 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 		if S[i]='.' then inc(pt);
 	 end;
 	if i-N>14 then Erreur(3)
-	{écriture de nb trop longue}
+	{Ã©criture de nb trop longue}
 	else U:=copy(S,N,i-N+1);
 	N:=i;
 	if pt>1 then Erreur(4);
-	{plus d'un pt décimal}
+	{plus d'un pt dÃ©cimal}
  end;
 
 
@@ -657,7 +657,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 	 begin
 		case CodeFonction of
 		 CodeMu:
-		 {fonction µ:Arg une rel}
+		 {fonction Âµ:Arg une rel}
 			begin
 				expression;Relation;
 				if YesSyntax then
@@ -675,7 +675,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 				begin
          inc(ind);
 				 if S[ind]<>',' then Erreur(8)
-				 {le 1° et le 2° arg de Min etc doivent être séparés par une virgule}
+				 {le 1Â° et le 2Â° arg de Min etc doivent Ãªtre sÃ©parÃ©s par une virgule}
          else EXPRESSION;
          if YesSyntax then
 					begin
@@ -693,7 +693,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
         begin
          inc(ind);
          if S[ind]<>',' then Erreur(8)
-				 {le 1° et le 2° arg de Angle etc doivent être séparés par une virgule}
+				 {le 1Â° et le 2Â° arg de Angle etc doivent Ãªtre sÃ©parÃ©s par une virgule}
          else EXPRESSION;
          if YesSyntax then
 					begin
@@ -723,7 +723,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
                 end
               else begin if (CodeFonction=CodeSigma)or(CodeFonction=CodeProd)
                   then begin EXPRESSION;RELATION;end else EXPRESSION end;
-              {exemple sigma de n=1 à n=10...}
+              {exemple sigma de n=1 Ã  n=10...}
          if YesSyntax then
          inc(ind);
          if S[ind]<>',' then Erreur(8)
@@ -736,7 +736,7 @@ Procedure ArbredeCalculExt(F:PArbreExt);
           end;
 				end;
 			 end;
-		 CodeIntegr:{intégrale}
+		 CodeIntegr:{intÃ©grale}
       begin if S[ind+1]=',' then EMPILE(GenDeux(CodePourRien)){pas de borneinf}
       else
        EXPRESSION;RELATION;{borne inf}
@@ -750,12 +750,12 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 				 inc(ind);
 				 if S[ind]<>',' then Erreur(8)
          else if S[ind+1]=',' then EMPILE(GenDeux(CodePourRien)){pas de fonction}
-				  else EXPRESSION;{Intégrande}
+				  else EXPRESSION;{IntÃ©grande}
 				 if YesSyntax then
 				 inc(ind);
 				 if S[ind]<>',' then Erreur(8)
          else if S[ind+1]=')' then EMPILE(GenDeux(CodePourRien)){pas de variable}
-				  else EXPRESSION;{var d'intégration}
+				  else EXPRESSION;{var d'intÃ©gration}
 				 if YesSyntax then
 					begin
 					 DEPILE(T3);DEPILE(T2);DEPILE(T1);Depile(T);
@@ -765,15 +765,15 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 				end;
 			 end;
      CodeDist:begin
-               inc(ind);{pointe sur le 1° car du nom du vecteur}
+               inc(ind);{pointe sur le 1Â° car du nom du vecteur}
                UFact:=S[ind];
                while S[ind+1]<>')' do begin inc(ind);Ufact:=Ufact+S[ind];end;
                {pointe sur la )}
                EMPILE(GenNeuf(Ufact));
               end;
-		 else {fonction numérique ordinaire à 1, 2 ou 3 var}
+		 else {fonction numÃ©rique ordinaire Ã  1, 2 ou 3 var}
 			begin
-			 EXPRESSION;{1° argument}
+			 EXPRESSION;{1Â° argument}
 			 if YesSyntax then
 				begin
          if S[ind+1]=')' then {un seul argument: fonction d'une variable}
@@ -787,8 +787,8 @@ Procedure ArbredeCalculExt(F:PArbreExt);
          inc(ind);
          if  S[ind]=',' then{au lieu de ), on rencontre une virgule}
            begin
-            EXPRESSION;{deuxième argument}
-            if YesSyntax then{le 2° arg a une syntaxe correcte}
+            EXPRESSION;{deuxiÃ¨me argument}
+            if YesSyntax then{le 2Â° arg a une syntaxe correcte}
              begin
               inc(ind);
 		          if S[ind]=')' then{fonction de 2 variables}
@@ -799,8 +799,8 @@ Procedure ArbredeCalculExt(F:PArbreExt);
                end;
               if  S[ind]=',' then{au lieu de ), on rencontre de nouveau une virgule}
                 begin
-                 EXPRESSION;{troisième argument}
-                 if YesSyntax then{le 3° arg a une syntaxe correcte}
+                 EXPRESSION;{troisiÃ¨me argument}
+                 if YesSyntax then{le 3Â° arg a une syntaxe correcte}
                   begin
                    inc(ind);
                    if S[ind]=')' then{fonction de 3 variables}
@@ -808,17 +808,17 @@ Procedure ArbredeCalculExt(F:PArbreExt);
                      DEPILE(T1);DEPILE(T2);DEPILE(T3);
                      EMPILE(GenSept(CodeFonction,T3,T2,T1));
                      EXIT;{on sort}
-                    end else begin erreur(33);EXIT;end{pas de parenthèse finale}
-                  end else begin erreur(34);EXIT;end{le 3° arg a une syntaxe incorrecte}
-                end else begin erreur(35);EXIT;end{ni ) ni , après le 2° arg}
-             end else begin erreur(34);EXIT;end{le 2° arg a une syntaxe incorrecte}
-				   end else begin erreur(35);EXIT;end{ni ) ni , après le 1° arg}
-			  end else begin erreur(34);EXIT;end{le 1° arg a une syntaxe incorrecte}
+                    end else begin erreur(33);EXIT;end{pas de parenthÃ¨se finale}
+                  end else begin erreur(34);EXIT;end{le 3Â° arg a une syntaxe incorrecte}
+                end else begin erreur(35);EXIT;end{ni ) ni , aprÃ¨s le 2Â° arg}
+             end else begin erreur(34);EXIT;end{le 2Â° arg a une syntaxe incorrecte}
+				   end else begin erreur(35);EXIT;end{ni ) ni , aprÃ¨s le 1Â° arg}
+			  end else begin erreur(34);EXIT;end{le 1Â° arg a une syntaxe incorrecte}
 		  end;{du else du case FonctionCode}
      end; {case CodeFonction}
 		inc(ind);
 		if S[ind]<>')' then Erreur(10);
-		{fin de parenthésage Arg fonc}
+		{fin de parenthÃ©sage Arg fonc}
     end;
    end;
 
@@ -829,12 +829,12 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 	CodeVariable:=S[ind];
 	 case S[ind+1] of
 		'''':
-		{prime de dérivée après l'identificateur ex: u'}
+		{prime de dÃ©rivÃ©e aprÃ¨s l'identificateur ex: u'}
 		 begin
 			EMPILE(GenQuatre('''',GenDeux(CodeVariable)));
 			inc(ind);
 			while S[ind+1]='''' do
-			{dérivée seconde etc...}
+			{dÃ©rivÃ©e seconde etc...}
 			 begin
 				Depile(T);
 				EMPILE(GenQuatre('''',T));
@@ -842,13 +842,13 @@ Procedure ArbredeCalculExt(F:PArbreExt);
        end;
 		 end;
      '!':
-		 {factoriel après identificateur ex: n!}
+		 {factoriel aprÃ¨s identificateur ex: n!}
 			begin
 			 EMPILE(GenQuatre('!',GenDeux(CodeVariable)));
        inc(ind);
       end;
 		 else EMPILE(GenDeux(CodeVariable))
-		 {op unaire autre que dérivation ou factoriel}
+		 {op unaire autre que dÃ©rivation ou factoriel}
 		end;
  end;
 
@@ -866,18 +866,18 @@ Procedure ArbredeCalculExt(F:PArbreExt);
 			if T^.OperTyp>=0 then EMPILE(GenCinq(T)) else EMPILE(GenMoinsCinq(T));
 			inc(ind);
 			if S[ind]<>')' then Erreur(11);
-			{vérif. fermeture de la )}
-      if T^.OperTyp>=0 then {si scalaire entre parenthèses}
+			{vÃ©rif. fermeture de la )}
+      if T^.OperTyp>=0 then {si scalaire entre parenthÃ¨ses}
 			 case S[ind+1] of
 			  '!':
-			  {factoriel après la ) ex: (n+1)!}
+			  {factoriel aprÃ¨s la ) ex: (n+1)!}
 				 begin
 				  Depile(T);
 				  EMPILE(GenQuatre('!',T));
 				  inc(ind);
 				 end;
 			  '''':while S[ind+1]='''' do
-			  {prime de dérivée après une expr entre () ex: (sin(x))' ou (u+v)'}
+			  {prime de dÃ©rivÃ©e aprÃ¨s une expr entre () ex: (sin(x))' ou (u+v)'}
 				 begin
 				  DEPILE(T);
 				  EMPILE(GenQuatre('''',T));
@@ -890,12 +890,12 @@ Procedure ArbredeCalculExt(F:PArbreExt);
  end;
 
 procedure VectElem;
-{actuellement pas de vérif sur le nom: c'est ce qui est entre le parenthèses}
+{actuellement pas de vÃ©rif sur le nom: c'est ce qui est entre le parenthÃ¨ses}
  var nom:Chaine10;
  begin
 	inc(ind);
   if S[ind]<>'(' then begin erreur(57);EXIT;end;
-	inc(ind);{pointe sur le 1° car du nom du vecteur}
+	inc(ind);{pointe sur le 1Â° car du nom du vecteur}
 	nom:=S[ind];
 	inc(ind);
 	while S[ind]<>')' do begin nom:=nom+S[ind];inc(ind);end;
@@ -909,7 +909,7 @@ procedure VectElem;
 		 LIRENB(S,ind,Ufact);
 		 {nb?}
 		if S[ind+1] = '!' then
-		{factoriel après le nb ex: 5!}
+		{factoriel aprÃ¨s le nb ex: 5!}
 			begin
 			 EMPILE(GenQuatre('!',GenTrois(Ufact)));
 			 inc(ind);
@@ -979,8 +979,8 @@ procedure VectElem;
      begin
       DEPILE(T2);DEPILE(T1);
 			if(T2^.OperTyp>=0)and(T1^.Opertyp>=0)and((C='*')or(C='/'))then EMPILE(GenZero(C,T1,T2))
-      {produit de scalaires avec étoile explicite ou quotient de scalaires}
-			else if (T2^.OperTyp<0) and (T1^.Opertyp<0) and (C='&') then EMPILE(GenZero('•',T1,T2))
+      {produit de scalaires avec Ã©toile explicite ou quotient de scalaires}
+			else if (T2^.OperTyp<0) and (T1^.Opertyp<0) and (C='&') then EMPILE(GenZero('â€¢',T1,T2))
 					 {produit scalaire d'expr vect}
 					 else if (T2^.OperTyp<0) and (T1^.Opertyp>=0) and (C='*')
 						then EMPILE(GenMoinsQuatre(T1,T2))
@@ -1060,7 +1060,7 @@ procedure VectElem;
      begin
       DEPILE(T2);DEPILE(T1);
 			if (T2^.OperTyp*T1^.Opertyp<0) or (T2^.OperTyp<0) and (T1^.Opertyp<0) and (C<>'=') then Erreur(-4);
-			{pas de relation mixte scalaire-vecteur ni d'inégalité entre vecteurs}
+			{pas de relation mixte scalaire-vecteur ni d'inÃ©galitÃ© entre vecteurs}
 			EMPILE(GenZero(C,T1,T2));
       RELATION;
      end;
@@ -1126,8 +1126,8 @@ Procedure CheckSyntax(m:string;var Oksyntax,NonAmbigu:boolean);
 
 
 procedure MarqueFacteurGauche(P:Arbre);
-{met l'étiquette FacteurGauche à true si le noeud est
-facteur gauche d'un produit: pour parenthéser}
+{met l'Ã©tiquette FacteurGauche Ã  true si le noeud est
+facteur gauche d'un produit: pour parenthÃ©ser}
 begin
 with P^ do
  Case Opertyp of
@@ -1170,7 +1170,7 @@ with P^ do
 end;
 
 function CommenceParNombre(p:arbre):boolean;
-{true si l'écriture déparenthésée de P commence par un nb}
+{true si l'Ã©criture dÃ©parenthÃ©sÃ©e de P commence par un nb}
  begin
   case P^.Opertyp of
    0:
@@ -1202,7 +1202,7 @@ function FinitParNombre(p:arbre):boolean;
  end;
 
 procedure Parenthesage(P:Arbre);
-{Affecte etiquettes Parenthese et r‚tablit * entre 2 nb c“te … c“te aprŠs d‚parenth‚sage}
+{Affecte etiquettes Parenthese et rÃ©tablit * entre 2 nb cÃ´te Ã  cÃ´te aprÃ¨s dÃ©parenthÃ©sage}
  begin
  With P^ do
   CASE Opertyp OF
@@ -1226,10 +1226,10 @@ procedure Parenthesage(P:Arbre);
        then OperD^.Parenthese:=true;
 
        if FinitParNombre(OperG) and CommenceParNombre(OperD)
-        then Signe:='×';
+        then Signe:='Ã—';
        {ex (a5*4)(3b) ne doit pas donner a5*43b mais a5*4*3b}
 		 end;
-		'•':
+		'â€¢':
      begin
 			if (OperG^.Opertyp=-5) then OperG^.Parenthese:=true;
 			if (OperD^.Opertyp=-5) then OperD^.Parenthese:=true;
@@ -1238,7 +1238,7 @@ procedure Parenthesage(P:Arbre);
     '^','_':
      begin
 			if (OperG^.Opertyp=1) and not (OperG^.Fcode in [CodeAbs,CodeNorme])
-      {écrire (cosx)^y et non cosx^y}
+      {Ã©crire (cosx)^y et non cosx^y}
 			 or (OperG^.Opertyp=0)
 			 or (OperG^.Opertyp=4)
 			 or (OperG^.Opertyp=5)
@@ -1253,13 +1253,13 @@ procedure Parenthesage(P:Arbre);
 
       if (OperD^.Opertyp=5) and (OperD^.Bloc^.Opertyp=0)
        and (OperD^.Bloc^.Signe in ['^','_']) then OperD^.Parenthese:=true
-      {a^b^c interprété comme a^(b^c); conf ambiguité}
+      {a^b^c interprÃ©tÃ© comme a^(b^c); conf ambiguitÃ©}
       else OperD^.Parenthese:=false;
      end;
     '+','-':
      begin
 			if (OperD^.Opertyp=5) and ((OperD^.Bloc^.Opertyp=4)
-			{cas de a±(±B)}
+			{cas de aÂ±(Â±B)}
 				or (OperD^.Bloc^.Opertyp=0) and (OperD^.Bloc^.Signe in ['-','+']))
        then OperD^.Parenthese:=true;
      end;
@@ -1367,7 +1367,7 @@ var OkSyntax:boolean;Audessus,Audessous,Longueur:integer;
 begin
  Delete(m,1,1);Delete(m,Length(m),1);
  (*
- EncombrementExpG(m,Audessus,Audessous,Longueur,OkSyntax); {Récursion !!}
+ EncombrementExpG(m,Audessus,Audessous,Longueur,OkSyntax); {RÃ©cursion !!}
  top:=Audessus/HautL;Bas:=Audessous/HautL;Long:=Longueur/LargL;
  *)
  Long:=LengthSansTildaNiDollar(m);
@@ -1389,30 +1389,30 @@ var m:String;nbsymb:byte;
  end;
 
 procedure MesureBipoint(Nom:Chaine10;var Top,Bas,Long:real);
-{2 noms de points séparés par une virgule}
+{2 noms de points sÃ©parÃ©s par une virgule}
 var NomOrigine,NomExtremite:chaine10;posvirg:byte;
  begin
 	Top:=0;Long:=Length(nom)-1;Bas:=1;
-	{retirer 1 à la longueur car il y a une virgule qu'on écrira pas}
+	{retirer 1 Ã  la longueur car il y a une virgule qu'on Ã©crira pas}
 	if ((length(nom)=3) and (nom[2]=',')) then  EXIT;
   posVirg:=pos(',',Nom);
   NomOrigine:=Copy(Nom,1,posVirg-1);NomExtremite:=Copy(Nom,posVirg+1,Length(Nom)-PosVirg);
-	{nom à une lettre ou 2 lettres séparées par une virgule}
+	{nom Ã  une lettre ou 2 lettres sÃ©parÃ©es par une virgule}
 	If ((length(NomOrigine)=1)or(length(NomOrigine)=2)and((NomOrigine[2]='''')or(NomOrigine[2]='"')))
-  {si le premier nom est une lettre ou une lettre primée ou secondée}
+  {si le premier nom est une lettre ou une lettre primÃ©e ou secondÃ©e}
   and ((length(NomExtremite)=1)or(length(NomExtremite)=2) and ((NomExtremite[2]='''')or(NomExtremite[2]='"')))then
-  {et s'il en est de même pour le second, alors ne rien faire}
+  {et s'il en est de mÃªme pour le second, alors ne rien faire}
    else Bas:=1.5;
-  {sinon il y aura un indice car un des noms est à rallonge}
+  {sinon il y aura un indice car un des noms est Ã  rallonge}
  end;
 
 procedure MesureVecteur(Nom:Chaine10;var Top,Bas,Long:real);
-{un identificateur ou 2 séparés par une virgule}
+{un identificateur ou 2 sÃ©parÃ©s par une virgule}
  begin
 	Top:=-0.2;Long:=Length(nom)-Ord(pos(',',nom)>0);
-	{retirer 1 à la longueur s'il y a une virgule}
+	{retirer 1 Ã  la longueur s'il y a une virgule}
 	if (length(nom)=1) or ((length(nom)=3) and (nom[2]=',')) then  Bas:=1
-	{nom à une lettre ou 2 lettres séparées par une virgule}
+	{nom Ã  une lettre ou 2 lettres sÃ©parÃ©es par une virgule}
 		else Bas:=1.5;
  end;
 
@@ -1449,8 +1449,8 @@ function LongueurFonct(F:PArbreExt;Fcode:char):real;
 
 
 procedure LHB(F:PArbreExt;P:Arbre);
-{Calcule les étiquettes Top, Bas et Long pour chaque noeud
-de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
+{Calcule les Ã©tiquettes Top, Bas et Long pour chaque noeud
+de l'arbre P, des feuilles Ã  la racine; Pour un car ordinaire, Top=0, Bas=1}
  begin
  With P^ do
 	CASE Opertyp OF
@@ -1463,14 +1463,14 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 			 Long:=Max(OperG^.Long,OperD^.Long)+1;
 			 {longueur du trait de Fraction}
 			 Top:=OperG^.Top-OperG^.Bas+0.4;
-			 {numérateur}
+			 {numÃ©rateur}
 			 Bas:=OperD^.Bas-OperD^.Top+0.65;
-			 {dénominateur}
+			 {dÃ©nominateur}
 			end;
 		 '^':
 			begin
 			 Long:=OperG^.Long+OperD^.Long;
-			 {on n'écrit pas le signe ^}
+			 {on n'Ã©crit pas le signe ^}
 			 Top:=OperG^.Top+OperD^.Top-OperD^.Bas+0.5;
 			 {=Operg^.Top-taille(exposant)+0.5}
 			 Bas:=OperG^.Bas;
@@ -1479,7 +1479,7 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 			begin
 			{un indice}
 			 Long:=OperG^.Long+OperD^.Long;
-			 {on n'‚crit pas le signe sp_Indice}
+			 {on n'Ã©crit pas le signe sp_Indice}
 			 Top:=OperG^.Top;
 			 Bas:=OperG^.Bas-OperD^.Top+OperD^.Bas-0.5;
 			 {=OperG^.Bas+taille(indice)-0.5};
@@ -1487,10 +1487,10 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 		 else
 			begin
        case Signe of
-       '+','-','•','×':Long:=OperG^.Long+OperD^.Long+1+2*PetitEspace;{petit esp. avant signe et après}
+       '+','-','â€¢','Ã—':Long:=OperG^.Long+OperD^.Long+1+2*PetitEspace;{petit esp. avant signe et aprÃ¨s}
        '*':Long:=OperG^.Long+OperD^.Long+PetitEspace;{pas de signe de mult: petit espace}
        '^':Long:=OperG^.Long+OperD^.Long;{pas d'espace entre}
-       Code_Ou:Long:=OperG^.Long+OperD^.Long+length(ChaineOu)+4*PetitEspace;{2 petit esp avant et 2 après}
+       Code_Ou:Long:=OperG^.Long+OperD^.Long+length(ChaineOu)+4*PetitEspace;{2 petit esp avant et 2 aprÃ¨s}
        Code_Et:Long:=OperG^.Long+OperD^.Long+length(ChaineEt)+4*PetitEspace;{idem}
 			 '=','>','<',Code_InfEgal,Code_SupEgal,Code_NonEgal:Long:=OperG^.Long+OperD^.Long+1+4*PetitEspace;
        end;
@@ -1507,7 +1507,7 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
     case FCode of
       CodeSqrt:begin Top:=Operand^.Top-0.25;Bas:=Operand^.Bas;end;
       CodeAbs:begin Top:=Operand^.Top-0.125;Bas:=Operand^.Bas+0.125;end;
-         {les barres de abs doivent dépasser pour imbrication}
+         {les barres de abs doivent dÃ©passer pour imbrication}
       CodeBar,CodeFleche:begin Long:=Operand^.Long;Top:=Operand^.Top-0.125;Bas:=Operand^.Bas;end;
       CodeHat,CodeArcor,CodeArc:begin Long:=Operand^.Long;Top:=Operand^.Top-1;Bas:=Operand^.Bas;end;
       else begin Top:=Min(Top,Operand^.Top);Bas:=Max(Bas,Operand^.Bas);end;
@@ -1543,7 +1543,7 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 		 CodeRacn:
 			begin
 			 Top:=Operand2^.Top+Operand1^.Top-Operand1^.Bas+0.5;
-			 {… cause de l'exposant}
+			 {Ã  cause de l'exposant}
 			 Bas:=Operand2^.Bas;
 			 Long:=Operand1^.Long+Operand2^.Long+1.5;
 			end;
@@ -1559,7 +1559,7 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 			 Top:=Operand2^.Top-Operand2^.Bas+0.5;
 			 Bas:=Operand1^.Bas-Operand1^.Top+0.5;
 			end;
-		 else {autre fonction numérique de 2 var}
+		 else {autre fonction numÃ©rique de 2 var}
 			begin
 			 MesureFonctionExt(F,Fcode2,Top,Bas,Long);
 			 Long:=Long+3+Operand1^.Long+Operand2^.Long;
@@ -1587,10 +1587,10 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 			 begin
 				Top:=Arg3^.Top;
 				Bas:=Max(Arg3^.Bas,1+Max(Arg1^.Bas-Arg1^.Top,Arg2^.Bas-Arg2^.Top));
-				{ce qui est sous 'lim' commence … 1 sous}
+				{ce qui est sous 'lim' commence Ã  1 sous}
 				Long:=Arg1^.Long+Arg2^.Long+2+Arg3^.Long;
 			 end;
-		  else {fonction numérique de 3 var}
+		  else {fonction numÃ©rique de 3 var}
        begin
         MesureFonctionExt(F,Fcode3,Top,Bas,Long);
         Long:=Long+4+Arg1^.Long+Arg2^.Long+Arg3^.Long;
@@ -1625,9 +1625,9 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 	-2:begin
 			LHB(F,OperG1);LHB(F,OperD1);
 			Long:=OperG1^.Long+OperD1^.Long + 1+2*PetitEspace;
-      {quart d'espace autour du signe d'opération}
+      {quart d'espace autour du signe d'opÃ©ration}
       if signe1=Code_ProduitVectoriel then Long:=Long+2*PetitEspace;
-      {plus écarté si produit vectoriel car le signe est gros (police symbol)}
+      {plus Ã©cartÃ© si produit vectoriel car le signe est gros (police symbol)}
 			Top:=Min(OperG1^.Top,OperD1^.Top);
 			Bas:=Max(OperG1^.Bas,OperD1^.Bas);
 		 end;
@@ -1652,23 +1652,23 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 			Long:=Max(NumVect^.Long,DenomScal^.Long)+1;
 			{longueur du trait de Fraction}
 			Top:=NumVect^.Top-NumVect^.Bas;
-			{num‚rateur}
+			{numÃ©rateur}
 			Bas:=DenomScal^.Bas-DenomScal^.Top+0.65;
-			{dénominateur}
+			{dÃ©nominateur}
 		 end;
 
 	end;
 
 	if P^.Parenthese then P^.Long:=P^.Long+2;
-	{si parenthèsé, augmenter la longueur de 2}
+	{si parenthÃ¨sÃ©, augmenter la longueur de 2}
 	if P^.Parenthese then
 	 begin P^.Top:=P^.Top-0.05;P^.Bas:=P^.Bas+0.05;end;
-	{ajustement de la taille des parenthèses suivant le niveau de parenthèsage}
+	{ajustement de la taille des parenthÃ¨ses suivant le niveau de parenthÃ¨sage}
 end;
 
 
 procedure Lignage(P:Arbre);
-{calcule les étiquettes Lignes de la racine aux feuilles}
+{calcule les Ã©tiquettes Lignes de la racine aux feuilles}
  begin
 	With P^ do
   CASE Opertyp OF
@@ -1746,7 +1746,7 @@ procedure Lignage(P:Arbre);
 			CodeLim:
        begin
         Arg1^.Ligne:=Ligne-Min(Arg1^.Top,Arg2^.Top)+0.75;
-        {=0.75+Top de ce qui est sous 'lim':un peu collé dessous}
+        {=0.75+Top de ce qui est sous 'lim':un peu collÃ© dessous}
         Arg2^.Ligne:=Arg1^.Ligne;
         Arg3^.Ligne:=Ligne;
        end;
@@ -1802,7 +1802,7 @@ procedure Lignage(P:Arbre);
  end;
 
 procedure Colonnage(F:PArbreExt;P:Arbre);
-{calcule les ‚tiquettes Colonne de la racine aux feuilles}
+{calcule les Ã©tiquettes Colonne de la racine aux feuilles}
 var par:byte;
 	begin
 	par:=Ord(P^.Parenthese);
@@ -1813,7 +1813,7 @@ var par:byte;
 		begin
 		 OperG^.Colonne:=Colonne+par;
 		 Case Signe of
-       '+','-','•','×':OperD^.Colonne:=Colonne+OperG^.Long+1+2*PetitEspace;
+       '+','-','â€¢','Ã—':OperD^.Colonne:=Colonne+OperG^.Long+1+2*PetitEspace;
        '*':OperD^.Colonne:=Colonne+OperG^.Long+PetitEspace;
        '/':OperD^.Colonne:=Colonne;
        '^','_':OperD^.Colonne:=Colonne+OperG^.Long;
@@ -1922,7 +1922,7 @@ var par:byte;
 			OperG1^.Colonne:=Colonne+par;
       OperD1^.Colonne:=Colonne+OperG1^.Long+1+2*PetitEspace;
       if signe1=Code_ProduitVectoriel then OperD1^.Colonne:=OperD1^.Colonne+2*PetitEspace;
-      {plus écarté si produit vectoriel car le signe est gros (police symbol)}
+      {plus Ã©cartÃ© si produit vectoriel car le signe est gros (police symbol)}
 			OperD1^.Colonne:=OperD1^.Colonne+par;
 			Colonnage(F,OperG1);Colonnage(F,OperD1);
 		 end;
@@ -1959,8 +1959,8 @@ procedure PreparePourDessin(F:PArbreExt;ht,vt:real);
 		end;
 
 Function ListeDesVariables(E:Pchar):LongInt;stdcall;
-{Pour FM:renvoie un handle sur la liste des var de E:expression numérique "simple",
-variables à une lettre, sans indice ni prime..}
+{Pour FM:renvoie un handle sur la liste des var de E:expression numÃ©rique "simple",
+variables Ã  une lettre, sans indice ni prime..}
 var F:PArbreExt;OKSyntax:boolean;Liste:String;
     Buffer:Array[0..255]of char;i:byte;htxt:LongInt;
 begin
@@ -1995,7 +1995,7 @@ procedure EncombrementG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boole
 		 xLong:=round(F^.Arb^.Long*largL);
 		 yBas:=round(F^.Arb^.Bas*hautL);
 	 end
-  else  {si syntaxe incorrecte, on prend la chaîne sans les \}
+  else  {si syntaxe incorrecte, on prend la chaÃ®ne sans les \}
    begin
 		 yHaut:=round(0);
 		 xLong:=round(length(m)*largL);
@@ -2005,7 +2005,7 @@ procedure EncombrementG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boole
  end;
 
 procedure OldEncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);
-{pour une chaîne contenant éventuellement des expressions entre \}
+{pour une chaÃ®ne contenant Ã©ventuellement des expressions entre \}
 var ii:byte;m1:string;
 
 	procedure enc;
@@ -2049,7 +2049,7 @@ procedure Encombrement(m:string;var audessus,audessous,longueur:real;var OKsynta
  end;
 
 procedure EncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);
-{pour une chaîne contenant éventuellement des expressions entre \ et des Retours-chariot}
+{pour une chaÃ®ne contenant Ã©ventuellement des expressions entre \ et des Retours-chariot}
 var	ii:byte;m1:string;    yH,yB,xL:integer;
  begin
   RetireLineFeedEtc(m);
@@ -2093,9 +2093,9 @@ begin copie:=strnew(texte);texte:=copie;{texte pointe sur la copie}
 ligne:=isoleLigne(texte);
 OldEncombrementExpG(ligne,yHaut,yBas,xLong,OkSyntax);
 repeat entreeTrouvee:=false;
-	while texte^ in [#13,#10,#0,'¶'] do begin
-		//if texte^='¶' then texte^:=#13;
-		if texte^ in [#13,'¶'] then if entreeTrouvee then yBas:=yBas+haut else entreeTrouvee:=true;
+	while texte^ in [#13,#10,#0,'Â¶'] do begin
+		//if texte^='Â¶' then texte^:=#13;
+		if texte^ in [#13,'Â¶'] then if entreeTrouvee then yBas:=yBas+haut else entreeTrouvee:=true;
 		if texte^=#0 then begin strdispose(copie);exit;end;
 		inc(texte);end;
 	ligne:=isoleLigne(texte);
@@ -2108,17 +2108,17 @@ strdispose(copie);
 end;
 
 function Syntax(Expression:PChar):smallint;stdcall;
-{0 si syntax erronnée}
+{0 si syntax erronnÃ©e}
 var OkSyntax,NonAmbigu:boolean;
  function isoleExpr(var posDansTexte:Pchar):string;
-{à la sortie, posDansTexte pointe après le 2° \}
+{Ã  la sortie, posDansTexte pointe aprÃ¨s le 2Â° \}
   var Expr:pchar;
   begin
    If posDansTexte^=#0 then begin result:='';EXIT;end;{expression vide}
    if posDansTexte^<>'\'then repeat inc(posDansTexte) until posDansTexte^ in ['\',#0];
    If posDansTexte^=#0 then EXIT;{pas de \} 
    inc(posDansTexte);
-   Expr:=posDansTexte;{DebutExpr pointe après le 1° \}
+   Expr:=posDansTexte;{DebutExpr pointe aprÃ¨s le 1Â° \}
    repeat inc(posDansTexte) until posDansTexte^ in ['\',#0];
    if posDansTexte^='\' then
     begin posDansTexte^:=#0;result:=StrPas(Expr);inc(posDansTexte);end

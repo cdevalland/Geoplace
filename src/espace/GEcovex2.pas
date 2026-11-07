@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 18-11-2001}
 unit GEcovex2;
@@ -41,7 +41,7 @@ procedure NewBlocConvexe(var P:pointer);
 procedure copieConvexe(source,dest:PobjetConvexe);
 procedure copieBlocConvexe(Psource,Pdest:pointer);
 function ajouteObjetConvexe(fig:PfigureGeospace;genre:byte):word;
-{renvoie le numéro du convexe ajouté et 0 si plus de place disponible}
+{renvoie le numÃ©ro du convexe ajoutÃ© et 0 si plus de place disponible}
 procedure retireObjetConvexe(fig:PfigureGeospace;numConvexe:word);
 procedure calculePolyedreConvexe(fig:PfigureGeospace;numOC:byte);
 procedure calculeCalotteConvexe(fig:PfigureGeospace;numOC:byte);
@@ -292,19 +292,19 @@ begin with fig^,OC[numOC],PblocConvexe(blocConvexe)^,
 	PpolyedreConvexe(convexe[OC[numOC].nuCvx])^ do begin n1:=AN1(numOC);
 vecteurU(n1,AN2(numOC),XV,YV,ZV,HS);{vecteur directeur unitaire de l'axe}
 if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
-param:=CR2(numOC);{nombre de côtés de la base}
+param:=CR2(numOC);{nombre de cÃ´tÃ©s de la base}
 HS:=(param<3)or(param>NbCotesMax)or(param-round(param)>1E-6);
 if HS then begin NumCauseHS:=er_ActNombreDeSommetsIncorrect;exit;end;
 Ncot:=round(param);
 X0:=CR1(n1);Y0:=CR2(n1);Z0:=CR3(n1);{point de l'axe}
 n1:=AN3(numOC);{premier sommet de la base}
 with sommet[2] do begin X:=CR1(n1);Y:=CR2(n1);Z:=CR3(n1);
-	param:=XV*(X-X0)+YV*(Y-Y0)+ZV*(Z-Z0);{paramètre du centre de la base}
-	X0:=X0+param*XV;Y0:=Y0+param*YV;Z0:=Z0+param*ZV;{coordonnées du centre}
+	param:=XV*(X-X0)+YV*(Y-Y0)+ZV*(Z-Z0);{paramÃ¨tre du centre de la base}
+	X0:=X0+param*XV;Y0:=Y0+param*YV;Z0:=Z0+param*ZV;{coordonnÃ©es du centre}
 	X1:=X-X0;Y1:=Y-Y0;Z1:=Z-Z0;end;{rayon-vecteur du centre au sommet connu}
 HS:=norme3D(X1,Y1,Z1)<1E-6;
 if HS then begin NumCauseHS:=er_pointSurAxe;exit;end;
-{rayon-vecteur orthogonal au précédent dans le plan de base}
+{rayon-vecteur orthogonal au prÃ©cÃ©dent dans le plan de base}
 produitVectoriel(XV,YV,ZV,X1,Y1,Z1,X2,Y2,Z2);
 param:=CR3(numOC);{vecteur-hauteur};XV:=XV*param;YV:=YV*param;ZV:=ZV*param;
 {calcul des autres sommets de la base}
@@ -329,19 +329,19 @@ begin with fig^,OC[numOC],PblocConvexe(blocConvexe)^,
 	PpolyedreConvexe(convexe[OC[numOC].nuCvx])^ do begin n1:=AN1(numOC);
 vecteurU(n1,AN2(numOC),XV,YV,ZV,HS);{vecteur directeur unitaire de l'axe}
 if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
-param:=CR1(numOC);{nombre de côtés de la base}
+param:=CR1(numOC);{nombre de cÃ´tÃ©s de la base}
 HS:=(param<3)or(param>NbCotesMax)or(param-round(param)>1E-6);
 if HS then begin NumCauseHS:=er_ActNombreDeSommetsIncorrect;exit;end;
 NbSommets:=round(param);
 X0:=CR1(n1);Y0:=CR2(n1);Z0:=CR3(n1);{point de l'axe}
 n1:=AN3(numOC);{premier sommet de la base}
 with sommet[1] do begin X:=CR1(n1);Y:=CR2(n1);Z:=CR3(n1);
-	param:=XV*(X-X0)+YV*(Y-Y0)+ZV*(Z-Z0);{paramètre du centre de la base}
-	X0:=X0+param*XV;Y0:=Y0+param*YV;Z0:=Z0+param*ZV;{coordonnées du centre}
+	param:=XV*(X-X0)+YV*(Y-Y0)+ZV*(Z-Z0);{paramÃ¨tre du centre de la base}
+	X0:=X0+param*XV;Y0:=Y0+param*YV;Z0:=Z0+param*ZV;{coordonnÃ©es du centre}
 	X1:=X-X0;Y1:=Y-Y0;Z1:=Z-Z0;end;{rayon-vecteur du centre au sommet connu}
 HS:=norme3D(X1,Y1,Z1)<1E-6;
 if HS then begin NumCauseHS:=er_pointSurAxe;exit;end;
-{rayon-vecteur orthogonal au précédent dans le plan de base}
+{rayon-vecteur orthogonal au prÃ©cÃ©dent dans le plan de base}
 produitVectoriel(XV,YV,ZV,X1,Y1,Z1,X2,Y2,Z2);
 {calcul des autres sommets de la base}
 for i:=1 to NbSommets-1 do with sommet[i+1] do begin
@@ -405,7 +405,7 @@ xG:=0;yG:=0;zG:=0;
 for i:=1 to NbSommets do with sommet[i] do begin
 		xG:=xG+X;yG:=yG+Y;zG:=zG+Z;end;
 xG:=xG/NbSommets;yG:=yG/NbSommets;zG:=zG/NbSommets;
-{calcul des faces et arêtes}
+{calcul des faces et arÃªtes}
 if genre=ge_polygoneConvexe then calculePolygone(HS,numCauseHS)
 else calculeFacesEtAretes(HS,numCauseHS);
 if HS and casAvecSommets then case numCauseHS of
@@ -471,7 +471,7 @@ else begin
 	rayonC:=sqr(rayonC);
 	end;
 XC:=XS+XSC;YC:=YS+YSC;ZC:=ZS+ZSC;
-{recherche du repère orthogonal pour le dessin du cercle}
+{recherche du repÃ¨re orthogonal pour le dessin du cercle}
 vecteurOrthogonalUnitaire(a,b,c,XCP,YCP,ZCP);
 XCP:=XCP*rayonC;YCP:=YCP*rayonC;ZCP:=ZCP*rayonC;
 produitVectoriel(a,b,c,XCP,YCP,ZCP,XCQ,YCQ,ZCQ);
@@ -495,7 +495,7 @@ case code of
 	end;
 rayon1:=rayon1*uniteDeLongueur(numOC);
 rayon2:=rayon2*uniteDeLongueur(numOC);
-if rayon2>rayon1 then begin {la base 1 doit être la plus grande}
+if rayon2>rayon1 then begin {la base 1 doit Ãªtre la plus grande}
 	ab:=rayon1;rayon1:=rayon2;rayon2:=ab;ab:=XC1;XC1:=XC2;XC2:=ab;
 	ab:=YC1;YC1:=YC2;YC2:=ab;ab:=ZC1;ZC1:=ZC2;ZC2:=ab;end;
 HS:=rayon1<1E-10;if HS then begin numCauseHS:=er_rayonPositifOuNul;exit;end;
@@ -516,9 +516,9 @@ else begin hauteurCoupee:=rayon2*HauteurTronc/(rayon1-rayon2);
 	YS:=YC1+(YC2-YC1)*hauteurCone/hauteurTronc;
 	ZS:=ZC1+(ZC2-ZC1)*hauteurCone/hauteurTronc;end;
 rayon1Carre:=sqr(rayon1);rayon2Carre:=sqr(rayon2);
-{vecteur unitaire normal à la base 1 vers l'extérieur}
+{vecteur unitaire normal Ã  la base 1 vers l'extÃ©rieur}
 ab:=XC2C1/HauteurTronc;bb:=YC2C1/HauteurTronc;cb:=ZC2C1/HauteurTronc;
-db:=-(ab*XC1+bb*YC1+cb*ZC1);{équation du plan de la base 1}
+db:=-(ab*XC1+bb*YC1+cb*ZC1);{Ã©quation du plan de la base 1}
 vecteurOrthogonalUnitaire(ab,bb,cb,a3,b3,c3);d3:=-(a3*XC1+b3*YC1+c3*ZC1);
 XR1C1:=a3*rayon1;YR1C1:=b3*rayon1;ZR1C1:=c3*rayon1;
 XR1C2:=a3*rayon2;YR1C2:=b3*rayon2;ZR1C2:=c3*rayon2;
@@ -560,7 +560,7 @@ for i:=2 to NbFaces do with face[i] do
 	angRot:=arcCos(P^.face[i].a*P^.face[faceMere].a
 		+P^.face[i].b*P^.face[faceMere].b
 		+P^.face[i].c*P^.face[faceMere].c)*coefDouverture;
-{calcul des coefficients de rotation indépendants}
+{calcul des coefficients de rotation indÃ©pendants}
 for i:=2 to NbFaces do with face[i] do begin
 	{CRbis[1],CRbis[2]: cosinus et sinus de la rotation}
 	Crbis[1]:=cos(angRot);CRbis[2]:=sin(angRot);
@@ -590,7 +590,7 @@ for i:=2 to NbFaces do with face[i] do begin
 	CRot[11]:=CRbis[3]*CRbis[9]*CRbis[8]+CRbis[2]*CRbis[7];
 	CRot[12]:=CRbis[3]*sqr(CRbis[9])+CRbis[1];
 	end;
-{calcul des coefficients de rotations composées}
+{calcul des coefficients de rotations composÃ©es}
 for i:=2 to NbFaces do with face[i] do if faceMere<>1 then begin
 	for j:=1 to 12 do CRbis[j]:=CRot[j];
 	CRot[1]:=face[faceMere].CRot[1]+face[faceMere].CRot[2]*CRbis[1]
@@ -618,7 +618,7 @@ for i:=2 to NbFaces do with face[i] do if faceMere<>1 then begin
 	CRot[12]:=face[faceMere].CRot[10]*CRbis[4]
 		+face[faceMere].CRot[11]*CRbis[8]+face[faceMere].CRot[12]*CRbis[12];
 	end;
-{calculs des vecteurs normaux transformés par les rotations}
+{calculs des vecteurs normaux transformÃ©s par les rotations}
 with face[1] do begin a:=P^.face[1].a;b:=P^.face[1].b;c:=P^.face[1].c;
 	d:=P^.face[1].d;end;
 for i:=2 to NbFaces do with face[i] do begin
@@ -626,49 +626,49 @@ for i:=2 to NbFaces do with face[i] do begin
 	b:=P^.face[i].a*CRot[6]+P^.face[i].b*CRot[7]+P^.face[i].c*CRot[8];
 	c:=P^.face[i].a*CRot[10]+P^.face[i].b*CRot[11]+P^.face[i].c*CRot[12];
 	end;
-{données globales, sommets et arêtes de la face 1}
+{donnÃ©es globales, sommets et arÃªtes de la face 1}
 with face[1] do begin NbCotes:=P^.face[1].NbCotes;
-	{Récolte des sommets}
+	{RÃ©colte des sommets}
 	NbSommets:=0;
 	for j:=1 to NbCotes do begin inc(NbSommets);numSom[j]:=NbSommets;
 	sommet[NbSommets]:=P^.sommet[P^.face[1].numSom[j]];end;
 	numSom[NbCotes+1]:=numSom[1];
-	{installation des arêtes}
+	{installation des arÃªtes}
 	NbAretes:=0;
 	for j:=1 to NbCotes do begin inc(NbAretes);
 		with arete[NbAretes] do begin P1:=numSom[j];P2:=numSom[j+1];F1:=1;F2:=1;end;
 		end;
 	end;
-{sommets et arêtes des autres faces}
+{sommets et arÃªtes des autres faces}
 for i:=2 to NbFaces do with face[i] do begin
 	NbCotes:=P^.face[i].NbCotes;
-	{enregistrement de la charnière}
+	{enregistrement de la charniÃ¨re}
 	numSom[1]:=face[faceMere].numSom[numeroCharniere+1];
 	numSom[2]:=face[faceMere].numSom[numeroCharniere];
 	with sommet[numSom[1]] do d:=-a*X-b*Y-c*Z;
 	k:=0;
 	repeat inc(k) until (arete[k].P1=numSom[2])and(arete[k].P2=numSom[1]);
 	with arete[k] do F2:=i;
-	{calcul et création des nouveaux sommets et arêtes}
+	{calcul et crÃ©ation des nouveaux sommets et arÃªtes}
 	for j:=2 to NbCotes-1 do begin
 		if NbSommets=NbSommetsMaxPatron then begin HS:=true;
 			numCauseHS:=er_patronTropDeSommets;exit;end;
 		inc(NbSommets);
-		{récupération du sommet sur le polyèdre}
+		{rÃ©cupÃ©ration du sommet sur le polyÃ¨dre}
 		with P^.sommet[P^.face[i].numSom[j+1]] do begin
 			CRbis[1]:=X;CRbis[2]:=Y;CRbis[3]:=Z;end;
-		{calcul des coordonnées du nouveau sommet}
+		{calcul des coordonnÃ©es du nouveau sommet}
 		with sommet[NbSommets] do begin
 			X:=CRot[1]+CRbis[1]*CRot[2]+CRbis[2]*CRot[3]+CRbis[3]*CRot[4];
 			Y:=CRot[5]+CRbis[1]*CRot[6]+CRbis[2]*CRot[7]+CRbis[3]*CRot[8];
 			Z:=CRot[9]+CRbis[1]*CRot[10]+CRbis[2]*CRot[11]+CRbis[3]*CRot[12];end;
 		numSom[j+1]:=NbSommets;
-		{création de la nouvelle arête}
+		{crÃ©ation de la nouvelle arÃªte}
 		inc(NbAretes);
 		HS:=NbAretes>NbAretesMax;if HS then begin numCauseHS:=er_tropDaretes;exit;end;
 		with arete[NbAretes] do begin P1:=numSom[j];P2:=numSom[j+1];F1:=i;F2:=i;end;
 		end;
-	{arête permettant de boucler la face}
+	{arÃªte permettant de boucler la face}
 	numSom[NbCotes+1]:=numSom[1];
 	inc(NbAretes);
 	HS:=NbAretes>NbAretesMax;if HS then begin numCauseHS:=er_tropDaretes;exit;end;
@@ -678,7 +678,7 @@ end;end;
 {-----------------------------------------------------------------}
 
 {*************************************}
-{**** calcul des parties cachées *****}
+{**** calcul des parties cachÃ©es *****}
 {*************************************}
 
 procedure prepareObjetsCachants(fig:PfigureGeospace);
@@ -1087,7 +1087,7 @@ luiMeme:=NbObjetsCachants;
 while (luiMeme>0)and(numConvexeCachant[luiMeme]<>nuCvx) do dec(luiMeme);
 new(ligneAemietter);
 with ligneAemietter^ do begin
-{génératrices}
+{gÃ©nÃ©ratrices}
 for j:=1 to 2 do if not GHS[j] then begin
 	initLigne(fig,P1T[j],P2T[j]);
 	for i:=1 to NbObjetsCachants do if (i<>luiMeme) then

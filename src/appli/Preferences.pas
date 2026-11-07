@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 13-11-2002}
 unit Preferences;
@@ -39,7 +39,7 @@ uses
 
 const
   suffPref='.cfg';
-  {numéros des options dans le premier TcheckListBox}
+  {numÃ©ros des options dans le premier TcheckListBox}
   op_nouvelleFigureDuPlan=0;
   op_nouvelleFigureDeLespace=1;
   op_ouvrirFigureDuPlan=2;
@@ -64,7 +64,7 @@ const
   op_barreDoutils=21;
   op_numeroOptionMaxAvecCompatibilite=21;
   op_numeroOptionMaxSansCompatibilite=21;
-  {numéros des choix dans le second checkListBox}
+  {numÃ©ros des choix dans le second checkListBox}
   ch_interdireCreationDesHS=0;
   ch_ouvrirSurFondNoir=1;
   ch_monoFigure=2;
@@ -105,14 +105,14 @@ type
     procedure ItemEnregistrerClick(Sender: TObject);
     procedure itemQuitterClick(Sender: TObject);
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
     op_numeroOptionMaxEffectif:integer;
     texteFichierPreferences,texteInitial:ansiString;
     nomFichierPreferences:string;
     procedure adapteSelonLangue;
     procedure ecritFichierPreferences;
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   end;
 
 procedure montreFenetrePreferences;
@@ -162,7 +162,7 @@ else if strpos(texte,'Geoplan-Geospace (IT)')<>nil then langueLue:=Italien
 else if strpos(texte,'Geoplan-Geospace (EN)')<>nil then langueLue:=Anglais
 else begin result:=false;exit;end;
 installeLangueProvisoire(langueLue);
-{recherche des options à retirer}
+{recherche des options Ã  retirer}
 ajOpSi(op_nouvelleFigureDuPlan,itemNouvelleFigureDuPlan);
 ajOpSi(op_nouvelleFigureDeLespace,itemNouvelleFigureDeLespace);
 ajOpSi(op_ouvrirFigureDuPlan,phrOuvrirUneFigureDuPlan);
@@ -208,7 +208,7 @@ if po<>nil then begin
 {recherche des figures nouvelles}
 fichierG2Wtrouve:=FileExists(copy(nomComplet,1,length(nomComplet)-3)+'g2w');
 fichierG3Wtrouve:=FileExists(copy(nomComplet,1,length(nomComplet)-3)+'g3w');
-{remise en état}
+{remise en Ã©tat}
 desinstalleLangueProvisoire;
 freemem(texte,50000);
 end;end;

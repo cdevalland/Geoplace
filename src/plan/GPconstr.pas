@@ -1,52 +1,52 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 unit GPconstr;  {06-04-2004}
 interface
 uses windows,math,GCconst,GPconst,baseType,baseProc,
 	GPbasCal,GPensCm,GPnumero,GPtype,GPmodele,GPfonction;
 
-{pour être utilisé, un blocCalcul doit être initialisé avec
- PB (pile des bytes), PR (pile des réels), CpBinitial et CpBmax
- et valeurUL si une unité de longueur est utile
-HSlocal indique la validité et la valeur est PR[1](et PR[2] pour un vecteur}
-type PblocCalcul=^TblocCalcul;{pour accélérer les calculs de graphes}
+{pour Ãªtre utilisÃ©, un blocCalcul doit Ãªtre initialisÃ© avec
+ PB (pile des bytes), PR (pile des rÃ©els), CpBinitial et CpBmax
+ et valeurUL si une unitÃ© de longueur est utile
+HSlocal indique la validitÃ© et la valeur est PR[1](et PR[2] pour un vecteur}
+type PblocCalcul=^TblocCalcul;{pour accÃ©lÃ©rer les calculs de graphes}
 		 TblocCalcul=object(TblocCalculCommunPlan) {et aussi pour les calculs externes}
 		 public
 			 aucunCalcul,bc_HSlocal:boolean;
 			 NbParamC,NbVar:byte;
 		private
-			placeParam:word;{place dans la pile des réels de la valeur numériqur
-			du parametre pilote pour un graphe paramétrique}
+			placeParam:word;{place dans la pile des rÃ©els de la valeur numÃ©riqur
+			du parametre pilote pour un graphe paramÃ©trique}
 			end;
 
 procedure Milieu(fig:PfigureGeoplan;nu1,nu2:byte;var xm,ym:real);      
@@ -63,11 +63,11 @@ procedure ConstruitObjetsLiesAfenetre(fig:PfigureGeoplan);
 procedure calculValeurBlocCalcul(fig:PfigureGeoplan;blocCalcul:PblocCalcul);
 function valeurExpression(fig:PfigureGeoplan;numObj,numRelatifExpr,numresultat:byte):real;
 {exemple: X:=valeur expression(fig,num,3,5) renvoie la valeur de
-la 3° expression de l'objet num, stockée aussi dans le 5° CR de cet objet.
-Ce CR sert aussi à récupérer la valeur de l'expression si elle est constante
-Si l'expression était vectorielle, la 2° coordonnee serait
-stockée dans le CR numéro 6 et X ne serait que la première coordonnée
-Le booléen HS de l'objet est affecté par l'exécution de la fonction}
+la 3Â° expression de l'objet num, stockÃ©e aussi dans le 5Â° CR de cet objet.
+Ce CR sert aussi Ã  rÃ©cupÃ©rer la valeur de l'expression si elle est constante
+Si l'expression Ã©tait vectorielle, la 2Â° coordonnee serait
+stockÃ©e dans le CR numÃ©ro 6 et X ne serait que la premiÃ¨re coordonnÃ©e
+Le boolÃ©en HS de l'objet est affectÃ© par l'exÃ©cution de la fonction}
 {-----------------------------------------------------------------}
 implementation
 
@@ -134,7 +134,7 @@ begin with fig^do begin distPtDr:=0;vecteurU(n2,n3,XV,YV,HS);if HS then exit;
 distPtDr:=distPtDrPV(CR1(n1),CR2(n1),CR1(n2),CR2(n2),XV,YV);end;end;
 {-----------------------------------------------------------------}
 procedure rotationCS(fig:PfigureGeoplan;nC,n1,num:byte;cosi,sinu:real);
-{nC centre ; n1 point à faire tourner ; num résultat}
+{nC centre ; n1 point Ã  faire tourner ; num rÃ©sultat}
 var X1,Y1:real;
 begin with fig^ do with OC[num] do begin vecteurN(nC,n1,X1,Y1);
 CR[nuCR]:=CR1(nC)+cosi*X1-sinu*Y1;
@@ -148,7 +148,7 @@ CR[nuCR]:=CR1(centre)+Rcosinus*X1-Rsinus*Y1;
 CR[nuCR+1]:=CR2(centre)+Rsinus*X1+Rcosinus*Y1;end;end;
 {-----------------------------------------------------------------}
 procedure interCercles(fig:PfigureGeoplan;n1,n2,num:byte);
-{n1 n2 cercles ;num résultat}
+{n1 n2 cercles ;num rÃ©sultat}
 var X1,Y1,R1,X2,Y2,R2,A,B,C,no:real;sens:integer;
 begin with fig^ do with OC[num] do begin
 X1:=CR1(n1);Y1:=CR2(n1);R1:=CR3(n1);X2:=CR1(n2);Y2:=CR2(n2);R2:=CR3(n2);
@@ -157,7 +157,7 @@ A:=-2*(X1-X2);B:=-2*(Y1-Y2);C:=X1*X1+Y1*Y1-R1*R1-X2*X2-Y2*Y2+R2*R2;
 no:=hypot(A,B);HS:=no<1E-6;if HS then begin numCauseHS:=er_CentresConfondus;exit;end;
 A:=A/no;B:=B/no;C:=C/no;
 if code=cm_InterCC2pts then begin if sensPositif then sens:=1
-  else sens:=-1 end else {n3 déjà connu}
+  else sens:=-1 end else {n3 dÃ©jÃ  connu}
 	begin HS:=not(pointSurCercle(fig,AN3(num),n1)and pointSurCercle(fig,AN3(num),n2));
 		if HS then begin NumCauseHS:=er_PremierPoint;exit;end;
 	vecteurN(n1,AN3(num),X2,Y2);
@@ -199,8 +199,8 @@ begin if fig^.OC[num].enDegres then ang:=ang*pi/180;
 defAnalRotCS(fig,cos(ang),sin(ang),num);end;
 {-----------------------------------------------------------------}
 procedure appliqueANumCR1CR2(fig:PfigureGeoplan;X1,Y1:real;NAp,num:byte);
-{applique une transformation prédéfinie NAp au point X1 Y1
-pour obtenir le point de numéro num}
+{applique une transformation prÃ©dÃ©finie NAp au point X1 Y1
+pour obtenir le point de numÃ©ro num}
 begin with fig^ do with OC[num] do begin
 CR[nuCR]:=X1*CR1(NAp)+Y1*CR2(NAp)+CR3(NAp);
 CR[nuCR+1]:=X1*CR4(NAp)+Y1*CR5(NAp)+CR6(NAp);end;end;
@@ -209,7 +209,7 @@ procedure coordonneesVdansRep(fig:PfigureGeoplan;nuR:byte;Xa,Ya:real;
 													var Xn,Yn:real);
 var X1,Y1,X2,Y2:real;var valable:boolean;
 begin with fig^ do if nuR=4 {oxy} then begin Xn:=Xa;Yn:=Ya;end
-else if (CR4(nuR)=0)and(CR5(nuR)=0){Repere à axes parallèles à oxy}  then
+else if (CR4(nuR)=0)and(CR5(nuR)=0){Repere Ã  axes parallÃ¨les Ã  oxy}  then
 	begin Xn:=Xa/CR3(nuR);Yn:=Ya/CR6(nuR);end
 else coordonneesV(CR3(nuR),CR4(nuR),CR5(nuR),CR6(nuR),Xa,Ya,Xn,Yn,valable);
 end;
@@ -218,22 +218,22 @@ procedure coordonneesNdansRep(fig:PfigureGeoplan;nuP,nuR:byte;
 																		var Xn,Yn:real);
 var Xa,Ya:real;
 begin with fig^do if nuR=4 {oxy} then begin Xn:=CR1(nuP);Yn:=CR2(nuP);end
-else begin vecteurN(nuR,nuP,Xa,Ya);{normalement, vecteurN attends 2 numéros de points;
-	mais comme les 2 premiers réels associés à un repère sont les coordonnées de son
-	origine, l'envoi de son numero revient à l'envoi du numéro de son origine}
+else begin vecteurN(nuR,nuP,Xa,Ya);{normalement, vecteurN attends 2 numÃ©ros de points;
+	mais comme les 2 premiers rÃ©els associÃ©s Ã  un repÃ¨re sont les coordonnÃ©es de son
+	origine, l'envoi de son numero revient Ã  l'envoi du numÃ©ro de son origine}
 coordonneesVdansRep(fig,nuR,Xa,Ya,Xn,Yn);end;end;
 {-----------------------------------------------------------------}
 procedure EquationDroiteABC(fig:PfigureGeoplan;num:byte);
 const eps=0.0005;
 var nul1,nul2,reussi:boolean;intA,intB:integer;
-		n1{repère},n2,n3{droite}:byte;
+		n1{repÃ¨re},n2,n3{droite}:byte;
 		X1,Y1,X2,Y2:real;{coordonnees de 2 points de la droite}
-		A,B,C:real;{coefs sous la forme AX+BY=C affectés en CR4,CR5,CR6}
+		A,B,C:real;{coefs sous la forme AX+BY=C affectÃ©s en CR4,CR5,CR6}
 begin with fig^ do with OC[num] do begin
 n1:=AN1(num);n2:=AN2(num);n3:=AN3(num);X1:=CR1(n2);Y1:=CR2(n2);
 if n3<>0 then begin X2:=CR1(n3);Y2:=CR2(n3);end
 	else begin X2:=X1+CR3(n2);Y2:=Y1+CR4(n2);end;
-if n1<>4 then begin {changement de coordonnées}
+if n1<>4 then begin {changement de coordonnÃ©es}
 	coordonneesVDansRep(fig,n1,X1-CR1(n1),Y1-CR2(n1),X1,Y1);
 	coordonneesVDansRep(fig,n1,X2-CR1(n1),Y2-CR2(n1),X2,Y2);end;
 A:=Y2-Y1;B:=X1-X2;HS:=not unitariseSiPossible(A,B);if HS then exit;
@@ -246,15 +246,15 @@ else if code=cm_F9equationdroite then begin
 C:=A*X1+B*Y1;CR[nuCR+3]:=A;CR[nuCR+4]:=B;CR[nuCR+5]:=C;end;end;
 {-----------------------------------------------------------------}
 procedure calculeXYminMaxRepere(fig:PfigureGeoplan;numRep:byte);
-{calcule XYminMax d'un nouveau repere par rapport à Oxy et à la fenêtre}
+{calcule XYminMax d'un nouveau repere par rapport Ã  Oxy et Ã  la fenÃªtre}
 var Xmin,Ymin,Xmax,Ymax,X,Y,X0,Y0:real;
 	procedure chCoord(Xoxy,Yoxy:real;var Xrep,Yrep:real);
 	begin coordonneesVdansRep(fig,numRep,Xoxy-X0,Yoxy-Y0,Xrep,Yrep);
 		Xrep:=Xrep;Yrep:=Yrep;end;
 begin with fig^ do with OC[numRep] do begin X0:=CR1(numRep);Y0:=CR2(numRep);
 chCoord(CR[7],CR[9],Xmin,Ymin);
-{CR[7]gauche,CR[9]bas de la fenêtre/repère Oxy transformés en
-Xmin,Ymin de la fenêtre/nouveau repère}
+{CR[7]gauche,CR[9]bas de la fenÃªtre/repÃ¨re Oxy transformÃ©s en
+Xmin,Ymin de la fenÃªtre/nouveau repÃ¨re}
 chCoord(CR[8],CR[10],Xmax,Ymax);
 {idem avec CR[8]droit,CR[10]haut}
 {on reclasse maintenant dans le bon ordre ces Xmin,Ymin,Xmax,Ymax}
@@ -279,35 +279,35 @@ begin with fig^,{OC[numOC],}EX[numEx] do begin
 new(blocCalculCommunPlan);with blocCalculCommunPlan^ do begin
 echec:=false;bcc_initBlocCalculCommun;
 if constante then begin dispose(blocCalculCommunPlan);exit;end;
-	 {on récupère la pile des bytes dans le tableau des BC}
+	 {on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 genreResultat:=bcc_PB[1];Nbparam:=bcc_PB[2];NbVar:=bcc_PB[3];
 if EXnoBC<NbParam+NbVar+5 {AUCUN CALCUL A FAIRE} then begin
 	 {cas x = a ou vect u = v ou f(x,y) = a ou f(x) = vect v}
-	if NbParam=1 then begin i:=bcc_PB[4];{numéro de l'unique antécédent}
+	if NbParam=1 then begin i:=bcc_PB[4];{numÃ©ro de l'unique antÃ©cÃ©dent}
 		res1:=CR1(i);if genreResultat in[ge_vecteur,ge_complexe] then res2:=CR2(i);end
-	 {cas f(x,y)=y ou équivalent}
-	else {pas d'antécédent} begin
-		i:=bcc_PB[EXnoBC];{numéro de la première valeur recue à prendre}
+	 {cas f(x,y)=y ou Ã©quivalent}
+	else {pas d'antÃ©cÃ©dent} begin
+		i:=bcc_PB[EXnoBC];{numÃ©ro de la premiÃ¨re valeur recue Ã  prendre}
 		res1:=ReelsRecu[i];
 		if genreResultat in[ge_vecteur,ge_complexe] then res2:=ReelsRecu[i+1];end;
 	dispose(blocCalculCommunPlan);exit;end;
-{  préparation de la pile des réels:
-	1 à 3: résultat;
-	4 à 12: variables muettes;
-	13 à 40: valeurs des constantes (max 28)
-	41 à 80: valeurs des paramètres (max 26 avec au maximum 40 places)
-	81 à 180: résultats intermédiaires (100 places au maximum)}
-for i:=1 to 9 do bcc_PR[i+3]:=reelsRecu[i]; {enregistre réels reçus}
-for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-j:=40;{récupération des valeurs des paramètres antécédents}
+{  prÃ©paration de la pile des rÃ©els:
+	1 Ã  3: rÃ©sultat;
+	4 Ã  12: variables muettes;
+	13 Ã  40: valeurs des constantes (max 28)
+	41 Ã  80: valeurs des paramÃ¨tres (max 26 avec au maximum 40 places)
+	81 Ã  180: rÃ©sultats intermÃ©diaires (100 places au maximum)}
+for i:=1 to 9 do bcc_PR[i+3]:=reelsRecu[i]; {enregistre rÃ©els reÃ§us}
+for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 for i:=1 to NbParam do begin
-	num:=bcc_PB[3+i]; {numéro du ième antécédent}
+	num:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
 	if OC[num].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables,
     ge_fonctionDeCdansC] then continue;
 	inc(j);bcc_PR[j]:=CR1(num);
 	if OC[num].genre in [ge_point,ge_vecteur,ge_complexe] then begin
-		inc(j);bcc_PR[j]:=CR2(num);end; {2° coordonnée enregistrée}
+		inc(j);bcc_PR[j]:=CR2(num);end; {2Â° coordonnÃ©e enregistrÃ©e}
 	end;
 bcc_valeurUL:=UniteDeLongueur(numOC);
 bccPlan_fig:=fig;
@@ -326,9 +326,9 @@ begin with fig^ do if not EX[numExpr].constante then
 {-----------------------------------------------------------------}
 function valeurExpression(fig:PfigureGeoplan;
 					 numObj,numRelatifExpr,numresultat:byte):real;
-{calcule la valeur de l'expression de numéro relatif connu par rapport
-à l'objet (numobj) auquel elle appartient et range le résultat dans
-le bon CR calculé à partir de numresultat et dans le CR suivant s'il
+{calcule la valeur de l'expression de numÃ©ro relatif connu par rapport
+Ã  l'objet (numobj) auquel elle appartient et range le rÃ©sultat dans
+le bon CR calculÃ© Ã  partir de numresultat et dans le CR suivant s'il
 s'agit d'une expression vectorielle}
 var numExpr:word;reelsRecus:R1tab;res1,res2:real;
 begin with fig^ do with OC[numObj] do begin
@@ -338,14 +338,14 @@ else begin calculExpression(fig,numObj,numExpr,reelsRecus,res1,res2,HS);
 	if HS then NumCauseHS:=er_ActCalculImpossible;
 	if not HS then begin CR[nuCR+numResultat-1]:=res1;
 		if BC[EX[numExpr].EXnuBC] in[ge_vecteur,ge_complexe] then
-			CR[nuCR+numResultat]:=res2;{2°coordonnée vecteur}end;
+			CR[nuCR+numResultat]:=res2;{2Â°coordonnÃ©e vecteur}end;
 	valeurExpression:=res1;end;end;end;
 {-----------------------------------------------------------------}
 procedure executeCalcul(fig:PfigureGeoplan;num:byte);
 var UL,X1,Y1,X2,Y2,no,r1,r2:real;i,n1,n2,n3,n4,nuDr1:byte;j:word;
-	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectée dans CR3
+	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectÃ©e dans CR3
 	si c'est un scalaire et CR3,CR4 si c'est un vecteur, et dans ce cas,
-	scal ne renvoie que la première coordonnée}
+	scal ne renvoie que la premiÃ¨re coordonnÃ©e}
  		begin scal:=valeurExpression(fig,num,nu,k);end;
 	procedure aff(k:byte;X:real);            {affecte X en CRk}
 	begin with fig^ do CR[OC[num].nuCR+k-1]:=X;end;
@@ -393,7 +393,7 @@ case code of
 case code of
 	cm_CalOrdonneePointDansPlan,cm_CalOrdonneeVecteur:aff(1,r2);
 	cm_F9coordonneesPoint:begin aff(4,r1);aff(5,r2);end;
-	else aff(1,r1);{autres scalaires géométriques}
+	else aff(1,r1);{autres scalaires gÃ©omÃ©triques}
 	end;
 end;end;
 {-----------------------------------------------------------------}
@@ -417,14 +417,14 @@ NbPt:=1;pointsIsoles:=not avecInterpolation;
 tmin:=CR3(numGraphe);tmax:=CR4(numGraphe);
 if tmin>tmax then begin t:=tmin;tmin:=tmax;tmax:=t;end;
 if tmin<borneInf then tmin:=borneInf;if tmax>borneSup then tmax:=borneSup;
-{préparation du repère}
-c1:=XorigEcr+CR1(numRep)*uXecr;{origine du repere en coordonnees écran}
+{prÃ©paration du repÃ¨re}
+c1:=XorigEcr+CR1(numRep)*uXecr;{origine du repere en coordonnees Ã©cran}
 c2:=YorigEcr-CR2(numRep)*uXecr;
-c3:=CR3(numRep)*uXecr;c4:=-CR4(numRep)*uXecr;{vecteur 1 en coordonnees écran}
-c5:=CR5(numRep)*uXecr;c6:=-CR6(numRep)*uXecr;{vecteur 2 en coordonnees écran}
-{correction des bornes pour tenir compte du repère}
-if tmin<CR7(numRep) then tmin:=CR7(numRep);{CR7: xmin du repère}
-if tmax>CR8(numRep) then tmax:=CR8(numRep); {CR8:xmax du repère}
+c3:=CR3(numRep)*uXecr;c4:=-CR4(numRep)*uXecr;{vecteur 1 en coordonnees Ã©cran}
+c5:=CR5(numRep)*uXecr;c6:=-CR6(numRep)*uXecr;{vecteur 2 en coordonnees Ã©cran}
+{correction des bornes pour tenir compte du repÃ¨re}
+if tmin<CR7(numRep) then tmin:=CR7(numRep);{CR7: xmin du repÃ¨re}
+if tmax>CR8(numRep) then tmax:=CR8(numRep); {CR8:xmax du repÃ¨re}
 HS:=tmin>tmax;if HS then begin NumCauseHS:=er_BornesHorsFenetre;exit;end;
 {calcul du pas ou du nombre de termes}
 HS:=tmax-tmin<1E-10;
@@ -449,21 +449,21 @@ var i,nu,pas,etat:byte;j,NbPt,NbPtMax:word;
 		numSuiteOuFonction:byte;
 		Nmin,Nmax:word;{pour les suites}
 		casConstante:boolean;
-	{état en entrée: 0:point précédent absent ou HS
-								 1:point précédent valide mais non relié au point d'avant
-								 2:point précédent lié au point d'avant
-		état en sortie: 0:point HS
-								 1:point valide mais non relié au point d'avant
-								 2:point lié au point d'avant
-	Xdir,Ydir:vecteur directeur unitaire de la dernière direction reliée
-	Xprec,Yprec:dernières coordonnees calculées
-	X,Y: coordonnées du nouveau point}
+	{Ã©tat en entrÃ©e: 0:point prÃ©cÃ©dent absent ou HS
+								 1:point prÃ©cÃ©dent valide mais non reliÃ© au point d'avant
+								 2:point prÃ©cÃ©dent liÃ© au point d'avant
+		Ã©tat en sortie: 0:point HS
+								 1:point valide mais non reliÃ© au point d'avant
+								 2:point liÃ© au point d'avant
+	Xdir,Ydir:vecteur directeur unitaire de la derniÃ¨re direction reliÃ©e
+	Xprec,Yprec:derniÃ¨res coordonnees calculÃ©es
+	X,Y: coordonnÃ©es du nouveau point}
 
 	procedure controleAvecMilieu;
 	var X11,Y11,X21,Y21,Xmil,Ymil,Ymil2:real;HS:boolean;
 	begin Xmil:=(t+tprec)/2;HS:=false;
   calculeImageFonction(fig,numSuiteOuFonction,Xmil,0,0,HS,Ymil,Ymil2);
-  {le résultat de Ymil2 est inutilisé car ici les fonctions sont à valeur réelle}
+  {le rÃ©sultat de Ymil2 est inutilisÃ© car ici les fonctions sont Ã  valeur rÃ©elle}
   if HS then begin etat:=1;exit;end;
 	X11:=Xmil-Xprec;X21:=XL-Xmil;Y11:=Ymil-Yprec;Y21:=YL-Ymil;
 	if not unitariseSiPossible(X11,Y11) or not unitariseSiPossible(X21,Y21) then
@@ -505,14 +505,14 @@ if not casSuite then begin c1:=CR1(numGraphe);{futur NbPtMax}
 NbPt:=1;etat:=0;
 tmin:=CR3(numGraphe);tmax:=CR4(numGraphe);
 if tmin>tmax then begin t:=tmin;tmin:=tmax;tmax:=t;end;
-{préparation du repère}
-c1:=XorigEcr+CR1(numRep)*uXecr;{origine du repere en coordonnees écran}
+{prÃ©paration du repÃ¨re}
+c1:=XorigEcr+CR1(numRep)*uXecr;{origine du repere en coordonnees Ã©cran}
 c2:=YorigEcr-CR2(numRep)*uXecr;
-c3:=CR3(numRep)*uXecr;c4:=-CR4(numRep)*uXecr;{vecteur 1 en coordonnees écran}
-c5:=CR5(numRep)*uXecr;c6:=-CR6(numRep)*uXecr;{vecteur 2 en coordonnees écran}
-{correction des bornes pour tenir compte du repère}
-if tmin<CR7(numRep) then tmin:=CR7(numRep);{CR7: xmin du repère}
-if tmax>CR8(numRep) then tmax:=CR8(numRep); {CR8:xmax du repère}
+c3:=CR3(numRep)*uXecr;c4:=-CR4(numRep)*uXecr;{vecteur 1 en coordonnees Ã©cran}
+c5:=CR5(numRep)*uXecr;c6:=-CR6(numRep)*uXecr;{vecteur 2 en coordonnees Ã©cran}
+{correction des bornes pour tenir compte du repÃ¨re}
+if tmin<CR7(numRep) then tmin:=CR7(numRep);{CR7: xmin du repÃ¨re}
+if tmax>CR8(numRep) then tmax:=CR8(numRep); {CR8:xmax du repÃ¨re}
 HS:=tmin>tmax;if HS then begin NumCauseHS:=er_BornesHorsFenetre;exit;end;
 {calcul du pas ou du nombre de termes}
 if casSuite then begin if tmin<0 then tmin:=0;if tmax>30000 then tmax:=30000;
@@ -520,7 +520,7 @@ if casSuite then begin if tmin<0 then tmin:=0;if tmax>30000 then tmax:=30000;
 	Nmin:=round(tmin);if Nmin<tmin then inc(Nmin);
 	Nmax:=round(tmax);if Nmax>tmax then dec(Nmax);
 	HS:=Nmin>Nmax;if HS then begin NumCauseHS:=er_BornesIncorrectes;exit;end;
-	if NbPCmaxPC<Nmax-Nmin+1 then {on ne peut représenter tous les termes}
+	if NbPCmaxPC<Nmax-Nmin+1 then {on ne peut reprÃ©senter tous les termes}
 		Nmax:=Nmin+NbPCmaxPC-1;
 	tmin:=Nmin;pa:=1;NbPtMax:=Nmax-Nmin+1;
 end else {pas suite} begin HS:=tmax-tmin<1E-10;
@@ -544,21 +544,21 @@ end;end;
 procedure construitGraphe(fig:PfigureGeoplan;numRep,numGraphe:byte);
 var i,nu,pas,etat:byte;j,NbPt,NbPtMax:word;
 		numExprX,numExprY,numResX,numResY:word;
-		 {numéros des expressions des coordonnées du point}
+		 {numÃ©ros des expressions des coordonnÃ©es du point}
 		pa,c1,c2,c3,c4,c5,c6,Xdir,Ydir,XL,YL,
 		Xprec,Yprec,t,tprec,tmin,tmax,cosVec:real;
 		blocCalculX,blocCalculY:PblocCalcul;
 		casPolaire,casParam,casPremier:boolean;
 		casConstante:boolean;
-	{état en entrée: 0:point précédent absent ou HS
-								 1:point précédent valide mais non relié au point d'avant
-								 2:point précédent lié au point d'avant
-		état en sortie: 0:point HS
-								 1:point valide mais non relié au point d'avant
-								 2:point lié au point d'avant
-	Xdir,Ydir:vecteur directeur unitaire de la dernière direction reliée
-	Xprec,Yprec:dernières coordonnees calculées
-	X,Y: coordonnées du nouveau point}
+	{Ã©tat en entrÃ©e: 0:point prÃ©cÃ©dent absent ou HS
+								 1:point prÃ©cÃ©dent valide mais non reliÃ© au point d'avant
+								 2:point prÃ©cÃ©dent liÃ© au point d'avant
+		Ã©tat en sortie: 0:point HS
+								 1:point valide mais non reliÃ© au point d'avant
+								 2:point liÃ© au point d'avant
+	Xdir,Ydir:vecteur directeur unitaire de la derniÃ¨re direction reliÃ©e
+	Xprec,Yprec:derniÃ¨res coordonnees calculÃ©es
+	X,Y: coordonnÃ©es du nouveau point}
 
 	procedure calcul(tt:real;var XX,YY:real;var HS:boolean);
 	begin with blocCalculY^ do begin bcc_PR[placeParam]:=tt;
@@ -608,7 +608,7 @@ var i,nu,pas,etat:byte;j,NbPt,NbPtMax:word;
 	placeParam:=4;bc_HSlocal:=false;casConstante:=constante;
 	if constante then begin aucunCalcul:=true;bcc_PR[1]:=CR[numRes];
 		exit;end;
-	{on récupère la pile des bytes dans le tableau des BC}
+	{on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 	j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 	NbparamC:=bcc_PB[2];NbVar:=bcc_PB[3];
 	if EXnoBC<NbParamC+NbVar+5 {pas de calculs: x=a ou x=t} then begin
@@ -616,16 +616,16 @@ var i,nu,pas,etat:byte;j,NbPt,NbPtMax:word;
 		end else begin {x=t}placeParam:=1;end;
 		aucunCalcul:=true;exit;end;
 	aucunCalcul:=false;
-	{  préparation de la pile des réels}
-	for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-	j:=40;{récupération des valeurs des paramètres antécédents}
+	{  prÃ©paration de la pile des rÃ©els}
+	for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+	j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 	for i:=1 to NbParamC do begin
-		nu:=bcc_PB[3+i]; {numéro du ième antécédent}
+		nu:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
 		if OC[nu].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables,
     ge_fonctionDeCdansC] then continue;
 		inc(j);bcc_PR[j]:=CR1(nu);
 		if OC[nu].genre in [ge_point,ge_vecteur] then begin
-			inc(j);bcc_PR[j]:=CR2(nu);end; {2° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);end; {2Â° coordonnÃ©e enregistrÃ©e}
 		end;
 	bcc_CpBinitial:=NbParamC+NbVar+4;bcc_CpBmax:=ExNoBC;
 	bcc_valeurUL:=uniteDeLongueur(numGraphe);
@@ -644,22 +644,22 @@ NbPtMax:=round(c1);
 NbPt:=1;etat:=0;
 tmin:=CR3(numGraphe);tmax:=CR4(numGraphe);
 if tmin>tmax then begin t:=tmin;tmin:=tmax;tmax:=t;end;
-{préparation du repère}
-c1:=XorigEcr+CR1(numRep)*uXecr;{origine du repere en coordonnees écran}
+{prÃ©paration du repÃ¨re}
+c1:=XorigEcr+CR1(numRep)*uXecr;{origine du repere en coordonnees Ã©cran}
 c2:=YorigEcr-CR2(numRep)*uXecr;
-c3:=CR3(numRep)*uXecr;c4:=-CR4(numRep)*uXecr;{vecteur 1 en coordonnees écran}
-c5:=CR5(numRep)*uXecr;c6:=-CR6(numRep)*uXecr;{vecteur 2 en coordonnees écran}
-{correction des bornes pour tenir compte du repère}
+c3:=CR3(numRep)*uXecr;c4:=-CR4(numRep)*uXecr;{vecteur 1 en coordonnees Ã©cran}
+c5:=CR5(numRep)*uXecr;c6:=-CR6(numRep)*uXecr;{vecteur 2 en coordonnees Ã©cran}
+{correction des bornes pour tenir compte du repÃ¨re}
 if code=cm_grapheFonction then begin
-	if tmin<CR7(numRep) then tmin:=CR7(numRep);{CR7: xmin du repère}
-	if tmax>CR8(numRep) then tmax:=CR8(numRep); {CR8:xmax du repère}
+	if tmin<CR7(numRep) then tmin:=CR7(numRep);{CR7: xmin du repÃ¨re}
+	if tmax>CR8(numRep) then tmax:=CR8(numRep); {CR8:xmax du repÃ¨re}
 	HS:=tmin>tmax;if HS then begin NumCauseHS:=er_BornesHorsFenetre;exit;end;
 end;
 {calcul du pas}
 HS:=tmax-tmin<1E-10;
 if HS then begin NumCauseHS:=er_BornesIncorrectes;exit;end;
 pa:=(tmax-tmin)/(NbPtMax-1);
-{numéros des expressions et valeurs si constantes}
+{numÃ©ros des expressions et valeurs si constantes}
 if casParam then begin
 	numExprX:=EX4(numGraphe);numExprY:=numExprX+1;{EX5}
 	numResX:=nuCR+4;{CR5} numResY:=numResX+1;{CR6}
@@ -711,9 +711,9 @@ end;end;
 procedure ConstruitPoint(fig:PfigureGeoplan;num:byte);
 var X0,Y0,X1,Y1,X2,Y2,u,v,w,t,det,R:real;sens:integer;
 		i,n1,n2,n3,n4,n5:byte;j:word;
-	function scal(nu,k:byte):real;{scal(1,3): valeur de EX1 affectée dans CR3
+	function scal(nu,k:byte):real;{scal(1,3): valeur de EX1 affectÃ©e dans CR3
 	si c'est un scalaire et CR3,CR4 si c'est un vecteur, et dans ce cas,
-	scal ne renvoie que la première coordonnée}
+	scal ne renvoie que la premiÃ¨re coordonnÃ©e}
 		begin scal:=valeurExpression(fig,num,nu,k);end;
 	procedure aff(X,Y:real);            {affecte X en CR1 et Y en CR2}
 		begin with fig^ do with OC[num] do begin
@@ -723,7 +723,7 @@ j:=nuAN;i:=noAN;if i>0 then n1:=AN[j];if i>1 then n2:=AN[j+1];
 if i>2 then n3:=AN[j+2];if i>3 then n4:=AN[j+3];if i>4 then n5:=AN[j+4];
 case code of
 {points mobiles}
-	cm_PointACoordonneesEntieres{repère n1}:begin u:=CR3(num);v:=CR4(num);
+	cm_PointACoordonneesEntieres{repÃ¨re n1}:begin u:=CR3(num);v:=CR4(num);
 		if n1=4 {oxy} then aff(u,v) else
 			aff(CR1(n1)+u*CR3(n1)+v*CR5(n1),CR2(n1)+u*CR4(n1)+v*CR6(n1));
 	end;
@@ -739,19 +739,19 @@ case code of
 		if HS then begin NumCauseHS:=er_demiDroiteInvalide;exit;end;
 		t:=CR3(num);aff(CR1(n1)+t*X1,CR2(n1)+t*Y1);
 	end;
-	cm_PointMobileSurCercle:{cercle n1, paramètre CR3 radians}begin
+	cm_PointMobileSurCercle:{cercle n1, paramÃ¨tre CR3 radians}begin
 		t:=CR3(num);R:=CR3(n1);aff(CR1(n1)+R*cos(t),CR2(n1)+R*sin(t));
 	end;
-	cm_PointMobileSurArc:{pt/arc n1 extrémités stockées en degrés}begin
+	cm_PointMobileSurArc:{pt/arc n1 extrÃ©mitÃ©s stockÃ©es en degrÃ©s}begin
 		X1:=CR4(n1);X2:=CR5(n1);if X2<X1 then X2:=X2+360;
 		t:=(X1+(X2-X1)*CR3(num))*pi/180;
 		aff(CR1(n1)+CR3(n1)*cos(t),CR2(n1)+CR3(n1)*sin(t));
 	end;
-	cm_PointDansCadre:{cadre n1, paramètres relatifs en CR3,CR4}begin
+	cm_PointDansCadre:{cadre n1, paramÃ¨tres relatifs en CR3,CR4}begin
 		X1:=CR1(n1);Y1:=CR2(n1);
 		aff(X1+(CR3(n1)-X1)*CR3(num),Y1+(CR4(n1)-Y1)*CR4(num));
 	end;
-{points repérés}
+{points repÃ©rÃ©s}
 	cm_PointRepereSurCercle:{cerc n1, angle E1,CR3/ox}begin
 		R:=CR3(n1);t:=scal(1,3);if HS then exit;
 		if enDegres then t:=t*pi/180;{conversion en radians}
@@ -759,7 +759,7 @@ case code of
 	cm_PointRepereSurDroite:begin t:=scal(1,3);if HS then exit;
 		vecteurN(n1,n2,X1,Y1);HS:=hypot(X1,Y1)<1E-10;if HS then begin NumCauseHS:=er_droiteInvalide;;exit;end;
 		aff(CR1(n1)+t*X1,CR2(n1)+t*Y1);end;
-	cm_PointRepereDansPlan{coord(E1/CR3;E2/CR4) repère n1}:begin
+	cm_PointRepereDansPlan{coord(E1/CR3;E2/CR4) repÃ¨re n1}:begin
 		u:=scal(1,3);if HS then exit;v:=scal(2,4);if HS then exit;
 		if n1=4 {oxy} then aff(u,v) else
 		aff(CR1(n1)+u*CR3(n1)+v*CR5(n1),CR2(n1)+u*CR4(n1)+v*CR6(n1));end;
@@ -794,8 +794,8 @@ case code of
 			t:=t+u;n1:=AN[nuAN+i-1];X1:=X1+u*CR1(n1);Y1:=Y1+u*CR2(n1);end;
 		HS:=abs(t)<1E-10;if HS then begin numCauseHS:=er_BarycentreInexistant;exit;end;
 		aff(X1/t,Y1/t);end;
-{point placé par distance sur demi-droite}
-	cm_PointRepereSurDemiDroite:{sur [n1n2) ou ox ou oy, à E1/CR3 de n1} begin
+{point placÃ© par distance sur demi-droite}
+	cm_PointRepereSurDemiDroite:{sur [n1n2) ou ox ou oy, Ã  E1/CR3 de n1} begin
 		t:=scal(1,3);if HS then exit;
 		HS:=t<0;if HS then begin NumCauseHS:=er_ActDistanceNegative;exit;end;
 		vecteurU(n1,n2,X1,Y1,HS);if HS then begin NumCauseHS:=er_demiDroiteInvalide;exit;end;
@@ -820,7 +820,7 @@ case code of
 	end;
 	cm_CentreCerclePredefini:aff(CR1(n1),CR2(n1));
 
-{images: n1 est toujours le numéro de l'antécédent}
+{images: n1 est toujours le numÃ©ro de l'antÃ©cÃ©dent}
 	cm_ParPredefinie:{n2}appliqueANumCR1CR2(fig,CR1(n1),CR2(n1),n2,num);
 	cm_ParTranslation:begin scal(1,3);if HS then exit;
 		aff(CR1(n1)+CR3(num),CR2(n1)+CR4(num));end;
@@ -847,7 +847,7 @@ case code of
 		if (abs(t)<1E-10) then begin HS:=true;numCauseHS:=er_RapportHomothetieNonNul;exit;end;
 		bary2N(fig,n1,n2,num,t,1-t);
 	end;
-  cm_ParProjectionSurDroiteParallelementADroite:{sur droite n2n3 parallèlement à droite n4n5}
+  cm_ParProjectionSurDroiteParallelementADroite:{sur droite n2n3 parallÃ¨lement Ã  droite n4n5}
     begin
      vecteurU(n4,n5,X1,Y1,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		 vecteurU(n2,n3,X2,Y2,HS);if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
@@ -876,7 +876,7 @@ case code of
 		similitudeCSR(fig,n2,n1,num,(X1*X2+Y1*Y2)/t,(X1*Y2-X2*Y1)/t);end;
 end;{of case}
 if libre and not HS then scal(NoEX,NoCR);
-	{mise à jour du pas: dernière EX dans dernier CR}
+	{mise Ã  jour du pas: derniÃ¨re EX dans dernier CR}
 end;end;
 {-----------------------------------------------------------------}
 procedure CalculeHS(fig:PfigureGeoplan;num:byte);
@@ -890,8 +890,8 @@ HS:=false;
 if code in [cm_comTrace,cm_comTraceAlaDemande] then exit;
 ListeAntecedents(fig,num,NbAnte,listeAnte);
 {cas particulier: commande de tableau de valeurs:
-les variables à afficher peuvent être HS pour la valeur actuelle du pilote,
-mais ne le seront peut-être pas pour toutes les valeurs du tableau}
+les variables Ã  afficher peuvent Ãªtre HS pour la valeur actuelle du pilote,
+mais ne le seront peut-Ãªtre pas pour toutes les valeurs du tableau}
 if code=cm_comTableauDeValeurs then begin ensAnteHorsExpression:=[];
   for i:=1 to NbAnte do include(ensAnteHorsExpression,AN[nuAN+i-1]);
 	for i:=1 to NbAnte do HS:=HS or (not (listeAnte[i] in ensAnteHorsExpression) and OC[listeAnte[i]].HS);
@@ -904,9 +904,9 @@ end;end;
 procedure ConstruitNonLieu(fig:PfigureGeoplan;num:byte);
 var X1,Y1,X2,Y2,u,v,t,det:real;sens:integer;
 		i,n1,n2,n3,n4,n5:byte;j:word;
-	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectée dans CR3
+	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectÃ©e dans CR3
 	si c'est un scalaire et CR3,CR4 si c'est un vecteur, et dans ce cas,
-	scal ne renvoie que la première coordonnée}
+	scal ne renvoie que la premiÃ¨re coordonnÃ©e}
 		begin scal:=valeurExpression(fig,num,nu,k);end;
 	procedure aff(k:byte;X:real);            {affecte X en CRk}
 		begin with fig^ do CR[OC[num].nuCR+k-1]:=X;end;
@@ -926,15 +926,15 @@ case code of
 	cm_DemiDroites,cm_demiDroiteNommee:begin aff(1,CR1(n1));aff(2,CR2(n1));vecteurU(n1,n2,X1,Y1,HS);
 	if HS then begin NumCauseHS:=er_demiDroiteInvalide;exit;end;
 		aff(3,X1);aff(4,Y1);end;
-	cm_Parallele:{parallele à n1n2 passant par n3}
+	cm_Parallele:{parallele Ã  n1n2 passant par n3}
 		 begin aff(1,CR1(n3));aff(2,CR2(n3));
 		 vecteurU(n1,n2,X1,Y1,HS);if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 		 aff(3,X1);aff(4,Y1);end;
-	cm_Perpendiculaire:{perpendiculaire à n1n2 passant par n3}
+	cm_Perpendiculaire:{perpendiculaire Ã  n1n2 passant par n3}
 		begin aff(1,CR1(n3));aff(2,CR2(n3));vecteurU(n1,n2,X1,Y1,HS);
 		if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 		aff(3,-Y1);aff(4,X1);end;
-	cm_DroitePtCoef:{repère n1, passant par n2, coefDir en E1/CR5}begin
+	cm_DroitePtCoef:{repÃ¨re n1, passant par n2, coefDir en E1/CR5}begin
 		X1:=1;Y1:=scal(1,5);if HS then exit;
 		aff(1,CR1(n2));aff(2,CR2(n2));
 		if n1=4 {oxy} then begin X2:=X1;Y2:=Y1;end
@@ -948,10 +948,10 @@ case code of
 		if not unitariseSiPossible(u,v) then begin u:=Y1;v:=-X1;{angle plat}end;
 		aff(1,CR1(n2));aff(2,CR2(n2));aff(3,u);aff(4,v);end;
 	cm_DroiteEquation:
-		{repere n1, équation complète en E1, A+C en E2/CR5, B+C en E3/CR6,
+		{repere n1, Ã©quation complÃ¨te en E1, A+C en E2/CR5, B+C en E3/CR6,
 		C en E4,CR7}
 		begin u:=scal(2,5);if HS then exit;	v:=scal(3,6);if HS then exit;
-		t:=scal(4,7);if HS then exit;u:=u-t;v:=v-t;t:=-t;{on se ramène à uX+vY=t}
+		t:=scal(4,7);if HS then exit;u:=u-t;v:=v-t;t:=-t;{on se ramÃ¨ne Ã  uX+vY=t}
 		HS:=(abs(u)<1E-10)and(abs(v)<1E-10);if HS then begin NumCauseHS:=er_ActAetBtousDeuxNuls;exit;end;
 		X1:=CR3(n1);Y1:=CR4(n1);X2:=CR5(n1);Y2:=CR6(n1);
 		if abs(u)>abs(v) then begin aff(1,CR1(n1)+X1*t/u);aff(2,CR2(n1)+Y1*t/u);
@@ -967,10 +967,10 @@ case code of
 		vecteurU(n1,n2,X1,Y1,HS);if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 		X2:=X1*CR1(n3)+Y1*CR2(n3);Y2:=X1*CR4(n3)+Y1*CR5(n3);
 		HS:=not unitariseSiPossible(X2,Y2);{le vecteur image du vecteur directeur est nul
-					précaution supplémentaire car en principe ça ne doit pas arriver...}
+					prÃ©caution supplÃ©mentaire car en principe Ã§a ne doit pas arriver...}
 		aff(3,X2);aff(4,Y2);end;
 	cm_DroiteAvecRepere:begin aff(1,CR1(n1));aff(2,CR2(n1));{origine n1}
-		scal(1,5);{vecteur unité en E1/ CR5,CR6}if HS then exit;
+		scal(1,5);{vecteur unitÃ© en E1/ CR5,CR6}if HS then exit;
 		X1:=CR5(num);Y1:=CR6(num);t:=hypot(X1,Y1);HS:=t<1E-10;
 		if HS then begin NumCauseHS:=er_VecteurDuRepereNul;exit;end;
 		aff(3,X1/t);aff(4,Y1/t);
@@ -985,10 +985,10 @@ case code of
 		HS:=(t<3)or(t>noPC)or(t<>round(t));if HS then begin NumCauseHS:=er_ActNombreDeSommetsIncorrect;exit;end;
 		aff(1,t);remplitBlocPolyRegulier(fig,n1,n2,num,round(t));end;
 {demi-plans}
-	cm_DemiPlanInequation:{repere n1,équation complète en E1, A+C en E2/CR5,
+	cm_DemiPlanInequation:{repere n1,Ã©quation complÃ¨te en E1, A+C en E2/CR5,
 		 B+C en E3/CR6, C en E4,CR7}
 		begin u:=scal(2,5);if HS then exit;v:=scal(3,6);if HS then exit;
-		t:=scal(4,7);if HS then exit;u:=u-t;v:=v-t;t:=-t;{on se ramène à uX+vY=t}
+		t:=scal(4,7);if HS then exit;u:=u-t;v:=v-t;t:=-t;{on se ramÃ¨ne Ã  uX+vY=t}
 		HS:=(abs(u)<1E-10)and(abs(v)<1E-10);if HS then begin NumCauseHS:=er_ActAetBtousDeuxNuls;exit;end;
 		X1:=CR3(n1);Y1:=CR4(n1);X2:=CR5(n1);Y2:=CR6(n1);
 		if abs(u)>abs(v) then begin aff(1,CR1(n1)+X1*t/u);aff(2,CR2(n1)+Y1*t/u);
@@ -996,9 +996,9 @@ case code of
 			end else begin aff(1,CR1(n1)+X2*t/v);aff(2,CR2(n1)+Y2*t/v);end;
 		X2:=v*X1-u*X2;Y2:=v*Y1-u*Y2;{vecteur directeur (v,-u)/n1}
 		if not sensPositif then begin X2:=-X2;Y2:=-Y2;end;
-		{on se ramène à ux+vy>t avec CR3=v et CR4=-u}
+		{on se ramÃ¨ne Ã  ux+vy>t avec CR3=v et CR4=-u}
 		unitarise(X2,Y2);aff(3,X2);aff(4,Y2);end;
-	cm_demiPlanDroitePoint:{ouvert, limité par n1n2 et contenant n3}
+	cm_demiPlanDroitePoint:{ouvert, limitÃ© par n1n2 et contenant n3}
 		begin vecteurU(n1,n2,X1,Y1,HS);if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 		HS:=PointSurDroite(fig,n3,n1,n2);if HS then begin NumCauseHS:=er_PointActuellementSurDroite;exit;end;
 		vecteurN(n1,n3,X2,Y2);
@@ -1014,15 +1014,15 @@ case code of
 	largeur E3/CR7, hauteur E4/CR8}begin
 		HS:=(n1<>4)and(CR4(n1)<>0)or(CR5(n1)<>0);
 		if HS then begin NumCauseHS:=er_AxesRepereNonConforme;exit;end;
-		{le repère doit avoir des axes parallèles aux bords de l'écran}
+		{le repÃ¨re doit avoir des axes parallÃ¨les aux bords de l'Ã©cran}
 		X1:=scal(1,5);if HS then exit;Y1:=scal(2,6);if HS then exit;
 		X2:=scal(3,7);if HS then exit;Y2:=scal(4,8);if HS then exit;
 		HS:=(X2<0)or(Y2<0);if HS then begin NumCauseHS:=er_HauteurLargeurPositives;exit;end;
 		u:=CR3(n1);v:=CR6(n1);X1:=CR1(n1)+X1*u;Y1:=CR2(n1)+Y1*v;
 		aff(1,X1);aff(2,Y1);aff(3,X1+X2*u);aff(4,Y1+Y2*v);end;
 
-{repère: origine en (CR1,CR2), premier vecteur de base en (CR3,CR4),
-	deuxième vecteur de base en (CR5,CR6), Xmin en CR7, Xmax en CR8,
+{repÃ¨re: origine en (CR1,CR2), premier vecteur de base en (CR3,CR4),
+	deuxiÃ¨me vecteur de base en (CR5,CR6), Xmin en CR7, Xmax en CR8,
 	Ymin en CR9, Ymax en CR10, pas de graduation en CR11, CR12 }
 	cm_Repere:{origine n1, vecteur 1 en E1/CR3,CR4, vecteur 2 en E2/CR5,CR6,
 		pas de graduation horizontal en E3/CR11, vertical en E4/CR12}begin
@@ -1035,12 +1035,12 @@ case code of
 		HS:=abs(X1*X2+Y1*Y2)>0.9995;
 		if HS then begin NumCauseHS:=er_VecteursColineaires;exit;end;
 		scal(3,11);if HS then exit;scal(4,12);if HS then exit;
-		aff(1,CR1(n1));aff(2,CR2(n1));{coordonnées de l'origine n1}
+		aff(1,CR1(n1));aff(2,CR2(n1));{coordonnÃ©es de l'origine n1}
 		calculeXYminMaxRepere(fig,num);end;
 
 {pour toutes courbes:NbPtMax en E3/CR1,
-	{sauf pour graphe d'une suite pour lequel CR1 sera inutilisé et mis à 0
-	NbPt effectif en CR2, repère n1,
+	{sauf pour graphe d'une suite pour lequel CR1 sera inutilisÃ© et mis Ã  0
+	NbPt effectif en CR2, repÃ¨re n1,
 	bornes en E1/CR3, E2,CR4
  pour cm_courbeGraphe,cm_grapheSuite: fonction ou suite n2
  pour cm_Polaire,cm_grapheFonction,cm_CourbeParametree:calcul 1 en E4/CR5
@@ -1056,10 +1056,10 @@ case code of
 		if code<>cm_grapheSuite then scal(3,1);if HS then exit;scal(2,4);if HS then exit;
 		scal(1,3);if HS then exit;construitGraphe(fig,n1,num);end;
 
-{arc centre en CR1,CR2, rayon en CR3, angles en CR4,CR5 en degrés,
-coordonnées de l'origine en CR6,CR7 et de l'extrémité en CR8 CR9}
-        cm_DemiCercle:{diamètre[n1,n2]}begin vecteurN(n2,n1,X1,Y1);
-		t:=hypot(X1,Y1);{diamètre} aff(3,t/2);
+{arc centre en CR1,CR2, rayon en CR3, angles en CR4,CR5 en degrÃ©s,
+coordonnÃ©es de l'origine en CR6,CR7 et de l'extrÃ©mitÃ© en CR8 CR9}
+        cm_DemiCercle:{diamÃ¨tre[n1,n2]}begin vecteurN(n2,n1,X1,Y1);
+		t:=hypot(X1,Y1);{diamÃ¨tre} aff(3,t/2);
 		aff(1,(CR1(n1)+CR1(n2))/2);aff(2,(CR2(n1)+CR2(n2))/2);
 		if t<1E-10 then begin aff(4,0);aff(5,0);end
 		else begin t:=anglePourArc(X1/t,Y1/t);aff(4,t);
@@ -1095,7 +1095,7 @@ coordonnées de l'origine en CR6,CR7 et de l'extrémité en CR8 CR9}
 		aff(3,hypot(CR1(n2),CR4(n2))*CR3(n1));end;
 
 	cm_CalculVectoriel:scal(1,1);{vecteur E1 en CR1,CR2}
-	cm_VecteurRepere:{repère n1 coordonnees en E1/CR3 et E2/CR4}begin
+	cm_VecteurRepere:{repÃ¨re n1 coordonnees en E1/CR3 et E2/CR4}begin
 		u:=scal(1,3);if HS then exit;
 		v:=scal(2,4);if HS then exit;
 		if n1=4 {oxy} then begin aff(1,u);aff(2,v);end
@@ -1112,8 +1112,8 @@ coordonnées de l'origine en CR6,CR7 et de l'extrémité en CR8 CR9}
 	cm_VariableEntiere:{abscisse CR4 sur [E1/CR2,E2/CR3]}
 		begin X1:=scal(1,2);if HS then exit;X2:=scal(2,3);if HS then exit;
 		 Y1:=X1;Y2:=X2;if X1>X2 then begin Y1:=X2;Y2:=X1;end;{Y1: min Y2: max}
-		 {La nécessité d'arrondir le résultat peut provoquer la sortie de
-		 l'intervalle, il faut donc une étude minutieuse du problème}
+		 {La nÃ©cessitÃ© d'arrondir le rÃ©sultat peut provoquer la sortie de
+		 l'intervalle, il faut donc une Ã©tude minutieuse du problÃ¨me}
 		 HS:=(Y1<-1E9)or(Y2>1E9);if HS then begin NumCauseHS:=er_BornesIncorrectes;exit;end;
 		 u:=X2-X1;v:=X1+CR4(num)*u;
 		 HS:=(abs(v)>3E4);if HS then begin NumCauseHS:=er_ValeurHorsLimites;exit;end;
@@ -1136,16 +1136,16 @@ coordonnées de l'origine en CR6,CR7 et de l'extrémité en CR8 CR9}
 cm_fonctionNumerique,cm_fonctionExpression2var,cm_fonctionExpression3var:
 	construitFonctionParExpression(fig,num);
 	{suites premier indice en E1,CR1, expression/valeur de Un en E2,CR2;
-	 (E2 fait l'objet d'une analyse très particulière au terme de laquelle
-	 U(n)=3n+2U(n-1)-U(n-2) devient 3A+2B-C et réciproquement)
-	 Pour les suites récurrentes:
-	 CR3 contient l'indice du premier terme calculé HS (0 si aucun)
-	 CR4 contient l'indice du dernier terme calculé (0 si aucun)
-	 CR5 contient la valeur du dernier terme calculé
+	 (E2 fait l'objet d'une analyse trÃ¨s particuliÃ¨re au terme de laquelle
+	 U(n)=3n+2U(n-1)-U(n-2) devient 3A+2B-C et rÃ©ciproquement)
+	 Pour les suites rÃ©currentes:
+	 CR3 contient l'indice du premier terme calculÃ© HS (0 si aucun)
+	 CR4 contient l'indice du dernier terme calculÃ© (0 si aucun)
+	 CR5 contient la valeur du dernier terme calculÃ©
 	 E3,CR6 sont l'expression/la valeur du premier terme
-	 Pour une récurrence d'ordre 2:
-	 E4/CR7 sont l'expression/la valeur du deuxième terme
-	 CR8 contient la valeur de l'avant dernier terme calculé}
+	 Pour une rÃ©currence d'ordre 2:
+	 E4/CR7 sont l'expression/la valeur du deuxiÃ¨me terme
+	 CR8 contient la valeur de l'avant dernier terme calculÃ©}
 	cm_suitenonRecurrente:begin X1:=scal(1,1);if HS then exit;
 		HS:=(X1<0)or(X1>30000)or(X1<>round(X1));
     if HS then begin NumCauseHS:=er_IndicePremierTermeIncorrect;exit;end;
@@ -1154,23 +1154,23 @@ cm_fonctionNumerique,cm_fonctionExpression2var,cm_fonctionExpression3var:
 	cm_suiteRecurrenteDordre1:begin X1:=scal(1,1);if HS then exit;
 		HS:=(X1<0)or(X1>30000)or(X1<>round(X1));if HS then begin NumCauseHS:=er_IndicePremierTermeIncorrect;exit;end;
 		scal(3,6);{premier terme}if HS then exit;
-		CR[nuCR+3]:=CR[nuCR];{CR4 indice du dernier calculé := indice initial}
-		CR[nuCR+4]:=CR[nuCR+5];{CR5 dernier calculé := CR6 premier terme}
+		CR[nuCR+3]:=CR[nuCR];{CR4 indice du dernier calculÃ© := indice initial}
+		CR[nuCR+4]:=CR[nuCR+5];{CR5 dernier calculÃ© := CR6 premier terme}
 		CR[nuCR+2]:=0;{CR3=0 car pas de terme HS}
     construitFonctionSuiteRecurrente(fig,num);
 		end;
 	cm_suiteRecurrenteDordre2:begin X1:=scal(1,1);if HS then exit;
 		HS:=(X1<0)or(X1>30000)or(X1<>round(X1));if HS then begin NumCauseHS:=er_IndicePremierTermeIncorrect;exit;end;
-		scal(3,6);{premier terme}if HS then exit;scal(4,7);{deuxième  terme}if HS then exit;
-		CR[nuCR+3]:=CR[nuCR]+1;{CR4 indice du dernier calculé:=indice initial+1}
-		CR[nuCR+4]:=CR[nuCR+6];{CR5 dernier calculé := CR7 deuxième terme}
+		scal(3,6);{premier terme}if HS then exit;scal(4,7);{deuxiÃ¨me  terme}if HS then exit;
+		CR[nuCR+3]:=CR[nuCR]+1;{CR4 indice du dernier calculÃ©:=indice initial+1}
+		CR[nuCR+4]:=CR[nuCR+6];{CR5 dernier calculÃ© := CR7 deuxiÃ¨me terme}
 		CR[nuCR+2]:=0;{CR3=0 car pas de terme HS}
-		CR[nuCR+7]:=CR[nuCR+5];{CR8 avant-dernier calculé := CR6 premier terme}
+		CR[nuCR+7]:=CR[nuCR+5];{CR8 avant-dernier calculÃ© := CR6 premier terme}
     construitFonctionSuiteRecurrente(fig,num);
 		end;
 {transformations: X'= CR1*X +CR2*Y +CR3 et Y'= CR4*X +CR5*Y +CR6}
 	cm_Translation:{vecteur E1/CR3,CR6}begin scal(1,3);if HS then exit;
-	{scal envoie la 2° coordonnée en CR4 au lieu de CR6, il faut corriger}
+	{scal envoie la 2Â° coordonnÃ©e en CR4 au lieu de CR6, il faut corriger}
 	 aff(6,CR[nuCR+3]);aff(4,0);end;
 	cm_translationPointImage:begin vecteurN(n1,n2,X1,Y1);aff(3,X1);aff(6,Y1);end;
 	cm_Composee:{n2 o n1}begin X2:=CR1(n2);Y2:=CR2(n2);
@@ -1208,14 +1208,14 @@ cm_fonctionNumerique,cm_fonctionExpression2var,cm_fonctionExpression3var:
 		HS:=u<1E-10;if HS then begin NumCauseHS:=er_RapportSimilitudeNonNul;exit;end;
 		if enDegres then t:=t*pi/180;
 		defAnalSimCSR(fig,u*cos(t),u*sin(t),num);end;
-	cm_SimilitudeCentrePointImage:{centre n1, antécédent n2, image n3}
+	cm_SimilitudeCentrePointImage:{centre n1, antÃ©cÃ©dent n2, image n3}
 		begin vecteurN(n1,n2,X1,Y1);t:=sqr(X1)+sqr(Y1);
 		HS:=t<1E-10;if HS then begin NumCauseHS:=er_AngleSimilitudeNonDefini;exit;end;
 		vecteurN(n1,n3,X2,Y2);HS:=(sqr(X2)+sqr(Y2)<1E-10);
 		if HS then begin NumCauseHS:=er_AngleSimilitudeNonDefini;exit;end;
 		defAnalRotCS(fig,(X1*X2+Y1*Y2)/t,(X1*Y2-X2*Y1)/t,num);end;
 
-	{affichages: coordonnées écran en CR1,CR2; Nb décimales en E1/CR3}
+	{affichages: coordonnÃ©es Ã©cran en CR1,CR2; Nb dÃ©cimales en E1/CR3}
 	cm_F9ScalaireDejaDefini:{scalaire n1}begin t:=scal(1,3);if HS then exit;
 		if t<0 then t:=0;if t>6 then t:=6;t:=round(t);aff(3,t);end;
 	cm_F9CoordonneesPoint:{repere n1, point n2, coordonnees en CR4,CR5}
@@ -1262,18 +1262,18 @@ cm_fonctionNumerique,cm_fonctionExpression2var,cm_fonctionExpression3var:
   cm_fonctionDeCdansC:construitFonctionParExpression(fig,num);
 	end; {case code of}
 if libre and not HS then scal(NoEX,NoCR);
-	{mise à jour du pas: dernière EX dans dernier CR}
+	{mise Ã  jour du pas: derniÃ¨re EX dans dernier CR}
 end;end;
 {-----------------------------------------------------------------}
 procedure rechercheIntermediaires(fig:PfigureGeoplan;num1,num2:byte;
 	var independants:boolean;var NbInt:byte;var numInt:array250byte);
-{EnsAsc contient les ascendants(antécédents des suivants) de num2 à num1+1
-EnsDes contient les descendants(ceux qui ont un antécédent dans ce qui
-précède) de num1 à num2
-Les intermédiaires doivent être dans les deux ensembles car
-si dans ensAsc mais pas dans ensDes, c'est un ascendant indépendant de num1
+{EnsAsc contient les ascendants(antÃ©cÃ©dents des suivants) de num2 Ã  num1+1
+EnsDes contient les descendants(ceux qui ont un antÃ©cÃ©dent dans ce qui
+prÃ©cÃ¨de) de num1 Ã  num2
+Les intermÃ©diaires doivent Ãªtre dans les deux ensembles car
+si dans ensAsc mais pas dans ensDes, c'est un ascendant indÃ©pendant de num1
 si dans ensDes mais pas dans EnsAsc, c'est un descendant de num1 qui ne sert
-à rien pour num2}
+Ã  rien pour num2}
 var ensDes,ensAsc,ensAnte:byteSet;i:byte;
 begin NbInt:=0;ensAsc:=[num2];ensDes:=[num1];
 for i:=num2 downto num1+1 do if i in ensAsc then begin
@@ -1288,20 +1288,20 @@ end;
 {----------------------------------------------------------------}
 procedure construitLieu(fig:PfigureGeoplan;num:byte);
 {le nombre maximum de points Nmax puis NbPtMax est lu en E1/CR1
- le nombre effectif après calculs NbPt est stocké en CR2
- numDecrivant=AN1(num) est le numéro de l'objet qui décrit le lieu
- numPilote=AN2(num) est le numéro de l'objet qui pilote le lieu
- etat devient 0 si le point est HS (le point suivant ne sera pas à l'état 2)
-   1 si le point ne doit pas être lié au point précédent
-   2 si le point doit être lié au point précédent
- nuCRparam est le numéro dans le tableau des CR où doit être envoyé
-		la valeur du paramètre	(ce CR appartient au pilote)
- nuPCaRemplir est le numéro dans le tableau des PC où sera stocké le
-		prochain point enregistré}
+ le nombre effectif aprÃ¨s calculs NbPt est stockÃ© en CR2
+ numDecrivant=AN1(num) est le numÃ©ro de l'objet qui dÃ©crit le lieu
+ numPilote=AN2(num) est le numÃ©ro de l'objet qui pilote le lieu
+ etat devient 0 si le point est HS (le point suivant ne sera pas Ã  l'Ã©tat 2)
+   1 si le point ne doit pas Ãªtre liÃ© au point prÃ©cÃ©dent
+   2 si le point doit Ãªtre liÃ© au point prÃ©cÃ©dent
+ nuCRparam est le numÃ©ro dans le tableau des CR oÃ¹ doit Ãªtre envoyÃ©
+		la valeur du paramÃ¨tre	(ce CR appartient au pilote)
+ nuPCaRemplir est le numÃ©ro dans le tableau des PC oÃ¹ sera stockÃ© le
+		prochain point enregistrÃ©}
 var i,numPilote,numDecrivant,etat:byte;NbPt,NbPtMax:word;
 	 k,nuCRparam,nuPCaRemplir,nuXdecrivant,nuYdecrivant:word;
 	 Nmax,pasParam,param,Xdir,Ydir,Xprec,Yprec,Xdir2,Ydir2,XP,YP,ancienneValeurDuParametreDuPilote:real;
-	 {protection contre les modif causées par la construction du lieu}
+	 {protection contre les modif causÃ©es par la construction du lieu}
 	 numInt:array250byte;NbInt:byte;indep,pHS:boolean;
 	 pointsLieuNonLies:boolean;
 	 casVariableEntiere,casPremier:boolean;
@@ -1346,7 +1346,7 @@ var i,numPilote,numDecrivant,etat:byte;NbPt,NbPtMax:word;
 begin with fig^ do begin
 with OC[num] do begin if not GD.Adessiner then exit;
 	numPilote:=AN2(num);numDecrivant:=AN1(num);
-	nuPCaRemplir:=nuPC;{incrémenté après chaque création}
+	nuPCaRemplir:=nuPC;{incrÃ©mentÃ© aprÃ¨s chaque crÃ©ation}
 	rechercheIntermediaires(fig,numPilote,numDecrivant,indep,NbInt,numInt);
 	HS:=OC[numPilote].HS;if HS then begin NumCauseHS:=er_piloteInvalide;exit;end;
 	HS:=indep;if HS then begin NumCauseHS:=er_piloteIndependant;exit;end;
@@ -1460,7 +1460,7 @@ if numodele<>0 then with PblocModeles(figureMere^.blocModeles)^,modele[numodele]
     		figureDuModele^.OC[figureDuModele^.NbOC].GD.RVBvert,
         figureDuModele^.OC[figureDuModele^.NbOC].GD.RVBbleu,0,0,0);
   		end;
-    if protoNbVariablesMuettes>0 then {le prototype définit une fonction}
+    if protoNbVariablesMuettes>0 then {le prototype dÃ©finit une fonction}
       with PobjetFonctionDefinieParPrototype(PBlocFonction(blocFonctions)^.objetFonction[nuFonction])^
       do begin foncNbVariablesMuettes:=protoNbVariablesMuettes;
       for i:=1 to protoNbVariablesMuettes do foncNumCR1VarMu[i]:=protoNumCR1VarMu[i];

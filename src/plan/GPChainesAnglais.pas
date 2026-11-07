@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {13-12-02 PS}
 {*******************************************
@@ -45,12 +45,12 @@ var P:string;
 BEGIN
 Case NumeroPhrase of
   {Une phrase par langue pour Figure Geoplan}
-	phrFigureGeoplanFrancais:P:='Figure Géoplan';
+	phrFigureGeoplanFrancais:P:='Figure GÃ©oplan';
 	phrFigureGeoplanAnglais:P:='Geoplan figure (English)';
 	phrFigureGeoplanAllemand:P:='Geoplan Figur (Deutsch)';
   phrFigureGeoplanItalien:P:='Geoplan Figura (Italiano)';
-	phrFigureGeoplanEspagnol:P:='Figura Geoplan (Español)';
-{Ces deux là sont placées au début de la table car elle peuvent contenir un signe =}
+	phrFigureGeoplanEspagnol:P:='Figura Geoplan (EspaÃ±ol)';
+{Ces deux lÃ  sont placÃ©es au dÃ©but de la table car elle peuvent contenir un signe =}
 	phrGrosAlias:P:='At the place of #1, large display: #2';
 	phralias:P:='At the place of #1, display: #2';
 
@@ -262,7 +262,7 @@ Case NumeroPhrase of
 	phrRapTime:P:='#1 time (in seconds)';
 	phrRapIndisponible:P:='(*) forbidden as pilot';
 	phrRapNonValide:P:='xx invalid object (at present)';
-	phrRapTitre:P:=' : Reminder';    {inutilisé?}
+	phrRapTitre:P:=' : Reminder';    {inutilisÃ©?}
 
 	phrRapPointDonne:P:='#1 given point';
 	phrRapDroiteDonnee:P:='#1 given line';
@@ -321,36 +321,36 @@ Case NumeroPhrase of
 	phrCadreParDefaut:P:='Frame clipping the picture : #1';
 	phrTypeDeCopieParDefaut:P:='Type of copy : #1';
 
-{Phrases liées aux prototypes}
+{Phrases liÃ©es aux prototypes}
 	phrDebutDe:P:='Beginning of #1';
 	phrFinDe:P:='End of #1';
 	phrDescriptionInterface:P:='Interface description';
 
-{phrases programmeur devant être écrites initialement dans le texte
+{phrases programmeur devant Ãªtre Ã©crites initialement dans le texte
 phrases inaccessibles par menu ou fichier de configuration
-écrites la première fois "à la main';
-puis mémorisées et intégrées dans l''état de la figure}
+Ã©crites la premiÃ¨re fois "Ã  la main';
+puis mÃ©morisÃ©es et intÃ©grÃ©es dans l''Ã©tat de la figure}
 	phrProtegerSaufRedefinition:P:='Protect #1 but re-definition';
 	phrObjetsARappelLimite:P:='Protected objects with limited descriptions: #1';
 	phrExportationInterdite:P:='Forbidden export ';
 	phrPointLibreColle:P:='Point #1 must glue to point #2';
 	phrCouleurDeFond:P:='Ground color: #1';
-{cette dernière phrase ne prend effet que si l''affichage
-en gros caractères a été mis en service.
-l'affichage est alors géant au lieu d''être simplement grand
+{cette derniÃ¨re phrase ne prend effet que si l''affichage
+en gros caractÃ¨res a Ã©tÃ© mis en service.
+l'affichage est alors gÃ©ant au lieu d''Ãªtre simplement grand
 
 les deux phrases ci-dessous prennent le pas sur le fichier de
-configuration éventuellement utilisé}phrPrefInterdireCreationDesHS,
+configuration Ã©ventuellement utilisÃ©}phrPrefInterdireCreationDesHS,
 	phrInterdireCreationDesHS:P:='Forbid creation of invalid objects';
 	phrAutoriserCreationDesHS:P:='Allow creation of invalid objects';
 
-{phrase exécutée et mémorisée indépendamment de l'état de la figure au moment de
-la sauvegarde et du fichier de configuration éventuellement utilisé}
+{phrase exÃ©cutÃ©e et mÃ©morisÃ©e indÃ©pendamment de l'Ã©tat de la figure au moment de
+la sauvegarde et du fichier de configuration Ã©ventuellement utilisÃ©}
  phrDemarrerAffichageEnGrosCaracteres:P:='Start with large font display';
 
-{phrases mémorisées à exécution différée:
-soit après le chargement et l'affichage de la figure
-soit en sortie de l'éditeur de texte si le texte est pris
+{phrases mÃ©morisÃ©es Ã  exÃ©cution diffÃ©rÃ©e:
+soit aprÃ¨s le chargement et l'affichage de la figure
+soit en sortie de l'Ã©diteur de texte si le texte est pris
 comme nouveau texte de la figure}
 	phrDemarrerModeTrace:P:='Start with activated trace mode';
 	phrDemarrerModeTraceALaDemande:P:='Start with activated trace-demand mode';
@@ -428,10 +428,10 @@ comme nouveau texte de la figure}
 	MotPlein:P:='filled with border color';
 	MothHorizontal:P:='horizontal hash';
 	MothVertical:P:='vertical hash';
-	MothDiagonal:P:='45°-hash';
-	MothDiagonalInverse:P:='-45°-hash';
+	MothDiagonal:P:='45Â°-hash';
+	MothDiagonalInverse:P:='-45Â°-hash';
 	MotCroise:P:='crossing hash';
-	MotCroiseDiagonal:P:='45° crossing hash';
+	MotCroiseDiagonal:P:='45Â° crossing hash';
 	MotNonDessine:P:='undrawn';
 	MotRempliCouleurFond:P:='filled with ground color';
 	MotPointsLies:P:='linked points';
@@ -807,7 +807,7 @@ comme nouveau texte de la figure}
 	phrInvDeuxiemeDroite:P:='Second line:';
   phrInvPointDintersection:P:='Intersection (point):';
   phrInvPointsDintersection:P:='Intersections (points):';
-	phrInvPointDintersection2:P:='2° intersection (point):';
+	phrInvPointDintersection2:P:='2Â° intersection (point):';
   phrInvPointDejaConnu:P:='Existing point:';
   phrInvPremierCercle:P:='First circle:';
   phrInvDeuxiemeCercle:P:='Second circle:';
@@ -1115,7 +1115,7 @@ comme nouveau texte de la figure}
   BasePhrTit+cm_modifierParametresPilotage:P:='Modify piloting parameters';
   BasePhrTit+cm_ModifierDupliquer:P:='Modification/Duplication of an object';
   BasePhrTit+cm_DelaiDeMiseAlheure:P:='Duration between time readings';
-  BasePhrTit+cm_Imprimer:P:='Print';    {inutilisé?}
+  BasePhrTit+cm_Imprimer:P:='Print';    {inutilisÃ©?}
   BasePhrTit+cm_CopierAjuster:P:='Adjusted copy of the picture';
   BasePhrTit+cm_CreerPrototype:P:='Creation of a prototype';
 
@@ -1167,7 +1167,7 @@ comme nouveau texte de la figure}
   MessGOFenetrLecteurNonPret:P:='Drive not ready.';
   MessGOFenetrPasAssezDePlace:P:='Disk full.';
   MessGOFenetrEditionImpossible:P:='Cannot edit';
-  MotGoFenetrOptionsMenu:P:='Menu options of #1';   {inutilisé?}
+  MotGoFenetrOptionsMenu:P:='Menu options of #1';   {inutilisÃ©?}
   MotGOFenetrErreurEnregistrement:P:='Writing error';
 	MotGOFenetrEnregistrement:P:='Saving';
   MotGOFenetrEnregistrementDe:P:='Saving #1';
@@ -1176,7 +1176,7 @@ comme nouveau texte de la figure}
   MotGoDlgsAucunLecteurPret:P:='Attention ! Not any drive is ready.';
     {A reprendre en 2002}
   MotGoStyleTitre:P:='Styles';
-  MotGoStyleFermer:P:='Close';{inutilisé?}
+  MotGoStyleFermer:P:='Close';{inutilisÃ©?}
   MotGoStylePoint:P:='Point';    {longueur maxi: 15}
   MotGoStyleLigne:P:='Line ';      {longueur maxi: 15}
   MotGoStyleRepere:P:='Coord.';    {longueur maxi: 15}
@@ -1204,24 +1204,24 @@ comme nouveau texte de la figure}
   MotGoRappelAffichages:P:='----- DISPLAYS -----';
   MotGoRappelCommandes:P:='----- COMMANDS -----';
 	MotGoRappelRappelsUtiles:P:='List of useful descriptions';
-  MotEditWndsPasTrouve:P:='not founded.'; {inutilisé?}
-  MotEditWndsChercherRemplacer:P:='Find/Replace';  {inutilisé?}
-  MotEditWndsRemplacerCetteOccurrence:P:='Replace the occurence ?'; {inutilisé?}
-  MotEditWndsSansNom:P:='(un-named)';  {inutilisé?}
-  MotEditWndsEnregistrer:P:='Save ?';  {inutilisé?}
-  MotEditWndsAChangeEnregistrer:P:='has changed.'+chr(13)+chr(13)+'   To keep modifications,'+chr(13)+'execute this text (Cancel button)'+chr(13)+'or save (Yes button).'+chr(13)+''+chr(13)+'       Save ?';    {inutilisé?}
-  MotEditWndsTexteModifie:P:='Modified text';     {inutilisé?}
-  MotEditWndsRemplacerSelection:P:='Replace selection?'; {inutilisé?}
-  MotEditWndsInsertion:P:='Insertion';  {inutilisé?}
-  MotEditWndsTexteAInsererTropLong:P:='The text to insert is too long.'; {inutilisé?}
-  MotEditWndsErreurdInsertion:P:='Error during insertion'; {inutilisé?}
-  MotEditWndsFichierTropLong:P:='Too large file.'; {inutilisé?}
-  MotEditWndsChargementImpossible:P:='Impossible loading';  {inutilisé?}
-  MotEditWndsFaireSelection:P:='You must select a part of the text.';  {inutilisé?}
-  MotEditWndsErreur:P:='Error';    {inutilisé?}
-  MotEditWndsProblemeMemoire:P:='Not enough memory.'; {inutilisé?}
-  MotEditWndsFermerCommentaire:P:='Close comments-editor';  {inutilisé?}
-  MotEditWndsCommentaireModifie:P:='If you close without updating,'+chr(13)+'the changes will be lost.'+chr(13)+''+chr(13)+'     Close anyway ?';  {inutilisé?}
+  MotEditWndsPasTrouve:P:='not founded.'; {inutilisÃ©?}
+  MotEditWndsChercherRemplacer:P:='Find/Replace';  {inutilisÃ©?}
+  MotEditWndsRemplacerCetteOccurrence:P:='Replace the occurence ?'; {inutilisÃ©?}
+  MotEditWndsSansNom:P:='(un-named)';  {inutilisÃ©?}
+  MotEditWndsEnregistrer:P:='Save ?';  {inutilisÃ©?}
+  MotEditWndsAChangeEnregistrer:P:='has changed.'+chr(13)+chr(13)+'   To keep modifications,'+chr(13)+'execute this text (Cancel button)'+chr(13)+'or save (Yes button).'+chr(13)+''+chr(13)+'       Save ?';    {inutilisÃ©?}
+  MotEditWndsTexteModifie:P:='Modified text';     {inutilisÃ©?}
+  MotEditWndsRemplacerSelection:P:='Replace selection?'; {inutilisÃ©?}
+  MotEditWndsInsertion:P:='Insertion';  {inutilisÃ©?}
+  MotEditWndsTexteAInsererTropLong:P:='The text to insert is too long.'; {inutilisÃ©?}
+  MotEditWndsErreurdInsertion:P:='Error during insertion'; {inutilisÃ©?}
+  MotEditWndsFichierTropLong:P:='Too large file.'; {inutilisÃ©?}
+  MotEditWndsChargementImpossible:P:='Impossible loading';  {inutilisÃ©?}
+  MotEditWndsFaireSelection:P:='You must select a part of the text.';  {inutilisÃ©?}
+  MotEditWndsErreur:P:='Error';    {inutilisÃ©?}
+  MotEditWndsProblemeMemoire:P:='Not enough memory.'; {inutilisÃ©?}
+  MotEditWndsFermerCommentaire:P:='Close comments-editor';  {inutilisÃ©?}
+  MotEditWndsCommentaireModifie:P:='If you close without updating,'+chr(13)+'the changes will be lost.'+chr(13)+''+chr(13)+'     Close anyway ?';  {inutilisÃ©?}
 
 (************************************************************
 ***  POUR LES BOUTONS OU COMBO-BOX  (utiles dans GPinterf)***
@@ -1244,7 +1244,7 @@ comme nouveau texte de la figure}
 (***************************************************
  ***  TABLE DE CHAINES POUR LES PHRASES D''ERREUR  **
 ****************************************************)
-{phrases pour objets invalides mais pouvant être créés quand même}
+{phrases pour objets invalides mais pouvant Ãªtre crÃ©Ã©s quand mÃªme}
   er_demiDroiteInvalide:P:='Invalid ray: not distinct points.';
   er_MotifNonPrecise:P:='Unknown reason of invalidity.';
   er_PointsConfondus:P:='Points are not distinct.';
@@ -1335,7 +1335,7 @@ comme nouveau texte de la figure}
   er_sommetInterieurFace:P:='#1 would be inside the face'+chr(13)+'#2.';
   er_OptionImpossibleDeCreer:P:='Creation of non-valid objects forbidden in this figure';
 
-{phrases pour objets ne pouvant pas être créés}
+{phrases pour objets ne pouvant pas Ãªtre crÃ©Ã©s}
   er_NomIncorrect:P:='Wrong object:'+chr(13)+'#1';
   er_StructureSaturee:P:='Out of memory.';
   er_objetDefiniApartirDeLuiMeme:P:='The object cannot be created'+chr(13)+'using its own definition.';
@@ -1370,13 +1370,13 @@ comme nouveau texte de la figure}
   er_BorneManquante:P:='A limit is missing.';
   er_MaxObjets:P:='The number of objects must be less than 250.';
   er_UtiliserVecPourUnVecteur:P:='Write vec(#1) for vector #1.';
-  er_operationNonDefinieSurPoints:P:='Some point operation is not defined.';  {inutilisé?}
+  er_operationNonDefinieSurPoints:P:='Some point operation is not defined.';  {inutilisÃ©?}
   er_typesIncompatiblesDansUneOperation:P:='Incompatible types in some operation.';
   er_AmbiguAsurBfoisC:P:='An ambiguous expression as A/B*C'+chr(13)+'must be re-written using parentheses.';
   er_AmbiguAsurBsurC:P:='An ambiguous expression as A/B/C'+chr(13)+'must be re-written using parentheses.';
   er_AmbiguApuissanceBpuissanceC:P:='An ambiguous expression as A^B^C'+chr(13)+'must be re-written using parentheses.';
-  er_UtiliserMuPourUneRelation:P:='The µ function is the only that operates on relations.';
-	er_ArgumentDeMuDoitEtreRelation:P:='The µ function operates on relations.';
+  er_UtiliserMuPourUneRelation:P:='The Âµ function is the only that operates on relations.';
+	er_ArgumentDeMuDoitEtreRelation:P:='The Âµ function operates on relations.';
   er_ArgumentDeVecNonValable:P:='Wrong writing for a vector.';
   er_virguleManquanteDansFonctionAdeuxVariables:P:='A comma seems missing (2 variables function?).';
   er_virguleManquanteDansFonctionAtroisVariables:P:='A comma seems missing (3 variables function?).';
@@ -1391,14 +1391,14 @@ comme nouveau texte de la figure}
   er_ObjetNonLibre:P:='The object #1 is not free.';
   er_AffectationImpossible:P:='Impossible affectation.';
   er_ObjetNonModifiable:P:='The object #1 may not be changed.';
-  er_RedefinitionImpossibleDroiteGraduee:P:='Impossible re-definition, this line must have a coordinate system.';    {inutilisé?}
+  er_RedefinitionImpossibleDroiteGraduee:P:='Impossible re-definition, this line must have a coordinate system.';    {inutilisÃ©?}
   er_PasDePilotagePositif:P:='The step must be a positive number.';
   er_PasDePilotageEntier:P:='The step must be a whole number.';
   er_EquationDeDroiteIncorrecte:P:='This is not an equation of a line.';
 	er_EquationDePlanIncorrecte:P:='Wrong equation as equation of a plane.';  
   er_CreationInvalide:P:='The object #1 would be invalid.';
   er_ULAPreciser:P:='A length unit'+chr(13)+'is necessary.';
-	er_PressePapierNonDisponible:P:='Clipboard not available.';   {inutilisé?}
+	er_PressePapierNonDisponible:P:='Clipboard not available.';   {inutilisÃ©?}
   er_PhraseIncorrecte:P:='Wrong phrase.';
   er_Erreur:P:='ERROR';
   er_LigneNonExecutable:P:='Cannot execute that line.';
@@ -1547,7 +1547,7 @@ comme nouveau texte de la figure}
   phrInviteResultatDefaut:P:='Result';
   phrAideDefaut:P:='Specific help not written.';
 
-{Phrases supplémentaires oubliées et rajoutées pour version multilingue}
+{Phrases supplÃ©mentaires oubliÃ©es et rajoutÃ©es pour version multilingue}
   PhrSuppAide:P:='&Help';
   PhrSuppFichiers:P:='&Files';
   PhrSuppFichierEnLectureSeule:P:='is a read-only file';
@@ -1642,8 +1642,8 @@ comme nouveau texte de la figure}
   figureGeoplanOuGeospace:P:='Geoplan or Geospace figure';
   texteErroneAcorriger:P:='Beware: empty figure for the moment...'
   +chr(13)+'Correct this text, then execute in the editor.';
-  itemFermer:P:='&Close'; {utilisé dans GPedit et GEedit}
-  itemAutreTexte:P:='A&uxiliary text'; {utilisé dans GPedit et GEedit}
+  itemFermer:P:='&Close'; {utilisÃ© dans GPedit et GEedit}
+  itemAutreTexte:P:='A&uxiliary text'; {utilisÃ© dans GPedit et GEedit}
   phrTexteAuxiliaireModifie:P:='The auxiliary text has changed.'+chr(13)
   	+'Do you want to save it?';
   phrTitAidePourPrototype:P:='Help for the prototype';
@@ -1710,30 +1710,30 @@ comme nouveau texte de la figure}
 
 
 {------------FIN TRADUCTION (Phrases de test et de code)------}
-{anciennes phrases de test à ne pas traduire}
+{anciennes phrases de test Ã  ne pas traduire}
 	phrExistence:P:='Existence d''un objet #1';
 	phrExistenceDeGenre:P:='Existence de #1 de genre #2';
-	phrEgaliteDesValeursDesFonctions:P:='Egalité des valeurs des fonctions #1 et #2 sur #3,#4';
-	phrEgaliteDesValeursDesFonctionsPrecision:P:='Egalité des valeurs des fonctions #1 et #2 sur #3,#4 (tolérance: #5)';
-	phrEgaliteDesFonctions:P:='Egalité des fonctions #1 et #2 sur #3,#4';
-	phrEgaliteDesFonctionsPrecision:P:='Egalité des fonctions #1 et #2 sur #3,#4 (tolérance: #5)';
-	phrEgaliteDesValeursPrecision:P:='Egalité des valeurs de #1 et #2 (tolérance: #3)';
-	phrEgaliteDesValeurs:P:='Egalité des valeurs de #1 et #2';
-	phrEgaliteDesObjetsPrecision:P:='Egalité de #1 et #2 (tolérance: #3)';
-	phrEgaliteDesObjets:P:='Egalité de #1 et #2';
+	phrEgaliteDesValeursDesFonctions:P:='EgalitÃ© des valeurs des fonctions #1 et #2 sur #3,#4';
+	phrEgaliteDesValeursDesFonctionsPrecision:P:='EgalitÃ© des valeurs des fonctions #1 et #2 sur #3,#4 (tolÃ©rance: #5)';
+	phrEgaliteDesFonctions:P:='EgalitÃ© des fonctions #1 et #2 sur #3,#4';
+	phrEgaliteDesFonctionsPrecision:P:='EgalitÃ© des fonctions #1 et #2 sur #3,#4 (tolÃ©rance: #5)';
+	phrEgaliteDesValeursPrecision:P:='EgalitÃ© des valeurs de #1 et #2 (tolÃ©rance: #3)';
+	phrEgaliteDesValeurs:P:='EgalitÃ© des valeurs de #1 et #2';
+	phrEgaliteDesObjetsPrecision:P:='EgalitÃ© de #1 et #2 (tolÃ©rance: #3)';
+	phrEgaliteDesObjets:P:='EgalitÃ© de #1 et #2';
 	phrValeurDuPointSurValeurDe:P:='Valeur du point #1 sur valeur de #2';
-	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolérance: #3)';
+	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolÃ©rance: #3)';
 	phrPointSur:P:='Point #1 sur #2';
-	phrPointSurPrecision:P:='Point #1 sur #2 (tolérance: #3)';
-	phrParallelismeDesValeursDesDroites:P:='Parallélisme des valeurs des droites #1 et #2';
-	phrParallelismeDesValeursDesDroitesPrecision:P:='Parallélisme des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrParallelismeDesDroites:P:='Parallélisme des droites #1 et #2';
-	phrParallelismeDesDroitesPrecision:P:='Parallélisme des droites #1 et #2 (tolérance: #3)';
-	phrOrthogonaliteDesValeursDesDroites:P:='Orthogonalité des valeurs des droites #1 et #2';
-	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='Orthogonalité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrOrthogonaliteDesDroites:P:='Orthogonalité des droites #1 et #2';
-	phrOrthogonaliteDesDroitesPrecision:P:='Orthogonalité des droites #1 et #2 (tolérance: #3)';
-	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antécédents';
+	phrPointSurPrecision:P:='Point #1 sur #2 (tolÃ©rance: #3)';
+	phrParallelismeDesValeursDesDroites:P:='ParallÃ©lisme des valeurs des droites #1 et #2';
+	phrParallelismeDesValeursDesDroitesPrecision:P:='ParallÃ©lisme des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrParallelismeDesDroites:P:='ParallÃ©lisme des droites #1 et #2';
+	phrParallelismeDesDroitesPrecision:P:='ParallÃ©lisme des droites #1 et #2 (tolÃ©rance: #3)';
+	phrOrthogonaliteDesValeursDesDroites:P:='OrthogonalitÃ© des valeurs des droites #1 et #2';
+	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='OrthogonalitÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrOrthogonaliteDesDroites:P:='OrthogonalitÃ© des droites #1 et #2';
+	phrOrthogonaliteDesDroitesPrecision:P:='OrthogonalitÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antÃ©cÃ©dents';
 	phrExistenceAveccode:P:='Existence d''un objet #1, #2';
   phrExistenceAveccode2:P:='Existence d''un objet #1, #2';
 {celle-ci sera prioritaire
@@ -1809,9 +1809,9 @@ BasePhrCode+cm_PointRepereSurCercle:P:='point by angle/ox on a circle ';
 
 BasePhrCode+cm_InterDroites:P:='intersection of two lines';
 BasePhrCode+cm_InterDC2pts:P:='intersection line-circle (2 points)';
-BasePhrCode+cm_InterDC1pt:P:='intersection line-circle (2° point)';
+BasePhrCode+cm_InterDC1pt:P:='intersection line-circle (2Â° point)';
 BasePhrCode+cm_InterCC2pts:P:='intersection 2 circles (2 points)';
-BasePhrCode+cm_InterCC1pt:P:='intersection 2 circles (2° point)';
+BasePhrCode+cm_InterCC1pt:P:='intersection 2 circles (2Â° point)';
 
 BasePhrCode+cm_Milieu:P:='midpoint';
 BasePhrCode+cm_CentreDeGravite:P:='centroid';
@@ -1950,35 +1950,35 @@ BasePhrCode+cm_comTableauDeValeurs:P:='command for table of values';
 {Phrases concernant les complexes}
   {items de menus}
   cm_dansPlanComplexe:P:='&Avec les complexes';
-    cm_pointRepereAffixe:P:='&Point d''affixe donnée dans le plan complexe';
-    cm_vecteurRepereAffixe:P:='&Vecteur d''affixe donnée dans le plan complexe';
+    cm_pointRepereAffixe:P:='&Point d''affixe donnÃ©e dans le plan complexe';
+    cm_vecteurRepereAffixe:P:='&Vecteur d''affixe donnÃ©e dans le plan complexe';
     cm_affixePoint:P:='&Affixe d''un point dans le plan complexe';
     cm_affixeVecteur:P:='A&ffixe d''un vecteur dans le plan complexe';
-    cm_expressionComplexe:P:='&Complexe défini par une expression';
+    cm_expressionComplexe:P:='&Complexe dÃ©fini par une expression';
     cm_fonctionDeCdansC:P:='&Fonction de C dans C';
   {phrases d'invite}
   phrInvAffixe:P:='Expression de l''affixe:';
   phrInvNomDeLaffixe:P:='Nom de l''affixe:';
-  phrInvExpressionAlgebriqueComplexe:P:='Expression algébrique complexe:';
+  phrInvExpressionAlgebriqueComplexe:P:='Expression algÃ©brique complexe:';
   phrInvNomDuComplexe:P:='Nom du complexe:';
   {phrases d'erreur}
 
   {titres de boites de dialogue}
-  BasePhrTit+cm_pointRepereAffixe:P:='Point d''affixe donnée dans le plan complexe';
-  BasePhrTit+cm_vecteurRepereAffixe:P:='Vecteur d''affixe donnée dans le plan complexe';
+  BasePhrTit+cm_pointRepereAffixe:P:='Point d''affixe donnÃ©e dans le plan complexe';
+  BasePhrTit+cm_vecteurRepereAffixe:P:='Vecteur d''affixe donnÃ©e dans le plan complexe';
   BasePhrTit+cm_affixePoint:P:='Affixe d''un point dans le plan complexe';
   BasePhrTit+cm_affixeVecteur:P:='Affixe d''un vecteur dans le plan complexe';
-  BasePhrTit+cm_expressionComplexe:P:='Complexe défini par une expression';
+  BasePhrTit+cm_expressionComplexe:P:='Complexe dÃ©fini par une expression';
   BasePhrTit+cm_fonctionDeCdansC:P:='Fonction de C dans C';
-  {phrases de définition des objets}
-  phrRapExpressionComplexe:P:='#2 complexe égal à #1';
+  {phrases de dÃ©finition des objets}
+  phrRapExpressionComplexe:P:='#2 complexe Ã©gal Ã  #1';
   phrRapPointRepereParAffixe:P:='#2 point d''affixe #1';
   phrRapVecteurDaffixeDonnee:P:='#2 vecteur d''affixe #1';
   phrRapAffixeDunPoint:P:='#2 affixe du point #1';
   phrRapAffixeDunVecteur:P:='#2 affixe du vecteur #1';
   phrRapFonctionDeCdansC:P:='#3 fonction de C dans C: #1|->#2';
-  phrRapComplexeDonne:P:='#1 complexe donné';
-  phrRapFonctionDeCdansCdonnee:P:='#1 fonction de C dans C donnée';
+  phrRapComplexeDonne:P:='#1 complexe donnÃ©';
+  phrRapFonctionDeCdansCdonnee:P:='#1 fonction de C dans C donnÃ©e';
   phrRapVariableComplexeMuette:P:='#1 variable complexe muette';
   {autres phrases}
   phrInfoNombreComplexe:P:='nombre complexe';

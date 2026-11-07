@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 16-01-2003}
 unit fenEditTM;
@@ -76,9 +76,9 @@ type
     procedure PaintBox1Paint(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
   fenetreClient:Hwnd;
-	yligne:word;{ordonnée de la ligne courante}
+	yligne:word;{ordonnÃ©e de la ligne courante}
 {zone des boutons barre d'outils}
 	lBnOutil,hBnOutil:byte;{nbre,largeur,hauteur boutons barre outil pour expression}
   yhBnOutil,ybBnOutil:integer;
@@ -87,17 +87,17 @@ type
 		pour les expressions}
   yHaut,yBas,xLong:integer;OKsyntax:boolean;
 {zone de saisie}
-  posDeBut,PosFin:integer;{sélection du TeditActif}
+  posDeBut,PosFin:integer;{sÃ©lection du TeditActif}
   copieTexte,texteInitialMemorise:pchar;
   syntaxeValable:boolean;
 
-  procedure controleSyntaxe;{fabrique copieTexte à partir de memo1.text
+  procedure controleSyntaxe;{fabrique copieTexte Ã  partir de memo1.text
    et affecte yHaut,yBas,xLong et OKsyntax}
 	procedure prepareFenetreEditeurExpression;
  	procedure insereMot(bout:mot);
   function copieDessin:boolean;
 	public
-		{ Déclarations publiques}
+		{ DÃ©clarations publiques}
 	end;
 
 function AfficheEditeurTexteMathematique(fenetreEcritMath:Hwnd;texteInitial:Pchar):Longint;stdcall;
@@ -111,7 +111,7 @@ const InterGd=5;InterPt=3;
 var fenEditTexMath:TfenEditTexMath;
     fermetureUnit,termineEnCours:boolean;
     var handleTexte:longint;
-	{méthodes de TFenEditExp}
+	{mÃ©thodes de TFenEditExp}
 {-----------------------------------------------------------------}
 procedure TFenEditTexMath.insereMot(bout:mot);
 begin with memo1 do begin
@@ -146,10 +146,10 @@ begin
 {initialisation des variables}
 {borderIcons:=[];}
 Formule[1]:='PI';Formule[2]:='rac(a)';Formule[3]:='abs(a)';
-Formule[4]:='µ()';Formule[5]:='vec(u)';Formule[6]:='vec(A,B)';
-Formule[7]:='norm(vec(u))';Formule[8]:='vec(u)&vec(v)';Formule[9]:='vec(u)§vec(v)';
+Formule[4]:='Âµ()';Formule[5]:='vec(u)';Formule[6]:='vec(A,B)';
+Formule[7]:='norm(vec(u))';Formule[8]:='vec(u)&vec(v)';Formule[9]:='vec(u)Â§vec(v)';
 Formule[10]:='hat(ABC)';
-Formule[NbBnOutil]:='« »';
+Formule[NbBnOutil]:='Â« Â»';
 hBnOutil:=22;lBnOutil:=30;
 caption:=PhrasedeNumero(PhrSuppEditeurTexteMath);
 with ExpressionEnLigne do begin  Left:=72;Top:=8;Height:=16;{Width:=132;}end;
@@ -190,7 +190,7 @@ var AuDessusG,AudessousG,longG:integer;posit:real;
 begin with canvas do begin
 OldBkMode:=SetBkMode(handle,transparent);
 SetFontTailleEtType(TailleNormale,gras);
-{ligne de séparation entre la partie editeur du texte et la partie dessin}
+{ligne de sÃ©paration entre la partie editeur du texte et la partie dessin}
 yLigne:=expressionDessinee.top-5;
 moveTo(1,yligne-1);pen.color:=clWhite;lineTo(width,yligne-1);
 moveTo(1,yligne+1);pen.color:=clBlack;lineTo(width,yligne+1);
@@ -204,14 +204,14 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(width,yligne+1);
 	for i:=1 to NbBnOutil do begin
 		rectangle(xgBnOutil[i],yhBnOutil,xdBnOutil[i],ybBnOutil);
     bou:=Formule[i];
-    if i<NbBnOutil then bou:='\'+bou+'\';{pas pour les guillemets français}
+    if i<NbBnOutil then bou:='\'+bou+'\';{pas pour les guillemets franÃ§ais}
 		EncombrementExpG(bou,AudessusG,AudessousG,LongG,OkSyntax);
 		hx:=(lBnOutil-longG) div 2-1;
 		GEExpFormTailleTypCol(handle,bou,(xgBnOutil[i]+hx)/larg,
 			(yhBnOutil+vy)/haut,TaillePetite,TypExp,ColExp);
 		end;
 	brush.style:=bsclear;
- {remise en état du handle (nécessaire?)}
+ {remise en Ã©tat du handle (nÃ©cessaire?)}
 SetFontTailleEtType(TailleNormale,Normal);
 SetBkMode(handle,OldBkMode);
 end;end;
@@ -320,7 +320,7 @@ case copieTexte[1] of
 			else if OKsyntax then expformTexteColExpColTxtTypExpTypTxtTaille(handle,copieTexte,0,(5-yHaut)/haut,noirFR,noirFR,gras,normal,TailleNormale);
 //expformTexte(handle,copieTexte,0,(5-yHaut)/haut);
       end;
- {remise en état du handle (nécessaire?)}
+ {remise en Ã©tat du handle (nÃ©cessaire?)}
 SetFontTailleEtType(TailleNormale,Normal);
 end;end;
 {-----------------------------------------------------------------}

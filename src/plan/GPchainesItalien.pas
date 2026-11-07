@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe SÈrËs 
+contributeur : Philippe S√©r√®s 
 http://www.aid-creem.org
 
-Ce logiciel, appelÈ Geoplan/Geospace, est un programme informatique servant ‡ la gÈomÈtrie interactive.
+Ce logiciel, appel√© Geoplan/Geospace, est un programme informatique servant √† la g√©om√©trie interactive.
 
-Ce logiciel est rÈgi par la licence CeCILL soumise au droit franÁais et
+Ce logiciel est r√©gi par la licence CeCILL soumise au droit fran√ßais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusÈe par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffus√©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilitÈ au code source et des droits de copie,
-de modification et de redistribution accordÈs par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitÈe.  Pour les mÍmes raisons,
-seule une responsabilitÈ restreinte pËse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concÈdants successifs.
+En contrepartie de l'accessibilit√© au code source et des droits de copie,
+de modification et de redistribution accord√©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limit√©e.  Pour les m√™mes raisons,
+seule une responsabilit√© restreinte p√®se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les conc√©dants successifs.
 
-A cet Ègard  l'attention de l'utilisateur est attirÈe sur les risques
-associÈs au chargement,  ‡ l'utilisation,  ‡ la modification et/ou au
-dÈveloppement et ‡ la reproduction du logiciel par l'utilisateur Ètant 
-donnÈ sa spÈcificitÈ de logiciel libre, qui peut le rendre complexe ‡ 
-manipuler et qui le rÈserve donc ‡ des dÈveloppeurs et des professionnels
-avertis possÈdant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invitÈs ‡ charger  et  tester  l'adÈquation  du
-logiciel ‡ leurs besoins dans des conditions permettant d'assurer la
-sÈcuritÈ de leurs systËmes et ou de leurs donnÈes et, plus gÈnÈralement, 
-‡ l'utiliser et l'exploiter dans les mÍmes conditions de sÈcuritÈ. 
+A cet √©gard  l'attention de l'utilisateur est attir√©e sur les risques
+associ√©s au chargement,  √† l'utilisation,  √† la modification et/ou au
+d√©veloppement et √† la reproduction du logiciel par l'utilisateur √©tant 
+donn√© sa sp√©cificit√© de logiciel libre, qui peut le rendre complexe √† 
+manipuler et qui le r√©serve donc √† des d√©veloppeurs et des professionnels
+avertis poss√©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invit√©s √† charger  et  tester  l'ad√©quation  du
+logiciel √† leurs besoins dans des conditions permettant d'assurer la
+s√©curit√© de leurs syst√®mes et ou de leurs donn√©es et, plus g√©n√©ralement, 
+√† l'utiliser et l'exploiter dans les m√™mes conditions de s√©curit√©. 
 
-Le fait que vous puissiez accÈder ‡ cet en-tÍte signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez acceptÈ les
+Le fait que vous puissiez acc√©der √† cet en-t√™te signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez accept√© les
 termes.}
 {version du 13-12-2002 MLH, PS}
 {*******************************************
@@ -45,12 +45,12 @@ var P:string;
 BEGIN
 Case NumeroPhrase of
   {Une phrase par langue pour Figure Geoplan}
-	phrFigureGeoplanFrancais:P:='Figure GÈoplan';
+	phrFigureGeoplanFrancais:P:='Figure G√©oplan';
 	phrFigureGeoplanAnglais:P:='Geoplan figure (English)';
 	phrFigureGeoplanAllemand:P:='Geoplan Figur (Deutsch)';
-	phrFigureGeoplanEspagnol:P:='Figura Geoplan (EspaÒol)';
+	phrFigureGeoplanEspagnol:P:='Figura Geoplan (Espa√±ol)';
 	phrFigureGeoplanItalien:P:='Figura Geoplan (Italiano)';
-{Ces deux l‡ sont placÈes au dÈbut de la table car elle peuvent contenir un signe =}
+{Ces deux l√† sont plac√©es au d√©but de la table car elle peuvent contenir un signe =}
 	phrGrosAlias:P:='Al posto di #1, visualizzare in grande: #2';
 	phralias:P:='Al posto di #1, visualizzare: #2';
 
@@ -64,13 +64,13 @@ Case NumeroPhrase of
 	phrRapPointMobileSurArc:P:='#2 punto libero sul arco #1';
 	phrRapPointaAbscisseEntiere,
   phrRapBisPointaAbscisseEntiere:P:='#2 punto libero d''ascissa intera nel sistema di coordinate della retta #1';
-	phrRapPointRepereSurCercleUL:P:='#4 punto sul cerchio #2, angolo /ox: #3 (#1) (unit‡ di lunghezza)';
+	phrRapPointRepereSurCercleUL:P:='#4 punto sul cerchio #2, angolo /ox: #3 (#1) (unit√† di lunghezza)';
 	phrRapPointRepereSurCercle:P:='#4 punto sul cerchio #2, angolo /ox: #3 (#1)';
-	phrRapPointRepereDroiteUL:P:='#3 punto d''ascissa #2 nel sistema di coordinate #1 (unit‡ di lunghezza #4)';
+	phrRapPointRepereDroiteUL:P:='#3 punto d''ascissa #2 nel sistema di coordinate #1 (unit√† di lunghezza #4)';
 	phrRapPointRepereDroite:P:='#3 punto d''ascissa #2 nel sistema di coordinate #1';
-	phrRapPointReperePlanUL:P:='#4 punto di coordinate (#2,#3) nel sistema di coordinate #1 (unit‡ di lunghezza #5)';
+	phrRapPointReperePlanUL:P:='#4 punto di coordinate (#2,#3) nel sistema di coordinate #1 (unit√† di lunghezza #5)';
 	phrRapPointReperePlan:P:='#4 punto di coordinate (#2,#3) nel sistema di coordinate #1';
-	phrRapPointSurDemiDroite:P:='#4 sulla semiretta #2, distanza all''origine #3 (unit‡ di lunghezza #1)';
+	phrRapPointSurDemiDroite:P:='#4 sulla semiretta #2, distanza all''origine #3 (unit√† di lunghezza #1)';
 	phrRapMilieu:P:='#2 punto mezzo del segmento #1';
 
 	phrRapPointInterDroites:P:='#3 punto di intersezione delle rette #1 e #2';
@@ -79,28 +79,28 @@ Case NumeroPhrase of
 	phrRapPointInterDroiteCercleAutre:P:='#4 punto di intersezione della retta #1 e del cerchio #2 diverso da #3';
 	phrRapPointInterDeuxCerclesAutre:P:='#4 punto di intersezione dei cerchi #1 e #2 diverso da #3';
 
-	phrRapCentreDeGravite:P:='#2 centro di gravit‡ del triangolo #1';
+	phrRapCentreDeGravite:P:='#2 centro di gravit√† del triangolo #1';
 	phrRapCentreDuCercleCirconscrit:P:='#2 centro del cerchio circoscritto al triangolo #1';
 	phrRapCentreDuCercleInscrit:P:='#2 centro del cerchio iscritto nel triangolo #1';
 	phrRapOrthocentre:P:='#2 ortocentro del triangolo #1';
 	phrRapCentreCercle:P:='#2 centro del cerchio #1';
-	phrRapBarycentreUL:P:='#2 baricentro di #1 (unit‡ di lunghezza #3)';
+	phrRapBarycentreUL:P:='#2 baricentro di #1 (unit√† di lunghezza #3)';
 	phrRapBarycentre:P:='#2 baricentro di #1';
 
 	phrRapPointImageParTransformationPredefinie:P:='#3 immagine del punto #2 per la trasformazione #1';
-	phrRapPointImageParTranslationUL:P:='#3 immagine di #2 per la traslazione di vettore #1 (unit‡ di lunghezza #4)';
+	phrRapPointImageParTranslationUL:P:='#3 immagine di #2 per la traslazione di vettore #1 (unit√† di lunghezza #4)';
 	phrRapPointImageParTranslation:P:='#3 immagine di #2 per la traslazione di vettore #1';
 	phrRapPointImageParSymetrieCentrale:P:='#3 immagine di #2 per la simmetria di centro #1';
 	phrRapPointImageParSymetrieAxiale:P:='#3 immagine di #2 per la simmetria di asse #1';
 	phrRapPointImageParProjectionOrthogonale:P:='#3 proietato ortogonale di #2 su #1';
-	phrRapPointImageParHomothetieDeRapportDonneUL:P:='#4 immagine di #3 per l''omotezia di centro #1 e di rapporto #2 (unit‡ di lunghezza #5)';
+	phrRapPointImageParHomothetieDeRapportDonneUL:P:='#4 immagine di #3 per l''omotezia di centro #1 e di rapporto #2 (unit√† di lunghezza #5)';
 	phrRapPointImageParHomothetieDeRapportDonne:P:='#4 immagine di #3 per l''omotezia di centro #1 e di rapporto #2';
 	phrRapPointImageParHomothetieDonneePar2Points:P:='#5 immagine di #4 per l''omotezia di centro #1 trasformando #2 in  #3';
 	phrRapBisPointImageParHomothetieDonneePar2Points:P:='#5 immagine di #4 per l''omotezia di centro #1 trasformando #2 in  #3';
-	phrRapPointImageParRotationAngleMesureUL:P:='#5 immagine di #4 per la rotazione di centro #2 e di angolo #3 (#1) (unit‡ di lunghezza #6)';
+	phrRapPointImageParRotationAngleMesureUL:P:='#5 immagine di #4 per la rotazione di centro #2 e di angolo #3 (#1) (unit√† di lunghezza #6)';
 	phrRapPointImageParRotationAngleMesure:P:='#5 immagine di #4 per la rotazione di centro #2 e di angolo #3 (#1)';
 	phrRapPointImageParRotationAngleTroisPoints:P:='#4 immagine di #3 per la rotazione di centro #1 e di angolo #2';
-	phrRapParSimilitudeCentreAngleRapportUL:P:='#6 immagine di #5 per la similitudine di centro #2, di angolo #3 (#1), di rapporto #4 (unit‡ di lunghezza #7)';
+	phrRapParSimilitudeCentreAngleRapportUL:P:='#6 immagine di #5 per la similitudine di centro #2, di angolo #3 (#1), di rapporto #4 (unit√† di lunghezza #7)';
 	phrRapParSimilitudeCentreAngleRapport:P:='#6 immagine di #5 per la similitudine di centro #2, di angolo #3 (#1), di rapporto #4';
 	phrRapParSimilitudeCentrePointImage:P:='#5 immagine di #4 per la similitudine di centro #1 trasformando #2 in  #3';
 	phrRapParTranslationPointImage:P:='#4 immagine di #3 per la traslazione trasformando #1 in #2';
@@ -111,14 +111,14 @@ Case NumeroPhrase of
 	phrRapDroite:P:='Retta #1';
 	phrRapDroiteParallele:P:='#3 retta parallela a #2 passando per #1';
 	phrRapDroitePerpendiculaire:P:='#3 retta perpendicolare alla retta #2 passando per #1';
-	phrRapDroiteCoeffDirecteurUL:P:='#4 retta passando per #2 e di coefficiente  #3 (sistema di coordinate #1) (unit‡ di lunghezza #5)';
+	phrRapDroiteCoeffDirecteurUL:P:='#4 retta passando per #2 e di coefficiente  #3 (sistema di coordinate #1) (unit√† di lunghezza #5)';
 	phrRapDroiteCoeffDirecteur:P:='#4 retta passando per #2 e di coefficiente  #3 (sistema di coordinate #1)';
 	phrRapBissectrice:P:='#2 bisettrice del angolo #1';
 	phrRapDroiteEquation:P:='#3 retta di equazione #2 (sistema di coordinate #1)';
 	phrRapMediatrice:P:='#2 mediatrice del segmento #1';
 	phrRapDroiteImage:P:='#3 immagine della retta #1 per la trasformazione #2';
-	phrRapDroiteEquationUL:P:='#3 retta di equazione #2 (sistema di coordinate #1) (unit‡ di lunghezza #4)';
-	phrRapDroiteAvecRepereUL:P:='#4 retta con sistema di coordinate (#1,#2) graduazione #3  (unit‡ di lunghezza #5)';
+	phrRapDroiteEquationUL:P:='#3 retta di equazione #2 (sistema di coordinate #1) (unit√† di lunghezza #4)';
+	phrRapDroiteAvecRepereUL:P:='#4 retta con sistema di coordinate (#1,#2) graduazione #3  (unit√† di lunghezza #5)';
 	phrRapDroiteAvecRepere:P:='#4 retta con sistema di coordinate (#1,#2) graduazione #3';
 	phrRapDroiteNommeeDeuxPoints:P:='#2 retta (#1)';
   phrRapDemiDroiteNommee:P:='#3 semiretta di origine #1 passando per #2';
@@ -129,48 +129,48 @@ Case NumeroPhrase of
 	phrRapCercleInscrit:P:='#2 cerchio iscritto nel triangolo #1';
 	phrRapCercleCentreTangente:P:='#3 cerchio di centro #1 tangente a #2';
 	phrRapCercleDiametre:P:='#2 cerchio di diametro #1';
-	phrRapCercleCentreRayon:P:='#4 cerchio di centro #2 e di raggio #3 (unit‡ #1)';
+	phrRapCercleCentreRayon:P:='#4 cerchio di centro #2 e di raggio #3 (unit√† #1)';
 	phrRapCercleImage:P:='#3 immagine del cerchio #1 per la trasformazione #2';
 
-	phrRapArcDemiCercle:P:='#3 semi-cerchio di origine #1 e di estremit‡ #2';
-	phrRapArcDefiniParCentre:P:='#4 arco di origine #2 e di estremit‡ #3 su un cerchio di centro #1';
-	phrRapArcDefiniParCercle:P:='#4 arco di origine #2 e di estremit‡ #3 sul cerchio di centro #1';
+	phrRapArcDemiCercle:P:='#3 semi-cerchio di origine #1 e di estremit√† #2';
+	phrRapArcDefiniParCentre:P:='#4 arco di origine #2 e di estremit√† #3 su un cerchio di centro #1';
+	phrRapArcDefiniParCercle:P:='#4 arco di origine #2 e di estremit√† #3 sul cerchio di centro #1';
 
 	phrRapPolygoneDefiniParSommets:P:='#2 poligono #1';
-	phrRapPolygoneRegulierUL:P:='#4 poligono regolare con #1 vertici di centro #2 passando per #3 (unit‡ di lunghezza #5)';
+	phrRapPolygoneRegulierUL:P:='#4 poligono regolare con #1 vertici di centro #2 passando per #3 (unit√† di lunghezza #5)';
 	phrRapPolygoneRegulier:P:='#4 poligono regolare con #1 vertici di centro #2 passando per #3';
 
 	phrRapRectangleDonneParDiagonale:P:='#2 rettangolo di diagonale #1';
-	phrRapRectangleDonneParCoordonneesUL:P:='#6 rettangolo di #4 su #5 in (#2, #3) (sistema di coordinate #1) (unit‡ di lunghezza #7)';
+	phrRapRectangleDonneParCoordonneesUL:P:='#6 rettangolo di #4 su #5 in (#2, #3) (sistema di coordinate #1) (unit√† di lunghezza #7)';
 	phrRapRectangleDonneParCoordonnees:P:='#6 rettangolo di #4 su #5 in (#2, #3) (sistema di coordinate #1)';
 
-	phrRapLieuUL:P:='#4 luogo del punto #2, guida #1 (#3 punti) (unit‡ di lunghezza #5)';
+	phrRapLieuUL:P:='#4 luogo del punto #2, guida #1 (#3 punti) (unit√† di lunghezza #5)';
 	phrRapLieu:P:='#4 luogo del punto #2, guida #1 (#3 punti)';
-	phrRapCourbeGrapheUL:P:='#5 grafico di #2 su [#3] (#4 punti, sistema di coordinate #1) (unit‡ di lunghezza #6)';
+	phrRapCourbeGrapheUL:P:='#5 grafico di #2 su [#3] (#4 punti, sistema di coordinate #1) (unit√† di lunghezza #6)';
 	phrRapCourbeGraphe:P:='#5 grafico di #2 su [#3] (#4 punti, sistema di coordinate #1)';
-  phrRapCourbeGrapheULSansDecoupage:P:='#4 grafico di #2 su [#3] (sistema di coordinate #1) (unit‡ di lunghezza #5)';
+  phrRapCourbeGrapheULSansDecoupage:P:='#4 grafico di #2 su [#3] (sistema di coordinate #1) (unit√† di lunghezza #5)';
 	phrRapCourbeGrapheSansDecoupage:P:='#4 grafico di #2 su [#3] (sistema di coordinate #1)';
-	phrRapGrapheExpressionUL:P:='#5 curve definita da Y=#2, X descrivendo [#3] (#4 punti, sistema di coordinate #1) (unit‡ di lunghezza #6)';
+	phrRapGrapheExpressionUL:P:='#5 curve definita da Y=#2, X descrivendo [#3] (#4 punti, sistema di coordinate #1) (unit√† di lunghezza #6)';
 	phrRapGrapheExpression:P:='#5 curve definita da Y=#2, X descrivendo [#3] (#4 punti, sistema di coordinate #1)';
-	phrRapCourbeParametreeUL:P:='#7 curva parametrizzata da X=#3, Y=#4, #2 descrivendo [#5] (#6 punti, sistema di coordinate #1) (unit‡ di lunghezza #8)';
+	phrRapCourbeParametreeUL:P:='#7 curva parametrizzata da X=#3, Y=#4, #2 descrivendo [#5] (#6 punti, sistema di coordinate #1) (unit√† di lunghezza #8)';
 	phrRapCourbeParametree:P:='#7 curva parametrizzata da X=#3, Y=#4,  #2 descrivendo [#5] (#6 punti, sistema di coordinate #1)';
-	phrRapPolaireUL:P:='#6 curve in coordinate polare: rho=#3, #2 descrivendo [#4] (#5 punti, sistema di coordinate #1) (unit‡ di lunghezza #7)';
+	phrRapPolaireUL:P:='#6 curve in coordinate polare: rho=#3, #2 descrivendo [#4] (#5 punti, sistema di coordinate #1) (unit√† di lunghezza #7)';
 	phrRapPolaire:P:='#6 curve in coordinate polare: rho=#3, #2 descrivendo [#4] (#5 punti, sistema di coordinate #1)';
-	phrRapGrapheSuiteUL:P:='#4 grafico della successione #2 su [#3] (sistema di coordinate #1) (unit‡ di lunghezza #5)';
+	phrRapGrapheSuiteUL:P:='#4 grafico della successione #2 su [#3] (sistema di coordinate #1) (unit√† di lunghezza #5)';
 	phrRapGrapheSuite:P:='#4 grafico della successione #2 su [#3] (sistema di coordinate #1)';
 
-	phrRapTranslationUL:P:='#2 traslazione di vettore #1 (unit‡ di lunghezza #3)';
+	phrRapTranslationUL:P:='#2 traslazione di vettore #1 (unit√† di lunghezza #3)';
 	phrRapTranslation:P:='#2 traslazione di vettore #1';
 	phrRapComposee:P:='#3 composizione: #1 seguita da #2';
 	phrRapSymetrieCentrale:P:='#2 simmetria di centro #1';
 	phrRapSymetrieAxiale:P:='#2 simmetria di asse #1';
-	phrRapHomothetieDefinieParRapportUL:P:='#3 omotezia di centro #1 e di rapporto #2 (unit‡ di lunghezza #4)';
+	phrRapHomothetieDefinieParRapportUL:P:='#3 omotezia di centro #1 e di rapporto #2 (unit√† di lunghezza #4)';
 	phrRapHomothetieDefinieParRapport:P:='#3 omotezia di centro #1 e di rapporto #2';
 	phrRapHomothetieDefinieParImage:P:='#4 omotezia di centro #1 trasformando #2 en #3';
-	phrRapRotAngleNumUL:P:='#4 rotazione di centro #2 e di angolo #3 (#1) (unit‡ di lunghezza #5)';
+	phrRapRotAngleNumUL:P:='#4 rotazione di centro #2 e di angolo #3 (#1) (unit√† di lunghezza #5)';
 	phrRapRotAngleNum:P:='#4 rotazione di centro #2 e di angolo #3 (#1)';
 	phrRapRotAngle3Points:P:='#3 rotazione di centro #1 e di angolo #2';
-	phrRapSimilitudeCentreAngleRapportUL:P:='#5 similitudine di centro #2,di angolo #3 (#1) e di rapporto #4 (unit‡ di lunghezza #6)';
+	phrRapSimilitudeCentreAngleRapportUL:P:='#5 similitudine di centro #2,di angolo #3 (#1) e di rapporto #4 (unit√† di lunghezza #6)';
 	phrRapSimilitudeCentreAngleRapport:P:='#5 similitudine di centro #2,di angolo #3 (#1) e di rapporto #4';
 	phrRapSimilitudeCentrePointImage:P:='#4 similitudine di centro #1 e trasformando #2 in #3';
 	phrRapTranslationPointImage:P:='#3 traslazione trasformando #1 en #2';
@@ -183,59 +183,59 @@ Case NumeroPhrase of
 	phrRapComTraceALaDemande:P:='#3 (tasto #2) tenere traccia su richiesta di #1';
 	phrRapComSelection:P:='#3 (tasto #2) selezione di #1 per guida alla tastiera';
 	phrRapComAffectation:P:='#4 (tasto #3) valore(i) di #2 assegnato(i) a #1';
-	phrRapComZoomSurPointUL:P:='#4 (tasto #3) zoom sul punto #1, rapporto #2 (unit‡ di lunghezza #5)';
+	phrRapComZoomSurPointUL:P:='#4 (tasto #3) zoom sul punto #1, rapporto #2 (unit√† di lunghezza #5)';
 	phrRapComZoomSurPoint:P:='#4 (tasto #3) zoom sul punto #1, rapporto #2';
-	phrRapComRepetitionUL:P:='#5 (tasto #4) ripetere #2 volte: #1 (intervallo #3 ms) (unit‡ di lunghezza #6)';
+	phrRapComRepetitionUL:P:='#5 (tasto #4) ripetere #2 volte: #1 (intervallo #3 ms) (unit√† di lunghezza #6)';
 	phrRapComRepetition:P:='#5 (tasto #4) ripetere #2 volte: #1 (intervallo #3 ms)';
 	phrRapComNettoyageTraces:P:='#2 (tasto #1) lasciare il modo traccia';
 	phrRapComCreationIterative:P:='#5 (tasto #4) iterazione: #1 cambiando #2 rispettivamente con #3';
   phrRapComTableauDeValeurs:P:='#6 (tasto #5) tabella dei valori di #1 in funzione di #2 (passo #3) (#4 righe)';
 
-	phrRapRepereUL:P:='#6 sistema di coordinate (#1,#2,#3) (graduazioni: #4, #5) (unit‡ di lunghezza #7)';
+	phrRapRepereUL:P:='#6 sistema di coordinate (#1,#2,#3) (graduazioni: #4, #5) (unit√† di lunghezza #7)';
 	phrRapRepere:P:='#6 sistema di coordinate (#1,#2,#3) (graduazioni: #4, #5)';
 	phrRapCadre:P:='#2 inquadratura di diagonale #1';
-	phrRapUniteDeLongueurUL:P:='#2 unit‡ di lunghezza (vettore unitario #1) (unit‡ di lunghezza #3)';
-	phrRapUniteDeLongueur:P:='#2 unit‡ di lunghezza (vettore unitario #1)';
+	phrRapUniteDeLongueurUL:P:='#2 unit√† di lunghezza (vettore unitario #1) (unit√† di lunghezza #3)';
+	phrRapUniteDeLongueur:P:='#2 unit√† di lunghezza (vettore unitario #1)';
 	phrRapVecteurRepere:P:='#4 (#2,#3) (sistema di coordinate #1)';
-	phrRapFonction3varUL:P:='#5 funzione:(#1,#2,#3)|->#4 (unit‡ di lunghezza #6)';
+	phrRapFonction3varUL:P:='#5 funzione:(#1,#2,#3)|->#4 (unit√† di lunghezza #6)';
 	phrRapFonction3var:P:='#5 funzione: (#1,#2,#3)|->#4';
-	phrRapFonction2varUL:P:='#4 funzione:(#1,#2)|->#3 (unit‡ di lunghezza #5)';
+	phrRapFonction2varUL:P:='#4 funzione:(#1,#2)|->#3 (unit√† di lunghezza #5)';
 	phrRapFonction2var:P:='#4 funzione: (#1,#2)|->#3';
-	phrRapFonctionUL:P:='#3 funzione:#1|->#2 (unit‡ di lunghezza #4)';
+	phrRapFonctionUL:P:='#3 funzione:#1|->#2 (unit√† di lunghezza #4)';
 	phrRapFonction:P:='#3 funzione: #1|->#2';
   phrRapFonctionDefinieParValeurs:P:='#2 funzione definita per valori (#1 interpolazione)';
 
 	phrRapDemiPlanDroitePoint:P:='#4 semi-piano #1 limitato dalla retta #2 e contenendo #3';
-	phrRapDemiPlanInequationUL:P:='#3 semi-piano d''inequazione #2 nel sistema di coordinate #1 (unit‡ di lunghezza #4)';
+	phrRapDemiPlanInequationUL:P:='#3 semi-piano d''inequazione #2 nel sistema di coordinate #1 (unit√† di lunghezza #4)';
 	phrRapDemiPlanInequation:P:='#3 semi-piano d''inequazione #2 nel sistema di coordinate #1';
 
 	phrRapCalCoefficientDirecteur:P:='#3 coefficiente direttore della retta #2 (sistema di coordinate #1)';
-	phrRapCalLongueurSegment:P:='#3 lunghezza del segmento #2 (unit‡ di lunghezzar #1)';
-	phrRapCalDistancePointDroite:P:='#4 distanza del punto #2 alla retta #3 (unit‡ di lunghezza #1)';
-	phrRapCalRayonCercle:P:='#3 raggio di #2 (unit‡ di lunghezza #1)';
-	phrRapCalAngleVecteursUL:P:='#4 misura del''angolo dei vettori (#2,#3) in #1 (unit‡ di lunghezza #5)';
+	phrRapCalLongueurSegment:P:='#3 lunghezza del segmento #2 (unit√† di lunghezzar #1)';
+	phrRapCalDistancePointDroite:P:='#4 distanza del punto #2 alla retta #3 (unit√† di lunghezza #1)';
+	phrRapCalRayonCercle:P:='#3 raggio di #2 (unit√† di lunghezza #1)';
+	phrRapCalAngleVecteursUL:P:='#4 misura del''angolo dei vettori (#2,#3) in #1 (unit√† di lunghezza #5)';
 	phrrapCalAngleVecteurs:P:='#4 misura del''angolo dei vettori (#2,#3) in #1';
 	phrRapCalAngleGeometrique:P:='#3 misura del angolo geometrico #2 in #1';
-	phrRapCalProduitScalaire:P:='#4 prodotto scalare #2.#3 (unit‡ di lunghezza #1)';
-	phrRapCalAireTriangle:P:='#3 area del triangolo #2 (unit‡ di lunghezza #1)';
+	phrRapCalProduitScalaire:P:='#4 prodotto scalare #2.#3 (unit√† di lunghezza #1)';
+	phrRapCalAireTriangle:P:='#3 area del triangolo #2 (unit√† di lunghezza #1)';
 	phrRapCalAbscissePointSurDroite:P:='#3 ascissa di #1 nel sistema di coordinate #2';
-	phrRapCalAbscissePointOuVecteurUL:P:='#3 ascissa di #2 (sistema di coordinate #1) (unit‡ di lunghezza #4)';
+	phrRapCalAbscissePointOuVecteurUL:P:='#3 ascissa di #2 (sistema di coordinate #1) (unit√† di lunghezza #4)';
 	phrRapCalAbscissePointOuVecteur:P:='#3 ascissa di #2 (sistema di coordinate #1)';
-	phrRapCalOrdonneePointOuVecteurUL:P:='#3 ordinata di #2 (sistema di coordinate #1) (unit‡ di lunghezza #4)';
+	phrRapCalOrdonneePointOuVecteurUL:P:='#3 ordinata di #2 (sistema di coordinate #1) (unit√† di lunghezza #4)';
 	phrRapCalOrdonneePointOuVecteur:P:='#3 ordinata di #2 (sistema di coordinate #1)';
 
-	phrRapVariableEntiereUL:P:='#2 intero libero di [#1] (unit‡ di lunghezza #3)';
+	phrRapVariableEntiereUL:P:='#2 intero libero di [#1] (unit√† di lunghezza #3)';
 	phrRapVariableEntiere:P:='#2 intero libero di [#1]';
-	phrRapVariableReelleUL:P:='#2 reale libero di [#1] (unit‡ di lunghezza #3)';
+	phrRapVariableReelleUL:P:='#2 reale libero di [#1] (unit√† di lunghezza #3)';
 	phrRapVariableReelle:P:='#2 reale libero di [#1]';
 	phrRapVariableEntiereLibre:P:='#1 intero libero';
 	phrRapVariableReelleLibre:P:='#1 reale libero';
 
-	phrRapSuiteRecurrenteDordre2UL:P:='#5 successione  definita a partire di #1 da #4 e i primi termini #2 et #3 (unit‡ di lunghezza #6)';
+	phrRapSuiteRecurrenteDordre2UL:P:='#5 successione  definita a partire di #1 da #4 e i primi termini #2 et #3 (unit√† di lunghezza #6)';
 	phrRapSuiteRecurrenteDordre2:P:='#5 successione  definita a partire di #1 da #4 e i primi termini #2 et #3';
-	phrRapSuiteRecurrenteDordre1UL:P:='#4 successione  definita a partire di #1 da #3 e il primo termine #2 (unit‡ di lunghezza #5)';
+	phrRapSuiteRecurrenteDordre1UL:P:='#4 successione  definita a partire di #1 da #3 e il primo termine #2 (unit√† di lunghezza #5)';
 	phrRapSuiteRecurrenteDordre1:P:='#4 successione  definita a partire di #1 da #3 e il primo termine #2';
-	phrRapSuiteNonRecurrenteUL:P:='#3 successione  definita a partire di #1 da #2 (unit‡ di lunghezza #4)';
+	phrRapSuiteNonRecurrenteUL:P:='#3 successione  definita a partire di #1 da #2 (unit√† di lunghezza #4)';
 	phrRapSuiteNonRecurrente:P:='#3 successione  definita a partire di #1 da #2';
   phrRapIndicePremierNul:P:='#2 indice del primo termine nullo della successione  #1';
 
@@ -243,13 +243,13 @@ Case NumeroPhrase of
 	phrRapAffichageCoordonneesPoint:P:='#4 visualizzazione delle coordinate del punto #2 (sistema di coordinate #1) (#3 decimali)';
 	phrRapAffichageEquationDeDroite:P:='#4 visualizzazione di una equazione della retta #2 (sistema di coordinate #1) (#3 decimali)';
 	phrRapAffichageEquationDeDroiteReduite:P:='#4 visualizzazione dell''equazione ridotta della retta #2 (sistema di coordinate #1) (#3 decimali)';
-  phrRapAffichageLongueurSegment:P:='#4 visualizzazione della lunghezza del segmento #2 (unit‡ #1) (#3 decimali)';
-  phrRapAffichageAireTriangle:P:='#4 visualizzazione dell''area del triangolo #2 (unit‡ di lunghezza #1) (#3 decimali)';
+  phrRapAffichageLongueurSegment:P:='#4 visualizzazione della lunghezza del segmento #2 (unit√† #1) (#3 decimali)';
+  phrRapAffichageAireTriangle:P:='#4 visualizzazione dell''area del triangolo #2 (unit√† di lunghezza #1) (#3 decimali)';
   phrRapAffichageAngleGeometrique:P:='#4 visualizzazione di una misura (in #1) dell''angolo #2 (#3 decimali)';
   phrRapAffichageTexte:P:='#2 visualizzazione del testo: #1';
 
-	phrRapVecteurRepereUL:P:='#5 (#2,#3,#4) (sistema di coordinate #1) (unit‡ di lunghezza #6)';
-	phrRapCalculAlgebriqueUL:P:='#2 = #1 (unit‡ di lunghezza #3)';
+	phrRapVecteurRepereUL:P:='#5 (#2,#3,#4) (sistema di coordinate #1) (unit√† di lunghezza #6)';
+	phrRapCalculAlgebriqueUL:P:='#2 = #1 (unit√† di lunghezza #3)';
 	phrRapCalculAlgebrique:P:='#2 = #1';
 
 	phrRapPointo:P:='#1 origine del sistema di coordinate #2';
@@ -258,11 +258,11 @@ Case NumeroPhrase of
 	phrRapRepereoxy:P:='#1 sistema di coordinate ortonormale';
 	phrRapVecteuri:P:='#1 primo vettore della base di #2';
 	phrRapVecteurj:P:='#1 secondo vettore della base di #2';
-	phrRapUnite:P:='#1 unit‡ di lunghezza legata al sistema di coordinate #2';
+	phrRapUnite:P:='#1 unit√† di lunghezza legata al sistema di coordinate #2';
 	phrRapTime:P:='#1 rappresenta l''ora (in secondi)';
 	phrRapIndisponible:P:='(*) guida vietata';
 	phrRapNonValide:P:='xx oggetto attualmente non valido';
-	phrRapTitre:P:=' : Riassunto degi oggetti'; {inutilisÈ?}
+	phrRapTitre:P:=' : Riassunto degi oggetti'; {inutilis√©?}
 
 	phrRapPointDonne:P:='#1 punto dato';
 	phrRapDroiteDonnee:P:='#1 retta data';
@@ -272,8 +272,8 @@ Case NumeroPhrase of
 	phrRapReelDonne:P:='#1 reale dato';
 	phrRapVecteurDonne:P:='#1 vettore dato';
 	phrRapRepereDonne:P:='#1 sistema di coordinate dato';
-	phrRapUniteDeLongueurDonnee:P:='#1 unit‡ di lunghezza data';
-  phrRapBisUniteDeLongueurDonnee:P:='#1 unit‡ di lunghezza data';
+	phrRapUniteDeLongueurDonnee:P:='#1 unit√† di lunghezza data';
+  phrRapBisUniteDeLongueurDonnee:P:='#1 unit√† di lunghezza data';
 	phrRapTransformationDonnee:P:='#1 trasformazione data';
   phrRapFonctionDonnee:P:='#1 funzione data';
   phrRapSuiteDonnee:P:='#1 successione  data';
@@ -306,7 +306,7 @@ Case NumeroPhrase of
 	phrPasDePilotage:P:='Passo di guida alla tastiera di #1: #2 (#3)';
 	phrDelaiDeMiseAlheure:P:='Ora aggiornata ogni #1 ms';
 	phrRepereParDefaut:P:='Sistema di coordinate predefinito: #1';
-	phrUniteDeLongueurParDefaut:P:='Unit‡ di lunghezza predefinita: #1';
+	phrUniteDeLongueurParDefaut:P:='Unit√† di lunghezza predefinita: #1';
 	phrAnglesEnDegresParDefaut:P:='Misura degli angoli in gradi predefinita';
 	phrChangementDeCadrageInterdit:P:='Cambio di inquadratura vietato';
 	phrParametresImpression:P:='Parametri di stampa : #1, #2 uguale a #3 mm, limitata a #4';
@@ -317,40 +317,40 @@ Case NumeroPhrase of
 	phrFinDeLaFigure:P:='Fine della figura';
   phrValeursPour:P:='Valori per #1: #2';
   phrPrefCopieImpression:P:='Preferenze per la stampa o la copia aggiustata :';
-	phrLargeurParDefaut:P:='Unit‡ di referenza : #1 uguale a #2 mm';
+	phrLargeurParDefaut:P:='Unit√† di referenza : #1 uguale a #2 mm';
 	phrCadreParDefaut:P:='Inquadratura limitando l''immagine: #1';
 	phrTypeDeCopieParDefaut:P:='Tipo di copia : #1';
 
-{Phrases liÈes aux prototypes}
+{Phrases li√©es aux prototypes}
 	phrDebutDe:P:='Inizio di #1';
 	phrFinDe:P:='Fine di #1';
 	phrDescriptionInterface:P:='Descrizione dell''interfaccia';
 
-{phrases programmeur devant Ítre Ècrites initialement dans le texte
+{phrases programmeur devant √™tre √©crites initialement dans le texte
 phrases inaccessibles par menu ou fichier de configuration
-Ècrites la premiËre fois "‡ la main';
-puis mÈmorisÈes et intÈgrÈes dans l''Ètat de la figure}
+√©crites la premi√®re fois "√† la main';
+puis m√©moris√©es et int√©gr√©es dans l''√©tat de la figure}
 	phrProtegerSaufRedefinition:P:='Proteggere #1 eccetto una ri-definizione';
 	phrObjetsARappelLimite:P:='Oggetti protetti con riassunto limitato: #1';
 	phrExportationInterdite:P:='Esportazione vietata';
 	phrPointLibreColle:P:='Il punto #1 deve coincidere con il punto #2';
   phrCouleurDeFond:P:='Colore del fondo: #1';
-{cette derniËre phrase ne prend effet que si l''affichage
-en gros caractËres a ÈtÈ mis en service.
-l'affichage est alors gÈant au lieu d''Ítre simplement grand
+{cette derni√®re phrase ne prend effet que si l''affichage
+en gros caract√®res a √©t√© mis en service.
+l'affichage est alors g√©ant au lieu d''√™tre simplement grand
 
 les deux phrases ci-dessous prennent le pas sur le fichier de
-configuration Èventuellement utilisÈ}phrPrefInterdireCreationDesHS,
+configuration √©ventuellement utilis√©}phrPrefInterdireCreationDesHS,
 	phrInterdireCreationDesHS:P:='Proibire la creazione di oggetti non validi';
 	phrAutoriserCreationDesHS:P:='Autorizzare la creazione di oggetti non validi';
 
-{phrase exÈcutÈe et mÈmorisÈe indÈpendamment de l'Ètat de la figure au moment de
-la sauvegarde et du fichier de configuration Èventuellement utilisÈ}
+{phrase ex√©cut√©e et m√©moris√©e ind√©pendamment de l'√©tat de la figure au moment de
+la sauvegarde et du fichier de configuration √©ventuellement utilis√©}
  phrDemarrerAffichageEnGrosCaracteres:P:='Avviare con il display in caratteri grandi';
 
-{phrases mÈmorisÈes ‡ exÈcution diffÈrÈe:
-soit aprËs le chargement et l'affichage de la figure
-soit en sortie de l'Èditeur de texte si le texte est pris
+{phrases m√©moris√©es √† ex√©cution diff√©r√©e:
+soit apr√®s le chargement et l'affichage de la figure
+soit en sortie de l'√©diteur de texte si le texte est pris
 comme nouveau texte de la figure}
 	phrDemarrerModeTrace:P:='Avviare en modo traccia';
 	phrDemarrerModeTraceALaDemande:P:='Avviare en modo traccia su richiesta';
@@ -393,13 +393,13 @@ comme nouveau texte de la figure}
 {phrases pour fourniture de texte}
   phrTexteFigure:P:='Testo della figura';
   phrLigneCreation:P:='Frase di creazione di #1';
-  phrLigneCreationAuDelaDe:P:='Frasi di creazione al di l‡ di #1';
+  phrLigneCreationAuDelaDe:P:='Frasi di creazione al di l√† di #1';
   phrDernierLibreBouge:P:='Nome del ultimo oggetto libero spostato';
 	phrNomPilotableAuClavier:P:='Nome del oggetto guidabile alla tastiera';
   phrEnsembleReduit:P:='Scrittura simplificata del''insieme #1';
 	phrLigneRappel:P:='Frase di riassunto di #1';
-  phrLigneRappelAuDelaDe:P:='Frasi di riassunto al di l‡ di #1';
-  phrLigneConditionAppartenance:P:='Condizione affinchÈ #1 appartenga a  #2';
+  phrLigneRappelAuDelaDe:P:='Frasi di riassunto al di l√† di #1';
+  phrLigneConditionAppartenance:P:='Condizione affinch√© #1 appartenga a  #2';
 
   MotBlanc:P:='bianco';
   MotNoir:P:='nero';
@@ -460,7 +460,7 @@ comme nouveau texte de la figure}
   MotNomAdroite:P:='Nome a destra';
   MotNomAgauche:P:='Nome a sinistra';
   MotLargeurImage:P:='larghezza dell'' immagine';
-  MotUniteUoxy:P:='unit‡ di lunghezza Uoxy';
+  MotUniteUoxy:P:='unit√† di lunghezza Uoxy';
   MotNoirEtBlanc:P:='nero e bianco';
 	MotCouleur:P:='colore';
   MotFenetre:P:='la finestra';
@@ -484,7 +484,7 @@ comme nouveau texte de la figure}
   MotAffichage:P:='visualizzazione';
   MotAvec:P:='con';
   MotSans:P:='senza';
-  MotUniteDeLongueur:P:='unit‡ di lunghezza';
+  MotUniteDeLongueur:P:='unit√† di lunghezza';
   MotRectangle:P:='rettangolo';
   MotCadre:P:='quadro';
   MotCommande:P:='comando';
@@ -523,14 +523,14 @@ comme nouveau texte de la figure}
   			cm_InterCC1pt:P:='&Secondo punto';
   		cm_Milieu:P:='Punto &medio';
   		cm_Centre:P:='&Centro (varii)';
-  			cm_CentreDeGravite:P:='Centro di &gravit‡';
+  			cm_CentreDeGravite:P:='Centro di &gravit√†';
   			cm_CentreCercleInscrit:P:='Cerchio &iscritto';
 				cm_CentreCercleCirconscrit:P:='Cerchio &circoscritto';
   			cm_Orthocentre:P:='&Ortocentro';
-  			cm_CentreCerclePredefini:P:='Cerchio &gi‡ creato';
+  			cm_CentreCerclePredefini:P:='Cerchio &gi√† creato';
   		cm_Barycentre:P:='&Baricentro';
   		cm_Transformes:P:='P&unto immagine per';
-  			cm_ParPredefinie:P:='&Trasformazione gi‡ creata';
+  			cm_ParPredefinie:P:='&Trasformazione gi√† creata';
   			cm_ParSymetrieAxiale:P:='Simmetria rispetto ad un &asse';
   			cm_ParSymetrieCentrale:P:='Simmetria &centrale';
   			cm_ParTranslation:P:='Traslazione (&vettore)';
@@ -571,11 +571,11 @@ comme nouveau texte de la figure}
   			cm_CerImage:P:='I&mmagine di un cerchio';
   		cm_Arc:P:='&Arco di cerchio';
 				cm_DemiCercle:P:='&Semi-cerchio';
-  			cm_ArcDefiniParCercle:P:='&Arco definito da estremit‡ e cerchio';
-  			cm_ArcDefiniParCentre:P:='A&rco definito da estremit‡ e centro';
+  			cm_ArcDefiniParCercle:P:='&Arco definito da estremit√† e cerchio';
+  			cm_ArcDefiniParCentre:P:='A&rco definito da estremit√† e centro';
   		cm_Courbe:P:='C&urva';
   			cm_CourbeLieu:P:='&Luogo di un punto';
-  			cm_CourbeGraphe:P:='Grafico di una &funzione gi‡ creata';
+  			cm_CourbeGraphe:P:='Grafico di una &funzione gi√† creata';
   			cm_grapheFonction:P:='&Grafico di una funzione';
   			cm_courbeParametree:P:='&Curva parametrata';
   			cm_polaire:P:='Curva in coordinate &polare';
@@ -628,7 +628,7 @@ comme nouveau texte de la figure}
 			cm_suiteRecurrenteDordre2:P:='Successione ricorrente del &2ndo ordine';
 			cm_indicePremierNul:P:='&Indice del primo termine nullo di una successione';
 		cm_Repere:P:='&Sistema di coordinate';
-		cm_UniteDeLongueur:P:='&Unit‡  di lunghezza';
+		cm_UniteDeLongueur:P:='&Unit√†  di lunghezza';
 		cm_Vecteur:P:='&Vettore';
 			cm_Calculvectoriel:P:='&Espressione vettoriale';
 			cm_VecteurRepere:P:='Dato da le sue &coordinate';
@@ -725,8 +725,8 @@ comme nouveau texte de la figure}
 	PhrOuvreListePhrasesParametresPourTreeview:P:='Parametri degli oggetti o della figura';
   PhrOuvreListePhrasesEditerImprimerPourTreeview:P:='Editare - Stampare';
 	PhrOuvreListeElementsDePhrasePourTreeview:P:='Elementi di frasi';
-  PhrFigureGeoplanPourTreeview:P:='Figura GÈoplan';
-	PhrFigureGeospacePourTreeview:P:='Figura GÈospace';
+  PhrFigureGeoplanPourTreeview:P:='Figura G√©oplan';
+	PhrFigureGeospacePourTreeview:P:='Figura G√©ospace';
 
 (************************************************************************
  ***  TABLE DE CHAINES POUR LES PHRASES D''INVITE **
@@ -753,7 +753,7 @@ comme nouveau texte de la figure}
   phrInvParametre:P:='Parametro:';
   phrInvDemiDroite:P:='Semiretta:';
   phrInvDistanceOrigine:P:='Distanza/origine:';
-  phrInvExtremite:P:='Estremit‡:';
+  phrInvExtremite:P:='Estremit√†:';
   phrInvNomDeLarc:P:='Nome dell''arco:';
   phrInvDiagonaleDuCadre:P:='Diagonale del quadro:';
   phrInvNomDuCadreNouveau:P:='Nome del quadro:';
@@ -807,7 +807,7 @@ comme nouveau texte de la figure}
   phrInvDeuxiemeDroite:P:='Seconda retta:';
   phrInvPointDintersection:P:='Punto di intersezione:';
 	phrInvPointsDintersection:P:='Punti di intersezione:';
-  phrInvPointDintersection2:P:='2∞ punto di intersezione:';
+  phrInvPointDintersection2:P:='2¬∞ punto di intersezione:';
   phrInvPointDejaConnu:P:='Punto esistente:';
   phrInvPremierCercle:P:='Primo cerchio:';
   phrInvDeuxiemeCercle:P:='Secondo cerchio:';
@@ -827,9 +827,9 @@ comme nouveau texte de la figure}
   phrInvListeDesSommets:P:='Lista dei vertici (max 40):';
   phrInvNomDuPolygone:P:='Nome del poligono:';
   phrInvNomDunSommet:P:='Nome di un vertice:';
-  phrInvNombreDeCotes:P:='Numero di lati (3 ‡ 40):';
+  phrInvNombreDeCotes:P:='Numero di lati (3 √† 40):';
   phrInvNomDeLaFonction:P:='Nome della funzione:';
-  phrInvDecoupage:P:='Numero di punti (20 ‡ 1000):';
+  phrInvDecoupage:P:='Numero di punti (20 √† 1000):';
   phrInvPilote:P:='Guida:';
   phrInvNomDuPointQuiDecritLeLieu:P:='Nome del punto che descrive il luogo:';
   phrInvNomsDesSegments:P:='Nomi dei segmenti:';
@@ -839,23 +839,23 @@ comme nouveau texte de la figure}
   phrInvExpressionDeLaFonction:P:='Espressione della funzione:';
 	phrInvNomDuCalcul:P:='Nome del calcolo:';
   phrInvExpressionDuCalcul:P:='Espressione del calcolo:';
-  phrInvCentreDeGravite:P:='Centro di gravit‡:';
+  phrInvCentreDeGravite:P:='Centro di gravit√†:';
   phrInvCentreDuCercleInscrit:P:='Centro del cerchio iscritto:';
   phrInvCentreDuCercleCirconscrit:P:='Centro del cerchio circoscritto:';
   phrInvOrthoCentre:P:='Ortocentro:';
   phrInvNomDeLaDemiDroite:P:='Nome della semiretta:';
   phrInvNomDesDroites:P:='Nomi delle rette:';
   phrInvChoixDuRepere:P:='Sistema di coordinate:';
-  phrInvChoixUniteAngle:P:='Unit‡  di angolo:';
-  phrInvChoixUniteLongueur:P:='Unit‡  di lunghezza:';
+  phrInvChoixUniteAngle:P:='Unit√†  di angolo:';
+  phrInvChoixUniteLongueur:P:='Unit√†  di lunghezza:';
   phrInvVecteurUnitaire:P:='Vettore:';
-  phrInvNomDeLunite:P:='Nome dell''unit‡:';
+  phrInvNomDeLunite:P:='Nome dell''unit√†:';
   phrInvExpressionvectorielle:P:='Espressione vettoriale:';
   phrInvNomDuVecteur:P:='Nome del vettore:';
   phrInvNomDeLaSimilitude:P:='Nome della similitudine:';
   phrInvNomDuScalaire:P:='Nome della variabile numerica:';
   phrInvNomDeLAffichage:P:='Nome della visualizzazione:';
-  phrInvNombreDeDecimales:P:='Numero di decimali (0 ‡ 6):';
+  phrInvNombreDeDecimales:P:='Numero di decimali (0 √† 6):';
   phrInvObjetsAReproduire:P:='Oggetti da riprodurre:';
   phrInvAntecedentsARemplacer:P:='Antecedenti da rimpiazzare:';
   phrInvRespectivementPar:P:='respettivamente per:';
@@ -879,7 +879,7 @@ comme nouveau texte de la figure}
   phrInvNomDeLaCommande:P:='Nome del comando:';
   phrInvValeursAPrendre:P:='posizioni o valori attribuiti:';
   phrInvPasModifiable:P:='Modificabile con i tasti + e -';
-  phrInvDimensionReference:P:='unit‡:';
+  phrInvDimensionReference:P:='unit√†:';
   phrInvNomDuDemiPlan:P:='Nome del semi-piano:';
   phrInvInequation:P:='Inequazione:';
   phrInvChoixOuvertFerme:P:='Semi-piano:';
@@ -893,13 +893,13 @@ comme nouveau texte de la figure}
   phrInvExpressionDeLaFonctionVariableX:P:='Espressione della funzione (variabile X):';
   phrInvExpressionDeLabscisseX:P:='Espressione dell''ascissa X:';
   phrInvExpressionDeLordonneeY:P:='Espressione dell''ordinata Y:';
-  phrInvPeriodeMinimum:P:='Tempo di attesa minimo (50 ‡ 60000 ms):';
+  phrInvPeriodeMinimum:P:='Tempo di attesa minimo (50 √† 60000 ms):';
   phrInvTouchePourEntrerSortir:P:='Tasto per entrare nel modo:';
   phrInvDelaiDeMiseAlheure:P:='In millisecondi (50 a 60000):';
   phrInvImpressionCouleur:P:='Stampa a colori';
   phrInvCopieCouleur:P:='Copia a colori';
-  phrInvUniteDeReference:P:='Unit‡  di riferimento:';
-  phrInvNombreDeMillimetresUniteDeReference:P:='Numero di millimetri de l''unit‡ :';
+  phrInvUniteDeReference:P:='Unit√†  di riferimento:';
+  phrInvNombreDeMillimetresUniteDeReference:P:='Numero di millimetri de l''unit√† :';
   phrInvDefinieApartirDe:P:='Definita a partire di:';
   phrInvDefinitionDuTermeDindiceN:P:='Espressione del termine d''indice n:';
   phrInvValeurDuPremierTerme:P:='Valore del primo termine:';
@@ -918,7 +918,7 @@ comme nouveau texte de la figure}
   phrInvProjectionSurLaDroite:P:='Proiezione sulla retta';
   phrInvParallelementALaDroite:P:='parallelamente alla retta:';
   phrInvTexteAafficher:P:='Testo da visualizzare:';
-  phrInvVariablesEtDecimales:P:='Variabili (guida per primo) e decimali (0 ‡ 6):';
+  phrInvVariablesEtDecimales:P:='Variabili (guida per primo) e decimali (0 √† 6):';
   phrInvValeurInitiale:P:='Valore iniziale della guida:';
   phrInvPasDeCalcul:P:='Passo di variazione della guida:';
   phrInvNombreDeLignes:P:='Numero di curve:';
@@ -957,19 +957,19 @@ comme nouveau texte de la figure}
 
 	BasePhrTit+cm_InterDroites:P:='Intersezione di due rette';
 	BasePhrTit+cm_InterDC2pts:P:='Intersezione retta-cerchio (2 punti)';
-	BasePhrTit+cm_InterDC1pt:P:='Intersezione retta-cerchio (2∞ punto)';
+	BasePhrTit+cm_InterDC1pt:P:='Intersezione retta-cerchio (2¬∞ punto)';
 	BasePhrTit+cm_InterCC2pts:P:='Intersezione 2 cerchi (2 punti)';
-	BasePhrTit+cm_InterCC1pt:P:='Intersezione 2 cerchi (2∞ punto)';
+	BasePhrTit+cm_InterCC1pt:P:='Intersezione 2 cerchi (2¬∞ punto)';
 
 	BasePhrTit+cm_Milieu:P:='Punto medio';
-	BasePhrTit+cm_CentreDeGravite:P:='Centro di gravit‡';
+	BasePhrTit+cm_CentreDeGravite:P:='Centro di gravit√†';
 	BasePhrTit+cm_CentreCercleInscrit:P:='Centro del cerchio iscritto';
 	BasePhrTit+cm_CentreCercleCirconscrit:P:='Centro del cerchio circoscritto';
 	BasePhrTit+cm_Orthocentre:P:='Ortocentro';
 	BasePhrTit+cm_CentreCerclePredefini:P:='Centro di un cerchio';
 	BasePhrTit+cm_Barycentre:P:='Baricentro di punti ponderati';
 
-	BasePhrTit+cm_ParPredefinie:P:='Immagini per trasformazione gi‡ definita';
+	BasePhrTit+cm_ParPredefinie:P:='Immagini per trasformazione gi√† definita';
 	BasePhrTit+cm_ParSymetrieAxiale:P:='Immagini per simmetria assiale';
 	BasePhrTit+cm_ParSymetrieCentrale:P:='Immagini per simmetria centrale';
 	BasePhrTit+cm_ParTranslation:P:='Immagini per traslazione vettoriale';
@@ -1017,7 +1017,7 @@ comme nouveau texte de la figure}
 	BasePhrTit+cm_PolygoneParSommets:P:='Poligono';
 	BasePhrTit+cm_PolygoneRegulier:P:='Poligono regolare';
 
-	BasePhrTit+cm_CourbeGraphe:P:='Grafico di una funzione gi‡ creata';
+	BasePhrTit+cm_CourbeGraphe:P:='Grafico di una funzione gi√† creata';
 	BasePhrTit+cm_grapheFonction:P:='Grafico di una funzione di una variabile';
 	BasePhrTit+cm_CourbeLieu:P:='Luogo di un punto';
 	BasePhrTit+cm_CourbeParametree:P:='Curva parametrizzata';
@@ -1072,7 +1072,7 @@ comme nouveau texte de la figure}
 
 	BasePhrTit+cm_Cadre:P:='Quadro';
 	BasePhrTit+cm_Repere:P:='Sistema di coordinate';
-	BasePhrTit+cm_UniteDeLongueur:P:='Unit‡  di lunghezza';
+	BasePhrTit+cm_UniteDeLongueur:P:='Unit√†  di lunghezza';
 	BasePhrTit+cm_Calculvectoriel:P:='Vettore dato da una espressione';
 	BasePhrTit+cm_VecteurRepere:P:='Vettore dato da le sue coordinate';
 	BasePhrTit+cm_DemiPlanDroitePoint:P:='Semi-piano definito da retta e punto';
@@ -1105,7 +1105,7 @@ comme nouveau texte de la figure}
 	BasePhrTit+cm_ComNettoyageTraces:P:='Comando di uscita di un modo Traccia';
 	BasePhrTit+cm_ComTableauDeValeurs:P:='Comando di tabella dei valori';
 
-{PHRASES TITRES HORS MENU CR…ER}
+{PHRASES TITRES HORS MENU CR√âER}
 
 	BasePhrTit+cm_Renommer:P:='Rinominare';
 	BasePhrTit+cm_limiteCadre:P:='Inquadrare';
@@ -1127,14 +1127,14 @@ comme nouveau texte de la figure}
   phrComInequation:P:='Usare X e Y. Esempio: 2X-3Y+5<0';
   phrComBarycentre:P:='Esempio: (A,-2) (B,3)';
   phrComComTracesAlaDemande:P:='Si utilizzera INVIO per lasciare ciascuna traccia';
-  phrComPolaire:P:='Le paramËtre sera Ècrit \~q;s:~q\ dans les rappels';
+  phrComPolaire:P:='Le param√®tre sera √©crit \~q;s:~q\ dans les rappels';
   phrComImageLimitee:P:=' Immagine limitata al doppio quadro';
   phrComComTableauDeValeurs:P:=' Esempio: (n,0) (x,6)';
   phrComDecoupageAsterisque:P:='Il numero di punti (20 a 1000) non sara utilizzato'
   	+chr(13)+'per una funzione definita per valori.';
 	phrComComVueMemorisee:P:='La vista attuale sara memorizzata';
 	phrComPlanEquation:P:='Utilizzare X,Y e Z. Esempio: 2X-3Y+Z+5=0';
-	phrComRotationPointImage:P:='L''angolo Ë definito da un diedro';
+	phrComRotationPointImage:P:='L''angolo √® definito da un diedro';
 	phrComComRotationAbsolue:P:='Coordinate del vettore assiale:';
 	phrComParametresProjection:P:='Per un vettore unitario normale a lo schermo:';
   phrComPointsMaillage:P:='Massimo 10000 punti (esempio: 100x100)';
@@ -1157,15 +1157,15 @@ comme nouveau texte de la figure}
   MessGoFenetrFenetreAImprimerVide:P:='Nessun oggetto della figura'+chr(13)+'#1 disegnati.';
   MessGoFenetrImpression:P:='Stampa di #1';
   MessGoFenetrAffichagesTropSerres:P:='  Le visualizzazioni sono troppo vicine.'+chr(13)+'Volete stamparle lo stesso?';
-  MessGOFenetrZoneAffichagesTropPetite:P:='La zona di visualizzazione non Ë abbastanza alta'+chr(13)+'   Volete stampare lo stesso?';
+  MessGOFenetrZoneAffichagesTropPetite:P:='La zona di visualizzazione non √® abbastanza alta'+chr(13)+'   Volete stampare lo stesso?';
   MessGOFenetrObjetsHorsZone:P:='Alcuni oggetti oltrepassono.'+chr(13)+'Volete stampare lo stesso?';
-  MessGOFenetrNomFichierIncorrect:P:='Il nome  #1  Ë scorretto.';
-  MessGOFenetrNomDunFichierDejaOuvert:P:=' Una figura chiamata #1'+chr(13)+'Ë gi‡ aperta.';
-  MessGOFenetrFichierExisteDeja:P:='Il file #1'+chr(13)+'esiste gi‡, sostituirlo?';
-  MessGOFenetrFichierExisteEtProtege:P:='Il file #1'+chr(13)+'esiste gi‡ e Ë protetto.';
+  MessGOFenetrNomFichierIncorrect:P:='Il nome  #1  √® scorretto.';
+  MessGOFenetrNomDunFichierDejaOuvert:P:=' Una figura chiamata #1'+chr(13)+'√® gi√† aperta.';
+  MessGOFenetrFichierExisteDeja:P:='Il file #1'+chr(13)+'esiste gi√†, sostituirlo?';
+  MessGOFenetrFichierExisteEtProtege:P:='Il file #1'+chr(13)+'esiste gi√† e √® protetto.';
   MessGOFenetrVerifiezLeLecteur:P:='Verificare il lettore.';
-  MessGOFenetrLecteurNonPret:P:='Il lettore non Ë pronto.';
-  MessGOFenetrPasAssezDePlace:P:='Non c''Ë abbastanza posto sul disco.';
+  MessGOFenetrLecteurNonPret:P:='Il lettore non √® pronto.';
+  MessGOFenetrPasAssezDePlace:P:='Non c''√® abbastanza posto sul disco.';
   MessGOFenetrEditionImpossible:P:='Edizione impossibile';
   MotGoFenetrOptionsMenu:P:='Opzioni del menu di #1';
   MotGOFenetrErreurEnregistrement:P:='Errore di scrittura';
@@ -1204,129 +1204,129 @@ comme nouveau texte de la figure}
 	MotGoRappelAffichages:P:='----- VISUALIZZAZIONI -----';
 	MotGoRappelCommandes:P:='----- COMANDI -----';
 	MotGoRappelRappelsUtiles:P:='Riassunti utili';
-	MotEditWndsPasTrouve:P:='Non trovato.';{inutilisÈ?}
-	MotEditWndsChercherRemplacer:P:='Cercare/Sostituire';   {inutilisÈ?}
-	MotEditWndsRemplacerCetteOccurrence:P:='Sostituire questa occorenza ?';   {inutilisÈ?}
-	MotEditWndsSansNom:P:='(senza nome)'; {inutilisÈ?}
-	MotEditWndsEnregistrer:P:='Salvare ?';  {inutilisÈ?}
-	MotEditWndsAChangeEnregistrer:P:='ha cambiato.'+chr(13)+'   Per non perdere le modificazioni,'+chr(13)+'eseguire il testo (tasto Annulare)'+chr(13)+'o salvarelo (Tasto Si).'+chr(13)+'       Salvare?';  {inutilisÈ?}
-  MotEditWndsTexteModifie:P:='Testo modificato'; {inutilisÈ?}
-  MotEditWndsRemplacerSelection:P:='Sostituire il testo selezionato?';  {inutilisÈ?}
-  MotEditWndsInsertion:P:='Inserzione'; {inutilisÈ?}
-  MotEditWndsTexteAInsererTropLong:P:='Testo da inserire troppo lungo.';  {inutilisÈ?}
-  MotEditWndsErreurdInsertion:P:='Errore di inserzione';  {inutilisÈ?}
-  MotEditWndsFichierTropLong:P:='File troppo lungo.';  {inutilisÈ?}
-  MotEditWndsChargementImpossible:P:='Caricamento impossibile'; {inutilisÈ?}
-  MotEditWndsFaireSelection:P:='Bisogna selezionare una parte del testo.'; {inutilisÈ?}
-  MotEditWndsErreur:P:='Errore';  {inutilisÈ?}
-  MotEditWndsProblemeMemoire:P:='Memoria insufficiente.'; {inutilisÈ? PS oui}
-  MotEditWndsFermerCommentaire:P:='Chiudere l''editore dei commenti'; {inutilisÈ?}
-  MotEditWndsCommentaireModifie:P:='Se chiudete senza ''Aggiornare'','+chr(13)+'le modificazioni verrano perse.'+chr(13)+'     Chiudere lo stesso ?';  {inutilisÈ?}
+	MotEditWndsPasTrouve:P:='Non trovato.';{inutilis√©?}
+	MotEditWndsChercherRemplacer:P:='Cercare/Sostituire';   {inutilis√©?}
+	MotEditWndsRemplacerCetteOccurrence:P:='Sostituire questa occorenza ?';   {inutilis√©?}
+	MotEditWndsSansNom:P:='(senza nome)'; {inutilis√©?}
+	MotEditWndsEnregistrer:P:='Salvare ?';  {inutilis√©?}
+	MotEditWndsAChangeEnregistrer:P:='ha cambiato.'+chr(13)+'   Per non perdere le modificazioni,'+chr(13)+'eseguire il testo (tasto Annulare)'+chr(13)+'o salvarelo (Tasto Si).'+chr(13)+'       Salvare?';  {inutilis√©?}
+  MotEditWndsTexteModifie:P:='Testo modificato'; {inutilis√©?}
+  MotEditWndsRemplacerSelection:P:='Sostituire il testo selezionato?';  {inutilis√©?}
+  MotEditWndsInsertion:P:='Inserzione'; {inutilis√©?}
+  MotEditWndsTexteAInsererTropLong:P:='Testo da inserire troppo lungo.';  {inutilis√©?}
+  MotEditWndsErreurdInsertion:P:='Errore di inserzione';  {inutilis√©?}
+  MotEditWndsFichierTropLong:P:='File troppo lungo.';  {inutilis√©?}
+  MotEditWndsChargementImpossible:P:='Caricamento impossibile'; {inutilis√©?}
+  MotEditWndsFaireSelection:P:='Bisogna selezionare una parte del testo.'; {inutilis√©?}
+  MotEditWndsErreur:P:='Errore';  {inutilis√©?}
+  MotEditWndsProblemeMemoire:P:='Memoria insufficiente.'; {inutilis√©? PS oui}
+  MotEditWndsFermerCommentaire:P:='Chiudere l''editore dei commenti'; {inutilis√©?}
+  MotEditWndsCommentaireModifie:P:='Se chiudete senza ''Aggiornare'','+chr(13)+'le modificazioni verrano perse.'+chr(13)+'     Chiudere lo stesso ?';  {inutilis√©?}
 
 (************************************************************
 ***  POUR LES BOUTONS OU COMBO-BOX  (utiles dans GPinterf)***
 ************************************************************)
   phrQuestionAcreerQuandMeme:P:='Confermate la creazione? (S/N):';
-  phrVoulezVousRedefinir:P:='Voulez-vous redÈfinir #1? (S/N):';
+  phrVoulezVousRedefinir:P:='Voulez-vous red√©finir #1? (S/N):';
   phrOUI:P:='Si';
   phrNON:P:='No';
   phrLargeurFenetre:P:='larghezza dell''immagine';
   phrLongueurCercle:P:='lunghezza del cerchio #1';
   phrLongueurArc:P:='lunghezza del arco #1';
   phrLongueurSegment:P:='lunghezza del segmento #1';
-  phrUniteUoxy:P:='unit‡ di lunghezza Uoxy';
-  phrUniteRepereDroite:P:='unit‡ di lunghezza di #1';
-  phrPilotageBoucle:P:='con riavvolgimentÚ';
-  phrPilotageNonBoucle:P:='senza riavvolgimentÚ';
-  phrToucheCommandeDejaUtilisee:P:='Il tasto scelto Ë'+chr(13)+'gi‡ utilizzato per un altro comando.'+chr(13)+'Volete  raggruppare dei comandi?';
+  phrUniteUoxy:P:='unit√† di lunghezza Uoxy';
+  phrUniteRepereDroite:P:='unit√† di lunghezza di #1';
+  phrPilotageBoucle:P:='con riavvolgiment√≤';
+  phrPilotageNonBoucle:P:='senza riavvolgiment√≤';
+  phrToucheCommandeDejaUtilisee:P:='Il tasto scelto √®'+chr(13)+'gi√† utilizzato per un altro comando.'+chr(13)+'Volete  raggruppare dei comandi?';
   phrAucunSousEntenduObjetApiloter,phrAucun:P:='nessuno';
 
 (***************************************************
  ***  TABLE DE CHAINES POUR LES PHRASES D''ERREUR  **
 ****************************************************)
-{phrases pour objets invalides mais pouvant Ítre crÈÈs quand mÍme}
+{phrases pour objets invalides mais pouvant √™tre cr√©√©s quand m√™me}
   er_demiDroiteInvalide:P:='Semi-retta non valida: punti  non distinti.';
-  er_MotifNonPrecise:P:='Motivo di invalidit‡ non precisato.';
+  er_MotifNonPrecise:P:='Motivo di invalidit√† non precisato.';
   er_PointsConfondus:P:='I punti non sono distinti.';
   er_PointsAlignes:P:='I punti sono alineati.';
   er_PointsNonAlignes:P:='I punti non sono alineati.';
-  er_AntecedentInvalide:P:='Almeno uno degli antecedenti'+chr(13)+'non Ë valido.';
-  er_ActCalculImpossible:P:='Un calcolo Ë impossibile.';
+  er_AntecedentInvalide:P:='Almeno uno degli antecedenti'+chr(13)+'non √® valido.';
+  er_ActCalculImpossible:P:='Un calcolo √® impossibile.';
   er_AucunPointSurCourbe:P:='La curva non ha nessun punto.';
-  er_BarycentreInexistant:P:='La somma dei coefficienti Ë nulla.';
-  er_RapportHomothetieNonNul:P:='Il rapporto di omotezia non puÚ essere nullo.';
-  er_ActDistanceNegative:P:='Una distanza non puÚ essere negativa.';
-  er_ActAngleNonDefini:P:='L''angolo non Ë definito'+chr(13)+'(i punti non sono distinti).';
+  er_BarycentreInexistant:P:='La somma dei coefficienti √® nulla.';
+  er_RapportHomothetieNonNul:P:='Il rapporto di omotezia non pu√≤ essere nullo.';
+  er_ActDistanceNegative:P:='Una distanza non pu√≤ essere negativa.';
+  er_ActAngleNonDefini:P:='L''angolo non √® definito'+chr(13)+'(i punti non sono distinti).';
   er_ActAetBtousDeuxNuls:P:='I coefficienti di X e Y non devono'+chr(13)+'essere ambedue nulli';
   er_ActDroitesNonSecantes:P:='Le due rette non sono secante.';
   er_ActDroiteCercleNonSecants:P:='La retta e il cerchio'+chr(13)+'non sono secanti.';
   er_ActCerclesNonSecants:P:='I due cerchi non sono secanti.';
-  er_PointNonSurDroite:P:='Il punto non Ë sulla retta.';
-  er_PointNonSurCercle:P:='Il punto non Ë sul cerchio.';
-  er_ActNombreDeSommetsIncorrect:P:='Il numero di vertici Ë scorretto.';
-  er_ActDecoupageIncorrect:P:='Il numero dei punti'+chr(13)+'richiesto Ë scorretto.';
-  er_PointActuellementSurDroite:P:='Il punto Ë sulla retta.';
+  er_PointNonSurDroite:P:='Il punto non √® sulla retta.';
+  er_PointNonSurCercle:P:='Il punto non √® sul cerchio.';
+  er_ActNombreDeSommetsIncorrect:P:='Il numero di vertici √® scorretto.';
+  er_ActDecoupageIncorrect:P:='Il numero dei punti'+chr(13)+'richiesto √® scorretto.';
+  er_PointActuellementSurDroite:P:='Il punto √® sulla retta.';
   er_CentresConfondus:P:='I cerchi sono concentrici.';
   er_droiteInvalide:P:='Retta non valida: punti  non distinti.';
-  er_vecteurNul:P:='Il vettore direttore Ë nullo.';
-  er_cercleDeRayonNul:P:='Un arco di cerchio non puÚ avere un raggio nullo.';
-  er_droiteVerticale:P:='La retta Ë parallela a l''asse delle ordinate.';
+  er_vecteurNul:P:='Il vettore direttore √® nullo.';
+  er_cercleDeRayonNul:P:='Un arco di cerchio non pu√≤ avere un raggio nullo.';
+  er_droiteVerticale:P:='La retta √® parallela a l''asse delle ordinate.';
   er_premierPoint:P:='Il primo punto non fa'+chr(13)+'parte dell''intersezione.';
-  er_RapportSimilitudeNonNul:P:='Il rapporto di similitudine non puÚ essere nullo.';
+  er_RapportSimilitudeNonNul:P:='Il rapporto di similitudine non pu√≤ essere nullo.';
   er_AngleSimilitudeNonDefini:P:='Impossibile definire l''angolo'+chr(13)+'della similitudine..';
-	er_VecteurDuRepereNul:P:='Uno dei vettori di base Ë nullo.';
+	er_VecteurDuRepereNul:P:='Uno dei vettori di base √® nullo.';
   er_AxesRepereNonConforme:P:='Gli assi del sistema di coordinate devono essere'+chr(13)+'paralleli a quelli di Roxy.';
   er_HauteurLargeurPositives:P:='Altezza e larghezza devono essere'+chr(13)+'dei numeri positivi.';
   er_VecteursColineaires:P:='I due vettori del sistema di coordinate sono'+chr(13)+'colineari o troppo piccoli.';
   er_BornesIncorrectes:P:='I limiti non sono corretti.';
   er_RayonPositif:P:='Il raggio deve essere un numero positivo.';
-  er_UniteDeLongueurNonNul:P:='Il vettore dato Ë nullo.';
+  er_UniteDeLongueurNonNul:P:='Il vettore dato √® nullo.';
   er_ValeurHorsLimites:P:='Une valore data supera i limiti.';
-  er_IndicePremierTermeIncorrect:P:='L''indice del primo termine Ë scorretto.';
-  er_AngleRotationNonDefini:P:='L''angolo della rotazione'+chr(13)+'non Ë definito.';
-  er_piloteInvalide:P:='La guida non Ë valida.';
-  er_piloteIndependant:P:='L''oggetto che descrive il luogo'+chr(13)+'Ë independante della guida.';
-  er_RapportHomothetieNonDefini:P:='Non Ë possibile calcolare il rapporto'+chr(13)+'dell''omotezia (punti non distinti).';
+  er_IndicePremierTermeIncorrect:P:='L''indice del primo termine √® scorretto.';
+  er_AngleRotationNonDefini:P:='L''angolo della rotazione'+chr(13)+'non √® definito.';
+  er_piloteInvalide:P:='La guida non √® valida.';
+  er_piloteIndependant:P:='L''oggetto che descrive il luogo'+chr(13)+'√® independante della guida.';
+  er_RapportHomothetieNonDefini:P:='Non √® possibile calcolare il rapporto'+chr(13)+'dell''omotezia (punti non distinti).';
   er_RapportHomothetieHorsLimites:P:='Il valore del rapporto d''omotezia'+chr(13)+'supera i limiti.';
   er_BornesHorsFenetre:P:='I valori dei limiti collocano il grafico'+chr(13)+'al di fuori della finestra della figura..';
   er_indicePremierNulInvalide:P:='Primo termine nullo non trovato';
   er_ActABCtousTroisNuls:P:='I coefficienti di X, Y e Z non devono '+chr(13)+'essere tutti tre nulli.';
-  er_pourPolygoneEnveloppe:P:='#1 non Ë ne un punto, ne un poligono.';
-  er_pourPolyedreEnveloppe:P:='#1 non Ë ne un punto, ne un poligono,'+chr(13)+'ne un poliedro.';
+  er_pourPolygoneEnveloppe:P:='#1 non √® ne un punto, ne un poligono.';
+  er_pourPolyedreEnveloppe:P:='#1 non √® ne un punto, ne un poligono,'+chr(13)+'ne un poliedro.';
   er_cerclesSecantsEnUnSeulPoint:P:='I cerchi sono secanti'+chr(13)+'in un solo punto.';
   er_droiteCercleSecantsEnUnSeulPoint:P:='La retta e il cerchio sono'+chr(13)+'secanti in un solo punto.';
-  er_tropDaretes:P:='Il numero dei vertici di un poliedro'+chr(13)+'ou di un sagoma Ë limitato a 160.';
-  er_tropDeCotes:P:='Il numero dei lati di una faccia o di un'+chr(13)+'poligono Ë limitato a 40.';
+  er_tropDaretes:P:='Il numero dei vertici di un poliedro'+chr(13)+'ou di un sagoma √® limitato a 160.';
+  er_tropDeCotes:P:='Il numero dei lati di una faccia o di un'+chr(13)+'poligono √® limitato a 40.';
   er_sommetsCoplanaires:P:='I vertici sono coplanari.';
-  er_tropDeFaces:P:='Il numero di faccie di un poliedro'+chr(13)+'Ë limitato a  50.';
+  er_tropDeFaces:P:='Il numero di faccie di un poliedro'+chr(13)+'√® limitato a  50.';
   er_VecteursCoplanaires:P:='I tre vettori del sistema di coordinate'+chr(13)+'sono coplanari o troppo piccoli.';
   er_ActDroiteSphereNonSecantes:P:='La retta e la sfera'+chr(13)+'non sono secante.';
-  er_tropDeSommets:P:='Il numero di vertici di un poliedro'+chr(13)+'ou di un poligono Ë limitato a 80.';
+  er_tropDeSommets:P:='Il numero di vertici di un poliedro'+chr(13)+'ou di un poligono √® limitato a 80.';
   er_RayonPositifouNul:P:='Il raggio deve essere strettamento positivo.';
-  er_PlanInvalide:P:='Il piano non Ë valido (punti alineati).';
+  er_PlanInvalide:P:='Il piano non √® valido (punti alineati).';
   er_DroitesParalleles:P:='Le due rette sono parallele.';
   er_VecteurAxial:P:='Il vettore assiale non deve essere nullo.';
   er_DroitesNonCoplanaires:P:='Le rette non sono coplanare.';
   er_PlanDroiteNonSecants:P:='Il piano e la retta non sono secanti.';
-  er_DroiteParalleleAuPlan:P:='La retta Ë parallela al piano.';
+  er_DroiteParalleleAuPlan:P:='La retta √® parallela al piano.';
   er_PlanNonSecants:P:='I piani non sono secanti.';
-  er_BissectriceNonDefinie:P:='La bissettrice non Ë definita'+chr(13)+'(punti alineati).';
+  er_BissectriceNonDefinie:P:='La bissettrice non √® definita'+chr(13)+'(punti alineati).';
   er_CentreNonDansPlan:P:='Il centro non appartiene al piano.';
   er_PointNonDansPlan:P:='Il punto non appartiene al piano.';
   er_PointCentreConfondus:P:='Il centro e il punto non sono distinti.';
   er_PointSurAxe:P:='Il punto appartiene a l''asse.';
   er_PlanSphereNonSecants:P:='Il piano e la sfera non sono secanti.';
-  er_PointsNonEquidistantsAxe:P:='L''origine e l''estremit‡ devono'+chr(13)+'essere equidistanti del asse.';
-  er_PointNonDansPlanPerpendiculaireAxe:P:='L''origine e l''estremit‡ devono essere nello'+chr(13)+'stesso piano perpendicolare a l''asse.';
+  er_PointsNonEquidistantsAxe:P:='L''origine e l''estremit√† devono'+chr(13)+'essere equidistanti del asse.';
+  er_PointNonDansPlanPerpendiculaireAxe:P:='L''origine e l''estremit√† devono essere nello'+chr(13)+'stesso piano perpendicolare a l''asse.';
   er_planPolyedreNonSecants:P:='Il poliedro e il piano'+chr(13)+'non sono secanti.';
   er_polyedreDemiEspaceNonSecants:P:='Il poliedro e lo semispazio'+chr(13)+'non sono secanti.';
   er_polyedresNonSecants:P:='I poliedri non sono secanti.';
   er_hauteurPositive:P:='L''altezza deve essere positiva.';
-  er_patronTropDeSommets:P:='Il numero di vertici di un sagoma'+chr(13)+'Ë limitato a 160.';
+  er_patronTropDeSommets:P:='Il numero di vertici di un sagoma'+chr(13)+'√® limitato a 160.';
   er_droitesConfondues:P:='Le rette non sono  distinte.';
-  er_demiEspaceNonDefini:P:='Il semispazio non Ë definito.';
-  er_intersectionVide:P:='L''intersezione Ë vuota.';
-  er_intersectionReduiteAunPoint:P:='L''intersezione Ë ridotta ad un punto.';
+  er_demiEspaceNonDefini:P:='Il semispazio non √® definito.';
+  er_intersectionVide:P:='L''intersezione √® vuota.';
+  er_intersectionReduiteAunPoint:P:='L''intersezione √® ridotta ad un punto.';
   er_spheresNonSecantes:P:='Le sfere non sono secante.';
   er_sommetSurArete:P:='#1 sarebbe sul vertice [#2].';
   er_sommetsConfondus:P:='I vertici #1 e #2 sarebbero identici.';
@@ -1335,147 +1335,147 @@ comme nouveau texte de la figure}
   er_sommetInterieurFace:P:='#1 sarebbe all''interno della faccia'+chr(13)+'#2.';
   er_OptionImpossibleDeCreer:P:='Creazione di oggetti non validi proibita in questa figura.';
 
-{phrases pour objets ne pouvant pas Ítre crÈÈs}
+{phrases pour objets ne pouvant pas √™tre cr√©√©s}
   er_NomIncorrect:P:='Oggetto scorretto: #1';
   er_StructureSaturee:P:='Memoria esaurita';
-  er_objetDefiniApartirDeLuiMeme:P:='L''oggetto #1 non puÚ essere'+chr(13)+'definito a partire di se stesso.';
+  er_objetDefiniApartirDeLuiMeme:P:='L''oggetto #1 non pu√≤ essere'+chr(13)+'definito a partire di se stesso.';
   er_DefinitionCirculaire:P:='Gli oggetti #1 e #2 non possono ambedue'+chr(13)+'essere definiti a partire del''altro';
-  er_NomInconnu:P:='Il nome #1 Ë sconosciuto';
-  er_NomDejaUtilise:P:='Esiste gi‡ un oggetto #1.';
+  er_NomInconnu:P:='Il nome #1 √® sconosciuto';
+  er_NomDejaUtilise:P:='Esiste gi√† un oggetto #1.';
   er_DonneeManquante:P:='Manca un dato.';
-  er_RedefinitionImpossible:P:='La ri-definizione di #1 Ë proibita';
+  er_RedefinitionImpossible:P:='La ri-definizione di #1 √® proibita';
   er_PointsDifferentsExiges:P:='Dei punti diversi sono richiesti.';
   er_SommeCoefNulle:P:='La somma dei coefficienti dei punti'+chr(13)+'ponderati non deve essere nulla.';
   er_RapportHomothetieNonValable:P:='Il rapporto del''omotezia'+chr(13)+'non deve essere nullo.';
   er_RapportSimilitudeNonValable:P:='Il rapporto della similitudine'+chr(13)+'non deve essere nullo.';
-  er_doitResterLibrePourCommande:P:='#1 deve rimanere libero, perche Ë'+chr(13)+'utilizzato cosi in un comando.';
+  er_doitResterLibrePourCommande:P:='#1 deve rimanere libero, perche √®'+chr(13)+'utilizzato cosi in un comando.';
 	er_NombreIncorrect:P:='Numero scorretto';
   er_DistanceNegative:P:='Una distanza non deve essere negativa.';
-  er_EchelleNonPositive:P:='Scala non positiva';  {inutilisÈ?}
+  er_EchelleNonPositive:P:='Scala non positiva';  {inutilis√©?}
   er_AngleNonDefini:P:='Angolo non definito';
   er_RepereNonOrthonorme:P:='Sistema di coordinate non ortonormale';
-  er_IncompatibleAvecUnLieu:P:='#1 Ë utilizzato comme guida e deve'+chr(13)+'dunque rimanere variabile su un intervallo.';
+  er_IncompatibleAvecUnLieu:P:='#1 √® utilizzato comme guida e deve'+chr(13)+'dunque rimanere variabile su un intervallo.';
   er_NombreDeSommetsIncorrect:P:='Numero di vertici scorretto';
   er_SommetsConsecutifsIdentiques:P:='Vertici successivi identici';
   er_DecoupageIncorrect:P:='Numero di punti scorretto';
   er_NombreImpairDePoints:P:='La lista comporta un numero dispari di punti.';
-  er_LigneDejaCreee:P:='#1 non puÚ essere creata 2 volte.';
-  er_ExtremitesDistinctesExigees:P:='Delle estremit‡ distinte sono richieste.';
+  er_LigneDejaCreee:P:='#1 non pu√≤ essere creata 2 volte.';
+  er_ExtremitesDistinctesExigees:P:='Delle estremit√† distinte sono richieste.';
   er_TropDeVariables:P:='Un espressione contiene troppe variabili.';
-  er_SyntaxeIncorrecte:P:='La sintassi di un espressione'+chr(13)+'Ë scorretta.';
-  er_TropDeConstantes:P:='un espressione contiene'+chr(13)+'pi˘ di 28 costante.';
+  er_SyntaxeIncorrecte:P:='La sintassi di un espressione'+chr(13)+'√® scorretta.';
+  er_TropDeConstantes:P:='un espressione contiene'+chr(13)+'pi√π di 28 costante.';
   er_CalculImpossible:P:='Un calcolo risulta impossibile.';
   er_AucuneVariableAutorisee:P:='Nessuna variabile autorizzata.';
   er_TropDeCreations:P:='Ci sono troppe creazioni.';
   er_BorneManquante:P:='Manca un limite.';
-  er_MaxObjets:P:='Il numero degli oggetti Ë limitato a 250.';
+  er_MaxObjets:P:='Il numero degli oggetti √® limitato a 250.';
   er_UtiliserVecPourUnVecteur:P:='Scrivere vec(#1) per il vettore #1.';
-  er_operationNonDefinieSurPoints:P:='Un operazione non Ë definita.'; {inutilisÈ?}
+  er_operationNonDefinieSurPoints:P:='Un operazione non √® definita.'; {inutilis√©?}
   er_typesIncompatiblesDansUneOperation:P:='Tipi incompatibili in un operazione.';
   er_AmbiguAsurBfoisC:P:='un espressione ambigua del tipo A/B*C'+chr(13)+'deve essere precisata con delle parentesi.';
   er_AmbiguAsurBsurC:P:='un espressione ambigua del tipo A/B/C'+chr(13)+'deve essere precisata con delle parentesi.';
-  er_AmbiguApuissanceBpuissanceC:P:='Une expression ambiguÎ du type A^B^C'+chr(13)+'doit Ítre prÈcisÈe avec des parenthËses.';
-  er_UtiliserMuPourUneRelation:P:='Soltanto la funzione µ puÚ'+chr(13)+'avere una relazione come argomento.';
-  er_ArgumentDeMuDoitEtreRelation:P:='L''argomento della funzione µ'+chr(13)+'deve essere una relazione.';
-  er_ArgumentDeVecNonValable:P:='Un vettore Ë scritto male.';
+  er_AmbiguApuissanceBpuissanceC:P:='Une expression ambigu√´ du type A^B^C'+chr(13)+'doit √™tre pr√©cis√©e avec des parenth√®ses.';
+  er_UtiliserMuPourUneRelation:P:='Soltanto la funzione ¬µ pu√≤'+chr(13)+'avere una relazione come argomento.';
+  er_ArgumentDeMuDoitEtreRelation:P:='L''argomento della funzione ¬µ'+chr(13)+'deve essere una relazione.';
+  er_ArgumentDeVecNonValable:P:='Un vettore √® scritto male.';
   er_virguleManquanteDansFonctionAdeuxVariables:P:='Sembra che manca una virgola'+chr(13)+'(funzione di 2 variabili?).';
   er_virguleManquanteDansFonctionAtroisVariables:P:='Sembra che manca una virgola'+chr(13)+'(funzione di 3 variabili?)';
-  er_virguleHorsFonctionAdeuxVariables:P:='Una virgola Ë scoretta.';
+  er_virguleHorsFonctionAdeuxVariables:P:='Una virgola √® scoretta.';
   er_nomDunObjetExistantNeConvenantPas:P:='L''oggetto #1 non conviene qui.';
-	er_ToucheNonValable:P:='Il nome del tasto Ë scorretto.';
-  er_toucheReservee:P:='Il tasto Ë riservato.';
-  er_objetNonAccessible:P:='Esiste effetivamente un oggetto #1,'+chr(13)+'ma l''accesso ne Ë proibito.';
-  er_objetNePouvantEtrePilote:P:='Quest''oggetto non puÚ essere una guida.';
+	er_ToucheNonValable:P:='Il nome del tasto √® scorretto.';
+  er_toucheReservee:P:='Il tasto √® riservato.';
+  er_objetNonAccessible:P:='Esiste effetivamente un oggetto #1,'+chr(13)+'ma l''accesso ne √® proibito.';
+  er_objetNePouvantEtrePilote:P:='Quest''oggetto non pu√≤ essere una guida.';
   er_listesIncompatibles:P:='Le 2 liste devono avere'+chr(13)+'lo stesso numero di elementi.';
   er_ManqueVariableMuette:P:='Si deve scegliere un nome'+chr(13)+'per la variabile muta.';
-  er_ObjetNonLibre:P:='L''oggetto #1 non Ë libero.';
-  er_AffectationImpossible:P:='L''assegnazione Ë impossible.';
-  er_ObjetNonModifiable:P:='L''oggetto #1 non Ë modificabile.';
-  er_RedefinitionImpossibleDroiteGraduee:P:='La ri-definizione Ë impossibile,'+chr(13)+'perche questa retta deve mantenere un sistema di coordinate.'; {inutilisÈ?}
+  er_ObjetNonLibre:P:='L''oggetto #1 non √® libero.';
+  er_AffectationImpossible:P:='L''assegnazione √® impossible.';
+  er_ObjetNonModifiable:P:='L''oggetto #1 non √® modificabile.';
+  er_RedefinitionImpossibleDroiteGraduee:P:='La ri-definizione √® impossibile,'+chr(13)+'perche questa retta deve mantenere un sistema di coordinate.'; {inutilis√©?}
   er_PasDePilotagePositif:P:='Il passo deve essere posivo.';
   er_PasDePilotageEntier:P:='Il passo deve essere intero.';
   er_EquationDeDroiteIncorrecte:P:='Equazione non valida'+chr(13)+'come equazione di retta.';
   er_EquationDePlanIncorrecte:P:='Equazione non valida'+chr(13)+'come equazione di piano.';
   er_CreationInvalide:P:='#1 sarebbe non valido.';
-  er_ULAPreciser:P:='Precisare l''unit‡ di lunghezza.';
+  er_ULAPreciser:P:='Precisare l''unit√† di lunghezza.';
   er_PressePapierNonDisponible:P:='Copia-Incolla non disponibile.';
   er_PhraseIncorrecte:P:='Frase scorretta.';
   er_Erreur:P:='ERRORE';
   er_LigneNonExecutable:P:='Riga non eseguibile';
-  er_ObjetNonDessinable:P:='L''oggetto #1 non Ë disegnabile';
+  er_ObjetNonDessinable:P:='L''oggetto #1 non √® disegnabile';
   er_MotNonReconnu:P:='Parola non riconosciuta: #1';
-  er_ObjetBloque:P:='La guida del''oggetto libero #1 Ë proibita.';
-  er_DroiteNonReperee:P:='Dovete dare 2 punti'+chr(13)+'o una retta con un sistema di coordinate,'+chr(13)+',e non Ë il caso di #1.';
+  er_ObjetBloque:P:='La guida del''oggetto libero #1 √® proibita.';
+  er_DroiteNonReperee:P:='Dovete dare 2 punti'+chr(13)+'o una retta con un sistema di coordinate,'+chr(13)+',e non √® il caso di #1.';
   er_ValeurIncorrecte:P:='Valore scorretto: #1';
-  er_UniteDAngleIncorrecte:P:='L''unit‡ di angolo Ë scorretta.';
-  er_ListeIncorrecte:P:='Una lista Ë scorretta.';
-  er_ChoixPas:P:='Il passo non puÚ essere nello stesso tempo parametrizzato'+chr(13)+'e modificabile con + ou -.';
-  er_RenommerProtege:P:='E impossible rinominare #1,'+chr(13)+'perche Ë protetto.';
+  er_UniteDAngleIncorrecte:P:='L''unit√† di angolo √® scorretta.';
+  er_ListeIncorrecte:P:='Una lista √® scorretta.';
+  er_ChoixPas:P:='Il passo non pu√≤ essere nello stesso tempo parametrizzato'+chr(13)+'e modificabile con + ou -.';
+  er_RenommerProtege:P:='E impossible rinominare #1,'+chr(13)+'perche √® protetto.';
   er_PointSurDroite:P:='Il punto appartiene alla retta.';
   er_MajusculeOublieePourX:P:='Avete forse dimenticato'+chr(13)+'la maiuscola per X.';
   er_MajusculeOublieePourY:P:='Avete forse dimenticato'+chr(13)+'la maiuscola per Y.';
   er_MajusculeOublieePourZ:P:='Avete forse dimenticato'+chr(13)+'la maiuscola per Z.';
-  er_InequationIncorrecte:P:='L''inequazione Ë scorretta.';
-  er_RelationAttendue:P:='L''espressione #1'+chr(13)+'non Ë una relazione.';
-	er_EquationAttendue:P:='L''espressione #1'+chr(13)+'non Ë un equazione.';
-  er_InequationAttendue:P:='L''espressione #1'+chr(13)+'non Ë un inequazione.';
-  er_VecteurAttendu:P:='L''espressione #1'+chr(13)+'non Ë un espressione vettoriale.';
-  er_NombreAttendu:P:='L''espressione #1'+chr(13)+'non Ë un espressione numerica.';
+  er_InequationIncorrecte:P:='L''inequazione √® scorretta.';
+  er_RelationAttendue:P:='L''espressione #1'+chr(13)+'non √® una relazione.';
+	er_EquationAttendue:P:='L''espressione #1'+chr(13)+'non √® un equazione.';
+  er_InequationAttendue:P:='L''espressione #1'+chr(13)+'non √® un inequazione.';
+  er_VecteurAttendu:P:='L''espressione #1'+chr(13)+'non √® un espressione vettoriale.';
+  er_NombreAttendu:P:='L''espressione #1'+chr(13)+'non √® un espressione numerica.';
   er_AetBtousdeuxnuls:P:='I coefficienti di X e Y non devono'+chr(13)+'essere tutti due nulli.';
 	er_ABCtousTroisnuls:P:='i coefficienti di X,Y e Z non devono'+chr(13)+'essere tutti tre nulli.';
   er_TropDExpressions:P:='Ci sono troppe espressioni.';
-  er_fermeOuvert:P:='Un semi-piano Ë chiuso o aperto';
+  er_fermeOuvert:P:='Un semi-piano √® chiuso o aperto';
   er_tailleNom:P:='Il nome di un oggetto non deve'+chr(13)+'superare 4 caratteri.';
   er_premierCaractere:P:='Il nome di un oggetto deve'+chr(13)+'cominciare con una lettera.';
-  er_deuxiemeCaractere:P:='Il secondo carattere di #1'+chr(13)+'Ë scorretto.';
-  er_troisiemeCaractere:P:='Il terzo carattere di #1'+chr(13)+'Ë scorretto.';
-  er_quatriemeCaractere:P:='Il quarto carattere di #1'+chr(13)+'Ë scorretto.';
+  er_deuxiemeCaractere:P:='Il secondo carattere di #1'+chr(13)+'√® scorretto.';
+  er_troisiemeCaractere:P:='Il terzo carattere di #1'+chr(13)+'√® scorretto.';
+  er_quatriemeCaractere:P:='Il quarto carattere di #1'+chr(13)+'√® scorretto.';
   er_pointOuDroitexouy:P:='Un punto ou una retta non'+chr(13)+'possono essere nominati x ou y.';
   er_contientNomDeFonction:P:='Il nome #1 contiene il nome della'+chr(13)+'funzione o dell''operazione #2.';
-  er_objetNePouvantLaisserDeTraces:P:='#1 non puÚ lasciare una traccia.';
+  er_objetNePouvantLaisserDeTraces:P:='#1 non pu√≤ lasciare una traccia.';
   er_donneesIncompatibles:P:='Alcuni dati sono incompatibili.';
-  er_bornesIdentiques:P:='I limiti sont identici.';      {inutilisÈ?}
+  er_bornesIdentiques:P:='I limiti sont identici.';      {inutilis√©?}
   er_nomGenantPourLobjet:P:='Il nome #1 sarebbe utilizzato 2 volte,'+chr(13)+'con dei significati diversi,'+chr(13)+'nella definizione del''oggetto #2.';
   er_retraitAffectantProtege:P:='L''eliminazione di #1 implicherebbe'+chr(13)+'quella di un oggetto protetto.';
-  er_numeroMenuIncorrect:P:='#1 Ë un numero d''opzione'+chr(13)+'di menu scorretto.';
+  er_numeroMenuIncorrect:P:='#1 √® un numero d''opzione'+chr(13)+'di menu scorretto.';
   er_selectionTraceNonFaite:P:='Nessuno oggetto selezionato.'+chr(13)+'Utilizzare prima Selezione Traccia.';
   er_selectionPilotageNonFaite:P:='Nessuno oggetto selezionato.'+chr(13)+'Utilizzare prima Guidare alla tastiera.';
   er_droiteDoitResterGraduee:P:='La retta #1 deve rimanere una retta'+chr(13)+'con sistema di coordinate, per via del''oggetto #2.';
-  er_libreNonAleatoire:P:='La variabile #, non essendo limitata,  non Ë accetata'+chr(13)+'per una assegnazione aleatoria';
+  er_libreNonAleatoire:P:='La variabile #, non essendo limitata,  non √® accetata'+chr(13)+'per una assegnazione aleatoria';
   er_antecedentDifferentDuCentre:P:='L''antecedente deve essere'+chr(13)+'diverso del centro.';
-  er_nomDuneSuiteIncorrect:P:='Il nome di una successione  Ë limitata ad un carattere'+chr(13)+'(il carattere n essendo, per di pi˘, proibito).';
+  er_nomDuneSuiteIncorrect:P:='Il nome di una successione  √® limitata ad un carattere'+chr(13)+'(il carattere n essendo, per di pi√π, proibito).';
   er_entierNaturelAttendu:P:='Gli indici devono essere'+chr(13)+'degli interi da 0 a 30000.';
   er_definitionDuTermedindiceN:P:='In una definizione per testo,'+chr(13)+'l''espressione deve cominciare con #1(n)= .';
-  er_confusionAvecNomDuneSuite:P:='Il nome del''oggetto #2 Ë furviante'+chr(13)+'per via della successione  chiamata #1.';
+  er_confusionAvecNomDuneSuite:P:='Il nome del''oggetto #2 √® furviante'+chr(13)+'per via della successione  chiamata #1.';
   er_parenthesageFonctionSuite:P:='L''argomento di una funzione o di una successione '+chr(13)+'deve essere messo fra parentesi.';
   er_suiteRecurrenteDordre1MalDefinie:P:='Per definire il termine di indice n,'+chr(13)+'utilizzare soltanto #1(n-1).';
   er_suiteRecurrenteDordre2MalDefinie:P:='Per definire il termine di indice n,'+chr(13)+'utilizzare soltanto #1(n-1) ou #1(n-2).';
   er_Impression:P:='Stampa impossibile.';
-	er_ProblemeLargeurImpression:P:='La larghezza totale Ë maggiore'+chr(13)+'della larghezza disponibile (#1 mm).';
-  er_ProblemeHauteurImpression:P:='L''altezza totale Ë maggiore'+chr(13)+'del''altezza disponibile (#1 mm).';
+	er_ProblemeLargeurImpression:P:='La larghezza totale √® maggiore'+chr(13)+'della larghezza disponibile (#1 mm).';
+  er_ProblemeHauteurImpression:P:='L''altezza totale √® maggiore'+chr(13)+'del''altezza disponibile (#1 mm).';
   er_manqueNomdeLasuite:P:='Indicare prima'+chr(13)+'il nome della successione .';
   er_listeRemplacantsDansCommandeIterative:P:='Per un funzionamento corretto del comando,'+chr(13)+'la lista sostituti deve essere inclusa'+chr(13)+'in quella degli oggetti da riprodurre.';
   er_dependanceDirecteDansCommandeIterative:P:='La definizione del''oggetto #1 non utilizza'+chr(13)+'nessuno degli oggetti'+chr(13)+'da riprodurre o da rimpiazzare';
-  er_RedefinitionIncompatibleAvecUneCommande:P:='La ri-definizione di #1 Ë incompatibile'+chr(13)+' con il comando #2.';
-  er_listesNonDisjointesDansCommandeIterative:P:='L''oggetto #1 non puÚ essere nello stesso tempo'+chr(13)+' riprodotto e sostituito.';
-  er_objetsIncompatiblesDansCommandeIterative:P:='L''oggetto #1 non puÚ'+chr(13)+'rimpiazzare l''oggetto #2.';
-  er_dependanceDirecteBisDansCommandeIterative:P:='L''oggetto #1 non Ë utilizzato nella'+chr(13)+'definizione degli oggetti da'+chr(13)+'riprodurre';
-  er_repetitionDansUneListe:P:='L''oggetto #1 Ë presente'+chr(13)+'2 volte in una lista.';
+  er_RedefinitionIncompatibleAvecUneCommande:P:='La ri-definizione di #1 √® incompatibile'+chr(13)+' con il comando #2.';
+  er_listesNonDisjointesDansCommandeIterative:P:='L''oggetto #1 non pu√≤ essere nello stesso tempo'+chr(13)+' riprodotto e sostituito.';
+  er_objetsIncompatiblesDansCommandeIterative:P:='L''oggetto #1 non pu√≤'+chr(13)+'rimpiazzare l''oggetto #2.';
+  er_dependanceDirecteBisDansCommandeIterative:P:='L''oggetto #1 non √® utilizzato nella'+chr(13)+'definizione degli oggetti da'+chr(13)+'riprodurre';
+  er_repetitionDansUneListe:P:='L''oggetto #1 √® presente'+chr(13)+'2 volte in una lista.';
   er_objetNonReproductible:P:='Le visualizzazioni e i comandi non sono'+chr(13)+'degli oggetti riproducibili.';
   er_cadrerAffichage:P:='I disegni delle visualizzazioni non possono essere limitati.';
-  er_cadreHS:P:='Il quadro #1 Ë attualmente non valido';
+  er_cadreHS:P:='Il quadro #1 √® attualmente non valido';
   er_cadreHorsEcran:P:='Il quadro #1 non ha nessuna parte in comune con la finestra.';
-  er_objetRappelLimite:P:='Esiste effetivamente un oggetto #1,'+chr(13)+'ma non puÚ essere modificato';
-  er_pointAuLieuDeDroite:P:='#1 Ë un punto e non una retta.';
+  er_objetRappelLimite:P:='Esiste effetivamente un oggetto #1,'+chr(13)+'ma non pu√≤ essere modificato';
+  er_pointAuLieuDeDroite:P:='#1 √® un punto e non una retta.';
   er_premierPilote:P:='La prima variabile deve essere libera.';
-  er_fonctionNonParValeurs:P:='#1 non Ë definita per valori.';
+  er_fonctionNonParValeurs:P:='#1 non √® definita per valori.';
   er_avecSans:P:='#1 non capito, parola ''con'' o ''senza'' aspettata.';
   er_separerAvecEspace:P:='Separare i dati con uno spazio.';
   er_couleurRVB:P:='Colore RVB scorretta.';
   er_variablesMuettesDeMemeNom:P:='Delle variabili mute hanno lo stesso nome.';
-	er_sommetsNonTousDifferents:P:='Il vertice #1 Ë proposto 2 volte.';
+	er_sommetsNonTousDifferents:P:='Il vertice #1 √® proposto 2 volte.';
 	er_planDoitResterRepere:P:='Il piano #1 deve rimanere un piano'+chr(13)+'con sistema di coordinate, per via del''oggetto #2.';
-	er_planNonRepere:P:='Dovete dare tre punti'+chr(13)+'o un piano con un sistema di coordinate,'+chr(13)+'e non Ë il caso di #1.';
+	er_planNonRepere:P:='Dovete dare tre punti'+chr(13)+'o un piano con un sistema di coordinate,'+chr(13)+'e non √® il caso di #1.';
 	er_objetNonConvexe:P:='Dovete dare il nome'+chr(13)+' di un oggetto convesso.';
 	er_NonSolide:P:='Dovete dare il nome di un solido.';
 	er_sommetsAlignes:P:='I vertici sono alineati.';
@@ -1483,25 +1483,25 @@ comme nouveau texte de la figure}
 	er_planInexistant:P:='#1 non conviene per un piano.';
 	er_pasVraimentOblique:P:='In questo caso la proiezione'+chr(13)+'sarebbe di fatto ortogonale.';
   er_pilotesDifferents:P:='Le due guide devono essere diverse.';   
-  er_parenthesage:P:='C''Ë un errore di parentesi.';
-  er_objetNonRenommable:P:='L''oggetto #1 non puÚ essere rinominato.';
-  er_ProtoTitreEntreCrochets:P:='Il titolo di un prototipo deve'+chr(13)+'essere scritto fr‡ parentesi quadre.';
+  er_parenthesage:P:='C''√® un errore di parentesi.';
+  er_objetNonRenommable:P:='L''oggetto #1 non pu√≤ essere rinominato.';
+  er_ProtoTitreEntreCrochets:P:='Il titolo di un prototipo deve'+chr(13)+'essere scritto fr√† parentesi quadre.';
   er_protoPasDeLigneDeFin:P:='Manca la riga di fine'+chr(13)+'della definizione del prototipo.';
-  er_protoTexteTropLong:P:='Il testo definendo il prototipo Ë troppo lungo.';
+  er_protoTexteTropLong:P:='Il testo definendo il prototipo √® troppo lungo.';
   er_protoNeFabriqueRien:P:='Il prototipo non crea nessun oggetto.';
   er_protoObjetsDonnesEnTete:P:='Tutti gli oggetti dati devono essere'+chr(13)+'all'' inizio della definizione del prototipo.';
-  er_protoObjetPasDuBonCode:P:='Un prototipo non puÚ creare #1.';
+  er_protoObjetPasDuBonCode:P:='Un prototipo non pu√≤ creare #1.';
   er_protoPhraseModeleAbsente:P:='Manca la frase modello del prototipo.';
   er_protoErreurDansVec:P:='Errore nel uso di vec.';
   er_protoNomInconnu:P:='Nome sconosciuto : #1.';
   er_protoPasDeNomEnTetePhraseModele:P:='Il nome del oggetto creato dal prototipo deve '+chr(13)+'essere scritto all''inizio dela ''frase modello''.';
   er_protoDeuxNomsCollesIncompatibles:P:='I nomi degli oggetti che non sono '+chr(13)+'dei punti devono essere separati.';
 	er_protoManqueObjetsDonnesDansPhraseModele:P:='La frase modello deve comportare'+chr(13)+'i nomi di tutti gli oggetti dati.';
-  er_protoAntecedentMauvaisGenre:P:='L''oggetto #1 non puÚ essere utilizzato'+chr(13)+'come antecedente in un prototipo.';
+  er_protoAntecedentMauvaisGenre:P:='L''oggetto #1 non pu√≤ essere utilizzato'+chr(13)+'come antecedente in un prototipo.';
   er_protoTitreIncorrect:P:='I caratteri ] [ % sono vietati nel titolo.';
-  er_protoObjetDonneInutilise:P:='L''oggetto #1 non Ë utilizzato'+chr(13)+' nella costruzione di #2.';
+  er_protoObjetDonneInutilise:P:='L''oggetto #1 non √® utilizzato'+chr(13)+' nella costruzione di #2.';
   er_protoObjetResultatDonne:P:='Il risultato non deve essere un oggetto dato.';
-  er_protoTropDeVariablesMuettes:P:='Il numero di variabili mute Ë limitato a  3';
+  er_protoTropDeVariablesMuettes:P:='Il numero di variabili mute √® limitato a  3';
   er_protoInviteManquante:P:='Invito mancante in un prototipo.';
 
 
@@ -1518,7 +1518,7 @@ comme nouveau texte de la figure}
   phrInfoFonction:P:='funzione';
   phrInfoFonction2variables:P:='funzione di 2 variabili';
   phrInfoFonction3variables:P:='funzione di 3 variabili';
-  phrInfoUniteDeLongueur:P:='unit‡ di lunghezza';
+  phrInfoUniteDeLongueur:P:='unit√† di lunghezza';
   phrInfoRectangle:P:='rettangolo';
   phrInfoPolygone:P:='poligono';
   phrInfoVecteur:P:='vettore';
@@ -1547,19 +1547,19 @@ comme nouveau texte de la figure}
   phrInviteResultatDefaut:P:='Risultato';
   phrAideDefaut:P:='Aiuto particolare non scritto.';
 
-{Phrases supplÈmentaires oubliÈes et rajoutÈes pour version multilingue}
+{Phrases suppl√©mentaires oubli√©es et rajout√©es pour version multilingue}
   PhrSuppAide:P:='Aiuto';
   PhrSuppFichiers:P:='File';
-  PhrSuppFichierEnLectureSeule:P:='Ë un file in sola lettura';
+  PhrSuppFichierEnLectureSeule:P:='√® un file in sola lettura';
   PhrSuppDessinNonCopiable:P:='disegno non copiabile';
   PhrSuppEditeurExpression:P:='Editore di espressione';
   PhrSuppEditeurTexteMath:P:='Editore di testo matematico';
   PhrSuppEditeurTexteFigure:P:='Edizione del testo';
-  PhrSuppEditeurCeTexteEstExecutable:P:='Questo testo Ë eseguibile.'+chr(13)+'Sostituire la figura attuale?';
+  PhrSuppEditeurCeTexteEstExecutable:P:='Questo testo √® eseguibile.'+chr(13)+'Sostituire la figura attuale?';
   PhrSuppEditeurTexteIncorrect:P:='testo scorretto non applicato.';
-  PhrSuppEditeurFichierIncorrect:P:='Il testo contenu nel file'+chr(13)+'Ë scorretto. Caricarlo lo stesso?';
-  PhrSuppEditeurEnregistrerTexteIncorrect:P:='Il testo del editore Ë scorretto.'+chr(13)+'Salvarlo lo stesso?';
-  PhrSuppEditeurEnregistrerTexteModifie:P:='Il testo del editore Ë stato modificato.'+chr(13)+'Chiuderlo lo stesso?';
+  PhrSuppEditeurFichierIncorrect:P:='Il testo contenu nel file'+chr(13)+'√® scorretto. Caricarlo lo stesso?';
+  PhrSuppEditeurEnregistrerTexteIncorrect:P:='Il testo del editore √® scorretto.'+chr(13)+'Salvarlo lo stesso?';
+  PhrSuppEditeurEnregistrerTexteModifie:P:='Il testo del editore √® stato modificato.'+chr(13)+'Chiuderlo lo stesso?';
 	MotSuppCouleurRVB:P:='colore RVB(';
   PhrSuppObjetsDeLaFigure:P:='Oggetti della figura';
   PhrSuppAucunObjet:P:='Nessun oggetto disponibile';
@@ -1619,8 +1619,8 @@ comme nouveau texte de la figure}
 	survolBoutonSauverGeoplace:P:='&Salvare la figura attiva';
 	survolBoutonRappelsGeoplace:P:='Riassunto degli oggetti della figura';
 	survolBoutonStyleGeoplace:P:='Stili di disegno';
-	survolBoutonInferieurGeoplace:P:='Ingrandire il disegno (pi˘ vicino)';
-	survolBoutonSuperieurGeoplace:P:='Ridurre il disegno (pi˘ lontano)';
+	survolBoutonInferieurGeoplace:P:='Ingrandire il disegno (pi√π vicino)';
+	survolBoutonSuperieurGeoplace:P:='Ridurre il disegno (pi√π lontano)';
 	survolBoutonLoupeGeoplace:P:='Ingrandire la visualizzazione dei nomi';
 	survolBoutonRepereOxyGeoplace:P:='Visualizzare il sistema di coordinate predefinito';
 	survolBoutonLimiteImageGeoplace:P:='Visualizzare il quadro limitando l''immagine';
@@ -1639,12 +1639,12 @@ comme nouveau texte de la figure}
   survolBoutonReculeHistorique:P:='Indietro nello storico';
   survolBoutonAideHistorique:P:='Aiuto nello storico';
   survolBoutonArretHistorique:P:='Interrompere lo storico';
-  figureGeoplanOuGeospace:P:='Figura GÈoplan ou GÈospace';
+  figureGeoplanOuGeospace:P:='Figura G√©oplan ou G√©ospace';
   texteErroneAcorriger:P:='Attention figure vide pour l''instant...'
-  +chr(13)+'Texte ‡ corriger puis ‡ exÈcuter dans l''Èditeur.';
+  +chr(13)+'Texte √† corriger puis √† ex√©cuter dans l''√©diteur.';
   itemFermer:P:='&Chiudi';
   itemAutreTexte:P:='&Testo ausiliario';
-  phrTexteAuxiliaireModifie:P:='Le texte auxiliaire a ÈtÈ modifiÈ.'+chr(13)
+  phrTexteAuxiliaireModifie:P:='Le texte auxiliaire a √©t√© modifi√©.'+chr(13)
   	+'Voulez-vous enregistrer ses modifications?';
   phrTitAidePourPrototype:P:='Aiuto per prototipo';
 	phrBtnAideGenerale:P:='Aiuto generale';
@@ -1654,7 +1654,7 @@ comme nouveau texte de la figure}
   itemAssocierGeoplace:P:='&Associa';
   phrVoulezVousAssocier:P:='Voulez-vous associer les fichiers figures'
   	               +#13#10+'Geoplan (.g2w) et Geospace (.g3w)'
-                   +#13#10+'‡ cette version de Geoplan-Geospace ?';
+                   +#13#10+'√† cette version de Geoplan-Geospace ?';
   phrTitAssocierFichiers:P:='Associare i files';
   phrPreferences:P:='&Preferenze';
 	phrFichierDInitialisations:P:='File di configurazione';
@@ -1665,24 +1665,24 @@ comme nouveau texte de la figure}
 	phrVoirAideNouvelleFigure:P:='Consultare l''aiuto per personalizzare le ''Nuove figure''.';
   phrOuvrirUneFigureDuPlan:P:='&Apri una figura del piano';
   phrOuvrirUneFigureDeLespace:P:='A&pri una figura dello spazio';
-  phrFigureGeoplanPourOuvrir:P:='Figura GÈoplan';
-	phrFigureGeospacePourOuvrir:P:='Figura GÈospace';
+  phrFigureGeoplanPourOuvrir:P:='Figura G√©oplan';
+	phrFigureGeospacePourOuvrir:P:='Figura G√©ospace';
   phrFiguresSurFondNoir:P:='&Figura su fondo nero';
   phrPrefOuvrirFiguresSurFondNoir:P:='Apri le figure su fondo nero';
   phrPrefOuvrirUneSeuleFigureAlaFois:P:='Apri una figura alla volta';
   phrPrefOuvrirSansBarreDoutils:P:='Apri senza la barra dei strumenti';
   phrPrefSansMessageSauvegarde:P:='Lascia senza proporre il salvataggio';
-  phrPrefSansFichierRecent:P:='Non proporre i files pi˘ recenti';
-  phrPrefInterdireMultiLancement:P:='Impedire l''apertura di pi˘ istanze di Geoplan-Geospace';
+  phrPrefSansFichierRecent:P:='Non proporre i files pi√π recenti';
+  phrPrefInterdireMultiLancement:P:='Impedire l''apertura di pi√π istanze di Geoplan-Geospace';
   phrOptionsDesMenusAretirer:P:='Opzioni da togliere del menu:';
-  phrInfoMonoFenetre:P:='Geoplan-Geospace est configurÈ pour'+
+  phrInfoMonoFenetre:P:='Geoplan-Geospace est configur√© pour'+
   	#13#10+'n''autoriser qu''une seule figure ouverte.';
 	phrFichierNonValide:P:='File non valido:';
 	phrCopieNonEffectuee:P:='Copia del testo non effetuata';
-	phrHauteurDessinTropGrande:P:='L''altezza del testo Ë troppo grande';
+	phrHauteurDessinTropGrande:P:='L''altezza del testo √® troppo grande';
   phrEnregistrerUneImage:P:='Sa&lvare un immagine';
 	phrFiltreEnregistrerImage:
-  P:='Image point par point compressÈe (*.jpg)|*.jpg|MÈtafichier vectorisÈ (*.emf)|*.emf';
+  P:='Image point par point compress√©e (*.jpg)|*.jpg|M√©tafichier vectoris√© (*.emf)|*.emf';
 
 {Pour GP0}
 	PhrGP0DessinPassif:P:='GEOPLAN'+chr(13)+'DISEGNO'+chr(13)+'PASSIVO';
@@ -1709,7 +1709,7 @@ comme nouveau texte de la figure}
   cm_Redo:P:='Ri&peti';
 
 {------------FIN TRADUCTION (Phrases de test et de code------}
-{anciennes phrases de test ‡ ne pas traduire}
+{anciennes phrases de test √† ne pas traduire}
 	phrExistence:P:='Esistenza di un oggetto #1';
 	phrExistenceDeGenre:P:='Esistenza di un oggetto #1 di genere #2';
 	phrEgaliteDesValeursDesFonctions:P:='Uguaglianza dei valori delle funzioni #1 e #2 su #3, #4';
@@ -1728,11 +1728,11 @@ comme nouveau texte de la figure}
 	phrParallelismeDesValeursDesDroitesPrecision:P:='Parallelismo dei valori delle rette #1 e #2 (toleranza: #3)';
 	phrParallelismeDesDroites:P:='Parallelismo delle rette #1 e #2';
 	phrParallelismeDesDroitesPrecision:P:='Parallelismo delle rette #1 e #2 (toleranza: #3)';
-	phrOrthogonaliteDesValeursDesDroites:P:='Ortogonalit‡ dei valori delle rette #1 e #2';
-	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='Ortogonalit‡ dei valori delle rette #1 e #2 (toleranza: #3)';
-	phrOrthogonaliteDesDroites:P:='Ortogonalit‡ delle rette #1 e #2';
-	phrOrthogonaliteDesDroitesPrecision:P:='Ortogonalit‡ delle rette #1 e #2 (toleranza: #3)';
-	phrExistenceAvecAntecedents:P:='Esistenza di un oggetto #1 che ha  #2 fr‡ i suoi antecedenti';
+	phrOrthogonaliteDesValeursDesDroites:P:='Ortogonalit√† dei valori delle rette #1 e #2';
+	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='Ortogonalit√† dei valori delle rette #1 e #2 (toleranza: #3)';
+	phrOrthogonaliteDesDroites:P:='Ortogonalit√† delle rette #1 e #2';
+	phrOrthogonaliteDesDroitesPrecision:P:='Ortogonalit√† delle rette #1 e #2 (toleranza: #3)';
+	phrExistenceAvecAntecedents:P:='Esistenza di un oggetto #1 che ha  #2 fr√† i suoi antecedenti';
 	phrExistenceAveccode:P:='Esistenza di un oggetto #1, #2';
   phrExistenceAveccode2:P:='Esistenza di un oggetto #1, #2';
 {celle-ci sera prioritaire
@@ -1758,9 +1758,9 @@ nouvelles phrases de test}
 	phrTestEgaliteDesValeurs:P:='Testa uguaglianza dei valori di #1 e #2';
 	phrTestEgaliteDesObjetsPrecision:P:='Testa uguaglianza di #1 e #2 (toleranza: #3)';
 	phrTestEgaliteDesObjets:P:='Testa uguaglianza di #1 e #2';
-  phrTestPartieR:P:='Testa #1 Ë un sotto-insieme di R';
-  phrTestExpressionAlgebrique:P:='Testa #1 Ë un espressione algebrica';
-  phrTestExpressionVectorielle:P:='Testa #1 Ë un espressione vettoriale';
+  phrTestPartieR:P:='Testa #1 √® un sotto-insieme di R';
+  phrTestExpressionAlgebrique:P:='Testa #1 √® un espressione algebrica';
+  phrTestExpressionVectorielle:P:='Testa #1 √® un espressione vettoriale';
   phrTestOrdreCroissantDesValeursDesNombres:P:='Testa valore di #1 inferiore a valore di #2';
   phrTestOrdreCroissantDesNombres:P:='Testa #1 inferiore a #2';
 	phrTestValeurDuPointSurValeurDe:P:='Testa valore del punto #1 su valore di #2';
@@ -1771,11 +1771,11 @@ nouvelles phrases de test}
 	phrTestParallelismeDesValeursDesDroitesPrecision:P:='Testa parallelismo dei valori delle rette #1 e #2 (toleranza: #3)';
 	phrTestParallelismeDesDroites:P:='Testa parallelismo delle rette #1 e #2';
 	phrTestParallelismeDesDroitesPrecision:P:='Testa parallelismo delle rette #1 e #2 (toleranza: #3)';
-	phrTestOrthogonaliteDesValeursDesDroites:P:='Testa orthogonalit‡ dei valori delle rette #1 e #2';
-	phrTestOrthogonaliteDesValeursDesDroitesPrecision:P:='Testa orthogonalit‡ dei valori delle rette #1 e #2 (toleranza: #3)';
-	phrTestOrthogonaliteDesDroites:P:='Testa orthogonalit‡ delle rette #1 e #2';
-	phrTestOrthogonaliteDesDroitesPrecision:P:='Testa orthogonalit‡delle rette #1 e #2 (toleranza: #3)';
-	phrTestExistenceAvecAntecedents:P:='Testa esistenza di un oggetto #1 che ha #2 fr‡ i suoi antecedenti';
+	phrTestOrthogonaliteDesValeursDesDroites:P:='Testa orthogonalit√† dei valori delle rette #1 e #2';
+	phrTestOrthogonaliteDesValeursDesDroitesPrecision:P:='Testa orthogonalit√† dei valori delle rette #1 e #2 (toleranza: #3)';
+	phrTestOrthogonaliteDesDroites:P:='Testa orthogonalit√† delle rette #1 e #2';
+	phrTestOrthogonaliteDesDroitesPrecision:P:='Testa orthogonalit√†delle rette #1 e #2 (toleranza: #3)';
+	phrTestExistenceAvecAntecedents:P:='Testa esistenza di un oggetto #1 che ha #2 fr√† i suoi antecedenti';
 	phrTestExistenceAveccode:P:='Testa esistenza di un oggetto #1, #2';
   phrTestExistenceAveccode2:P:='Testa esistenza di un oggetto #1, #2';
 
@@ -1808,19 +1808,19 @@ BasePhrCode+cm_PointRepereSurCercle:P:='punto con coordinate su cerchio';
 
 BasePhrCode+cm_InterDroites:P:='intersezione di due rette';
 BasePhrCode+cm_InterDC2pts:P:='intersezione retta-cerchio (2 punti)';
-BasePhrCode+cm_InterDC1pt:P:='intersezione retta-cerchio (2∞ punto)';
+BasePhrCode+cm_InterDC1pt:P:='intersezione retta-cerchio (2¬∞ punto)';
 BasePhrCode+cm_InterCC2pts:P:='intersezione 2 cerchi (2 punti)';
-BasePhrCode+cm_InterCC1pt:P:='intersezione 2 cerchi (2∞ punto)';
+BasePhrCode+cm_InterCC1pt:P:='intersezione 2 cerchi (2¬∞ punto)';
 
 BasePhrCode+cm_Milieu:P:='punto mezzo';
-BasePhrCode+cm_CentreDeGravite:P:='centro di gravit‡';
+BasePhrCode+cm_CentreDeGravite:P:='centro di gravit√†';
 BasePhrCode+cm_CentreCercleInscrit:P:='centro del cerchio iscritto';
 BasePhrCode+cm_CentreCercleCirconscrit:P:='centro del cerchio circoscritto';
 BasePhrCode+cm_Orthocentre:P:='ortocentro';
 BasePhrCode+cm_CentreCerclePredefini:P:='centro di un cerchio';
 BasePhrCode+cm_Barycentre:P:='baricentro di punti ponderati';
 
-BasePhrCode+cm_ParPredefinie:P:='immagine per trasformazione gi‡ creata';
+BasePhrCode+cm_ParPredefinie:P:='immagine per trasformazione gi√† creata';
 BasePhrCode+cm_ParSymetrieAxiale:P:='immagine per simmetria assiale';
 BasePhrCode+cm_ParSymetrieCentrale:P:='immagine per simmetria centrale';
 BasePhrCode+cm_ParTranslation:P:='immagine per traslazione vettoriale';
@@ -1868,7 +1868,7 @@ BasePhrCode+cm_RectNumerique:P:='rettangolo (coordinate)';
 BasePhrCode+cm_PolygoneParSommets:P:='poligono';
 BasePhrCode+cm_PolygoneRegulier:P:='poligono regolare';
 
-BasePhrCode+cm_CourbeGraphe:P:='grafico di una funzione gi‡ creata';
+BasePhrCode+cm_CourbeGraphe:P:='grafico di una funzione gi√† creata';
 BasePhrCode+cm_grapheFonction:P:='grafico di una funzione di una variabile';
 BasePhrCode+cm_CourbeLieu:P:='luogo di un punto';
 BasePhrCode+cm_CourbeParametree:P:='curva parametrizzata';
@@ -1917,7 +1917,7 @@ BasePhrCode+cm_CalOrdonneeVecteur:P:='ordinata di un vettore';
 *)
 BasePhrCode+cm_Cadre:P:='quadro';
 BasePhrCode+cm_Repere:P:='sistema di coordinate';
-BasePhrCode+cm_UniteDeLongueur:P:='unit‡ di lunghezza';
+BasePhrCode+cm_UniteDeLongueur:P:='unit√† di lunghezza';
 BasePhrCode+cm_Calculvectoriel:P:='vettore dato da un espressione';
 BasePhrCode+cm_VecteurRepere:P:='vettore dato da les sue coordinate';
 BasePhrCode+cm_DemiPlanDroitePoint:P:='semi-piano definito da una retta ed un punto';
@@ -1942,7 +1942,7 @@ BasePhrCode+cm_ComAffectation:P:='comando d''assegnazioni dirette';
 BasePhrCode+cm_ComZoomSurPoint:P:='comando di zoom su un punto';
 BasePhrCode+cm_ComTraceALaDemande:P:='comando di entrata in modo  traccia su richiesta';
 BasePhrCode+cm_ComSelection:P:='comando di selezione per guida alla tastiera';
-BasePhrCode+cm_ComRepetition:P:='comando di rÈpÈtition de comandi';
+BasePhrCode+cm_ComRepetition:P:='comando di r√©p√©tition de comandi';
 BasePhrCode+cm_ComNettoyageTraces:P:='comando di sortie di un mode Trace';
 BasePhrCode+cm_comTableauDeValeurs:P:='comando di tabella de valori';
 
@@ -1962,7 +1962,7 @@ BasePhrCodeBis+cm_ParPredefinie:P:='immagine per trasformazione predefinita';
 BasePhrCodeBis+cm_Parallele:P:='parallela';
 BasePhrCodeBis+cm_Perpendiculaire:P:='perpendicolare';
 BasePhrCodeBis+cm_Composee:P:='composta';
-BasePhrCodeBis+cm_F9ScalaireDejaDefini:P:='visualizzazione della valore di una variabile numerica gi‡ definita';
+BasePhrCodeBis+cm_F9ScalaireDejaDefini:P:='visualizzazione della valore di una variabile numerica gi√† definita';
 BasePhrCodeBis+cm_F9EquationDroite:P:='equazione di una retta (AX+BY=C)';
 BasePhrCodeBis+cm_F9EquationReduite:P:='equazione di una retta (tipo Y=AX+B o X=)';
 BasePhrCodeBis+cm_CalAbscissePointDansPlan:P:='ascissa di un punto';
@@ -1971,41 +1971,41 @@ BasePhrCodeBis+cm_CalOrdonneePointDansPlan:P:='ordinata di un punto';
 {Phrases concernant les complexes}
   {items de menus}
   cm_dansPlanComplexe:P:='&Avec les complexes';
-    cm_pointRepereAffixe:P:='&Point d''affixe donnÈe dans le plan complexe';
-    cm_vecteurRepereAffixe:P:='&Vecteur d''affixe donnÈe dans le plan complexe';
+    cm_pointRepereAffixe:P:='&Point d''affixe donn√©e dans le plan complexe';
+    cm_vecteurRepereAffixe:P:='&Vecteur d''affixe donn√©e dans le plan complexe';
     cm_affixePoint:P:='&Affixe d''un point dans le plan complexe';
     cm_affixeVecteur:P:='A&ffixe d''un vecteur dans le plan complexe';
-    cm_expressionComplexe:P:='&Complexe dÈfini par une expression';
+    cm_expressionComplexe:P:='&Complexe d√©fini par une expression';
     cm_fonctionDeCdansC:P:='&Fonction de C dans C';
   {phrases d'invite}
   phrInvAffixe:P:='Expression de l''affixe:';
   phrInvNomDeLaffixe:P:='Nom de l''affixe:';
-  phrInvExpressionAlgebriqueComplexe:P:='Expression algÈbrique complexe:';
+  phrInvExpressionAlgebriqueComplexe:P:='Expression alg√©brique complexe:';
   phrInvNomDuComplexe:P:='Nom du complexe:';
   {phrases d'erreur}
 
   {titres de boites de dialogue}
-  BasePhrTit+cm_pointRepereAffixe:P:='Point d''affixe donnÈe dans le plan complexe';
-  BasePhrTit+cm_vecteurRepereAffixe:P:='Vecteur d''affixe donnÈe dans le plan complexe';
+  BasePhrTit+cm_pointRepereAffixe:P:='Point d''affixe donn√©e dans le plan complexe';
+  BasePhrTit+cm_vecteurRepereAffixe:P:='Vecteur d''affixe donn√©e dans le plan complexe';
   BasePhrTit+cm_affixePoint:P:='Affixe d''un point dans le plan complexe';
   BasePhrTit+cm_affixeVecteur:P:='Affixe d''un vecteur dans le plan complexe';
-  BasePhrTit+cm_expressionComplexe:P:='Complexe dÈfini par une expression';
+  BasePhrTit+cm_expressionComplexe:P:='Complexe d√©fini par une expression';
   BasePhrTit+cm_fonctionDeCdansC:P:='Fonction de C dans C';
-  {phrases de dÈfinition des objets}
-  phrRapExpressionComplexe:P:='#2 complexe Ègal ‡ #1';
+  {phrases de d√©finition des objets}
+  phrRapExpressionComplexe:P:='#2 complexe √©gal √† #1';
   phrRapPointRepereParAffixe:P:='#2 point d''affixe #1';
   phrRapVecteurDaffixeDonnee:P:='#2 vecteur d''affixe #1';
   phrRapAffixeDunPoint:P:='#2 affixe du point #1';
   phrRapAffixeDunVecteur:P:='#2 affixe du vecteur #1';
   phrRapFonctionDeCdansC:P:='#3 fonction de C dans C: #1|->#2';
-  phrRapComplexeDonne:P:='#1 complexe donnÈ';
-  phrRapFonctionDeCdansCdonnee:P:='#1 fonction de C dans C donnÈe';
+  phrRapComplexeDonne:P:='#1 complexe donn√©';
+  phrRapFonctionDeCdansCdonnee:P:='#1 fonction de C dans C donn√©e';
   phrRapVariableComplexeMuette:P:='#1 variable complexe muette';
   {autres phrases}
   phrInfoNombreComplexe:P:='nombre complexe';
   phrInfoFonctionDeCdansC:P:='fonction de C dans C';
 
-else P:='numero de phrase non prÈsent sur la liste';
+else P:='numero de phrase non pr√©sent sur la liste';
  END {du case NumeroPhrase of};
  Result:=P;
 end;

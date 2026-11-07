@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 23-10-2002 MLH}
 unit GPconst;
@@ -36,7 +36,7 @@ interface
 uses GCconst;
 const
 Basephrases=phrasesInterfaceCommunMax+1;
-{phrases d'invites spécifiques à GP32}
+{phrases d'invites spÃ©cifiques Ã  GP32}
 phrInvCercleAntecedent=Basephrases+1;
 phrInvCercleImage=Basephrases+2;
 phrInvNomTangente=Basephrases+3;
@@ -68,7 +68,7 @@ phrInvProjectionSurLaDroite=BasePhrases+195;
 phrInvParallelementALaDroite=BasePhrases+196;
 phrInvDecoupageAsterisque=BasePhrases+203;
 
-{ces phrases sont utilisées par GPexport}
+{ces phrases sont utilisÃ©es par GPexport}
 basePhrasesDLL=BasePhrases+321;
 phrUniteUoxy=BasePhrasesDLL+8;{225;}
 phrAucun=BasePhrasesDLL+13;{135;}
@@ -115,7 +115,7 @@ phrRapCentreDuCercleCirconscrit=phrRapPoint+24;
 phrRapCentreDuCercleInscrit=phrRapPoint+25;
 phrRapOrthocentre=phrRapPoint+26;
 phrRapCentreCercle=phrRapPoint+27;
-{laisser le trou libre, il est occupé plus loin}
+{laisser le trou libre, il est occupÃ© plus loin}
 phrRapPointImageParTranslationUL=phrRapPoint+29;
 phrRapPointImageParTranslation=phrRapPoint+30;
 phrRapPointImageParSymetrieCentrale=phrRapPoint+31;
@@ -328,24 +328,24 @@ phrFigureGeoplanAllemand=NumPhraseCreationMax+40;
 phrFigureGeoplanItalien=NumPhraseCreationMax+41;
 phrFigureGeoplanEspagnol=NumPhraseCreationMax+42;
 
-{On appelle ici phrase programmeur toute phrase qui ne pourra pas apparaître
-dans le texte de la figure si elle n'y a pas été explicitement placée}
+{On appelle ici phrase programmeur toute phrase qui ne pourra pas apparaÃ®tre
+dans le texte de la figure si elle n'y a pas Ã©tÃ© explicitement placÃ©e}
 NumPhraseProgrammeurMin=NumPhraseCreationMax+43;
 {phrases inaccessibles par menu ou fichier de configuration
-écrites la première fois "à la main"
-puis mémorisées et intégrées dans l'état de la figure}
+Ã©crites la premiÃ¨re fois "Ã  la main"
+puis mÃ©morisÃ©es et intÃ©grÃ©es dans l'Ã©tat de la figure}
 phrProtegerSaufRedefinition=NumPhraseProgrammeurMin;
 phrObjetsARappelLimite=NumPhraseProgrammeurMin+1;
 phrExportationInterdite=numPhraseProgrammeurMin+2;
 phrPointLibreColle=numPhraseProgrammeurMin+3;
 {les deux phrases ci-dessous prennent le pas sur le fichier de
-configuration éventuellement utilisé}
+configuration Ã©ventuellement utilisÃ©}
 phrInterdireCreationDesHS=NumPhraseProgrammeurMin+4;
 phrAutoriserCreationDesHS=NumPhraseProgrammeurMin+5;
-{phrase exécutée et mémorisée indépendamment de l'état de la figure au moment de
-la sauvegarde et du fichier de configuration éventuellement utilisé}
+{phrase exÃ©cutÃ©e et mÃ©morisÃ©e indÃ©pendamment de l'Ã©tat de la figure au moment de
+la sauvegarde et du fichier de configuration Ã©ventuellement utilisÃ©}
 phrDemarrerAffichageEnGrosCaracteres=NumPhraseProgrammeurMin+6;
-{phrases mémorisées à exécution différée}
+{phrases mÃ©morisÃ©es Ã  exÃ©cution diffÃ©rÃ©e}
 phrDemarrerModeTrace=NumPhraseProgrammeurMin+7;
 phrDemarrerModeTraceALaDemande=NumPhraseProgrammeurMin+8;
 phrDemarrerExecuterCommande=NumPhraseProgrammeurMin+9;
@@ -353,7 +353,7 @@ phrDemarrerExecuterCommandeNom=NumPhraseProgrammeurMin+10;
 phrDemarrerTempsActif=NumPhraseProgrammeurMin+11;
 phrDemarrerEnAffichantLeCommentaire=NumPhraseProgrammeurMin+12;
 phrCouleurDeFond=NumPhraseProgrammeurMin+13;
-{phrase pour interdire à un prototype d'apparaître dans les menus}
+{phrase pour interdire Ã  un prototype d'apparaÃ®tre dans les menus}
 phrPrototypePriveDeMenu=NumPhraseProgrammeurMin+14;
 numPhraseProgrammeurPublicMax=NumPhraseProgrammeurMin+15;
 
@@ -403,7 +403,7 @@ phrPourTexteMax=phrPourTexteMin+8;
 
 {phrases de test}
 phraseDeTestMin=phrPourTexteMax+1;
-{anciennes phrases pour compatibilité}
+{anciennes phrases pour compatibilitÃ©}
 phrExistenceDeGenre=phraseDeTestMin;
 phrExistenceAvecAntecedents=phraseDeTestMin+1;
 phrExistenceAvecCode=phraseDeTestMin+2;
@@ -475,7 +475,7 @@ phrTestObjetVariable=phraseDeTestMin+65;
 phraseDeTestMax=phraseDeTestMin+65;
 NumPhraseProgrammeurMax=phraseDeTestMax;
 
-{phrases de rappel d'objets donnés dans les macros}
+{phrases de rappel d'objets donnÃ©s dans les macros}
 numPhraseRapObjetDonneMin=phraseDeTestMax+1;
 phrRapPointDonne=numPhraseRapObjetDonneMin;
 phrRapDemiDroiteDonnee=numPhraseRapObjetDonneMin+1;
@@ -496,7 +496,7 @@ phrRapComplexeDonne=numPhraseRapObjetDonneMin+15;
 phrRapFonctionDeCdansCdonnee=numPhraseRapObjetDonneMin+16;
 numPhraseRapObjetDonneMax=numPhraseRapObjetDonneMin+16;
 
-{phrases de création périmées ou variantes acceptées}
+{phrases de crÃ©ation pÃ©rimÃ©es ou variantes acceptÃ©es}
 numPhraseVarianteCreationMin=numPhraseRapObjetDonneMax+1;
 phrRapBisPointImageParHomothetieDonneePar2Points=numPhraseVarianteCreationMin;
 phrRapBisUniteDeLongueurDonnee=numPhraseVarianteCreationMin+1;
@@ -568,7 +568,7 @@ motUniteUoxy=numMotMin+59;
 MotNoirEtBlanc=numMotMin+60;
 MotCouleur=numMotMin+61;
 MotFenetre=numMotMin+62;
-MotAirede=numMotMin+63; {ne devrait pas être là}
+MotAirede=numMotMin+63; {ne devrait pas Ãªtre lÃ }
 MotAngle=numMotMin+64;
 MotPoint=numMotMin+65;
 MotDemiDroite=numMotMin+66;
@@ -670,7 +670,7 @@ Parallelogramm_e=BasePolygone+6;
 Losang_e=BasePolygone+7;
 Rectangl_e=BasePolygone+8;
 Carr_e=BasePolygone+9;
-Triangles_Egaux=BasePolygone+10;{mêmes sommets à une permutation circulaire près}
+Triangles_Egaux=BasePolygone+10;{mÃªmes sommets Ã  une permutation circulaire prÃ¨s}
 Triangles_Isometriques=BasePolygone+11;
 Polygones_Egaux=BasePolygone+12;
 Rectangles_Egaux=BasePolygone+13;
@@ -679,7 +679,7 @@ DemiPlans_Egaux=BasePolygone+14;
 BaseTransformation=55;
 Transformations_Egales=BaseTransformation+1;
 
-{conditions numériques}
+{conditions numÃ©riques}
 BaseNumerique=60;
 Egal_A=BaseNumerique+1;
 Inferieur_A=BaseNumerique+2;

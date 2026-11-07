@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {16-11-02 MLH}
 Unit GEChainesAnglais;
@@ -42,7 +42,7 @@ var P:string;
 BEGIN
 Case NumeroPhrase of
   {Une phrase par langue pour Figure Geospace}
-	phrFigureGeospaceFrancais:P:='Figure Géospace';
+	phrFigureGeospaceFrancais:P:='Figure GÃ©ospace';
   phrFigureGeospaceAnglais:P:='Geospace figure (English)';
   phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
   phrFigureGeospaceItalien:P:='Geospace Figura (Italiano)';
@@ -88,7 +88,7 @@ Case NumeroPhrase of
 	phrRapBarycentreUL:P:='#2 barycenter of #1 (length unit #3)';
 	phrRapBarycentre:P:='#2 barycenter of #1';
 
-	phrRapPointImageParTransformationPredefinie:P:='#3 image of point #2 by transformation #1';{"point" pour éviter inclusion de phrases}
+	phrRapPointImageParTransformationPredefinie:P:='#3 image of point #2 by transformation #1';{"point" pour Ã©viter inclusion de phrases}
 	phrRapPointImageParTranslationUL:P:='#3 image of #2 by translation of vector #1 (length unit #4)';
 	phrRapPointImageParTranslation:P:='#3 image of #2 by translation of vector #1';
 	phrRapPointImageParSymetrieCentrale:P:='#3 image of #2 by symmetry with center #1';
@@ -260,7 +260,7 @@ Case NumeroPhrase of
 
 	phrRapAffichageScalaireDejaDefini:P:='#3 display of value of variable #1 (#2 decimal places)';
 	phrRapAffichageLongueurSegment:P:='#3 display of length of segment #2 (length unit #1)';
-	phrRapAffichageCoordonneesPoint:P:='#4 display of coordinates of point #2 (coordinate system #1) (#3 décimal places)';
+	phrRapAffichageCoordonneesPoint:P:='#4 display of coordinates of point #2 (coordinate system #1) (#3 dÃ©cimal places)';
 	phrRapAffichageEquationPlan:P:='#4 display of an equation for plane #2 (coordinate system #1) (#3 decimal places)';
   phrRapAffichageTexte:P:='#2 display of text: #1';
 
@@ -280,7 +280,7 @@ Case NumeroPhrase of
 	phrRapTime:P:='#1 time (in seconds)';
 	phrRapIndisponible:P:='(*) forbidden as pilot';
 	phrRapNonValide:P:='xx invalid object (at present)';
-	phrRapTitre:P:=' : Reminder';{inutilisé?}
+	phrRapTitre:P:=' : Reminder';{inutilisÃ©?}
 
   phrRapPointDonne:P:='#1 given point';
 	phrRapDroiteDonnee :P:='#1 given line';
@@ -358,12 +358,12 @@ Case NumeroPhrase of
 	phrLargeurParDefaut:P:='Reference unit : #1 equals #2 mm';
  	phrTypeDeCopieParDefaut:P:='Type of copy : #1';
 
-{#pragma Phrases liées aux prototypes}
+{#pragma Phrases liÃ©es aux prototypes}
 	phrDebutDe:P:='Beginning of #1';
 	phrFinDe:P:='End of #1';
 	phrDescriptionInterface:P:='Interface description';
 
-{phrases programmeur devant être écrites initialement dans le texte}
+{phrases programmeur devant Ãªtre Ã©crites initialement dans le texte}
   phrProtegerSaufRedefinition:P:='Protect #1 but re-definition';
   phrObjetsARappelLimite:P:='Protected objects with limited descriptions: #1';
 	phrExportationInterdite:P:='Forbidden export';
@@ -380,7 +380,7 @@ Case NumeroPhrase of
 	phrDemarrerEnAffichantLeCommentaire:P:='Start with open comments-window';
   phrPrototypePriveDeMenu:P:='Prototype not available by menu';{PS}
 
-{phrases utiles seulement en programmation extérieure}
+{phrases utiles seulement en programmation extÃ©rieure}
 	phrSupprimer:P:='Suppress #1';
 	phrAutoriserAcces:P:='Allow access to #1';
 	phrDeproteger:P:='Unprotect #1';
@@ -431,8 +431,8 @@ Case NumeroPhrase of
   phrDernierLibreBouge:P:='Name of the last moved free object';
 	phrNomPilotableAuClavier:P:='Name of object piloted by keyboard';
 
-	phrBisObjetDessinable:P:='Objet dessinable #1, particularités: #2';
-	phrBisSphere:P:='#4 sphère de centre #2 et de rayon #3 (unité #1)';
+	phrBisObjetDessinable:P:='Objet dessinable #1, particularitÃ©s: #2';
+	phrBisSphere:P:='#4 sphÃ¨re de centre #2 et de rayon #3 (unitÃ© #1)';
 
 	MotBlanc:P:='white';
 	MotNoir:P:='black';
@@ -460,8 +460,8 @@ Case NumeroPhrase of
   MotOpaque:P:='opaque';
 	MothHorizontal:P:='horizontal hash';
 	MothVertical:P:='vertical hash';
-	MothDiagonal:P:='45°-hash';
-	MothDiagonalInverse:P:='-45°-hash';
+	MothDiagonal:P:='45Â°-hash';
+	MothDiagonalInverse:P:='-45Â°-hash';
 	MotNonDessine:P:='undrawn';
 	MotPointsLies:P:='linked points';
 	MotEspace:P:='SPACE';
@@ -521,7 +521,7 @@ Case NumeroPhrase of
 	MotFonctionA2Variables:P:='2-variables function';
 	MotFonctionA3Variables:P:='3-variables function';
 	MotPatronPolyedre:P:='development of polyhedron';
-  MotCalotteSpherique:P:='calotte sphérique';{PS actuellement inutilisé}
+  MotCalotteSpherique:P:='calotte sphÃ©rique';{PS actuellement inutilisÃ©}
   MotVectoriseCouleur:P:='vectorised - colour';{type de copie :}
   MotVectoriseNoirEtBlanc:P:='vectorised - black and white';{type de copie :}
   MotPointParPointCouleur:P:='bitmap - colour';{type de copie :}
@@ -1087,32 +1087,32 @@ Case NumeroPhrase of
 	BasePhrCode+cm_ComRotationRelative:P:='command for relative rotation of the picture';
 	BasePhrCode+cm_ComRotationAbsolue:P:='command for absolute rotation of the picture';
 	BasePhrCode+cm_ComProjectionOblique:P:='command for oblique projection';
-{Phrases utilisées pour compatibilité par d'anciens documents en français : Ne pas traduire}
-  {#pragma anciennes phrases de test pour compatibilité}
+{Phrases utilisÃ©es pour compatibilitÃ© par d'anciens documents en franÃ§ais : Ne pas traduire}
+  {#pragma anciennes phrases de test pour compatibilitÃ©}
 	phrExistenceDeGenre:P:='Existence d''un objet #1 de genre #2';
-	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antécédents';
+	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antÃ©cÃ©dents';
 	phrExistenceAvecCode:P:='Existence d''un objet #1, #2';
 	phrExistence:P:='Existence d''un objet #1';
-	phrEgaliteDesValeursPrecision:P:='Egalité des valeurs de #1 et #2 (tolérance: #3)';
-	phrEgaliteDesValeurs:P:='Egalité des valeurs de #1 et #2';
-	phrEgaliteDesObjetsPrecision:P:='Egalité de #1 et #2 (tolérance: #3)';
-	phrEgaliteDesObjets:P:='Egalité de #1 et #2';
+	phrEgaliteDesValeursPrecision:P:='EgalitÃ© des valeurs de #1 et #2 (tolÃ©rance: #3)';
+	phrEgaliteDesValeurs:P:='EgalitÃ© des valeurs de #1 et #2';
+	phrEgaliteDesObjetsPrecision:P:='EgalitÃ© de #1 et #2 (tolÃ©rance: #3)';
+	phrEgaliteDesObjets:P:='EgalitÃ© de #1 et #2';
 	phrValeurDuPointSurValeurDe:P:='Valeur du point #1 sur valeur de #2';
-	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolérance: #3)';
+	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolÃ©rance: #3)';
 	phrPointSur:P:='Point #1 sur #2';
-	phrPointSurPrecision:P:='Point #1 sur #2 (tolérance: #3)';
-	phrParallelismeDesValeursDesDroites:P:='Parallélisme des valeurs des droites #1 et #2';
-	phrParallelismeDesValeursDesDroitesPrecision:P:='Parallélisme des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrParallelismeDesDroites:P:='Parallélisme des droites #1 et #2';
-	phrParallelismeDesDroitesPrecision:P:='Parallélisme des droites #1 et #2 (tolérance: #3)';
-	phrOrthogonaliteDesValeursDesDroites:P:='Orthogonalité des valeurs des droites #1 et #2';
-	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='Orthogonalité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrOrthogonaliteDesDroites:P:='Orthogonalité des droites #1 et #2';
-	phrOrthogonaliteDesDroitesPrecision:P:='Orthogonalité des droites #1 et #2 (tolérance: #3)';
-	phrCoplanariteDesValeursDesDroitesPrecision:P:='Coplanarité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrCoplanariteDesValeursDesDroites:P:='Coplanarité des valeurs des droites #1 et #2';
-	phrCoplanariteDesDroitesPrecision:P:='Coplanarité des droites #1 et #2 (tolérance: #3)';
-	phrCoplanariteDesDroites:P:='Coplanarité des droites #1 et #2';
+	phrPointSurPrecision:P:='Point #1 sur #2 (tolÃ©rance: #3)';
+	phrParallelismeDesValeursDesDroites:P:='ParallÃ©lisme des valeurs des droites #1 et #2';
+	phrParallelismeDesValeursDesDroitesPrecision:P:='ParallÃ©lisme des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrParallelismeDesDroites:P:='ParallÃ©lisme des droites #1 et #2';
+	phrParallelismeDesDroitesPrecision:P:='ParallÃ©lisme des droites #1 et #2 (tolÃ©rance: #3)';
+	phrOrthogonaliteDesValeursDesDroites:P:='OrthogonalitÃ© des valeurs des droites #1 et #2';
+	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='OrthogonalitÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrOrthogonaliteDesDroites:P:='OrthogonalitÃ© des droites #1 et #2';
+	phrOrthogonaliteDesDroitesPrecision:P:='OrthogonalitÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrCoplanariteDesValeursDesDroitesPrecision:P:='CoplanaritÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrCoplanariteDesValeursDesDroites:P:='CoplanaritÃ© des valeurs des droites #1 et #2';
+	phrCoplanariteDesDroitesPrecision:P:='CoplanaritÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrCoplanariteDesDroites:P:='CoplanaritÃ© des droites #1 et #2';
 {fin des anciennes phrases de test}
  else P:=GPphraseDeNumero(numeroPhrase);
  END {du case NumeroPhrase of};

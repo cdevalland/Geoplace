@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 08-05-2002}
 unit GPDesFig;
@@ -168,7 +168,7 @@ var largeur,hauteur:integer;yHaut:integer;OkSyntax:boolean;
 begin with fig^,PblocDessin(blocAdessiner)^,PpointAdessiner(P)^,EGD do begin yHaut:=0;
 if not avecAlias then dimNomEcran(nomD,largeur,hauteur)
 	else begin encombrementExpG(nomD,Yhaut,hauteur,largeur,OkSyntax);
-		if AvoirDeLoin then if Aremplir{taille géante} then begin largeur:=round(largeur*26/8);
+		if AvoirDeLoin then if Aremplir{taille gÃ©ante} then begin largeur:=round(largeur*26/8);
 			hauteur:=round(hauteur*45/15);Yhaut:=round(Yhaut*45/15);end
 			else begin {taille grande} largeur:=round(largeur*14/8);
 			hauteur:=round(hauteur*18/15);Yhaut:=round(Yhaut*18/15);end;
@@ -307,7 +307,7 @@ case code of
 			Pt[1].y:=Yecra(CR[9]);Pt[1].x:=Xecra(XP+XD/YD*(CR[9]-YP));{CR[9]=Ymin}
 			Pt[2].y:=Yecra(CR[10]);Pt[2].x:=Xecra(XP+XD/YD*(CR[10]-YP));{CR[10]:=Ymax}
 			Pt[3].y:=Pt[2].y-10;Pt[4].y:=Pt[1].y+10;{on sort du cadre}
-			if YD>0{à gauche}then Pt[3].x:=-10 else Pt[3].x:=largCadre+10;
+			if YD>0{Ã  gauche}then Pt[3].x:=-10 else Pt[3].x:=largCadre+10;
 			Pt[4].x:=Pt[3].x;
 		end;
 	end;
@@ -321,22 +321,22 @@ NbPt:=round(CR2(num));for i:=1 to NbPt do pcd[i]:=PC[nuPC+i-1];end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinRepere(fig:PfigureGeoplan;num:byte;P:pointer);
 var i:integer;
-		P0:Tpoint;{origine de num /écran}
+		P0:Tpoint;{origine de num /Ã©cran}
 		XP0,YP0,XP1,XP2,YP1,YP2,XP3,YP3,XP4,YP4:real;{/oxy}
-		Xmin,Xmax,Ymin,Ymax:real;{/repère num}
-		XV1,XV2,YV1,YV2:real;{repère num/oxy}
+		Xmin,Xmax,Ymin,Ymax:real;{/repÃ¨re num}
+		XV1,XV2,YV1,YV2:real;{repÃ¨re num/oxy}
 		pasGR1,pasGR2:real;
 		NbGr1,NbGr2,NbGr3,NbGr4,decNbGrX,decNbGrY:integer;
-    {decNbGRX et decNbGrY indiquent le décalage à apporter dans le cas d'une
-    origine hors écran par exemple si Xmin=72.5, on aura decNbGrX=72
-    de sorte que la première graduation positive sera à 73 au lieu de 1
-    il n'y aura pas dans ce cas de graduation négative.
-    S'il n'y a que des graduations négatives, par exemple Xmax=-72.5, on aura
-    decNbGRX=72 de sorte que la première graduation négative sera à -73
+    {decNbGRX et decNbGrY indiquent le dÃ©calage Ã  apporter dans le cas d'une
+    origine hors Ã©cran par exemple si Xmin=72.5, on aura decNbGrX=72
+    de sorte que la premiÃ¨re graduation positive sera Ã  73 au lieu de 1
+    il n'y aura pas dans ce cas de graduation nÃ©gative.
+    S'il n'y a que des graduations nÃ©gatives, par exemple Xmax=-72.5, on aura
+    decNbGRX=72 de sorte que la premiÃ¨re graduation nÃ©gative sera Ã  -73
     au lieu de -1  (il n'y aura pas dans ce cas de graduation positive)}
-    decX,decY:integer;{déplacement de l'axe à l'origine de la graduation}
-		Xaxe,Yaxe:integer;{coordonnées d'un point de l'axe à graduer}
-		nor:real;{longueur d'un axe en coordonnees écran}
+    decX,decY:integer;{dÃ©placement de l'axe Ã  l'origine de la graduation}
+		Xaxe,Yaxe:integer;{coordonnÃ©es d'un point de l'axe Ã  graduer}
+		nor:real;{longueur d'un axe en coordonnees Ã©cran}
     casoxy:boolean;
 
 	procedure IndicationsChiffreesSurAxe(XV,YV,absMin,absMax:real);
@@ -375,17 +375,17 @@ quadrillageAdapteAuChiffrage:=
     or((Xmax-Xmin)/pasGR1<8){pas assez de graduations horizontales}
     or((Ymax-Ymin)/pasGR2>30){trop de graduations verticales}
     or((Ymax-Ymin)/pasGR2<6){pas assez de graduations verticales}
-    or(Xmax<=0)or(Xmin>=0){axe vertical hors écran}
-    or(Ymax<=0)or(Ymin>=0){axe horizontal hors écran}
-    ); {fin des conditions nécessaires au choix}
+    or(Xmax<=0)or(Xmin>=0){axe vertical hors Ã©cran}
+    or(Ymax<=0)or(Ymin>=0){axe horizontal hors Ã©cran}
+    ); {fin des conditions nÃ©cessaires au choix}
 chiffrageHorizontalEnBordure:=quadrillageAdapteAuChiffrage
-  and((Ymax<=0)or(Ymin>=0));{axe horizontal hors écran}
+  and((Ymax<=0)or(Ymin>=0));{axe horizontal hors Ã©cran}
 chiffrageVerticalEnBordure:=quadrillageAdapteAuChiffrage
-  and((Xmax<=0)or(Xmin>=0));{axe vertical hors écran}
-XP1:=XP0+Xmin*XV1;YP1:=YP0+Xmin*YV1; {début axe abscisses}
+  and((Xmax<=0)or(Xmin>=0));{axe vertical hors Ã©cran}
+XP1:=XP0+Xmin*XV1;YP1:=YP0+Xmin*YV1; {dÃ©but axe abscisses}
 XP2:=XP0+Xmax*XV1;YP2:=YP0+Xmax*YV1; {fin axe abscisses}
-XP3:=XP0+Ymin*XV2;YP3:=YP0+Ymin*YV2; {début axe ordonnées}
-XP4:=XP0+Ymax*XV2;YP4:=YP0+Ymax*YV2; {fin axe ordonnées}
+XP3:=XP0+Ymin*XV2;YP3:=YP0+Ymin*YV2; {dÃ©but axe ordonnÃ©es}
+XP4:=XP0+Ymax*XV2;YP4:=YP0+Ymax*YV2; {fin axe ordonnÃ©es}
 P1.x:=Xecra(XP1);P1.y:=Yecra(YP1);P2.x:=Xecra(XP2);P2.y:=Yecra(YP2);
 P3.x:=Xecra(XP3);P3.y:=Yecra(YP3);P4.x:=Xecra(XP4);P4.y:=Yecra(YP4);
 NbG1:=0;NbG2:=0;
@@ -399,8 +399,8 @@ if Achiffrer then begin
 end;
 if not quadrillageAdapteAuchiffrage and((abs(pasGR1)<1E-10)or(abs(pasGR2)<1E-10)) then exit;
 Xmin:=Xmin/pasGR1;Xmax:=Xmax/pasGR1;Ymin:=Ymin/pasGR2;Ymax:=Ymax/pasGR2;
-XV1:=XV1*pasGr1;YV1:=YV1*pasGr1;{écart entre 2 graduations /oxy}
-XV2:=XV2*pasGr2;YV2:=YV2*pasGr2;{écart entre 2 graduations /oxy}
+XV1:=XV1*pasGr1;YV1:=YV1*pasGr1;{Ã©cart entre 2 graduations /oxy}
+XV2:=XV2*pasGr2;YV2:=YV2*pasGr2;{Ã©cart entre 2 graduations /oxy}
 if not quadrillageAdapteAuchiffrage and((Xmin<-100)or(Xmax>100)or(Ymin<-100)or(Ymax>100))
 	 then exit;
 if quadrillageAdapteAuchiffrage and((Xmin<-1E9)or(Xmax>1E9)or(Ymin<-1E9)or(Ymax>1E9))
@@ -444,13 +444,13 @@ end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinDroiteGraduee(fig:PfigureGeoplan;num:byte;P:pointer);
 var i:byte;
-P0:Tpoint;{origine de num /écran}
+P0:Tpoint;{origine de num /Ã©cran}
 XP0,YP0,XP1,XP2,YP1,YP2:real;{/oxy}
-Xmin,Xmax:real;{/repère num}
-XV,YV:real;{repère num/oxy}
+Xmin,Xmax:real;{/repÃ¨re num}
+XV,YV:real;{repÃ¨re num/oxy}
 pasGR1:real;
 NbGr1,NbGr2:integer;
-re:R1Tab;{pour les indications chiffrées}
+re:R1Tab;{pour les indications chiffrÃ©es}
 xx:real;
 
 begin with fig^ do with OC[num] do with PdroiteGradueeAdessiner(P)^ do with GD do begin
@@ -459,11 +459,11 @@ EGD:=GD;EnuCdr:=nuCdr;typ:=typ_droitegraduee;
 XP0:=CR[nuCR];YP0:=CR[nuCR+1];
 XV:=CR[nuCR+4];YV:=CR[nuCR+5];pasGR1:=CR[nuCR+6];
 directionAxe:=codeDirectionAxe(XV,YV);
-if abs(XV)/largCadre<abs(YV)/hautCadre then begin{plutôt vertical}
+if abs(XV)/largCadre<abs(YV)/hautCadre then begin{plutÃ´t vertical}
 	Xmin:=(CR[9]-YP0)/YV;Xmax:=(CR[10]-YP0)/YV;end
 	else begin Xmin:=(CR[7]-XP0)/XV;Xmax:=(CR[8]-XP0)/XV;end;
 if Xmin>Xmax then begin xx:=Xmin;Xmin:=Xmax;Xmax:=xx;end;
-XP1:=XP0+Xmin*XV;YP1:=YP0+Xmin*YV; {début axe}
+XP1:=XP0+Xmin*XV;YP1:=YP0+Xmin*YV; {dÃ©but axe}
 XP2:=XP0+Xmax*XV;YP2:=YP0+Xmax*YV; {fin axe}
 P1.x:=Xecra(XP1);P1.y:=Yecra(YP1);P2.x:=Xecra(XP2);P2.y:=Yecra(YP2);
 NbG1:=0;
@@ -479,7 +479,7 @@ if Xmax>0 then NbGr2:=trunc(Xmax) else NbGr2:=0;
 if(Xmax>0)and(Xmin<0) then begin inc(NbG1);Pt1[1]:=P0;end;
 if (NbGr1+NbGr2+NbG1>50) then exit;
 if NbGr1+NbGr2>0 then begin{graduations ordinaires}
-	XV:=XV*pasGr1;YV:=YV*pasGr1;{écart entre 2 graduations}
+	XV:=XV*pasGr1;YV:=YV*pasGr1;{Ã©cart entre 2 graduations}
 	for i:=1 to NbGr1 do begin inc(NbG1);with Pt1[NbG1] do begin
 		x:=Xecra(XP0-i*XV);y:=Yecra(YP0-i*YV);end;end;
 	for i:=1 to NbGr2 do begin inc(NbG1);with Pt1[NbG1] do begin
@@ -489,7 +489,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinAffichage(fig:PfigureGeoplan;num:byte;P:pointer;var dessinHS:boolean);
 var NbDec:integer;partieVariable:mot;OkSyntax:boolean;
-  function noS(n:byte):mot; {cas d'un identificateur à écrire seul}
+  function noS(n:byte):mot; {cas d'un identificateur Ã  Ã©crire seul}
 	begin with fig^ do if (OC[n].genre=ge_vecteur)or(n in [2,3]) then
   	noS:='\'+nomOCavecVec(n)+'\' else noS:='\'+nomOCavecVec(n)+';s:'+nomOCavecVec(n)+'\';end;
 begin with fig^ do with OC[num] do with PaffichageAdessiner(P)^ do begin
@@ -518,14 +518,14 @@ case code of
 		if not HS then partieVariable:=chaineArrondie(CR4(num),NbDec);end;
 	cm_AffichageAngleGeometrique:begin texteAafficher:=noS(AN1(num))+noS(AN2(num))+noS(AN3(num));
     if not HS then partieVariable:=chaineArrondie(CR4(num),NbDec);
-		If EnDegres then partieVariable:=partieVariable+'°';
+		If EnDegres then partieVariable:=partieVariable+'Â°';
 		end;
 	cm_affichageTexte:texteAafficher:=alias(num);
   end;
 if (code=cm_affichageTexte) then remplacePartiesVariables(fig,texteAafficher,dessinHS)
 	else texteAafficher:=texteAafficher+':'+partieVariable;
 encombrementExpG(texteAafficher,YhautAffichage,hauteurAffichage,largeurAffichage,OkSyntax);
-if AvoirDeLoin then {taille géante} begin largeurAffichage:=round(largeurAffichage*26/8);
+if AvoirDeLoin then {taille gÃ©ante} begin largeurAffichage:=round(largeurAffichage*26/8);
 	hauteurAffichage:=round(hauteurAffichage*45/15);
 	YhautAffichage:=round(YhautAffichage*45/15);
 	end;
@@ -539,7 +539,7 @@ end;end;
 
 procedure prepareDessinOC(fig:PfigureGeoplan;num:byte);
 var XP,YP,XD,YD,m:real;numAraf,i:byte;
-	entierVise:integer;{pour traces à rafraichir}
+	entierVise:integer;{pour traces Ã  rafraichir}
 	dessinHS:boolean;genreObjLocal:byte;
 
 	procedure effacePrecedent;
@@ -551,7 +551,7 @@ if not dessinable then exit;
 nouveau:=nil;
 if (tracesArafraichir<>nil)and(El[num]<>nil)and Alaisser and not
 	PtracesArafraichir(TracesArafraichir)^.correctionEnCours then
-{on enregistre l'ancien dans tracesARafraichir si nécessaire}
+{on enregistre l'ancien dans tracesARafraichir si nÃ©cessaire}
  with PtracesArafraichir(tracesArafraichir)^ do begin
   DCdeLaFigure:=tracesDC;enregistrementTraceEnCours:=true;
   dessineObjet(fig,num);
@@ -593,8 +593,8 @@ if (tracesArafraichir<>nil)and(El[num]<>nil)and Alaisser and not
 			end;
 	end;
 	if modeTraceAlaDemande then
-	donneesGroupees:=donneesGroupees and $EFFF;{bit 13 à 0 après enregistrement
-	de la trace on remet Alaisser à zéro en attendant la demande de trace suivante}
+	donneesGroupees:=donneesGroupees and $EFFF;{bit 13 Ã  0 aprÃ¨s enregistrement
+	de la trace on remet Alaisser Ã  zÃ©ro en attendant la demande de trace suivante}
 end;
 if HS and (genre<>ge_affichage) then begin effacePrecedent;exit;end;
 genreObjLocal:=genre;
@@ -605,7 +605,7 @@ if (genreObjLocal=ge_droite)and(code=cm_DroiteAvecRepere) then
 if not Adessiner or((genreObjLocal=ge_point)and not Amarquer and not OkLettres)
 	 then begin effacePrecedent;exit;end;
 actualiseCouleur(fig,num);if couleurHS then begin effacePrecedent;exit;end;
-newElementAdessiner(genreObjLocal,nouveau);{prévoir le cas droite graduee}dessinHS:=false;
+newElementAdessiner(genreObjLocal,nouveau);{prÃ©voir le cas droite graduee}dessinHS:=false;
 case genreObjLocal of
 	ge_point:PrepareDessinPoint(fig,num,nouveau,dessinHS);
 	ge_segment:PrepareDessinSegment(fig,num,nouveau,dessinHS);
@@ -723,10 +723,10 @@ for i:=premOC to NbOC do if (EL[i]<>nil)and(OC[i].genre=ge_point) then
 	dimNomEcran(nomD,largeurNom,hauteurNom);place:=Pn;
 	if not placeLibre then begin {on essaie plus haut ou plus bas}
 		if pn.y<Pt.y then place.y:=Pt.y+2 else place.y:=Pt.y-hauteurNom-2;
-		if not placeLibre then begin {on essaie plus à droite ou à gauche}
-			place.y:=Pn.y;{on remet en état sur haut/bas}
+		if not placeLibre then begin {on essaie plus Ã  droite ou Ã  gauche}
+			place.y:=Pn.y;{on remet en Ã©tat sur haut/bas}
 			if pn.x<pt.x then place.x:=Pt.x+2 else place.x:=Pt.x-largeurNom-3;
-				if not placeLibre then begin {on prend le quatrième coin}
+				if not placeLibre then begin {on prend le quatriÃ¨me coin}
 					if pn.y<Pt.y then place.y:=Pt.y+2 else place.y:=Pt.y-hauteurNom-2;
 					Pn:=place;enregistre;continue;
 				end else begin Pn:=place;continue;end;
@@ -749,8 +749,8 @@ begin with fig^,tableDesVariablesPartagees^ do begin
 end;end;
 {-----------------------------------------------------------------}
 function PbAvecAffichages(fig:PfigureGeoplan):byte;
-{valeurs: 0 si pas de pb, 1 si affichages trop serrés et 2 si la cloison est trop haute,}
-{fonction utilisée pour l'impression ou la copie}
+{valeurs: 0 si pas de pb, 1 si affichages trop serrÃ©s et 2 si la cloison est trop haute,}
+{fonction utilisÃ©e pour l'impression ou la copie}
 var i,j,NbAff:byte;
 		Aff:array[1..50] of byte;
 		RectI,RectJ,RectInter:TRect;
@@ -809,7 +809,7 @@ for i:=premOC to 255 do cadre[i].cadreHS:=true;end;end;
 procedure prepareDessin(fig:PfigureGeoplan);
 var i:byte;
 begin with fig^ do begin calculeCadresEcran(fig);
-prepareDessinOC(fig,4);{repère oxy}
+prepareDessinOC(fig,4);{repÃ¨re oxy}
 for i:=premOC to NbOC do prepareDessinOC(fig,i);end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinPartieMobile(fig:PfigureGeoplan);
@@ -911,7 +911,7 @@ ConstruitObjetsLiesAfenetre(fig);
 redessineBrutal(fig);end;end;
 {-----------------------------------------------------------------}
 function CalculeAvecNouveauCadre(fig:PfigureGeoplan):boolean;
-{c'est le début de ce que faisait appliqueNouveauCadre mais
+{c'est le dÃ©but de ce que faisait appliqueNouveauCadre mais
  sans le redessineBrutal}
 var l,h:integer;i:byte;
 begin with fig^ do begin result:=false;if fenetre=0 then exit;
@@ -1057,45 +1057,45 @@ if pourFigurePassive then begin
 	clipboard.SetAsHandle(MyFormat,Adata);
 	metafileAcopier.free;
   exit;end;
-{essai à vide pour récupérer des données indispensables au calcul 
-de l'échelle et que je ne sais pas récupérer autrement}
-	{création et dimensionnement du metafile}
+{essai Ã  vide pour rÃ©cupÃ©rer des donnÃ©es indispensables au calcul 
+de l'Ã©chelle et que je ne sais pas rÃ©cupÃ©rer autrement}
+	{crÃ©ation et dimensionnement du metafile}
 metaFileAcopier:=Tmetafile.create;
 metafileAcopier.width:=largeurAimprimerCopier;
 metafileAcopier.height:=HauteurAimprimerCopier;
 metafileAcopier.MMwidth:=round(largeurImageVoulueEnMM*100);
 metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
-  {création et dessin dans le metafileCanvas}
+  {crÃ©ation et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
 DCdeLaFigure:=metafileCanvasAcopier.Handle;copieEnCours:=true;
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
 DCdeLaFigure:=0;copieEnCours:=false;
-	{transfert, calcul de l'échelle et libérations}
+	{transfert, calcul de l'Ã©chelle et libÃ©rations}
 metafileCanvasAcopier.free;
 GetEnhMetaFileHeader(metaFileAcopier.handle, Sizeof(EMFHeader), @EMFHeader);
 EchelleAappliquer:=LargeurImageVoulueEnMM/largeurAimprimerCopier
 	*EMFHeader.szlDevice.cx/EMFHeader.szlMillimeters.cx;
 metafileAcopier.free;
-{maintenant qu'on a l'échelle, on recommence pour de vrai}
-{création et dimensionnement du metafile}
+{maintenant qu'on a l'Ã©chelle, on recommence pour de vrai}
+{crÃ©ation et dimensionnement du metafile}
 metaFileAcopier:=Tmetafile.create;
 metafileAcopier.MMwidth:=round(largeurImageVoulueEnMM*100);
 metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
-  {création et dessin dans le metafileCanvas}
+  {crÃ©ation et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
 DCdeLaFigure:=metafileCanvasAcopier.Handle;
 copieEnCours:=true;EchelleSpecialeEnCours:=true;
 optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
-calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
+calculeCadresEcran(fig);{pour faire le changement d'Ã©chelle sur les cadres de clipping}
 SetWindowOrgEx(DCdeLaFigure,cadreTotal.left,cadreTotal.top,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
 DCdeLaFigure:=0;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
-calculeCadresEcran(fig);{remise en état des cadres de clipping}
-{transfert, copie et libérations}
-metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
-{essai d'abandon du changement d'échelle pour se rapprocher d'un whiswhig}
+calculeCadresEcran(fig);{remise en Ã©tat des cadres de clipping}
+{transfert, copie et libÃ©rations}
+metafileCanvasAcopier.free;{cette libÃ©ration transfÃ¨re le dessin dans metafileAcopier}
+{essai d'abandon du changement d'Ã©chelle pour se rapprocher d'un whiswhig}
  
 metafileAcopier.SaveToClipboardFormat(MyFormat,Adata,Apalette);
 clipboard.SetAsHandle(MyFormat,Adata);
@@ -1123,25 +1123,25 @@ end;end;
 function enregistreImageVectorisee(fig:PfigureGeoplan;NomFichImage:Pchar):boolean;
 var ADC:HDC;metafileAcopier:Tmetafile;metafileCanvasAcopier:TmetafileCanvas;
 begin with fig^,PblocDessin(blocAdessiner)^,tableDesVariablesPartagees^ do begin
-{création et dimensionnement du metafile}
+{crÃ©ation et dimensionnement du metafile}
 metaFileAcopier:=Tmetafile.create;
 metafileAcopier.width:=LargeurAimprimerCopier;
 metafileAcopier.height:=HauteurAimprimerCopier;
-{création du metafileCanvas}
+{crÃ©ation du metafileCanvas}
 ADC:=GetDC(fenetre);
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,ADC);
 ReleaseDC(0,ADC);
 {dessin dans le metafileCanvas}
 DCdeLaFigure:=metafileCanvasAcopier.Handle;
 copieEnCours:=true;
-calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
+calculeCadresEcran(fig);{pour faire le changement d'Ã©chelle sur les cadres de clipping}
 SetWindowOrgEx(DCdeLaFigure,gaucheAimprimerCopier,
 	hautAimprimerCopier,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
 DCdeLaFigure:=0;copieEnCours:=false;
-calculeCadresEcran(fig);{remise en état des cadres de clipping}
-{transfert, copie et libérations}
-metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
+calculeCadresEcran(fig);{remise en Ã©tat des cadres de clipping}
+{transfert, copie et libÃ©rations}
+metafileCanvasAcopier.free;{cette libÃ©ration transfÃ¨re le dessin dans metafileAcopier}
 result:=true;
 try metafileAcopier.SaveToFile(NomFichImage); except result:=false;end;
 metafileAcopier.free;
@@ -1165,7 +1165,7 @@ begin with fig^ do begin
 if not (modeTrace or modeTraceAlaDemande)then exit;
 modeTrace:=false;modeTraceAlaDemande:=false;
 for i:=premOC to NbOC do with OC[i].GD do
-	donneesGroupees:=donneesGroupees and $EFFF;{bit 13 à 0}
+	donneesGroupees:=donneesGroupees and $EFFF;{bit 13 Ã  0}
 if tracesArafraichir<>nil then disposeTracesArafraichir(fig);
 tracesArafraichir:=nil;redessine(fig);end;end;
 {-----------------------------------------------------------------}
@@ -1178,7 +1178,7 @@ procedure prepareObjetsALaisser(fig:PfigureGeoplan);
 var i:byte;
 begin with fig^ do begin if EnsSelectionTrace=[] then exit;
 for i:=1 to NbOC do if (i in EnsSelectionTrace) then
-	with OC[i],GD do donneesGroupees:=donneesGroupees or $1000;{bit 13 à 1}
+	with OC[i],GD do donneesGroupees:=donneesGroupees or $1000;{bit 13 Ã  1}
 end;end;
 {-----------------------------------------------------------------}
 procedure prepareTraces(fig:PfigureGeoplan);
@@ -1233,7 +1233,7 @@ completeAvecDescendants(fig,ens);
 if 4{Roxy} in ens then for i:=premOC to NbOC do if {@@@ A controler}
 	OC[i].code in ensCmAreconstruireSiNouveauCadre then exclude(ens,i);
 for i:=premOC to NbOC do if i in ens then construitObjet(fig,i);
-{s'occuper ici de recoller si possible les points collés}
+{s'occuper ici de recoller si possible les points collÃ©s}
 for j:=premOC to NbOC do with OC[j] do if (code=cm_pointLibre)and(numeroAimant<>0)
 	and(numeroAimant in ens)and not OC[numeroAimant].HS
 	and not pointsConfondus(fig,j,numeroAimant) then begin
@@ -1248,7 +1248,7 @@ for j:=premOC to NbOC do with OC[j] do if (code=cm_pointLibre)and(numeroAimant<>
 		for i:=premOC to NbOC do if i in ens2 then construitObjet(fig,i);
 		end;
 	end;
-{fin du traitement des points collés}
+{fin du traitement des points collÃ©s}
 if 4 in ens then begin appliqueNouveauRepere(fig);exit;end;
 ilyaDesCadres:=false;
 for i:=premOC to NbOC do if (i in ens)and(OC[i].genre=ge_cadre) then begin
@@ -1260,8 +1260,8 @@ for i:=4 to NbOC do if not (i in ens)and(OC[i].dessinable)and(OC[i].GD.Adessiner
 if ToutAredessiner and not(modeTrace or modeTraceAlaDemande) then
 	begin appliqueNouveauRepere(fig);exit;end;
 calculeCadresEcran(fig);
-{rajouter dans l'ensemble des objets dont le dessin sera à repréparer les
-points avec alias comportant une valeur susceptible de devoir être actualisée}
+{rajouter dans l'ensemble des objets dont le dessin sera Ã  reprÃ©parer les
+points avec alias comportant une valeur susceptible de devoir Ãªtre actualisÃ©e}
 for i:=premOC to NbOC do if not(i in ens)and(OC[i].genre in[ge_point,ge_affichage])
 	and(pos('val(',alias(i))>0)and(OC[i].GD.Adessiner) then include(ens,i);
 if fenetre<>fenetreCourrier then begin

@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 13-03-2002}
 unit Gfenetre;
@@ -448,7 +448,7 @@ type
     procedure WMCommand(var Message: TMessage); message WM_COMMAND;
     function figureModifiee:boolean;
     procedure WMEraseBkgnd(var m: TWMEraseBkgnd); message WM_ERASEBKGND;
-		{ Déclarations privées}
+		{ DÃ©clarations privÃ©es}
 	public
 		messageEnCours:tmessage;
 		Numero:integer;
@@ -477,7 +477,7 @@ implementation
 
 var copieDialogueSauverSous:TsaveDialog;
 
-{*** fonctions et procédures privées ***}
+{*** fonctions et procÃ©dures privÃ©es ***}
 procedure TFenetreFigureGeoplace.WMEraseBkgnd(var m : TWMEraseBkgnd);
 begin m.Result := LRESULT(False);end;{inutile d'effacer avant de repeindre}
 
@@ -592,7 +592,7 @@ case YesNoCancel(texte,titre,1) of
 end;
 {-----------------------------------------------------------------}
 
-{*** méthodes de réponse aux évènements ***}
+{*** mÃ©thodes de rÃ©ponse aux Ã©vÃ¨nements ***}
 
 
 procedure TFenetreFigureGeoplace.WMTimer(var Message: TMessage);
@@ -619,8 +619,8 @@ BoutonHarret.hint:=GPphraseDeNumero(survolBoutonArretHistorique);
 end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.InstallationDesTags;
-begin {les tag servent à choisir l'option et à charger la phrase de menu}
-{le menu créer points}
+begin {les tag servent Ã  choisir l'option et Ã  charger la phrase de menu}
+{le menu crÃ©er points}
 libre1.tag:=cm_pointLibre;
 aAbscisseEntiere1.tag:=cm_pointAabscisseEntiere;
 coordEntiereGP.tag:=cm_pointAcoordonneesEntieres;
@@ -673,7 +673,7 @@ projectionOrthogonaleSurDroite1.tag:=cm_parProjectionOrthogonaleSurDroite;
 projectionOrthogonaleSurPlan.tag:=cm_parProjectionOrthogonaleSurPlan;
 projectionSurPlanParalleleAdroite.tag:=cm_parProjectionSurPlanParallelementAdroite;
 projectionSurDroiteParalleleAdroite.tag:=cm_parProjectionSurDroiteParallelementAdroite;
-{le menu créer lignes}
+{le menu crÃ©er lignes}
 segments.tag:=cm_segments;
 segmentNomme.tag:=cm_segmentNomme;
 demiDroites.tag:=cm_demiDroites;
@@ -747,11 +747,11 @@ rotAngle3pt.tag:=cm_rotAngle3pt;{=cm_rotAxePointImage}
 similitudeCentreAngleRapport.tag:=cm_similitudeCentreAngleRapport;
 similitudeCentrePointImage.tag:=cm_similitudeCentrePointImage;
 composee.tag:=cm_composee;
-{le menu créer numérique}
-variable1.tag:=cm_variableReelle;{réel borné}
-variable2.tag:=cm_variableReelleLibre;{réel non borné}
-variable3.tag:=cm_variableEntiere;{entier borné}
-variable4.tag:=cm_variableEntiereLibre;{entier non borné}
+{le menu crÃ©er numÃ©rique}
+variable1.tag:=cm_variableReelle;{rÃ©el bornÃ©}
+variable2.tag:=cm_variableReelleLibre;{rÃ©el non bornÃ©}
+variable3.tag:=cm_variableEntiere;{entier bornÃ©}
+variable4.tag:=cm_variableEntiereLibre;{entier non bornÃ©}
 calculAlgebrique.tag:=cm_calculAlgebrique;
 calLongueurSegment.tag:=cm_calLongueurSegment;
 calRayonCercle.tag:=cm_calRayonCercle;
@@ -779,7 +779,7 @@ suiteNonRecurrente.tag:=cm_suiteNonRecurrente;
 suiteRecurrenteDordre1.tag:=cm_suiteRecurrenteDordre1;
 suiteRecurrenteDordre2.tag:=cm_suiteRecurrenteDordre2;
 indicePremierNul.tag:=cm_indicePremierNul;
-{divers du menu créer}
+{divers du menu crÃ©er}
 repere.tag:=cm_repere;
 uniteDeLongueur.tag:=cm_uniteDeLongueur;
 calculVectoriel.tag:=cm_calculVectoriel;
@@ -788,7 +788,7 @@ objetSelonPrototype.tag:=cm_prototype;
 cadre.tag:=cm_cadre;
 demiPlanDroitePoint.tag:=cm_demiPlanDroitePoint;
 demiPlanInequation.tag:=cm_demiPlanInequation;
-{le menu créer solides}
+{le menu crÃ©er solides}
 polyedreParSommets.tag:=cm_polyedreConvexe;
 interPolyedres.tag:=cm_interPolyedres;
 interPolyedreDemiEspace.tag:=cm_interPolyedreDemiEspace;
@@ -1013,7 +1013,7 @@ end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.WMMDIActivate(var Message: Tmessage);
 begin PostMessage(fenetreParent,Wm_User+Wm_AgitSurMenuPrincipal,0,0);
-If Message.Wparam=3724{fenêtre inactivée} then begin
+If Message.Wparam=3724{fenÃªtre inactivÃ©e} then begin
 	end
 else begin
 	end;
@@ -1083,7 +1083,7 @@ fermeturePourChargement or fermetureautorisee;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.WMAgitSurMenuPrincipal(var message:Tmessage);
 begin PostMessage(fenetreParent,Wm_User+Wm_AgitSurMenuPrincipal,0,0);
-{la procedure actualiseMenus sera déclenchée par Geoplace lui-même}
+{la procedure actualiseMenus sera dÃ©clenchÃ©e par Geoplace lui-mÃªme}
 end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.WMTexteFauxAcorriger(var message:Tmessage);
@@ -1095,7 +1095,7 @@ with messageEnCours do begin msg:=wm_first+wm_command;
 end;
 {-----------------------------------------------------------------}
 procedure imprimeFigureGeoplaceLocal;
-{toutes les données sont supposées se trouver dans la table des variables partagées}
+{toutes les donnÃ©es sont supposÃ©es se trouver dans la table des variables partagÃ©es}
 var rectLocal:Trect;largeurRect,hauteurRect:integer;
 	MyFormat:word;Adata:Thandle;Apalette:Hpalette;
 begin with GPtableDesVariablesPartagees^ do begin

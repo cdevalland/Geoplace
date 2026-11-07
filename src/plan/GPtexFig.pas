@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 11-10-2002}
 unit GPtexFig;
@@ -60,7 +60,7 @@ function ligneDessin(fig:PfigureGeoplan;num:byte):string;
 implementation
 uses gpfonction;
 
-const decalage=3;{pour décaler certaines lignes pour améliorer la lisibilité}
+const decalage=3;{pour dÃ©caler certaines lignes pour amÃ©liorer la lisibilitÃ©}
 
 procedure remplitListeOptionsInterdites(fig:PfigureGeoplan;listeLignes:PlisteLignes);
 var num:byte;
@@ -226,7 +226,7 @@ standard:=couleurStandard;
 {if AdessinerEnCouleurDeFond then aj(motCouleurDuFond)
 else }if not Standard
 	or (Standard and(stySelonRVB(RVBrouge,RVBvert,RVBbleu)in [sty_RVBmin..sty_RVBmax]))
-	then begin {écriture d'une couleur non nommée}
+	then begin {Ã©criture d'une couleur non nommÃ©e}
   bout2:=PhraseDeNumero(MotSuppCouleurRVB);
   if numRouge>0 then bout2:=bout2+nomOC(numRouge) else bout2:=bout2+chaine(RVBrouge);
   bout2:=bout2+',';
@@ -249,8 +249,8 @@ if (numodele<>0) then begin
     	GD0:=figureDuModele^.OC[figureDumodele^.NbOC].GD;
     	if prototypeCouleurVariable or
     	((GD.RVBrouge=GD0.RVBrouge)and(GD.RVBvert=GD0.RVBvert)and(GD.RVBbleu=GD0.RVBbleu))
-    	then donnees:='';{on ne touche pas aux couleurs si elles sont calculées
-      et on ne les écrit pas si elles n'ont pas changé}
+    	then donnees:='';{on ne touche pas aux couleurs si elles sont calculÃ©es
+      et on ne les Ã©crit pas si elles n'ont pas changÃ©}
       if (donnees='')and(GD0.donneesGroupees=GD.donneesGroupees) then exit;
       {la ligne de dessin est dans ce cas inutile}
       end;
@@ -373,8 +373,8 @@ var i,j,NbCom:byte;donnees:string;nomCadre:chaine10;trouve:boolean;
 	procedure ajPhrRemplie(numero:word);
 	begin aj(phraseRemplie(numero,donnees,0));donnees:='';end;
   function isoleLigneDePAED(var posDansTexte:Pchar):string;
-	{à la sortie, posDansTexte pointe sur la fin de la ligne
-		et non le début de la ligne suivante}
+	{Ã  la sortie, posDansTexte pointe sur la fin de la ligne
+		et non le dÃ©but de la ligne suivante}
 	var finLigne:pchar;c:char;ligne,bout:string;chnum:string[10];numPhr:Word;po:byte;
 	begin
 		while posDansTexte^ in [#13,#10,#9,#0,' '] do begin
@@ -393,7 +393,7 @@ var i,j,NbCom:byte;donnees:string;nomCadre:chaine10;trouve:boolean;
     	delete(ligne,1,1);end;
     numPhr:=round(valeur(chnum));
     donnees:='';
-    while pos(sepcompact,ligne)=1 do begin {récupération des données}
+    while pos(sepcompact,ligne)=1 do begin {rÃ©cupÃ©ration des donnÃ©es}
       delete(ligne,1,length(sepCompact));
       po:=pos(sepcompact,ligne);
       if po=0 then bout:=ligne else bout:=copy(ligne,1,po-1);
@@ -472,14 +472,14 @@ if ilyaDesCommandes(fig) then begin aj(#13#10);
       end;
 		end;
 	end;
-{liste des objets pilotés en boucle}
+{liste des objets pilotÃ©s en boucle}
 if ilyaDesBoucles(fig) then begin aj(#13#10);donnees:='';
 	for i:=premOC to NbOC do with OC[i] do if pilotableEnboucle and enBoucle then begin
 		ajAdonnees(nomOC(i),sepMot+' ');
 		if length(donnees)>60 then ajPhrRemplie(phrPilotageEnboucle);end;
 	if donnees<>'' then ajPhrRemplie(phrPilotageEnboucle);
 	end;
-{liste des objets bloqués}
+{liste des objets bloquÃ©s}
 if ilyaDesBloques(fig) then begin aj(#13#10);donnees:='';
 	for i:=premOC to NbOC do with OC[i] do if libre and bloque then begin
 		ajAdonnees(nomOC(i),sepMot+' ');
@@ -489,7 +489,7 @@ if ilyaDesBloques(fig) then begin aj(#13#10);donnees:='';
 {libre actif au clavier}
 if NlibreActif>0 then begin aj(#13#10);donnees:=nomOC(NlibreActif);
 	ajPhrRemplie(phrLibreActif);end;
-{sélectionPourTrace}
+{sÃ©lectionPourTrace}
 if ensSelectionTrace<>[] then begin aj(#13#10);donnees:='';ensSelTraceEcrit:=false;
 	for j:=premOC to NbOC do if j in ensSelectionTrace then begin
 		ajAdonnees(nomOCavecVecEtCrochets(j),sepMot+' ');
@@ -511,7 +511,7 @@ if ilyaDesDessinsLimites(fig) then begin aj(#13#10);
 			ajPhrRemplie(phrDessinLimite);end;
 		end;
 	end;
-{les paramètres pour la copie ajustée ou l'impression}
+{les paramÃ¨tres pour la copie ajustÃ©e ou l'impression}
 donnees:=ligneLimiteImage(fig);{dimensoins du double cadre}
 if donnees<>'' then begin aj(#13#10);aj(donnees);end;
 if copieImpressionMMdefaut>0 then begin {paragraphe non reconnu par GeoplanW}
@@ -520,7 +520,7 @@ if copieImpressionMMdefaut>0 then begin {paragraphe non reconnu par GeoplanW}
     else donnees:=phraseDeNumero(MotUniteUoxy);
   donnees:=donnees+';'+chaine(copieImpressionMMdefaut);
   aj(phraseRemplie(phrLargeurParDefaut,donnees,2));
-  {code pour limitation à un cadre défini par l'utilisateur}
+  {code pour limitation Ã  un cadre dÃ©fini par l'utilisateur}
   {if copieImpressionCadreDefaut<>0 then begin
    	donnees:=nomOC(copieImpressionCadreDefaut);
     aj(phraseRemplie(phrCadreParDefaut,donnees,2));end;}
@@ -531,16 +531,16 @@ if copieImpressionMMdefaut>0 then begin {paragraphe non reconnu par GeoplanW}
     end;
   aj(phraseRemplie(phrTypeDeCopieParDefaut,donnees,2));donnees:='';
   end;
-{repère par défaut}
+{repÃ¨re par dÃ©faut}
 if repereEnCours>NbOCpreDef then begin aj(#13#10);
 	donnees:=nomOC(repereEnCours);ajPhrRemplie(phrRepereParDefaut);end;
-{unité de longueur par défaut}
+{unitÃ© de longueur par dÃ©faut}
 if uniteDeLongueurEnCours>NbOCpreDef then begin aj(#13#10);
 	donnees:=nomOC(uniteDeLongueurEnCours);
 	ajPhrRemplie(phrUniteDeLongueurParDefaut);end;
-{unité d'angle par défaut}
+{unitÃ© d'angle par dÃ©faut}
 if degresEnCours then begin aj(#13#10);ajphrN(phrAnglesEnDegresParDefaut);end;
-{liste des objets protégés}
+{liste des objets protÃ©gÃ©s}
 if ilyaDesProteges(fig) then begin aj(#13#10);donnees:='';
 	if OC[4].protege then ajAdonnees(nomOCavecVecEtCrochets(4),sepMot+' ');
 	for i:=premOC to NbOC do with OC[i] do if protege and not protegeSaufRedefinition
@@ -549,14 +549,14 @@ if ilyaDesProteges(fig) then begin aj(#13#10);donnees:='';
 		if length(donnees)>60 then ajPhrRemplie(phrObjetsProteges);end;
 	if donnees<>'' then ajPhrRemplie(phrObjetsProteges);
 	end;
-{liste des objets à rappels limités}
+{liste des objets Ã  rappels limitÃ©s}
 if ilyaDesRappelsLimites(fig) then begin aj(#13#10);donnees:='';
 	for i:=premOC to NbOC do with OC[i] do if rappelLimite then begin
 		ajAdonnees(nomOCavecVecEtCrochets(i),sepMot+' ');
 		if length(donnees)>60 then ajPhrRemplie(phrObjetsArappelLimite);end;
 	if donnees<>'' then ajPhrRemplie(phrObjetsArappelLimite);
 	end;
-{liste des objets protégés sauf d'une redéfinition}
+{liste des objets protÃ©gÃ©s sauf d'une redÃ©finition}
 if ilyaDesSaufRedefinition(fig) then begin aj(#13#10);donnees:='';
 	for i:=premOC to NbOC do with OC[i] do if protegeSaufRedefinition then begin
 		ajAdonnees(nomOCavecVecEtCrochets(i),sepMot+' ');
@@ -564,7 +564,7 @@ if ilyaDesSaufRedefinition(fig) then begin aj(#13#10);donnees:='';
 	if donnees<>'' then ajPhrRemplie(phrProtegerSaufRedefinition);
 	end;
 
-{liste des objets d'accès interdit}
+{liste des objets d'accÃ¨s interdit}
 if ilyaDesAccesInterdit(fig) then begin aj(#13#10);donnees:='';
 	for i:=1 to NbOC do with OC[i] do if accesInterdit then begin
 		ajAdonnees(nomOCavecVecEtCrochets(i),sepMot+' ');
@@ -575,17 +575,17 @@ if ilyaDesAccesInterdit(fig) then begin aj(#13#10);donnees:='';
 if import then ajPhrN(phrImportationActive);
 {pas de noms de points}
 if not oklettres then ajphrN(phrNomDesPointsNonAffiches);
-{délai de mise à l'heure si non standard}
+{dÃ©lai de mise Ã  l'heure si non standard}
 if delaiTemps<>delaiTempsDefaut then begin aj(#13#10);
 	donnees:=chaine(delaiTemps);ajPhrRemplie(phrDelaiDeMiseAlheure);end;
-{phrases programmeur enregistrées dans le texte de la figure}
+{phrases programmeur enregistrÃ©es dans le texte de la figure}
 if not exportAutorise then ajPhrN(phrExportationInterdite);
 if creationObjetsHShorsCFG then if creerHS then ajPhrN(phrAutoriserCreationDesHS)
 	else ajPhrN(phrInterdireCreationDesHS);
 if changementDeCadrageInterdit then ajphrN(phrChangementDeCadrageInterdit);
 if chainecouleurFond<>'' then begin aj(#13#10);
 	donnees:=texteCouleurRVBL(couleurFondParTexte);ajPhrRemplie(phrCouleurDeFond);end;
-{objets aimantés}
+{objets aimantÃ©s}
 sautDeLigneFait:=false;
 for i:=premOC to NbOC do with OC[i] do if (code=cm_pointLibre)and(numeroAimant<>0) then begin
 	if not sautDeLigneFait then begin aj(#13#10);sautDeLigneFait:=true;end;
@@ -615,7 +615,7 @@ if paragrapheAexecutionDifferee<>nil then begin
   until ligneIsoleeDePAED='';
   {aj(#13#10);
 	strCat(TexteFigure,paragrapheAexecutionDifferee);}end;
-{fin du paragraphe à exécution différée}
+{fin du paragraphe Ã  exÃ©cution diffÃ©rÃ©e}
 aj(#13#10);
 ajPhrN(phrCommentaire);aj(#13#10);
 {commentaire}

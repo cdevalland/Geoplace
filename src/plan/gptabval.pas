@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 09-01-2002}
 unit GPtabVal;
@@ -59,7 +59,7 @@ type
   monNumero:integer;
   maFigure:PfigureGeoplan;
   numeroCommande:byte;
-  nombreDeLignes:integer;{sans compter la ligne de titre de numéro zéro}
+  nombreDeLignes:integer;{sans compter la ligne de titre de numÃ©ro zÃ©ro}
   valeurPiloteAvant,valeurInitiale,pas:real;
   HSpiloteAvant:boolean;
   numPilote,numOCmax:byte;
@@ -69,7 +69,7 @@ type
   NbOCAreconstruire:byte;
   numOCAreconstruire:array[1..250] of byte;
   largeurMinimaleDeLaFenetre,
-  NbCarAvant,NbCarMaxAvant,NbCarApres,NbCarMaxApres,{pour l'alignement des unités}
+  NbCarAvant,NbCarMaxAvant,NbCarApres,NbCarMaxApres,{pour l'alignement des unitÃ©s}
   largeurCaractere,NbCarMax,largeurTableau,largeurClient:integer;
   ensDes,ensAsc,ensAnte:byteSet;
   nombreDeDecimales:array[0..6] of byte;
@@ -81,7 +81,7 @@ type
   procedure prepareFenetre;
 
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   end;
 
 procedure fermeFenetreTableauDeValeurs;
@@ -116,11 +116,11 @@ for numLig:=1 to NombreDeLignes do begin
   for i:=0 to NoAN-1 do if OC[AN[nuAN+i]].HS then cells[i,numLig]:='*'
   else  cells[i,numLig]:=chaineArrondieS(CR[numCRAafficher[i]],nombreDeDecimales[i]);
 	end;
-{remise en état de la figure}
+{remise en Ã©tat de la figure}
 CR[numCRpilote]:=valeurPiloteAvant;
 OC[numPilote].HS:=HSpiloteAvant;
 for i:=1 to NbOCAreconstruire do construitObjet(maFigure,numOCaReconstruire[i]);
-{alignement des unités et calculs des largeurs de colonnes}
+{alignement des unitÃ©s et calculs des largeurs de colonnes}
 for numCol:=0 to colCount-1 do begin NbCarMaxAvant:=1;NbCarMaxApres:=0;
   for numLig:=1 to rowCount-1 do begin bout:=cells[numCol,numLig];
   if bout[1]<>'-' then bout:=' '+bout;
@@ -171,7 +171,7 @@ valeurPiloteAvant:=CR[numCRpilote];
 HSpiloteAvant:=OC[numPilote].HS;
 OC[numPilote].HS:=false;
 for i:=1 to noAN do nombreDeDecimales[i-1]:=round(CR[nuCR+i+2]);
-{recherche des objets à reconstruire sur la base du pilote}
+{recherche des objets Ã  reconstruire sur la base du pilote}
 NbOCAreconstruire:=0;ensDes:=[numPilote];
 ensAsc:=[];
 for i:=2 to noAN do include(ensAsc,AN[nuAN+i-1]);
@@ -184,7 +184,7 @@ for i:=numPilote+1 to numOCmax do begin ensembleAntecedents(maFigure,i,ensAnte);
 ensAsc:=ensAsc*ensDes;
 for i:=numPilote+1 to numOCmax do if i in ensAsc then begin inc(NbOCaReconstruire);
 	numOCaReconstruire[NbOCaReconstruire]:=i;end;
-  {préparatifs sur le tableau}
+  {prÃ©paratifs sur le tableau}
 with tableauDeValeurs do begin colCount:=noAN;rowCount:=nombreDeLignes+1;
 Options:=[goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, {goRangeSelect,}goThumbTracking
 	,goRowSelect];
@@ -257,7 +257,7 @@ begin if FenetreDuTableauDeValeurs<>NIL then fermeFenetreAnnexe;end;
 {-----------------------------------------------------------------}
 procedure TFenetreDuTableauDeValeurs.TableauDeValeursKeyDown(
   Sender: TObject; var Key: Word; Shift: TShiftState);
-begin with tableauDeValeurs do begin{exécuté avant l'action sur la touche}
+begin with tableauDeValeurs do begin{exÃ©cutÃ© avant l'action sur la touche}
 case key of
 	vk_down:if row=rowCount-1 then begin inc(decalage);recalculeTableau;end;
   vk_up:if row=1 then begin dec(decalage);recalculeTableau;end;

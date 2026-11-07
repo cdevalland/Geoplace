@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 18-10-2002}
 unit GPfenMer;
@@ -52,9 +52,9 @@ type
     procedure WMTimer(var Message: TMessage); message WM_TIMER;
     {procedure FormPaint(Sender: TObject);}
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   timerEnCours:array[1..NbTimerMax] of longint;
   compteur:array[1..NumeroFigMax] of integer;
   procedure demarreTimer(numero,delaiTemps:longint);
@@ -73,9 +73,9 @@ procedure termineGPFenMer;export;
 implementation
 {$R *.DFM}
 {les messages de type wm_user+wm_fenetreDLL doivent contenir
- dans lParamHi le numéro de la figure concernée et dans LparamLo
-un code permettant de connaître l'action à exécuter en retour
-Les codes seront implantés dans GincH}
+ dans lParamHi le numÃ©ro de la figure concernÃ©e et dans LparamLo
+un code permettant de connaÃ®tre l'action Ã  exÃ©cuter en retour
+Les codes seront implantÃ©s dans GincH}
 uses GPfenfig;
 
 procedure TFenetreMereDLL.DemarreTimer(numero,delaiTemps:longint);
@@ -179,7 +179,7 @@ begin with message do begin numFig:=WparamHi;codeAppel:=WparamLo;end;
   	with tableDesFigures[numFig]^ do begin if compteur[numFig]>0 then
     if not figureDeGeoplace and(fenetre=fenetreControle)
     	and not fenetreControlePasseeParPaint and(compteur[numFig]=1)
-      then compteur[numFig]:=2;{on retarde l'exécution}
+      then compteur[numFig]:=2;{on retarde l'exÃ©cution}
     dec(compteur[numFig]);
     if compteur[numFig]=0 then executeParagrapheAexecutionDifferee(numFig);
     if compteur[numFig]<1 then arreteTimer(message.wParam);
@@ -212,7 +212,7 @@ while pos(';',reponse)>0 do begin
   end;
 la:=round(textWidth(reponse)/7.5);if la>laMax then laMax:=la;
 if round(textwidth('bonjour madame')/7.5)<15 then
-	laMax:=round(1.08*laMax);{canvas pas en êtat ?}
+	laMax:=round(1.08*laMax);{canvas pas en Ãªtat ?}
 result:=laMax+1;
 end;end;
 {-----------------------------------------------------------------}

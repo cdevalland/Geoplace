@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 13-06-2002}
 unit GEatome;
@@ -48,7 +48,7 @@ type
 		NbPartiesFixes=1
 		textePartieFixe='\ milieu de \'
 		numPartieVariable[1]:=2
-		(la 1° partie variable sera la 2° donnée à cause du #2)
+		(la 1Â° partie variable sera la 2Â° donnÃ©e Ã  cause du #2)
 		numPartieVariable[2]:=1
 		debutPartieFixe[1]:=2
 		taillePartieFixe[1]:=11
@@ -70,28 +70,28 @@ type
     parenthesageAcontroler:boolean;
 		function phraseEclateePossible(phraseEclatee:PphraseEclatee):boolean;
 		function phrasePossible(numPhrase:word):boolean;
-		 {cherche si la phrase de la table de chaine dont le numéro est proposé
-		 peut correspondre à la phrase étudiée.
-		 Simultanément, on extrait les parties variables et on les distribue dans
+		 {cherche si la phrase de la table de chaine dont le numÃ©ro est proposÃ©
+		 peut correspondre Ã  la phrase Ã©tudiÃ©e.
+		 SimultanÃ©ment, on extrait les parties variables et on les distribue dans
 		 donneesEnOrdre.
-		 cette méthode affecte codeLigneErreur}
+		 cette mÃ©thode affecte codeLigneErreur}
 		procedure prepareEplucheLigne;
-		procedure eplucheLigne;{execute phrasePossible pour la gamme des numéros de
-		phrase pouvant être analysées.cette méthode affecte codeLigneErreur}
+		procedure eplucheLigne;{execute phrasePossible pour la gamme des numÃ©ros de
+		phrase pouvant Ãªtre analysÃ©es.cette mÃ©thode affecte codeLigneErreur}
 		procedure regroupeDonnees;{avec ';' dans donneesRegroupees}
     function phraseCompactee:string;{voir ci-dessous}
 		end;
 
-const sepMot=',';{pour séparer des mots ou des groupes de mots}
-      sepCompact=';\;';{pour séparer les données dans les phrases compactées
-      une phrase compactée commence par ce séparateur,
-      puis contient son numéro sous forme de chaine,
-      puis les données éventuelles séparées par ce séparateur.}
+const sepMot=',';{pour sÃ©parer des mots ou des groupes de mots}
+      sepCompact=';\;';{pour sÃ©parer les donnÃ©es dans les phrases compactÃ©es
+      une phrase compactÃ©e commence par ce sÃ©parateur,
+      puis contient son numÃ©ro sous forme de chaine,
+      puis les donnÃ©es Ã©ventuelles sÃ©parÃ©es par ce sÃ©parateur.}
 
 procedure isoleMot(var listeMots:shortString;var motLu:mot;var numero:word);
 procedure controleOrdreDesPhrases;
 procedure eclatePhrase(phraseEclatee:PphraseEclatee);
-{au départ, la phrase est rangée dans textePartieFixe}
+{au dÃ©part, la phrase est rangÃ©e dans textePartieFixe}
 procedure desespacise(var ligne:shortString);
 procedure GEappliqueLangue(Langue:word);export; {Pour la langue}
 procedure installeLangueProvisoire(langue:word);
@@ -118,7 +118,7 @@ procedure NettoieMenu(var h:hMenu);
 Procedure AppelAideGE32(h:THandle;Commande,NumeroItem:word);export;
 function GElangueTexteFigure(texteFigure:Pchar):integer;
 function texteCouleurRVBL(couleur:integer):mot;
-{exemple en français: couleur RVB(255,0,0)}
+{exemple en franÃ§ais: couleur RVB(255,0,0)}
 
 implementation
 uses GEmenu,GEfenMer;
@@ -227,7 +227,7 @@ procedure AjouteFrere(var h:hMenu;Cm,CmNouveau,Flag:Word);
  end;
 {-----------------------------------------------------------------}
 Procedure InsereEn(hReceveur,hAInserer:hmenu;pos:byte);
-{pour insérer par exemple le TopMenu de la fenetre Geoplan dans celui de Geoplan}
+{pour insÃ©rer par exemple le TopMenu de la fenetre Geoplan dans celui de Geoplan}
 var i:byte;P:array[0..45] of char;h:hMenu;
 begin
  for i:=0 to GetMenuItemCount(hAInserer)-1 do
@@ -247,13 +247,13 @@ var P:array[0..256] of char;
  end;
 {-----------------------------------------------------------------}
 procedure NettoieMenu(var h:hMenu);
-{vérifier ce qui se passe dans topmenu quand on a tout retiré:geoplan se plante}
+{vÃ©rifier ce qui se passe dans topmenu quand on a tout retirÃ©:geoplan se plante}
  var k:hMenu; {P:array[0..60]of char;}
  begin
   if not IsMenu(h)then EXIT;
   if(GetMenuItemCount(h)=0) then begin DestroyMenu(h);EXIT;end;
 	 if GetMenuItemID(h,0)=$FFFFFFFF {popup en position 0}     {D2}
-    then begin k:=GetSubMenu(h,0);NettoieMenu(k); {récursion}end;
+    then begin k:=GetSubMenu(h,0);NettoieMenu(k); {rÃ©cursion}end;
   DeleteMenu(h,0,MF_BYPOSITION);
   NettoieMenu(h);
  end;
@@ -283,17 +283,17 @@ while donnees<>'' do begin inc(nuBout);
 		donnee:=donnees;donnees:='';
   end else donnee:=isoleDonnee(donnees);
   metPointVirgulePourDieze255(donnee);
-  remplace(donnee,'#',#255#255);{pour ne pas être géné par des #}
+  remplace(donnee,'#',#255#255);{pour ne pas Ãªtre gÃ©nÃ© par des #}
 	poBout:=pos(diezeBout,phrase);
 	while poBout>0 do begin delete(phrase,poBout,length(diezeBout));
 		insert(donnee,phrase,poBout);poBout:=pos(diezeBout,phrase);end;
 	end;
 remplaceANSI(phrase,#255#255,'#');
-{Serge, tu es prié de ne pas mettre des doubles #255 dans les "A la place de"}
+{Serge, tu es priÃ© de ne pas mettre des doubles #255 dans les "A la place de"}
 phraseRemplieSimple:=phrase;end;
 {-----------------------------------------------------------------}
 function phraseRemplie(numPhrase:word;donnees:string;tab:byte):string;
-{tab indique le nombre d'espaces à insérer éventuellement en début de ligne}
+{tab indique le nombre d'espaces Ã  insÃ©rer Ã©ventuellement en dÃ©but de ligne}
 var i:byte;
 begin donnees:=phraseRemplieSimple(numPhrase,donnees);
 for i:=1 to tab do insert(' ',donnees,1);phraseRemplie:=#13#10+donnees;end;
@@ -306,26 +306,26 @@ begin
  Suffixe:=StrPas(Extension);
  SaveDialog.Filter := PhraseDeNumero(PhrSuppFichiers)+Suffixe +' (*.'+Suffixe+')|*.'+Suffixe;
  SaveDialog.DefaultExt:=Suffixe;
- DebutDuTexte:=StrPos(texte,'<HTML>');{Page HTML à enregistrer? NIL sinon}
- if (DebutDuTexte<>texte)and(DebutDuTexte<>NIL) then {le début peut contenir le nom du fichier}
+ DebutDuTexte:=StrPos(texte,'<HTML>');{Page HTML Ã  enregistrer? NIL sinon}
+ if (DebutDuTexte<>texte)and(DebutDuTexte<>NIL) then {le dÃ©but peut contenir le nom du fichier}
   begin
    StrLCopy(PFileName,texte,DebutDuTexte-texte);
-   SaveDialog.FileName:=StrPas(PFileName);{valeur par défaut proposée}
+   SaveDialog.FileName:=StrPas(PFileName);{valeur par dÃ©faut proposÃ©e}
    texte:=DebutDuTexte;{ne sauver alors que le texte HTML}
   end;
  htxt:=0;
  if SaveDialog.Execute then
   begin
   if FileExists(SaveDialog.FileName) then
-	 if MessageDlg('Ce fichier existe déjà; Confirmez vous?',
+	 if MessageDlg('Ce fichier existe dÃ©jÃ ; Confirmez vous?',
 			mtConfirmation, mbYesNoCancel, 0) <> idYes then begin SaveDialog.Free;result:=0;Exit;end;
    try
-   AssignFile(F, SaveDialog.FileName);{ Fichier sélectionné dans la boîte de dialogue }
-   Rewrite(F);{crée le fichier}
+   AssignFile(F, SaveDialog.FileName);{ Fichier sÃ©lectionnÃ© dans la boÃ®te de dialogue }
+   Rewrite(F);{crÃ©e le fichier}
    Write(F,texte);
    CloseFile(F);
    StrPCopy(PFileName,SaveDialog.FileName);{la suite pour renvoyer un handle}
-   htxt:=GlobalAlloc(GMEM_FIXED,256);{ce handle permet à l'appelant de connaître FileName}
+   htxt:=GlobalAlloc(GMEM_FIXED,256);{ce handle permet Ã  l'appelant de connaÃ®tre FileName}
    StrPCopy(GlobalLock(htxt),PFileName);GlobalUnLock(htxt)
    except
     StrPCopy(PFileName,SaveDialog.FileName);
@@ -334,7 +334,7 @@ begin
    end;
    SaveDialog.Free;
  end;
- result:=htxt;{l'utilisateur doit libérer par un globalfree}
+ result:=htxt;{l'utilisateur doit libÃ©rer par un globalfree}
 end;
 {-----------------------------------------------------------------}
 function posApartirDe(po:byte;const bout,chaine:string):byte;
@@ -377,7 +377,7 @@ for i:=2 to NbDonnees do if donneesEnOrdre[i]<>'' then
 end;end;
 {-----------------------------------------------------------------}
 procedure NormalisePhrase(var phrase:string);
-{cette procedure retire les voyelles et les caractères de code supérieur à 127
+{cette procedure retire les voyelles et les caractÃ¨res de code supÃ©rieur Ã  127
  et les espaces et met les consonnes en majuscule}
 var i:byte;
 begin for i:=length(phrase) downto 1 do case phrase[i] of
@@ -386,7 +386,7 @@ begin for i:=length(phrase) downto 1 do case phrase[i] of
 end;end;
 {-----------------------------------------------------------------}
 procedure NormaliseMot(var phrase:mot);
-{cette procedure retire les voyelles et les caractères de code supérieur à 127
+{cette procedure retire les voyelles et les caractÃ¨res de code supÃ©rieur Ã  127
  et les espaces et met les consonnes en majuscule}
 var i:byte;
 begin for i:=length(phrase) downto 1 do case phrase[i] of
@@ -414,8 +414,8 @@ retireBlancsEnBouts(premierMot);motLu:=premierMot;{pour message d'erreur}   {D2}
 normaliseMot(premierMot);numero:=blocDesMots^.numeroMotNormalise(premierMot);end;
 {-----------------------------------------------------------------}
 procedure desespacise(var ligne:shortString);
-{enlève les doubles espaces, les espaces en bout, et les espaces entourant les
- caractères	deux points, parenthèses, virgule}
+{enlÃ¨ve les doubles espaces, les espaces en bout, et les espaces entourant les
+ caractÃ¨res	deux points, parenthÃ¨ses, virgule}
 	procedure deborde(c:char);
 	var po:byte;
 	begin while pos(c+' ',ligne)>0 do delete(ligne,pos(c+' ',ligne)+1,1);
@@ -424,20 +424,20 @@ begin retireBlancsEnbouts(ligne);deborde(' ');deborde(':');
 deborde(',');deborde('#');deborde('=');end;
 {-----------------------------------------------------------------}
 procedure eclatePhrase(phraseEclatee:PphraseEclatee);
-{au départ, la phrase est rangée dans textePartieFixe}
+{au dÃ©part, la phrase est rangÃ©e dans textePartieFixe}
 var i,po,po2:byte;
 begin with phraseEclatee^ do begin
 	NbPartiesVariables:=0;NbPartiesFixes:=0;numeroBlocPrincipal:=1;
 	desespacise(textePartieFixe);
 	textePartieFixe:=majuscule(textePartieFixe);
 	{remplacement des #1, #2, etc.. par des '\'
-	relevé des débuts et tailles des parties fixes
-	relevé de l'ordre des données}
+	relevÃ© des dÃ©buts et tailles des parties fixes
+	relevÃ© de l'ordre des donnÃ©es}
 	po:=pos('#',textePartieFixe);
 	if po=0 {phrase sans partie variable} then begin NbPartiesFixes:=1;
 		debutPartieFixe[1]:=1;taillePartieFixe[1]:=length(textePartiefixe);
 		exit;end;
-	if po>1 {i y a une partie fixe en début de phrase} then begin
+	if po>1 {i y a une partie fixe en dÃ©but de phrase} then begin
 		NbPartiesFixes:=1;debutPartieFixe[1]:=1;
 		if textePartieFixe[po-1]=' ' then begin dec(po);
 			delete(textePartieFixe,po,1);end;
@@ -447,11 +447,11 @@ begin with phraseEclatee^ do begin
 		numPartieVariable[NbPartiesVariables]:=byte(textePartieFixe[po+1])-48;
 {		if (po<length(textePartieFixe)-1)and(textePartieFixe[po+2] in ['0'..'9'])
 			then begin
-		 {c'est #10 qui nous embète}
+		 {c'est #10 qui nous embÃ¨te}
  {			numPartieVariable[NbPartiesVariables]:=
 				10*numPartieVariable[NbPartiesVariables]+byte(textePartieFixe[po+2])-48;
 			delete(textePartieFixe,po+2,1);end;}
-		delete(textePartieFixe,po+1,1);{retire le chiffre derrière le #}
+		delete(textePartieFixe,po+1,1);{retire le chiffre derriÃ¨re le #}
 		if (po>1)and(textePartieFixe[po-1]=' ') then begin dec(po);
 			delete(textePartieFixe,po,1);end;
 			{on retire l'espace en fin de partie fixe}
@@ -459,7 +459,7 @@ begin with phraseEclatee^ do begin
 		if po=length(textePartieFixe) then break;{la phrase est finie}
 		inc(NbPartiesFixes);
 		if textePartieFixe[po+1]=' ' then delete(textePartieFixe,po+1,1);
-			{on retire l'espace en début de partie fixe}
+			{on retire l'espace en dÃ©but de partie fixe}
 		debutPartieFixe[NbPartiesFixes]:=po+1;
 		po2:=pos('#',textePartieFixe);{pointe sur une nouvelle partie variable}
 		if po2=0 then begin {il n'y a plus qu'une partie fixe}
@@ -486,7 +486,7 @@ parenthesageCorrect:=prof=0;
 end;
 {-----------------------------------------------------------------}
 function TligneEpluchee.phraseEclateePossible(phraseEclatee:PphraseEclatee):boolean;
-var debfix{pointeurs sur la phrase étudiée}:byte;
+var debfix{pointeurs sur la phrase Ã©tudiÃ©e}:byte;
 	i,npf:byte;{numero de la partie fixe en cours de recherche}
 	blocCherche,partieVariable:string;
 	possible,partieVariableAvant,partieVariableApres:boolean;
@@ -495,16 +495,16 @@ var debfix{pointeurs sur la phrase étudiée}:byte;
 		var trouvee:boolean);
 	var debut,debVarSuivant,numVar:byte;Partievar:shortString;
 	begin with phraseEclatee^ do begin
-	repeat {on cherche la partie fixe à partir de ApartirDe}
+	repeat {on cherche la partie fixe Ã  partir de ApartirDe}
 		if aPartirDe>length(lignePreparee) then begin trouvee:=false;exit;end;
 		debut:=posApartirDe(aPartirDe,partieFixe[numero],ligneMajusculisee);
 		if debut=0 then begin trouvee:=false;exit;end;
 		if (numero=1)and not partieVariableAvant and(debut>1) then
 			begin trouvee:=false;exit;end;
     if (numero=1)and partieVariableAvant and(debut>11) then
-      {Une partie variable en tête ne doit pas dépasser 10 caractères avec l'espace}
+      {Une partie variable en tÃªte ne doit pas dÃ©passer 10 caractÃ¨res avec l'espace}
 			begin trouvee:=false;exit;end;  
-		{on contrôle et enregistre la partie variable précédente si nécessaire}
+		{on contrÃ´le et enregistre la partie variable prÃ©cÃ©dente si nÃ©cessaire}
 		if partieVariableAvant or(numero>1) then begin
 			if partieVariableAvant then numVar:=numero else numVar:=numero-1;
 			partieVar:=copy(lignePreparee,debVar,debut-debVar);
@@ -516,15 +516,15 @@ var debfix{pointeurs sur la phrase étudiée}:byte;
       	trouvee:=false;exit;end;
 			donneesEnOrdre[numPartieVariable[numVar]]:=partieVar;
 		end else trouvee:=true;
-		{on commence à s'intéresser à la suite}
+		{on commence Ã  s'intÃ©resser Ã  la suite}
 		debVarSuivant:=debut+length(partieFixe[numero]);
 		if debVarSuivant>length(lignePreparee) then begin
-			{la phrase étudiée se termine sur cette partie fixe}
+			{la phrase Ã©tudiÃ©e se termine sur cette partie fixe}
 			if (numero<NbPartiesFixes)or partieVariableApres then trouvee:=false;
-			{la phrase est incomplète}exit;end;
+			{la phrase est incomplÃ¨te}exit;end;
 		if trouvee and(numero=NbPartiesFixes)and partieVariableApres then begin
-		{on contrôle, enregistre la partie variable finale
-				et on quitte si ça va}
+		{on contrÃ´le, enregistre la partie variable finale
+				et on quitte si Ã§a va}
 			partieVar:=copy(lignePreparee,
 				debVarSuivant,length(lignePreparee)-debVarSuivant+1);
 			trouvee:=not parenthesageAcontroler or parenthesageCorrect(partieVar);
@@ -535,7 +535,7 @@ var debfix{pointeurs sur la phrase étudiée}:byte;
 				exit;end;
 			end;
 		if trouvee and (numero=NbPartiesFixes)and not partieVariableApres then
-			begin {il reste un bout de phrase inutilisé}trouvee:=false;
+			begin {il reste un bout de phrase inutilisÃ©}trouvee:=false;
 			aPartirDe:=debut+1;continue;end;{on cherche plus loin}
 		if trouvee then begin {on recherche la partie fixe suivante}
 			recherchePartieFixe(numero+1,debVarSuivant,debVarSuivant+1,trouvee);
@@ -556,12 +556,12 @@ if NbPartiesVariables=0 then begin NbDonnees:=0;
 {on note les parties fixes}
 for i:=1 to NbPartiesFixes do partieFixe[i]:=copy
 	(textePartiefixe,debutPartieFixe[i],taillePartiefixe[i]);
-{on cherche toutes les parties fixes par récurrence, en contrôlant l'existence, le contenu et le
-parenthésage des parties variables, et en dispatchant les parties variables}
+{on cherche toutes les parties fixes par rÃ©currence, en contrÃ´lant l'existence, le contenu et le
+parenthÃ©sage des parties variables, et en dispatchant les parties variables}
 partieVariableAvant:=textePartieFixe[1]='\';
 partieVariableApres:=textePartieFixe[length(textePartieFixe)]='\';
 if partieVariableAvant then debFix:=2 else debFix:=1;
-	{elle doit faire au moins 1 caractère}
+	{elle doit faire au moins 1 caractÃ¨re}
 recherchePartieFixe(1,1,debFix,possible);
 phraseEclateePossible:=possible;
 NbDonnees:=NbPartiesVariables;end;end;
@@ -579,14 +579,14 @@ result:=phraseEclateePossible(@tablePhrasesEclatees^.phraseEclatee[numPhrase]);e
 procedure TligneEpluchee.prepareEplucheLigne;
 var i,po1,po2:byte;c:char;numPhr:word;trouve:boolean;
 begin codeErreurLigne:=0;
-{séparation des parties variables et fixes de la phrase}
+{sÃ©paration des parties variables et fixes de la phrase}
 NbDonnees:=0;lignePreparee:=ligneComplete;
 desespacise(lignePreparee);
 ligneMajusculisee:=majuscule(lignePreparee);
 for i:=1 to 12 do donneesEnOrdre[i]:='';
 end;
 {-----------------------------------------------------------------}
-function TligneEpluchee.phraseCompactee:string;{indépendante de la langue}
+function TligneEpluchee.phraseCompactee:string;{indÃ©pendante de la langue}
 var i:byte;bout:string;
 begin ligneMajusculisee:=sepCompact+chaine(numeroPhrase);
 for i:=1 to NbDonnees do
@@ -597,15 +597,15 @@ end;
 procedure TligneEpluchee.eplucheLigne;
 var i,po1,po2:byte;c:char;numPhr:word;trouve:boolean;
 begin
-if pos(sepCompact,ligneComplete)=1 then begin {phrase compactée}
+if pos(sepCompact,ligneComplete)=1 then begin {phrase compactÃ©e}
   lignePreparee:=ligneComplete;
   delete(lignePreparee,1,length(sepCompact));
   po1:=pos(sepCompact,lignePreparee);
   if po1=0 then ligneMajusculisee:=lignePreparee else
     ligneMajusculisee:=copy(lignePreparee,1,po1-1);
-  numeroPhrase:=round(valeur(ligneMajusculisee));{on récupère le numéro de la phrase}
+  numeroPhrase:=round(valeur(ligneMajusculisee));{on rÃ©cupÃ¨re le numÃ©ro de la phrase}
   delete(lignePreparee,1,length(ligneMajusculisee));
-  {on récupère les données} i:=1;
+  {on rÃ©cupÃ¨re les donnÃ©es} i:=1;
   while(lignePreparee<>'') do begin delete(lignePreparee,1,length(sepCompact));
     po1:=pos(sepCompact,lignePreparee);
     if po1=0 then ligneMajusculisee:=lignePreparee else

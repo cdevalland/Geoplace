@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 16-11-2002 MLH}
 Unit GEchainesFrancais;
@@ -42,7 +42,7 @@ var P:string;
 BEGIN
 Case NumeroPhrase of
 	{Une phrase par langue pour Figure Geospace}
-	phrFigureGeospaceFrancais:P:='Figure Géospace';
+	phrFigureGeospaceFrancais:P:='Figure GÃ©ospace';
   phrFigureGeospaceAnglais:P:='Geospace figure (English)';
   phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
   phrFigureGeospaceItalien:P:='Geospace Figura (Italiano)';
@@ -55,20 +55,20 @@ Case NumeroPhrase of
 	phrRapPointMobileSurSegment:P:='#2 point libre sur le segment #1';
 	phrRapPointMobileSurDroite:P:='#2 point libre sur la droite #1';
 	phrRapPointMobileSurCercle:P:='#2 point libre sur le cercle #1';
-	phrRapPointACoordEntieres:P:='#2 point libre à coordonnées entières (repère #1)';
+	phrRapPointACoordEntieres:P:='#2 point libre Ã  coordonnÃ©es entiÃ¨res (repÃ¨re #1)';
 	phrRapPointMobileSurDemiDroite:P:='#2 point libre sur la demi-droite #1';
 	phrRapPointMobileSurArc:P:='#2 point libre sur l''arc #1';
-	phrRapPointaAbscisseEntiere:P:='#2 point libre d''abscisse entière dans le repère de la droite #1';
+	phrRapPointaAbscisseEntiere:P:='#2 point libre d''abscisse entiÃ¨re dans le repÃ¨re de la droite #1';
 	phrRapPointLibreDansPolygone:P:='#2 point libre dans le polygone #1';
-	phrRapPointLibreSurSphere:P:='#2 point libre sur la sphère #1';
+	phrRapPointLibreSurSphere:P:='#2 point libre sur la sphÃ¨re #1';
 
-	phrRapPointRepereDroiteUL:P:='#3 point d''abscisse #2 dans le repère #1 (unité de longueur #4)';
-	phrRapPointRepereDroite:P:='#3 point d''abscisse #2 dans le repère #1';
-	phrRapPointReperePlanUL:P:='#4 point de coordonnées (#2,#3) dans le repère #1 (unité de longueur #5)';
-	phrRapPointReperePlan:P:='#4 point de coordonnées (#2,#3) dans le repère #1';
-	phrRapPointRepereEspaceUL:P:='#5 point de coordonnées (#2,#3,#4) dans le repère #1 (unité de longueur #6)';
-	phrRapPointRepereEspace:P:='#5 point de coordonnées (#2,#3,#4) dans le repère #1';
-	phrRapPointSurDemiDroite:P:='#4 point sur demi-droite #2, distance à l''origine #3 (unité de longueur #1)';
+	phrRapPointRepereDroiteUL:P:='#3 point d''abscisse #2 dans le repÃ¨re #1 (unitÃ© de longueur #4)';
+	phrRapPointRepereDroite:P:='#3 point d''abscisse #2 dans le repÃ¨re #1';
+	phrRapPointReperePlanUL:P:='#4 point de coordonnÃ©es (#2,#3) dans le repÃ¨re #1 (unitÃ© de longueur #5)';
+	phrRapPointReperePlan:P:='#4 point de coordonnÃ©es (#2,#3) dans le repÃ¨re #1';
+	phrRapPointRepereEspaceUL:P:='#5 point de coordonnÃ©es (#2,#3,#4) dans le repÃ¨re #1 (unitÃ© de longueur #6)';
+	phrRapPointRepereEspace:P:='#5 point de coordonnÃ©es (#2,#3,#4) dans le repÃ¨re #1';
+	phrRapPointSurDemiDroite:P:='#4 point sur demi-droite #2, distance Ã  l''origine #3 (unitÃ© de longueur #1)';
 	phrRapMilieu:P:='#2 milieu du segment #1';
 
 	phrRapInterDroitePlan:P:='#3 point d''intersection de la droite #1 et du plan #2';
@@ -77,46 +77,46 @@ Case NumeroPhrase of
 	phrRapUnPointInterDeuxCercles:P:='#4 point d''intersection #1 des cercles #2 et #3';
 	phrRapPointInterDroiteCercleAutre:P:='#4 point d''intersection de la droite #1 et du cercle #2 autre que #3';
 	phrRapPointInterDeuxCerclesAutre:P:='#4 point d''intersection des cercles #1 et #2 autre que #3';
-	phrRapInterDroiteSphere2pts:P:='#4 point d''intersection #1 de la droite #2 et de la sphère #3';
-	phrRapInterDroiteSphere1pt:P:='#4 point d''intersection de la droite #1 et de la sphère #2 autre que #3';
+	phrRapInterDroiteSphere2pts:P:='#4 point d''intersection #1 de la droite #2 et de la sphÃ¨re #3';
+	phrRapInterDroiteSphere1pt:P:='#4 point d''intersection de la droite #1 et de la sphÃ¨re #2 autre que #3';
 
-	phrRapCentreDeGravite:P:='#2 centre de gravité du triangle #1';
+	phrRapCentreDeGravite:P:='#2 centre de gravitÃ© du triangle #1';
 	phrRapCentreDuCercleCirconscrit:P:='#2 centre du cercle circonscrit au triangle #1';
 	phrRapCentreDuCercleInscrit:P:='#2 centre du cercle inscrit dans le triangle #1';
 	phrRapOrthocentre:P:='#2 orthocentre du triangle #1';
 	phrRapCentreCercle:P:='#2 centre du cercle #1';
-	phrRapBarycentreUL:P:='#2 barycentre de #1 (unité de longueur #3)';
+	phrRapBarycentreUL:P:='#2 barycentre de #1 (unitÃ© de longueur #3)';
 	phrRapBarycentre:P:='#2 barycentre de #1';
 
 	phrRapPointImageParTransformationPredefinie:P:='#3 image du point #2 par la transformation #1';
-	phrRapPointImageParTranslationUL:P:='#3 image de #2 par la translation de vecteur #1 (unité de longueur #4)';
+	phrRapPointImageParTranslationUL:P:='#3 image de #2 par la translation de vecteur #1 (unitÃ© de longueur #4)';
 	phrRapPointImageParTranslation:P:='#3 image de #2 par la translation de vecteur #1';
-	phrRapPointImageParSymetrieCentrale:P:='#3 image de #2 par la symétrie de centre #1';
-	phrRapPointImageParSymetrieAxiale:P:='#3 image de #2 par la symétrie d''axe #1';
-	phrRapPointImageParProjectionOrthogonaleSurDroite:P:='#3 projeté orthogonal de #2 sur la droite #1';
-	phrRapPointImageParHomothetieDeRapportDonneUL:P:='#4 image de #3 par l''homothétie de centre #1 et de rapport #2 (unité de longueur #5)';
-	phrRapPointImageParHomothetieDeRapportDonne:P:='#4 image de #3 par l''homothétie de centre #1 et de rapport #2';
-	phrRapPointImageParHomothetieDonneePar2Points:P:='#5 image de #4 par l''homothétie de centre #1 transformant #2 en #3';
-	phrRapPointImageParRotationAxeAngleUL:P:='#5 image de #4 par la rotation d''axe #2 et d''angle #3 (#1) (unité de longueur #6)';
+	phrRapPointImageParSymetrieCentrale:P:='#3 image de #2 par la symÃ©trie de centre #1';
+	phrRapPointImageParSymetrieAxiale:P:='#3 image de #2 par la symÃ©trie d''axe #1';
+	phrRapPointImageParProjectionOrthogonaleSurDroite:P:='#3 projetÃ© orthogonal de #2 sur la droite #1';
+	phrRapPointImageParHomothetieDeRapportDonneUL:P:='#4 image de #3 par l''homothÃ©tie de centre #1 et de rapport #2 (unitÃ© de longueur #5)';
+	phrRapPointImageParHomothetieDeRapportDonne:P:='#4 image de #3 par l''homothÃ©tie de centre #1 et de rapport #2';
+	phrRapPointImageParHomothetieDonneePar2Points:P:='#5 image de #4 par l''homothÃ©tie de centre #1 transformant #2 en #3';
+	phrRapPointImageParRotationAxeAngleUL:P:='#5 image de #4 par la rotation d''axe #2 et d''angle #3 (#1) (unitÃ© de longueur #6)';
 	phrRapPointImageParRotationAxeAngle:P:='#5 image de #4 par la rotation d''axe #2 et d''angle #3 (#1)';
-	phrRapPointImageParSymetriePlane:P:='#3 image de #2 dans la symétrie par rapport au plan #1';
-	phrRapPointImageParProjectionOrthogonaleSurPlan:P:='#3 projeté orthogonal de #2 sur le plan #1';
+	phrRapPointImageParSymetriePlane:P:='#3 image de #2 dans la symÃ©trie par rapport au plan #1';
+	phrRapPointImageParProjectionOrthogonaleSurPlan:P:='#3 projetÃ© orthogonal de #2 sur le plan #1';
 	phrRapParTranslationPointImage:P:='#4 image de #3 par la translation transformant #1 en #2';
-	phrRapPointImageParProjectionSurPlanParallelementADroite:P:='#4 projeté de #3 sur le plan #1 parallèlement à la droite #2';
+	phrRapPointImageParProjectionSurPlanParallelementADroite:P:='#4 projetÃ© de #3 sur le plan #1 parallÃ¨lement Ã  la droite #2';
 
 	phrRapSegment:P:='Segment #1';
 	phrRapDemiDroite:P:='Demi-droite #1';
 	phrRapDroite:P:='Droite #1';
-	phrRapDroiteParallele:P:='#3 droite parallèle à #2 passant par #1';
+	phrRapDroiteParallele:P:='#3 droite parallÃ¨le Ã  #2 passant par #1';
 	phrRapDroitePerpendiculaireAplan:P:='#3 droite perpendiculaire au plan #2 passant par #1';
-	phrRapDroitePerpendiculaire:P:='#3 droite perpendiculaire à la droite #2 passant par #1';
+	phrRapDroitePerpendiculaire:P:='#3 droite perpendiculaire Ã  la droite #2 passant par #1';
 	phrRapDroiteInterPlans:P:='#3 droite d''intersection des plans #1 et #2';
-	phrRapDroitevecteurDirecteurUL:P:='#3 droite passant par #1 et de vecteur directeur #2 (unité de longueur #4)';
+	phrRapDroitevecteurDirecteurUL:P:='#3 droite passant par #1 et de vecteur directeur #2 (unitÃ© de longueur #4)';
 	phrRapDroiteVecteurDirecteur:P:='#3 droite passant par #1 et de vecteur directeur #2';
 	phrRapBissectrice:P:='#2 bissectrice de l''angle #1';
 	phrRapDroiteImage:P:='#3 image de la droite #1 par la transformation #2';
-	phrRapDroiteAvecRepereUL:P:='#5 droite munie du repère (#1,#2) graduation #3 sur [#4] (unité de longueur #6)';
-	phrRapDroiteAvecRepere:P:='#5 droite munie du repère (#1,#2) graduation #3 sur [#4]';
+	phrRapDroiteAvecRepereUL:P:='#5 droite munie du repÃ¨re (#1,#2) graduation #3 sur [#4] (unitÃ© de longueur #6)';
+	phrRapDroiteAvecRepere:P:='#5 droite munie du repÃ¨re (#1,#2) graduation #3 sur [#4]';
   phrRapDroiteNommeeDeuxPoints:P:='#2 droite (#1)';
   phrRapDemiDroiteNommee:P:='#3 demi-droite d''origine #1 passant par #2';
   phrRapSegmentNomme:P:='#2 segment [#1]';
@@ -125,371 +125,371 @@ Case NumeroPhrase of
 	phrRapCercleAxePoint:P:='#3 cercle d''axe #1 passant par #2';
 	phrRapCercleCirconscrit:P:='#2 cercle circonscrit au triangle #1';
 	phrRapCercleInscrit:P:='#2 cercle inscrit dans le triangle #1';
-	phrRapCerclePlanCentreRayon:P:='#5 cercle de centre #3 et de rayon #4 dans le plan #2 (unité #1)';
-	phrRapInterPlanSphere:P:='#3 section de la sphère #1 par le plan #2';
-	phrRapCercleInterSpheres:P:='#3 cercle d''intersection des sphères #1 et #2';
+	phrRapCerclePlanCentreRayon:P:='#5 cercle de centre #3 et de rayon #4 dans le plan #2 (unitÃ© #1)';
+	phrRapInterPlanSphere:P:='#3 section de la sphÃ¨re #1 par le plan #2';
+	phrRapCercleInterSpheres:P:='#3 cercle d''intersection des sphÃ¨res #1 et #2';
 
-	phrRapArcAxeOrigineExtremite:P:='#4 arc de cercle d''axe #1, d''origine #2 et d''extrémité #3';
+	phrRapArcAxeOrigineExtremite:P:='#4 arc de cercle d''axe #1, d''origine #2 et d''extrÃ©mitÃ© #3';
 
-	phrRapPlanParallele:P:='#3 plan passant par #1 et parallèle au plan #2';
-	phrRapPlanPerpendiculaire:P:='#3 plan passant par #1 et perpendiculaire à la droite #2';
-	phrRapPlanEquationUL:P:='#3 plan d''équation #2 dans le repère #1 (unité de longueur #4)';
-	phrRapPlanEquation:P:='#3 plan d''équation #2 dans le repère #1';
-	phrRapPlanMediateur:P:='#2 plan médiateur du segment #1';
-	phrRapPlanRepereUL:P:='#4 plan muni du repère (#1,#2,#3) (unité de longueur #5)';
-	phrRapPlanRepere:P:='#4 plan muni du repère (#1,#2,#3)';
-	phrRapPlanParalleleA2droites:P:='#4 plan passant par #1 et parallèle aux droites #2 et #3';
+	phrRapPlanParallele:P:='#3 plan passant par #1 et parallÃ¨le au plan #2';
+	phrRapPlanPerpendiculaire:P:='#3 plan passant par #1 et perpendiculaire Ã  la droite #2';
+	phrRapPlanEquationUL:P:='#3 plan d''Ã©quation #2 dans le repÃ¨re #1 (unitÃ© de longueur #4)';
+	phrRapPlanEquation:P:='#3 plan d''Ã©quation #2 dans le repÃ¨re #1';
+	phrRapPlanMediateur:P:='#2 plan mÃ©diateur du segment #1';
+	phrRapPlanRepereUL:P:='#4 plan muni du repÃ¨re (#1,#2,#3) (unitÃ© de longueur #5)';
+	phrRapPlanRepere:P:='#4 plan muni du repÃ¨re (#1,#2,#3)';
+	phrRapPlanParalleleA2droites:P:='#4 plan passant par #1 et parallÃ¨le aux droites #2 et #3';
 	phrRapPlanNommeTroisPoints:P:='#2 plan (#1)';
-	phrRapPlanPointDroite:P:='#3 plan défini par le point #1 et la droite #2';
-	phrRapPlanDeuxDroites:P:='#3 plan défini par les droites #1 et #2';
+	phrRapPlanPointDroite:P:='#3 plan dÃ©fini par le point #1 et la droite #2';
+	phrRapPlanDeuxDroites:P:='#3 plan dÃ©fini par les droites #1 et #2';
 
-	phrRapLieuUL:P:='#4 lieu du point #2, pilote #1 (#3 points) (unité de longueur #5)';
+	phrRapLieuUL:P:='#4 lieu du point #2, pilote #1 (#3 points) (unitÃ© de longueur #5)';
 	phrRapLieu:P:='#4 lieu du point #2, pilote #1 (#3 points)';
-	phrRapCourbeParametreeUL:P:='#8 courbe paramétrée par X=#3, Y=#4, Z=#5, #2 décrivant [#6] (#7 points, repère #1) (unité de longueur #9)';
-	phrRapCourbeParametree:P:='#8 courbe paramétrée par X=#3, Y=#4, Z=#5, #2 décrivant [#6] (#7 points, repère #1)';
-	phrRapGrapheFonctionUL:P:='#5 courbe définie par Y=#2, X décrivant [#3] (#4 points, repère #1) (unité de longueur #6)';
-	phrRapGrapheFonction:P:='#5 courbe définie par Y=#2, X décrivant [#3] (#4 points, repère #1)';
+	phrRapCourbeParametreeUL:P:='#8 courbe paramÃ©trÃ©e par X=#3, Y=#4, Z=#5, #2 dÃ©crivant [#6] (#7 points, repÃ¨re #1) (unitÃ© de longueur #9)';
+	phrRapCourbeParametree:P:='#8 courbe paramÃ©trÃ©e par X=#3, Y=#4, Z=#5, #2 dÃ©crivant [#6] (#7 points, repÃ¨re #1)';
+	phrRapGrapheFonctionUL:P:='#5 courbe dÃ©finie par Y=#2, X dÃ©crivant [#3] (#4 points, repÃ¨re #1) (unitÃ© de longueur #6)';
+	phrRapGrapheFonction:P:='#5 courbe dÃ©finie par Y=#2, X dÃ©crivant [#3] (#4 points, repÃ¨re #1)';
 
-  phrRapGrapheFonctionA2variablesUL:P:='#7 graphe de #2 sur [#3] x [#5] (#4 x #6 points, repère #1) (unité de longueur #8)';
-  phrRapGrapheFonctionA2variables:P:='#7 graphe de #2 sur [#3] x [#5] (#4 x #6 points, repère #1)';
-  phrRapLieuA2pilotesUL:P:='#6 lieu du point #5, pilotes #1 et #3 (#2 x #4 points) (unité de longueur #7)';
+  phrRapGrapheFonctionA2variablesUL:P:='#7 graphe de #2 sur [#3] x [#5] (#4 x #6 points, repÃ¨re #1) (unitÃ© de longueur #8)';
+  phrRapGrapheFonctionA2variables:P:='#7 graphe de #2 sur [#3] x [#5] (#4 x #6 points, repÃ¨re #1)';
+  phrRapLieuA2pilotesUL:P:='#6 lieu du point #5, pilotes #1 et #3 (#2 x #4 points) (unitÃ© de longueur #7)';
   phrRapLieuA2pilotes:P:='#6 lieu du point #5, pilotes #1 et #3 (#2 x #4 points)';
 
-	phrRapTranslationUL:P:='#2 translation de vecteur #1 (unité de longueur #3)';
+	phrRapTranslationUL:P:='#2 translation de vecteur #1 (unitÃ© de longueur #3)';
 	phrRapTranslation:P:='#2 translation de vecteur #1';
-	phrRapComposee:P:='#3 composée: #1 suivie de #2';
-	phrRapSymetrieCentrale:P:='#2 symétrie de centre #1';
-	phrRapSymetrieAxiale:P:='#2 symétrie d''axe #1';
-	phrRapSymetriePlane:P:='#2 symétrie par rapport au plan #1';
-	phrRapHomothetieDefinieParRapportUL:P:='#3 homothétie de centre #1 et de rapport #2 (unité de longueur #4)';
-	phrRapHomothetieDefinieParRapport:P:='#3 homothétie de centre #1 et de rapport #2';
-	phrRapHomothetieDefinieParImage:P:='#4 homothétie de centre #1 transformant #2 en #3';
-	phrRapRotAngleNumUL:P:='#4 rotation d''axe #2 et d''angle #3 (#1) (unité de longueur #5)';
+	phrRapComposee:P:='#3 composÃ©e: #1 suivie de #2';
+	phrRapSymetrieCentrale:P:='#2 symÃ©trie de centre #1';
+	phrRapSymetrieAxiale:P:='#2 symÃ©trie d''axe #1';
+	phrRapSymetriePlane:P:='#2 symÃ©trie par rapport au plan #1';
+	phrRapHomothetieDefinieParRapportUL:P:='#3 homothÃ©tie de centre #1 et de rapport #2 (unitÃ© de longueur #4)';
+	phrRapHomothetieDefinieParRapport:P:='#3 homothÃ©tie de centre #1 et de rapport #2';
+	phrRapHomothetieDefinieParImage:P:='#4 homothÃ©tie de centre #1 transformant #2 en #3';
+	phrRapRotAngleNumUL:P:='#4 rotation d''axe #2 et d''angle #3 (#1) (unitÃ© de longueur #5)';
 	phrRapRotAngleNum:P:='#4 rotation d''axe #2 et d''angle #3 (#1)';
-	phrRapRotAxePointImage:P:='#4 rotation définie par l''axe #1 et les points #2 et #3';
+	phrRapRotAxePointImage:P:='#4 rotation dÃ©finie par l''axe #1 et les points #2 et #3';
 	phrRapTranslationPointImage:P:='#3 translation transformant #1 en #2';
 
 	phrRapComDessin:P:='#3 (touche #2) dessin en bloc de #1';
-	phrRapComDessinParEtapes:P:='#3 (touche #2) dessin par étapes de #1';
-	phrRapComAleatoire:P:='#3 (touche #2) affectation aléatoire de #1';
-	phrRapComPosition:P:='#3 (touche #2) position mémorisée de #1';
-	phrRapComVueMemorisee:P:='#2 (touche #1) vue mémorisée';
-	phrRapComPlanDeFace:P:='#4 (touche #3) vue de face du plan #1 en #2 étape(s)';
-	phrRapComRotationRelativeUL:P:='#5 (touche #4) rotation relative d''angle #3 (#1) dirigée par #2 (unité de longueur #6)';
-	phrRapComRotationRelative:P:='#5 (touche #4) rotation relative d''angle #3 (#1) dirigée par #2';
-	phrRapComRotationAbsolueUL:P:='#7 (touche #6) rotation absolue d''angle #5 (#1) dirigée par (#2,#3,#4) (unité de longueur #8)';
-	phrRapComRotationAbsolue:P:='#7 (touche #6) rotation absolue d''angle #5 (#1) dirigée par (#2,#3,#4)';
+	phrRapComDessinParEtapes:P:='#3 (touche #2) dessin par Ã©tapes de #1';
+	phrRapComAleatoire:P:='#3 (touche #2) affectation alÃ©atoire de #1';
+	phrRapComPosition:P:='#3 (touche #2) position mÃ©morisÃ©e de #1';
+	phrRapComVueMemorisee:P:='#2 (touche #1) vue mÃ©morisÃ©e';
+	phrRapComPlanDeFace:P:='#4 (touche #3) vue de face du plan #1 en #2 Ã©tape(s)';
+	phrRapComRotationRelativeUL:P:='#5 (touche #4) rotation relative d''angle #3 (#1) dirigÃ©e par #2 (unitÃ© de longueur #6)';
+	phrRapComRotationRelative:P:='#5 (touche #4) rotation relative d''angle #3 (#1) dirigÃ©e par #2';
+	phrRapComRotationAbsolueUL:P:='#7 (touche #6) rotation absolue d''angle #5 (#1) dirigÃ©e par (#2,#3,#4) (unitÃ© de longueur #8)';
+	phrRapComRotationAbsolue:P:='#7 (touche #6) rotation absolue d''angle #5 (#1) dirigÃ©e par (#2,#3,#4)';
 	phrRapComTrace:P:='#3 (touche #2) garder la trace de #1';
-	phrRapComTraceALaDemande:P:='#3 (touche #2) garder à la demande la trace de #1';
-	phrRapComSelection:P:='#3 (touche #2) sélection de #1 pour pilotage au clavier';
-	phrRapComAffectation:P:='#4 (touche #3) valeur(s) de #2 affectée(s) à #1';
-	phrRapComRepetitionUL:P:='#5 (touche #4) répéter #2 fois: #1 (délai #3 ms) (unité de longueur #6)';
-	phrRapComRepetition:P:='#5 (touche #4) répéter #2 fois: #1 (délai #3 ms)';
+	phrRapComTraceALaDemande:P:='#3 (touche #2) garder Ã  la demande la trace de #1';
+	phrRapComSelection:P:='#3 (touche #2) sÃ©lection de #1 pour pilotage au clavier';
+	phrRapComAffectation:P:='#4 (touche #3) valeur(s) de #2 affectÃ©e(s) Ã  #1';
+	phrRapComRepetitionUL:P:='#5 (touche #4) rÃ©pÃ©ter #2 fois: #1 (dÃ©lai #3 ms) (unitÃ© de longueur #6)';
+	phrRapComRepetition:P:='#5 (touche #4) rÃ©pÃ©ter #2 fois: #1 (dÃ©lai #3 ms)';
 	phrRapComNettoyageTraces:P:='#2 (touche #1) quitter un mode trace';
-	phrRapComCreationIterative:P:='#5 (touche #4) itération: #1 en remplaçant #2 respectivement par #3';
-	phrRapComProjectionOblique:P:='#4 (touche #3) projection oblique de paramètres #1, #2';
-	phrRapComProjectionObliqueUL:P:='#4 (touche #3) projection oblique de paramètres #1, #2 (unité de longueur #5)';
-  phrRapComTableauDeValeurs:P:='#6 (touche #5) tableau de #1 à partir de #2 (pas #3) (#4 lignes)';
+	phrRapComCreationIterative:P:='#5 (touche #4) itÃ©ration: #1 en remplaÃ§ant #2 respectivement par #3';
+	phrRapComProjectionOblique:P:='#4 (touche #3) projection oblique de paramÃ¨tres #1, #2';
+	phrRapComProjectionObliqueUL:P:='#4 (touche #3) projection oblique de paramÃ¨tres #1, #2 (unitÃ© de longueur #5)';
+  phrRapComTableauDeValeurs:P:='#6 (touche #5) tableau de #1 Ã  partir de #2 (pas #3) (#4 lignes)';
 
-	phrRapCalDistancePointPlan:P:='#4 distance du point #2 au plan #3 (unité de longueur #1)';
-	phrRapCalDistancePointDroite:P:='#4 distance du point #2 à la droite #3 (unité de longueur #1)';
-	phrRapCalRayonCercle:P:='#3 rayon de #2 (unité de longueur #1)';
-	phrrapCalVolumeSolide:P:='#3 volume du solide #2 (unité de longueur #1)';
-	phrRapCalAngleGeometrique:P:='#3 mesure de l''angle géométrique #2 en #1';
-	phrRapCalAireConvexe:P:='#3 aire du convexe #2 (unité de longueur #1)';
-	phrRapCalAireTriangle:P:='#3 aire du triangle #2 (unité de longueur #1)';
-	phrRapCalAbscissePointSurDroite:P:='#3 abscisse de #1 dans le repère #2';
-	phrRapCalAbscissePoint:P:='#3 abscisse du point #2 (repère #1)';
-	phrRapCalOrdonneePoint:P:='#3 ordonnée du point #2 (repère #1)';
-	phrRapCalCotePoint:P:='#3 cote du point #2 (repère #1)';
-	phrRapCalAbscisseVecteurUL:P:='#3 abscisse du vecteur #2 (repère #1) (unité de longueur #4)';
-	phrRapCalAbscisseVecteur:P:='#3 abscisse du vecteur #2 (repère #1)';
-	phrRapCalOrdonneeVecteurUL:P:='#3 ordonnée du vecteur #2 (repère #1) (unité de longueur #4)';
-	phrRapCalOrdonneeVecteur:P:='#3 ordonnée du vecteur #2 (repère #1)';
-	phrRapCalCoteVecteurUL:P:='#3 cote du vecteur #2 (repère #1) (unité de longueur #4)';
-	phrRapCalCoteVecteur:P:='#3 cote du vecteur #2 (repère #1)';
-	phrRapPerimetrePolygone:P:='#3 périmètre du polygone #2 (unité de longueur #1)';
+	phrRapCalDistancePointPlan:P:='#4 distance du point #2 au plan #3 (unitÃ© de longueur #1)';
+	phrRapCalDistancePointDroite:P:='#4 distance du point #2 Ã  la droite #3 (unitÃ© de longueur #1)';
+	phrRapCalRayonCercle:P:='#3 rayon de #2 (unitÃ© de longueur #1)';
+	phrrapCalVolumeSolide:P:='#3 volume du solide #2 (unitÃ© de longueur #1)';
+	phrRapCalAngleGeometrique:P:='#3 mesure de l''angle gÃ©omÃ©trique #2 en #1';
+	phrRapCalAireConvexe:P:='#3 aire du convexe #2 (unitÃ© de longueur #1)';
+	phrRapCalAireTriangle:P:='#3 aire du triangle #2 (unitÃ© de longueur #1)';
+	phrRapCalAbscissePointSurDroite:P:='#3 abscisse de #1 dans le repÃ¨re #2';
+	phrRapCalAbscissePoint:P:='#3 abscisse du point #2 (repÃ¨re #1)';
+	phrRapCalOrdonneePoint:P:='#3 ordonnÃ©e du point #2 (repÃ¨re #1)';
+	phrRapCalCotePoint:P:='#3 cote du point #2 (repÃ¨re #1)';
+	phrRapCalAbscisseVecteurUL:P:='#3 abscisse du vecteur #2 (repÃ¨re #1) (unitÃ© de longueur #4)';
+	phrRapCalAbscisseVecteur:P:='#3 abscisse du vecteur #2 (repÃ¨re #1)';
+	phrRapCalOrdonneeVecteurUL:P:='#3 ordonnÃ©e du vecteur #2 (repÃ¨re #1) (unitÃ© de longueur #4)';
+	phrRapCalOrdonneeVecteur:P:='#3 ordonnÃ©e du vecteur #2 (repÃ¨re #1)';
+	phrRapCalCoteVecteurUL:P:='#3 cote du vecteur #2 (repÃ¨re #1) (unitÃ© de longueur #4)';
+	phrRapCalCoteVecteur:P:='#3 cote du vecteur #2 (repÃ¨re #1)';
+	phrRapPerimetrePolygone:P:='#3 pÃ©rimÃ¨tre du polygone #2 (unitÃ© de longueur #1)';
 
-	phrRapRepereUL:P:='#5 repère (#1,#2,#3,#4) (unité de longueur #6)';
-	phrRapRepere:P:='#5 repère (#1,#2,#3,#4)';
-	phrRapUniteDeLongueurUL:P:='#2 unité de longueur (vecteur unitaire #1) (unité de longueur #3)';
-	phrRapUniteDeLongueur:P:='#2 unité de longueur (vecteur unitaire #1)';
-	phrRapVecteurRepere:P:='#5 (#2,#3,#4) (repère #1)';
-  phrRapFonction3varUL:P:='#5 fonction:(#1,#2,#3)|->#4 (unité de longueur #6)';
+	phrRapRepereUL:P:='#5 repÃ¨re (#1,#2,#3,#4) (unitÃ© de longueur #6)';
+	phrRapRepere:P:='#5 repÃ¨re (#1,#2,#3,#4)';
+	phrRapUniteDeLongueurUL:P:='#2 unitÃ© de longueur (vecteur unitaire #1) (unitÃ© de longueur #3)';
+	phrRapUniteDeLongueur:P:='#2 unitÃ© de longueur (vecteur unitaire #1)';
+	phrRapVecteurRepere:P:='#5 (#2,#3,#4) (repÃ¨re #1)';
+  phrRapFonction3varUL:P:='#5 fonction:(#1,#2,#3)|->#4 (unitÃ© de longueur #6)';
 	phrRapFonction3var:P:='#5 fonction: (#1,#2,#3)|->#4';
-  phrRapFonction2varUL:P:='#4 fonction:(#1,#2)|->#3 (unité de longueur #5)';
+  phrRapFonction2varUL:P:='#4 fonction:(#1,#2)|->#3 (unitÃ© de longueur #5)';
 	phrRapFonction2var:P:='#4 fonction: (#1,#2)|->#3';
-	phrRapFonctionUL:P:='#3 fonction:#1|->#2 (unité de longueur #4)';
+	phrRapFonctionUL:P:='#3 fonction:#1|->#2 (unitÃ© de longueur #4)';
 	phrRapFonction:P:='#3 fonction: #1|->#2';
-  phrRapFonctionDefinieParValeurs:P:='#2 fonction définie par valeurs (#1 interpolation)';
+  phrRapFonctionDefinieParValeurs:P:='#2 fonction dÃ©finie par valeurs (#1 interpolation)';
 	phrRapPolygoneConvexeDefiniParSommets:P:='#2 polygone convexe de sommets #1';
 	phrRapPolygoneImage:P:='#3 image du polygone #1 par la transformation #2';
-	phrRapPolygoneRegulierUL:P:='#4 polygone régulier d''axe #1, de sommet #2, à #3 côtés (unité de longueur #5)';
-	phrRapPolygoneRegulier:P:='#4 polygone régulier d''axe #1, de sommet #2, à #3 côtés';
+	phrRapPolygoneRegulierUL:P:='#4 polygone rÃ©gulier d''axe #1, de sommet #2, Ã  #3 cÃ´tÃ©s (unitÃ© de longueur #5)';
+	phrRapPolygoneRegulier:P:='#4 polygone rÃ©gulier d''axe #1, de sommet #2, Ã  #3 cÃ´tÃ©s';
 	phrRapPolygoneEnveloppe:P:='#2 polygone enveloppe convexe de #1';
-	phrRapPolyedreConvexe:P:='#2 polyèdre convexe de sommets #1';
-	phrRapInterPolyedreDemiEspace:P:='#4 intersection du polyèdre #3 et du demi-espace (#1,#2)';
-	phrRapInterPolyedres:P:='#3 intersection des polyèdres #1 et #2';
-	phrRapPolyedreImage:P:='#3 image du polyèdre #1 par la transformation #2';
-	phrRapSectionPlanPolyedre:P:='#3 section du polyèdre #1 par le plan #2';
-	phrRapPrismeRegulier:P:='#6 prisme régulier d''axe #2, hauteur #3, base de sommet #4 à #5 côtés (unité de longueur #1)';
-	phrRapPyramideReguliere:P:='#6 pyramide régulière d''axe #2, hauteur #3, base de sommet #4 à #5 côtés (unité de longueur #1)';
-	phrRapPolyedreEnveloppe:P:='#2 polyèdre enveloppe convexe de #1';
-	phrRapSphereCentreRayon:P:='#4 sphère de centre #2 et de rayon #3 (unité de longueur #1)';
-	phrRapPatronPolyedreUL:P:='#3 patron du polyèdre #1, coefficient d''ouverture #2 (unité de longueur #4)';
-	phrRapPatronPolyedre:P:='#3 patron du polyèdre #1, coefficient d''ouverture #2';
-	phrRapCylindreAxeRayon:P:='#4 cylindre de rayon #3 et d''axe le segment #2 (unité de longueur #1)';
-	phrRapCone:P:='#5 cône de sommet #2 et de base de centre #3 et de rayon #4 (unité de longueur #1)';
-	phrRapTroncDeCone:P:='#6 tronc de cône de bases (#2, #3) et (#4, #5) (unité de longueur #1)';
-	phrRapCalotteSpherique:P:='#4 intersection de la sphère #3 et du demi-espace (#1,#2)';
+	phrRapPolyedreConvexe:P:='#2 polyÃ¨dre convexe de sommets #1';
+	phrRapInterPolyedreDemiEspace:P:='#4 intersection du polyÃ¨dre #3 et du demi-espace (#1,#2)';
+	phrRapInterPolyedres:P:='#3 intersection des polyÃ¨dres #1 et #2';
+	phrRapPolyedreImage:P:='#3 image du polyÃ¨dre #1 par la transformation #2';
+	phrRapSectionPlanPolyedre:P:='#3 section du polyÃ¨dre #1 par le plan #2';
+	phrRapPrismeRegulier:P:='#6 prisme rÃ©gulier d''axe #2, hauteur #3, base de sommet #4 Ã  #5 cÃ´tÃ©s (unitÃ© de longueur #1)';
+	phrRapPyramideReguliere:P:='#6 pyramide rÃ©guliÃ¨re d''axe #2, hauteur #3, base de sommet #4 Ã  #5 cÃ´tÃ©s (unitÃ© de longueur #1)';
+	phrRapPolyedreEnveloppe:P:='#2 polyÃ¨dre enveloppe convexe de #1';
+	phrRapSphereCentreRayon:P:='#4 sphÃ¨re de centre #2 et de rayon #3 (unitÃ© de longueur #1)';
+	phrRapPatronPolyedreUL:P:='#3 patron du polyÃ¨dre #1, coefficient d''ouverture #2 (unitÃ© de longueur #4)';
+	phrRapPatronPolyedre:P:='#3 patron du polyÃ¨dre #1, coefficient d''ouverture #2';
+	phrRapCylindreAxeRayon:P:='#4 cylindre de rayon #3 et d''axe le segment #2 (unitÃ© de longueur #1)';
+	phrRapCone:P:='#5 cÃ´ne de sommet #2 et de base de centre #3 et de rayon #4 (unitÃ© de longueur #1)';
+	phrRapTroncDeCone:P:='#6 tronc de cÃ´ne de bases (#2, #3) et (#4, #5) (unitÃ© de longueur #1)';
+	phrRapCalotteSpherique:P:='#4 intersection de la sphÃ¨re #3 et du demi-espace (#1,#2)';
 
-	phrRapVariableEntiereUL:P:='#2 entier libre de [#1] (unité de longueur #3)';
+	phrRapVariableEntiereUL:P:='#2 entier libre de [#1] (unitÃ© de longueur #3)';
 	phrRapVariableEntiere:P:='#2 entier libre de [#1]';
-	phrRapVariableReelleUL:P:='#2 réel libre de [#1] (unité de longueur #3)';
-	phrRapVariableReelle:P:='#2 réel libre de [#1]';
+	phrRapVariableReelleUL:P:='#2 rÃ©el libre de [#1] (unitÃ© de longueur #3)';
+	phrRapVariableReelle:P:='#2 rÃ©el libre de [#1]';
 	phrRapVariableEntiereLibre:P:='#1 entier libre';
-	phrRapVariableReelleLibre:P:='#1 réel libre';
+	phrRapVariableReelleLibre:P:='#1 rÃ©el libre';
 
-	phrRapSuiteRecurrenteDordre2UL:P:='#5 suite définie à partir de #1 par #4 et les premiers termes #2 et #3 (unité de longueur #6)';
-	phrRapSuiteRecurrenteDordre2:P:='#5 suite définie à partir de #1 par #4 et les premiers termes #2 et #3';
-	phrRapSuiteRecurrenteDordre1UL:P:='#4 suite définie à partir de #1 par #3 et le premier terme #2 (unité de longueur #5)';
-	phrRapSuiteRecurrenteDordre1:P:='#4 suite définie à partir de #1 par #3 et le premier terme #2';
-	phrRapSuiteNonRecurrenteUL:P:='#3 suite définie à partir de #1 par #2 (unité de longueur #4)';
-	phrRapSuiteNonRecurrente:P:='#3 suite définie à partir de #1 par #2';
+	phrRapSuiteRecurrenteDordre2UL:P:='#5 suite dÃ©finie Ã  partir de #1 par #4 et les premiers termes #2 et #3 (unitÃ© de longueur #6)';
+	phrRapSuiteRecurrenteDordre2:P:='#5 suite dÃ©finie Ã  partir de #1 par #4 et les premiers termes #2 et #3';
+	phrRapSuiteRecurrenteDordre1UL:P:='#4 suite dÃ©finie Ã  partir de #1 par #3 et le premier terme #2 (unitÃ© de longueur #5)';
+	phrRapSuiteRecurrenteDordre1:P:='#4 suite dÃ©finie Ã  partir de #1 par #3 et le premier terme #2';
+	phrRapSuiteNonRecurrenteUL:P:='#3 suite dÃ©finie Ã  partir de #1 par #2 (unitÃ© de longueur #4)';
+	phrRapSuiteNonRecurrente:P:='#3 suite dÃ©finie Ã  partir de #1 par #2';
   phrRapIndicePremierNul:P:='#2 indice du premier terme nul de la suite #1';
 
-	phrRapAffichageScalaireDejaDefini:P:='#3 affichage du scalaire #1 (#2 décimales)';
-	phrRapAffichageLongueurSegment:P:='#4 affichage de la longueur du segment #2 (unité #1) (#3 décimales)';
-	phrRapAffichageCoordonneesPoint:P:='#4 affichage des coordonnées du point #2 (repère #1) (#3 décimales)';
-	phrRapAffichageEquationPlan:P:='#4 affichage d''une équation du plan #2 (repère #1) (#3 décimales)';
+	phrRapAffichageScalaireDejaDefini:P:='#3 affichage du scalaire #1 (#2 dÃ©cimales)';
+	phrRapAffichageLongueurSegment:P:='#4 affichage de la longueur du segment #2 (unitÃ© #1) (#3 dÃ©cimales)';
+	phrRapAffichageCoordonneesPoint:P:='#4 affichage des coordonnÃ©es du point #2 (repÃ¨re #1) (#3 dÃ©cimales)';
+	phrRapAffichageEquationPlan:P:='#4 affichage d''une Ã©quation du plan #2 (repÃ¨re #1) (#3 dÃ©cimales)';
   phrRapAffichageTexte:P:='#2 affichage du texte: #1';
 
-	phrRapVecteurRepereUL:P:='#5 (#2,#3,#4) (repère #1) (unité de longueur #6)';
-	phrRapCalculAlgebriqueUL:P:='#2 = #1 (unité de longueur #3)';
+	phrRapVecteurRepereUL:P:='#5 (#2,#3,#4) (repÃ¨re #1) (unitÃ© de longueur #6)';
+	phrRapCalculAlgebriqueUL:P:='#2 = #1 (unitÃ© de longueur #3)';
 	phrRapCalculAlgebrique:P:='#2 = #1';
 
-	phrRapPointo:P:='#1 origine du repère #2';
+	phrRapPointo:P:='#1 origine du repÃ¨re #2';
 	phrRapDroiteox:P:='#1 droite portant l''axe des abscisses de #2';
-	phrRapDroiteoy:P:='#1 droite portant l''axe des ordonnées de #2';
+	phrRapDroiteoy:P:='#1 droite portant l''axe des ordonnÃ©es de #2';
 	phrRapDroiteoz:P:='#1 droite portant l''axe des cotes de #2';
-	phrRapRepereRxyz:P:='#1 repère orthonormal direct';
+	phrRapRepereRxyz:P:='#1 repÃ¨re orthonormal direct';
 	phrRapVecteuri:P:='#1 premier vecteur de base de #2';
-	phrRapVecteurj:P:='#1 deuxième vecteur de base de #2';
-	phrRapVecteurk:P:='#1 troisième vecteur de base de #2';
-	phrRapUnite:P:='#1 unité de longueur liée au repère #2';
-	phrRapTime:P:='#1 représente l''heure (en secondes)';
+	phrRapVecteurj:P:='#1 deuxiÃ¨me vecteur de base de #2';
+	phrRapVecteurk:P:='#1 troisiÃ¨me vecteur de base de #2';
+	phrRapUnite:P:='#1 unitÃ© de longueur liÃ©e au repÃ¨re #2';
+	phrRapTime:P:='#1 reprÃ©sente l''heure (en secondes)';
 	phrRapIndisponible:P:='(*) interdit de pilotage';
 	phrRapNonValide:P:='xx objet actuellement non valide';
 	phrRapTitre:P:=' : Rappel des objets';
 
-  phrRapPointDonne:P:='#1 point donné';
-  phrRapDroiteDonnee :P:='#1 droite donnée';
-	phrRapDemiDroiteDonnee:P:='#1 demi-droite donnée';
-	phrRapCercleDonne:P:='#1 cercle donné';
-  phrRapArcDonne:P:='#1 arc donné';
-	phrRapReelDonne:P:='#1 réel donné';
-	phrRapVecteurDonne:P:='#1 vecteur donné';
-	phrRapRepereDonne:P:='#1 repère donné';
-	phrRapUniteDeLongueurDonnee:P:='#1 unité de longueur donnée';
-  phrRapBisUniteDeLongueurDonnee:P:='#1 unité de longueur donné';
-	phrRapTransformationDonnee:P:='#1 transformation donnée';
-  phrRapFonctionDonnee :P:='#1 fonction donnée';
-  phrRapSuiteDonnee :P:='#1 suite donnée';
+  phrRapPointDonne:P:='#1 point donnÃ©';
+  phrRapDroiteDonnee :P:='#1 droite donnÃ©e';
+	phrRapDemiDroiteDonnee:P:='#1 demi-droite donnÃ©e';
+	phrRapCercleDonne:P:='#1 cercle donnÃ©';
+  phrRapArcDonne:P:='#1 arc donnÃ©';
+	phrRapReelDonne:P:='#1 rÃ©el donnÃ©';
+	phrRapVecteurDonne:P:='#1 vecteur donnÃ©';
+	phrRapRepereDonne:P:='#1 repÃ¨re donnÃ©';
+	phrRapUniteDeLongueurDonnee:P:='#1 unitÃ© de longueur donnÃ©e';
+  phrRapBisUniteDeLongueurDonnee:P:='#1 unitÃ© de longueur donnÃ©';
+	phrRapTransformationDonnee:P:='#1 transformation donnÃ©e';
+  phrRapFonctionDonnee :P:='#1 fonction donnÃ©e';
+  phrRapSuiteDonnee :P:='#1 suite donnÃ©e';
   phrRapVariableMuette:P:='#1 variable muette';
-  phrRapFonction2VariablesDonnee :P:='#1 fonction à 2 variables donnée';
-  phrRapFonction3VariablesDonnee :P:='#1 fonction à 3 variables donnée';
-  phrRapPlanDonne :P:='#1 plan donné';
-  phrRapPolyedreDonne :P:='#1 polyèdre donné';
-  phrRapSphereDonnee :P:='#1 sphère donnée';
-  phrRapConeDonne :P:='#1 cône donné';
-  phrRapCylindreDonne :P:='#1 cylindre donné';
-  phrRapTroncDeConeDonne :P:='#1 tronc de cône donné';
-  phrRapPolygoneConvexeDonne :P:='#1 polygone convexe donné';
-  phrRapSegmentDonne:P:='#1 segment donné';
+  phrRapFonction2VariablesDonnee :P:='#1 fonction Ã  2 variables donnÃ©e';
+  phrRapFonction3VariablesDonnee :P:='#1 fonction Ã  3 variables donnÃ©e';
+  phrRapPlanDonne :P:='#1 plan donnÃ©';
+  phrRapPolyedreDonne :P:='#1 polyÃ¨dre donnÃ©';
+  phrRapSphereDonnee :P:='#1 sphÃ¨re donnÃ©e';
+  phrRapConeDonne :P:='#1 cÃ´ne donnÃ©';
+  phrRapCylindreDonne :P:='#1 cylindre donnÃ©';
+  phrRapTroncDeConeDonne :P:='#1 tronc de cÃ´ne donnÃ©';
+  phrRapPolygoneConvexeDonne :P:='#1 polygone convexe donnÃ©';
+  phrRapSegmentDonne:P:='#1 segment donnÃ©';
 
-	phrObjetLibre1param:P:='Objet libre #1, paramètre: #2';
-	phrObjetLibre2param:P:='Objet libre #1, paramètres: #2, #3';
-	phrObjetLibre3param:P:='Objet libre #1, paramètres: #2, #3, #4';
+	phrObjetLibre1param:P:='Objet libre #1, paramÃ¨tre: #2';
+	phrObjetLibre2param:P:='Objet libre #1, paramÃ¨tres: #2, #3';
+	phrObjetLibre3param:P:='Objet libre #1, paramÃ¨tres: #2, #3, #4';
 	phrObjetLibrevaleur:P:='Objet libre #1, valeur: #2';
 	phrObjetDessinable:P:='Dessin de #1: #2';
-	phrUxyzParRapportAFenetre:P:='Uxyz par rapport à la petite dimension de la fenêtre: #1';
+	phrUxyzParRapportAFenetre:P:='Uxyz par rapport Ã  la petite dimension de la fenÃªtre: #1';
 	phrOrientationRxyz:P:='Rotations de Rxyz: verticale: #1 horizontale: #2 frontale: #3';
-	phrPositionRxyz:P:='Paramètres de position de Rxyz: #1, #2';
-	phrNumeroVersion:P:='Numéro de version: #1';
+	phrPositionRxyz:P:='ParamÃ¨tres de position de Rxyz: #1, #2';
+	phrNumeroVersion:P:='NumÃ©ro de version: #1';
 	phrTitre:P:='Titre: #1';
 	phrLibreActif:P:='Objet libre actif au clavier: #1';
 	phrHauteurZoneAffichage:P:='Hauteur de la zone des affichages: #1';
-	phrObjetsLibresBloques:P:='Objets libres bloqués: #1';
-	phrObjetsAccesInterdit:P:='Objets d''accès interdit: #1';
-	phrObjetsProteges:P:='Objets protégés: #1';
-	phrDessinLimite:P:='Dessins limités au convexe #1: #2';
+	phrObjetsLibresBloques:P:='Objets libres bloquÃ©s: #1';
+	phrObjetsAccesInterdit:P:='Objets d''accÃ¨s interdit: #1';
+	phrObjetsProteges:P:='Objets protÃ©gÃ©s: #1';
+	phrDessinLimite:P:='Dessins limitÃ©s au convexe #1: #2';
 	phrPilotageEnBoucle:P:='Pilotage en boucle pour: #1';
-	phrAffichageEnGrosCaracteres:P:='Affichage en gros caractères';
-	phrNomDesPointsNonAffiches:P:='Noms des points non affichés';
+	phrAffichageEnGrosCaracteres:P:='Affichage en gros caractÃ¨res';
+	phrNomDesPointsNonAffiches:P:='Noms des points non affichÃ©s';
 	phrPositionDeLAffichage:P:='Position de l''affichage #1: (#2,#3)';
-	phrParametresComPosition:P:='Paramètres pour #1: #2';
+	phrParametresComPosition:P:='ParamÃ¨tres pour #1: #2';
 	phrCommentaire:P:='Commentaire';
 	phrOptionsInterdites:P:='Options interdites: #1';
 	phrPasDePilotage:P:='Pas de pilotage au clavier de #1: #2 (#3)';
-	phrDelaiDeMiseAlheure:P:='Heure mise à jour toutes les #1 ms';
-	phrRepereParDefaut:P:='Repère par défaut: #1';
-	phrUniteDeLongueurParDefaut:P:='Unité de longueur par défaut: #1';
-	phrAnglesEnDegresParDefaut:P:='Angles en degrés par défaut';
+	phrDelaiDeMiseAlheure:P:='Heure mise Ã  jour toutes les #1 ms';
+	phrRepereParDefaut:P:='RepÃ¨re par dÃ©faut: #1';
+	phrUniteDeLongueurParDefaut:P:='UnitÃ© de longueur par dÃ©faut: #1';
+	phrAnglesEnDegresParDefaut:P:='Angles en degrÃ©s par dÃ©faut';
 	phrChangementDeCadrageInterdit:P:='Changement de cadrage interdit';
 	phrFilDeFer:P:='Figure en fil de fer';
-	phrPartiesCacheesEnPointille:P:='Parties cachées en pointillé';
-	phrRepereRxyzAffiche:P:='Repère Rxyz affiché';
-	phrLimiteImage:P:='Double cadre limitant l''image (impression ou copie) : (#1 , #2) >> (#3 , #4) par rapport à la fenêtre';
-	phrParametresImpression:P:='Paramètres d''impression : #1, #2 égale à #3 mm';
-	phrParametresCopieAjustee:P:='Paramètres de copie ajustée : #1, #2 égale à #3 mm';
+	phrPartiesCacheesEnPointille:P:='Parties cachÃ©es en pointillÃ©';
+	phrRepereRxyzAffiche:P:='RepÃ¨re Rxyz affichÃ©';
+	phrLimiteImage:P:='Double cadre limitant l''image (impression ou copie) : (#1 , #2) >> (#3 , #4) par rapport Ã  la fenÃªtre';
+	phrParametresImpression:P:='ParamÃ¨tres d''impression : #1, #2 Ã©gale Ã  #3 mm';
+	phrParametresCopieAjustee:P:='ParamÃ¨tres de copie ajustÃ©e : #1, #2 Ã©gale Ã  #3 mm';
 	phrProjectionOblique:P:='Projection oblique';
-	phrParametresProjection:P:='Paramètres de projection: #1, #2';
-	phrPlanDeFaceParDefaut:P:='Plan de face par défaut: #1 en #2 étapes';
-	phrPlanIsoleParDefaut:P:='Plan #1 isolé par défaut';
-	phrPlanIsole:P:='Plan #1 isolé';
+	phrParametresProjection:P:='ParamÃ¨tres de projection: #1, #2';
+	phrPlanDeFaceParDefaut:P:='Plan de face par dÃ©faut: #1 en #2 Ã©tapes';
+	phrPlanIsoleParDefaut:P:='Plan #1 isolÃ© par dÃ©faut';
+	phrPlanIsole:P:='Plan #1 isolÃ©';
 	phrPlanDeFaceMaintenu:P:='Plan de face maintenu de face';
 	phrFinDeLaFigure:P:='Fin de la figure';
 	phrChangementDeVueInterdit:P:='Changement de vue interdit';
-  phrParametresLimiteImage:P:='Paramètres du double cadre limitant l''image : #1, #2 égale à #3 mm';
-  phrSelectionTrace:P:='Sélection pour trace: #1';
-  phrSuiteSelectionTrace:P:='Suite de la sélection pour trace: #1';
+  phrParametresLimiteImage:P:='ParamÃ¨tres du double cadre limitant l''image : #1, #2 Ã©gale Ã  #3 mm';
+  phrSelectionTrace:P:='SÃ©lection pour trace: #1';
+  phrSuiteSelectionTrace:P:='Suite de la sÃ©lection pour trace: #1';
   phrValeursPour:P:='Valeurs pour #1: #2';
-  phrPrefCopieImpression:P:='Préférences pour l''impression ou la copie ajustée :';
-	phrLargeurParDefaut:P:='Unité de référence : #1 égale à #2 mm';
+  phrPrefCopieImpression:P:='PrÃ©fÃ©rences pour l''impression ou la copie ajustÃ©e :';
+	phrLargeurParDefaut:P:='UnitÃ© de rÃ©fÃ©rence : #1 Ã©gale Ã  #2 mm';
 	phrTypeDeCopieParDefaut:P:='Type de copie : #1';
 
-{#pragma Phrases liées aux prototypes}
-	phrDebutDe:P:='Début de #1';
+{#pragma Phrases liÃ©es aux prototypes}
+	phrDebutDe:P:='DÃ©but de #1';
 	phrFinDe:P:='Fin de #1';
 	phrDescriptionInterface:P:='Description de l''interface';
 
-{phrases programmeur devant être écrites initialement dans le texte}
-  phrProtegerSaufRedefinition:P:='Protéger #1 sauf d''une redéfinition';
-  phrObjetsARappelLimite:P:='Objets protégés à rappel limité: #1';
+{phrases programmeur devant Ãªtre Ã©crites initialement dans le texte}
+  phrProtegerSaufRedefinition:P:='ProtÃ©ger #1 sauf d''une redÃ©finition';
+  phrObjetsARappelLimite:P:='Objets protÃ©gÃ©s Ã  rappel limitÃ©: #1';
   phrExportationInterdite:P:='Exportation interdite';
   phrPointLibreColle:P:='Le point #1 doit coller au point #2';
   phrCouleurDeFond:P:='Couleur du fond: #1';
-	phrInterdireCreationDesHS:P:='Interdire la création des objets non valides';
-	phrAutoriserCreationDesHS:P:='Autoriser la création des objets non valides';
-	phrDemarrerAffichageEnGrosCaracteres:P:='Démarrer avec l''affichage en gros caractères';
-	phrDemarrerModeTrace:P:='Démarrer en mode trace';
-	phrDemarrerModeTraceALaDemande:P:='Démarrer en mode trace à la demande';
-	phrDemarrerExecuterCommande:P:='Démarrer en exécutant #1 fois la ou les commandes associées à la touche #2';
-	phrDemarrerExecuterCommandeNom:P:='Démarrer en exécutant  #1 fois les commandes #2';
-	phrDemarrerTempsActif:P:='Démarrer avec le temps actif';
-	phrDemarrerEnAffichantLeCommentaire:P:='Démarrer en affichant le commentaire';
+	phrInterdireCreationDesHS:P:='Interdire la crÃ©ation des objets non valides';
+	phrAutoriserCreationDesHS:P:='Autoriser la crÃ©ation des objets non valides';
+	phrDemarrerAffichageEnGrosCaracteres:P:='DÃ©marrer avec l''affichage en gros caractÃ¨res';
+	phrDemarrerModeTrace:P:='DÃ©marrer en mode trace';
+	phrDemarrerModeTraceALaDemande:P:='DÃ©marrer en mode trace Ã  la demande';
+	phrDemarrerExecuterCommande:P:='DÃ©marrer en exÃ©cutant #1 fois la ou les commandes associÃ©es Ã  la touche #2';
+	phrDemarrerExecuterCommandeNom:P:='DÃ©marrer en exÃ©cutant  #1 fois les commandes #2';
+	phrDemarrerTempsActif:P:='DÃ©marrer avec le temps actif';
+	phrDemarrerEnAffichantLeCommentaire:P:='DÃ©marrer en affichant le commentaire';
   phrPrototypePriveDeMenu:P:='Prototype non accessible par le menu';
 
-{phrases utiles seulement en programmation extérieure}
+{phrases utiles seulement en programmation extÃ©rieure}
 	phrSupprimer:P:='Supprimer #1';
-	phrAutoriserAcces:P:='Autoriser accès à #1';
-	phrDeproteger:P:='Déprotéger #1';
-	phrDebloquer:P:='Débloquer #1';
+	phrAutoriserAcces:P:='Autoriser accÃ¨s Ã  #1';
+	phrDeproteger:P:='DÃ©protÃ©ger #1';
+	phrDebloquer:P:='DÃ©bloquer #1';
 	phrRenommer:P:='Renommer #1: #2';
-	phrAffecterVariableNumerique:P:='Affecter la variable numérique #1, valeur: #2';
+	phrAffecterVariableNumerique:P:='Affecter la variable numÃ©rique #1, valeur: #2';
 	phrAffecterPointSurPoint:P:='Affecter le point libre #1, valeur: #2';
-	phrAffecterPointparCoordonnees:P:='Affecter le point libre #1, coordonnées: (#2,#3,#4) dans le repère #5';
+	phrAffecterPointparCoordonnees:P:='Affecter le point libre #1, coordonnÃ©es: (#2,#3,#4) dans le repÃ¨re #5';
 	phrHistorique:P:='Historique';
 	phrAutoriserPiloter:P:='Autoriser piloter #1';
 	phrModeTrace:P:='Mode trace';
-	phrModeTraceALaDemande:P:='Mode Trace à la demande';
+	phrModeTraceALaDemande:P:='Mode Trace Ã  la demande';
 	phrSortirModeTrace:P:='Sortir du mode Trace';
 	phrAnnulerAnnuler:P:='Annuler Annuler';
 	phrAnnuler:P:='Annuler';
-	phrExecuterCommande:P:='Exécuter #1 fois la ou les commandes associées à la touche #2';
- 	phrExecuterCommandeNom :P:='Exécuter #1 fois les commandes #2';
+	phrExecuterCommande:P:='ExÃ©cuter #1 fois la ou les commandes associÃ©es Ã  la touche #2';
+ 	phrExecuterCommandeNom :P:='ExÃ©cuter #1 fois les commandes #2';
 	phrImportationActive:P:='Importation active';
 	phrImportationInactive:P:='Importation inactive';
-	phrChangementDeCadrageAutorise:P:='Changement de cadrage autorisé';
+	phrChangementDeCadrageAutorise:P:='Changement de cadrage autorisÃ©';
 	phrDessiner:P:='Dessiner #1';
 	phrGommer:P:='Gommer #1';
 	phrAutoriserOptions:P:='Autoriser les options : #1';
-	phrMettrePlanDeFace:P:='Mettre de face le plan #1 en #2 étapes';
+	phrMettrePlanDeFace:P:='Mettre de face le plan #1 en #2 Ã©tapes';
 	phrNePlusIsolerUnPlan:P:='Ne plus isoler un plan';
 	phrProjectionOrthogonale:P:='Projection orthogonale';
 	phrModeOpaque:P:='Mode opaque';
-	phrRepereRxyzNonAffiche:P:='Repère Rxyz non affiché';
-	phrPasDeRotationClavier:P:='Pas de rotation au clavier en degrés: #1';
+	phrRepereRxyzNonAffiche:P:='RepÃ¨re Rxyz non affichÃ©';
+	phrPasDeRotationClavier:P:='Pas de rotation au clavier en degrÃ©s: #1';
 	phrPlanDeFaceNonMaintenuDeFace:P:='Plan de face non maintenu de face';
-	phrModeOpaqueAvecPointille:P:='Mode avec pointillés';
-	phrNomDesPointsAffiches:P:='Nom des points affichés';
-	phrExportationAutorisee:P:='Exportation autorisée';
+	phrModeOpaqueAvecPointille:P:='Mode avec pointillÃ©s';
+	phrNomDesPointsAffiches:P:='Nom des points affichÃ©s';
+	phrExportationAutorisee:P:='Exportation autorisÃ©e';
 	phrTempsActif:P:='Temps actif';
 	phrTempsInactif:P:='Temps inactif';
-	phrChangementDeVueAutorise:P:='Changement de vue autorisé';
+	phrChangementDeVueAutorise:P:='Changement de vue autorisÃ©';
 	phrImportationRotationsActive:P:='Importation des rotations de Rxyz active';
 	phrImportationRotationsInactive:P:='Importation des rotations de Rxyz inactive';
 	phrExportationRotationsActive:P:='Exportation des rotations de Rxyz active';
 	phrExportationRotationsInactive:P:='Exportation des rotations de Rxyz inactive';
   phrSupprimerAntecedents:P:='Supprimer pour #1 les images de: #2';
-  phrChangerDessin:P:='Changer le dessin de #1, particularités: #2';
+  phrChangerDessin:P:='Changer le dessin de #1, particularitÃ©s: #2';
 
 {#pragma phrases pour fourniture de texte}
   phrTexteFigure:P:='Texte de la figure';
-  phrLigneCreation:P:='Phrase de création de #1';
-  phrLigneCreationAuDelaDe:P:='Phrases de création au-delà de #1';
-  phrDernierLibreBouge:P:='Nom du dernier objet libre bougé';
+  phrLigneCreation:P:='Phrase de crÃ©ation de #1';
+  phrLigneCreationAuDelaDe:P:='Phrases de crÃ©ation au-delÃ  de #1';
+  phrDernierLibreBouge:P:='Nom du dernier objet libre bougÃ©';
 	phrNomPilotableAuClavier:P:='Nom de l''objet pilotable au clavier';
 
-  phrBisObjetDessinable:P:='Objet dessinable #1, particularités: #2';
-	phrBisSphere:P:='#4 sphère de centre #2 et de rayon #3 (unité #1)';
+  phrBisObjetDessinable:P:='Objet dessinable #1, particularitÃ©s: #2';
+	phrBisSphere:P:='#4 sphÃ¨re de centre #2 et de rayon #3 (unitÃ© #1)';
 
 	MotBlanc:P:='blanc';
 	MotNoir:P:='noir';
 	MotGris:P:='gris';
-	MotGrisFonce:P:='gris foncé';
+	MotGrisFonce:P:='gris foncÃ©';
 	MotRose:P:='rose';
-	MotRoseFonce:P:='rose foncé';
+	MotRoseFonce:P:='rose foncÃ©';
 	MotRouge:P:='rouge';
-	MotRougeFonce:P:='rouge foncé';
+	MotRougeFonce:P:='rouge foncÃ©';
 	MotCiel:P:='ciel';
-	MotCielFonce:P:='ciel foncé';
+	MotCielFonce:P:='ciel foncÃ©';
 	MotBleu:P:='bleu';
-	MotBleuFonce:P:='bleu foncé';
+	MotBleuFonce:P:='bleu foncÃ©';
 	MotJaune:P:='jaune';
-	MotJauneFonce:P:='jaune foncé';
+	MotJauneFonce:P:='jaune foncÃ©';
 	MotVert:P:='vert';
-	MotVertFonce:P:='vert foncé';
-	MotMarqueNonDessinee:P:='marque non dessinée';
-	MotNomNonDessine:P:='nom non dessiné';
-	MotTirete:P:='tireté';
-	MotTraitEpais:P:='trait épais';
-	MotNonGradue:P:='non gradué';
-	MotChiffre:P:='avec marques numériques';
+	MotVertFonce:P:='vert foncÃ©';
+	MotMarqueNonDessinee:P:='marque non dessinÃ©e';
+	MotNomNonDessine:P:='nom non dessinÃ©';
+	MotTirete:P:='tiretÃ©';
+	MotTraitEpais:P:='trait Ã©pais';
+	MotNonGradue:P:='non graduÃ©';
+	MotChiffre:P:='avec marques numÃ©riques';
 	MotQuadrille:P:='avec quadrillage';
 	MotOpaque:P:='opaque';
 	MothHorizontal:P:='hachures horizontales';
 	MothVertical:P:='hachures verticales';
 	MothDiagonal:P:='hachures diagonales';
 	MothDiagonalInverse:P:='hachures diagonales inverses';
-	MotNonDessine:P:='non dessiné';
-	MotPointsLies:P:='points liés';
+	MotNonDessine:P:='non dessinÃ©';
+	MotPointsLies:P:='points liÃ©s';
 	MotEspace:P:='Espace';
-	MotDegre:P:='degré';
+	MotDegre:P:='degrÃ©';
 	MotRadian:P:='radian';
 	MotModifiable:P:='modifiable';
 	MotNonModifiable:P:='non modifiable';
-	MotRelatifFenetre:P:='/ fenêtre';
+	MotRelatifFenetre:P:='/ fenÃªtre';
 	MotRelatifArc:P:='/ arc';
 	MotRelatifCercle:P:='/ cercle';
 	MotRelatifSegment:P:='/ segment';
-	MotRelatifRepereDemiDroite:P:='/ repère de la demi-droite';
+	MotRelatifRepereDemiDroite:P:='/ repÃ¨re de la demi-droite';
 	MotRelatifUxyz:P:='/ Uxyz';
 	MotEnBoucle:P:='en boucle';
-	MotRelatifRepereDroite:P:='/ repère de la droite';
+	MotRelatifRepereDroite:P:='/ repÃ¨re de la droite';
 	MotOuvert:P:='ouvert';
-	MotFerme:P:='fermé';
-	MotDessine:P:='dessiné';
-	MotPointsNonLies:P:='points non liés';
+	MotFerme:P:='fermÃ©';
+	MotDessine:P:='dessinÃ©';
+	MotPointsNonLies:P:='points non liÃ©s';
 	MotPointsFins:P:='points fins';
 	MotMarqueFine:P:='marque fine';
-	MotMarqueEpaisse:P:='marque épaisse';
+	MotMarqueEpaisse:P:='marque Ã©paisse';
 	motNomAuDessus:P:='nom au-dessus';
 	motNomAuDessous:P:='nom au-dessous';
-	motNomAdroite:P:='nom à droite';
-	motNomAgauche:P:='nom à gauche';
+	motNomAdroite:P:='nom Ã  droite';
+	motNomAgauche:P:='nom Ã  gauche';
 	motLargeurImage:P:='largeur de l''image';
-	motUniteUxyz:P:='unité de longueur Uxyz';
+	motUniteUxyz:P:='unitÃ© de longueur Uxyz';
 	MotNoirEtBlanc:P:='noir et blanc';
 	MotCouleur:P:='couleur';
 	MotPoint:P:='point';
@@ -499,54 +499,54 @@ Case NumeroPhrase of
 	MotCourbe:P:='courbe';
 	MotCercle:P:='cercle';
 	MotArc:P:='arc de cercle';
-	MotRepere:P:='repère';
-	MotNombreReel:P:='nombre réel';
+	MotRepere:P:='repÃ¨re';
+	MotNombreReel:P:='nombre rÃ©el';
 	Motvecteur:P:='vecteur';
 	MotFonction:P:='fonction';
 	MotTransformation:P:='transformation';
 	MotPlan:P:='plan';
 	MotPolygoneConvexe:P:='polygone convexe';
   MotAffichage:P:='affichage';
-  MotSphere:P:='sphère';
-  MotCone:P:='cône';
+  MotSphere:P:='sphÃ¨re';
+  MotCone:P:='cÃ´ne';
   MotAvec:P:='avec';
   MotSans:P:='sans';
-  MotTroncDeCone:P:='tronc de cône';
+  MotTroncDeCone:P:='tronc de cÃ´ne';
   MotCylindre:P:='cylindre';
-  MotPolyedreConvexe:P:='polyèdre convexe';
+  MotPolyedreConvexe:P:='polyÃ¨dre convexe';
   MotSuite:P:='suite';
   MotMain:P:='main';
-  MotUniteDeLongueur:P:='unité de longueur';
+  MotUniteDeLongueur:P:='unitÃ© de longueur';
   MotCommande:P:='commande';
-  MotFonctionA2Variables:P:='fonction à 2 variables';
-  MotFonctionA3Variables:P:='fonction à 3 variables';
-  MotPatronPolyedre:P:='patron de polyèdre';
-  MotCalotteSpherique:P:='calotte sphérique';{PS actuellement inutilisé}
-  MotVectoriseCouleur:P:='vectorisée en couleur';{type de copie :}
-  MotVectoriseNoirEtBlanc:P:='vectorisée en noir et blanc';{type de copie :}
+  MotFonctionA2Variables:P:='fonction Ã  2 variables';
+  MotFonctionA3Variables:P:='fonction Ã  3 variables';
+  MotPatronPolyedre:P:='patron de polyÃ¨dre';
+  MotCalotteSpherique:P:='calotte sphÃ©rique';{PS actuellement inutilisÃ©}
+  MotVectoriseCouleur:P:='vectorisÃ©e en couleur';{type de copie :}
+  MotVectoriseNoirEtBlanc:P:='vectorisÃ©e en noir et blanc';{type de copie :}
   MotPointParPointCouleur:P:='point par point en couleur';{type de copie :}
-  MotPointLiePilote1:P:='lignes de niveau du premier paramètre';
-  MotPointLiePilote2:P:='lignes de niveau du deuxième paramètre';
+  MotPointLiePilote1:P:='lignes de niveau du premier paramÃ¨tre';
+  MotPointLiePilote2:P:='lignes de niveau du deuxiÃ¨me paramÃ¨tre';
 {
 #pragma  *****************************************
 #pragma  ***  TABLE DE CHAINES POUR LES MENUS  ***
 #pragma  *****************************************
 }
-	cm_Creer:P:='&Créer';
+	cm_Creer:P:='&CrÃ©er';
 		cm_Point:P:='&Point';
 			cm_PointMobile:P:='&Point libre';
 				cm_PointLibre:P:='Dans l''&espace';
-				cm_PointACoordonneesEntieres:P:='A coordonnées &entières';
+				cm_PointACoordonneesEntieres:P:='A coordonnÃ©es &entiÃ¨res';
 				cm_PointMobileSurSegment:P:='Sur un &segment';
 				cm_PointMobileSurdemiDroite:P:='Sur une de&mi-droite';
 				cm_PointMobileSurDroite:P:='Sur une &droite';
 				cm_PointMobileSurCercle:P:='Sur un ce&rcle';
 				cm_PointMobileSurArc:P:='Sur un &arc';
-				cm_PointaAbscisseEntiere:P:='A a&bscisse entière';
+				cm_PointaAbscisseEntiere:P:='A a&bscisse entiÃ¨re';
 				cm_PointMobileDansPlan:P:='Dans un &plan';
 				cm_pointLibreDansPolygone:P:='Dans un pol&ygone';
-				cm_pointLibreSurSphere:P:='Sur une sp&hère';
-			cm_pointRepere:P:='Point &repéré';
+				cm_pointLibreSurSphere:P:='Sur une sp&hÃ¨re';
+			cm_pointRepere:P:='Point &repÃ©rÃ©';
 				cm_pointRepereEspace:P:='Dans l''&espace';
 				cm_PointReperedansPlan:P:='Dans un &plan';
 				cm_PointRepereSurDroite:P:='Sur une &droite';
@@ -555,195 +555,195 @@ Case NumeroPhrase of
 			cm_interDroitePlan:P:='Intersection droite-plan';
 			cm_InterDroiteCercle:P:='I&ntersection droite-cercle';{sous-menu dans les GPchaines}
 			cm_InterCercles:P:='In&tersection 2 cercles';{sous-menu dans les GPchaines}
-			cm_InterDroiteSphere:P:='Intersection droite-&sphère';
+			cm_InterDroiteSphere:P:='Intersection droite-&sphÃ¨re';
 				cm_InterDroiteSphere2pts:P:='&2 points';
-				cm_InterDroiteSphere1pt:P:='&Deuxième point';
+				cm_InterDroiteSphere1pt:P:='&DeuxiÃ¨me point';
 			cm_Milieu:P:='&Milieu';
 			cm_Centre:P:='&Centre (divers)';{sous-menu dans les GPchaines}
 			cm_Barycentre:P:='&Barycentre';
 			cm_Transformes:P:='P&oint image par';
-				cm_ParPredefinie:P:='&Transformation déjà créée';
-				cm_ParSymetrieAxiale:P:='Symétrie &axiale';
-				cm_ParSymetrieCentrale:P:='Symétrie &centrale';
+				cm_ParPredefinie:P:='&Transformation dÃ©jÃ  crÃ©Ã©e';
+				cm_ParSymetrieAxiale:P:='SymÃ©trie &axiale';
+				cm_ParSymetrieCentrale:P:='SymÃ©trie &centrale';
 				cm_ParTranslation:P:='Translation (&vecteur)';
 				cm_ParTranslationPointImage:P:='Tra&nslation (point-image)';
 				cm_parRotationAxeAngle:P:='&Rotation (axe-angle)';
-				cm_ParHomRapport:P:='&Homothétie (centre-rapport)';
-				cm_ParHomImage:P:='H&omothétie (centre-point-image)';
-				cm_ParSymetriePlane:P:='Symétrie par rapport à un plan';
+				cm_ParHomRapport:P:='&HomothÃ©tie (centre-rapport)';
+				cm_ParHomImage:P:='H&omothÃ©tie (centre-point-image)';
+				cm_ParSymetriePlane:P:='SymÃ©trie par rapport Ã  un plan';
 				cm_ParProjectionOrthogonaleSurPlan:P:='Pro&jection orthogonale sur un plan';
 				cm_ParProjectionOrthogonaleSurDroite:P:='Projection orthogonale sur une &droite';
-        cm_parProjectionSurPlanParallelementADroite:P:='Projection sur plan parallèlement à droite';
+        cm_parProjectionSurPlanParallelementADroite:P:='Projection sur plan parallÃ¨lement Ã  droite';
 {#pragma -----------------------------------------------------------}
 		cm_Ligne:P:='L&igne';
 			cm_Droite:P:='&Droite(s)';
-				cm_Droites2pts:P:='Définies par &2 points';
-				cm_Parallele:P:='&Parallèle';
-				cm_droitePerpendiculaireAplan:P:='Perpe&ndiculaire à un plan';
-				cm_droitePerpendiculaireAdroite:P:='Perpendiculaire à une &droite';
+				cm_Droites2pts:P:='DÃ©finies par &2 points';
+				cm_Parallele:P:='&ParallÃ¨le';
+				cm_droitePerpendiculaireAplan:P:='Perpe&ndiculaire Ã  un plan';
+				cm_droitePerpendiculaireAdroite:P:='Perpendiculaire Ã  une &droite';
 				cm_droiteInterPlans:P:='I&ntersection de 2 plans';
 				cm_Bissectrice:P:='&Bissectrice';
 				cm_DroiteImage:P:='&Image d''une droite';
 				cm_DroiteVecteurDirecteur:P:='Point et &vecteur directeur';
-				cm_DroiteAvecRepere:P:='Munie d''un &repère';
-        cm_droiteNommeeDeuxPoints:P:='&Nommée définie par 2 points';
+				cm_DroiteAvecRepere:P:='Munie d''un &repÃ¨re';
+        cm_droiteNommeeDeuxPoints:P:='&NommÃ©e dÃ©finie par 2 points';
       cm_DemiDroite:P:='De&mi-droite(s)';{sous-menu dans les GPchaines}
       cm_segment:P:='&Segment(s)';{sous-menu dans les GPchaines}
 			cm_polygoneGE:P:='&Polygone convexe';
-				cm_PolygoneConvexeParSommets:P:='&Défini par ses sommets';
-				cm_sectionPlanPolyedre:P:='&Section d''un polyèdre par un plan';
+				cm_PolygoneConvexeParSommets:P:='&DÃ©fini par ses sommets';
+				cm_sectionPlanPolyedre:P:='&Section d''un polyÃ¨dre par un plan';
 				cm_polygoneImage:P:='&Image d''un polygone';
-				cm_polygoneRegulier:P:='Polygone &régulier';
+				cm_polygoneRegulier:P:='Polygone &rÃ©gulier';
 				cm_polygoneEnveloppe:P:='&Enveloppe convexe';
 			cm_Cercle:P:='&Cercle';
-				cm_CerPlanCentreRayon:P:='Défini par plan, centre et &rayon';
-				cm_cerAxePoint:P:='Défini par &axe et point';
-				cm_CerPlancentrePoint:P:='Défini par plan, centre et &point';
+				cm_CerPlanCentreRayon:P:='DÃ©fini par plan, centre et &rayon';
+				cm_cerAxePoint:P:='DÃ©fini par &axe et point';
+				cm_CerPlancentrePoint:P:='DÃ©fini par plan, centre et &point';
 				cm_CerCirconscrit:P:='&Circonscrit';
 				cm_CerInscrit:P:='&Inscrit';
-				cm_interPlanSphere:P:='&Section d''une sphère par un plan';
-				cm_cercleInterSpheres:P:='I&ntersection de 2 sphères';
+				cm_interPlanSphere:P:='&Section d''une sphÃ¨re par un plan';
+				cm_cercleInterSpheres:P:='I&ntersection de 2 sphÃ¨res';
 			cm_ArcAxeOrigineExtremite:P:='&Arc de cercle';
 			cm_Courbe:P:='C&ourbe';
-				cm_courbeParametree:P:='&Courbe paramétrée';
+				cm_courbeParametree:P:='&Courbe paramÃ©trÃ©e';
 				cm_CourbeLieu:P:='&Lieu d''un point';
 				cm_grapheFonction:P:='&Graphe d''une fonction';
       cm_maillage:P:='&Maillage';
-      	cm_grapheFonctionA2variables:P:='&Graphe d''une fonction à 2 variables';
+      	cm_grapheFonctionA2variables:P:='&Graphe d''une fonction Ã  2 variables';
         cm_lieuA2pilotes:P:='&Lieu d''un point avec 2 pilotes';
 {#pragma -----------------------------------------------------------}
 	cm_Plan:P:='P&lan';
-		cm_PlanParallele:P:='&Parallèle à un plan';
-		cm_PlanPerpendiculaire:P:='P&erpendiculaire à une droite';
-		cm_PlanMediateur:P:='&Médiateur';
-		cm_planEquation:P:='&Défini par une équation';
-		cm_planRepere:P:='Muni d''un &repère';
-		cm_planParalleleA2droites:P:='Para&llèle à deux droites';
-		cm_planNommeTroisPoints:P:='&Nommé défini par trois points';
-		cm_planPointdroite:P:='Défini par &un point et une droite';
-		cm_planDeuxDroites:P:='Défini par &deux droites';
+		cm_PlanParallele:P:='&ParallÃ¨le Ã  un plan';
+		cm_PlanPerpendiculaire:P:='P&erpendiculaire Ã  une droite';
+		cm_PlanMediateur:P:='&MÃ©diateur';
+		cm_planEquation:P:='&DÃ©fini par une Ã©quation';
+		cm_planRepere:P:='Muni d''un &repÃ¨re';
+		cm_planParalleleA2droites:P:='Para&llÃ¨le Ã  deux droites';
+		cm_planNommeTroisPoints:P:='&NommÃ© dÃ©fini par trois points';
+		cm_planPointdroite:P:='DÃ©fini par &un point et une droite';
+		cm_planDeuxDroites:P:='DÃ©fini par &deux droites';
 {#pragma -----------------------------------------------------------}
 	cm_Transformation:P:='&Transformation';
-		cm_SymetriePlane:P:='Symétrie par rapport à un &plan';
-		cm_SymetrieAxiale:P:='Symétrie &axiale';
-		cm_SymetrieCentrale:P:='Symétrie &centrale';
+		cm_SymetriePlane:P:='SymÃ©trie par rapport Ã  un &plan';
+		cm_SymetrieAxiale:P:='SymÃ©trie &axiale';
+		cm_SymetrieCentrale:P:='SymÃ©trie &centrale';
 		cm_Translation:P:='&Translation (vecteur)';
 		cm_TranslationPointImage:P:='Tra&nslation (point-image)';
 		cm_RotAngleNum:P:='&Rotation (axe-angle)';
 		cm_RotAxePointImage:P:='Rotation (axe &et 2 points)';
-		cm_HomothetieDefinieParRapport:P:='&Homothétie (centre-rapport)';
-		cm_HomothetieDefinieParImage:P:='H&omothétie (centre-point-image)';
-		cm_Composee:P:='Com&posée de 2 transformations';
+		cm_HomothetieDefinieParRapport:P:='&HomothÃ©tie (centre-rapport)';
+		cm_HomothetieDefinieParImage:P:='H&omothÃ©tie (centre-point-image)';
+		cm_Composee:P:='Com&posÃ©e de 2 transformations';
 {#pragma -----------------------------------------------------------}
-		cm_Numerique:P:='&Numérique';
-			cm_VariableEntiere:P:='Variable &entière libre dans un intervalle';
-			cm_VariableReelle:P:='Variable &réelle libre dans un intervalle';
-			cm_VariableEntierelibre:P:='Variable e&ntière libre';
-			cm_VariableReelleLibre:P:='Variable r&éelle libre';
-			cm_CalculGeometrique:P:='Calcul &géométrique';
+		cm_Numerique:P:='&NumÃ©rique';
+			cm_VariableEntiere:P:='Variable &entiÃ¨re libre dans un intervalle';
+			cm_VariableReelle:P:='Variable &rÃ©elle libre dans un intervalle';
+			cm_VariableEntierelibre:P:='Variable e&ntiÃ¨re libre';
+			cm_VariableReelleLibre:P:='Variable r&Ã©elle libre';
+			cm_CalculGeometrique:P:='Calcul &gÃ©omÃ©trique';
 				cm_CalRayonCercle:P:='&Rayon d''un cercle';
 				cm_CalAireTriangle:P:='Aire d''un &triangle';
-				cm_CalDistancePointDroite:P:='Distance d''un point à une &droite';
-				cm_CalDistancePointPlan:P:='D&istance d''un point à un plan';
+				cm_CalDistancePointDroite:P:='Distance d''un point Ã  une &droite';
+				cm_CalDistancePointPlan:P:='D&istance d''un point Ã  un plan';
 				cm_CalAireConvexe:P:='Aire d''un conve&xe';
-				cm_CalAngleGeometrique:P:='Angle &géométrique';
+				cm_CalAngleGeometrique:P:='Angle &gÃ©omÃ©trique';
 				cm_CalVolumeSolide:P:='&Volume d''un solide';
 				cm_CalAbscissePointSurDroite:P:='&Abscisse d''un point sur une droite';
 				cm_CalAbscissePointEspace:P:='A&bscisse d''un point dans l''espace';
-				cm_CalOrdonneePointEspace:P:='&Ordonnée d''un point dans l''espace';
+				cm_CalOrdonneePointEspace:P:='&OrdonnÃ©e d''un point dans l''espace';
 				cm_calCotePointEspace:P:='&Cote d''un point dans l''espace';
 				cm_CalAbscisseVecteur:P:='Ab&scisse d''un vecteur';
-				cm_CalOrdonneeVecteur:P:='Ordo&nnée d''un vecteur';
+				cm_CalOrdonneeVecteur:P:='Ordo&nnÃ©e d''un vecteur';
 				cm_CalCoteVecteur:P:='Cote d''&un vecteur';
-				cm_perimetrePolygone:P:='&Périmètre d''un polygone';
-			cm_CalculAlgebrique:P:='Calcul &algébrique';
-      cm_fonction:P:='&Fonction numérique';{sous-menu dans les GPchaines}
-			cm_suiteNonRecurrente:P:='&Suite non récurrente';
-			cm_suiteRecurrenteDordre1:P:='Suite récurrente d''ordre &1';
-			cm_suiteRecurrenteDordre2:P:='Suite récurrente d''ordre &2';
+				cm_perimetrePolygone:P:='&PÃ©rimÃ¨tre d''un polygone';
+			cm_CalculAlgebrique:P:='Calcul &algÃ©brique';
+      cm_fonction:P:='&Fonction numÃ©rique';{sous-menu dans les GPchaines}
+			cm_suiteNonRecurrente:P:='&Suite non rÃ©currente';
+			cm_suiteRecurrenteDordre1:P:='Suite rÃ©currente d''ordre &1';
+			cm_suiteRecurrenteDordre2:P:='Suite rÃ©currente d''ordre &2';
       cm_indicePremierNul:P:='&Indice du premier terme nul d''une suite';
 {#pragma -----------------------------------------------------------}
-		cm_Repere:P:='&Repère';
-		cm_UniteDeLongueur:P:='&Unité de longueur';
+		cm_Repere:P:='&RepÃ¨re';
+		cm_UniteDeLongueur:P:='&UnitÃ© de longueur';
 		cm_Vecteur:P:='&Vecteur';
 			cm_Calculvectoriel:P:='&Expression vectorielle';
-			cm_VecteurRepere:P:='Donné par ses &coordonnées';
+			cm_VecteurRepere:P:='DonnÃ© par ses &coordonnÃ©es';
 {#pragma -----------------------------------------------------------}
 		cm_solide:P:='&Solide';
-			cm_polyedre:P:='&Polyèdre convexe';
-				cm_polyedreConvexe:P:='&Défini par ses sommets';
-				cm_InterPolyedreDemiEspace:P:='Intersection polyèdre/demi-&espace';
-				cm_InterPolyedres:P:='Inter&section de deux polyèdres';
-				cm_polyedreImage:P:='&Image d''un polyèdre';
-				cm_prismeRegulier:P:='&Prisme régulier';
-				cm_pyramideReguliere:P:='P&yramide régulière';
+			cm_polyedre:P:='&PolyÃ¨dre convexe';
+				cm_polyedreConvexe:P:='&DÃ©fini par ses sommets';
+				cm_InterPolyedreDemiEspace:P:='Intersection polyÃ¨dre/demi-&espace';
+				cm_InterPolyedres:P:='Inter&section de deux polyÃ¨dres';
+				cm_polyedreImage:P:='&Image d''un polyÃ¨dre';
+				cm_prismeRegulier:P:='&Prisme rÃ©gulier';
+				cm_pyramideReguliere:P:='P&yramide rÃ©guliÃ¨re';
 				cm_polyedreEnveloppe:P:='Enve&loppe convexe';
-			cm_sphereCentreRayon:P:='&Sphère';
+			cm_sphereCentreRayon:P:='&SphÃ¨re';
 			cm_cylindreAxeRayon:P:='C&ylindre';
-			cm_cone:P:='&Cône';
-			cm_troncDeCone:P:='&Tronc de Cône';
-			cm_calotteSpherique:P:='Ca&lotte sphérique';
-			cm_patronPolyedre:P:='P&atron d''un polyèdre';
+			cm_cone:P:='&CÃ´ne';
+			cm_troncDeCone:P:='&Tronc de CÃ´ne';
+			cm_calotteSpherique:P:='Ca&lotte sphÃ©rique';
+			cm_patronPolyedre:P:='P&atron d''un polyÃ¨dre';
 {#pragma -----------------------------------------------------------}
 		cm_Affichage:P:='&Affichage';
-			cm_F9ScalaireDejaDefini:P:='&Variable numérique déjà définie';
+			cm_F9ScalaireDejaDefini:P:='&Variable numÃ©rique dÃ©jÃ  dÃ©finie';
 			cm_affichageLongueurSegment:P:='&Longueur d''un segment';
-			cm_F9CoordonneesPoint:P:='&Coordonnées d''un point';
+			cm_F9CoordonneesPoint:P:='&CoordonnÃ©es d''un point';
 			cm_AffichageEquationPlan:P:='&Equation d''un plan';
       cm_affichageTexte:P:='&Texte';
 {#pragma -----------------------------------------------------------}
 		cm_Commande:P:='C&ommande';
-			cm_ComCreationIterative:P:='Création &itérative';
+			cm_ComCreationIterative:P:='CrÃ©ation &itÃ©rative';
 			cm_ComDessin:P:='Dessin en &bloc';
-			cm_ComDessinParEtapes:P:='Dessin par &étapes';
+			cm_ComDessinParEtapes:P:='Dessin par &Ã©tapes';
 			cm_ComTrace:P:='&Trace';
 			cm_ComAffectation:P:='Affectations &directes';
-			cm_ComPosition:P:='Affectations &mémorisées';
-			cm_ComAleatoire:P:='Affectations &aléatoires';
+			cm_ComPosition:P:='Affectations &mÃ©morisÃ©es';
+			cm_ComAleatoire:P:='Affectations &alÃ©atoires';
 			cm_comChangementDeVue:P:='C&hangement de vue';
-				cm_ComVueMemorisee:P:='Par &mémorisation';
+				cm_ComVueMemorisee:P:='Par &mÃ©morisation';
 				cm_comPlanDeFace:P:='Par choix d''un plan de &face';
 				cm_comRotationRelative:P:='Par rotation &relative';
 				cm_comRotationAbsolue:P:='Par rotation &absolue';
-			cm_ComTraceALaDemande:P:='Trace à la &demande';
-			cm_ComSelection:P:='Sélection pour &pilotage au clavier';
-			cm_ComRepetition:P:='&Répétition de commandes';
+			cm_ComTraceALaDemande:P:='Trace Ã  la &demande';
+			cm_ComSelection:P:='SÃ©lection pour &pilotage au clavier';
+			cm_ComRepetition:P:='&RÃ©pÃ©tition de commandes';
 			cm_ComNettoyageTraces:P:='&Sortie d''un mode Trace';
-			cm_comProjectionOblique:P:='Projection &oblique paramétrée';
+			cm_comProjectionOblique:P:='Projection &oblique paramÃ©trÃ©e';
       cm_comTableauDeValeurs:P:='Tableau de &valeurs';
 {#pragma -----------------------------------------------------------}
 	cm_Piloter:P:='&Piloter';{sous-menu dans les GPchaines}
 {#pragma -----------------------------------------------------------}
 	cm_Afficher:P:='&Afficher';
-		cm_SelectionTraces:P:='&Sélection trace';
+		cm_SelectionTraces:P:='&SÃ©lection trace';
 		cm_ModeTrace:P:='Mode &trace (bascule)';
-		cm_ModeTraceAlaDemande:P:='Mode trace à la &demande (bascule)';
+		cm_ModeTraceAlaDemande:P:='Mode trace Ã  la &demande (bascule)';
 		cm_Rappel:P:='&Rappels (F2)';
 		cm_Texte:P:='&Commentaire (F3)';
-		cm_Lettres:P:='&Noms des points affichés (maj N)';
-		cm_SeparerLettres:P:='Séparer &les noms des points (maj S)';
-		cm_OxyDessine:P:='Repère R&xyz affiché (maj R)';
+		cm_Lettres:P:='&Noms des points affichÃ©s (maj N)';
+		cm_SeparerLettres:P:='SÃ©parer &les noms des points (maj S)';
+		cm_OxyDessine:P:='RepÃ¨re R&xyz affichÃ© (maj R)';
 		cm_FilDeFer:P:='Figure en &fil de fer';
-		cm_PartiesCacheesEnPointille :P:='&Parties cachées en pointillé';
-		cm_ModeDeLoin:P:='Tra&its épais (bascule)';
+		cm_PartiesCacheesEnPointille :P:='&Parties cachÃ©es en pointillÃ©';
+		cm_ModeDeLoin:P:='Tra&its Ã©pais (bascule)';
 		cm_ZoomIn:P:='&Agrandir (>)';
-		cm_ZoomOut:P:='Réd&uire (<)';
-		cm_vuePlanIsole:P:='&Plan isolé';
+		cm_ZoomOut:P:='RÃ©d&uire (<)';
+		cm_vuePlanIsole:P:='&Plan isolÃ©';
 {#pragma -----------------------------------------------------------}
 	cm_Divers:P:='&Divers';
 		cm_Style:P:='&Style crayon';
 		cm_LimiteCadre:P:='&Limiter des dessins';
 		cm_Decadrer:P:='&Ne pas limiter des dessins';
 		cm_ModifierDupliquer:P:='&Modifier/Dupliquer (Ctrl M)';
-		cm_RepeteCommandeEnCours:P:='Répé&ter (Ctrl B)';
+		cm_RepeteCommandeEnCours:P:='RÃ©pÃ©&ter (Ctrl B)';
 		cm_RetraitObjet:P:='S&upprimer';
 		cm_Renommer:P:='&Renommer';
 		cm_Historique:P:='&Historique';
 		cm_Filtrer:P:='&Filtrer';{sous-menu dans les GPchaines}
-		cm_Proteger:P:='&Protéger';
-		cm_DeProteger:P:='Déproté&ger';
+		cm_Proteger:P:='&ProtÃ©ger';
+		cm_DeProteger:P:='DÃ©protÃ©&ger';
 		cm_ModifierMenus:P:='M&odifier les menus';
-    cm_creerPrototype:P:='Créer un protot&ype';
+    cm_creerPrototype:P:='CrÃ©er un protot&ype';
 {#pragma -----------------------------------------------------------}
 	cm_Editer:P:='&Editer';{sous-menu dans les GPchaines}
 {#pragma -----------------------------------------------------------}
@@ -754,74 +754,74 @@ Case NumeroPhrase of
 		cm_ozxDeFace:P:='Vue standard avec o&zx de face (F9)';
 		cm_planDeFace:P:='Vue avec un &autre plan de face';
 		cm_planDeFaceMaintenu:P:='Plan de face &maintenu de face';
-		cm_vuePrecedente:P:='Vue &précédente (F11)';
+		cm_vuePrecedente:P:='Vue &prÃ©cÃ©dente (F11)';
 		cm_vueSuivante:P:='Vue &suivante (F12)';
 		cm_projectionOblique:P:='Projection &oblique';
-		cm_parametresProjection:P:='Pa&ramètres de projection';
+		cm_parametresProjection:P:='Pa&ramÃ¨tres de projection';
 {#pragma -----------------------------------------------------------}
   cm_Prototype:P:='&Objet selon prototype';
 
 {************************************************************************
 ***  TABLE DE CHAINES POUR LES PHRASES D''INVITE ***}
 	phrInvCote:P:=' Cote:';
-	phrInvPolyedreAntecedent:P:='Polyèdre (de départ):';
-	phrInvPolyedreImage:P:='Polyèdre image:';
+	phrInvPolyedreAntecedent:P:='PolyÃ¨dre (de dÃ©part):';
+	phrInvPolyedreImage:P:='PolyÃ¨dre image:';
 	phrInvNomDeLaCalotte:P:='Nom de la calotte:';
-	phrInvNomDuPerimetre:P:='Nom du périmètre:';
-	phrInvPremiereSphere:P:='Première sphère:';
-	phrInvDeuxiemeSphere:P:='Deuxième sphère:';
+	phrInvNomDuPerimetre:P:='Nom du pÃ©rimÃ¨tre:';
+	phrInvPremiereSphere:P:='PremiÃ¨re sphÃ¨re:';
+	phrInvDeuxiemeSphere:P:='DeuxiÃ¨me sphÃ¨re:';
 	phrInvPremierPlan:P:='Premier plan:';
-	phrInvDeuxiemePlan:P:='Deuxième plan:';
+	phrInvDeuxiemePlan:P:='DeuxiÃ¨me plan:';
 	phrInvPlanPassantPar:P:='Plan passant par:';
 	phrInvNomDuPlan:P:='Nom du plan:';
-	phrInvDeuxiemePolyedre:P:='Deuxième polyèdre:';
-	phrInvPolygoneAntecedent:P:='Polygone antécédent:';
+	phrInvDeuxiemePolyedre:P:='DeuxiÃ¨me polyÃ¨dre:';
+	phrInvPolygoneAntecedent:P:='Polygone antÃ©cÃ©dent:';
 	phrInvPolygoneImage:P:='Polygone image:';
 	phrInvVecteurDirecteur:P:='Vecteur directeur:';
-	phrInvTroisiemeVecteur:P:='Troisième vecteur:';
-	phrInvNomDuPlanAvecRepere:P:='plan (3 points ou muni d''un repère):';
+	phrInvTroisiemeVecteur:P:='TroisiÃ¨me vecteur:';
+	phrInvNomDuPlanAvecRepere:P:='plan (3 points ou muni d''un repÃ¨re):';
 	phrInvPlanAmettreDeFace:P:='Mettre aussi ce plan de face:';
 	phrInvNomIntersection:P:='Nom de l''intersection:';
-	phrInvPremierPolyedre:P:='Premier polyèdre:';
-	phrInvNomDuPolyedre:P:='Nom du polyèdre:';
+	phrInvPremierPolyedre:P:='Premier polyÃ¨dre:';
+	phrInvNomDuPolyedre:P:='Nom du polyÃ¨dre:';
 	phrInvBornesPourLeDessin:P:='Bornes pour le dessin:';
 	phrInvEtPerpendiculaireAuPlan:P:='et perpendiculaire au plan:';
-	phrInvEtParalleleAuPlan:P:='et parallèle au plan:';
+	phrInvEtParalleleAuPlan:P:='et parallÃ¨le au plan:';
 	phrInvExpressionDeLaCoteZ:P:='Expression de la cote Z:';
 	phrInvPointDuPremierDemiPlan:P:='Point du premier demi-plan:';
-	phrInvPointDuDeuxiemeDemiPlan:P:='Point du deuxième demi-plan:';
+	phrInvPointDuDeuxiemeDemiPlan:P:='Point du deuxiÃ¨me demi-plan:';
 	phrInvNomDuConvexe:P:='Nom du convexe:';
-	phrInvNomDeLaSphere:P:='Nom de la sphère:';
+	phrInvNomDeLaSphere:P:='Nom de la sphÃ¨re:';
 	phrInvNomDuVolume:P:='Nom du volume:';
 	phrInvNomDuSolide:P:='Nom du solide:';
-	phrInvPlanFrontiere:P:='Plan frontière:';
+	phrInvPlanFrontiere:P:='Plan frontiÃ¨re:';
 	phrInvPointDuDemiEspace:P:='Point du demi-espace:';
 	phrInvNomDeLaCote:P:='Nom de la cote:';
 	phrInvVecteurAxial:P:='Vecteur axial:';
 	phrInvAbscisseVersLavant:P:='Abscisse (+ vers l''avant):';
-	phrInvOrdonneeVersLaDroite:P:='Ordonnée (+ vers la droite):';
+	phrInvOrdonneeVersLaDroite:P:='OrdonnÃ©e (+ vers la droite):';
 	phrInvCoteVersLeHaut:P:='Cote (+ vers le haut):';
-	phrInvNombreDetapes:P:='Nombre d''étapes (1 à 50):';
-	phrInvCoefficientDouverture:P:='Coefficient d''ouverture (0 à 1):';
+	phrInvNombreDetapes:P:='Nombre d''Ã©tapes (1 Ã  50):';
+	phrInvCoefficientDouverture:P:='Coefficient d''ouverture (0 Ã  1):';
 	phrInvNomDuPatron:P:='Nom du patron:';
 	phrInvSegmentAxial:P:='Axe (segment):';
 	phrInvNomDuCylindre:P:='Nom du cylindre:';
   phrInvPlanTroisPoints:P:='Plan (3 points):';
-	phrInvAbscisseDuProjete:P:='Abscisse du projeté (-2 à 2):';
-	phrInvOrdonneeDuProjete:P:='Ordonnée du projeté (-2 à 2):';
-	phrInvSommetDuCone:P:='Sommet du cône:';
+	phrInvAbscisseDuProjete:P:='Abscisse du projetÃ© (-2 Ã  2):';
+	phrInvOrdonneeDuProjete:P:='OrdonnÃ©e du projetÃ© (-2 Ã  2):';
+	phrInvSommetDuCone:P:='Sommet du cÃ´ne:';
 	phrInvCentreDeLaBase:P:='Centre de la base:';
 	phrInvRayonDeLaBase:P:='Rayon de la base:';
-	phrInvNomDuCone:P:='Nom du cône:';
+	phrInvNomDuCone:P:='Nom du cÃ´ne:';
 	phrInvCentreDeLaBase1:P:='Centre de la base 1:';
 	phrInvCentreDeLaBase2:P:='Centre de la base 2:';
 	phrInvRayonDeLaBase1:P:='Rayon de la base 1:';
 	phrInvRayonDeLaBase2:P:='Rayon de la base 2:';
-	phrInvNomDuTroncDeCone:P:='Nom du tronc de cône:';
+	phrInvNomDuTroncDeCone:P:='Nom du tronc de cÃ´ne:';
 	phrInvNomDuPrisme:P:='Nom du prisme:';
 	phrInvNomDeLaPyramide:P:='Nom de la pyramide:';
 	phrInvUnSommetDeLaBase:P:='Pour la base, nom d''un sommet:';
-	phrInvListePourPolyedreEnveloppe:P:='Liste de points, polygones ou polyèdres:';
+	phrInvListePourPolyedreEnveloppe:P:='Liste de points, polygones ou polyÃ¨dres:';
 	phrInvListePourPolygoneEnveloppe:P:='Liste de points ou polygones:';
   phrInvNombreDeValeurs:P:='Nombre de valeurs:';
 	phrInvBornesPourLaVariable1:P:='Bornes pour la variable 1:';
@@ -829,7 +829,7 @@ Case NumeroPhrase of
 	phrInvNomDuPremierPilote :P:='Nom du premier pilote:';
 	phrInvNomDuSecondPilote:P:='Nom du second pilote:';
   phrInvNomDuLieu:P:='Nom du lieu:';
-  phrUniteUxyz:P:='unité de longueur Uxyz';
+  phrUniteUxyz:P:='unitÃ© de longueur Uxyz';
 
 {TABLE DE CHAINES POUR LES TITRES ET COMMENTAIRES}
 
@@ -837,283 +837,283 @@ Case NumeroPhrase of
 	BasePhrTit+cm_PointLibre:P:='Point libre dans l''espace';
 	BasePhrTit+cm_PointMobileDansPlan:P:='Point libre dans un plan';
 	BasePhrTit+cm_PointLibreDansPolygone:P:='Point libre dans un polygone';
-	BasePhrTit+cm_PointLibreSurSphere:P:='Point libre sur une sphère';
+	BasePhrTit+cm_PointLibreSurSphere:P:='Point libre sur une sphÃ¨re';
 
-	BasePhrTit+cm_PointRepereEspace:P:='Point repéré dans l''espace';
-	BasePhrTit+cm_PointReperedansPlan:P:='Point repéré dans un plan';
-	BasePhrTit+cm_PointRepereSurDroite:P:='Point repéré sur une droite';
-	BasePhrTit+cm_PointRepereSurDemiDroite:P:='Point repéré sur une demi-droite';
+	BasePhrTit+cm_PointRepereEspace:P:='Point repÃ©rÃ© dans l''espace';
+	BasePhrTit+cm_PointReperedansPlan:P:='Point repÃ©rÃ© dans un plan';
+	BasePhrTit+cm_PointRepereSurDroite:P:='Point repÃ©rÃ© sur une droite';
+	BasePhrTit+cm_PointRepereSurDemiDroite:P:='Point repÃ©rÃ© sur une demi-droite';
 
 	BasePhrTit+cm_InterDroitePlan:P:='Intersection d''une droite et d''un plan';
-	BasePhrTit+cm_InterDroiteSphere2pts:P:='Intersection droite-sphère 2 points';
-	BasePhrTit+cm_InterDroiteSphere1pt:P:='Intersection droite-sphère 1 point';
+	BasePhrTit+cm_InterDroiteSphere2pts:P:='Intersection droite-sphÃ¨re 2 points';
+	BasePhrTit+cm_InterDroiteSphere1pt:P:='Intersection droite-sphÃ¨re 1 point';
 
-	BasePhrTit+cm_ParSymetriePlane:P:='Images par symétrie par rapport à un plan';
+	BasePhrTit+cm_ParSymetriePlane:P:='Images par symÃ©trie par rapport Ã  un plan';
 	BasePhrTit+cm_ParRotationAxeAngle:P:='Images par rotation axe-angle';
 	BasePhrTit+cm_ParProjectionOrthogonaleSurDroite:P:='Images par projection orthogonale sur une droite';
 	BasePhrTit+cm_ParProjectionOrthogonaleSurPlan:P:='Images par projection orthogonale sur un plan';
-	BasePhrTit+cm_ParProjectionSurPlanParallelementADroite:P:='Images par projection sur plan parallèlement à droite';
+	BasePhrTit+cm_ParProjectionSurPlanParallelementADroite:P:='Images par projection sur plan parallÃ¨lement Ã  droite';
 
 {PHRASES TITRES POUR LES LIGNES}
-	BasePhrTit+cm_Parallele:P:='Droite parallèle à une droite';
-	BasePhrTit+cm_DroitePerpendiculaireAdroite:P:='Droite perpendiculaire à une droite';
-	BasePhrTit+cm_DroitePerpendiculaireAplan:P:='Droite perpendiculaire à un plan';
+	BasePhrTit+cm_Parallele:P:='Droite parallÃ¨le Ã  une droite';
+	BasePhrTit+cm_DroitePerpendiculaireAdroite:P:='Droite perpendiculaire Ã  une droite';
+	BasePhrTit+cm_DroitePerpendiculaireAplan:P:='Droite perpendiculaire Ã  un plan';
 	BasePhrTit+cm_DroiteInterPlans:P:='Droite intersection de 2 plans';
-	BasePhrTit+cm_DroiteVecteurDirecteur:P:='Droite définie par point et vecteur directeur';
-	BasePhrTit+cm_CerPlanCentreRayon:P:='Cercle défini par plan, centre et rayon';
-	BasePhrTit+cm_CerAxePoint:P:='Cercle défini par axe et point';
-	BasePhrTit+cm_CerPlanCentrePoint:P:='Cercle défini par plan, centre et point';
-	BasePhrTit+cm_InterPlanSphere:P:='Intersection d''une sphère et d''un plan';
-	BasePhrTit+cm_CercleInterSpheres:P:='Intersection de deux sphères';
+	BasePhrTit+cm_DroiteVecteurDirecteur:P:='Droite dÃ©finie par point et vecteur directeur';
+	BasePhrTit+cm_CerPlanCentreRayon:P:='Cercle dÃ©fini par plan, centre et rayon';
+	BasePhrTit+cm_CerAxePoint:P:='Cercle dÃ©fini par axe et point';
+	BasePhrTit+cm_CerPlanCentrePoint:P:='Cercle dÃ©fini par plan, centre et point';
+	BasePhrTit+cm_InterPlanSphere:P:='Intersection d''une sphÃ¨re et d''un plan';
+	BasePhrTit+cm_CercleInterSpheres:P:='Intersection de deux sphÃ¨res';
 	BasePhrTit+cm_ArcAxeOrigineExtremite:P:='Arc de cercle';
-	BasePhrTit+cm_PolygoneConvexeParSommets:P:='Polygone convexe défini par ses sommets';
-	BasePhrTit+cm_SectionPlanPolyedre:P:='Section d''un polyèdre par un plan';
+	BasePhrTit+cm_PolygoneConvexeParSommets:P:='Polygone convexe dÃ©fini par ses sommets';
+	BasePhrTit+cm_SectionPlanPolyedre:P:='Section d''un polyÃ¨dre par un plan';
 	BasePhrTit+cm_PolygoneImage:P:='Polygone image';
-	BasePhrTit+cm_PolygoneRegulier:P:='Polygone régulier';
+	BasePhrTit+cm_PolygoneRegulier:P:='Polygone rÃ©gulier';
 	BasePhrTit+cm_PolygoneEnveloppe:P:='Polygone enveloppe convexe';
-  BasePhrTit+cm_grapheFonctionA2variables:P:='Graphe d''une fonction à 2 variables';
+  BasePhrTit+cm_grapheFonctionA2variables:P:='Graphe d''une fonction Ã  2 variables';
   BasePhrTit+cm_lieuA2pilotes:P:='Lieu d''un point avec 2 pilotes';
 
 {PHRASES TITRES POUR LES PLANS}
-	BasePhrTit+cm_PlanParallele:P:='Plan parallèle';
+	BasePhrTit+cm_PlanParallele:P:='Plan parallÃ¨le';
 	BasePhrTit+cm_PlanPerpendiculaire:P:='Plan perpendiculaire';
-	BasePhrTit+cm_PlanEquation:P:='Plan défini par une équation';
-	BasePhrTit+cm_PlanRepere:P:='Plan muni d''un repère';
-	BasePhrTit+cm_PlanMediateur:P:='Plan médiateur';
-	BasePhrTit+cm_PlanParalleleA2droites:P:='Plan parallèle à 2 droites';
-	BasePhrTit+cm_PlanNommeTroisPoints:P:='Plan nommé défini par 3 points';
-	BasePhrTit+cm_PlanPointDroite:P:='Plan défini par un point et une droite';
-	BasePhrTit+cm_PlanDeuxDroites:P:='Plan défini par deux droites';
+	BasePhrTit+cm_PlanEquation:P:='Plan dÃ©fini par une Ã©quation';
+	BasePhrTit+cm_PlanRepere:P:='Plan muni d''un repÃ¨re';
+	BasePhrTit+cm_PlanMediateur:P:='Plan mÃ©diateur';
+	BasePhrTit+cm_PlanParalleleA2droites:P:='Plan parallÃ¨le Ã  2 droites';
+	BasePhrTit+cm_PlanNommeTroisPoints:P:='Plan nommÃ© dÃ©fini par 3 points';
+	BasePhrTit+cm_PlanPointDroite:P:='Plan dÃ©fini par un point et une droite';
+	BasePhrTit+cm_PlanDeuxDroites:P:='Plan dÃ©fini par deux droites';
 
 {PHRASES TITRES POUR LES TRANSFORMATIONS}
-	BasePhrTit+cm_SymetriePlane:P:='Symétrie par rapport à un plan';
+	BasePhrTit+cm_SymetriePlane:P:='SymÃ©trie par rapport Ã  un plan';
 	BasePhrTit+cm_RotAngleNum:P:='Rotation (axe-angle)';
 	BasePhrTit+cm_RotAxePointImage:P:='Rotation (axe et 2 points)';
 
 {PHRASES TITRES POUR LE NUMERIQUE}
-	BasePhrTit+cm_CalDistancePointPlan:P:='Distance d''un point à un plan';
+	BasePhrTit+cm_CalDistancePointPlan:P:='Distance d''un point Ã  un plan';
 	BasePhrTit+cm_CalVolumeSolide:P:='Volume d''un solide';
 	BasePhrTit+cm_CalAireConvexe:P:='Aire d''un convexe';
 	BasePhrTit+cm_CalAbscissePointEspace:P:='Abscisse d''un point dans l''espace';
-	BasePhrTit+cm_CalOrdonneePointEspace:P:='Ordonnée d''un point dans l''espace';
+	BasePhrTit+cm_CalOrdonneePointEspace:P:='OrdonnÃ©e d''un point dans l''espace';
 	BasePhrTit+cm_calCotePointEspace:P:='Cote d''un point dans l''espace';
 	BasePhrTit+cm_CalCoteVecteur:P:='Cote d''un vecteur';
-	BasePhrTit+cm_PerimetrePolygone:P:='Périmètre d''un polygone';
+	BasePhrTit+cm_PerimetrePolygone:P:='PÃ©rimÃ¨tre d''un polygone';
 
 {PHRASES TITRES POUR LES SOLIDES}
-	BasePhrTit+cm_PolyedreConvexe:P:='Polyèdre convexe';
-	BasePhrTit+cm_InterPolyedreDemiEspace:P:='Intersection polyèdre/demi-espace';
-	BasePhrTit+cm_PolyedreImage:P:='Polyèdre image';
-	BasePhrTit+cm_InterPolyedres:P:='Intersection de deux polyèdres';
-	BasePhrTit+cm_SphereCentreRayon:P:='Sphère définie par centre et rayon';
-	BasePhrTit+cm_PatronPolyedre:P:='Patron d''un polyèdre';
-	BasePhrTit+cm_CylindreAxeRayon:P:='Cylindre défini par axe et rayon';
-	BasePhrTit+cm_Cone:P:='Cône défini par sommet et base';
-	BasePhrTit+cm_TroncDeCone:P:='Tronc de cône défini par rayons et centres des bases';
-	BasePhrTit+cm_CalotteSpherique:P:='Intersection sphère/demi-espace';
-	BasePhrTit+cm_PrismeRegulier:P:='Prisme régulier';
-	BasePhrTit+cm_PyramideReguliere:P:='Pyramide régulière';
-	BasePhrTit+cm_PolyedreEnveloppe:P:='Polyèdre enveloppe convexe';
+	BasePhrTit+cm_PolyedreConvexe:P:='PolyÃ¨dre convexe';
+	BasePhrTit+cm_InterPolyedreDemiEspace:P:='Intersection polyÃ¨dre/demi-espace';
+	BasePhrTit+cm_PolyedreImage:P:='PolyÃ¨dre image';
+	BasePhrTit+cm_InterPolyedres:P:='Intersection de deux polyÃ¨dres';
+	BasePhrTit+cm_SphereCentreRayon:P:='SphÃ¨re dÃ©finie par centre et rayon';
+	BasePhrTit+cm_PatronPolyedre:P:='Patron d''un polyÃ¨dre';
+	BasePhrTit+cm_CylindreAxeRayon:P:='Cylindre dÃ©fini par axe et rayon';
+	BasePhrTit+cm_Cone:P:='CÃ´ne dÃ©fini par sommet et base';
+	BasePhrTit+cm_TroncDeCone:P:='Tronc de cÃ´ne dÃ©fini par rayons et centres des bases';
+	BasePhrTit+cm_CalotteSpherique:P:='Intersection sphÃ¨re/demi-espace';
+	BasePhrTit+cm_PrismeRegulier:P:='Prisme rÃ©gulier';
+	BasePhrTit+cm_PyramideReguliere:P:='Pyramide rÃ©guliÃ¨re';
+	BasePhrTit+cm_PolyedreEnveloppe:P:='PolyÃ¨dre enveloppe convexe';
 
 {PHRASES TITRES POUR LES AFFICHAGES}
-	BasePhrTit+cm_AffichageEquationPlan:P:='Affichage d''une équation d''un plan';
+	BasePhrTit+cm_AffichageEquationPlan:P:='Affichage d''une Ã©quation d''un plan';
 
 {	PHRASES TITRES POUR LES COMMANDES}
-	BasePhrTit+cm_ComVueMemorisee:P:='Commande de mémorisation d''une vue';
+	BasePhrTit+cm_ComVueMemorisee:P:='Commande de mÃ©morisation d''une vue';
 	BasePhrTit+cm_ComPlanDeFace:P:='Commande pour voir un plan de face';
 	BasePhrTit+cm_ComRotationRelative:P:='Commande de rotation (relative) du dessin';
 	BasePhrTit+cm_ComRotationAbsolue:P:='Commande de rotation (absolue) du dessin';
 	BasePhrTit+cm_ComProjectionOblique:P:='Commande de projection oblique';
 
 {	PHRASES TITRES POUR LES AUTRES MENUS}
-	BasePhrTit+cm_LimiteCadre:P:='Limiter des dessins à un convexe';
-	BasePhrTit+cm_ParametresProjection:P:='Paramètres pour la projection oblique';
+	BasePhrTit+cm_LimiteCadre:P:='Limiter des dessins Ã  un convexe';
+	BasePhrTit+cm_ParametresProjection:P:='ParamÃ¨tres pour la projection oblique';
 	BasePhrTit+cm_PlanDeFace:P:='Vue d''un plan de face';
-	BasePhrTit+cm_VuePlanIsole:P:='Vue d''un plan isolé';
+	BasePhrTit+cm_VuePlanIsole:P:='Vue d''un plan isolÃ©';
 
 {FIN DES PHRASES A TRADUIRE^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^}
 {PHRASES DE TEST}
   phrTestExistenceDeGenre:P:='Teste existence d''un objet #1 de genre #2';
-	phrTestExistenceAvecAntecedents:P:='Teste existence d''un objet #1 ayant #2 parmi ses antécédents';
-  phrTestExistenceValeurEgaleA:P:='Teste existence d''un objet de valeur égale à la valeur de #1';
-  phrTestExistenceValeurEgaleAPrecision:P:='Teste existence d''un objet de valeur égale à la valeur de #1 (tolérance: #2)';
-  phrTestExistenceEgaleA:P:='Teste existence d''un objet égal à #1';
-  phrTestExistenceEgaleAPrecision:P:='Teste existence d''un objet égal à #1 (tolérance: #2)';
+	phrTestExistenceAvecAntecedents:P:='Teste existence d''un objet #1 ayant #2 parmi ses antÃ©cÃ©dents';
+  phrTestExistenceValeurEgaleA:P:='Teste existence d''un objet de valeur Ã©gale Ã  la valeur de #1';
+  phrTestExistenceValeurEgaleAPrecision:P:='Teste existence d''un objet de valeur Ã©gale Ã  la valeur de #1 (tolÃ©rance: #2)';
+  phrTestExistenceEgaleA:P:='Teste existence d''un objet Ã©gal Ã  #1';
+  phrTestExistenceEgaleAPrecision:P:='Teste existence d''un objet Ã©gal Ã  #1 (tolÃ©rance: #2)';
 	phrTestExistenceAvecCode:P:='Teste existence d''un objet #1, #2';
 	phrTestExistence:P:='Teste existence d''un objet #1';
-  phrTestMemesAntecedentsDirects:P:='Teste #1 et #2 ont les mêmes antécédents directs';
-  phrTestEgaliteDesValeursDesFonctions:P:='Teste égalité des valeurs des fonctions #1 et #2 sur #3,#4';
-	phrTestEgaliteDesValeursDesFonctionsPrecision:P:='Teste égalité des valeurs des fonctions #1 et #2 sur #3,#4 (tolérance: #5)';
-	phrTestEgaliteDesFonctions:P:='Teste égalité des fonctions #1 et #2 sur #3,#4';
-	phrTestEgaliteDesFonctionsPrecision:P:='Teste égalité des fonctions #1 et #2 sur #3,#4 (tolérance: #5)';
-  phrTestEgaliteDesValeursDesSuitesPrecision:P:='Teste égalité des valeurs des suites #1 et #2 sur #3,#4 (tolérance: #5)';
-  phrTestEgaliteDesValeursDesSuites:P:='Teste égalité des valeurs des suites #1 et #2 sur #3,#4';
-  phrTestEgaliteDesSuitesPrecision:P:='Teste égalité des suites #1 et #2 sur #3,#4 (tolérance: #5)';
-  phrTestEgaliteDesSuites:P:='Teste égalité des suites #1 et #2 sur #3,#4';
-	phrTestEgaliteDesValeursPrecision:P:='Teste égalité des valeurs de #1 et #2 (tolérance: #3)';
-	phrTestEgaliteDesValeurs:P:='Teste égalité des valeurs de #1 et #2';
-	phrTestEgaliteDesObjetsPrecision:P:='Teste égalité de #1 et #2 (tolérance: #3)';
-	phrTestEgaliteDesObjets:P:='Teste égalité de #1 et #2';
-  phrTestOrdreCroissantDesValeursDesNombres:P:='Teste valeur de #1 inférieure à valeur de #2';
-  phrTestOrdreCroissantDesNombres:P:='Teste #1 inférieur à #2';
+  phrTestMemesAntecedentsDirects:P:='Teste #1 et #2 ont les mÃªmes antÃ©cÃ©dents directs';
+  phrTestEgaliteDesValeursDesFonctions:P:='Teste Ã©galitÃ© des valeurs des fonctions #1 et #2 sur #3,#4';
+	phrTestEgaliteDesValeursDesFonctionsPrecision:P:='Teste Ã©galitÃ© des valeurs des fonctions #1 et #2 sur #3,#4 (tolÃ©rance: #5)';
+	phrTestEgaliteDesFonctions:P:='Teste Ã©galitÃ© des fonctions #1 et #2 sur #3,#4';
+	phrTestEgaliteDesFonctionsPrecision:P:='Teste Ã©galitÃ© des fonctions #1 et #2 sur #3,#4 (tolÃ©rance: #5)';
+  phrTestEgaliteDesValeursDesSuitesPrecision:P:='Teste Ã©galitÃ© des valeurs des suites #1 et #2 sur #3,#4 (tolÃ©rance: #5)';
+  phrTestEgaliteDesValeursDesSuites:P:='Teste Ã©galitÃ© des valeurs des suites #1 et #2 sur #3,#4';
+  phrTestEgaliteDesSuitesPrecision:P:='Teste Ã©galitÃ© des suites #1 et #2 sur #3,#4 (tolÃ©rance: #5)';
+  phrTestEgaliteDesSuites:P:='Teste Ã©galitÃ© des suites #1 et #2 sur #3,#4';
+	phrTestEgaliteDesValeursPrecision:P:='Teste Ã©galitÃ© des valeurs de #1 et #2 (tolÃ©rance: #3)';
+	phrTestEgaliteDesValeurs:P:='Teste Ã©galitÃ© des valeurs de #1 et #2';
+	phrTestEgaliteDesObjetsPrecision:P:='Teste Ã©galitÃ© de #1 et #2 (tolÃ©rance: #3)';
+	phrTestEgaliteDesObjets:P:='Teste Ã©galitÃ© de #1 et #2';
+  phrTestOrdreCroissantDesValeursDesNombres:P:='Teste valeur de #1 infÃ©rieure Ã  valeur de #2';
+  phrTestOrdreCroissantDesNombres:P:='Teste #1 infÃ©rieur Ã  #2';
 	phrTestValeurDuPointSurValeurDe:P:='Teste valeur du point #1 sur valeur de #2';
-	phrTestValeurDuPointSurValeurDePrecision:P:='Teste valeur du point #1 sur valeur de #2 (tolérance: #3)';
+	phrTestValeurDuPointSurValeurDePrecision:P:='Teste valeur du point #1 sur valeur de #2 (tolÃ©rance: #3)';
 	phrTestPointSur:P:='Teste point #1 sur #2';
-	phrTestPointSurPrecision:P:='Teste point #1 sur #2 (tolérance: #3)';
-	phrTestParallelismeDesValeursDesDroites:P:='Teste parallélisme des valeurs des droites #1 et #2';
-	phrTestParallelismeDesValeursDesDroitesPrecision:P:='Teste parallélisme des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrTestParallelismeDesDroites:P:='Teste parallélisme des droites #1 et #2';
-	phrTestParallelismeDesDroitesPrecision:P:='Teste parallélisme des droites #1 et #2 (tolérance: #3)';
-	phrTestOrthogonaliteDesValeursDesDroites:P:='Teste orthogonalité des valeurs des droites #1 et #2';
-	phrTestOrthogonaliteDesValeursDesDroitesPrecision:P:='Teste orthogonalité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrTestOrthogonaliteDesDroites:P:='Teste orthogonalité des droites #1 et #2';
-	phrTestOrthogonaliteDesDroitesPrecision:P:='Teste orthogonalité des droites #1 et #2 (tolérance: #3)';
-	phrTestCoplanariteDesValeursDesDroitesPrecision:P:='Teste coplanarité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrTestCoplanariteDesValeursDesDroites:P:='Teste coplanarité des valeurs des droites #1 et #2';
-	phrTestCoplanariteDesDroitesPrecision:P:='Teste coplanarité des droites #1 et #2 (tolérance: #3)';
-	phrTestCoplanariteDesDroites:P:='Teste coplanarité des droites #1 et #2';
-  phrTestValeursDesDroitesSecantesPrecision:P:='Teste valeurs des droites #1 et #2 sécantes (tolérance: #3)';
-  phrTestValeursDesDroitesSecantes:P:='Teste valeurs des droites #1 et #2 sécantes';
-  phrTestDroitesSecantesPrecision:P:='Teste droites #1 et #2 sécantes (tolérance: #3)';
-  phrTestDroitesSecantes:P:='Teste droites #1 et #2 sécantes';
+	phrTestPointSurPrecision:P:='Teste point #1 sur #2 (tolÃ©rance: #3)';
+	phrTestParallelismeDesValeursDesDroites:P:='Teste parallÃ©lisme des valeurs des droites #1 et #2';
+	phrTestParallelismeDesValeursDesDroitesPrecision:P:='Teste parallÃ©lisme des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrTestParallelismeDesDroites:P:='Teste parallÃ©lisme des droites #1 et #2';
+	phrTestParallelismeDesDroitesPrecision:P:='Teste parallÃ©lisme des droites #1 et #2 (tolÃ©rance: #3)';
+	phrTestOrthogonaliteDesValeursDesDroites:P:='Teste orthogonalitÃ© des valeurs des droites #1 et #2';
+	phrTestOrthogonaliteDesValeursDesDroitesPrecision:P:='Teste orthogonalitÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrTestOrthogonaliteDesDroites:P:='Teste orthogonalitÃ© des droites #1 et #2';
+	phrTestOrthogonaliteDesDroitesPrecision:P:='Teste orthogonalitÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrTestCoplanariteDesValeursDesDroitesPrecision:P:='Teste coplanaritÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrTestCoplanariteDesValeursDesDroites:P:='Teste coplanaritÃ© des valeurs des droites #1 et #2';
+	phrTestCoplanariteDesDroitesPrecision:P:='Teste coplanaritÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrTestCoplanariteDesDroites:P:='Teste coplanaritÃ© des droites #1 et #2';
+  phrTestValeursDesDroitesSecantesPrecision:P:='Teste valeurs des droites #1 et #2 sÃ©cantes (tolÃ©rance: #3)';
+  phrTestValeursDesDroitesSecantes:P:='Teste valeurs des droites #1 et #2 sÃ©cantes';
+  phrTestDroitesSecantesPrecision:P:='Teste droites #1 et #2 sÃ©cantes (tolÃ©rance: #3)';
+  phrTestDroitesSecantes:P:='Teste droites #1 et #2 sÃ©cantes';
   phrTestValeurDeDroiteDansValeurDePlan:P:='Teste valeur de la droite #1 dans valeur du plan #2';
-  phrTestValeurDeDroiteDansValeurDePlanPrecision:P:='Teste valeur de la droite #1 dans valeur du plan #2 (tolérance: #3)';
+  phrTestValeurDeDroiteDansValeurDePlanPrecision:P:='Teste valeur de la droite #1 dans valeur du plan #2 (tolÃ©rance: #3)';
   phrTestDroiteDansPlan:P:='Teste droite #1 dans plan #2';
-  phrTestDroiteDansPlanPrecision:P:='Teste droite #1 dans plan #2 (tolérance: #3)';
-  phrTestValeurDeDroiteParalleleAValeurDePlan:P:='Teste valeur de la droite #1 parallèle à valeur du plan #2';
-  phrTestValeurDeDroiteParalleleAValeurDePlanPrecision:P:='Teste valeur de la droite #1 parallèle à valeur du plan #2 (tolérance: #3)';
-  phrTestDroiteParalleleAPlanPrecision:P:='Teste droite #1 parallèle à plan #2 (tolérance: #3)';
-  phrTestDroiteParalleleAPlan:P:='Teste droite #1 parallèle à plan #2';
-  phrTestValeurDeDroitePerpendiculaireAValeurDePlan:P:='Teste valeur de la droite #1 perpendiculaire à valeur du plan #2';
-  phrTestValeurDeDroitePerpendiculaireAValeurDePlanPrecision:P:='Teste valeur de la droite #1 perpendiculaire à valeur du plan #2 (tolérance: #3)';
-  phrTestDroitePerpendiculaireAPlan:P:='Teste droite #1 perpendiculaire à plan #2';
-  phrTestDroitePerpendiculaireAPlanPrecision:P:='Teste droite #1 perpendiculaire à plan #2 (tolérance: #3)';
-  phrTestParallelismeDesValeursDesPlans:P:='Teste parallélisme des valeurs des plans #1 et #2';
-  phrTestParallelismeDesValeursDesPlansPrecision:P:='Teste parallélisme des valeurs des plans #1 et #2 (tolérance: #3)';
-  phrTestParallelismeDesPlans:P:='Teste parallélisme des plans #1 et #2';
-  phrTestParallelismeDesPlansPrecision:P:='Teste parallélisme des plans #1 et #2 (tolérance: #3)';
-  phrTestObjetAAntecedentsVariables:P:='Teste #1 a des antécédents variables';
+  phrTestDroiteDansPlanPrecision:P:='Teste droite #1 dans plan #2 (tolÃ©rance: #3)';
+  phrTestValeurDeDroiteParalleleAValeurDePlan:P:='Teste valeur de la droite #1 parallÃ¨le Ã  valeur du plan #2';
+  phrTestValeurDeDroiteParalleleAValeurDePlanPrecision:P:='Teste valeur de la droite #1 parallÃ¨le Ã  valeur du plan #2 (tolÃ©rance: #3)';
+  phrTestDroiteParalleleAPlanPrecision:P:='Teste droite #1 parallÃ¨le Ã  plan #2 (tolÃ©rance: #3)';
+  phrTestDroiteParalleleAPlan:P:='Teste droite #1 parallÃ¨le Ã  plan #2';
+  phrTestValeurDeDroitePerpendiculaireAValeurDePlan:P:='Teste valeur de la droite #1 perpendiculaire Ã  valeur du plan #2';
+  phrTestValeurDeDroitePerpendiculaireAValeurDePlanPrecision:P:='Teste valeur de la droite #1 perpendiculaire Ã  valeur du plan #2 (tolÃ©rance: #3)';
+  phrTestDroitePerpendiculaireAPlan:P:='Teste droite #1 perpendiculaire Ã  plan #2';
+  phrTestDroitePerpendiculaireAPlanPrecision:P:='Teste droite #1 perpendiculaire Ã  plan #2 (tolÃ©rance: #3)';
+  phrTestParallelismeDesValeursDesPlans:P:='Teste parallÃ©lisme des valeurs des plans #1 et #2';
+  phrTestParallelismeDesValeursDesPlansPrecision:P:='Teste parallÃ©lisme des valeurs des plans #1 et #2 (tolÃ©rance: #3)';
+  phrTestParallelismeDesPlans:P:='Teste parallÃ©lisme des plans #1 et #2';
+  phrTestParallelismeDesPlansPrecision:P:='Teste parallÃ©lisme des plans #1 et #2 (tolÃ©rance: #3)';
+  phrTestObjetAAntecedentsVariables:P:='Teste #1 a des antÃ©cÃ©dents variables';
   phrTestObjetVariable:P:='Teste #1 variable';
-  phrTestValeurDuCercleDansValeurDuPlanPrecision:P:='Teste valeur du cercle #1 dans valeur du plan #2 (tolérance: #3)';
+  phrTestValeurDuCercleDansValeurDuPlanPrecision:P:='Teste valeur du cercle #1 dans valeur du plan #2 (tolÃ©rance: #3)';
   phrTestValeurDuCercleDansValeurDuPlan:P:='Teste valeur du cercle #1 dans valeur du plan #2';
-  phrTestCercleDansPlanPrecision:P:='Teste cercle #1 dans plan #2 (tolérance: #3)';
+  phrTestCercleDansPlanPrecision:P:='Teste cercle #1 dans plan #2 (tolÃ©rance: #3)';
   phrTestCercleDansPlan:P:='Teste cercle #1 dans plan #2';
-  phrTestValeurDuCercleSurValeurDeSpherePrecision:P:='Teste valeur du cercle #1 sur valeur de la sphère #2 (tolérance: #3)';
-  phrTestValeurDuCercleSurValeurDeSphere:P:='Teste valeur du cercle #1 sur valeur de la sphère #2';
-  phrTestCercleSurSpherePrecision:P:='Teste cercle #1 sur sphère #2 (tolérance: #3)';
-  phrTestCercleSurSphere:P:='Teste cercle #1 sur sphère #2';
-  phrTestValeurDuPolygoneInclusDansValeurDuPolygonePrecision:P:='Teste valeur du polygone #1 inclus dans valeur du polygone #2 (tolérance: #3)';
+  phrTestValeurDuCercleSurValeurDeSpherePrecision:P:='Teste valeur du cercle #1 sur valeur de la sphÃ¨re #2 (tolÃ©rance: #3)';
+  phrTestValeurDuCercleSurValeurDeSphere:P:='Teste valeur du cercle #1 sur valeur de la sphÃ¨re #2';
+  phrTestCercleSurSpherePrecision:P:='Teste cercle #1 sur sphÃ¨re #2 (tolÃ©rance: #3)';
+  phrTestCercleSurSphere:P:='Teste cercle #1 sur sphÃ¨re #2';
+  phrTestValeurDuPolygoneInclusDansValeurDuPolygonePrecision:P:='Teste valeur du polygone #1 inclus dans valeur du polygone #2 (tolÃ©rance: #3)';
   phrTestValeurDuPolygoneInclusDansValeurDuPolygone:P:='Teste valeur du polygone #1 inclus dans valeur du polygone #2';
-  phrTestPolygoneInclusDansPolygonePrecision:P:='Teste polygone #1 inclus dans polygone #2 (tolérance: #3)';
+  phrTestPolygoneInclusDansPolygonePrecision:P:='Teste polygone #1 inclus dans polygone #2 (tolÃ©rance: #3)';
   phrTestPolygoneInclusDansPolygone:P:='Teste polygone #1 inclus dans polygone #2';
-  phrTestExpressionAlgebrique:P:='Teste #1 est une expression algébrique';
+  phrTestExpressionAlgebrique:P:='Teste #1 est une expression algÃ©brique';
   phrTestExpressionVectorielle:P:='Teste #1 est une expression vectorielle';
 
 {PHRASES CODES POUR LES POINTS}
 	BasePhrCode+cm_PointLibre:P:='point libre dans l''espace';
 	BasePhrCode+cm_PointMobileDansPlan:P:='point libre dans un plan';
 	BasePhrCode+cm_PointLibreDansPolygone:P:='point libre dans un polygone';
-	BasePhrCode+cm_PointLibreSurSphere:P:='point libre sur une sphère';
-	BasePhrCode+cm_PointRepereEspace:P:='point repéré dans l''espace';
-	BasePhrCode+cm_PointReperedansPlan:P:='point repéré dans un plan';
+	BasePhrCode+cm_PointLibreSurSphere:P:='point libre sur une sphÃ¨re';
+	BasePhrCode+cm_PointRepereEspace:P:='point repÃ©rÃ© dans l''espace';
+	BasePhrCode+cm_PointReperedansPlan:P:='point repÃ©rÃ© dans un plan';
 	BasePhrCode+cm_InterDroitePlan:P:='intersection d''une droite et d''un plan';
-	BasePhrCode+cm_InterDroiteSphere2pts:P:='intersection droite-sphère (2 points)';
-	BasePhrCode+cm_InterDroiteSphere1pt:P:='intersection droite-sphère (2° point)';
-	BasePhrCode+cm_ParSymetrieAxiale:P:='image par symétrie axiale';
-	BasePhrCode+cm_ParSymetrieCentrale:P:='image par symétrie centrale';
-	BasePhrCode+cm_ParSymetriePlane:P:='image par symétrie par rapport à un plan';
+	BasePhrCode+cm_InterDroiteSphere2pts:P:='intersection droite-sphÃ¨re (2 points)';
+	BasePhrCode+cm_InterDroiteSphere1pt:P:='intersection droite-sphÃ¨re (2Â° point)';
+	BasePhrCode+cm_ParSymetrieAxiale:P:='image par symÃ©trie axiale';
+	BasePhrCode+cm_ParSymetrieCentrale:P:='image par symÃ©trie centrale';
+	BasePhrCode+cm_ParSymetriePlane:P:='image par symÃ©trie par rapport Ã  un plan';
 	BasePhrCode+cm_ParRotationAxeAngle:P:='image par rotation axe-angle';
 	BasePhrCode+cm_ParProjectionOrthogonaleSurPlan:P:='image par projection orthogonale sur plan';
-	BasePhrCode+cm_ParProjectionSurPlanParallelementADroite:P:='image par projection sur plan parallèlement à droite';
+	BasePhrCode+cm_ParProjectionSurPlanParallelementADroite:P:='image par projection sur plan parallÃ¨lement Ã  droite';
 {PHRASES CODES POUR LES LIGNES}
-	BasePhrCode+cm_Parallele:P:='droite parallèle à une droite';
-	BasePhrCode+cm_DroitePerpendiculaireAdroite:P:='droite perpendiculaire à une droite';
-	BasePhrCode+cm_DroitePerpendiculaireAplan:P:='droite perpendiculaire à un plan';
+	BasePhrCode+cm_Parallele:P:='droite parallÃ¨le Ã  une droite';
+	BasePhrCode+cm_DroitePerpendiculaireAdroite:P:='droite perpendiculaire Ã  une droite';
+	BasePhrCode+cm_DroitePerpendiculaireAplan:P:='droite perpendiculaire Ã  un plan';
 	BasePhrCode+cm_DroiteInterPlans:P:='droite intersection de 2 plans';
-	BasePhrCode+cm_DroiteVecteurDirecteur:P:='droite définie par point et vecteur directeur';
-	BasePhrCode+cm_CerPlanCentreRayon:P:='cercle défini par plan, centre et rayon';
-	BasePhrCode+cm_CerAxePoint:P:='cercle défini par axe et point';
-	BasePhrCode+cm_CerPlanCentrePoint:P:='cercle défini par plan, centre et point';
-	BasePhrCode+cm_InterPlanSphere:P:='intersection d''une sphère et d''un plan';
-	BasePhrCode+cm_CercleInterSpheres:P:='intersection de deux sphères';
+	BasePhrCode+cm_DroiteVecteurDirecteur:P:='droite dÃ©finie par point et vecteur directeur';
+	BasePhrCode+cm_CerPlanCentreRayon:P:='cercle dÃ©fini par plan, centre et rayon';
+	BasePhrCode+cm_CerAxePoint:P:='cercle dÃ©fini par axe et point';
+	BasePhrCode+cm_CerPlanCentrePoint:P:='cercle dÃ©fini par plan, centre et point';
+	BasePhrCode+cm_InterPlanSphere:P:='intersection d''une sphÃ¨re et d''un plan';
+	BasePhrCode+cm_CercleInterSpheres:P:='intersection de deux sphÃ¨res';
 	BasePhrCode+cm_ArcAxeOrigineExtremite:P:='arc de cercle';
-	BasePhrCode+cm_PolygoneConvexeParSommets:P:='polygone convexe défini par ses sommets';
-	BasePhrCode+cm_SectionPlanPolyedre:P:='section d''un polyèdre par un plan';
+	BasePhrCode+cm_PolygoneConvexeParSommets:P:='polygone convexe dÃ©fini par ses sommets';
+	BasePhrCode+cm_SectionPlanPolyedre:P:='section d''un polyÃ¨dre par un plan';
 	BasePhrCode+cm_PolygoneImage:P:='polygone image';
-	BasePhrCode+cm_PolygoneRegulier:P:='polygone régulier';
+	BasePhrCode+cm_PolygoneRegulier:P:='polygone rÃ©gulier';
 	BasePhrCode+cm_PolygoneEnveloppe:P:='polygone enveloppe convexe';
 {PHRASES CODES POUR LES PLANS}
-	BasePhrCode+cm_PlanParallele:P:='plan parallèle';
+	BasePhrCode+cm_PlanParallele:P:='plan parallÃ¨le';
 	BasePhrCode+cm_PlanPerpendiculaire:P:='plan perpendiculaire';
-	BasePhrCode+cm_PlanEquation:P:='plan défini par une équation';
-	BasePhrCode+cm_PlanRepere:P:='plan muni d''un repère';
-	BasePhrCode+cm_PlanMediateur:P:='plan médiateur';
-	BasePhrCode+cm_PlanParalleleA2droites:P:='plan parallèle à 2 droites';
-	BasePhrCode+cm_PlanNommeTroisPoints:P:='plan nommé défini par 3 points';
-	BasePhrCode+cm_PlanPointDroite:P:='plan défini par un point et une droite';
-	BasePhrCode+cm_PlanDeuxDroites:P:='plan défini par deux droites';
+	BasePhrCode+cm_PlanEquation:P:='plan dÃ©fini par une Ã©quation';
+	BasePhrCode+cm_PlanRepere:P:='plan muni d''un repÃ¨re';
+	BasePhrCode+cm_PlanMediateur:P:='plan mÃ©diateur';
+	BasePhrCode+cm_PlanParalleleA2droites:P:='plan parallÃ¨le Ã  2 droites';
+	BasePhrCode+cm_PlanNommeTroisPoints:P:='plan nommÃ© dÃ©fini par 3 points';
+	BasePhrCode+cm_PlanPointDroite:P:='plan dÃ©fini par un point et une droite';
+	BasePhrCode+cm_PlanDeuxDroites:P:='plan dÃ©fini par deux droites';
 {PHRASES CODES POUR LES TRANSFORMATIONS}
-	BasePhrCode+cm_SymetriePlane:P:='symétrie par rapport à un plan';
+	BasePhrCode+cm_SymetriePlane:P:='symÃ©trie par rapport Ã  un plan';
 	BasePhrCode+cm_RotAngleNum:P:='rotation (axe-angle)';
 	BasePhrCode+cm_RotAxePointImage:P:='rotation (axe et 2 points)';
 {PHRASES CODES POUR LE NUMERIQUE}
-	BasePhrCode+cm_CalDistancePointPlan:P:='distance d''un point à un plan';
+	BasePhrCode+cm_CalDistancePointPlan:P:='distance d''un point Ã  un plan';
 	BasePhrCode+cm_CalVolumeSolide:P:='volume d''un solide';
 	BasePhrCode+cm_CalAireConvexe:P:='aire d''un convexe';
 	BasePhrCode+cm_CalAbscissePointEspace:P:='abscisse d''un point dans l''espace';
-	BasePhrCode+cm_CalOrdonneePointEspace:P:='ordonnée d''un point dans l''espace';
+	BasePhrCode+cm_CalOrdonneePointEspace:P:='ordonnÃ©e d''un point dans l''espace';
 	BasePhrCode+cm_CalCotePointEspace:P:='cote d''un point dans l''espace';
 	BasePhrCode+cm_CalCoteVecteur:P:='cote d''un vecteur';
-	BasePhrCode+cm_PerimetrePolygone:P:='périmètre d''un polygone';
+	BasePhrCode+cm_PerimetrePolygone:P:='pÃ©rimÃ¨tre d''un polygone';
 {PHRASES CODES POUR LES SOLIDES}
-	BasePhrCode+cm_PolyedreConvexe:P:='polyèdre convexe';
-	BasePhrCode+cm_InterPolyedreDemiEspace:P:='intersection polyèdre/demi-espace';
-	BasePhrCode+cm_PolyedreImage:P:='polyèdre image';
-	BasePhrCode+cm_InterPolyedres:P:='intersection de deux polyèdres';
-	BasePhrCode+cm_SphereCentreRayon:P:='sphère définie par centre et rayon';
-	BasePhrCode+cm_PatronPolyedre:P:='patron d''un polyèdre';
-	BasePhrCode+cm_CylindreAxeRayon:P:='cylindre défini par axe et rayon';
-	BasePhrCode+cm_Cone:P:='cône défini par sommet et base';
-	BasePhrCode+cm_TroncDeCone:P:='tronc de cône défini par rayons et centres des bases';
-	BasePhrCode+cm_CalotteSpherique:P:='intersection sphère/demi-espace';
-	BasePhrCode+cm_PrismeRegulier:P:='prisme régulier';
-	BasePhrCode+cm_PyramideReguliere:P:='pyramide régulière';
-	BasePhrCode+cm_PolyedreEnveloppe:P:='polyèdre enveloppe convexe';
+	BasePhrCode+cm_PolyedreConvexe:P:='polyÃ¨dre convexe';
+	BasePhrCode+cm_InterPolyedreDemiEspace:P:='intersection polyÃ¨dre/demi-espace';
+	BasePhrCode+cm_PolyedreImage:P:='polyÃ¨dre image';
+	BasePhrCode+cm_InterPolyedres:P:='intersection de deux polyÃ¨dres';
+	BasePhrCode+cm_SphereCentreRayon:P:='sphÃ¨re dÃ©finie par centre et rayon';
+	BasePhrCode+cm_PatronPolyedre:P:='patron d''un polyÃ¨dre';
+	BasePhrCode+cm_CylindreAxeRayon:P:='cylindre dÃ©fini par axe et rayon';
+	BasePhrCode+cm_Cone:P:='cÃ´ne dÃ©fini par sommet et base';
+	BasePhrCode+cm_TroncDeCone:P:='tronc de cÃ´ne dÃ©fini par rayons et centres des bases';
+	BasePhrCode+cm_CalotteSpherique:P:='intersection sphÃ¨re/demi-espace';
+	BasePhrCode+cm_PrismeRegulier:P:='prisme rÃ©gulier';
+	BasePhrCode+cm_PyramideReguliere:P:='pyramide rÃ©guliÃ¨re';
+	BasePhrCode+cm_PolyedreEnveloppe:P:='polyÃ¨dre enveloppe convexe';
 {PHRASES CODES POUR LES AFFICHAGES}
-	BasePhrCode+cm_AffichageEquationPlan:P:='affichage d''une équation d''un plan';
+	BasePhrCode+cm_AffichageEquationPlan:P:='affichage d''une Ã©quation d''un plan';
 {PHRASES CODES POUR LES COMMANDES}
-	BasePhrCode+cm_ComVueMemorisee:P:='commande de mémorisation d''une vue';
+	BasePhrCode+cm_ComVueMemorisee:P:='commande de mÃ©morisation d''une vue';
 	BasePhrCode+cm_ComPlanDeFace:P:='commande pour voir un plan de face';
 	BasePhrCode+cm_ComRotationRelative:P:='commande de rotation (relative) du dessin';
 	BasePhrCode+cm_ComRotationAbsolue:P:='commande de rotation (absolue) du dessin';
 	BasePhrCode+cm_ComProjectionOblique:P:='commande de projection oblique';
 
-{Phrases utilisées pour compatibilité par d'anciens documents en français : Ne pas traduire}
-  {#pragma anciennes phrases de test pour compatibilité}
+{Phrases utilisÃ©es pour compatibilitÃ© par d'anciens documents en franÃ§ais : Ne pas traduire}
+  {#pragma anciennes phrases de test pour compatibilitÃ©}
 	phrExistenceDeGenre:P:='Existence d''un objet #1 de genre #2';
-	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antécédents';
+	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antÃ©cÃ©dents';
 	phrExistenceAvecCode:P:='Existence d''un objet #1, #2';
 	phrExistence:P:='Existence d''un objet #1';
-	phrEgaliteDesValeursPrecision:P:='Egalité des valeurs de #1 et #2 (tolérance: #3)';
-	phrEgaliteDesValeurs:P:='Egalité des valeurs de #1 et #2';
-	phrEgaliteDesObjetsPrecision:P:='Egalité de #1 et #2 (tolérance: #3)';
-	phrEgaliteDesObjets:P:='Egalité de #1 et #2';
+	phrEgaliteDesValeursPrecision:P:='EgalitÃ© des valeurs de #1 et #2 (tolÃ©rance: #3)';
+	phrEgaliteDesValeurs:P:='EgalitÃ© des valeurs de #1 et #2';
+	phrEgaliteDesObjetsPrecision:P:='EgalitÃ© de #1 et #2 (tolÃ©rance: #3)';
+	phrEgaliteDesObjets:P:='EgalitÃ© de #1 et #2';
 	phrValeurDuPointSurValeurDe:P:='Valeur du point #1 sur valeur de #2';
-	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolérance: #3)';
+	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolÃ©rance: #3)';
 	phrPointSur:P:='Point #1 sur #2';
-	phrPointSurPrecision:P:='Point #1 sur #2 (tolérance: #3)';
-	phrParallelismeDesValeursDesDroites:P:='Parallélisme des valeurs des droites #1 et #2';
-	phrParallelismeDesValeursDesDroitesPrecision:P:='Parallélisme des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrParallelismeDesDroites:P:='Parallélisme des droites #1 et #2';
-	phrParallelismeDesDroitesPrecision:P:='Parallélisme des droites #1 et #2 (tolérance: #3)';
-	phrOrthogonaliteDesValeursDesDroites:P:='Orthogonalité des valeurs des droites #1 et #2';
-	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='Orthogonalité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrOrthogonaliteDesDroites:P:='Orthogonalité des droites #1 et #2';
-	phrOrthogonaliteDesDroitesPrecision:P:='Orthogonalité des droites #1 et #2 (tolérance: #3)';
-	phrCoplanariteDesValeursDesDroitesPrecision:P:='Coplanarité des valeurs des droites #1 et #2 (tolérance: #3)';
-	phrCoplanariteDesValeursDesDroites:P:='Coplanarité des valeurs des droites #1 et #2';
-	phrCoplanariteDesDroitesPrecision:P:='Coplanarité des droites #1 et #2 (tolérance: #3)';
-	phrCoplanariteDesDroites:P:='Coplanarité des droites #1 et #2';
+	phrPointSurPrecision:P:='Point #1 sur #2 (tolÃ©rance: #3)';
+	phrParallelismeDesValeursDesDroites:P:='ParallÃ©lisme des valeurs des droites #1 et #2';
+	phrParallelismeDesValeursDesDroitesPrecision:P:='ParallÃ©lisme des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrParallelismeDesDroites:P:='ParallÃ©lisme des droites #1 et #2';
+	phrParallelismeDesDroitesPrecision:P:='ParallÃ©lisme des droites #1 et #2 (tolÃ©rance: #3)';
+	phrOrthogonaliteDesValeursDesDroites:P:='OrthogonalitÃ© des valeurs des droites #1 et #2';
+	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='OrthogonalitÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrOrthogonaliteDesDroites:P:='OrthogonalitÃ© des droites #1 et #2';
+	phrOrthogonaliteDesDroitesPrecision:P:='OrthogonalitÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrCoplanariteDesValeursDesDroitesPrecision:P:='CoplanaritÃ© des valeurs des droites #1 et #2 (tolÃ©rance: #3)';
+	phrCoplanariteDesValeursDesDroites:P:='CoplanaritÃ© des valeurs des droites #1 et #2';
+	phrCoplanariteDesDroitesPrecision:P:='CoplanaritÃ© des droites #1 et #2 (tolÃ©rance: #3)';
+	phrCoplanariteDesDroites:P:='CoplanaritÃ© des droites #1 et #2';
 {fin des anciennes phrases de test}
   BasePhrCodeBis+cm_GrapheFonction:P:='graphe d''une fonction';
   BasePhrCodeBis+cm_FonctionNumerique:P:='fonction';
@@ -1122,18 +1122,18 @@ Case NumeroPhrase of
 	BasePhrCodeBis+cm_InterDC1pt:P:='intersection droite-cercle 1 point';
 	BasePhrCodeBis+cm_InterCC2pts:P:='intersection 2 cercles 2 points';
 	BasePhrCodeBis+cm_InterCC1pt:P:='intersection 2 cercles 1 point';
-	BasePhrCodeBis+cm_InterDroiteSphere2pts:P:='intersection droite-sphère 2 points';
-	BasePhrCodeBis+cm_InterDroiteSphere1pt:P:='intersection droite-sphère 1 point';
-  BasePhrCodeBis+cm_ParPredefinie:P:='image par transformation prédéfinie';
-  BasePhrCodeBis+cm_F9ScalaireDejaDefini:P:='affichage de la valeur d''une variable numérique déjà définie';
+	BasePhrCodeBis+cm_InterDroiteSphere2pts:P:='intersection droite-sphÃ¨re 2 points';
+	BasePhrCodeBis+cm_InterDroiteSphere1pt:P:='intersection droite-sphÃ¨re 1 point';
+  BasePhrCodeBis+cm_ParPredefinie:P:='image par transformation prÃ©dÃ©finie';
+  BasePhrCodeBis+cm_F9ScalaireDejaDefini:P:='affichage de la valeur d''une variable numÃ©rique dÃ©jÃ  dÃ©finie';
   BasePhrCodeBis+cm_ParProjectionOrthogonaleSurDroite:P:='image par projection orthogonale sur une droite';
 	BasePhrCodeBis+cm_ParProjectionOrthogonaleSurPlan:P:='image par projection orthogonale sur un plan';
-  BasePhrCodeBis+cm_AffichageEquationPlan:P:='affichage de l''équation d''un plan';
-	BasePhrCodeBis+cm_TranslationPointImage:P:='translation définie par point et image';
-	BasePhrCodeBis+cm_HomothetieDefinieParRapport:P:='homothétie définie par centre et rapport';
-	BasePhrCodeBis+cm_HomothetieDefinieParImage:P:='homothétie définie par centre, point et image';
-	BasePhrCodeBis+cm_RotAngleNum:P:='rotation définie par axe et angle';
-	BasePhrCodeBis+cm_RotAxePointImage:P:='rotation définie par axe et 2 points';
+  BasePhrCodeBis+cm_AffichageEquationPlan:P:='affichage de l''Ã©quation d''un plan';
+	BasePhrCodeBis+cm_TranslationPointImage:P:='translation dÃ©finie par point et image';
+	BasePhrCodeBis+cm_HomothetieDefinieParRapport:P:='homothÃ©tie dÃ©finie par centre et rapport';
+	BasePhrCodeBis+cm_HomothetieDefinieParImage:P:='homothÃ©tie dÃ©finie par centre, point et image';
+	BasePhrCodeBis+cm_RotAngleNum:P:='rotation dÃ©finie par axe et angle';
+	BasePhrCodeBis+cm_RotAxePointImage:P:='rotation dÃ©finie par axe et 2 points';
   else P:=GPphraseDeNumero(numeroPhrase);
  END {du case NumeroPhrase of};
  Result:=P;

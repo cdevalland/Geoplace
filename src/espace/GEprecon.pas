@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 10-07-2003}
 unit Geprecon;
@@ -36,17 +36,17 @@ interface
 uses windows,math,GCconst,Geconst,baseType,baseProc,
 	GPbasCal,GEbascal,GeensCm,Genumero,Getype,GEcovex0,GEcovex2,GEfonction;
 
-{pour être utilisé, un blocCalcul doit être initialisé avec
- bcc_PB (pile des bytes), bcc_PR (pile des réels), bcc_CpBinitial et bcc_CpBmax
+{pour Ãªtre utilisÃ©, un blocCalcul doit Ãªtre initialisÃ© avec
+ bcc_PB (pile des bytes), bcc_PR (pile des rÃ©els), bcc_CpBinitial et bcc_CpBmax
  et bcc_valeurUL et bcc_fig
-HSlocal indique la validité et la valeur de retour est bcc_PR[1]
+HSlocal indique la validitÃ© et la valeur de retour est bcc_PR[1]
 	(et bcc_PR[2] et bcc_PR[3] pour un vecteur} 
-type PblocCalcul=^TblocCalcul;{pour accélérer les calculs de graphes}
+type PblocCalcul=^TblocCalcul;{pour accÃ©lÃ©rer les calculs de graphes}
 		 TblocCalcul=object(TblocCalculCommunEspace) {et aussi pour les calculs externes}
 			 aucunCalcul,bc_HSlocal:boolean;
 			 NbParamC,NbVar:byte;
-			placeParam:word;{place dans la pile des réels de la valeur numériqur
-			du parametre pilote pour un graphe paramétrique}
+			placeParam:word;{place dans la pile des rÃ©els de la valeur numÃ©riqur
+			du parametre pilote pour un graphe paramÃ©trique}
 			numexFonc:word;numFoncUt:byte;{fonction incluse dans l'expression}
 			reelsEnvoyes:R1tab;           {}
 			end;
@@ -84,11 +84,11 @@ procedure executeCalcul(fig:PfigureGeospace;num:byte);
 function valeurExpression(fig:PfigureGeospace;
 					 numObj,numRelatifExpr,numresultat:byte):real;
 {exemple: X:=valeurExpression(fig,num,3,5) renvoie la valeur de
-la 3° expression de l'objet num, stockée aussi dans le 5° CR de cet objet.
-Ce CR sert aussi à récupérer la valeur de l'expression si elle est constante
-Si l'expression était vectorielle, la 2° coordonnee serait
-stockée dans le CR numéro 6 et X ne serait que la première coordonnée
-Le booléen HS de l'objet est affecté par l'exécution de la fonction}
+la 3Â° expression de l'objet num, stockÃ©e aussi dans le 5Â° CR de cet objet.
+Ce CR sert aussi Ã  rÃ©cupÃ©rer la valeur de l'expression si elle est constante
+Si l'expression Ã©tait vectorielle, la 2Â° coordonnee serait
+stockÃ©e dans le CR numÃ©ro 6 et X ne serait que la premiÃ¨re coordonnÃ©e
+Le boolÃ©en HS de l'objet est affectÃ© par l'exÃ©cution de la fonction}
 function presqueMemeDirection3D(X1,Y1,Z1,X2,Y2,Z2:real):boolean;{vecteurs unitaires}
 procedure construitGraphe(fig:PfigureGeospace;numGraphe:byte);
 procedure construitArc(fig:PfigureGeospace;num:byte);
@@ -141,7 +141,7 @@ begin with fig^,PblocConvexe(blocConvexe)^,OC[num],
 n1:=AN1(num);vecteurU(n1,AN2(num),XV,YV,ZV,HS);
 if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 XPD:=CR1(n1);YPD:=CR2(n1);ZPD:=CR3(n1);
-{on cherche si le 1er pt est à l'intersection}
+{on cherche si le 1er pt est Ã  l'intersection}
 nuCR2:=OC[AN4(num)].nuCR;XI:=CR[nuCR2];YI:=CR[nuCR2+1];ZI:=CR[nuCR2+2];
 HS:=not colineaires3D(XI-XPD,YI-YPD,ZI-ZPD,XV,YV,ZV)or
 (abs(cer_a*XI+cer_b*YI+cer_c*ZI+cer_d)>1E-6)or(abs(norme3D(XI-cer_XC,YI-cer_YC,ZI-cer_ZC)-rayon)>1E-6);
@@ -149,8 +149,8 @@ if HS then begin NumCauseHS:=er_premierPoint;exit;end;
 {on cherche si la droite et le cercle sont coplanaires}
 HS:=abs(XV*cer_a+YV*cer_b+ZV*cer_c)>1E-6;
 if HS then begin NumCauseHS:=er_droiteCercleSecantsEnUnSeulPoint;exit;end;
-{symétrie par rapport au plan orth. à la droite passant par le centre du cercle}
-ps:=-(cer_XC*XV+cer_YC*YV+cer_ZC*ZV);{dernier coef de l'équation du plan: XV,YV,ZV,ps}
+{symÃ©trie par rapport au plan orth. Ã  la droite passant par le centre du cercle}
+ps:=-(cer_XC*XV+cer_YC*YV+cer_ZC*ZV);{dernier coef de l'Ã©quation du plan: XV,YV,ZV,ps}
 ps:=-2*(XV*XI+YV*YI+ZV*ZI+ps);
 CR[nuCR]:=XI+ps*XV;CR[nuCR+1]:=YI+ps*YV;CR[nuCR+2]:=ZI+ps*ZV;
 end;end;
@@ -171,8 +171,8 @@ if abs(ps)>1E-6 then begin {la droite coupe le plan du cercle}
 	if not sensPositif then begin HS:=true;
 		numCauseHS:=er_droiteCercleSecantsEnUnSeulPoint;exit;end;
 	CR[nuCR]:=XPD;CR[nuCR+1]:=YPD;CR[nuCR+2]:=ZPD;
-	exit;end;{fin du cas droite et plan sécants}
-{droite parallèle au plan du cercle:on cherche si la droite est dans le plan}
+	exit;end;{fin du cas droite et plan sÃ©cants}
+{droite parallÃ¨le au plan du cercle:on cherche si la droite est dans le plan}
 HS:=abs(cer_a*XPD+cer_b*YPD+cer_c*ZPD+cer_d)>1E-6;
 if HS then begin NumCauseHS:=er_ActDroiteCercleNonSecants;exit;end;
 XCPt:=XPD-cer_XC;YCPt:=YPD-cer_YC;ZCPt:=ZPD-cer_ZC;
@@ -197,20 +197,20 @@ with C1^ do HS:=(abs(cer_a*XI+cer_b*YI+cer_c*ZI+cer_d)>1E-6)or
 if not HS then with C2^ do HS:=(abs(cer_a*XI+cer_b*YI+cer_c*ZI+cer_d)>1E-6)or
 	(abs(norme3D(XI-cer_XC,YI-cer_YC,ZI-cer_ZC)-rayon)>1E-6);
 if HS then begin NumCauseHS:=er_premierPoint;exit;end;
-{on cherche si les axes définissent un plan}
+{on cherche si les axes dÃ©finissent un plan}
 XO1O2:=C2^.cer_XC-C1^.cer_XC;YO1O2:=C2^.cer_YC-C1^.cer_YC;ZO1O2:=C2^.cer_ZC-C1^.cer_ZC;
 produitVectoriel(C1^.cer_a,C1^.cer_b,C1^.cer_c,C2^.cer_a,C2^.cer_b,C2^.cer_c,aa,bb,cc);
 axesParalleles:=not unitariseSiPossible3D(aa,bb,cc);
-if axesParalleles then begin {parallèles, on vérifie qu'ils ne sont pas confondus}
+if axesParalleles then begin {parallÃ¨les, on vÃ©rifie qu'ils ne sont pas confondus}
 	with C1^ do produitVectoriel(cer_a,cer_b,cer_c,XO1O2,YO1O2,ZO1O2,aa,bb,cc);
 	HS:=not unitariseSiPossible3D(aa,bb,cc);
 	if HS then begin NumCauseHS:=er_ActCerclesNonSecants;exit;end;
-end else begin {non parallèles, on cherche si les axes sont concourants}
+end else begin {non parallÃ¨les, on cherche si les axes sont concourants}
 	HS:=abs(aa*XO1O2+bb*YO1O2+cc*ZO1O2)>1E-6;
 	if HS then begin {un seul point d'intersection}
 	NumCauseHS:=er_cerclesSecantsEnUnSeulPoint;exit;end;
 end;
-{on prend le symétrique du point connu par rapport au plan contenant les axes}
+{on prend le symÃ©trique du point connu par rapport au plan contenant les axes}
 with C1^ do dd:=-(aa*cer_XC+bb*cer_YC+cc*cer_ZC);ps:=-2*(aa*XI+bb*YI+cc*ZI+dd);
 CR[nuCR]:=XI+ps*aa;CR[nuCR+1]:=YI+ps*bb;CR[nuCR+2]:=ZI+ps*cc;
 end;end;
@@ -225,7 +225,7 @@ C2:=PcercleConvexe(convexe[OC[AN2(num)].nuCvx]);
 produitVectoriel(C1^.cer_a,C1^.cer_b,C1^.cer_c,C2^.cer_a,C2^.cer_b,C2^.cer_c,aa,bb,cc);
 XO1O2:=C2^.cer_XC-C1^.cer_XC;YO1O2:=C2^.cer_YC-C1^.cer_YC;ZO1O2:=C2^.cer_ZC-C1^.cer_ZC;
 axesParalleles:=not unitariseSiPossible3D(aa,bb,cc);
-{*** cas des axes parallèles ***}
+{*** cas des axes parallÃ¨les ***}
 if axesParalleles then begin
 	with c1^ do produitVectoriel(cer_a,cer_b,cer_c,XO1O2,YO1O2,ZO1O2,aa,bb,cc);
 	HS:=not unitariseSiPossible3D(aa,bb,cc);{cercles coaxiaux}
@@ -234,14 +234,14 @@ if axesParalleles then begin
 	if HS then begin NumCauseHS:=er_ActCerclesNonSecants;exit;end;
 	O1O2:=norme3D(XO1O2,YO1O2,ZO1O2);
 	paramH:=(sqr(C1^.rayon)-sqr(C2^.rayon)+sqr(O1O2))/(2*O1O2);{mes alg de O1H}
-	HI:=sqr(C1^.rayon)-sqr(paramH);{en fait HI²}
+	HI:=sqr(C1^.rayon)-sqr(paramH);{en fait HIÂ²}
 	if HI<0 then if HI<-1E-6 then begin HS:=true;NumCauseHS:=er_ActCerclesNonSecants;
 		exit;end else HI:=0;
-	paramH:=paramH/O1O2;{paramètre de H sur O1O2}
+	paramH:=paramH/O1O2;{paramÃ¨tre de H sur O1O2}
 	if sensPositif then HI:=sqrt(HI) else HI:=-sqrt(HI);
 	with C1^ do begin CR[nuCR]:=cer_XC+paramH*XO1O2+HI*aa;
 		CR[nuCR+1]:=cer_YC+paramH*YO1O2+HI*bb;CR[nuCR+2]:=cer_ZC+paramH*ZO1O2+HI*cc;end;
-	exit;end;{cas des axes parallèles}
+	exit;end;{cas des axes parallÃ¨les}
 
 {on cherche si les axes sont concourants}
 axesConcourants:=abs(aa*XO1O2+bb*YO1O2+cc*ZO1O2)<1E-6;
@@ -251,7 +251,7 @@ if axesConcourants then begin
 	with C1^ do produitVectoriel(cer_a,cer_b,cer_c,aa,bb,cc,XV,YV,ZV);
 	with C2^ do paramH:=-(cer_a*C1^.cer_XC+cer_b*C1^.cer_YC+cer_c*C1^.cer_ZC+cer_d)/(cer_a*XV+cer_b*YV+cer_c*ZV);
 	with C1^ do begin XH:=cer_XC+paramH*XV;YH:=cer_YC+paramH*YV;ZH:=cer_ZC+paramH*ZV;
-		HI:=sqr(rayon)-sqr(paramH);{en fait HI²}end;
+		HI:=sqr(rayon)-sqr(paramH);{en fait HIÂ²}end;
 	if HI<0 then if HI<-1E-6 then begin HS:=true;NumCauseHS:=er_ActCerclesNonSecants;
 		exit;end else HI:=0;
 	with C2^ do HS:=abs(sqr(rayon)-sqr(XH-cer_XC)-sqr(YH-cer_YC)-sqr(ZH-cer_ZC)-HI)>1E-6;
@@ -279,7 +279,7 @@ delt:=sqr(ps)+sqr(C1^.rayon)-sqr(XV)-sqr(YV)-sqr(ZV);
 if delt<0 then if delt<-1E-6 then begin HS:=true;
 	NumCauseHS:=er_ActCerclesNonSecants;exit;end else delt:=0;
 delt:=sqrt(delt);
-{l'un au plus des 2 points peut être sur le cercle C2 et on va le choisir dans ce cas}
+{l'un au plus des 2 points peut Ãªtre sur le cercle C2 et on va le choisir dans ce cas}
 XI:=XH+(-ps+delt)*aa;YI:=YH+(-ps+delt)*bb;ZI:=ZH+(-ps+delt)*cc;
 with C2^ do if abs(norme3D(XI-cer_XC,YI-cer_YC,ZI-cer_ZC)-rayon)<1E-6 then begin
 	if not sensPositif then begin HS:=true;
@@ -300,13 +300,13 @@ begin with fig^,PblocConvexe(blocConvexe)^,OC[num],
 n1:=AN1(num);vecteurU(n1,AN2(num),XV,YV,ZV,HS);
 if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 XPD:=CR1(n1);YPD:=CR2(n1);ZPD:=CR3(n1);
-{on cherche si le 1er pt est à l'intersection}
+{on cherche si le 1er pt est Ã  l'intersection}
 nuCR2:=OC[AN4(num)].nuCR;XI:=CR[nuCR2];YI:=CR[nuCR2+1];ZI:=CR[nuCR2+2];
 HS:=not colineaires3D(XI-XPD,YI-YPD,ZI-ZPD,XV,YV,ZV)or
 (abs(sph_a*XI+sph_b*YI+sph_c*ZI+sph_d)>1E-6)or(abs(norme3D(XI-sph_XC,YI-sph_YC,ZI-sph_ZC)-rayon)>1E-6);
 if HS then begin NumCauseHS:=er_premierPoint;exit;end;
-{symétrie par rapport au plan orth. à la droite passant par le centre du cercle}
-ps:=-(sph_XC*XV+sph_YC*YV+sph_ZC*ZV);{dernier coef de l'équation du plan: XV,YV,ZV,ps}
+{symÃ©trie par rapport au plan orth. Ã  la droite passant par le centre du cercle}
+ps:=-(sph_XC*XV+sph_YC*YV+sph_ZC*ZV);{dernier coef de l'Ã©quation du plan: XV,YV,ZV,ps}
 ps:=-2*(XV*XI+YV*YI+ZV*ZI+ps);
 CR[nuCR]:=XI+ps*XV;CR[nuCR+1]:=YI+ps*YV;CR[nuCR+2]:=ZI+ps*ZV;
 end;end;
@@ -319,7 +319,7 @@ n1:=AN1(num);vecteurU(n1,AN2(num),XV,YV,ZV,HS);
 if HS then begin NumCauseHS:=er_droiteInvalide;exit;end;
 XA:=CR1(n1);YA:=CR2(n1);ZA:=CR3(n1);{A point de la droite}
 XAC:=sph_XC-XA;YAC:=sph_YC-YA;ZAC:=sph_ZC-ZA;
-{paramètre sur la droite du projeté orthogonal du centre de la sphère}
+{paramÃ¨tre sur la droite du projetÃ© orthogonal du centre de la sphÃ¨re}
 ps:=XV*XAC+YV*YAC+ZV*ZAC;
 delt:=sqr(ps)+sqr(rayon)-sqr(XAC)-sqr(YAC)-sqr(ZAC);
 if delt<0 then if delt<-1E-6 then begin HS:=true;
@@ -406,7 +406,7 @@ procedure coordonneesVdansRep3D(fig:PfigureGeospace;nuR:byte;Xa,Ya,Za:real;
 													var Xn,Yn,Zn:real);
 var valable:boolean;
 begin with fig^ do if nuR=numRxyz then begin Xn:=Xa;Yn:=Ya;Zn:=Za;end
-else with OC[nuR] do if {Repere à axes parallèles à Rxyz}(CR[nuCR+4]=0)
+else with OC[nuR] do if {Repere Ã  axes parallÃ¨les Ã  Rxyz}(CR[nuCR+4]=0)
 		and(CR[nuCR+5]=0)and(CR[nuCR+6]=0)and(CR[nuCR+8]=0)and(CR[nuCR+9]=0)
 		and(CR[nuCR+10]=0) then begin
 			Xn:=Xa/CR[nuCR+3];Yn:=Ya/CR[nuCR+7];Zn:=Za/CR[nuCR+11];end
@@ -435,9 +435,9 @@ var Xa,Ya,Za:real;
 begin with fig^ do if nuR=numRxyz then begin
 	Xn:=CR1(nuP);Yn:=CR2(nuP);Zn:=CR3(nuP);end
 else begin vecteurN(nuR,nuP,Xa,Ya,Za);
-{normalement, vecteurN attends 2 numéros de points, mais comme les 3 premiers
- réels associés à un repère sont les coordonnées de son
-	origine, l'envoi de son numero revient à l'envoi du numéro de son origine}
+{normalement, vecteurN attends 2 numÃ©ros de points, mais comme les 3 premiers
+ rÃ©els associÃ©s Ã  un repÃ¨re sont les coordonnÃ©es de son
+	origine, l'envoi de son numero revient Ã  l'envoi du numÃ©ro de son origine}
 coordonneesVdansRep3D(fig,nuR,Xa,Ya,Za,Xn,Yn,Zn);end;end;
 {-----------------------------------------------------------------}
 procedure coordonneesPlanVersEspace(fig:PfigureGeospace;n1,n2,n3,num:byte);
@@ -450,7 +450,7 @@ then begin
 	CR[nuCR]:=CR[nuCR1+10]+XP*CR[nuCR1+4]+YP*CR[nuCR1+7];
 	CR[nuCR+1]:=CR[nuCR1+11]+XP*CR[nuCR1+5]+YP*CR[nuCR1+8];
 	CR[nuCR+2]:=CR[nuCR1+12]+XP*CR[nuCR1+6]+YP*CR[nuCR1+9];
-end else begin {plan créé sans repère}
+end else begin {plan crÃ©Ã© sans repÃ¨re}
 	repereOrthonormeDePlan(CR1(n1),CR2(n1),CR3(n1),CR4(n1),X0,Y0,Z0,X1,Y1,Z1,X2,Y2,Z2);
 	CR[nuCR]:=X0+XP*X1+YP*X2;CR[nuCR+1]:=Y0+XP*Y1+YP*Y2;CR[nuCR+2]:=Z0+XP*Z1+YP*Z2;
 end;
@@ -466,36 +466,36 @@ with blocCalculCommunEspace^ do begin bcc_initBlocCalculCommun;
 echec:=false;
 	 {cas f(x,y) = constante, la pile des bytes est alors inexistante}
 if constante then begin dispose(blocCalculCommunEspace);exit;end;
-	 {on récupère la pile des bytes dans le tableau des BC}
+	 {on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 genreResultat:=bcc_PB[1];Nbparam:=bcc_PB[2];NbVar:=bcc_PB[3];
 if EXnoBC<NbParam+NbVar+5 {AUCUN CALCUL A FAIRE} then begin
 	 {cas x = a ou vect u = v ou f(x,y) = a ou f(x) = vect v}
-	if NbParam=1 then begin i:=bcc_PB[4];{numéro de l'unique antécédent}
+	if NbParam=1 then begin i:=bcc_PB[4];{numÃ©ro de l'unique antÃ©cÃ©dent}
 		res1:=CR1(i);if genreResultat=ge_vecteur then begin res2:=CR2(i);res3:=CR3(i);end;
 		end
-	 {cas f(x,y)=y ou équivalent}
-	else {pas d'antécédent} begin
-		i:=bcc_PB[EXnoBC];{numéro de la première valeur recue à prendre}
+	 {cas f(x,y)=y ou Ã©quivalent}
+	else {pas d'antÃ©cÃ©dent} begin
+		i:=bcc_PB[EXnoBC];{numÃ©ro de la premiÃ¨re valeur recue Ã  prendre}
 		res1:=ReelsRecu[i];
 		if genreResultat=ge_vecteur then begin res2:=ReelsRecu[i+1];
 		res3:=ReelsRecu[i+2];end;end;
 	dispose(blocCalculCommunEspace);exit;end;
-{  préparation de la pile des réels:
-	1 à 3: résultat;
-	4 à 12: variables muettes;
-	13 à 40: valeurs des constantes (max 28)
-	41 à 80: valeurs des paramètres (max 26 avec au maximum 40 places)
-	81 à 180: résultats intermédiaires (100 places au maximum)}
-for i:=1 to 9 do bcc_PR[i+3]:=reelsRecu[i]; {enregistre réels reçus}
-for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-j:=40;{récupération des valeurs des paramètres antécédents}
+{  prÃ©paration de la pile des rÃ©els:
+	1 Ã  3: rÃ©sultat;
+	4 Ã  12: variables muettes;
+	13 Ã  40: valeurs des constantes (max 28)
+	41 Ã  80: valeurs des paramÃ¨tres (max 26 avec au maximum 40 places)
+	81 Ã  180: rÃ©sultats intermÃ©diaires (100 places au maximum)}
+for i:=1 to 9 do bcc_PR[i+3]:=reelsRecu[i]; {enregistre rÃ©els reÃ§us}
+for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 for i:=1 to NbParam do begin
-	num:=bcc_PB[3+i]; {numéro du ième antécédent}
+	num:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
 	if OC[num].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables] then continue;
 	inc(j);bcc_PR[j]:=CR1(num);
 	if OC[num].genre in [ge_point,ge_vecteur] then begin
-		inc(j);bcc_PR[j]:=CR2(num);inc(j);bcc_PR[j]:=CR3(num);end; {2°,3° coordonnées}
+		inc(j);bcc_PR[j]:=CR2(num);inc(j);bcc_PR[j]:=CR3(num);end; {2Â°,3Â° coordonnÃ©es}
 	end;
 bcc_valeurUL:=UniteDeLongueur(numOC);
 bccEspace_fig:=fig;
@@ -514,9 +514,9 @@ begin with fig^ do if not EX[numExpr].constante then
 {-----------------------------------------------------------------}
 function valeurExpression(fig:PfigureGeospace;
 					 numObj,numRelatifExpr,numresultat:byte):real;
-{calcule la valeur de l'expression de numéro relatif connu par rapport
-à l'objet (numobj) auquel elle appartient et range le résultat dans
-le bon CR calculé à partir de numresultat et dans les 2 CR suivants s'il
+{calcule la valeur de l'expression de numÃ©ro relatif connu par rapport
+Ã  l'objet (numobj) auquel elle appartient et range le rÃ©sultat dans
+le bon CR calculÃ© Ã  partir de numresultat et dans les 2 CR suivants s'il
 s'agit d'une expression vectorielle}
 var numExpr:word;reelsRecus:R1tab;res1,res2,res3:real;
 begin with fig^ do with OC[numObj] do begin
@@ -526,8 +526,8 @@ else begin calculExpression(fig,numObj,numExpr,reelsRecus,res1,res2,res3,HS);
 	if not HS then begin
 		CR[nuCR+numResultat-1]:=res1;
 		if BC[EX[numExpr].EXnuBC]=ge_vecteur then begin
-			CR[nuCR+numResultat]:=res2;{2°coordonnée vecteur}
-			CR[nuCR+numResultat+1]:=res3;{3°coordonnée vecteur}
+			CR[nuCR+numResultat]:=res2;{2Â°coordonnÃ©e vecteur}
+			CR[nuCR+numResultat+1]:=res3;{3Â°coordonnÃ©e vecteur}
 		end;
 	end else NumCauseHS:=er_ActCalculImpossible;
 	valeurExpression:=res1;end;
@@ -580,7 +580,7 @@ case code of
 	cm_CalOrdonneePointEspace,cm_CalOrdonneeVecteur:aff(1,r2);
 	cm_calCotePointEspace,cm_calCoteVecteur:aff(1,r3);
 	cm_F9coordonneesPoint:begin aff(4,r1);aff(5,r2);aff(6,r3);end;
-	else aff(1,r1);{autres scalaires géométriques}
+	else aff(1,r1);{autres scalaires gÃ©omÃ©triques}
 	end;
 end;end;
 {-----------------------------------------------------------------}
@@ -600,20 +600,20 @@ begin presqueMemeDirection3D:=X1*X2+Y1*Y2+Z1*Z2>0.95;end;
 procedure construitGraphe(fig:PfigureGeospace;numGraphe:byte);
 var etat,numRep:byte;j,NbPt,NbPtMax:word;
 		numExprX,numExprY,numExprZ,numResX,numResY,numResZ,nuCRLoc:word;
-		 {numéros des expressions des coordonnées du point}
-		X0,Y0,Z0,XV1,YV1,ZV1,XV2,YV2,ZV2,XV3,YV3,ZV3:real;{origine et vecteurs du repère}
+		 {numÃ©ros des expressions des coordonnÃ©es du point}
+		X0,Y0,Z0,XV1,YV1,ZV1,XV2,YV2,ZV2,XV3,YV3,ZV3:real;{origine et vecteurs du repÃ¨re}
 		pa,c1,Xdir,Ydir,Zdir,XL,YL,ZL,Xprec,Yprec,Zprec,t,tprec,tmin,tmax:real;
 		blocCalculX,blocCalculY,blocCalculZ:PblocCalcul;
 		dessinLimite,casFonction:boolean;nuFonc:byte;
-	{état en entrée: 0:point précédent absent ou HS
-								 1:point précédent valide mais non relié au point d'avant
-								 2:point précédent lié au point d'avant
-		état en sortie: 0:point HS
-								 1:point valide mais non relié au point d'avant
-								 2:point lié au point d'avant
-	Xdir,Ydir,Zdir:vecteur directeur unitaire de la dernière direction reliée
-	Xprec,Yprec,Zprec:dernières coordonnees calculées
-	X,Y,Z: coordonnées du nouveau point}
+	{Ã©tat en entrÃ©e: 0:point prÃ©cÃ©dent absent ou HS
+								 1:point prÃ©cÃ©dent valide mais non reliÃ© au point d'avant
+								 2:point prÃ©cÃ©dent liÃ© au point d'avant
+		Ã©tat en sortie: 0:point HS
+								 1:point valide mais non reliÃ© au point d'avant
+								 2:point liÃ© au point d'avant
+	Xdir,Ydir,Zdir:vecteur directeur unitaire de la derniÃ¨re direction reliÃ©e
+	Xprec,Yprec,Zprec:derniÃ¨res coordonnees calculÃ©es
+	X,Y,Z: coordonnÃ©es du nouveau point}
 
 	procedure calculGrapheFonction(tt:real;var XX,YY,ZZ:real;var HSL:boolean);
 	begin with fig^,OC[numGraphe],blocCalculX^ do begin
@@ -671,22 +671,22 @@ var etat,numRep:byte;j,NbPt,NbPtMax:word;
 	begin new(blocCalcul);with fig^,blocCalcul^,EX[numExpr] do begin
 	placeParam:=4;bc_HSlocal:=false;bcc_initBlocCalculCommun;
 	if constante then begin aucunCalcul:=true;bcc_PR[1]:=CR[numRes];exit;end;
-	{on récupère la pile des bytes dans le tableau des BC}
+	{on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 	j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 	NbparamC:=bcc_PB[2];NbVar:=bcc_PB[3];
 	if EXnoBC<NbParamC+NbVar+5 {pas de calculs: x=a ou x=t} then begin
 		if NbParamC=1{x=a} then bcc_PR[1]:=CR1(bcc_PB[4]) else {x=t}placeParam:=1;
 		aucunCalcul:=true;exit;end;
 	aucunCalcul:=false;
-	{  préparation de la pile des réels}
-	for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-	j:=40;{récupération des valeurs des paramètres antécédents}
+	{  prÃ©paration de la pile des rÃ©els}
+	for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+	j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 	for i:=1 to NbParamC do begin
-		nu:=bcc_PB[3+i]; {numéro du ième antécédent}
+		nu:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
     if OC[nu].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables] then continue;
 		inc(j);bcc_PR[j]:=CR1(nu);
 		if OC[nu].genre in [ge_point,ge_vecteur] then begin
-			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2° et 3° coordonnées}
+			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2Â° et 3Â° coordonnÃ©es}
 		end;
 	bcc_CpBinitial:=NbParamC+NbVar+4;bcc_CpBmax:=ExNoBC;
 	bcc_valeurUL:=uniteDeLongueur(numGraphe);
@@ -698,7 +698,7 @@ begin with fig^,OC[numGraphe] do begin
 dessinLimite:=(nuCdr<>0)and not OC[nuCdr].HS;
 casFonction:=code=cm_grapheFonction;
 Xprec:=0;Yprec:=0;Zprec:=0;Xdir:=0;Ydir:=0;Zdir:=0;etat:=0;
-{préparation du découpage et des bornes}
+{prÃ©paration du dÃ©coupage et des bornes}
 c1:=CR1(numGraphe);{futur NbPtMax}
 HS:=(c1<2)or(c1>NbPCmaxPC)or(c1<>round(c1));
 if HS then begin NumCauseHS:=er_DecoupageIncorrect;exit;end;
@@ -706,7 +706,7 @@ NbPtMax:=round(c1);NbPt:=1;
 tmin:=CR3(numGraphe);tmax:=CR4(numGraphe);pa:=(tmax-tmin)/(NbPtMax-1);
 HS:=abs(tmax-tmin)<1E-10;
 if HS then begin NumCauseHS:=er_BornesIncorrectes;exit;end;
-{préparation du repère, des expressions et des blocs-calcul}
+{prÃ©paration du repÃ¨re, des expressions et des blocs-calcul}
 numExprX:=EX4(numGraphe);numResX:=nuCR+4;{CR5}
 initBlocCalcul(numResX,numExprX,blocCalculX);
 numRep:=AN1(numGraphe);nuCRLoc:=OC[numRep].nuCR;
@@ -720,11 +720,11 @@ if code=cm_courbeParametree then begin
 	initBlocCalcul(numResY,numExprY,blocCalculY);
 	initBlocCalcul(numResZ,numExprZ,blocCalculZ);
 end else begin {cm_grapheFonction}
-	if AN2(numGraphe)=0 then begin {plan muni d'un repère}
+	if AN2(numGraphe)=0 then begin {plan muni d'un repÃ¨re}
 		X0:=CR[nuCRLoc+10];Y0:=CR[nuCRLoc+11];Z0:=CR[nuCRLoc+12];
 		XV1:=CR[nuCRLoc+4];YV1:=CR[nuCRLoc+5];ZV1:=CR[nuCRLoc+6];
 		XV2:=CR[nuCRLoc+7];YV2:=CR[nuCRLoc+8];ZV2:=CR[nuCRLoc+9];
-	end else begin {repère défini par 3 points}
+	end else begin {repÃ¨re dÃ©fini par 3 points}
 		X0:=CR[nuCRLoc];Y0:=CR[nuCRLoc+1];Z0:=CR[nuCRLoc+2];
 		nuCRLoc:=OC[AN2(numGraphe)].nuCR;
 		XV1:=CR[nuCRLoc]-X0;YV1:=CR[nuCRLoc+1]-Y0;ZV1:=CR[nuCRLoc+2]-Z0;
@@ -752,7 +752,7 @@ begin with fig^,OC[num] do begin nuCRMoins1:=nuCR-1;
 n1:=AN1(num);n2:=AN2(num);n3:=AN3(num);n4:=AN4(num);
 vecteurU(n1,n2,u,v,w,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 X1:=CR1(n3);Y1:=CR2(n3);Z1:=CR3(n3);t:=-(u*X1+v*Y1+w*Z1);
-t2:=-(u*CR1(n1)+v*CR2(n1)+w*CR3(n1)+t);{paramètre du centre sur l'axe}
+t2:=-(u*CR1(n1)+v*CR2(n1)+w*CR3(n1)+t);{paramÃ¨tre du centre sur l'axe}
 Xc:=CR1(n1)+t2*u;Yc:=CR2(n1)+t2*v;Zc:=CR3(n1)+t2*w;{coord. centre}
 R:=norme3D(X1-Xc,Y1-Yc,Z1-Zc);HS:=abs(R)<1E-10;{rayon}
 if HS then begin NumCauseHS:=er_PointSurAxe;exit;end;
@@ -796,12 +796,12 @@ end;
 procedure CalculeEquationPlanPourAffichage(fig:PfigureGeospace;num:byte);
 const eps=0.0005;
 var nRep:byte;X1,Y1,Z1:real;{point du plan} X2,Y2,Z2:real;
-		A,B,C,D:real;{coefs sous la forme AX+BY+CZ=D affectés en CR4,CR5,CR6,CR7}
+		A,B,C,D:real;{coefs sous la forme AX+BY+CZ=D affectÃ©s en CR4,CR5,CR6,CR7}
 begin with fig^,OC[num] do begin nRep:=AN1(num);
 equaplanN(AN2(num),AN3(num),AN4(num),A,B,C,D,HS);
 if HS then begin NumCauseHS:=er_PlanInvalide;exit;end;
 pointDePlan(A,B,C,D,X1,Y1,Z1);
-if nRep<>numRxyz then begin {changement de coordonnées}
+if nRep<>numRxyz then begin {changement de coordonnÃ©es}
 	coordonneesVDansRep3D(fig,nRep,X1-CR1(nRep),Y1-CR2(nRep),Z1-CR3(nRep),X1,Y1,Z1);
 	vecteurOrthogonalUnitaire(A,B,C,X2,Y2,Z2);
 	produitVectoriel(A,B,C,X2,Y2,Z2,A,B,C);

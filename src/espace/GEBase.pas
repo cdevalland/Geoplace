@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 11-10-2002}
 unit GEBase;
@@ -42,11 +42,11 @@ Uses Windows,SysUtils,Messages,Forms,Controls,StdCtrls,
 	type PtrDouble = ^double;
   const NomrotVerticale='rotVerticale';NomrotHorizontale='rotHorizontale';NomrotFrontale='rotFrontale';
 
-  {dans les deux fonctions suivantes, on commence par exécuter le texte du fichier NomDuFichier (s'il est non vide)
+  {dans les deux fonctions suivantes, on commence par exÃ©cuter le texte du fichier NomDuFichier (s'il est non vide)
 puis celui du Pchar TexteDeLaFigure (s'il est non vide)}
-{1° cas on crée une fenêtre et sa figure:}
+{1Â° cas on crÃ©e une fenÃªtre et sa figure:}
 Function GECreeFigEtRenvoieNumero(FenetreHote:Hwnd;NomDuFichier,TexteDeLaFigure,Initialisation:PChar):smallint;stdcall;
-{2° cas pour changer la figure d'une fenêtre déja créee par la fonction précédente:}
+{2Â° cas pour changer la figure d'une fenÃªtre dÃ©ja crÃ©ee par la fonction prÃ©cÃ©dente:}
 procedure GECreeFig(NumeroFig:smallint;NomDuFichier,TexteDeLaFigure,Initialisation:PChar);stdcall;
 Procedure GEDetruitFigure(NumeroFig:smallint);stdcall;
 procedure GESize(NumeroFig:smallint;FenetreControle:hwnd);stdcall;
@@ -115,7 +115,7 @@ Procedure GEChangeCouleurFondFigure(NumeroFig:smallint;Couleur:LongInt);stdcall;
 end;
 {-----------------------------------------------------------------}
 procedure GESize(NumeroFig:smallint;FenetreControle:hwnd);stdcall;
-{fenêtre de la fig dans cette DLL: TabGEFenFig[NumeroFig]}
+{fenÃªtre de la fig dans cette DLL: TabGEFenFig[NumeroFig]}
 begin if (numeroFig=0)or(tableDesFigures[numeroFig]=nil) then exit;
 if (TabGEFenFig[NumeroFig]=nil)or not TabGEFenFig[NumeroFig].visible then
  with TabGEFenFig[NumeroFig] do begin GetWindowRect(FenetreParentAussi,RParentUtilise);
@@ -129,18 +129,18 @@ end;
 Procedure Initialiser(NumeroFig:integer);
 var i:word;imageDeFond:Tpicture;
 begin With TabGEFenFig[NumeroFig], tableDesFigures[numeroFig]^ do begin
-nomFigure:='';{Recherche du nom éventuel après Nom=}
+nomFigure:='';{Recherche du nom Ã©ventuel aprÃ¨s Nom=}
 i:=Pos('Nom=',InitialisationString);
 if i>0 then begin
 	i:=i+4;
   While (not(InitialisationString[i]in[';',',','/'])) and (i<length(InitialisationString)) do
 		 begin NomFigure:=NomFigure+InitialisationString[i];inc(i);end;
   if InitialisationString[i]<>';'then NomFigure:=NomFigure+InitialisationString[i];
-  end else NomFigure:='Figure-Géospace n°'+Chaine(NumeroFig);
-  NomFigure:=NomFigure+' : ';{Ex: si Initialisation contient «Nom=Courbe 1», alors l'éditeur aura pour
-  caption «Courbe 1 : éditeur de texte». si Initialisation ne contient pas «Nom=» alors l'éditeur aura pour
-  caption, si NumeroFigure=3, «Figure-Géospace n°3 : éditeur de texte» }
-NomFichierImage:='';{Recherche du nom éventuel après BitMap=}
+  end else NomFigure:='Figure-GÃ©ospace nÂ°'+Chaine(NumeroFig);
+  NomFigure:=NomFigure+' : ';{Ex: si Initialisation contient Â«Nom=Courbe 1Â», alors l'Ã©diteur aura pour
+  caption Â«Courbe 1 : Ã©diteur de texteÂ». si Initialisation ne contient pas Â«Nom=Â» alors l'Ã©diteur aura pour
+  caption, si NumeroFigure=3, Â«Figure-GÃ©ospace nÂ°3 : Ã©diteur de texteÂ» }
+NomFichierImage:='';{Recherche du nom Ã©ventuel aprÃ¨s BitMap=}
 i:=Pos('BitMap=',InitialisationString);
 if i>0 then begin
 	i:=i+7;
@@ -164,7 +164,7 @@ setVersionCompriseGP0GE0Defaut;
 end;end;
 {-----------------------------------------------------------------}
 Procedure GECreeFig(NumeroFig:smallint;NomDuFichier,TexteDeLaFigure,Initialisation:PChar);stdcall;
-{création de la figure dans la fenêtre externe}
+{crÃ©ation de la figure dans la fenÃªtre externe}
 var NomStr:string;
 begin with TabGEFenFig[NumeroFig] do begin
 if tableDesFigures[numeroFig]<>nil then GEDetruitFigureMeme(NumeroFig);
@@ -187,17 +187,17 @@ if NomDuFichier<>NIL then begin NomStr:=StrPas(NomDuFichier);end else nomStr:=''
 end;end;
 {-----------------------------------------------------------------}
 Function GECreeFigEtRenvoieNumero(FenetreHote:Hwnd;NomDuFichier,TexteDeLaFigure,Initialisation:PChar):smallint;stdcall;
-{Cherche le premier n°-de-figure libre, crée la fenêtre interne puis la figure dans la fenetre
-	externe et renvoie le n°}
+{Cherche le premier nÂ°-de-figure libre, crÃ©e la fenÃªtre interne puis la figure dans la fenetre
+	externe et renvoie le nÂ°}
 var NumeroFig:integer;NomStr:string;conteneur:Hwnd;
 begin  NumeroFig:=0;
 repeat inc(NumeroFig) until (NumeroFig>NumeroFigMax) or (TabGEFenFig[NumeroFig]=NIL);
 if NumeroFig>NumeroFigMax   then  begin Result:=0;EXIT;end;
-TabGEFenFig[NumeroFig]:=TGEFen.Create(Application);{création de la fenêtre pour la fig}
+TabGEFenFig[NumeroFig]:=TGEFen.Create(Application);{crÃ©ation de la fenÃªtre pour la fig}
 Result:=NumeroFig;
 with TabGEFenFig[NumeroFig] do begin FenetreParentAussi:=fenetreHote;
    NePasReagirAdeactivate:=true;
-	Numero:=NumeroFig;{stocker le numéro de la fig dans l'objet}
+	Numero:=NumeroFig;{stocker le numÃ©ro de la fig dans l'objet}
   if NomDuFichier<>NIL then begin NomStr:=StrPas(NomDuFichier);end else nomStr:='';
    if visible then CreeFigureGE(handle,NomStr,NumeroFig)
    else CreeFigureGE(fenetreParentAussi,NomStr,NumeroFig);
@@ -220,7 +220,7 @@ end;
 Procedure GEDetruitFigure(NumeroFig:smallint);stdcall;
 begin
 if numeroFig=0 then exit;
-if TabGEFenFig[NumeroFig]=NIL then begin infoNubox(NumeroFig,'Erreur: figure déjà détruite');EXIT;end;
+if TabGEFenFig[NumeroFig]=NIL then begin infoNubox(NumeroFig,'Erreur: figure dÃ©jÃ  dÃ©truite');EXIT;end;
 if TabGEFenFig[numeroFig]<>nil then killTimer(TabGEFenFig[numeroFig].handle,timer_wmSize);
 GEDetruitFigureMeme(NumeroFig);
 if TabGEFenFig[numeroFig]<>nil then TabGEFenFig[NumeroFig].Release;
@@ -269,7 +269,7 @@ function GETexteFigure(NumeroFig:smallint):LongInt;stdcall;
 var htxt:LongInt;
 begin htxt:=GlobalAlloc(GMEM_FIXED,TailleMaxTexteFigure);
 if htxt<>0 then remplitTexteFigure(TableDesFigures[NumeroFig],GlobalLock(htxt));
-{l'utilisateur doit libérer hval par un globalfree}
+{l'utilisateur doit libÃ©rer hval par un globalfree}
 GlobalUnLock(htxt);result:=htxt;end;
 {-----------------------------------------------------------------}
 function GEAffecteScalaire(NumeroFig:smallint;NomScalaire:Pchar;Valeur:Double):word;stdcall;
@@ -293,16 +293,16 @@ if NLibreActif>0 then
   StrPCopy(GlobalLock(htxt),NomOc(NLibreActif));GlobalUnLock(htxt);
  end
 else htxt:=0;
-result:=htxt;{l'utilisateur doit libérer par un globalfree}
+result:=htxt;{l'utilisateur doit libÃ©rer par un globalfree}
 end;end;
 {-----------------------------------------------------------------}
 function GEDernierLibreBouge(NumeroFig:smallint):LongInt;stdcall;
-{renvoie un handle sur le nom du dernier libre bougé}
+{renvoie un handle sur le nom du dernier libre bougÃ©}
 var htxt:LongInt;
 begin with TableDesFigures[NumeroFig]^ do begin
 htxt:=GlobalAlloc(GMEM_FIXED,10);
 StrPCopy(GlobalLock(htxt),NomOc(DernierLibreBouge));GlobalUnLock(htxt);
-result:=htxt;{l'utilisateur doit libérer par un globalfree}
+result:=htxt;{l'utilisateur doit libÃ©rer par un globalfree}
 end;end;
 {-----------------------------------------------------------------}
 function GEObjetValide(NumeroFig:smallint;NomObjet:Pchar):byte;stdcall;
@@ -328,7 +328,7 @@ with GPtableDesVariablesPartagees^ do if fenetreAnnexeOuverte
 	TraiteMessageGEParNumero(NumFig,messageEnCours);
   montreFenetreAnnexe(TableDesFigures[numFig].fenetreCourrier);
 	exit;end;
-GEmontreFenetreDelphi(numfig);{assure éventuellement l'affichage de la fenetreAnnexe}
+GEmontreFenetreDelphi(numfig);{assure Ã©ventuellement l'affichage de la fenetreAnnexe}
 with GPtableDesVariablesPartagees^ do if fenetreAnnexeOuverte
   	and (handleFenetreFigure=TabGEFenFig[numFig].handle) then Exit;
 case Shift of
@@ -356,7 +356,7 @@ TraiteMessageGEParNumero(NumFig,messageEnCours);end;
 procedure GEKeyDown(numFig,KeyCode:smallint);stdcall;
 var messageEnCours:tmessage;
 begin with messageEnCours do begin msg:=WM_KEYDOWN;WParam:=KeyCode;end;
-{info(chaine(keyCode),'reçu');}
+{info(chaine(keyCode),'reÃ§u');}
 TraiteMessageGEParNumero(NumFig,messageEnCours);end;
 {-----------------------------------------------------------------}
 procedure GEKeyPress(numFig,KeyAscii:smallint);stdcall;
@@ -369,13 +369,13 @@ Procedure GEDessineFigureEnTexte(DC:hDC;Largeur,hauteur:Longint;texte:Pchar);std
  Var R:Trect;
  begin
     GetClientRect(WindowFromDC(DC),R);
-    FillRect(DC,R,GetStockObject(WHITE_BRUSH));{provisoire: le fond n'est pas forcément blanc}
+    FillRect(DC,R,GetStockObject(WHITE_BRUSH));{provisoire: le fond n'est pas forcÃ©ment blanc}
     dessineFigureEnTexte(DC,0,0,largeur,hauteur,texte,true);
  end;
 {-----------------------------------------------------------------}
 Procedure CurseurGE;stdcall;
  begin
-  if FenetreStyleOuverte or fenetreDialogueOuverte or fenetreValFonOuverte then EXIT;{garder la flèche pour cliquer}
+  if FenetreStyleOuverte or fenetreDialogueOuverte or fenetreValFonOuverte then EXIT;{garder la flÃ¨che pour cliquer}
   SetCursor(CurseurPourMouseMove);{curseur pour la figure non active}
  end;
 {-----------------------------------------------------------------}
@@ -385,18 +385,18 @@ begin result:=phraseDeNumero(numero);end;
 function GEfournitHandleSurTexte(numeroFigure:smallInt;texte:Pchar):Longint;stdcall;
 var htxt:LongInt;
 begin with TableDesFigures[NumeroFigure]^ do begin result:=0;
-{créer une réservation de mémoire et la stocker dans un champ de la figure}
+{crÃ©er une rÃ©servation de mÃ©moire et la stocker dans un champ de la figure}
 htxt:=GlobalAlloc(GMEM_FIXED,TailleMaxTexteFigure);
 if htxt=0 then exit;
 PcharPourFournitureDeTexte:=GlobalLock(htxt);
 StrCopy(PcharPourFournitureDeTexte,'');
 fournitureDeTexteEnCours:=true;
-{exécuter la phrase, en cas d'erreur, on rend le blocMemoire et on quitte}
+{exÃ©cuter la phrase, en cas d'erreur, on rend le blocMemoire et on quitte}
 if executeLigneFigure(TableDesFigures[NumeroFigure],strPas(texte),1)<>0 then begin
   globalUnLock(htxt);globalFree(htxt);fournitureDeTexteEnCours:=false;exit;end;
 fournitureDeTexteEnCours:=false;
 {sinon on renvoie un handle sur le Pchar}
-GlobalUnLock(htxt);result:=htxt;{l'utilisateur doit libérer par un globalfree}
+GlobalUnLock(htxt);result:=htxt;{l'utilisateur doit libÃ©rer par un globalfree}
 end;end;
 {-----------------------------------------------------------------}
 initialization

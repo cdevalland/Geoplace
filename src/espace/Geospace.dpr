@@ -98,7 +98,7 @@ var htxt:LongInt;
           GEfournitHandleSurTexte,
 					{pour Geoplace}
           GEenregistreImageFigure,
-					creeFigureGEPourFenetreExterne,{renvoie un numéro}
+					creeFigureGEPourFenetreExterne,{renvoie un numÃ©ro}
 					repeintFigureGEparNumero,
 					traiteMessageGEparNumero,
 					GEimporteMouvement,
@@ -167,8 +167,8 @@ var htxt:LongInt;
 					GPHandleSurPhraseDeNumero,
           GPRepeintFigure,GPMouseDown,
           GPCreeFigEtRenvoieNumero,GPCreeFig,GPSize,
-					GPDetruitFigure;{pour figure avec fenêtre interne,
-						détruit en fait l'ensemble figure et fenêtre
+					GPDetruitFigure;{pour figure avec fenÃªtre interne,
+						dÃ©truit en fait l'ensemble figure et fenÃªtre
 						en appelant d'abord GPdetruitFigureMeme}
 {-----------------------------------------------------------------}
 end.

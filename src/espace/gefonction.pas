@@ -1,52 +1,52 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 10-07-2003}
 unit GEfonction;
-{principe des copies, créations et suppressions des objets fonctions
-Lorsqu'une fonction est utilisée par une autre ou envoyée à un prototype,
-seul le pointeur est copié et ce fait est mémorisé dans le chla seconde récupèrun objet Geoplan de genre fonction est propriétaire d'un tel pointeur
-et a la responsabilité de sa suppression à sa destruction
-lorsqu'un objet fonction est utilisé par un autre objet fonction comme antécédent:
-la fonction utilisateur demande une copie de la fonction utilisée
-elle indique dans cette demande si elle veut être propriétaire du pointeur.
-Elle réclame cette propriété lorsque elle est résultat d'un prototype avec antécédents.
-Sinon elle ne la réclame pas.
-On obtient alors une copie indépendante de la fonction utilisée propriété de la
+{principe des copies, crÃ©ations et suppressions des objets fonctions
+Lorsqu'une fonction est utilisÃ©e par une autre ou envoyÃ©e Ã  un prototype,
+seul le pointeur est copiÃ© et ce fait est mÃ©morisÃ© dans le chla seconde rÃ©cupÃ¨run objet Geoplan de genre fonction est propriÃ©taire d'un tel pointeur
+et a la responsabilitÃ© de sa suppression Ã  sa destruction
+lorsqu'un objet fonction est utilisÃ© par un autre objet fonction comme antÃ©cÃ©dent:
+la fonction utilisateur demande une copie de la fonction utilisÃ©e
+elle indique dans cette demande si elle veut Ãªtre propriÃ©taire du pointeur.
+Elle rÃ©clame cette propriÃ©tÃ© lorsque elle est rÃ©sultat d'un prototype avec antÃ©cÃ©dents.
+Sinon elle ne la rÃ©clame pas.
+On obtient alors une copie indÃ©pendante de la fonction utilisÃ©e propriÃ©tÃ© de la
 fonction utilisateur.
-A sa destruction, une fonction utilisateur détruit les fonctions utilisées dont
-elle est propriétaire, sinon elle n'y touche pas.
-La copie et la destruction sont récursives, mais toujours conditionnées
-par la propriété ou non du pointeur utilisé.}
+A sa destruction, une fonction utilisateur dÃ©truit les fonctions utilisÃ©es dont
+elle est propriÃ©taire, sinon elle n'y touche pas.
+La copie et la destruction sont rÃ©cursives, mais toujours conditionnÃ©es
+par la propriÃ©tÃ© ou non du pointeur utilisÃ©.}
 interface
 uses basetype,baseproc,GCconst,Geconst,getype,genumero,gpBasCal,geBasCal;
 
@@ -58,7 +58,7 @@ const typFct_parExpression=1;
       typFct_fonctionDefinieParPrototype=6;
       NbFonctionMax=100;
       NbFonctionAntecedentMax=26;
-      NbValeursMax=500;{pour une fonction définie par valeurs}
+      NbValeursMax=500;{pour une fonction dÃ©finie par valeurs}
 type
   PblocCalculCommunEspace=^TblocCalculCommunEspace;
 	TblocCalculCommunEspace=object(TblocCalculCommun)
@@ -66,7 +66,7 @@ type
       procedure bcc_calculStandardEspace(var HS:boolean);
       procedure bcc_boucleCalculExpression(var HS:boolean);
       end;
-  PobjetFonction=^TobjetFonction;{toujours transtypé sauf recherche du type ou indice initial}
+  PobjetFonction=^TobjetFonction;{toujours transtypÃ© sauf recherche du type ou indice initial}
 	TobjetFonction=object(TblocCalculCommunEspace)
 			typeFonction:byte;
       indiceInitial:integer;
@@ -119,19 +119,19 @@ type
       image,antecedent:array[1..NbValeursMax] of real;
       procedure calculeImage(x:real;var HS:boolean;var y:real);
       function ajouteValeur(x,y:real):boolean;
-      procedure retireValeurs(x1,x2:real);{de x1 à x2, mettre x1,x1 pour une valeur unique}
+      procedure retireValeurs(x1,x2:real);{de x1 Ã  x2, mettre x1,x1 pour une valeur unique}
       end;
   PobjetFonctionDefinieParPrototype=^TobjetFonctionDefinieParPrototype;
 	TobjetFonctionDefinieParPrototype=object(TobjetFonction)
       FoncNbVariablesMuettes:byte;
-    	FoncnumCR1VarMu:array [1..3] of word;{numéros des CR auxquels on doit affecter les valeurs
-    des variables muettes à l'appel de la fonction}
-    	FoncEnsAreconstruirePourFonction:byteset;{il s'agit des objets à reconstruire à l'appel
-    de la fonction pour un calcul d'image, et non à la construction de la fonction
-    par exemple, des objets dépendants des paramètres mais non des variables muettes seront
-    reconstruits à la construction de la fonction mais non  à l'appel de la fonction
-    Les variables muettes elles-même ne font pas partie de cet ensemble}
-      FoncNuCRresultat:word;{il s'agit du numero du réel qui contient la valeur de l'image}
+    	FoncnumCR1VarMu:array [1..3] of word;{numÃ©ros des CR auxquels on doit affecter les valeurs
+    des variables muettes Ã  l'appel de la fonction}
+    	FoncEnsAreconstruirePourFonction:byteset;{il s'agit des objets Ã  reconstruire Ã  l'appel
+    de la fonction pour un calcul d'image, et non Ã  la construction de la fonction
+    par exemple, des objets dÃ©pendants des paramÃ¨tres mais non des variables muettes seront
+    reconstruits Ã  la construction de la fonction mais non  Ã  l'appel de la fonction
+    Les variables muettes elles-mÃªme ne font pas partie de cet ensemble}
+      FoncNuCRresultat:word;{il s'agit du numero du rÃ©el qui contient la valeur de l'image}
       FoncFigure:PfigureGeospace;
       foncPremierAcalculerPourImage:byte;
       procedure calculeImage(x1,x2,x3:real;var HS:boolean;var y:real);
@@ -166,7 +166,7 @@ implementation
 
 uses gectexpr,geconstr,geclose,gecreobj;
 
-                    {méthodes de TblocCalculCommunEspace}
+                    {mÃ©thodes de TblocCalculCommunEspace}
 procedure TblocCalculCommunEspace.bcc_calculStandardEspace(var HS:boolean);
 begin
 case bcc_codOp of
@@ -192,8 +192,8 @@ procedure TblocCalculCommunEspace.bcc_boucleCalculExpression(var HS:boolean);
 begin bcc_CpB:=bcc_CpBinitial;
 while not HS and(bcc_CpB<bcc_CpBmax) do begin bcc_codOp:=bcc_PB[bcc_CpB];inc(bcc_CpB);
 	case bcc_codOp of
-		201..226:{fonction ou suite antécédent}begin {201 donne PB[4] soit AN1}
-      	bcc_NbRaEnvoyer:=bcc_PB[bcc_CpB+1];{récolte des valeurs à envoyer}
+		201..226:{fonction ou suite antÃ©cÃ©dent}begin {201 donne PB[4] soit AN1}
+      	bcc_NbRaEnvoyer:=bcc_PB[bcc_CpB+1];{rÃ©colte des valeurs Ã  envoyer}
       if bcc_NbRaEnvoyer=1 then
       CalculeImageFonction(bccEspace_fig,bcc_PB[bcc_codOp-197],
       	bcc_PR[bcc_PB[bcc_CpB+2]],0,0,HS,bcc_resultatFonction)
@@ -210,13 +210,13 @@ end;{of while}
 end;
 {-----------------------------------------------------------------}
 
-      {méthodes de TobjetFonction}
+      {mÃ©thodes de TobjetFonction}
 procedure TobjetFonction.f_boucleCalculFonction(var HS:boolean);
 begin bcc_CpB:=bcc_CpBinitial;
 while not HS and(bcc_CpB<bcc_CpBmax) do begin bcc_codOp:=bcc_PB[bcc_CpB];inc(bcc_CpB);
 	case bcc_codOp of
-		201..226:{fonction ou suite antécédent}begin
-    	bcc_NbRaEnvoyer:=bcc_PB[bcc_CpB+1];{récolte des valeurs à envoyer}
+		201..226:{fonction ou suite antÃ©cÃ©dent}begin
+    	bcc_NbRaEnvoyer:=bcc_PB[bcc_CpB+1];{rÃ©colte des valeurs Ã  envoyer}
       if bcc_NbRaEnvoyer=1 then
       	calculImage(fonctionAntecedent[bcc_codOp-200],bcc_PR[bcc_PB[bcc_CpB+2]],0,0,HS,f_yy)
       else if bcc_NbRaEnvoyer=2 then
@@ -230,7 +230,7 @@ end;{of while}
 end;
 {-----------------------------------------------------------------}
 
-			{méthodes de TobjetFonctionParExpression}
+			{mÃ©thodes de TobjetFonctionParExpression}
 procedure TobjetFonctionParExpression.calculeImage(x,x22,x33:real;var HS:boolean;var y:real);
 begin
 if fonctionConstante then begin y:=valeurConstante;exit;end;
@@ -242,7 +242,7 @@ f_boucleCalculFonction(HS);
 if not HS then y:=bcc_PR[1];
 end;
 
-      {méthodes de TobjetFonctionSuiteNonRecurrente}
+      {mÃ©thodes de TobjetFonctionSuiteNonRecurrente}
 procedure TobjetFonctionSuiteNonRecurrente.calculeIndicePremierNul(var HS:boolean;var nPremier:integer);
 var nn:integer;
 begin
@@ -268,7 +268,7 @@ f_boucleCalculFonction(HS);
 if not HS then y:=bcc_PR[1];
 end;
 
-			{méthodes de TobjetFonctionSuiteRecurrente}
+			{mÃ©thodes de TobjetFonctionSuiteRecurrente}
 procedure TobjetFonctionSuiteRecurrente.calculeIndicePremierNul(var HS:boolean;var nPremier:integer);
 var indice:integer;
 begin
@@ -278,7 +278,7 @@ indiceAcalculer:=integerMax;
 if suiteConstante or suiteIdentique or suiteAlternee then begin HS:=true;exit;end;
 if (indiceDuPremierTermeHS>0)and(indiceAcalculer>=indiceDuPremierTermeHS) then begin
 	HS:=true;exit;end;
-{il faut reprendre la	récurrence au départ}
+{il faut reprendre la	rÃ©currence au dÃ©part}
 if ordre2 then indiceDuDernierTermeCalcule:=indiceInitial+1
 	else indiceDuDernierTermeCalcule:=indiceInitial;
 if ordre2 then valeurDuDernierTermeCalcule:=secondTerme
@@ -286,7 +286,7 @@ if ordre2 then valeurDuDernierTermeCalcule:=secondTerme
 if ordre2 then valeurDeLavantDernierTermeCalcule:=premierTerme;
 bcc_PR[5]:=valeurDuDernierTermeCalcule;
 if ordre2 then bcc_PR[6]:=valeurDeLavantDernierTermeCalcule;
-{boucle de récurrence}
+{boucle de rÃ©currence}
 for indice:=indiceDuDernierTermeCalcule+1 to indiceAcalculer do begin
 	bcc_PR[4]:=indice;
   f_boucleCalculFonction(HS);
@@ -322,7 +322,7 @@ if (indiceDuPremierTermeHS>0)and(indiceAcalculer>=indiceDuPremierTermeHS) then b
 if indiceAcalculer=indiceDuDernierTermeCalcule then begin y:=valeurDuDernierTermeCalcule;exit;end;
 if ordre2 and(indiceAcalculer=indiceDuDernierTermeCalcule-1) then begin
 	y:=valeurDeLavantDernierTermeCalcule;exit;end;
-if indiceAcalculer<indiceDuDernierTermeCalcule then begin {il faut reprendre la	récurrence au départ}
+if indiceAcalculer<indiceDuDernierTermeCalcule then begin {il faut reprendre la	rÃ©currence au dÃ©part}
   if ordre2 then indiceDuDernierTermeCalcule:=indiceInitial+1
 		else indiceDuDernierTermeCalcule:=indiceInitial;
 	if ordre2 then valeurDuDernierTermeCalcule:=secondTerme
@@ -332,7 +332,7 @@ if indiceAcalculer<indiceDuDernierTermeCalcule then begin {il faut reprendre la	
 bcc_PR[4]:=indiceAcalculer;
 bcc_PR[5]:=valeurDuDernierTermeCalcule;
 if ordre2 then bcc_PR[6]:=valeurDeLavantDernierTermeCalcule;
-{boucle de récurrence}
+{boucle de rÃ©currence}
 for indice:=indiceDuDernierTermeCalcule+1 to indiceAcalculer do begin
 	bcc_PR[4]:=indice;
   f_boucleCalculFonction(HS);
@@ -346,7 +346,7 @@ valeurDuDernierTermeCalcule:=bcc_PR[1];
 if ordre2 then valeurDeLavantDernierTermeCalcule:=bcc_PR[6];
 end;
 
-			{méthodes de TobjetFonctionDefinieParValeurs}
+			{mÃ©thodes de TobjetFonctionDefinieParValeurs}
 procedure TobjetFonctionDefinieParValeurs.calculeImage(x:real;var HS:boolean;var y:real);
 var numVal:integer;
 begin y:=0;
@@ -367,23 +367,23 @@ var i,numVal:integer;
 begin result:=true;
 if nombreDeValeursDefinies=0 then begin nombreDeValeursDefinies:=1;
   borneInf:=x;borneSup:=x;antecedent[1]:=x;image[1]:=y;exit;end;
-if x>borneSup+1E-6 then begin {cas courant où les valeurs sont ajoutées par ordre d'antécédent croissant}
+if x>borneSup+1E-6 then begin {cas courant oÃ¹ les valeurs sont ajoutÃ©es par ordre d'antÃ©cÃ©dent croissant}
   if nombreDeValeursDefinies=NbValeursMax then begin result:=false;exit;end;
   inc(nombreDeValeursDefinies);borneSup:=x;antecedent[nombreDeValeursDefinies]:=x;
   image[nombreDeValeursDefinies]:=y;exit;end;
-if x<borneInf-1E-6 then begin {cas où les valeurs sont ajoutées par ordre d'antécédent décroissant}
+if x<borneInf-1E-6 then begin {cas oÃ¹ les valeurs sont ajoutÃ©es par ordre d'antÃ©cÃ©dent dÃ©croissant}
   if nombreDeValeursDefinies=NbValeursMax then begin result:=false;exit;end;
   inc(nombreDeValeursDefinies);borneInf:=x;
   for i:=nombreDeValeursDefinies downto 2 do begin antecedent[i]:=antecedent[i-1];image[i]:=image[i-1];end;
   antecedent[1]:=x;image[1]:=y;exit;end;
-if x>borneSup-1E-6 then begin image[nombreDeValeursDefinies]:=y;exit;end;{redéfinition}
-if x<borneInf+1E-6 then begin image[1]:=y;exit;end;{redéfinition}
-{on a donc une valeur intermédiaire éventuellement déjà définie}
+if x>borneSup-1E-6 then begin image[nombreDeValeursDefinies]:=y;exit;end;{redÃ©finition}
+if x<borneInf+1E-6 then begin image[1]:=y;exit;end;{redÃ©finition}
+{on a donc une valeur intermÃ©diaire Ã©ventuellement dÃ©jÃ  dÃ©finie}
 numVal:=1;while antecedent[numVal]<x do inc(numVal);
 {x est donc compris entre antecedent[numVal-1] et antecedent[numVal]}
-if x<antecedent[numVal-1]+1E-6 then image[numVal-1]:=y{redéfinition}
-else if x>antecedent[numVal]-1E-6 then image[numVal]:=y{redéfinition}
-else begin {valeur à ajouter}
+if x<antecedent[numVal-1]+1E-6 then image[numVal-1]:=y{redÃ©finition}
+else if x>antecedent[numVal]-1E-6 then image[numVal]:=y{redÃ©finition}
+else begin {valeur Ã  ajouter}
   if nombreDeValeursDefinies=NbValeursMax then begin result:=false;exit;end;
   inc(nombreDeValeursDefinies);
   for i:=nombreDeValeursDefinies downto numVal+1 do begin
@@ -409,7 +409,7 @@ borneInf:=antecedent[1];borneSup:=antecedent[nombreDeValeursDefinies];
 end;
 {-----------------------------------------------------------------}
 
-{méthodes de TobjetFonctionDefinieParPrototype}
+{mÃ©thodes de TobjetFonctionDefinieParPrototype}
 procedure TobjetFonctionDefinieParPrototype.calculeImage(x1,x2,x3:real;var HS:boolean;var y:real);
 var i:byte;
 begin with foncFigure^ do begin CR[foncNumCR1varMu[1]]:=x1;
@@ -422,7 +422,7 @@ if not HS then y:=CR[foncNuCRresultat];
 end;end;
 {-----------------------------------------------------------------}
 
-			{méthodes de TblocFonction}
+			{mÃ©thodes de TblocFonction}
 function TblocFonction.numeroLibre:byte;
 var numFonction:byte;
 begin numFonction:=0;
@@ -622,7 +622,7 @@ for i:=1 to NbFonctionAntecedentMax do if fonctionAntecedent[i]<>nil
 fonctionConstante:=constante;fonctionIdentique:=false;
 fonctionIdentique2:=false;fonctionIdentique3:=false;
 if fonctionConstante then begin valeurConstante:=CR1(numOC);exit;end;
-{on récupère la pile des bytes dans le tableau des BC}
+{on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 	j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 	NbparamC:=bcc_PB[2];NbVar:=bcc_PB[3];
 if EXnoBC<NbParamC+NbVar+5 {pas de calculs: x=a ou x=t1 ou x=t2 ou x=t3} then begin
@@ -636,11 +636,11 @@ if EXnoBC<NbParamC+NbVar+5 {pas de calculs: x=a ou x=t1 ou x=t2 ou x=t3} then be
         end;
       end;
     exit;end;
-{  préparation de la pile des réels}
-for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-j:=40;{récupération des valeurs des paramètres antécédents}
+{  prÃ©paration de la pile des rÃ©els}
+for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 for i:=1 to NbParamC do begin
-		nu:=bcc_PB[3+i]; {numéro du ième antécédent}
+		nu:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
 		if OC[nu].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables] then begin
       fonctionAntecedent[i]:=objetFonction[OC[nu].nuFonction];
       proprietaireAntecedent[i]:=false;
@@ -648,9 +648,9 @@ for i:=1 to NbParamC do begin
       end;
 		inc(j);bcc_PR[j]:=CR1(nu);
     if OC[nu].genre=ge_complexe then begin
-			inc(j);bcc_PR[j]:=CR2(nu);end; {2° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);end; {2Â° coordonnÃ©e enregistrÃ©e}
 		if OC[nu].genre in [ge_point,ge_vecteur] then begin
-			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2° 3° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2Â° 3Â° coordonnÃ©e enregistrÃ©e}
 		end;
 bcc_CpBinitial:=NbParamC+NbVar+4;bcc_CpBmax:=ExNoBC;
 bcc_ValeurUL:=UniteDeLongueur(numOC);
@@ -666,18 +666,18 @@ for i:=1 to NbFonctionAntecedentMax do if fonctionAntecedent[i]<>nil
 indiceInitial:=round(CR1(numOC));
 suiteConstante:=constante;suiteIdentique:=false;
 if suiteConstante then begin valeurConstante:=CR2(numOC);exit;end;
-{on récupère la pile des bytes dans le tableau des BC}
+{on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 	j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 	NbparamC:=bcc_PB[2];NbVar:=bcc_PB[3];
 if EXnoBC<NbParamC+NbVar+5 {pas de calculs: Un=a ou Un=n} then begin
 		if NbParamC=1{Un=a} then begin suiteConstante:=true;valeurConstante:=CR1(bcc_PB[4]);end
     else {Un=n}suiteIdentique:=true;
     exit;end;
-{  préparation de la pile des réels}
-for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-j:=40;{récupération des valeurs des paramètres antécédents}
+{  prÃ©paration de la pile des rÃ©els}
+for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 for i:=1 to NbParamC do begin
-		nu:=bcc_PB[3+i]; {numéro du ième antécédent}
+		nu:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
 		if OC[nu].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables] then begin
       fonctionAntecedent[i]:=objetFonction[OC[nu].nuFonction];
       proprietaireAntecedent[i]:=false;
@@ -685,9 +685,9 @@ for i:=1 to NbParamC do begin
       end;
 		inc(j);bcc_PR[j]:=CR1(nu);
     if OC[nu].genre=ge_complexe then begin
-			inc(j);bcc_PR[j]:=CR2(nu);end; {2° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);end; {2Â° coordonnÃ©e enregistrÃ©e}
 		if OC[nu].genre in [ge_point,ge_vecteur] then begin
-			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2° 3° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2Â° 3Â° coordonnÃ©e enregistrÃ©e}
 		end;
 bcc_CpBinitial:=NbParamC+NbVar+4;bcc_CpBmax:=ExNoBC;
 bcc_ValeurUL:=UniteDeLongueur(numOC);
@@ -711,12 +711,12 @@ if ordre2 then valeurDuDernierTermeCalcule:=secondTerme
 	else valeurDuDernierTermeCalcule:=premierTerme;
 if ordre2 then valeurDeLavantDernierTermeCalcule:=premierTerme;
 if suiteConstante then begin valeurConstante:=CR2(numOC);exit;end;
-{on récupère la pile des bytes dans le tableau des BC}
+{on rÃ©cupÃ¨re la pile des bytes dans le tableau des BC}
 	j:=EXnuBC;for i:=1 to EXnoBC do begin bcc_PB[i]:=BC[j];inc(j);end;
 	NbparamC:=bcc_PB[2];NbVar:=bcc_PB[3];
 if EXnoBC<NbParamC+NbVar+5 {pas de calculs: Un=a ou Un=n ou Un=Un-1 ou Un=Un-2} then begin
 		if NbParamC=1{Un=a} then begin suiteConstante:=true;valeurConstante:=CR1(bcc_PB[4]);end
-    else {Un=n ou Un=Un-1 ou Un=Un-2}case bcc_PB[EXnoBC] of{numéro de la première valeur recue à prendre}
+    else {Un=n ou Un=Un-1 ou Un=Un-2}case bcc_PB[EXnoBC] of{numÃ©ro de la premiÃ¨re valeur recue Ã  prendre}
       1:{Un=n}suiteIdentique:=true;
       2:{Un=Un-1}begin suiteConstante:=true;
       	if ordre2 then valeurConstante:=secondTerme else valeurConstante:=premierTerme;
@@ -724,11 +724,11 @@ if EXnoBC<NbParamC+NbVar+5 {pas de calculs: Un=a ou Un=n ou Un=Un-1 ou Un=Un-2} 
       3:{Un=Un-2}suiteAlternee:=true;
       end;
     exit;end;
-{  préparation de la pile des réels}
-for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {récupère constantes}
-j:=40;{récupération des valeurs des paramètres antécédents}
+{  prÃ©paration de la pile des rÃ©els}
+for i:=1 to EXnoCT do bcc_PR[i+12]:=CTEX[EXnuCT+i-1]; {rÃ©cupÃ¨re constantes}
+j:=40;{rÃ©cupÃ©ration des valeurs des paramÃ¨tres antÃ©cÃ©dents}
 for i:=1 to NbParamC do begin
-		nu:=bcc_PB[3+i]; {numéro du ième antécédent}
+		nu:=bcc_PB[3+i]; {numÃ©ro du iÃ¨me antÃ©cÃ©dent}
 		if OC[nu].genre in [ge_fonction,ge_suite,ge_fonctionA2variables,ge_fonctionA3variables] then begin
       fonctionAntecedent[i]:=objetFonction[OC[nu].nuFonction];
       proprietaireAntecedent[i]:=false;
@@ -736,9 +736,9 @@ for i:=1 to NbParamC do begin
       end;
 		inc(j);bcc_PR[j]:=CR1(nu);
     if OC[nu].genre=ge_complexe then begin
-			inc(j);bcc_PR[j]:=CR2(nu);end; {2° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);end; {2Â° coordonnÃ©e enregistrÃ©e}
 		if OC[nu].genre in [ge_point,ge_vecteur] then begin
-			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2° 3° coordonnée enregistrée}
+			inc(j);bcc_PR[j]:=CR2(nu);inc(j);bcc_PR[j]:=CR3(nu);end; {2Â° 3Â° coordonnÃ©e enregistrÃ©e}
 		end;
 bcc_CpBinitial:=NbParamC+NbVar+4;bcc_CpBmax:=ExNoBC;
 bcc_ValeurUL:=UniteDeLongueur(numOC);
@@ -765,15 +765,15 @@ PobjetFonctionDefinieParValeurs(objetFonction[numFonc])^ do begin
 while (donnee<>'')and(codeErreur<er_lim) do begin
 	while (donnee<>'')and(donnee[1] in [' ',',']) do delete(donnee,1,1);
 	if donnee='' then break;
-	po:=posCoupe;{on recherche la fin de parenthèse}
+	po:=posCoupe;{on recherche la fin de parenthÃ¨se}
 	if po=0 then begin codeErreur:=er_syntaxeIncorrecte;break;end;
 	couple:=copy(donnee,1,po-1);
 	delete(donnee,1,po-1);
 	if couple[1]<>'(' then begin codeErreur:=er_syntaxeIncorrecte;break;end;
-	{on retire les parenthèses}
+	{on retire les parenthÃ¨ses}
 	delete(couple,1,1);delete(couple,length(couple),1);
 	if couple='' then begin codeErreur:=er_donneeManquante;break;end;
-	{on recherche la virgule entre antécédent et image}
+	{on recherche la virgule entre antÃ©cÃ©dent et image}
   po:=0;profPar:=0;
 	for i:=1 to length(couple) do case couple[i] of
 	'(':inc(profPar);

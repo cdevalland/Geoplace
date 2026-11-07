@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 28-11-2002}
 unit GEstyle;
@@ -39,7 +39,7 @@ uses
 	StdCtrls,GCconst,GEconst,baseProc,baseType,GEatome,GEtype,GEinterF,GEselect,GPGEImpor;
 
 const
-{Il est important que les constantes ci-dessous soient différentes de
+{Il est important que les constantes ci-dessous soient diffÃ©rentes de
  cm_style}
 	id_FermeFenetreStyle=100;
 	id_AideFenetreStyle=101;
@@ -64,16 +64,16 @@ type
     procedure BoutonAideClick(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
     TheLogFont:TLogFont;
-		SelectCase,ColCase,caseLoc:TRect;{cases de sélection et de couleur courante}
+		SelectCase,ColCase,caseLoc:TRect;{cases de sÃ©lection et de couleur courante}
 		CaseSelectionnee:byte;
 		CouleurCourante:byte;
 		BnFocus:byte;
 		Cases:Array[0..MaxCases] of TRect;
 		Styles: Array[0..MaxCases] of Byte;
 		Textes:array[1..9] of TexteLigne;
-		xBn,yBn,lBn:word;{abscisse (du premier), ordonnée et largeur des boutons}
+		xBn,yBn,lBn:word;{abscisse (du premier), ordonnÃ©e et largeur des boutons}
     AideDemandee:boolean;
     numeroFigureClienteStyle:integer;
 
@@ -89,7 +89,7 @@ type
     procedure prepareFermeture;
     procedure WMSaisie(var Message: TMessage); message WM_user+WM_Saisie;
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   end;
 
 var fenetreStyleOuverte:boolean;
@@ -113,7 +113,7 @@ id_ChangeCoulParDefaut=102;
 	hEdit=25;hCar=14;lCarE=10;lCar=8;
 	L4Rect=30;L3Rect=39;L2Rect=58;h1Rect=18;h2Rect=23;inter=4;
   L6Rect=20;
-		 {dimensions des éléments de la fenêtre}
+		 {dimensions des Ã©lÃ©ments de la fenÃªtre}
 	hZoneCoul=6;{(maxCouleurs+1) div 4)}
 
 var FenetreStyle: TFenetreStyle;
@@ -126,7 +126,7 @@ begin
 	Curseur.X:=X;Curseur.Y:=Y;InsideCase:=true;
 	if PtInRect(ColCase,Curseur) then begin Index:=MaxCases+1;exit;end;
 	for i:=0 to maxCases do	if PtInRect(Cases[i],Curseur) then	begin
-		 { A l'intérieur de la case n° i}
+		 { A l'intÃ©rieur de la case nÂ° i}
 		Index:=i;exit;
 	end;
 	InsideCase:=false
@@ -167,7 +167,7 @@ begin
 		else begin Left:=Gche+(k-4)*(L4Rect+1);Top:=ht+h1Rect+1;end;
 		Right:=left+L4Rect;Bottom:=Top+h1Rect;
 	end;
-	{Repère}
+	{RepÃ¨re}
 	Gche:=round(Max(0,(Width-3*(L2Rect+1)+1)/3));Ht:=Ht+2*h1Rect+inter+hCar;
 	for k:=0 to 1 do with Cases[MaxCouleurs+20+k] do begin
 			Left:=Gche+k*(L2Rect+1);Top:=ht;Right:=left+L2Rect;Bottom:=Top+h2Rect;
@@ -183,7 +183,7 @@ begin
 			Left:=Gche+j*(L3Rect+1);Top:=Ht+i*(h1Rect+1);Right:=left+L3Rect;Bottom:=Top+h1Rect;
 		end;
 	end;
-	{Etat:dessiné ou non}
+	{Etat:dessinÃ© ou non}
 	Gche:=round(Max(0,(Width-2*(L2Rect+2))/2));Ht:=Ht+2*(h1Rect+1)+inter;
 	for k:=0 to 1 do with Cases[MaxCouleurs+30+k] do begin
 			Left:=Gche+k*(L2Rect+2);Top:=ht;Right:=left+L2Rect;Bottom:=Top+h2Rect;
@@ -215,7 +215,7 @@ begin
   Styles[i+2]:=sty_maillageliePilote1Fin;Styles[i+3]:=sty_maillageliePilote2Fin;
   Styles[i+4]:=sty_maillageLieEpais;Styles[i+5]:=sty_maillagenonLieEpais;
   Styles[i+6]:=sty_maillageliePilote1Epais;Styles[i+7]:=sty_maillageliePilote2Epais;
-	{les repères}
+	{les repÃ¨res}
 	i:=MaxCOuleurs+20;
 	Styles[i]:=Sty_NonGradue;Styles[i+1]:=Sty_Gradue;
 	Styles[i+2]:=Sty_Chiffre;Styles[i+3]:=Sty_Quadrille;
@@ -224,7 +224,7 @@ begin
 	Styles[i]:=Sty_FilDeFer;Styles[i+1]:=Sty_Opaque;
 	Styles[i+2]:=Sty_hDiagonal;Styles[i+3]:=Sty_hHorizontal;
 	Styles[i+4]:=Sty_hVertical;Styles[i+5]:=Sty_hDiagonalInverse;
-	{les états}
+	{les Ã©tats}
 	i:=MaxCouleurs+30;
 	Styles[i]:=Sty_NonDessine;Styles[i+1]:=Sty_Dessine;
 
@@ -267,7 +267,7 @@ var NewBrush,OldBrush:HBrush;
 		NewPen,oldPen:HPen;
 		NewFont,OldFont:HFont;
 		xO,yO,xD,yD,xF,yF,x,y:integer;
-		epaisseur,i:byte;{pour simuler le crayon ps_Dot avec une épaisseur supérieure à 1}
+		epaisseur,i:byte;{pour simuler le crayon ps_Dot avec une Ã©paisseur supÃ©rieure Ã  1}
 		P:array[0..40] of char;
     motDessine,motNon:mot;
 begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
@@ -359,7 +359,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
         x:=round(0.3*left+0.7*right);y:=round(0.3*top+0.7*bottom);
 			end;
       i:=(index-MaxCouleurs-12)mod 4;
-      if i=1 then begin {points non liés}
+      if i=1 then begin {points non liÃ©s}
         moveTo(aDC,XO,YO);lineTo(aDC,XO,YO);
         moveTo(aDC,X,YO);lineTo(aDC,X,YO);
         moveTo(aDC,XO,Y);lineTo(aDC,XO,Y);
@@ -374,7 +374,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
         moveTo(aDC,X,YD);lineTo(aDC,X,YF);
       	end;
     end;{les maillages}
-		MaxCouleurs+20..MaxCouleurs+21:begin {les repères}
+		MaxCouleurs+20..MaxCouleurs+21:begin {les repÃ¨res}
 			NewBrush:=getStockObject(White_Brush);
 			OldBrush:=SelectObject(aDC,NewBrush);
 			NewPen:=getStockObject(Black_Pen);
@@ -426,7 +426,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 				MoveTo(aDC,xO,yD);lineTo(aDc,xO,yF);
 				MoveTo(aDC,xO-1,yD+1);lineTo(aDc,xO+2,yD+1);
 			end;
-		end;{les repères}
+		end;{les repÃ¨res}
 		MaxCouleurs+24..MaxCouleurs+29:begin  {les motifs}
 			NewBrush:=getStockObject(White_Brush);
 			OldBrush:=SelectObject(aDC,NewBrush);
@@ -455,7 +455,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 			if i=1 then TextOut(aDC,xD-5,yD,'NO',2);
 			if i=2 then TextOut(aDC,xD,yD,'O',1);
 		end;{les motifs}
-		maxCouleurs+30..MaxCouleurs+31:begin  {les états}
+		maxCouleurs+30..MaxCouleurs+31:begin  {les Ã©tats}
 			NewBrush:=getStockObject(White_Brush);
 			OldBrush:=SelectObject(aDC,NewBrush);
 			if index=MaxCouleurs+30 then NewPen:=createPen(ps_Solid,1,rougeCR)
@@ -489,7 +489,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 			end;
 			with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
 			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
-		end;{les états}
+		end;{les Ã©tats}
   	end;{of case}
 	SelectObject(aDC,OldBrush);DeleteObject(NewBrush);
 	SelectObject(aDC,OldPen);DeleteObject(NewPen);
@@ -497,7 +497,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 end;
 
 {-----------------------------------------------------------------------}
-{ Peint le contenu de la fenêtre }
+{ Peint le contenu de la fenÃªtre }
 procedure TFenetreStyle.Peint(PaintDC:HDC);
 var
 	NewPen,oldPen:HPen;
@@ -507,7 +507,7 @@ var
 	Text:array[0..20] of char;
   MemoDC:hDC;
 begin
-  memoDC:=SaveDC(PaintDC);{pour rétablir les options par défaut}
+  memoDC:=SaveDC(PaintDC);{pour rÃ©tablir les options par dÃ©faut}
 	DeleteObject(SelectObject(PaintDC,CreateFontIndirect(TheLogFont)));
 	OldBkMode:=SetBkMode(PaintDC,transparent);
 	for i:=0 to maxCases do if not (i in [57,58]) then DessineCase(PaintDc,i,false);
@@ -524,7 +524,7 @@ begin
 	DeleteObject(SelectObject(PaintDC,GetStockObject(SYSTEM_FONT)));
 	SetBkMode(PaintDC,OldBkMode);
 	SelectObject(PaintDC,OldPen);DeleteObject(NewPen);
-  RestoreDC(PaintDC,MemoDC);{sinon mauvaise taille de font à la sortie}
+  RestoreDC(PaintDC,MemoDC);{sinon mauvaise taille de font Ã  la sortie}
 end;
 {-----------------------------------------------------------------------}
 procedure TFenetreStyle.ChangeCase(index:byte);
@@ -553,21 +553,21 @@ commandeEnCours:=cm_style;
 Height:=getSystemMetrics(sm_CYcaption){pour la barre de titre}
 			 +13*h1Rect+1 {6 pour les couleurs,2 pour les points,
 							1 pour les lignes,2 pour les maillages, 2 pour les motifs}
-			 +2*h2Rect{pour les repères, les états}
-			 +2*hEdit {1 pour la zone sélection
-					 (il faudrait en mettre 2 pour cette zone si on rétablit le TEdit nom),
+			 +2*h2Rect{pour les repÃ¨res, les Ã©tats}
+			 +2*hEdit {1 pour la zone sÃ©lection
+					 (il faudrait en mettre 2 pour cette zone si on rÃ©tablit le TEdit nom),
 								 1 pour les boutons}
-			 +6*hCar {point,ligne,maillage,repère,motif,sélection}
-			 +9*inter{pour séparer les différentes zones}
+			 +6*hCar {point,ligne,maillage,repÃ¨re,motif,sÃ©lection}
+			 +9*inter{pour sÃ©parer les diffÃ©rentes zones}
 			 +4{pour les bords}
        +3{PS}
 			 +3;{pour les intervalles entre les motifs}
-left:=0;{GetSystemMetrics(sm_CXScreen)-w-2;}{pour être à gche de l'écran}
+left:=0;{GetSystemMetrics(sm_CXScreen)-w-2;}{pour Ãªtre Ã  gche de l'Ã©cran}
 top:=0;
 yBn:=Height-getSystemMetrics(sm_CYcaption)-hEdit-2-3{PS};
 with SelectCase do begin
 		Left:=round((Width-6*LCarE)/2);Right:=left+6*LCarE;
-		Top:=yBn-{3*}hEdit-2*Inter;{le 3 est au cas où on rétablit nom...}
+		Top:=yBn-{3*}hEdit-2*Inter;{le 3 est au cas oÃ¹ on rÃ©tablit nom...}
 		Bottom:=top+hEdit;
 	end;
 	with ColCase do begin

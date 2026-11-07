@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe SÈrËs 
+contributeur : Philippe S√©r√®s 
 http://www.aid-creem.org
 
-Ce logiciel, appelÈ Geoplan/Geospace, est un programme informatique servant ‡ la gÈomÈtrie interactive.
+Ce logiciel, appel√© Geoplan/Geospace, est un programme informatique servant √† la g√©om√©trie interactive.
 
-Ce logiciel est rÈgi par la licence CeCILL soumise au droit franÁais et
+Ce logiciel est r√©gi par la licence CeCILL soumise au droit fran√ßais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusÈe par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffus√©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilitÈ au code source et des droits de copie,
-de modification et de redistribution accordÈs par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitÈe.  Pour les mÍmes raisons,
-seule une responsabilitÈ restreinte pËse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concÈdants successifs.
+En contrepartie de l'accessibilit√© au code source et des droits de copie,
+de modification et de redistribution accord√©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limit√©e.  Pour les m√™mes raisons,
+seule une responsabilit√© restreinte p√®se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les conc√©dants successifs.
 
-A cet Ègard  l'attention de l'utilisateur est attirÈe sur les risques
-associÈs au chargement,  ‡ l'utilisation,  ‡ la modification et/ou au
-dÈveloppement et ‡ la reproduction du logiciel par l'utilisateur Ètant 
-donnÈ sa spÈcificitÈ de logiciel libre, qui peut le rendre complexe ‡ 
-manipuler et qui le rÈserve donc ‡ des dÈveloppeurs et des professionnels
-avertis possÈdant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invitÈs ‡ charger  et  tester  l'adÈquation  du
-logiciel ‡ leurs besoins dans des conditions permettant d'assurer la
-sÈcuritÈ de leurs systËmes et ou de leurs donnÈes et, plus gÈnÈralement, 
-‡ l'utiliser et l'exploiter dans les mÍmes conditions de sÈcuritÈ. 
+A cet √©gard  l'attention de l'utilisateur est attir√©e sur les risques
+associ√©s au chargement,  √† l'utilisation,  √† la modification et/ou au
+d√©veloppement et √† la reproduction du logiciel par l'utilisateur √©tant 
+donn√© sa sp√©cificit√© de logiciel libre, qui peut le rendre complexe √† 
+manipuler et qui le r√©serve donc √† des d√©veloppeurs et des professionnels
+avertis poss√©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invit√©s √† charger  et  tester  l'ad√©quation  du
+logiciel √† leurs besoins dans des conditions permettant d'assurer la
+s√©curit√© de leurs syst√®mes et ou de leurs donn√©es et, plus g√©n√©ralement, 
+√† l'utiliser et l'exploiter dans les m√™mes conditions de s√©curit√©. 
 
-Le fait que vous puissiez accÈder ‡ cet en-tÍte signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez acceptÈ les
+Le fait que vous puissiez acc√©der √† cet en-t√™te signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez accept√© les
 termes.}
 {version delphi du 21-06-2002}
 unit GPExeCom;
@@ -57,7 +57,7 @@ videMessages(fig,Wm_First+Wm_Timer);
 ActualiseMenuFigure(fig);end;end;
 {-----------------------------------------------------------------}
 function repetitionEnCours(fig:PfigureGeoplan):boolean;
-{si on en arrÍte une, d'autres peuvent subsister}
+{si on en arr√™te une, d'autres peuvent subsister}
 var i:byte;
 begin with fig^ do begin
 if not modeRepetition then begin repetitionEncours:=false;exit;end;
@@ -102,7 +102,7 @@ with OC[numero] do for i:=1 to NoAn do begin num:=AN[NuAN+i-1];
 metAjourFenetre(fig);end;end;
 {-----------------------------------------------------------------}
 procedure incrementeNom(fig:PfigureGeoplan;vecteur:boolean;var nom:chaine10);
-var po:byte;{sÈparation entre la partie fixe et la partie numÈrique}
+var po:byte;{s√©paration entre la partie fixe et la partie num√©rique}
 		indice:word;codErr:integer;
 	function nomUtilise:boolean;
 	begin with fig^ do if vecteur then
@@ -118,7 +118,7 @@ var num,i,j:byte;ancN,ancN2,k:word;codeErreur:word;
 		NbCRnec,NbANnec,NbEXnec,NbTXnec,NbPCnec,NbCHEXnec,NbCTEXnec,NbBCnec:word;
 		ensNumAchanger:byteSet;nouveauNum:array250byte;
 		nom:chaine10;
-{pour ce type de commande, coB dÈsigne le nombre d'objets ‡ reproduire}
+{pour ce type de commande, coB d√©signe le nombre d'objets √† reproduire}
 begin with fig^ do with OC[numero] do begin
 if modeTrace or modeTraceAlaDemande then exit;
 {controle place disponible}
@@ -134,13 +134,13 @@ if (NbCR+NbCRnec>NbCRMax){or(NbTX+NbTXnec>NbTXMax)}or
 	(NbPC+NbPCnec>NbPCmax)or
 	(NbOC+nuPC>NbOCmax)or{(NbCHEX+NbCHEXnec>NbCHMax)or}
 	(NbCTEX+NbCTEXnec>NbCTMax)or(NbBC+NbBCnec>NbBCMax) then exit;
-{relevÈ des antÈcÈdents ‡ changer}
+{relev√© des ant√©c√©dents √† changer}
 ensNumAchanger:=[];
-j:=(NoAN-nuPC) div 2;{j est le nombre d'antÈcÈdents ‡ changer}
+j:=(NoAN-nuPC) div 2;{j est le nombre d'ant√©c√©dents √† changer}
 for i:=1 to j do begin num:=AN[NuAN+nuPC+i-1];include(ensNumAchanger,num);
 	nouveauNum[num]:=AN[NuAN+nuPC+j+i-1];
 	end;
-{crÈation des nouveaux objets}
+{cr√©ation des nouveaux objets}
 for i:=1 to nuPC do begin num:=AN[NuAN+i-1];include(ensNumAchanger,num);
 	inc(NbOC);nouveauNum[num]:=NbOC;OC[NbOC]:=OC[num];
 	with OC[NbOC] do begin
@@ -180,11 +180,11 @@ for i:=1 to NoAN do begin num:=AN[NuAN+i-1];
 	if num in ensNumAchanger then AN[NuAN+i-1]:=nouveauNum[num];end;
 classementIrreparable(fig,codeErreur);{cette fonction execute le reclassement
 et renvoie le resultat, ici false car le reclassement est possible
-le rÈsultat de la fonction et codeErreur sont inutilisÈs}
+le r√©sultat de la fonction et codeErreur sont inutilis√©s}
 if NlibreActif>0 then prepareMobilite(fig,NlibreActif);
 {dessin}
-{le dessin est repris ‡ partir du numÈro de la commande, car les objets crÈÈs
-pourraient,aprËs reclassement, avoir ce numÈro-l‡ ou les suivants}
+{le dessin est repris √† partir du num√©ro de la commande, car les objets cr√©√©s
+pourraient,apr√®s reclassement, avoir ce num√©ro-l√† ou les suivants}
 for i:=numero to NbOC do prepareDessinOC(fig,i);
 metAjourFenetre(fig);
 end;end;
@@ -198,18 +198,18 @@ var i,n1,n2,NbObj:byte;coef:array40real;
 		ens:byteSet;codeErreur:word;
 		chinfo:string;
 begin with fig^ do begin codeErreur:=0;numRelEx:=0;ens:=[];numCR:=0;
-{repÈrage des cibles: si l'objet libre est un point, numValeur est le
-numÈro du point-cible, si c'est une variable, numValeur est le
-numÈro relatif de l'expression-cible appartenant ‡ la commande
-et aussi le numÈro du rÈel associÈ appartenant ‡ la commande}
+{rep√©rage des cibles: si l'objet libre est un point, numValeur est le
+num√©ro du point-cible, si c'est une variable, numValeur est le
+num√©ro relatif de l'expression-cible appartenant √† la commande
+et aussi le num√©ro du r√©el associ√© appartenant √† la commande}
 with OC[numero] do begin numObj:=0;NbObj:=(NoAN+noEX) div 2;numAN:=NuAN+NbObj-1;
 	for i:=1 to NbObj do begin numObj:=AN[NuAN+i-1];
 		include(ens,numObj);
 		if OC[numObj].genre=ge_point then begin inc(numAN);
 			numValeur[numObj]:=AN[numAN];end
 		else begin inc(numRelEX);numValeur[numObj]:=numRelEX;end;end;end;
-DernierLibreBouge:=Numobj;{‡ la sortie de la boucle for, numobj est le dernier antÈcÈdent de la commande}
-{calcul des rÈels destinÈs ‡ rÈaliser l'affectation}
+DernierLibreBouge:=Numobj;{√† la sortie de la boucle for, numobj est le dernier ant√©c√©dent de la commande}
+{calcul des r√©els destin√©s √† r√©aliser l'affectation}
 for i:=premOC to NbOC do if i in ens then with OC[i] do begin
 	if genre=ge_point then begin X1:=CR1(numValeur[i]);
 		Y1:=CR2(numValeur[i]);end
@@ -246,7 +246,7 @@ for i:=1 to NoAN do begin num:=AN[NuAN+i-1];include(ens,num);
 			begin CR[nuCR]:=CR[numCR];inc(numCR);end;
 	end;{of case}
 end;{for}
-DernierLibreBouge:=Num;{‡ la sortie de la boucle for, num est le dernier antÈcÈdent de la commande}
+DernierLibreBouge:=Num;{√† la sortie de la boucle for, num est le dernier ant√©c√©dent de la commande}
 reconstruitEtRedessineAvecDescendants(fig,ens);ExporteMouvement(fig,3);end;end;
 {-----------------------------------------------------------------}
 procedure exeComAffectationAleatoire(fig:PfigureGeoplan;numero:byte);
@@ -279,7 +279,7 @@ for i:=1 to NoAN do begin num:=AN[NuAN+i-1];include(ens,num);
 		cm_pointAabscisseEntiere:CR[nuCR+2]:=round(-3+3*random);
 		end;
 	end;
-DernierLibreBouge:=Num;{‡ la sortie de la boucle for, num est le dernier antÈcÈdent de la commande}
+DernierLibreBouge:=Num;{√† la sortie de la boucle for, num est le dernier ant√©c√©dent de la commande}
 reconstruitEtRedessineAvecDescendants(fig,ens);ExporteMouvement(fig,4);end;end;
 {-----------------------------------------------------------------}
 procedure exeComTrace(fig:PfigureGeoplan;numero:byte);
@@ -312,14 +312,14 @@ begin with fig^ do begin NlibreActif:=AN1(numero);
 prepareMobilite(fig,NlibreActif);end;end;
 {-----------------------------------------------------------------}
 procedure basculeTimer(fig:PfigureGeoplan;numero:byte);
-{parRepetition ‡ true signifie qu'une commande de rÈpÈtition est activÈe par une autre
+{parRepetition √† true signifie qu'une commande de r√©p√©tition est activ√©e par une autre
 Dans ce cas, il ne doit pas y avoir de bascule : si la commande est inactive, on l'active
 sinon on la laisse tourner}
 var numtimer:word;
 begin with fig^,OC[numero] do begin if fenetre=0 then exit;
 if nuPC=0 then begin {commande inactive}
 	nuPC:=numero;
-	setTimer(fenetreCourrier,nuPC,round(CR[nuCR+1]){pÈriode},nil);
+	setTimer(fenetreCourrier,nuPC,round(CR[nuCR+1]){p√©riode},nil);
 	if not modeRepetition then begin modeRepetition:=true;ActualiseMenuFigure(fig);end;
 	CR[nuCR+2]:=0;{compteur de fois}end
 else begin {commande active} killTimer(fenetreCourrier,nuPC);nuPC:=0;
@@ -369,8 +369,8 @@ for i:=1 to nbCom do executeCommande(fig,listeCom[i]);end;end;
 function exeComRepetitionSelonTimer(fig:PfigureGeoplan;numeroTimer:word):boolean;
 var i:byte;commandeAexecuter:boolean;
     function commandeExecutable(numero:word):boolean;
-    {une commande est exÈcutable si ce n'est pas une commande de rÈpÈtition de commande,
-    ou si c'est une commande de rÈpÈtition de commande inactive}
+    {une commande est ex√©cutable si ce n'est pas une commande de r√©p√©tition de commande,
+    ou si c'est une commande de r√©p√©tition de commande inactive}
     begin with fig^,OC[numero] do begin result:=(code<>cm_comRepetition)or(nuPC=0);end;end;
 begin result:=false;with fig^ do if numeroTimer<=NbOC then with OC[numeroTimer] do
 if code=cm_comRepetition then begin exeComRepetitionSelonTimer:=true;

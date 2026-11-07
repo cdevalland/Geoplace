@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 28-11-2002}
 unit GPRaPour;
@@ -59,7 +59,7 @@ type
     procedure ListeRappelsDblClick(Sender: TObject);
     procedure BoutonAideClick(Sender: TObject);
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
   ItemChaineMath:Array[0..NbOCMax]of PItemChaineMath;
   numDansFig:array[0..NbOCMax] of byte;
   codeSelectionLocal:word;
@@ -68,7 +68,7 @@ type
   annulationDemandee:boolean;
   fenetreAppelante:Hwnd;
   largeurMaxItem:integer;
-  largeurFenetreAppelante:integer;{0 si fenêtre non secondaire}
+  largeurFenetreAppelante:integer;{0 si fenÃªtre non secondaire}
   hauteurTotale:integer;
   boiteSecondaire:boolean;
   fermetureEnCours:boolean;
@@ -81,16 +81,16 @@ type
   function copieRappelsSelectionnes:boolean;
 
   public
-		{ Déclarations publiques}
+		{ DÃ©clarations publiques}
 	end;
 
 procedure fermeFenetreRappelPour;
 procedure AfficheRappelPour(numeroFigure:word;fenAppelante:Hwnd;
 	cmOption:word;codeSelection:byte;largeur:integer);
-{Si il s'agit d'une fenêtre de rappel pour indépendante, largeur est ég&alà 0.
+{Si il s'agit d'une fenÃªtre de rappel pour indÃ©pendante, largeur est Ã©g&alÃ  0.
 Si largeur n'est pas nul, il s'agit d'une boite de rappel secondaire
-dépendant de la boite de style ou d'une boite de dialogue
-et dans ce cas, largeur correspond à la largeur de la boite appelante.}
+dÃ©pendant de la boite de style ou d'une boite de dialogue
+et dans ce cas, largeur correspond Ã  la largeur de la boite appelante.}
 procedure actualiseRappelsPour(codeSelection:word);
 procedure focusFenetreRappelPour;
 function RappelsecondaireActive:boolean;
@@ -214,7 +214,7 @@ for i:=1 to NbOC do if i in ensembleSelectionnable then begin
 if cmOptionLocal=cm_piloterAuClavier then with listeRappels do begin
   for i:=0 to Items.Count-1 do if numDansFig[i]=NlibreActif then
     begin selected[i]:=true;break;end;
-  {selection à faire obligatoirement avec multiSelect à true, sinon ça ne marche pas}
+  {selection Ã  faire obligatoirement avec multiSelect Ã  true, sinon Ã§a ne marche pas}
   multiSelect:=false;end;
 if cmOptionLocal=cm_selectionTraces then with listeRappels do
   for i:=0 to Items.Count-1 do if numDansFig[i] in ensSelectionTrace then selected[i]:=true;
@@ -325,7 +325,7 @@ ensembleSelectionne:=[];
 for i:=0 to Items.Count-1 do if selected[i] and(numDansFig[i]>0) then
  include(ensembleSelectionne,numDansFig[i]);
 case cmOptionLocal of
-	cm_copierRappels:; {à faire}
+	cm_copierRappels:; {Ã  faire}
   cm_style:if ensembleSelectionne<>[] then
   	modifieStyleSelection(tableDesFigures[numeroFigureClienteRappelPour]);
 	else if cmOptionLocal in ensCmTraitesParBoiteListe then

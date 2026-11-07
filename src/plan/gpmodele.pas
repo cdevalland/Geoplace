@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 06-04-2004}
 unit GPmodele;
@@ -49,43 +49,43 @@ type
 		phraseModele,phraseModeleDorigine:string;
 		phraseModeleEclatee:TphraseEclatee;
 		NbPseudosAntecedents:byte;
-    {les variables qui suivent ne sont utilisées que pour les fonctions définies
-    par prototype, à ne pas confondre avec les prototypes dont le résultat est une fonction}
-    ProtoNbVariablesMuettes:byte;{cette variable non nulle permet de reconnaître que le
-    prototype est utilisé comme définissant une fonction dont chaque appel
+    {les variables qui suivent ne sont utilisÃ©es que pour les fonctions dÃ©finies
+    par prototype, Ã  ne pas confondre avec les prototypes dont le rÃ©sultat est une fonction}
+    ProtoNbVariablesMuettes:byte;{cette variable non nulle permet de reconnaÃ®tre que le
+    prototype est utilisÃ© comme dÃ©finissant une fonction dont chaque appel
     provoquera une reconstruction d'une copie de sa figure}
-    ProtonumVarMu:array [1..3] of byte;{numéros des variables muettes}
-    ProtonumCR1VarMu:array [1..3] of word;{numéros des CR auxquels on doit affecter les valeurs
-    des variables muettes à l'appel de la fonction définie par un prototype}
-    ensDes,ensAnte:byteSet;{variables utilisées localement}
-    ProtoEnsAreconstruirePourFonction:byteset;{il s'agit des objets à reconstruire à l'appel
-    de la fonction pour un calcul d'image, et non à la construction de la fonction
-    par exemple, des objets dépendants des paramètres mais non des variables muettes seront
-    reconstruits à la construction de la fonction mais non  à l'appel de la fonction
-    Les variables muettes elles-même ne font pas partie de cet ensemble}
-    protoEnsPourHS:byteSet;{il s'agit d'objets utilisés pour la création du résultat,
-    dépendants des paramètres  mais non des variables muettes et qui rendraient alors HS
-    tout calcul d'image. Dans ce cas, la fonction doit être considérée HS}
-    protoPremierAcalculerPourImage:byte;{premier élément de l'ensemble précédent}
+    ProtonumVarMu:array [1..3] of byte;{numÃ©ros des variables muettes}
+    ProtonumCR1VarMu:array [1..3] of word;{numÃ©ros des CR auxquels on doit affecter les valeurs
+    des variables muettes Ã  l'appel de la fonction dÃ©finie par un prototype}
+    ensDes,ensAnte:byteSet;{variables utilisÃ©es localement}
+    ProtoEnsAreconstruirePourFonction:byteset;{il s'agit des objets Ã  reconstruire Ã  l'appel
+    de la fonction pour un calcul d'image, et non Ã  la construction de la fonction
+    par exemple, des objets dÃ©pendants des paramÃ¨tres mais non des variables muettes seront
+    reconstruits Ã  la construction de la fonction mais non  Ã  l'appel de la fonction
+    Les variables muettes elles-mÃªme ne font pas partie de cet ensemble}
+    protoEnsPourHS:byteSet;{il s'agit d'objets utilisÃ©s pour la crÃ©ation du rÃ©sultat,
+    dÃ©pendants des paramÃ¨tres  mais non des variables muettes et qui rendraient alors HS
+    tout calcul d'image. Dans ce cas, la fonction doit Ãªtre considÃ©rÃ©e HS}
+    protoPremierAcalculerPourImage:byte;{premier Ã©lÃ©ment de l'ensemble prÃ©cÃ©dent}
 		codeResultat,genreResultat,noCRresultat:byte;
 		numCRresultat:word;{pour le retour des reels ou de l'objetFonction}
 		resultatLibre:boolean;
     modeleEnConstruction:boolean;
     figureMereDuModele:PfigureGeoplan;
 		genreAntecedent:array[1..10] of byte;
-		numRel:array[1..9] of byte;{numéro relatif d'antécédent ou d'expression dans
+		numRel:array[1..9] of byte;{numÃ©ro relatif d'antÃ©cÃ©dent ou d'expression dans
 			l'objet de la figure demandeuse}
 		premierAconstruire:byte;
     ensNumDonnesResultat:byteSet;
-		numCR:array[1..9] of word;{pour l'envoi des réels ou de l'objet fonction}
+		numCR:array[1..9] of word;{pour l'envoi des rÃ©els ou de l'objet fonction}
 		repartition:mot;
-		{exemple: "C tel que ABC soit équilatéral"  donnera
-			repartition:='3;123'  et phraseModele:='#1 tel que #2 soit équilatéral}
+		{exemple: "C tel que ABC soit Ã©quilatÃ©ral"  donnera
+			repartition:='3;123'  et phraseModele:='#1 tel que #2 soit Ã©quilatÃ©ral}
 		figureDuModele:PfigureGeoplan;
 		texteModele:array[0..tailleMaxTexteModele+1] of char;
     dessinFixeParPrototype,prototypeCouleurVariable:boolean;
-    ensDonnesAreperer:byteSet;{inialisé à vide, il contient la liste des numéros
-    dans la figure du prototype des droites données qui doivent être repérées
+    ensDonnesAreperer:byteSet;{inialisÃ© Ã  vide, il contient la liste des numÃ©ros
+    dans la figure du prototype des droites donnÃ©es qui doivent Ãªtre repÃ©rÃ©es
     pour l'utilisation qui en est faite}
     casVarMuComplexe:boolean;
 
@@ -102,7 +102,7 @@ type
 		var texte:Pchar;var NumeroLigne:integer):byte;
 (*	function installeModele(figureDemandeuse:PfigureGeoplan;
 		nomFichierModele:string):byte;
-		{renvoie le numéro du modèle et 0 en cas d'échec}
+		{renvoie le numÃ©ro du modÃ¨le et 0 en cas d'Ã©chec}
 *)	end;
 
 procedure disposeBlocModeles(fig:PfigureGeoplan);
@@ -127,19 +127,19 @@ strdispose(copie);
 end;
 
 function completeNomFichier(figureDemandeuse:PfigureGeoplan;var nomFichierModele:string):word;
-{cette fonction doit renvoyer 0 en cas de succés}
-{Si le nom du fichier ne comporte pas le chemin d'accès, cette procédure doit
-effectuer une recherche d'un chemin d'accès possible entre le chemin d'accès de la
-figure demandeuse et le chemin d'accès du répertoire des modeles
-Dans tous les cas, la fonction devra comporter un contrôle de l'existence du fichier
+{cette fonction doit renvoyer 0 en cas de succÃ©s}
+{Si le nom du fichier ne comporte pas le chemin d'accÃ¨s, cette procÃ©dure doit
+effectuer une recherche d'un chemin d'accÃ¨s possible entre le chemin d'accÃ¨s de la
+figure demandeuse et le chemin d'accÃ¨s du rÃ©pertoire des modeles
+Dans tous les cas, la fonction devra comporter un contrÃ´le de l'existence du fichier
 Cette fonction devra assurer l'envoi d'un message d'erreur}
 begin nomFichierModele:=majuscule(nomFichierModele);
-completeNomFichier:=0;{à faire}
+completeNomFichier:=0;{Ã  faire}
 end;
 {-----------------------------------------------------------------}
 function isoleLigne(var posDansTexte:Pchar;var codeerreur:word):string;
-	{à la sortie, posDansTexte pointe sur la fin de la ligne
-		et non le début de la ligne suivante}
+	{Ã  la sortie, posDansTexte pointe sur la fin de la ligne
+		et non le dÃ©but de la ligne suivante}
 	var finLigne:pchar;c:char;ligne:shortString;
 	begin repeat
 		while posDansTexte^ in [#13,#10,#0,#9,' '] do begin
@@ -161,13 +161,13 @@ function isoleLigne(var posDansTexte:Pchar;var codeerreur:word):string;
 {-----------------------------------------------------------------}
 procedure Tmodele.autoInstalle(var texte:Pchar;var codeErreur:word;
 									 var numeroLigneErreur,NumeroLigneTexte:integer;var AvecMessage:boolean);
-{on suppose que texte pointe sur le début du texte du modèle
-et à la sortie, il pointe sur le premier caractère suivant la fin du texte du
-modèle.
-Le champ nomFichierModeleComplet est déjà rempli
-la fonction renvoie un code d'erreur, un numéro de ligne d'erreur si erreur il y a et actualise
-le numéro de la ligne : à l'entrée NumeroLigneTexte est le numéro de la ligne où on a trouvé Début de
-à la sortie NumeroLigneTexte est le numéro de la ligne suivant la ligne où on trouve FinDe}
+{on suppose que texte pointe sur le dÃ©but du texte du modÃ¨le
+et Ã  la sortie, il pointe sur le premier caractÃ¨re suivant la fin du texte du
+modÃ¨le.
+Le champ nomFichierModeleComplet est dÃ©jÃ  rempli
+la fonction renvoie un code d'erreur, un numÃ©ro de ligne d'erreur si erreur il y a et actualise
+le numÃ©ro de la ligne : Ã  l'entrÃ©e NumeroLigneTexte est le numÃ©ro de la ligne oÃ¹ on a trouvÃ© DÃ©but de
+Ã  la sortie NumeroLigneTexte est le numÃ©ro de la ligne suivant la ligne oÃ¹ on trouve FinDe}
 var i,po,po2,num:byte;
 		posDansTexte,finTexte:pchar;
 		S:string;
@@ -183,15 +183,15 @@ var i,po,po2,num:byte;
 begin codeErreur:=0;posDansTexte:=texte;figureDuModele:=nil;
 			NumeroLigneErreur:=NumeroLigneTexte;AvecMessage:=true;
       modeleEnConstruction:=true;ensDonnesAreperer:=[];
-{lecture et contrôle des crochets du titre du modèle}
+{lecture et contrÃ´le des crochets du titre du modÃ¨le}
 phrTitre:=isoleLigne(posDansTexte,codeErreur);
-if codeerreur<>0 then exit;{ne sert à rien car la ligne comporte déjà moins de 250 caractères}
+if codeerreur<>0 then exit;{ne sert Ã  rien car la ligne comporte dÃ©jÃ  moins de 250 caractÃ¨res}
 po:=pos('[',phrTitre);
 if po=0 then begin codeErreur:=er_ProtoTitreEntreCrochets;exit;end;
 if po>1 then delete(phrTitre,1,po-1);
 po:=pos(']',phrTitre);
 if po=0 then begin codeErreur:=er_ProtoTitreEntreCrochets;exit;{ce cas ne se produit pas actuellement
-car l'erreur de parenthésage est identifiée avant et donne le message phrase incorrecte}
+car l'erreur de parenthÃ©sage est identifiÃ©e avant et donne le message phrase incorrecte}
 end;
 if po<length(phrTitre) then delete(phrTitre,po+1,length(phrTitre)-po);
 {recherche de la fin du texte et recopie du texte}
@@ -206,7 +206,7 @@ if strlen(texte)>tailleMaxTexteModele-1 then begin
 	finTexte^:=c;codeErreur:=er_protoTexteTropLong;exit;
 end;
 strlcopy(texteModele,texte,tailleMaxTexteModele);
-finTexte^:=c;{on remet texte en état}
+finTexte^:=c;{on remet texte en Ã©tat}
 delete(phrTitre,1,1);
 delete(phrTitre,length(phrTitre)-1,1);
 S:=PhraseDeNumero(phrDescriptionInterface)+#0;
@@ -215,7 +215,7 @@ if strPos(TexteModele,@S[1])=nil then begin
 	codeErreur:=er_protoAbsenceInterface;exit;
 end;
 {on va travailler maintenant sur la copie}
-{contrôle des #13#10}
+{contrÃ´le des #13#10}
 
 {copie:=strnew(texteModele)
 pol:=1;
@@ -230,14 +230,14 @@ while TexteModele[pol]<>#0 do begin
 strdispose(copie);}
 posDansTexte:=texteModele;
 phraseModele:=isoleLigne(posDansTexte,codeErreur);{on saute le titre}
-{création et initialisation de la figure}
+{crÃ©ation et initialisation de la figure}
 new(figureDuModele);
 with figureDuModele^,phraseModeleEclatee do begin
 LargCadre:=491;HautCadre:=263;InitFigureSansBlocDessin(figureDuModele);
 figureMere:=figureMereDuModele;
-{lecture du texte de la figure du modèle}
+{lecture du texte de la figure du modÃ¨le}
 dernierObjetAvecLigneDessin:=false;
-codeErreur:=executeTexteFigure(figureDuModele,posDansTexte,1);{codeErreur donne le numéro ligne erronée relative}
+codeErreur:=executeTexteFigure(figureDuModele,posDansTexte,1);{codeErreur donne le numÃ©ro ligne erronÃ©e relative}
 dessinFixeParPrototype:=dernierObjetAvecLigneDessin;
 dernierObjetAvecLigneDessin:=false;
 if dessinFixeParPrototype then with OC[NbOC].GD do
@@ -245,11 +245,11 @@ if dessinFixeParPrototype then with OC[NbOC].GD do
   prototypeCouleurVariable:=false;
 if codeErreur<>0 then begin
 	NumeroLigneErreur:=NumeroLigneTexte+CodeErreur-1;
-	AvecMessage:=false;{les messages ont déjà été affichés par executeTexteFigure et
-	CodeErreur correspond au numéro de ligne d'erreur...}
+	AvecMessage:=false;{les messages ont dÃ©jÃ  Ã©tÃ© affichÃ©s par executeTexteFigure et
+	CodeErreur correspond au numÃ©ro de ligne d'erreur...}
 	exit;
 end;
-{analyse des objets donnés de la figure et du résultat (dernier objet)}
+{analyse des objets donnÃ©s de la figure et du rÃ©sultat (dernier objet)}
 NbPseudosAntecedents:=0;i:=NbOCpreDef+1;
 while (i<NbOC)and(OC[i].code in ensCmObjetsDonnes) do with OC[i] do begin {HS:=true;}
 	inc(NbPseudosAntecedents);genreAntecedent[NbPseudosAntecedents]:=genre;
@@ -261,7 +261,7 @@ while (i<NbOC)and(OC[i].code in ensCmObjetsDonnes) do with OC[i] do begin {HS:=t
 for i:=NbOCpreDef+NbPseudosAntecedents+1 to NbOC do
 	if OC[i].code in ensCmObjetsDonnes then begin codeErreur:=er_protoObjetsDonnesEnTete;exit;end;
 if NbOC<NbOCpreDef+NbPseudosAntecedents+1 then begin codeErreur:=er_protoNeFabriqueRien;exit;end;
-premierAconstruire:=NbOCpreDef+NbPseudosAntecedents+1;{à améliorer}
+premierAconstruire:=NbOCpreDef+NbPseudosAntecedents+1;{Ã  amÃ©liorer}
 {recherche de variables muettes}
 ProtoNbVariablesmuettes:=0;casVarMuComplexe:=false;
 for i:=NbOCpreDef+NbPseudosAntecedents+1 to NbOC-1 do
@@ -278,7 +278,7 @@ for i:=NbOCpreDef+NbPseudosAntecedents+1 to NbOC-1 do
     end;
 if (ProtoNbVariablesmuettes>1)and(OC[protoNumVarMu[1]].code=cm_variableComplexeMuette)
   then begin codeErreur:=er_protoTropDeVariablesmuettes;exit;end;
-{recherche de l'objet créé}
+{recherche de l'objet crÃ©Ã©}
 with OC[NbOC] do begin
 	if not(code in ensCmResultatPossibleModele) then begin
 		nomconteste:=nomOCAvecVecEtCrochets(NbOC);
@@ -307,7 +307,7 @@ with OC[NbOC] do begin
 	resultatLibre:=libre;
 end;
 ensDonnesAreperer:=ensDonnesReperes;
-{corrections pour une fonction définie par prototype avec variables muettes}
+{corrections pour une fonction dÃ©finie par prototype avec variables muettes}
 if protoNbVariablesMuettes>0 then begin noCRresultat:=0;
   case protoNbVariablesMuettes of
   	1:if casVarMuComplexe then
@@ -316,11 +316,11 @@ if protoNbVariablesMuettes>0 then begin noCRresultat:=0;
     2:begin codeResultat:=cm_fonction2variablesParPrototype;genreResultat:=ge_fonctionA2variables;end;
     3:begin codeResultat:=cm_fonction3variablesParPrototype;genreResultat:=ge_fonctionA3variables;end;
     end;
-	{calcul de ProtoEnsAreconstruirePourFonction: il s'agit des objets à reconstruire à l'appel
-    de la fonction pour un calcul d'image, et non à la construction de la fonction
-    par exemple, des objets dépendants des paramètres mais non des variables muettes seront
-    reconstruits à la construction de la fonction mais non  à l'appel de la fonction
-    Les variables muettes elles-même ne font pas partie de cet ensemble}
+	{calcul de ProtoEnsAreconstruirePourFonction: il s'agit des objets Ã  reconstruire Ã  l'appel
+    de la fonction pour un calcul d'image, et non Ã  la construction de la fonction
+    par exemple, des objets dÃ©pendants des paramÃ¨tres mais non des variables muettes seront
+    reconstruits Ã  la construction de la fonction mais non  Ã  l'appel de la fonction
+    Les variables muettes elles-mÃªme ne font pas partie de cet ensemble}
  	ensDes:=[];
   for i:=1 to protoNbVariablesMuettes do include(ensDes,ProtonumVarMu[i]);
 	ProtoEnsAreconstruirePourFonction:=[NbOC];
@@ -331,18 +331,18 @@ if protoNbVariablesMuettes>0 then begin noCRresultat:=0;
 		if ensDes*ensAnte<>[] then include(ensDes,i);end;
   {ensDes est l'ensemble des descendants des variables muettes}
   for i:=1 to protoNbVariablesMuettes do exclude(ProtoEnsAreconstruirePourFonction,ProtonumVarMu[i]);
-  protoEnsPourHS:=ProtoEnsAreconstruirePourFonction;{tous les antécédents de l'image réel final
-  	desquels on vient de retirer les variables muettes elles-même}
+  protoEnsPourHS:=ProtoEnsAreconstruirePourFonction;{tous les antÃ©cÃ©dents de l'image rÃ©el final
+  	desquels on vient de retirer les variables muettes elles-mÃªme}
 	ProtoEnsAreconstruirePourFonction:=ProtoEnsAreconstruirePourFonction*ensDes;{on ne retient
-  	que ceux qui dépendent des variables muettes}
-  protoEnsPourHS:=protoEnSPourHS-ProtoEnsAreconstruirePourFonction;{on retire ceux qui dépendent
+  	que ceux qui dÃ©pendent des variables muettes}
+  protoEnsPourHS:=protoEnSPourHS-ProtoEnsAreconstruirePourFonction;{on retire ceux qui dÃ©pendent
    des variables muettes}
   protoPremierAcalculerPourImage:=premierAconstruire;
   while (protoPremierAcalculerPourImage<=NbOC)
   	and not(protoPremierAcalculerPourImage in ProtoEnsAreconstruirePourFonction) do
     inc(protoPremierAcalculerPourImage);
 	end;{if protoNbVariablesMuettes>0}
-{recherche de la phrase modèle}
+{recherche de la phrase modÃ¨le}
 if commentaire=nil then begin
 	codeErreur:=er_protoAbsenceInterface;exit;
 end;
@@ -353,9 +353,9 @@ phraseModele:=isoleLigne(posDansTexte,codeerreur);
 if phraseModele='' then begin	CodeErreur:=er_protoPhraseModeleAbsente;exit;end;
 phraseModeleDorigine:=phraseModele;
 inc(NumeroLigneErreur);
-{analyse de la phrase modèle en remplaçant les nomDeLobjet par #1,...}
+{analyse de la phrase modÃ¨le en remplaÃ§ant les nomDeLobjet par #1,...}
 ensNumDonnesResultat:=[NbOCpreDef+1..NbOCpreDef+NbPseudosAntecedents,NbOC];
-{retirer NbOC si le prototype est lui-même considéré comme la fonction}
+{retirer NbOC si le prototype est lui-mÃªme considÃ©rÃ© comme la fonction}
 if protoNbVariablesMuettes>0 then exclude(ensNumDonnesResultat,NbOC);
 {on recherche d'abord les 'vec(u)'}
 while pos('VEC(',majuscule(phraseModele))<>0 do begin
@@ -381,7 +381,7 @@ while (po<=length(phraseModele)) do begin
 		do inc(po2);
 	bout:=copy(phraseModele,po,po2-po);
 	num:=numOCSelonNomAvecVec(bout);
-  {cas du prototype définissant lui-même la fonction: le premier mot est le nom de la fonction}
+  {cas du prototype dÃ©finissant lui-mÃªme la fonction: le premier mot est le nom de la fonction}
   if (po=1)and(protoNbVariablesMuettes>0) then begin
     delete(phraseModele,po+1,length(bout)-1);
 		phraseModele[po]:=char(NbPseudosAntecedents+1);
@@ -399,7 +399,7 @@ while (po<=length(phraseModele)) do begin
 	for i:=1 to NbPt do begin num:=nuPt[i];
 		if not(num in ensNumDonnesResultat)	then begin
 			codeErreur:=er_lim;{ce n'est pas vraiment une erreur}break;
-		end;{il y avait ici er_lim-maintenant il faut sûrement faire exit
+		end;{il y avait ici er_lim-maintenant il faut sÃ»rement faire exit
 			 si on veut qu'elle soit prise en compte}
 		if num<NbOC then bout2:=bout2+char(num-NbOCpreDef)
 		else bout2:=bout2+char(NbPseudosAntecedents+1);
@@ -427,21 +427,21 @@ while i<length(phraseModele) do begin inc(i);c:=phraseModele[i];
 			repartition:=repartition+c;end;
 	end else precedentDieze:=false;
 end;
-{on contrôle que tous les objets donnés sont dans la phrase modèle}
+{on contrÃ´le que tous les objets donnÃ©s sont dans la phrase modÃ¨le}
 for i:=1 to NbPseudosAntecedents do if pos(char(i),repartition)=0 then begin
 	codeErreur:=er_protoManqueObjetsDonnesDansPhraseModele;exit;end;
-{on remplace #1,#2,... par le caractère #1}
+{on remplace #1,#2,... par le caractÃ¨re #1}
 for i:=1 to length(phraseModele) do
 	if phraseModele[i] in [#2..#9] then phraseModele[i]:=#1;
 while pos(#1#1,phraseModele)<>0 do begin po:=pos(#1#1,phraseModele);
 	delete(phrasemodele,po,1);end;
-{on remplace les caractères #1 successivement par '#1', '#2', ...}
+{on remplace les caractÃ¨res #1 successivement par '#1', '#2', ...}
 i:=0;
 while pos(#1,phraseModele)<>0 do begin po:=pos(#1,phraseModele);
 	phraseModele[po]:='#';inc(i);inc(po);
 	insert(chaine(i),phraseModele,po);
 	end;
-{on éclate la phrase en prévision des lectures ultérieures}
+{on Ã©clate la phrase en prÃ©vision des lectures ultÃ©rieures}
 textePartieFixe:=phraseModele;
 eclatePhrase(@phraseModeleEclatee);
 {lecture des phrases d'invite}
@@ -456,7 +456,7 @@ else begin texteAide:=posDansTexte;
 posDansTexte:=strRScan(TexteAide,#13);
 if posDansTexte<>nil then PosDansTexte^:=#0 else begin posDansTexte:=strRScan(TexteAide,#10);
     if posDansTexte<>nil then PosDansTexte^:=#0 else TexteAide:=nil;end;
-{les 3 lignes précédentes pour supprimer Fin De [... du texte de l'aide}
+{les 3 lignes prÃ©cÃ©dentes pour supprimer Fin De [... du texte de l'aide}
 texte:=finTexte;{on actualise l'avancement du pChar du texte de la figure}
 NumeroLigneTexte:=NumeroLigneTexte+NbLignes;
 modeleEnConstruction:=false;
@@ -471,7 +471,7 @@ var i:byte;bout:string;
 	begin ajLN(phraseRemplie(numero,donnees,0));end;
 begin {strcat(texteFigure,texteModele);strcat(texteFigure,#13#10#13#10);exit;{}
 ajPhrRemplie(phrDebutDe,'['+copy(phrTitre,1,length(phrTitre)-1)+']');
-{phraseTitre se termine par un #0 génant ici}
+{phraseTitre se termine par un #0 gÃ©nant ici}
 with figureDumodele^ do begin
   for i:=premOC to NbOC do begin if i in ensLibresParametresDansPrototype then
   	begin aj(ligneCreationSansSaut(figureDuModele,i));
@@ -483,7 +483,7 @@ with figureDumodele^ do begin
     ajLN(bout);end;
   if figurePrototypeInterditAuMenu then
   	ajLN(phraseDeNumero(phrPrototypePriveDeMenu));
-  if paragrapheAexecutionDifferee<>nil then {commentaires précédés de %}
+  if paragrapheAexecutionDifferee<>nil then {commentaires prÃ©cÃ©dÃ©s de %}
     StrCat(TexteFigure,paragrapheAexecutionDifferee);
 	end;
 ajLN(phraseDeNumero(phrDescriptionInterface));
@@ -506,11 +506,11 @@ function TblocModeles.installeModeleParTexte(figureDemandeuse:PfigureGeoplan;
 	var texte:Pchar;var NumeroLigne:integer):byte;
 var numodele:byte;codeErreur:word;ligneErreur:integer;
 		AvecMessage:boolean;
-	procedure libereMemoire;{en cas d'échec et avant exit}
+	procedure libereMemoire;{en cas d'Ã©chec et avant exit}
 	begin if AvecMessage then afficheMessageErreurN(figureDemandeuse^.fenetre,codeErreur);
 	disposeModele(numodele);end;
 begin installeModeleParTexte:=0;
-{recherche d'un numéro libre pour installer le nouveau modèle}
+{recherche d'un numÃ©ro libre pour installer le nouveau modÃ¨le}
 numodele:=0;repeat inc(numodele) until (numodele>NbModelesMax)or(modele[numodele]=nil);
 if numodele>NbModelesMax then begin
 	afficheMessageErreurN(figureDemandeuse^.fenetre,er_structureSaturee);exit;end;
@@ -552,7 +552,7 @@ if not modeleEnConstruction and phraseEclateePossible(@phraseModeleEclatee) then
 		if (i=length(repartition))or(repartition[i+1]=';') then
 			bout:=isoleDonnee(donneesRegroupees) else bout:=isolPt(donneesRegroupees);
 		if (bout='')or((donneesEnOrdre[j]<>'')and(donneesEnOrdre[j]<>bout)) then begin
-		codeErreurLigne:=er_syntaxeIncorrecte{données contradictoires};exit;end;
+		codeErreurLigne:=er_syntaxeIncorrecte{donnÃ©es contradictoires};exit;end;
 		donneesEnOrdre[j]:=bout;
 		end;
 	regroupeDonnees;
@@ -567,9 +567,9 @@ end;end;end;
 {-----------------------------------------------------------------}
 procedure rechercheAutresObjetsAemporter(fig:PfigureGeoplan;numResultant:byte;
 	var ensDonnes,ensAsc:byteSet;var objetDonneInutilise:byte);
-{EnsAsc contient les antécédents directs ou indirects de numResultant
-en bloquant la remontée lorsque l'on a affaire à de futurs objets donnes
-On en retire ensuite les objets donnes et les objets prédéfinis}
+{EnsAsc contient les antÃ©cÃ©dents directs ou indirects de numResultant
+en bloquant la remontÃ©e lorsque l'on a affaire Ã  de futurs objets donnes
+On en retire ensuite les objets donnes et les objets prÃ©dÃ©finis}
 var ensAnte:byteSet;i:byte;
 begin ensAsc:=[numResultant];
 for i:=numResultant downto premOC do if (i in ensAsc)and not(i in ensDonnes) then
@@ -622,7 +622,7 @@ if numodele>NbModelesMax then begin numodele:=0;codeerreur:=er_structureSaturee;
 	abandon;exit;end;
 new(modele[numodele]);with modele[numodele]^ do begin figureDuModele:=nil;
 figureMereDuModele:=fig;
-{contrôle du titre}
+{contrÃ´le du titre}
 ligneErronee:=1;codeErreur:=0;
 retireBlancsEnBoutsMot(Ldlg[1].reponse);
 retireCaracteresMot(Ldlg[1].reponse,[#9]);
@@ -631,7 +631,7 @@ if length(Ldlg[1].reponse)=0 then begin codeErreur:=er_donneeManquante;
 if (pos(']',Ldlg[1].reponse)>0)or(pos('[',Ldlg[1].reponse)>0)
 	or(pos('%',Ldlg[1].reponse)>0) then begin codeErreur:=er_protoTitreIncorrect;
 	abandon;exit;end;
-{contrôle des antécédents}
+{contrÃ´le des antÃ©cÃ©dents}
 ligneErronee:=2;
 retireBlancsEnBoutsMot(Ldlg[2].reponse);
 if Ldlg[2].reponse='' then NbPseudosAntecedents:=0
@@ -645,7 +645,7 @@ for i:=1 to NbPseudosantecedents do with OC[listeObjetsDonnes[i]] do
   codeErreur:=er_protoAntecedentMauvaisGenre;abandon;exit;end;
 ensembleObjetsDonnes:=[];
 for i:=1 to NbpseudosAntecedents do include(ensembleObjetsDonnes,listeObjetsDonnes[i]);
-{contrôle de l'objet résultant}
+{contrÃ´le de l'objet rÃ©sultant}
 ligneErronee:=3;
 retireBlancsEnBoutsMot(Ldlg[3].reponse);
 controleObjetExistantSansGenre(fig,Ldlg[3].reponse,4,numResultant,codeErreur);
@@ -654,16 +654,16 @@ if numResultant in ensembleObjetsDonnes then begin
 		codeErreur:=er_protoObjetResultatDonne;abandon;exit;end;
 with OC[numResultant] do if not(code in ensCmResultatPossibleModele) then begin
 		codeErreur:=er_protoObjetPasDuBonCode;abandon;exit;end;
-{contrôle de cohérence}
+{contrÃ´le de cohÃ©rence}
 rechercheAutresObjetsAemporter(fig,numResultant,ensembleObjetsDonnes,
 	ensAutresAnte,objetDonneInutilise);
 if objetDonneInutilise<>0 then begin nomConteste:=nomOCAvecVec(objetDonneInutilise);
 	nomConteste2:=nomOCavecVec(numResultant);codeErreur:=er_protoObjetDonneInutilise;
 	abandon;exit;end;
-{contrôle du fait qu'un autre proto n'est pas intermédiaire}
+{contrÃ´le du fait qu'un autre proto n'est pas intermÃ©diaire}
 {for i:=premOC to numResultant do if i in ensAutresAnte then if OC[i].nuModele<>0 then begin
 	codeErreur:=er_protoUtiliseProto;abandon;exit;end;
-{contrôle de la phrase modèle fait plus tard}
+{contrÃ´le de la phrase modÃ¨le fait plus tard}
 ligneErronee:=4;
 {fabrication du texte}
 strPcopy(texte,'');

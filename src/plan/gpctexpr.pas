@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 06-04-2004}
 unit GPctExpr;
@@ -38,84 +38,84 @@ uses windows,messages,GCconst,GPconst,baseType,baseProc,GPbasCal,GPnumero,GPtype
 
 
 
-{****    PÏLE DES BYTES-CALCUL    ****
+{****    PÃLE DES BYTES-CALCUL    ****
 
-CAS n°1: Si l'expression ou la fonction est une constante, la pile des
-	bytes est inexistante et la valeur est stockée directement dans le CR
-	correspondant de l'objet propriétaire de l'expression.
-	(cas reconnaissable à noBC=0)
+CAS nÂ°1: Si l'expression ou la fonction est une constante, la pile des
+	bytes est inexistante et la valeur est stockÃ©e directement dans le CR
+	correspondant de l'objet propriÃ©taire de l'expression.
+	(cas reconnaissable Ã  noBC=0)
 
 Dans les autres cas, les 3 premiers bytes ont la signification suivante:
- 1:	genre du résultat: ge_scalaire=8, ge_condition=18, ge_vecteur=14
- 2: nombre des antécédents
+ 1:	genre du rÃ©sultat: ge_scalaire=8, ge_condition=18, ge_vecteur=14
+ 2: nombre des antÃ©cÃ©dents
  3: nombre des variables
 
-CAS n°2: x=a ou f(x)=a ou f(x,y)=a où a est l'unique antécédent:
-	le byte 4 donne le numéro de cet unique antécédent.
-	(cas reconnaissable à noBC=4 et BC[nuBC+1]=1)
+CAS nÂ°2: x=a ou f(x)=a ou f(x,y)=a oÃ¹ a est l'unique antÃ©cÃ©dent:
+	le byte 4 donne le numÃ©ro de cet unique antÃ©cÃ©dent.
+	(cas reconnaissable Ã  noBC=4 et BC[nuBC+1]=1)
 
-CAS n°3: f(x)=x ou f(x,y)=x ou f(x,V,z)=z : (aucun antécédent)
-	le byte 4 donne le numéro dans le tableau des valeurs recues
-	de la valeur à prendre. Si le genre du résultat est ge_vecteur
+CAS nÂ°3: f(x)=x ou f(x,y)=x ou f(x,V,z)=z : (aucun antÃ©cÃ©dent)
+	le byte 4 donne le numÃ©ro dans le tableau des valeurs recues
+	de la valeur Ã  prendre. Si le genre du rÃ©sultat est ge_vecteur
 	ou ge_point, on prend aussi la valeur suivante.
-	(cas reconnaissable à noBC=4 et BC[nuBC+1]=0)
+	(cas reconnaissable Ã  noBC=4 et BC[nuBC+1]=0)
 
-CAS GENERAL: Il y a des calculs à faire:
-	4 et suivants: numéros des antécédents
+CAS GENERAL: Il y a des calculs Ã  faire:
+	4 et suivants: numÃ©ros des antÃ©cÃ©dents
 	puis: genre des variables:
-		 le genre des variables peut être
+		 le genre des variables peut Ãªtre
 			 ge_scalaire=8 ou ge_vecteur=14 ou ge_point=1
 	puis l'accumulation des branches de calcul
 
 	organisation d'une branche de calcul:
 
-	- Pour une opération ou fonction connue:
-		1:code correspondant à l'opération ou fonction considérée
-		2:numéro dans la pile des réels où sera stocké le résultat
-			(si le résultat est un vecteur, il occupera aussi le numéro suivant)
-		numéro(s) suivant(s): numéro(s) dans la pile des réels des
-		valeurs des arguments de l'opération ou de la fonction
-			(si un argument est un vecteur, il occupera aussi le numéro suivant)
+	- Pour une opÃ©ration ou fonction connue:
+		1:code correspondant Ã  l'opÃ©ration ou fonction considÃ©rÃ©e
+		2:numÃ©ro dans la pile des rÃ©els oÃ¹ sera stockÃ© le rÃ©sultat
+			(si le rÃ©sultat est un vecteur, il occupera aussi le numÃ©ro suivant)
+		numÃ©ro(s) suivant(s): numÃ©ro(s) dans la pile des rÃ©els des
+		valeurs des arguments de l'opÃ©ration ou de la fonction
+			(si un argument est un vecteur, il occupera aussi le numÃ©ro suivant)
 
-	- Pour une fonction définie par l'utilisateur
-		1: code de 201 à 226 selon le numéro de l'antécédent dans le début
-			de la pile des byte-calcul (201 pour le premier antécédent)
-		2:numéro dans la pile des réels où sera stocké le résultat
-			(si le résultat est un vecteur, il occupera aussi le numéro suivant)
-		3: Nombre des coefficients réels à envoyer pour le calcul de la
+	- Pour une fonction dÃ©finie par l'utilisateur
+		1: code de 201 Ã  226 selon le numÃ©ro de l'antÃ©cÃ©dent dans le dÃ©but
+			de la pile des byte-calcul (201 pour le premier antÃ©cÃ©dent)
+		2:numÃ©ro dans la pile des rÃ©els oÃ¹ sera stockÃ© le rÃ©sultat
+			(si le rÃ©sultat est un vecteur, il occupera aussi le numÃ©ro suivant)
+		3: Nombre des coefficients rÃ©els Ã  envoyer pour le calcul de la
 			 valeur prise par la fonction
-		4 et suivants: numéros de ces réels dans la pile des Reels
+		4 et suivants: numÃ©ros de ces rÃ©els dans la pile des Reels
 
 ****    PILE DES REELS    **** (array[1..180] of real)
 
-cette pile est créée et utilisée lors du calcul d'une expression:
-	 1 à 3: places attribuées au résultat du calcul
-	 4 à 12:       "          aux valeurs des variables muettes
-	 13 à 40:     "           aux valeurs des constantes (28 places)
-	 41 à 80:     "                   "       antécédents (40 places)
-		le nombre d'antécédents y compris les variables muettes est limité à 26,
+cette pile est crÃ©Ã©e et utilisÃ©e lors du calcul d'une expression:
+	 1 Ã  3: places attribuÃ©es au rÃ©sultat du calcul
+	 4 Ã  12:       "          aux valeurs des variables muettes
+	 13 Ã  40:     "           aux valeurs des constantes (28 places)
+	 41 Ã  80:     "                   "       antÃ©cÃ©dents (40 places)
+		le nombre d'antÃ©cÃ©dents y compris les variables muettes est limitÃ© Ã  26,
 			certains (vecteurs par exemple) pouvant occuper plusieurs places.
-		Les noms des variables (muettes ou antécédents)sont remplacés par A à Z
+		Les noms des variables (muettes ou antÃ©cÃ©dents)sont remplacÃ©s par A Ã  Z
 		 dans le texte de l'expression.
    81-82: place pour stocker la valeur de i, imaginaire pur
-	 83 à 180:places attribuées aux résultats intermédiaires (100 places)
+	 83 Ã  180:places attribuÃ©es aux rÃ©sultats intermÃ©diaires (100 places)
 
 ****    TABLEAU DES CARACTERES    ****
 
-Ce tableau contient la chaine tapée par l'utilisateur avec les
+Ce tableau contient la chaine tapÃ©e par l'utilisateur avec les
 modifications suivantes:
 	- Les fonctions standards sont mises en lettres minuscules
-			elles pourraient être remplacées par des codes: économie de place
-			et analyse simplifiée pour l'écriture des expressions
-	- Les variables muettes et les antécédents sont remplacés par des
-			majuscules de A à Z:
-			- Si aucune variable: A pour le premier antécédent etc..
-			- Si une variable: A pour elle, B pour le premier antécédent etc..
-			- Si 2 variables: A la première, B la deuxième, C le premier
-					antécédent, etc..
-	- Les noms réels des variables muettes, supposés n'avoir qu'un caractère
-		sont éventuellement collés dans l'ordre au début du tableau des
-		caractères
+			elles pourraient Ãªtre remplacÃ©es par des codes: Ã©conomie de place
+			et analyse simplifiÃ©e pour l'Ã©criture des expressions
+	- Les variables muettes et les antÃ©cÃ©dents sont remplacÃ©s par des
+			majuscules de A Ã  Z:
+			- Si aucune variable: A pour le premier antÃ©cÃ©dent etc..
+			- Si une variable: A pour elle, B pour le premier antÃ©cÃ©dent etc..
+			- Si 2 variables: A la premiÃ¨re, B la deuxiÃ¨me, C le premier
+					antÃ©cÃ©dent, etc..
+	- Les noms rÃ©els des variables muettes, supposÃ©s n'avoir qu'un caractÃ¨re
+		sont Ã©ventuellement collÃ©s dans l'ordre au dÃ©but du tableau des
+		caractÃ¨res
 
 					 }
 type Pformule=^Tformule;
@@ -124,89 +124,89 @@ type Pformule=^Tformule;
 			 NbVarMu,genreVarMu1,genreVarMu2,genreVarMu3:byte;
 			 varMu1,varMu2,varMu3:char;
 			 genreResultat:byte;
-			 NbByte:byte;{indique à la fin de l'analyse la taille de la pile des
-		 bytes-calcul à stocker}
+			 NbByte:byte;{indique Ã  la fin de l'analyse la taille de la pile des
+		 bytes-calcul Ã  stocker}
        NbParam:byte;{on doit avoir NbVarMu+NbParam<=26}
-			 nuParam:array40byte;{il s'agit des numéros dans fig des antécédents
-				 (paramètres) de l'expression}
+			 nuParam:array40byte;{il s'agit des numÃ©ros dans fig des antÃ©cÃ©dents
+				 (paramÃ¨tres) de l'expression}
 			 place:array['A'..'Z'] of byte;
-			 {place attribuée à chacune des première valeur des paramètres
-	 ou des variables dans la pile des réels.
-	 (le nombre de places prises dans la pile des réels par la valeur
-		dépend de son genre: scalaire: 1 place    fonction: 0 place
+			 {place attribuÃ©e Ã  chacune des premiÃ¨re valeur des paramÃ¨tres
+	 ou des variables dans la pile des rÃ©els.
+	 (le nombre de places prises dans la pile des rÃ©els par la valeur
+		dÃ©pend de son genre: scalaire: 1 place    fonction: 0 place
 		point ou vecteur du plan: 2 places
 		point ou vecteur de l'espace: 3 places)
-		les places sont attribuées dans la zone des paramètres (41 à 80)
-		ou dans la zone des variables muettes (4 à 12)
-		de la pile des réels
-	Les places sont attribuées par la procédure remplaceVariables}
-			 geVar:array['A'..'Z'] of byte;{genre des variables ou paramètres
-		 déterminé par la procédure remplaceVariables}
-			 PtParam:byte;{PtParam pointe sur le dernier numéro utilisé
-		dans la zone des paramètres (41 à 80) de la pile des réels}
+		les places sont attribuÃ©es dans la zone des paramÃ¨tres (41 Ã  80)
+		ou dans la zone des variables muettes (4 Ã  12)
+		de la pile des rÃ©els
+	Les places sont attribuÃ©es par la procÃ©dure remplaceVariables}
+			 geVar:array['A'..'Z'] of byte;{genre des variables ou paramÃ¨tres
+		 dÃ©terminÃ© par la procÃ©dure remplaceVariables}
+			 PtParam:byte;{PtParam pointe sur le dernier numÃ©ro utilisÃ©
+		dans la zone des paramÃ¨tres (41 Ã  80) de la pile des rÃ©els}
 			 texteFormule:shortString;
-			 PtConst:byte;{PtConst pointe sur le dernier numéro utilisé dans
-			la zone des constantes (13 à 40) de la pile des réels}
+			 PtConst:byte;{PtConst pointe sur le dernier numÃ©ro utilisÃ© dans
+			la zone des constantes (13 Ã  40) de la pile des rÃ©els}
 			 constantes:array[13..40] of real;
 			 expressionConstante:boolean;{ si oui, sa valeur est constantes[13]}
 			 ULnecessaireExp:boolean;{si oui, l'expression utilise une fonction telle que
-				 scal, dist, norm, ou le carré scalaire}
+				 scal, dist, norm, ou le carrÃ© scalaire}
 			 niveauControleExp:byte;
-			 separateurPrincipal:char;{pour équations de droite ou inéquations
+			 separateurPrincipal:char;{pour Ã©quations de droite ou inÃ©quations
 				de demiPlans}
        bouloc:mot; 
        end;
 
 		 PblocAnalyse=^TblocAnalyse;
-			 {cette structure est destinée à recueillir les résultats de l'analyse
-				des donnees avant leur incorporation éventuelle dans la figure}
+			 {cette structure est destinÃ©e Ã  recueillir les rÃ©sultats de l'analyse
+				des donnees avant leur incorporation Ã©ventuelle dans la figure}
 			 TblocAnalyse=record
 			 ULnecessaire:boolean;{si oui, l'une des expressions de l'objet utilise
-				 une unité de longueur}
+				 une unitÃ© de longueur}
 			 ULdejaFournie:boolean;
-			 creationParTexte:boolean;{si oui conversions de codes à prévoir pour
-				des phrases ayant la même syntaxe}
+			 creationParTexte:boolean;{si oui conversions de codes Ã  prÃ©voir pour
+				des phrases ayant la mÃªme syntaxe}
 			 codeOption:word;
 			 codeErreur:word;
 			 niveauControle:byte;
 			 donnees:shortString;
 			 NbFormules:byte;
-			 expr:array[1..10] of Tformule;{structure définie dans GPctExpr}
+			 expr:array[1..10] of Tformule;{structure dÃ©finie dans GPctExpr}
 			 obj:TobjetConstruit;
 			 texteObj:mot;{futur nom}
        texteAffichage:mot;
-			 frigoAlias:mot;{pour stocker provisoirement l'alias en cas de redéfinition}
+			 frigoAlias:mot;{pour stocker provisoirement l'alias en cas de redÃ©finition}
 			 coef:array[1..40] of real;{futurs CR de l'objet}
 			 numObj:byte;
 			 NbAnte:byte;
-			 ante:array250byte;{numéros des antécédents directs de l'objet}
-			 petitProblemeRedef,petitProblemeHS:boolean;{mémorisent une redéfinition
-			 ou un objet invalide lors d'une création par texte avec collage,
-			 pour un signalement collectif ultérieur}
+			 ante:array250byte;{numÃ©ros des antÃ©cÃ©dents directs de l'objet}
+			 petitProblemeRedef,petitProblemeHS:boolean;{mÃ©morisent une redÃ©finition
+			 ou un objet invalide lors d'une crÃ©ation par texte avec collage,
+			 pour un signalement collectif ultÃ©rieur}
 			 end;
 
 var nomConteste,nomConteste2:shortString;{pour messages d'erreurs}
 		codeSuiteCtExpr:byte;
-		{0 si inutilisé, sinon signale à la procédure de contrôle d'expression
-		que on est en train de contrôler le terme d'indice n d'une suite
-		récurrente avec le code de la suite considéré,
-		le nom de la suite étant stocké dans nomSuiteCtExpr}
+		{0 si inutilisÃ©, sinon signale Ã  la procÃ©dure de contrÃ´le d'expression
+		que on est en train de contrÃ´ler le terme d'indice n d'une suite
+		rÃ©currente avec le code de la suite considÃ©rÃ©,
+		le nom de la suite Ã©tant stockÃ© dans nomSuiteCtExpr}
 		nomSuiteCtExpr:char;
 
 function confirmeGroupementDeCommandes:boolean;
 procedure afficheMessageErreurN(fenetre:Hwnd;codeErreur:word);
 procedure AnalyseExpression(fig:PfigureGeoplan;form:PFormule;
 						pourDessin:boolean;var codeErreur:word);
-	{form doit arriver avec texteFormule, le genre du résultat,
-	le nombre, le nom et le genre des variables muettes initialisés}
+	{form doit arriver avec texteFormule, le genre du rÃ©sultat,
+	le nombre, le nom et le genre des variables muettes initialisÃ©s}
 procedure preparedessinExpression(fig:PfigureGeoplan;
 	var reponse:shortString;var codeErreur:word);
-	{Si c'est l'expression d'une fonction, le premier caractère de reponse doit
-	 être le nom de la variable muette, suivie par un point-virgule.
-	 En sortie, la chaine reponse est complétée si nécessaire par:
-		 ;s: suivi des noms des paramètres scalaires
-		 ;f:  suivi des noms des paramètres fonctions
-	 les noms des paramètres sont séparés par des virgules}
+	{Si c'est l'expression d'une fonction, le premier caractÃ¨re de reponse doit
+	 Ãªtre le nom de la variable muette, suivie par un point-virgule.
+	 En sortie, la chaine reponse est complÃ©tÃ©e si nÃ©cessaire par:
+		 ;s: suivi des noms des paramÃ¨tres scalaires
+		 ;f:  suivi des noms des paramÃ¨tres fonctions
+	 les noms des paramÃ¨tres sont sÃ©parÃ©s par des virgules}
 procedure calculValeurDonnee(fig:PfigureGeoplan;donnee:string;
 	niveauControle:byte;var valeur:real;var codeErreur:word); export;
 procedure calculConditionDonnee(fig:PfigureGeoplan;donnee:string;
@@ -216,10 +216,10 @@ procedure initFormule(fig:PfigureGeoplan;donnee:string;niveauControle,geResultat
 {procedure initBlocCalculDeFormule(fig:PfigureGeoplan;form:Pformule;
 	var blocCalcul:PblocCalcul);}
 function placeParam(numDansFig:byte;var form:Tformule):byte;
-	{place du paramètre dans la pile des réels du blocCalcul}
+	{place du paramÃ¨tre dans la pile des rÃ©els du blocCalcul}
 procedure controleEquationDeDroite(fig:PfigureGeoplan;blocDonnees:PblocAnalyse);
 {traite aussi les inequations de demi-plans}
-{ajoute des parenthèses autour de U(n) si suivi d'un ^ ou !}
+{ajoute des parenthÃ¨ses autour de U(n) si suivi d'un ^ ou !}
 procedure remplacePartiesVariables(fig:PfigureGeoplan;var ch:shortString;var HS:boolean);export;
 procedure prepareTextePourDessinRappels(fig:PfigureGeoplan;var ch:shortString);
 procedure prepareTextePourDessinExpression(fig:PfigureGeoplan;var ch:shortString);
@@ -227,33 +227,33 @@ procedure prepareTextePourDessinExpression(fig:PfigureGeoplan;var ch:shortString
 {*** POUR IMPORT - EXPORT ***}
 procedure inscription(blocImportRecu:PblocImport);export;
 {lorsqu'une figure demande son inscription, elle doit avoir avant
-- initialisé le pointeur
-- affecté les noms, valeurs, numéros et nombre de ses variables libres
--mis ensembleDesVariablesModifiees à vide
+- initialisÃ© le pointeur
+- affectÃ© les noms, valeurs, numÃ©ros et nombre de ses variables libres
+-mis ensembleDesVariablesModifiees Ã  vide
 - si elle n'a aucune variable libre, elle ne sera pas inscrite
-{l'ensemble de toutes ces formalités est placé dans GP(GE)CtExpr:
+{l'ensemble de toutes ces formalitÃ©s est placÃ© dans GP(GE)CtExpr:
 procedure newBlocImport seule importatrice de cette procedure}
 procedure desinscription(numeroDinscription:integer);export;
-{la désinscription n'assure pas la destruction du pointeur,
-dont la responsabilité incombe à la figure.
-Les formalités sont réglées par la procedure disposeBlocImport
+{la dÃ©sinscription n'assure pas la destruction du pointeur,
+dont la responsabilitÃ© incombe Ã  la figure.
+Les formalitÃ©s sont rÃ©glÃ©es par la procedure disposeBlocImport
 de GP(GE)ctexpr, seule importatrice}
 function GPTableDesVariablesPartagees:PtableDesVariablesPartagees;export;
-{importée par GE32 pour le partage d'un certain nombre de variables communes
-aux deux DLL, notamment pour l'import-export, et la gestion des fenêtres annexes
-{1/ permet à une figure exportatrice de connaitre la liste des variables
-qui désirent être importées, de modifier leur valeur,puis s'il y a eu
+{importÃ©e par GE32 pour le partage d'un certain nombre de variables communes
+aux deux DLL, notamment pour l'import-export, et la gestion des fenÃªtres annexes
+{1/ permet Ã  une figure exportatrice de connaitre la liste des variables
+qui dÃ©sirent Ãªtre importÃ©es, de modifier leur valeur,puis s'il y a eu
  modification,d'appeler la procedure previentFiguresImportatricesSaufMoi.
-Tout ceci étant réalisé par la procedure exporteMouvement de GP(GE)premob
+Tout ceci Ã©tant rÃ©alisÃ© par la procedure exporteMouvement de GP(GE)premob
 
-2/ permet aussi à GP32 et GE32 d'inscrire  et de tenir à jour un numéro
-de fenêtre valide pour que GPEimport puisse leur envoyer des messages
-de demande de mise à jour de la table des valeurs sans passer
-par des procedures qui imposeraient le chargement systématique des 3 dll
-cette mise à jour est réalisée par la procedure
+2/ permet aussi Ã  GP32 et GE32 d'inscrire  et de tenir Ã  jour un numÃ©ro
+de fenÃªtre valide pour que GPEimport puisse leur envoyer des messages
+de demande de mise Ã  jour de la table des valeurs sans passer
+par des procedures qui imposeraient le chargement systÃ©matique des 3 dll
+cette mise Ã  jour est rÃ©alisÃ©e par la procedure
 miseAjourFenetrePourGPEimpor de GP(GE)ctexpr}
-{Les messages wm_importationAintegrer sont réceptionnés dans GP(GE)FenFig, ou dans
-la fenetre figure de Geoplace et aussitôt exécutés par la procedure importeMouvementde GP(GE)premob}
+{Les messages wm_importationAintegrer sont rÃ©ceptionnÃ©s dans GP(GE)FenFig, ou dans
+la fenetre figure de Geoplace et aussitÃ´t exÃ©cutÃ©s par la procedure importeMouvementde GP(GE)premob}
 procedure disposeBlocImport(fig:PfigureGeoplan);
 procedure newBlocImport(fig:PfigureGeoplan);
 {-----------------------------------------------------------------}
@@ -288,35 +288,35 @@ if dejateste then info(texteErreur,phraseDeNumero(er_Erreur))
 	else dejateste:=true;end;
 {-----------------------------------------------------------------}
 function taille(genre:byte):byte;
-{détermine le nombre de réels nécessaires au stockage d'une variable
+{dÃ©termine le nombre de rÃ©els nÃ©cessaires au stockage d'une variable
 selon le genre de cette variable}
 begin case genre of ge_scalaire,ge_condition:taille:=1;
 	ge_point,ge_vecteur,ge_complexe:taille:=2;
   ge_fonction:taille:=0;else taille:=0;end;end;
 {-----------------------------------------------------------------}
 procedure etoilise(fig:PfigureGeoplan;form:Pformule;var codeErreur:word);
-{cette fonction ajoute * pour marquer le produit, puis elle contrôle que
+{cette fonction ajoute * pour marquer le produit, puis elle contrÃ´le que
  toutes les variables vectorielles sont incluses dans un vec, puis elle remplace
- sp_vec par sp_bipoint si nécessaire}
+ sp_vec par sp_bipoint si nÃ©cessaire}
 var i,profPar:byte;resul:mot;ci,cj:char;
 begin with fig^,form^ do begin
-{controle du parenthésage}
+{controle du parenthÃ©sage}
 profPar:=0;
 for i:=1 to length(texteFormule) do case texteFormule[i] of
 	'(':inc(profPar);
 	')':if profPar=0 then begin codeErreur:=er_parenthesage;exit;end else dec(profPar);
 	end;
 if profPar>0 then begin codeErreur:=er_parenthesage;exit;end;
-{étoilisation}
+{Ã©toilisation}
 i:=1;
 while i<length(texteFormule) do begin ci:=texteFormule[i];
 	cj:=texteFormule[i+1];
-	if ((ci in ['A'..'Z',sp_i,'0'..'9',')',sp_pi,'!','²'])
+	if ((ci in ['A'..'Z',sp_i,'0'..'9',')',sp_pi,'!','Â²'])
 		and(cj in [#1..#31,sp_conj,sp_arg,sp_Re,sp_Im,
     sp_cosh,sp_sinh,sp_tanh,sp_arcCosh,sp_arcSinh,sp_arcTanh,
-    'A'..'Z',sp_i,'(',sp_pi,'µ'])
+    'A'..'Z',sp_i,'(',sp_pi,'Âµ'])
 		and(not(ci in ensMajuscules)or(geVar[ci]=ge_scalaire)))
-		or((ci in ['!','²',')'])and(cj in ['0'..'9']))
+		or((ci in ['!','Â²',')'])and(cj in ['0'..'9']))
 		then begin inc(i);Insert('*',texteFormule,i);end;
 	inc(i);end;
 for i:=1 to length(texteFormule) do begin ci:=texteFormule[i];
@@ -333,14 +333,14 @@ end;end;
 procedure rechercheSeparateur(texte:string;var opertyp:byte;var separateur:char;
 			form:Pformule;var position:byte;var valeur:real);
 {dans l'ordre: et, ou, non,
- < > <= >= = <> *(ou sp_grosPoint) / & ^ + - ! ² (hors bloc parenthésé)
- nom (codé) de fonction en tête,
- parenthèse ouvrante en tête (bloc),
+ < > <= >= = <> *(ou sp_grosPoint) / & ^ + - ! Â² (hors bloc parenthÃ©sÃ©)
+ nom (codÃ©) de fonction en tÃªte,
+ parenthÃ¨se ouvrante en tÃªte (bloc),
  variable, pi, i, nombre
  si nombre: separateur='N',resultat dans valeur; si erreur: separateur='#'}
 var i,L:byte;c:char;err:integer;
 
-	function trouve(c:charset):boolean;  {hors parenthèses}
+	function trouve(c:charset):boolean;  {hors parenthÃ¨ses}
   var profondeur:integer;i:byte;
   begin profondeur:=0;trouve:=false;
 	for i:=L downto 1 do if texte[i]='(' then inc(profondeur)
@@ -353,22 +353,22 @@ begin opertyp:=0;
 L:=length(texte);if L=0 then begin separateur:='#';exit;end;
 c:=texte[1];
 if trouve([',']) then opertyp:=10 {argument d'une fonction
-	à plusieurs variables; virgules trouvées de droite à gauche}
-else if trouve([sp_et,sp_ou]) then opertyp:=0 {opération binaire}
+	Ã  plusieurs variables; virgules trouvÃ©es de droite Ã  gauche}
+else if trouve([sp_et,sp_ou]) then opertyp:=0 {opÃ©ration binaire}
 else if trouve([sp_non]) then opertyp:=4 {operation unaire}
 else if trouve(['<','>','=',sp_infEgal,sp_supEgal,sp_nonEgal])
- then opertyp:=0 {opération binaire}
+ then opertyp:=0 {opÃ©ration binaire}
 else if trouve(['+','-']) then begin
-	if position=1 then opertyp:=4 {opération unaire} else opertyp:=0;end
+	if position=1 then opertyp:=4 {opÃ©ration unaire} else opertyp:=0;end
 else if trouve(['*','/']) or trouve(['&']) or trouve(['^'])
- then opertyp:=0 {opération binaire}
-else if texte[L] in ['!','²'] then begin opertyp:=4;position:=L;
+ then opertyp:=0 {opÃ©ration binaire}
+else if texte[L] in ['!','Â²'] then begin opertyp:=4;position:=L;
 	separateur:=texte[L];end
-else if (c in [#1..#31,'µ',sp_conj,sp_arg,sp_Re,sp_Im,
+else if (c in [#1..#31,'Âµ',sp_conj,sp_arg,sp_Re,sp_Im,
   sp_cosh,sp_sinh,sp_tanh,sp_arccosh,sp_arcsinh,sp_arctanh]) then begin {fonction}
 	position:=1;separateur:=c;opertyp:=1;
 	if c in [sp_min,sp_max,sp_anp,sp_cnp,sp_dist,sp_bipoint] then opertyp:=6;
-		 {fonction à 2 variables}
+		 {fonction Ã  2 variables}
 	if (L<4)or(texte[2]<>'(')or(texte[L]<>')') then separateur:='#';end
 else if c='(' then begin position:=1;separateur:='(';opertyp:=5;  {bloc}
 	if (L<3) or(texte[L]<>')') then separateur:='#';end
@@ -381,14 +381,14 @@ else if (c in ensMajuscules) then begin position:=1;separateur:=c;
     if form^.geVar[c]=ge_fonctionA3variables then opertyp:=7;
 		if (L<4)or(texte[2]<>'(')or(texte[L]<>')') then separateur:='#';
 		end else begin opertyp:=2;
-		if (L>1) then separateur:='#';end;end  {f. numérique ou variable}
+		if (L>1) then separateur:='#';end;end  {f. numÃ©rique ou variable}
 else if c=sp_pi then begin position:=1;separateur:='N';valeur:=pi;opertyp:=3;
 	if (L>1) then separateur:='#';end              {cas de pi}
 else if c=sp_i then begin position:=1;separateur:=sp_i;opertyp:=2;
 	if (L>1) then separateur:='#';end              {cas de i}
-else begin i:=pos('.',texte);  {cas d'un nombre entier ou décimal}
+else begin i:=pos('.',texte);  {cas d'un nombre entier ou dÃ©cimal}
 	if (i>0) then if (i=1)or(i=L)or (pos('.',copy(texte,i+1,L-i))>0) then
-		begin separateur:='#';exit;end; {'.' au début, à la fin ou présent 2 fois}
+		begin separateur:='#';exit;end; {'.' au dÃ©but, Ã  la fin ou prÃ©sent 2 fois}
 	for i:=1 to L do if not(texte[i] in ['0'..'9','.']) then begin
 		separateur:='#';exit;end;
 	val(texte,valeur,err);separateur:='n';opertyp:=3;
@@ -397,10 +397,10 @@ end;
 {-----------------------------------------------------------------}
 function numeroVariable(fig:PfigureGeoplan;posi:byte;
 	form:Pformule;var NbPlace,geVarParam:byte):byte;
-{les éventuelles variables muettes sont repérées par les numéros 2, 3, 4
- leur genre et leur place ont déjà été installés.
- NbPlace est le nombre de places à réserver dans la zone des paramètres
- de la pile des réels; il dépend du genre de la variable}
+{les Ã©ventuelles variables muettes sont repÃ©rÃ©es par les numÃ©ros 2, 3, 4
+ leur genre et leur place ont dÃ©jÃ  Ã©tÃ© installÃ©s.
+ NbPlace est le nombre de places Ã  rÃ©server dans la zone des paramÃ¨tres
+ de la pile des rÃ©els; il dÃ©pend du genre de la variable}
 var num:byte;
 
 	procedure cherche(longueur:byte);
@@ -431,13 +431,13 @@ var num:byte;
 begin with form ^do begin
 NbPlace:=0;num:=0;cherche(4);cherche(3);cherche(2);
 if (num=0)and(NbVarMu>0)and(varMu1=texteFormule[posi]) then num:=2
-	{1° variable muette et non ox}
+	{1Â° variable muette et non ox}
 else if (num=0)and(NbVarMu>1)and(varMu2=texteFormule[posi]) then num:=3
-	{2° variable muette et non oy}
+	{2Â° variable muette et non oy}
 else if (num=0)and(NbVarMu>2)and(varMu3=texteFormule[posi]) then num:=4;
-	{3° variable muette et non oxy}
+	{3Â° variable muette et non oxy}
 cherche(1);
-	{tentative de repéchage pour x, y au lieu de X, Y}
+	{tentative de repÃ©chage pour x, y au lieu de X, Y}
 {if (num=0)and(texteFormule[posi] in ['x','y'])
 	and(NbVarMu>0)and(varMu1='X') then begin
 	dec(texteFormule[posi],32);
@@ -452,7 +452,7 @@ procedure remplaceVariables(fig:PfigureGeoplan;form:Pformule;
 	var codeErreur:word);
 var i,posi,numOC,numV,NbPlace,genreVar:byte;nomV:char;
 	procedure controleDefinitionSuite;
-	{pour un nom de suite utilisé indument}
+	{pour un nom de suite utilisÃ© indument}
 	var profPar:integer;po:byte;
 	begin with form^ do begin
 	if (posi=length(texteformule))or(texteFormule[posi+1]<>'(') then begin
@@ -499,7 +499,7 @@ while IlResteDesLettres(texteFormule,posi) do begin
 	if numOC in [2,3,4] then begin {variable muette}
 		texteFormule[posi]:=chr(numOC+63);continue;end;
   if numOC=255{i imaginaire pur} then begin texteFormule[posi]:=sp_i;continue;end;
-	if numOC=7{fonction standard déjà remplacée} then continue;
+	if numOC=7{fonction standard dÃ©jÃ  remplacÃ©e} then continue;
 	if (OC[numOC].AccesInterdit)and(niveauControleExp>1) then begin
 codeErreur:=er_objetNonAccessible;nomConteste:=nomOC(numOC);exit;end;
 	if (codeSuiteCtExpr<>0)and(OC[numOC].genre=ge_suite)
@@ -511,7 +511,7 @@ codeErreur:=er_objetNonAccessible;nomConteste:=nomOC(numOC);exit;end;
 		exit;end;
 	if OC[numOC].HS and(niveauControleExp>1)then codeErreur:=er_antecedentInvalide;
 	numV:=0;repeat inc(numV) until (numV>NbParam)or(nuParam[numV]=numOC);
-	nomV:=chr(NbVarMu+numV+64); { de 'A' à 'Z'}
+	nomV:=chr(NbVarMu+numV+64); { de 'A' Ã  'Z'}
 	if numV>NbParam then begin inc(NbParam);
 		if (NbVarMu+NbParam>26)or(PtParam+NbPlace>80) then begin
 			codeErreur:=er_tropDeVariables;exit;end;
@@ -522,7 +522,7 @@ codeErreur:=er_objetNonAccessible;nomConteste:=nomOC(numOC);exit;end;
 	if (codeSuiteCtExpr<>0)and(nomOC(numOC)=nomSuiteCtExpr) then
 		begin controledefinitionsuite;exit;end;
 	delete(texteFormule,posi,length(nomOC(numOC)));
-	insert(nomV,texteFormule,posi); {'A' pour la 1° variable,'B' la 2°, etc..}
+	insert(nomV,texteFormule,posi); {'A' pour la 1Â° variable,'B' la 2Â°, etc..}
 end;{of while IlResteDesLettres}
 end;end;
 {-----------------------------------------------------------------}
@@ -541,14 +541,14 @@ end;end;
 procedure analyseTexte(fig:PfigureGeoplan;form:Pformule;var codeErreur:word);
 type Tbranche= record codOp,numR,genreR,NbRameau:byte;rameau:array10byte;
   end;
-{brancheMorte sert à éliminer les références à X et/ou Y dans la recherche
+{brancheMorte sert Ã  Ã©liminer les rÃ©fÃ©rences Ã  X et/ou Y dans la recherche
 de A, B, C d'une expression du type AX+BY+C}
 var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
-		ensResXY:byteSet;{utilisé pour contrôler les equations de droite}
-{PtInt pointe sur le dernier numéro utilisé dans la zone des calculs
-	intermédiaires (81 à 180) de la pile des réels
- PtParam pointe sur le dernier numéro utilisé dans la zone des paramètres
-	 (41 à 80) de la pile des réels}
+		ensResXY:byteSet;{utilisÃ© pour contrÃ´ler les equations de droite}
+{PtInt pointe sur le dernier numÃ©ro utilisÃ© dans la zone des calculs
+	intermÃ©diaires (81 Ã  180) de la pile des rÃ©els
+ PtParam pointe sur le dernier numÃ©ro utilisÃ© dans la zone des paramÃ¨tres
+	 (41 Ã  80) de la pile des rÃ©els}
 		nbre,pui:real;Npui:integer;
 		branche:array[1..40] of Tbranche;
 		numRR,numDrR,i,j:byte;sep:char;
@@ -578,9 +578,9 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 	end;end;
 
 	procedure retireBranche(numBr,nouveauNumRes:byte);
-	{cette procédure rebranche sur nouveauNumRes les branches utilisant le}
-	{résultat de la branche numBr, décale les numéros de résultats supérieurs}
-	{au sien dans les branches ultérieures et retire la branche}
+	{cette procÃ©dure rebranche sur nouveauNumRes les branches utilisant le}
+	{rÃ©sultat de la branche numBr, dÃ©cale les numÃ©ros de rÃ©sultats supÃ©rieurs}
+	{au sien dans les branches ultÃ©rieures et retire la branche}
 	var i,j:byte;
 		procedure rec(var nu:byte);
 		begin if nu=branche[numBr].numR then nu:=nouveauNumRes;end;
@@ -607,7 +607,7 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
   var i,j,k:byte;trouve:boolean;
   begin i:=13;
 	with form^ do while i<=PtConst do begin trouve:=false;
-	{on cherche si la constante i est utilisée dans une branche  quelconque}
+	{on cherche si la constante i est utilisÃ©e dans une branche  quelconque}
 	for j:=1 to NbBranches do with branche[j] do
     for k:=1 to NbRameau do trouve:=trouve or(rameau[k]=i);
 	if not trouve and not((NbBranches=0)and(PtConst=13))
@@ -617,14 +617,14 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
   procedure retireBranchesConstantes;
 	var i,j:byte;possible:boolean;resu:real;HS:boolean;
   {une branche est constante si tous ses rameaux sont constants
-	et qu'il ne s'agit pas d'une fonction définie par l'utilisateur}
+	et qu'il ne s'agit pas d'une fonction dÃ©finie par l'utilisateur}
 	begin i:=1;
 	with form^ do  while i<=NbBranches do with branche[i] do begin
 		HS:=false;
 		possible:=(codOp<151) {sinon c'est une fonction utilisateur}
       and not (codOp in [op_conjugueR,op_argumentR]);
     for j:= 1 to NbRameau do possible:=possible and(rameau[j] in [13..40]);
-	{[13..40] est la zone des constantes dans la pile des réels}
+	{[13..40] est la zone des constantes dans la pile des rÃ©els}
     if possible then begin inc(ptConst);
 			if PtConst>40 then begin codeErreur:=er_tropDeConstantes;exit;end;
       if NbRameau=1 then operationUnaire(codOp,constantes[rameau[1]],constantes[PtConst],HS)
@@ -641,63 +641,63 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 	genreV1,genreV2,genreV3:byte;sep1,sep2,sep3:char;nbre:real;
 	begin retireBlancsEnBoutsMot(texte);
 	rechercheSeparateur(texte,opertyp,sep,form,po,nbre);
-  {sep: type de séparateur  po: sa position dans la chaine texte}
+  {sep: type de sÃ©parateur  po: sa position dans la chaine texte}
 	if sep='#' then begin if opertyp=1 then codeerreur:=er_parenthesageFonctionsuite
 		else codeErreur:=er_syntaxeIncorrecte;exit;end;
 	with form^ do case opertyp of
-    0:begin {opération binaire}
+    0:begin {opÃ©ration binaire}
     	empileBranche(copy(texte,1,po-1),numR1,numDr1,genreV1,sep1);
 			if codeErreur>er_Lim then exit;
       empileBranche(copy(texte,po+1,length(texte)-po),numR2,numDr2,genreV2,sep2);
 			if codeErreur>er_Lim then exit;
-      {traitement spécial de la double inégalité}
+      {traitement spÃ©cial de la double inÃ©galitÃ©}
       if ((sep in ['<',sp_infEgal])and(sep1 in ['<',sp_infEgal]))
         or((sep in ['>',sp_supEgal])and(sep1 in ['>',sp_supEgal])) then begin
-        {ex:a<b<c:  il faut créer la branche correspondant à b<c}
+        {ex:a<b<c:  il faut crÃ©er la branche correspondant Ã  b<c}
         if not(genreV2=ge_scalaire) then begin
 					codeErreur:=er_typesIncompatiblesDansUneOperation;exit;end;
         inc(NbBranches);inc(PtInt);
 				with branche[NbBranches] do begin numR:=PtInt;NbRameau:=2;
 					genreR:=ge_condition;codop:=codoper(sep,ge_scalaire,ge_scalaire,ge_condition);
-					rameau[1]:=numDR1;{le membre de droite de l'inégalité de gauche}
+					rameau[1]:=numDR1;{le membre de droite de l'inÃ©galitÃ© de gauche}
           rameau[2]:=numR2;end;
-        {il faut présenter les branches fictives pour la branche "et"}
+        {il faut prÃ©senter les branches fictives pour la branche "et"}
         sep:=sp_et;genreV2:=ge_condition;numR2:=PtInt;
-				end;{a<b<c remplacé par a<b et b<c}
-      {fin du traitement spécial de la double inégalité}
+				end;{a<b<c remplacÃ© par a<b et b<c}
+      {fin du traitement spÃ©cial de la double inÃ©galitÃ©}
 			inc(NbBranches);inc(PtInt);
-			with branche[NbBranches] do begin {création de la nouvelle branche}
+			with branche[NbBranches] do begin {crÃ©ation de la nouvelle branche}
       	numR:=PtInt;
 				controleBinaire(genreV1,genreV2,sep,codOp,genreV,codeErreur);
 				if codeErreur>er_Lim then exit;
-        inc(PtInt,taille(genreV)-1);{pour la 2° coordonnée du résultat si nécessaire}
+        inc(PtInt,taille(genreV)-1);{pour la 2Â° coordonnÃ©e du rÃ©sultat si nÃ©cessaire}
 				NbRameau:=2;rameau[1]:=numR1;rameau[2]:=numR2;genreR:=genreV;
 				numRes:=numR;numDr:=numR2;
-        {contrôles pour équations de droites : X, Y n'ont droit qu'à certaines opérations}
+        {contrÃ´les pour Ã©quations de droites : X, Y n'ont droit qu'Ã  certaines opÃ©rations}
 				if EQDRaControler and((numR1 in ensResXY)or(numR2 in ensResXY)) then begin
 					if not (codop in [op_som,op_diff,op_mul,op_div])
 					or((codop=op_div)and(numR2 in ensResXY))or
 					((codop=op_mul)and(numR1 in ensResXY)and(numR2 in ensResXY)) then begin
 						codeErreur:=er_equationDeDroiteIncorrecte;exit;end;
 					include(ensResXY,numR);end;
-				{traitement spéciaux pour certaines opérations}
+				{traitement spÃ©ciaux pour certaines opÃ©rations}
 				case sep of
-          '&':ULnecessaireExp:=true;{le produit scalaire exige une unité de longueur}
+          '&':ULnecessaireExp:=true;{le produit scalaire exige une unitÃ© de longueur}
 					'*':if sep1='/' then codeErreur:=er_ambiguAsurBfoisC;{a/b*c ambigu}
 					'/':if sep1='/' then codeErreur:=er_ambiguAsurBsurC {a/b/c ambigu}
           	else
     				if (numR2 in [13..40]){diviseur constant}and(constantes[numR2]=0)
-      				then codeErreur:=er_calculImpossible;{division par zéro}
+      				then codeErreur:=er_calculImpossible;{division par zÃ©ro}
 					'^':begin
 						if sep1='^' then begin codeErreur:=er_ambiguApuissanceBpuissanceC;exit;end;
 	    			if (genreV1=ge_vecteur) and not(numR2 in [13..40]) then begin
-							codeErreur:=er_syntaxeIncorrecte;exit;end;{vecteur à puissance variable}
-            {traitements spéciaux pour des puissances constantes}
-						if (codop=op_puiss)and(numR2 in [13..40]) then begin {puissance constante d'un réel}
+							codeErreur:=er_syntaxeIncorrecte;exit;end;{vecteur Ã  puissance variable}
+            {traitements spÃ©ciaux pour des puissances constantes}
+						if (codop=op_puiss)and(numR2 in [13..40]) then begin {puissance constante d'un rÃ©el}
 						  pui:=constantes[numR2];
 							if (genreV1=ge_vecteur)and(pui<>2) then begin
-								codeErreur:=er_syntaxeIncorrecte;exit;end;{carré scalaire seul toléré}
-              {traitements spéciaux pour des puissances constantes entières petites}
+								codeErreur:=er_syntaxeIncorrecte;exit;end;{carrÃ© scalaire seul tolÃ©rÃ©}
+              {traitements spÃ©ciaux pour des puissances constantes entiÃ¨res petites}
 							if (abs(pui)<10)and(abs(pui-round(pui))<1E-10)then begin
 								Npui:=round(pui);
 		  					case Npui of
@@ -707,22 +707,22 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 		    					3:begin NbRameau:=1;codOp:=op_cube;end;
 		    					-1:begin NbRameau:=1;codOp:=op_inv;end;
 									else codOp:=op_puissE;end;
-                end;{fin du cas puissances constantes entières petites}
-            	end;{fin des traitements spéciaux pour des puissances constantes}
-	      		end;{fin des traitements spéciaux de la puissance}
-					end;{fin des traitement spéciaux pour certaines opérations}
-				end;{fin de la création de la nouvelle branche}
-			end;{fin du cas opération binaire}
-    1:{fonction numérique à une variable} begin
+                end;{fin du cas puissances constantes entiÃ¨res petites}
+            	end;{fin des traitements spÃ©ciaux pour des puissances constantes}
+	      		end;{fin des traitements spÃ©ciaux de la puissance}
+					end;{fin des traitement spÃ©ciaux pour certaines opÃ©rations}
+				end;{fin de la crÃ©ation de la nouvelle branche}
+			end;{fin du cas opÃ©ration binaire}
+    1:{fonction numÃ©rique Ã  une variable} begin
 			empileBranche(copy(texte,3,length(texte)-3),numR1,numDr1,genreV1,sep1);
 			if codeErreur>er_lim then exit;
       if EQDRaControler and(numR1 in  ensResXY) then begin
 				codeerreur:=er_equationDeDroiteIncorrecte;exit;end;
-			if (genreV1=ge_condition) and not (sep='µ') then begin
+			if (genreV1=ge_condition) and not (sep='Âµ') then begin
 				codeErreur:=er_utiliserMuPourUneRelation;exit;end;
-			if not(genreV1=ge_condition) and(sep='µ') then begin
+			if not(genreV1=ge_condition) and(sep='Âµ') then begin
 				codeErreur:=er_argumentDeMuDoitEtreRelation;exit;end;
-				{µ exige une condition et vice versa}
+				{Âµ exige une condition et vice versa}
 			if sep=sp_vec then begin
 				if (sep1 in EnsMajuscules)and(genreV1=ge_vecteur) then begin {vec(U)}
 					genreV:=ge_vecteur;numRes:=numR1;end
@@ -737,9 +737,9 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
     			controleUnaire(genreV1,sep,codOp,genreV,codeErreur);
     			if codeErreur>er_Lim then exit;
 					if sep in ['A'..'Z'] then dec(codOp,NbVarMu);
-						{si fonction, B correspond en fait au premier antécédent}
+						{si fonction, B correspond en fait au premier antÃ©cÃ©dent}
 					end;
-				if sep='µ' then begin dec(NbBranches);dec(PtInt);
+				if sep='Âµ' then begin dec(NbBranches);dec(PtInt);
 					numRes:=numR1;genreV:=ge_scalaire;exit;end;
         inc(PtInt,taille(genreV)-1);
 				genreR:=genreV;
@@ -748,11 +748,11 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
     2:{variable utilisateur}if sep=sp_i then begin
       genreV:=ge_complexe;numRes:=81;{81 et 82 : place de i imaginaire pur}end
       else begin {vraie variable utilisateur}
-      numRes:=place[sep];{1ère place attribuée à la variable}
+      numRes:=place[sep];{1Ã¨re place attribuÃ©e Ã  la variable}
 			genreV:=geVar[sep];end;
     3:{constante}begin ajouteConstante(nbre,numRes);genreV:=ge_scalaire;end;
-		4:{opération unaire}begin
-			if (sep='!')or(sep='²') then delete(texte,length(texte),1) else delete(texte,1,1);
+		4:{opÃ©ration unaire}begin
+			if (sep='!')or(sep='Â²') then delete(texte,length(texte),1) else delete(texte,1,1);
 			empileBranche(texte,numR1,numDr1,genreV1,sep1);
 			inc(NbBranches);inc(PtInt);
 			with branche[NbBranches] do begin
@@ -767,9 +767,9 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
           if codOp=op_opp then include(ensResXy,numR) else begin
 						codeErreur:=er_equationDeDroiteIncorrecte;exit;end;
 				end;end;
-		5:{bloc parenthésé}
+		5:{bloc parenthÃ©sÃ©}
     	empileBranche(copy(texte,2,length(texte)-2),numRes,numDr,genreV,sep1);
-    6:{fonction à 2 variables}begin texte:=copy(texte,3,length(texte)-3);
+    6:{fonction Ã  2 variables}begin texte:=copy(texte,3,length(texte)-3);
 			rechercheSeparateur(texte,opertyp,sep1,form,po,nbre);
 			if sep1<>',' then begin
 				codeErreur:=er_virguleManquanteDansFonctionAdeuxVariables;exit;end;
@@ -787,12 +787,12 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
         controleBinaire(genreV1,genreV2,sep,codOp,genreV,codeErreur);
         if codeErreur>er_Lim then exit;
         if sep in ['A'..'Z'] then dec(codOp,NbVarMu);
-					{si fonction utilisateur, C correspond en fait au premier antécédent}
+					{si fonction utilisateur, C correspond en fait au premier antÃ©cÃ©dent}
 				inc(PtInt,taille(genreV)-1);
 				genreR:=genreV;
 				end;
 			end;
-    7:{fonction à 3 variables}begin texte:=copy(texte,3,length(texte)-3);
+    7:{fonction Ã  3 variables}begin texte:=copy(texte,3,length(texte)-3);
 			retireBlancsEnBoutsMot(texte);
 			rechercheSeparateur(texte,opertyp,sep1,form,po,nbre);
 			if sep1<>',' then begin
@@ -814,7 +814,7 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 				genreV:=ge_scalaire;
 				numRes:=numR;codOp:=codOper(sep,genreV1,genreV2,genreV);
         if sep in ['A'..'Z'] then dec(codOp,NbVarMu);
-						{si fonction utilisateur, D correspond en fait au premier antécédent}
+						{si fonction utilisateur, D correspond en fait au premier antÃ©cÃ©dent}
 				inc(PtInt,taille(genreV)-1);
 				genreR:=genreV;
 				end;
@@ -825,14 +825,14 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
       if EQDRaControler and(numR1 in  ensResXY) then begin
 				codeerreur:=er_equationDeDroiteIncorrecte;exit;end;
       if genreV1=ge_scalaire then begin
-        {si une fonction à valeur complexe reçoit un réel,
+        {si une fonction Ã  valeur complexe reÃ§oit un rÃ©el,
          on rajoute une branche pour le transtyper}
         inc(NbBranches);inc(PtInt);
         with branche[NbBranches] do begin genreR:=ge_complexe;
           NbRameau:=1;rameau[1]:=numR1;codop:=op_reelAcomplexe;end;
-        numR1:=ptInt;{pour présenter le nouveau résultat à la fonction}
+        numR1:=ptInt;{pour prÃ©senter le nouveau rÃ©sultat Ã  la fonction}
         inc(Ptint);{pour laisser la place de la partie imaginaire}
-        genreV1:=ge_complexe;{nouveau genre à présenter à la fonction}
+        genreV1:=ge_complexe;{nouveau genre Ã  prÃ©senter Ã  la fonction}
         end;
       if genreV1<>ge_complexe then begin codeErreur:=er_syntaxeIncorrecte;exit;end;
       inc(NbBranches);inc(PtInt);
@@ -840,8 +840,8 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 				NbRameau:=2;rameau[1]:=numR1;rameau[2]:=numR1+1;numRes:=numR;
 				genreV:=ge_complexe;genreR:=ge_complexe;
         codOp:=codOper(sep,genreV1,genreV2,genreV);
-				dec(codOp,NbVarMu);{si fonction, B correspond en fait au premier antécédent}
-        inc(PtInt);{partie imaginaire du résultat}
+				dec(codOp,NbVarMu);{si fonction, B correspond en fait au premier antÃ©cÃ©dent}
+        inc(PtInt);{partie imaginaire du rÃ©sultat}
 				end;{with branche}
     	end;
 		10:codeErreur:=er_virguleHorsFonctionAdeuxVariables;
@@ -849,9 +849,9 @@ var PtInt,PtParam,numCte,NbBranches,genreResultatTrouve:byte;
 	end;
 
 begin with form^ do begin ULnecessaireExp:=false;
-if EQDRaControler then ensResXY:=[4,5];{numéros de X,Y dans la pile des réels}
+if EQDRaControler then ensResXY:=[4,5];{numÃ©ros de X,Y dans la pile des rÃ©els}
 NbBranches:=0;PtInt:=82;PtConst:=12;NbByte:=0;
-if (genreResultat=ge_complexe)and {antiproblèmes}
+if (genreResultat=ge_complexe)and {antiproblÃ¨mes}
   ((length(texteFormule)=1)or(pos(sp_i,texteFormule)=0))
   then empileBranche(texteFormule+'+0*'+sp_i,numRR,numDrR,genreResultatTrouve,sep)
   else empileBranche(texteFormule,numRR,numDrR,genreResultatTrouve,sep);
@@ -863,7 +863,7 @@ if genreResultatAcontroler and (genreResultat<>genreResultatTrouve)
 	 ge_vecteur:codeErreur:=er_vecteurAttendu;
    {ge_complexe:codeErreur:=er_complexeAttendu;}
 	 ge_condition:codeErreur:=er_relationAttendue;
-	 {sera convertie plus loin pour une équation de droite}
+	 {sera convertie plus loin pour une Ã©quation de droite}
 	 end;
 if codeErreur>er_lim then exit;
 genreResultat:=genreResultatTrouve;
@@ -876,14 +876,14 @@ PileByte[1]:=genreResultat;
 PileByte[2]:=NbParam;
 PileByte[3]:=NbVarMu;
 if (NbBranches=0)and(NbParam=0) then begin PileByte[4]:=numRR-3;
-	{en effet dans ce cas le résultat est la valeur d'une variable muette
-	 et sera pris dans GPconstr non pas dans la pile des réels où la zone
-	 des variables muettes commence à 4 mais dans le tableau des valeurs
-	 recues qui est rempli en commençant au numéro 1}
+	{en effet dans ce cas le rÃ©sultat est la valeur d'une variable muette
+	 et sera pris dans GPconstr non pas dans la pile des rÃ©els oÃ¹ la zone
+	 des variables muettes commence Ã  4 mais dans le tableau des valeurs
+	 recues qui est rempli en commenÃ§ant au numÃ©ro 1}
 	NbByte:=4;exit;end;
 if (NbBranches=0) then begin PileByte[4]:=nuParam[1];NbByte:=4;exit;end;
-branche[NbBranches].numR:=1;{renvoie le résultat du dernier calcul à son
-	adresse définitive qui doit être 1}
+branche[NbBranches].numR:=1;{renvoie le rÃ©sultat du dernier calcul Ã  son
+	adresse dÃ©finitive qui doit Ãªtre 1}
 NbByte:=3;
 for i:=1 to NbParam do begin inc(NbByte);PileByte[NbByte]:=nuParam[i];end;
 if NbVarMu>0 then begin inc(NbByte);PileByte[NbByte]:=genreVarMu1;
@@ -892,8 +892,8 @@ if NbVarMu>0 then begin inc(NbByte);PileByte[NbByte]:=genreVarMu1;
 		end;end;end;
 for i:=1 to NbBranches do with branche[i] do begin
 	inc(NbByte);PileByte[NbByte]:=codOp;
-	inc(NbByte);PileByte[NbByte]:=numR;{numéro du résultat}
-	if codOp>200 then begin {fonction définie par l'utilisateur}
+	inc(NbByte);PileByte[NbByte]:=numR;{numÃ©ro du rÃ©sultat}
+	if codOp>200 then begin {fonction dÃ©finie par l'utilisateur}
 		inc(NbByte);PileByte[NbByte]:=NbRameau{nombre de variables};end;
 	for j:=1 to NbRameau do begin inc(NbByte);PileByte[NbByte]:=rameau[j];end;
 	end;
@@ -958,7 +958,7 @@ var form:Pformule;casFonction,casSuiteRecurrente,parametrePresent:boolean;i:byte
 begin with fig^ do begin new(form);
 with form^ do begin codeErreur:=0;
 casSuiteRecurrente:=pos(';',reponse)=1;{la chaine commence par un point-virgule, donc
-	l'expression peut faire référence à U(n-1) par exemple}
+	l'expression peut faire rÃ©fÃ©rence Ã  U(n-1) par exemple}
 if casSuiteRecurrente then begin
 	NbVarMu:=2;varMu1:=reponse[2];genreVarMu1:=ge_suite;varMu2:='n';
 	genreVarMu2:=ge_scalaire;delete(reponse,1,2);end;
@@ -985,8 +985,8 @@ if codeErreur>er_Lim then begin dispose(form);exit;end;
 remetNomsDeVariables;
 reponse:=form^.texteFormule;
 parentheseTermeSuite(reponse);
-{recherche des paramètres scalaires ou suite,
-	en commençant par les variables muettes}
+{recherche des paramÃ¨tres scalaires ou suite,
+	en commenÃ§ant par les variables muettes}
 parametrePresent:=NbVarMu>0;
 if parametrePresent then begin reponse:=reponse+';s:'+varMu1;
 	if NbVarMu>1 then reponse:=reponse+','+varMu2;
@@ -996,7 +996,7 @@ for i:=1 to NbParam do with OC[nuParam[i]] do
 	if parametrePresent then reponse:=reponse+','+nomOC(nuParam[i])
 	else begin parametrePresent:=true;
 		reponse:=reponse+';s:'+nomOC(nuParam[i]);end;
-{recherche des paramètres fonctions}
+{recherche des paramÃ¨tres fonctions}
 parametrePresent:=false;
 for i:=1 to NbParam do with OC[nuParam[i]] do
 	if genre in [ge_fonction,ge_fonctionA2variables,ge_fonctionA3variables,
@@ -1042,7 +1042,7 @@ begin with fig^ do begin new(form);codeErreur:=0;
 with form^ do begin niveauControleExp:=niveauControle;
 if pos(';',donnee)>0 then begin {il y a des variables muettes}
 	NbVarMu:=pos(';',donnee)-1;
-	if NbVarMu>0 then begin varMu1:=donnee[1];genreVarMu1:=geResultat{réel ou complexe};end;
+	if NbVarMu>0 then begin varMu1:=donnee[1];genreVarMu1:=geResultat{rÃ©el ou complexe};end;
 	if NbVarMu>1 then begin varMu2:=donnee[2];genreVarMu2:=ge_scalaire;end;
 	if NbVarMu>2 then begin varMu3:=donnee[3];genreVarMu3:=ge_scalaire;end;
 	delete(donnee,1,NbVarMu+1);
@@ -1112,7 +1112,7 @@ type PvarLoc=^TvarLoc;
 		 TvarLoc=record
 		 equationComplete:shortString;
      membreDeGauche,membreDeDroite,
-		 coefA,coefB,coefC:mot; {par rapport à la forme aX+bY=C}
+		 coefA,coefB,coefC:mot; {par rapport Ã  la forme aX+bY=C}
 		 opertyp,position:byte;
 		 separateur:char;
 		 valeur:real;
@@ -1145,7 +1145,7 @@ if codeErreur=er_relationAttendue then
 	else if obj.code=cm_demiPlanInequation then
 		codeErreur:=er_inequationAttendue;
 if codeErreur>er_lim then begin dispose(varLoc);exit;end;
-delete(expr[1].texteFormule,1,2);{retirer 'XY' en tête}
+delete(expr[1].texteFormule,1,2);{retirer 'XY' en tÃªte}
 if (obj.code=cm_droiteEquation)
 	and(expr[1].separateurPrincipal<>'=') then begin
 	codeErreur:=er_equationAttendue;exit;end;
@@ -1180,7 +1180,7 @@ if (codeErreur=er_equationdeDroiteIncorrecte)and
 	codeerreur:=er_inequationIncorrecte;
 EQDRaControler:=false;
 if codeErreur>er_lim then begin dispose(varLoc);exit;end;
-delete(expr[2].texteFormule,1,2);{retirer 'XY' en tête}
+delete(expr[2].texteFormule,1,2);{retirer 'XY' en tÃªte}
 camoufleNomsDeFonction(expr[2].texteFormule);
 remplacePetit2(expr[2].texteFormule);
 rajouteDist(expr[2].texteFormule,@expr[2]);
@@ -1212,9 +1212,9 @@ var varLoc:PvarLoc;
 begin new(varLoc);with varLoc^ do begin
 posi1:=pos('val(',ch);codeErreur:=0;
 while posi1>0 do begin
-	{recherche de la parenthèse fermante et de la virgule}
+	{recherche de la parenthÃ¨se fermante et de la virgule}
 	posVirgule:=0;
-	posi2:=posi1+4;{premier caractère après la parenthèse ouvrante}
+	posi2:=posi1+4;{premier caractÃ¨re aprÃ¨s la parenthÃ¨se ouvrante}
 	posi3:=posi2;profPar:=0;
 	while (posi3<=length(ch)) do begin
 		if ch[posi3]='(' then inc(profPar);
@@ -1224,14 +1224,14 @@ while posi1>0 do begin
 		end;
 	if (posi3>length(ch))or(posi3=posi2) then begin dispose(varLoc);exit;end;
 
-	{recherche du nombre de décimales}
+	{recherche du nombre de dÃ©cimales}
 	if (posVirgule=posi3-1)or(posVirgule=posi2) then begin dispose(varLoc);exit;end;
 	if posVirgule<>0 then begin bout:=copy(ch,posVirgule+1,posi3-posVirgule-1);
 		calculValeurDonnee(fig,bout,1,val1,codeErreur);
 		if (codeErreur<>0)or(val1<0)or(val1>10) then begin HS:=true;dispose(varLoc);exit;end;
 		NbDecimales:=round(val1);end else NbDecimales:=0;
 	{recherche de la valeur et de la chaine correspondante}
-  if posVirgule=0 then posVirgule:=posi3;{parenthèse fermante}
+  if posVirgule=0 then posVirgule:=posi3;{parenthÃ¨se fermante}
 	bout:=copy(ch,posi2,posVirgule-posi2);
 	calculComplexeDonne(fig,bout,1,val1,val2,codeErreur);
 	if codeErreur<>0 then begin HS:=true;dispose(varLoc);exit;end
@@ -1259,13 +1259,13 @@ type PvarLoc=^TvarLoc;Tvarloc= record
 var i:byte;varLoc:PvarLoc;
 begin new(varLoc);with varLoc^ do begin
 posi1:=pos('val(',ch);if posi1=0 then begin dispose(varLoc);exit;end;
-{Dans les zones entre antislash, mettre val(...) entre guillemets spéciaux}
-{Dans les zones hors antislash, préparer pour le dessin les expressions
+{Dans les zones entre antislash, mettre val(...) entre guillemets spÃ©ciaux}
+{Dans les zones hors antislash, prÃ©parer pour le dessin les expressions
 	arguments de val}
 while posi1>0 do begin
-	{recherche de la parenthèse fermante et de la virgule}
+	{recherche de la parenthÃ¨se fermante et de la virgule}
 	posVirgule:=0;
-	posi2:=posi1+4;{premier caractère après la parenthèse ouvrante}
+	posi2:=posi1+4;{premier caractÃ¨re aprÃ¨s la parenthÃ¨se ouvrante}
 	posi3:=posi2;profPar:=0;
 	while (posi3<=length(ch)) do begin
 		if ch[posi3]='(' then inc(profPar);
@@ -1278,29 +1278,29 @@ while posi1>0 do begin
 	entreAntislash:=false;
 	if posi1>1 then for i:=1 to posi1-1 do
 		if ch[i]='\' then entreAntislash:= not entreAntislash;
-	if entreAntislash then begin{on met les guillemets français}
+	if entreAntislash then begin{on met les guillemets franÃ§ais}
 		insert(symboleFinChaine,ch,posi3+1);
 		insert(symboleDebutChaine,ch,posi1);
-		end else begin {on prépare les expressions pour le dessin}
-		{préparation de l'expression des décimales}
+		end else begin {on prÃ©pare les expressions pour le dessin}
+		{prÃ©paration de l'expression des dÃ©cimales}
 		codeErreur:=0;
 		if (posVirgule=posi3-1)or(posVirgule=posi2) then begin dispose(varLoc);exit;end;
 		if posVirgule<>0 then begin bout:=copy(ch,posVirgule+1,posi3-posVirgule-1);
 			prepareDessinExpression(fig,bout,codeErreur);
 			{virer les points virgule provisoirement ils seront remis par GPanObj}
 			while pos(';',bout)>0 do bout[pos(';',bout)]:=#255;
-			if codeErreur<er_lim then begin {remplacer par l'expression préparée}
+			if codeErreur<er_lim then begin {remplacer par l'expression prÃ©parÃ©e}
 				delete(ch,posVirgule+1,posi3-posVirgule-1);
 				insert(bout,ch,posVirgule+1);
 				end;
      end;
-		{préparation de l'expression principale}
+		{prÃ©paration de l'expression principale}
 		codeErreur:=0;
 		bout:=copy(ch,posi2,posVirgule-posi2);
 		prepareDessinExpression(fig,bout,codeErreur);
 		{virer les points virgule provisoirement  ils seront remis par GPanObj}
 			while pos(';',bout)>0 do bout[pos(';',bout)]:=#255;
-		if codeErreur<er_lim then begin {remplacer par l'expression préparée}
+		if codeErreur<er_lim then begin {remplacer par l'expression prÃ©parÃ©e}
 			delete(ch,posi2,posVirgule-posi2);
 			insert(bout,ch,posi2);
 			end;
@@ -1344,18 +1344,18 @@ for numFig:=1 to NumeroFigMax do if TableDesFigures[numFig]<>nil then
 end;end;
 {-----------------------------------------------------------------}
 procedure vaAlaPecheAuxValeurs;
-{cette procedure envoie un message à une quelconque fenêtre de GP32
-et GE32 si celles-ci ont fourni un handle valide à GPEimpor.
-En réponse à ce message, dans chacune des DLL,
-une mise à jour de la table des valeurs des variables
-importees sera effectuée en balayant l'ensemble des figures exportatrices
-La figure importatrice dont l'inscription a suscité la demande ne devra
-pas participer à cette miseAjour
+{cette procedure envoie un message Ã  une quelconque fenÃªtre de GP32
+et GE32 si celles-ci ont fourni un handle valide Ã  GPEimpor.
+En rÃ©ponse Ã  ce message, dans chacune des DLL,
+une mise Ã  jour de la table des valeurs des variables
+importees sera effectuÃ©e en balayant l'ensemble des figures exportatrices
+La figure importatrice dont l'inscription a suscitÃ© la demande ne devra
+pas participer Ã  cette miseAjour
 Ensuite, s'il y a eu modification,
-	les valeurs sont incorporées à la figure importatrice}
+	les valeurs sont incorporÃ©es Ã  la figure importatrice}
 begin with tableDesVariablesPartagees^ do begin
 tableModifiee:=false;
-repondAdemandeDeValeurs;{directement appelé pour le plan}
+repondAdemandeDeValeurs;{directement appelÃ© pour le plan}
 if fenetreMereDeGE32<>0 then
 	SendMessage(fenetreMereDeGE32,Wm_user+wm_demandeDeValeurs,0,0);
 if tableModifiee then previentFiguresImportatricesSaufMoi(0);

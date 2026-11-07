@@ -1,52 +1,52 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {Version delphi du 26-03-2001
-AV-modifié le 7/2/96
-mis à jour le 11/6/96
-corrige le 16-10-96 à cause des blocPC
-FM le 30/11/96 pour séparer les ressources
-27/4/97 MD adaptation de gpExist.pas à l'espace}
+AV-modifiÃ© le 7/2/96
+mis Ã  jour le 11/6/96
+corrige le 16-10-96 Ã  cause des blocPC
+FM le 30/11/96 pour sÃ©parer les ressources
+27/4/97 MD adaptation de gpExist.pas Ã  l'espace}
 {PS le 16 pour affichageEquationPlan remplacant cm_F9equationDroite}
 {PS le 29-09-97 pour suppression de copie de la figure:
-	utiliser désormais les procédures de GPcreObj:
+	utiliser dÃ©sormais les procÃ©dures de GPcreObj:
 	procedure detruitFrigo;
 	procedure frigoFigure(fig:PfigureGeospace);
 	procedure recupereFrigoLocal(fig:PfigureGeospace);}
 {AV-1/2/98 : cm_cone,cm_cylindreAxeRayon,cm_troncDeCone
-Attention : divers cm sont présents dans la unit sans que toutes les procédures correspondantes
-aient été écrites (je prends en charge cette unit aujourd'hui seulement). J'ai déjà corrigé quelques errreurs
+Attention : divers cm sont prÃ©sents dans la unit sans que toutes les procÃ©dures correspondantes
+aient Ã©tÃ© Ã©crites (je prends en charge cette unit aujourd'hui seulement). J'ai dÃ©jÃ  corrigÃ© quelques errreurs
 mais il en reste.
-Me prévenir en cas de pb !}
+Me prÃ©venir en cas de pb !}
 unit GEExist;
 
 Interface
@@ -60,13 +60,13 @@ GECreobj,GEctExpr,baseType,GEnumero,GEAnim,GEExeTex;
 procedure NewCherche(figu:PfigureGeospace;var Cherche:PCherche);export;
 procedure DisposeCherche(var Cherche:PCherche);export;
 procedure ChercheObj(var Cherche:PCherche);export;
-{ Recherche par expressions antécédentes non traitée pour :
+{ Recherche par expressions antÃ©cÃ©dentes non traitÃ©e pour :
 cm_DemiPlanInequation
 cm_DroiteEquation
 *********************************************************************
-	Recherche par antécédents et expressions antécédentes non traitée pour
-cm_Barycentre : pour le faire, supprimer les permutations envisagées sur les objets antécédents,
-et utiliser la procédure ObjetEquivalentAvecAnteEtEx
+	Recherche par antÃ©cÃ©dents et expressions antÃ©cÃ©dentes non traitÃ©e pour
+cm_Barycentre : pour le faire, supprimer les permutations envisagÃ©es sur les objets antÃ©cÃ©dents,
+et utiliser la procÃ©dure ObjetEquivalentAvecAnteEtEx
 cm_PolygoneParSommets}
 
 {procedure detruitCopie;
@@ -79,15 +79,15 @@ Implementation
 
 var MiniControle:boolean;
 
-{EnsCodes contient uniquement les codes qui sont effectivement traités
+{EnsCodes contient uniquement les codes qui sont effectivement traitÃ©s
 dans GPExist.
-Il ne faut pas le compléter sans compléter les différentes procédures de la unit.}
+Il ne faut pas le complÃ©ter sans complÃ©ter les diffÃ©rentes procÃ©dures de la unit.}
 const codeInutile=255;
 EnsCodes=[{points libres}
 cm_PointLibre,cm_PointACoordonneesEntieres,
 {cm_PointDansCadre,}cm_PointMobileSurSegment,cm_PointMobileSurDemiDroite,
 cm_PointMobileSurDroite,cm_PointMobileSurCercle,cm_PointMobileSurArc,cm_PointaAbscisseEntiere,
-{points repérés}
+{points repÃ©rÃ©s}
 cm_PointRepereDansPlan,cm_PointRepereSurDroite,cm_PointRepereSurDemiDroite,
 {cm_PointRepereSurCercle,}
 {intersections}
@@ -96,7 +96,7 @@ cm_InterDroites,cm_InterDC2pts,cm_InterDC1pt,cm_InterCC2pts,cm_InterCC1pt,
 cm_Milieu,cm_CentreDeGravite,cm_CentreCercleInscrit,
 cm_CentreCercleCirconscrit,cm_Orthocentre,cm_CentreCerclePredefini,
 cm_Barycentre,
-{points transformés}
+{points transformÃ©s}
 cm_ParTranslation,cm_ParTranslationPointImage,cm_ParSymetrieAxiale,cm_ParSymetrieCentrale,
 cm_ParHomImage,cm_ParHomRapport,{cm_ParProjection,cm_ParRotAngleNum,}
 {cm_ParRotAngle3pt,cm_ParSimilitudeCentreAngleRapport,cm_ParSimilitudeCentrePointImage,}
@@ -128,7 +128,7 @@ cm_CalDistancePointDroite,{cm_CalProduitScalaire,}cm_CalAbscissePointSurDroite,
 cm_CalAngleGeometrique,{cm_CalAngleVecteurs,cm_CalAbscissePointDansPlan,
 cm_CalOrdonneePointDansPlan,}cm_CalAbscisseVecteur,cm_CalOrdonneeVecteur,
 cm_CalculAlgebrique,
-{cadres, repères, vecteurs, unités, fonctions}
+{cadres, repÃ¨res, vecteurs, unitÃ©s, fonctions}
 {cm_Cadre,}cm_Repere,
 cm_CalculVectoriel,cm_VecteurRepere,cm_UniteDeLongueur,cm_FonctionNumerique,
 {suites}
@@ -175,7 +175,7 @@ cm_calCoteVecteur,
 cm_symetriePlane,
 cm_cylindreAxeRayon,cm_cone,cm_troncDeCone
 ];
- {Aucun test prévu pour les autres codes}
+ {Aucun test prÃ©vu pour les autres codes}
 {--------------------------------------------------------}
 
 EnsGenres=[ge_point,ge_cercle,ge_arc,ge_courbe,{ge_polygone,}ge_segment,ge_demidroite,
@@ -239,7 +239,7 @@ end;
 
 procedure CreeLesOSSelonEnsNumOC(fig:PfigureGeospace;EnsNumOC:byteSet;var
 	LesOS:DesOS;var NbOS:byte);
-var i:byte;     {remplit le tableau LesOS avec les OS de numOC appartenant à EnsNumOC}
+var i:byte;     {remplit le tableau LesOS avec les OS de numOC appartenant Ã  EnsNumOC}
  UnOS:OS;
 Begin
 NbOS:=0;
@@ -252,11 +252,11 @@ end;
 
 
 function nomObjetValableSiGenreConnu(genre:byte;nom:chaine10):boolean;
-  {contrôle que le nom fourni est compatible avec le genre fourni}
+  {contrÃ´le que le nom fourni est compatible avec le genre fourni}
   var Point:chaine10;
 
 		function NomAvec2PtsValable:boolean;
-		{contrôle les noms de droites 2pts, demi-droites et segments}
+		{contrÃ´le les noms de droites 2pts, demi-droites et segments}
 		begin
 			If ((Nom[1]='(') and (Nom[length(Nom)]=')'))
 				or ((Nom[1]='[') and (Nom[length(Nom)] in [')',']'])) then
@@ -275,7 +275,7 @@ function nomObjetValableSiGenreConnu(genre:byte;nom:chaine10):boolean;
 				(Nom[length(Nom)]=')'))
 				then begin NomVecteurAvecVecValable:=False;exit;end;
 			delete(Nom,1,4);delete(Nom,length(Nom),1);
-			{on écrit le nom sans Vec( )pour pouvoir utiliser la procédure
+			{on Ã©crit le nom sans Vec( )pour pouvoir utiliser la procÃ©dure
 NomObjetValable}
 			NomVecteurAvecVecValable:=nomObjetValable(genre,nom);
 		end;
@@ -297,10 +297,10 @@ end;
 					{-----------------------------------}
 
 function nomObjetValableQ(genre:byte;nom:chaine10):boolean;
-  {contrôle que le nom fourni est compatible avec le genre fourni et effectue un contrôle
+  {contrÃ´le que le nom fourni est compatible avec le genre fourni et effectue un contrÃ´le
 	minimal si le genre n'est pas connu :
-  le contrôle lorsque le genre n'est pas connu DOIT ETRE MIS A JOUR au fur et à mesure
-  que de nouveaux noms sont acceptés dans GeoplanW OU DOIT ETRE SUPPRIME}
+  le contrÃ´le lorsque le genre n'est pas connu DOIT ETRE MIS A JOUR au fur et Ã  mesure
+  que de nouveaux noms sont acceptÃ©s dans GeoplanW OU DOIT ETRE SUPPRIME}
 begin
 if (genre<>GenreInutile)then
 nomObjetValableQ:=nomObjetValableSiGenreConnu(genre,nom)
@@ -316,9 +316,9 @@ end;
 
 procedure EnsNumOCSelonCodeGenre(fig:PfigureGeospace;cod:byte;var Genr:byte;var
 EnsG:byteSet);
-{Retourne l'ensemble des numéros des objets construits de genre et/ou de
-code donné.On sélectionne des objets de code quelconque en prenant le code à CodeInutile,
-et/ou de genre quelconque en le prenant à GenreInutile.}
+{Retourne l'ensemble des numÃ©ros des objets construits de genre et/ou de
+code donnÃ©.On sÃ©lectionne des objets de code quelconque en prenant le code Ã  CodeInutile,
+et/ou de genre quelconque en le prenant Ã  GenreInutile.}
 var i:byte;
 begin
 EnsG:=[];
@@ -340,15 +340,15 @@ procedure
 EnsNumOCSelonCodeGenreNom(fig:PfigureGeospace;cod:byte;Genr:byte;Nom:chaine10;
 			 controleNomCoherentPourGenreConnu:boolean;var
 Ens:byteSet;var NumErreur:byte);
-{Retourne l'ensemble des numéros des objets construits de code, genre et/ou Nom donnés.
- Si l'on ne veut pas spécifier
-		 le code : le prendre à CodeInutile
-		 le genre: le prendre à GenreInutile
-       le Nom : le prendre à ''
-NumErreur contrôle que le nom est  "valable" en fonction du genre de l'objet
- cherché, sauf dans le cas où ni le genre, ni le code n'est spécifié ou si
- controleNomCoherentPourGenreConnu est à False -utile plus loin si une liste de codes
- correspondant à des genres distincts est donnée}
+{Retourne l'ensemble des numÃ©ros des objets construits de code, genre et/ou Nom donnÃ©s.
+ Si l'on ne veut pas spÃ©cifier
+		 le code : le prendre Ã  CodeInutile
+		 le genre: le prendre Ã  GenreInutile
+       le Nom : le prendre Ã  ''
+NumErreur contrÃ´le que le nom est  "valable" en fonction du genre de l'objet
+ cherchÃ©, sauf dans le cas oÃ¹ ni le genre, ni le code n'est spÃ©cifiÃ© ou si
+ controleNomCoherentPourGenreConnu est Ã  False -utile plus loin si une liste de codes
+ correspondant Ã  des genres distincts est donnÃ©e}
 var i,Gen:byte;
 begin with fig^ do begin
 Ens:=[];NumErreur:=0;{AV-correction du 3/2/98}
@@ -363,7 +363,7 @@ if Nom<>''then
 		end
 {fin de la correction au 7/2/97-AV}
 	else If MiniControle=False then
-{aucun objet trouvé : on vérifie que le programmeur n'a proposé un nom qui ne convient
+{aucun objet trouvÃ© : on vÃ©rifie que le programmeur n'a proposÃ© un nom qui ne convient
 pas pour le code qu'il indique}
 			begin
 			If controleNomCoherentPourGenreConnu=false then Gen:=GenreInutile
@@ -386,12 +386,12 @@ var Nom:chaine10;
     EnsP:Byteset;
 begin
 Ens:=[];NumErreur:=0;{AV-correction du 3/2/98}
-If (Noms ='') {cas où on ne mentionne pas le nom dans les données}then
+If (Noms ='') {cas oÃ¹ on ne mentionne pas le nom dans les donnÃ©es}then
   begin
 EnsNumOCSelonCodeGenreNom(fig,cod,Genr,'',controleNomCoherentPourGenreConnu,
 	Ens,NumErreur);end
 Else repeat
-{boucle sélectionnant les NumOC convenant d'après les noms examinés successivement à
+{boucle sÃ©lectionnant les NumOC convenant d'aprÃ¨s les noms examinÃ©s successivement Ã 
 partir de la liste}
 	 begin  Nom:=IsoleDonnee(Noms);
 	EnsNumOCSelonCodeGenreNom(fig,cod,Genr,Nom,controleNomCoherentPourGenreConnu,
@@ -416,8 +416,8 @@ var i:byte;
 	 var Genre1:byte;
 			j:byte;
 {S'il y a plusieurs codes le byteSet codes, Genre1 aura le genre du premier et permettra
-d'affecter controleNomCoherentPourGenreConnu, à true uniquement si tous les codes
-correspondent au même genre}
+d'affecter controleNomCoherentPourGenreConnu, Ã  true uniquement si tous les codes
+correspondent au mÃªme genre}
 	 begin
 		CoherenceVerifiee:=False;NumErreur:=0;{AV-correction du 3/2/98}
 		if not (Genr in EnsGenres+[GenreInutile])then
@@ -451,7 +451,7 @@ controleNomCoherentPourGenreConnu:=False;
 begin
 Ens:=[];NumErreur:=0;{AV-correction du 3/2/98}
 if not CoherenceVerifiee then exit;
-If (codes =[]) {cas où on ne mentionne pas de code dans les données}then
+If (codes =[]) {cas oÃ¹ on ne mentionne pas de code dans les donnÃ©es}then
   begin
 	EnsNumOCSelonCodeGenreListeNoms(fig,codeInutile,Genr,Noms,controleNomCoherentPourGenreConnu,
 		Ens,NumErreur);
@@ -478,20 +478,20 @@ begin j:=1; for i:=1 to length(Liste) do if Liste[i] =';' then j:=j+1;
 NbeDonnees:=j; end;end;
                       {-----------------------------------}
 Function NbeCorrectAnteSelonCode(Ante:string;code:byte):boolean;
-{vérification de la cohérence entre le nbe de noms d'antécédents donnés dans la liste
+{vÃ©rification de la cohÃ©rence entre le nbe de noms d'antÃ©cÃ©dents donnÃ©s dans la liste
 et le code}
 begin If NbeDonnees(Ante)= NbAnSelonCode(code)then
       NbeCorrectAnteSelonCode:=true Else NbeCorrectAnteSelonCode:=False;end;
 								 {-----------------------------------}
 							  {****}
- function L12(Liste:string):string;      {échange le premier et le second noms de la liste}
+ function L12(Liste:string):string;      {Ã©change le premier et le second noms de la liste}
   var nom1, nom2:string;
   begin
   nom1:=IsoleDonnee(Liste);nom2:=IsoleDonnee(Liste);
   If Liste ='' then L12:=nom2+';'+nom1 else L12:=nom2+';'+nom1+';'+Liste;
   end;
 									{****}
- function L13(Liste:string):string;     {échange le premier et le troisième noms de la liste}
+ function L13(Liste:string):string;     {Ã©change le premier et le troisiÃ¨me noms de la liste}
   var nom1, nom2,nom3:string;
   begin
   nom1:=IsoleDonnee(Liste);nom2:=IsoleDonnee(Liste);
@@ -518,8 +518,8 @@ begin If NbeDonnees(Ante)= NbAnSelonCode(code)then
 Procedure ListeAnteExacte(fig:PfigureGeospace;NumOC:byte;Ante:string;
 			var Exacte:boolean;var NumErreur:byte);
                             {****}
- Function AutreListe(Liste:string;D:byte):string; {permettra pour les listes d'antécédents
- comportant des droites de permuter n1 et n2 de la dte si elle est définie par 2 pts}
+ Function AutreListe(Liste:string;D:byte):string; {permettra pour les listes d'antÃ©cÃ©dents
+ comportant des droites de permuter n1 et n2 de la dte si elle est dÃ©finie par 2 pts}
   var i:byte;     {D est la position de n1 de la droite dans Ante}
      nom1,nom2,L1,L2:string;
   begin
@@ -530,14 +530,14 @@ Procedure ListeAnteExacte(fig:PfigureGeospace;NumOC:byte;Ante:string;
  if (nom2<>'0') then
     begin l1:=L1+';'+nom2+';'+nom1+';'+Liste; delete(L1,1,1);
     If (D=NbeDonnees(L2)-1) then begin delete(L1,length(l1),1);end;
-	 {suppression des ; en début et éventuellement en fin de chaîne}
+	 {suppression des ; en dÃ©but et Ã©ventuellement en fin de chaÃ®ne}
     AutreListe:=L1;end
  Else AutreListe:=L2;
   end;end;
 
 								  {****}
   Procedure AnteDansLOrdre(Liste:string;var Egal:boolean;var NumErreur:byte);
-var l,k:byte;  {compare dans l'ordre les noms de la liste à ceux des antécédents de NumOC}
+var l,k:byte;  {compare dans l'ordre les noms de la liste Ã  ceux des antÃ©cÃ©dents de NumOC}
 
 
     Test:boolean;Donnee:chaine10;
@@ -552,7 +552,7 @@ with fig^ do with OC[NumOC] do
 			begin if not(nomObjetValableQ(GenreInutile,Donnee)) then
 				begin NumErreur:=4;exit;end;
 			end;
-			{contrôle une cohérence minimale de la liste}
+			{contrÃ´le une cohÃ©rence minimale de la liste}
 		k:=AN[OC[NumOC].nuAn+l];
 		if k=0 {pour les droites dont AN2=0}
 			then if (Donnee ='0')or(Donnee ='?') then l:=l+1 else Egal:=False
@@ -563,9 +563,9 @@ with fig^ do with OC[NumOC] do
 end;end;
                        {****}
   Procedure  AnteEqDansLOrdre(Liste:string;var Egal:boolean;var NumErreur:byte);{tient
-compte des définitions équivalentes
-  des droites de la liste: examine alors les permutations des points antécédents si dte
-	déf. par 2 pts}
+compte des dÃ©finitions Ã©quivalentes
+  des droites de la liste: examine alors les permutations des points antÃ©cÃ©dents si dte
+	dÃ©f. par 2 pts}
   var egal1,egal2,egal3,egal4:boolean;
   begin Egal:=True;NumErreur:=0;
   case fig^.OC[NumOC].code of
@@ -594,8 +594,8 @@ NumErreur);
   end;end;
 								{****}
 var Exacte1,Exacte2,Exacte3,exacte4:boolean;
-begin {compare les noms de la liste à ceux des antécédents de NumOC, en tenant compte
-des listes équivalentes - ex:milieu de [AB] ou de [BA]}
+begin {compare les noms de la liste Ã  ceux des antÃ©cÃ©dents de NumOC, en tenant compte
+des listes Ã©quivalentes - ex:milieu de [AB] ou de [BA]}
 Exacte:=false;NumErreur:=0;
 with fig^ do with OC[NumOC] do
 	 begin
@@ -614,7 +614,7 @@ then begin AnteEqDansLOrdre(L12(Ante),Exacte,NumErreur);
 	 if code in
 [cm_CentreDeGravite,cm_CentreCercleInscrit,cm_CentreCercleCirconscrit,
 cm_Orthocentre,cm_CerCirconscrit,cm_CerInscrit,cm_CalAireTriangle]
-then begin AnteEqDansLOrdre(L13(Ante),Exacte1,NumErreur);{3 premiers antecédents
+then begin AnteEqDansLOrdre(L13(Ante),Exacte1,NumErreur);{3 premiers antecÃ©dents
 permutables}
 			  AnteEqDansLOrdre(L23(Ante),Exacte2,NumErreur);
 			  AnteEqDansLOrdre(L12(L23(Ante)),Exacte3,NumErreur);
@@ -622,12 +622,12 @@ permutables}
 	 Exacte:=(Exacte1 or Exacte2 or Exacte3 or Exacte4);
 	If (Exacte or (NumErreur<>0)) then exit;end;
 
-                                { premier et troisième antécédents permutables}
+                                { premier et troisiÃ¨me antÃ©cÃ©dents permutables}
 	 if code in [cm_Bissectrice,cm_CalAngleGeometrique]
 then begin AnteEqDansLOrdre(L13(Ante),Exacte,NumErreur);
 	 If (Exacte or (NumErreur<>0)) then exit;end;
 
-	 if code in [cm_InterDroites]{couples (n1,n2) et (n3,n4) antécédents permutables}
+	 if code in [cm_InterDroites]{couples (n1,n2) et (n3,n4) antÃ©cÃ©dents permutables}
 then begin AnteEqDansLOrdre(L24(L13(Ante)),Exacte,NumErreur);
 	If (Exacte or (NumErreur<>0)) then exit;end;
 
@@ -653,10 +653,10 @@ end;end;
  {-------------------------------------------------------------------------------------}
 
                   {ANALYSE DES EXPRESSIONS}
-{Types pour l'analyse d'existence d'après les expressions.
-Cette analyse a été conçue pour au max 6 expressions à analyser, ce qui est le nbe max
-d'expressions intervenant dans la création d'un objet au 3/2/98}
- type TabExp=array [1..6] of byte;{Stocke les NumOC des expressions données dans une
+{Types pour l'analyse d'existence d'aprÃ¨s les expressions.
+Cette analyse a Ã©tÃ© conÃ§ue pour au max 6 expressions Ã  analyser, ce qui est le nbe max
+d'expressions intervenant dans la crÃ©ation d'un objet au 3/2/98}
+ type TabExp=array [1..6] of byte;{Stocke les NumOC des expressions donnÃ©es dans une
 liste}
 
 					  {-----------------------------------}
@@ -664,26 +664,26 @@ liste}
 Procedure compareCR(fig:PfigureGeospace;N:byte;TableExp:TabExp;var
 TestReussi:boolean);
 var code,i:byte; {compare les CR de OC[N], convenablement choisis selon le code
- de OC[N] à ceux des TableExp[i], qui seront les NumOC d'objets de genre Scalaire ou
- de genre vecteur (définissant les expressions)sauf si TableExp[i] est égal à 255 -objet
- fictif- auquel cas le test reste à true.}
+ de OC[N] Ã  ceux des TableExp[i], qui seront les NumOC d'objets de genre Scalaire ou
+ de genre vecteur (dÃ©finissant les expressions)sauf si TableExp[i] est Ã©gal Ã  255 -objet
+ fictif- auquel cas le test reste Ã  true.}
 
                             {...}
-   Function TestR(R,T:real):boolean;  {compare deux réels}
+   Function TestR(R,T:real):boolean;  {compare deux rÃ©els}
 	 Begin if (abs(R-T)<1E-1) then TestR:=True Else TestR:=False end;
                             {...}
-    Function TestExpNum(R:real;i:byte):boolean;   {compare un réel avec le CR d'une
-expression de NumOC stocké dans TableExp[i] lorsque TableExp[i] n'est pas égal à 255}
+    Function TestExpNum(R:real;i:byte):boolean;   {compare un rÃ©el avec le CR d'une
+expression de NumOC stockÃ© dans TableExp[i] lorsque TableExp[i] n'est pas Ã©gal Ã  255}
  begin
  with fig^ do begin
  if TableExp[i]=255 then TestExpNum:=True
- {cas où l'expression n'est pas spécifiée dans les données}
+ {cas oÃ¹ l'expression n'est pas spÃ©cifiÃ©e dans les donnÃ©es}
  Else TestExpNum:=(TestR(R,CR1(TableExp[i])) or (OC[TableExp[i]].HS and OC[N].HS) ) ;
 end ;end;
-{lorsque TableExp[i] et OC[N] sont HS simultanément, les valeurs sont considérées égales}
+{lorsque TableExp[i] et OC[N] sont HS simultanÃ©ment, les valeurs sont considÃ©rÃ©es Ã©gales}
                                {...}
     Function TestExpVec(R1,R2,R3:real;i:byte):boolean;
- begin   {compare deux réels avec les CR d'une expression vectorielle}
+ begin   {compare deux rÃ©els avec les CR d'une expression vectorielle}
  with fig^ do begin
   if TableExp[i]=255 then  TestExpVec:=True
   Else TestExpVec:=(TestR(R1,CR1(TableExp[i])) and TestR(R2,CR2(TableExp[i])) and TestR(R3,CR3(TableExp[i]))
@@ -697,14 +697,14 @@ TestReussi:=True;
 with fig^ do begin
 code:=OC[N].code;
 case {1} code of
-            {comparaison avec des expressions numériques}
+            {comparaison avec des expressions numÃ©riques}
 {cm_PolygoneRegulier,}cm_CourbeLieu,cm_HomothetieDefinieParRapport,
 cm_CalculAlgebrique,cm_cylindreAxeRayon,cm_cone:
 {E1/CR1}
 TestReussi:=TestExpNum(CR1(N),1);
 
 (*cm_VariableEntierelibre,cm_VariableReellelibre:
-{CR2 à comparer avec une expression TableExp[1]}
+{CR2 Ã  comparer avec une expression TableExp[1]}
 TestReussi:=TestExpNum(CR2(N),1);*)
 
 cm_PointLibre{,cm_PointRepereSurCercle},
@@ -723,7 +723,7 @@ cm_PointMobileSurCercle: }
  TestReussi:=TestExpNum(CR4(N),1);
 
 {cm_PointDansCadre,cm_PointACoordonneesEntieres,cm_DroitePtCoef:}
-{repère n1; coord/n1 en CR4,CR5,CR6}
+{repÃ¨re n1; coord/n1 en CR4,CR5,CR6}
 {TestReussi:=TestExpNum(CR4(N),CR5(N),CR6(N),1);}
 
 cm_RotAngleNum:{E1/CR13}
@@ -750,11 +750,11 @@ cm_VariableEntiere,cm_VariableReelle:
 (TestExpNum(CR5(N),3)));
 
 cm_PointRepereDansPlan:
-{coord(E1/CR4;E2/CR5) plan repéré n1n2n3}
+{coord(E1/CR4;E2/CR5) plan repÃ©rÃ© n1n2n3}
  TestReussi:=(TestExpNum(CR4(N),1)and TestExpNum(CR5(N),2));
 
 cm_VecteurRepere:
-{repère n1 coordonnees en E1/CR4, E2/CR5, E3/CR6}
+{repÃ¨re n1 coordonnees en E1/CR4, E2/CR5, E3/CR6}
 TestReussi:=(TestExpNum(CR4(N),1)and TestExpNum(CR5(N),2)and TestExpNum(CR6(N),3));
 
 cm_PointRepereEspace:{coord(E1/CR4;E2/CR5;E3/CR6}
@@ -786,7 +786,7 @@ CR6/E5}
  and TestExpNum(CR1(N),3)and TestExpNum(CR5(N),4)and TestExpNum(CR6(N),5));
 
 			 {comparaison avec des expressions vectorielles
-       et éventuellement aussi des expressions numériques}
+       et Ã©ventuellement aussi des expressions numÃ©riques}
 cm_CalculVectoriel:{CR1,CR2, CR3 /TableExp[1]}
 TestReussi:=TestExpVec(CR1(N),CR2(N),CR3(N),1);
 
@@ -817,8 +817,8 @@ end;end;
 Procedure TableauxDonnees(fig:PfigureGeospace;Exp:string;var TableExp:TabExp;
 			 var NumErreur:byte);
 {Analyse Exp, range dans TableExp les NumOC des expressions de la liste
-(objets créés par programmation pour la recherche)
-Si l'expression n'est pas spécifiée, TableExp[i]=255.}
+(objets crÃ©Ã©s par programmation pour la recherche)
+Si l'expression n'est pas spÃ©cifiÃ©e, TableExp[i]=255.}
 							  {-----------------------------------}
 	Procedure CreeObjDApresExp(Expression:string;NomObj:chaine10; var
 NumObj:byte);
@@ -883,10 +883,10 @@ Var VarLoc:PVarLoc;
   decalage:=ObjetsAgites[i].TableauCR[j];
   reel:=random;
 	case ObjetsAgites[i].TailleAFF[j] of
- 1:begin newval:=100*reel-50;end;  {réel entre -50 et 50}
- 2:newval:=reel;{réel entre 0 et 1}
+ 1:begin newval:=100*reel-50;end;  {rÃ©el entre -50 et 50}
+ 2:newval:=reel;{rÃ©el entre 0 et 1}
  3:begin newval:=pi*2*reel-pi;end;
- 5:begin newval:=50*reel;end;{réel positif entre 0 et 50}
+ 5:begin newval:=50*reel;end;{rÃ©el positif entre 0 et 50}
  4:begin wo:=random(100);newval:=wo-50{;info(chaine(newval),'')};end;{entier entre -50 et
 50}
  end;{of case}
@@ -897,13 +897,13 @@ begin
 New(VarLoc);
 with VarLoc^do begin
 Testreussi:=true;k:=0;CasContinu.Continu:=False;
-{repérage des agités}
+{repÃ©rage des agitÃ©s}
 Vitesse:=0;IntervalleDeTemps:=0;{AMS}
 ConstruitLesAgites(fig,TableVide,255,Vitesse,ObjetsAgites,nombreDAgites,CasContinu,
 IntervalleDeTemps);randomize;
 ens:=[];
 for i:=1 to NombreDAgites do Ens:=Ens+[objetsAgites[i].numeroOC];
-{analyse des agités, comment les faire bouger et combien de fois}
+{analyse des agitÃ©s, comment les faire bouger et combien de fois}
          repeat
 {         tirage;}k:=k+1;
          affecte;{preparetirage;}
@@ -932,7 +932,7 @@ recupereFrigoLocal(fig);
 end;
 				{-----------------------------------}
 Function NbeCorrectExpSelonCode(Exp:string;code:byte):boolean;
-{vérification de la cohérence entre le nbe d'expressions données dans la liste et le code}
+{vÃ©rification de la cohÃ©rence entre le nbe d'expressions donnÃ©es dans la liste et le code}
 begin If NbeDonnees(Exp)= NbExSelonCode(code)then
 NbeCorrectExpSelonCode:=true Else NbeCorrectExpSelonCode:=False;end;
 
@@ -972,31 +972,31 @@ var AutreRecherche:Pcherche;
 			begin
 			If MiniControle then exit;
 			case UneRecherche^.NumErreur of
-			1: S:='Cherche^.genre proposé n''existant pas';
-			2: S:='Pour une recherche à l''aide des antécédents ou des expressions, Cherche^.codes'+
+			1: S:='Cherche^.genre proposÃ© n''existant pas';
+			2: S:='Pour une recherche Ã  l''aide des antÃ©cÃ©dents ou des expressions, Cherche^.codes'+
 			'doit comporter UN code exactement.';
 			3:S:='Liste Cherche^.Noms mal construite :'+#10#13
-			+'Certains noms ne conviennent pas(/Genre cherché), OU la liste comporte des blancs'+
-			' ou un mauvais séparateur.';
+			+'Certains noms ne conviennent pas(/Genre cherchÃ©), OU la liste comporte des blancs'+
+			' ou un mauvais sÃ©parateur.';
 			4:S:='Liste Cherche^.Ante mal construite :'+#10#13
 			+'Certains noms ne conviennent pas, OU la liste comporte des blancs'+
-			' ou un mauvais séparateur.';
-			5: S:='La liste Cherche^.Ante n''a pas le bon nombre d''éléments.';
-			6: S:='La liste Cherche^.Exp n''a pas le bon nombre d''éléments.';
-			7: S:='Une donnée "anormale" dans La liste Cherche^.Exp.';
-			8: S:='Certains éléments de Cherche^.Codes ne conviennent pas.';
+			' ou un mauvais sÃ©parateur.';
+			5: S:='La liste Cherche^.Ante n''a pas le bon nombre d''Ã©lÃ©ments.';
+			6: S:='La liste Cherche^.Exp n''a pas le bon nombre d''Ã©lÃ©ments.';
+			7: S:='Une donnÃ©e "anormale" dans La liste Cherche^.Exp.';
+			8: S:='Certains Ã©lÃ©ments de Cherche^.Codes ne conviennent pas.';
 			9: S:='Cherche^.genre et Cherche^.code incompatibles.';
 			10: S:='CherchObj ne fait pas la recherche d''objets du code '+
-			#10#13+'indiqué en fonction des expressions antécédentes.';
+			#10#13+'indiquÃ© en fonction des expressions antÃ©cÃ©dentes.';
 			11: S:='CherchObj ne fait pas la recherche des barycentres '+
-			#10#13+'ni des polygones définis par sommets en fonction des antécédents.';
+			#10#13+'ni des polygones dÃ©finis par sommets en fonction des antÃ©cÃ©dents.';
 			end;{case}
 			Info(S,'Echec de la recherche par ChercheObj');
 			end;
 				  {-----}
 			 procedure PourAutreRechercheAvecPermutationCouples(code:byte);
-{le pb des permutations possibles n'est pas traité plus haut s'il concerne des couples
-d'objets antécédents et d'expression antécédentes}
+{le pb des permutations possibles n'est pas traitÃ© plus haut s'il concerne des couples
+d'objets antÃ©cÃ©dents et d'expression antÃ©cÃ©dentes}
 			 begin
 			 New(AutreRecherche);
 			 AutreRecherche^:=Cherche^;

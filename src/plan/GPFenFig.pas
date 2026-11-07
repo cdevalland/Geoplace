@@ -1,39 +1,39 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 16-01-2002}
 unit GPFenFig;
-{La fenetre de la figure peut être dans la DLL ou hors de la DLL.
-Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
+{La fenetre de la figure peut Ãªtre dans la DLL ou hors de la DLL.
+Si elle est dans la DLL, c'est cette unit avec sa fenÃªtre qui sert.}
 interface
 uses Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms,
 	 Dialogs,ExtCtrls, StdCtrls, Menus,msgBx,
@@ -58,7 +58,7 @@ type
 		procedure WMimportationAintegrer(var message: Tmessage);message Wm_user+wm_importationAintegrer;
     procedure WMActiverLaFigure(var message: Tmessage);message Wm_user+wm_ActiverLaFigure;
 	private
-    ignorerLeProchainMouseDown:boolean;{à cause d'un message envoyé à l'occasion du double clic
+    ignorerLeProchainMouseDown:boolean;{Ã  cause d'un message envoyÃ© Ã  l'occasion du double clic
     qui parasite le remplissage de la boite de dialogue}
 		procedure traiteMessage;
 	public
@@ -66,16 +66,16 @@ type
 		Numero:integer;
 		InitialisationString:string;
     FenetreParentAussi:hwnd;
-    RparentUtilise,{position supposée de la fenetre externe}
-    RparentLu:Trect;{position effective détectée}
-    compteur:integer;{pour envoyer un message au contrôle, mais pas tout de suite}
+    RparentUtilise,{position supposÃ©e de la fenetre externe}
+    RparentLu:Trect;{position effective dÃ©tectÃ©e}
+    compteur:integer;{pour envoyer un message au contrÃ´le, mais pas tout de suite}
     nePasReagirAdeactivate:boolean;
     end;
 
 var
-	TabGPFenFig:Array[0..NumeroFigMax]of TGPFen;{une telle fenêtre par figure}
-  {mis à true à l'exécution de la phrase
-  Activer la figure pour pouvoir en activer plusieurs à la fois}
+	TabGPFenFig:Array[0..NumeroFigMax]of TGPFen;{une telle fenÃªtre par figure}
+  {mis Ã  true Ã  l'exÃ©cution de la phrase
+  Activer la figure pour pouvoir en activer plusieurs Ã  la fois}
 
   procedure GPMontreFenetreDelphi(numFig:integer);
   procedure cacheFenetreDelphi(numFig:integer);
@@ -84,12 +84,12 @@ implementation
 {$R *.DFM}
 
 var cachageParDialogueEnCours:boolean;
-{ce booléen a pour but que lorsque la fenêtre delphi est désactivée
-du fait d'une boite de dialogue, elle ne soit pas cachée}
+{ce boolÃ©en a pour but que lorsque la fenÃªtre delphi est dÃ©sactivÃ©e
+du fait d'une boite de dialogue, elle ne soit pas cachÃ©e}
 var onSaccroche:boolean;
 {ce booleen provisoire a pour but de faciliter le basculement
-entre une fenêtre delphi accrochée à celle du contrôle
-et une fenêtre delphi simplement posée dessus.}
+entre une fenÃªtre delphi accrochÃ©e Ã  celle du contrÃ´le
+et une fenÃªtre delphi simplement posÃ©e dessus.}
 
 procedure TGPFen.traiteMessage;
 begin TraiteMessageGPparNumero(numero,messageEnCours);end;
@@ -101,8 +101,8 @@ procedure TGPFen.WMDesactivee(var Message: TMessage);
 begin cacheFenetreDelphi(numero);end;
 {-----------------------------------------------------------------}
 procedure TGPFen.WMActivate(var Message: TWMActivate);
-{il semble qu'il y ait un bug dans Delphi: l'événement Activate n'est pas
- bien géré, c'est pourquoi le message est traité directement ici}
+{il semble qu'il y ait un bug dans Delphi: l'Ã©vÃ©nement Activate n'est pas
+ bien gÃ©rÃ©, c'est pourquoi le message est traitÃ© directement ici}
 begin with tableDesVariablesPartagees^,tableDesFigures[Numero]^ do begin
 If (Message.Active= WA_INACTIVE) then begin if not nePasReagirAdeactivate then begin
 	if not infoObjEnCours and not messageBoxAppele then begin if figureModifiee then
@@ -121,9 +121,9 @@ with messageEnCours do begin case button of MbLeft:msg:=WM_LBUTTONDOWN;
 	 MbRight:msg:=WM_RBUTTONDOWN;  end;
  LParamLo:=Word(X);LParamHi:=Word(Y);end;
 if [ssCtrl,ssShift] <= Shift then begin GPInputBoxExecuteLigne(Numero);exit;end;
- {entrée d'une ligne à exécuter}
+ {entrÃ©e d'une ligne Ã  exÃ©cuter}
 if [ssAlt,ssShift] <= Shift then begin SendMessage(FenetreParentAussi,WM_KEYUP,2*BasePourKeyUp,0);exit;end;
- {affichage de la version par le contrôle; cf KeyUp du contrôle}
+ {affichage de la version par le contrÃ´le; cf KeyUp du contrÃ´le}
 if [ssShift]<=Shift then begin GPafficheMenu(numero);exit;end;
 if ignorerLeProchainMouseDown then begin ignorerLeProchainMouseDown:=false;exit;end;
 traiteMessage;end;
@@ -182,9 +182,9 @@ windows.GetWindowRect(FenetreParentAussi,RParentUtilise);
 width:=RParentUtilise.Right-RParentUtilise.left;
 height:=RParentUtilise.bottom-RParentUtilise.top;
 fenetre:=handle;
-if onSaccroche then begin {on s'accroche à la fenêtre du contrôle}
-	windows.setParent(handle,0);{cette instruction est là parce que sinon,
-  par la suite, à partir de la deuxième activation, la fenêtre est décalée vers la droite}
+if onSaccroche then begin {on s'accroche Ã  la fenÃªtre du contrÃ´le}
+	windows.setParent(handle,0);{cette instruction est lÃ  parce que sinon,
+  par la suite, Ã  partir de la deuxiÃ¨me activation, la fenÃªtre est dÃ©calÃ©e vers la droite}
   left:=0;top:=0;
 	windows.setParent(handle,fenetreParentAussi);
 end else begin {si on ne s'accroche pas}

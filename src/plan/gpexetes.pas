@@ -1,38 +1,38 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 12/12/2001}
 unit gpexetes;
-{les numéros de phrases sont dans GincH et les phrases dans GPRappel.RC:périmé ;
+{les numÃ©ros de phrases sont dans GincH et les phrases dans GPRappel.RC:pÃ©rimÃ© ;
 les phrases sont dans GPChai
 nesFrancais}
 interface
@@ -52,23 +52,23 @@ const
     tst_PremierSeulHS=61;
     tst_DeuxiemeSeulHS=62;
     tst_ProblemeDeBorne=63; {pour les fonctions et les suites : bornes
-    non cohérentes : pas des nombres ou hs ou pas des entiers naturels ...}
+    non cohÃ©rentes : pas des nombres ou hs ou pas des entiers naturels ...}
     tst_EnsembleSimplifiable=79;
     tst_PasUnEnsemble=71;
 type Int40=array[1..40] of integer;
 
 function GPTestParTexte(numFig:smallint;texte:Pchar):smallint;stdcall;
-{valeur retournée par la fonction GETestParTexte
-- TestOK  (ou 0) si le test est réussi,
-- TestNonReconnu (ou 50) si la phrase n'est pas reconnue ou si la 2° donnée n'est pas reconnue
+{valeur retournÃ©e par la fonction GETestParTexte
+- TestOK  (ou 0) si le test est rÃ©ussi,
+- TestNonReconnu (ou 50) si la phrase n'est pas reconnue ou si la 2Â° donnÃ©e n'est pas reconnue
 	dans ce cas, la dll affiche un message d'erreur
 - TestObjetAbsent (ou 51) si l'objet #1 n'existe pas,
-- 1 à 22 si l'objet #1 existe, mais que son genre ne convient pas pour #2
-	dans ce cas le numero renvoyé est le genre de #1 Dans ce cas les noms
+- 1 Ã  22 si l'objet #1 existe, mais que son genre ne convient pas pour #2
+	dans ce cas le numero renvoyÃ© est le genre de #1 Dans ce cas les noms
 		des constantes correspondantes sont : TestPasBonGenreEt....
     Exemples  TestPasBonGenreEtPoint, TestPasBonGenreEtDemi-Droite, etc.
-- TestPasVal (ou 52) si les objets sont inégaux même par valeur
-- TestValEtPasVar (ou 53) si les objets sont égaux par valeur mais pas par variable
+- TestPasVal (ou 52) si les objets sont inÃ©gaux mÃªme par valeur
+- TestValEtPasVar (ou 53) si les objets sont Ã©gaux par valeur mais pas par variable
 - TestObjetHS (ou 54) si un objet est HS dans un test par valeur}
 
 {-----------------------------------------------------------------}
@@ -94,7 +94,7 @@ function exeLigExistence(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var n1:byte;
 begin with ligneEpluchee^ do begin
-{contrôle de l'objet créé par l'élève}
+{contrÃ´le de l'objet crÃ©Ã© par l'Ã©lÃ¨ve}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne=0 then result:=tst_reussi else result:=tst_objetInexistant;
 end;end;
@@ -117,13 +117,13 @@ begin result:=0;
 	With VarLoc^do
 		begin
 with fig^,ligneEpluchee^ do begin
-{contrôle de l'objet créé par l'élève}
+{contrÃ´le de l'objet crÃ©Ã© par l'Ã©lÃ¨ve}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;dispose(VarLoc);exit;end;
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 LesnumOCDeGenre(fig,n1,genre1,LesNum,Nombre);
 if Nombre=0 then begin result:=tst_objetInexistant;dispose(VarLoc);exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[2],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[2];codeErreurLigne:=er_motNonReconnu;
@@ -207,7 +207,7 @@ if codeErreurLigne<>0 then begin result:=tst_objetInexistant;dispose(VarLoc);exi
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 LesnumOCDeGenre(fig,n1,genre1,LesNum,Nombre);
 if Nombre=0 then begin result:=tst_objetInexistant;dispose(VarLoc);exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[2],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[2];codeErreurLigne:=er_motNonReconnu;
@@ -218,7 +218,7 @@ For i:=1 to Nombre do
     begin
       nom:=NomOCAvecVec(LesNum[i]);
       DonneesRegroupees:=donneesEnOrdre[1]+';'+nom;
-      {test d'égalité par objet}
+      {test d'Ã©galitÃ© par objet}
       case egaliteStandard(fig,donneesRegroupees,genre1,tolerance,parObjet) of
 	  0:begin result:=tst_reussi;dispose(VarLoc);exit;end
       else begin
@@ -272,7 +272,7 @@ For i:=1 to Nombre do
       info(DonneesEnOrdre[1],'DonneesEnOrdre[1]');}
       DonneesRegroupees:=donneesEnOrdre[1]+';'+nom;
       {info(DonnesRegroupees,'DonnesRegroupees'); }
-      {test d'égalité par objet}
+      {test d'Ã©galitÃ© par objet}
       case egaliteStandard(fig,donneesRegroupees,genre1,0,parObjet) of
 	  0:begin result:=tst_reussi;
       {infonubox(i,'i');
@@ -301,12 +301,12 @@ function exeLigExistenceAvecAntecedents(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var n1,n2:byte;ensAnte,ensAnte2:byteSet;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de l'objet créé par l'élève}
+{contrÃ´le de l'objet crÃ©Ã© par l'Ã©lÃ¨ve}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
 controleObjetExistantSansGenre(fig,donneesEnOrdre[2],1,n2,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
-{contrôle de la liste des antécédents}
+{contrÃ´le de la liste des antÃ©cÃ©dents}
 controleEnSemble(fig,donneesEnOrdre[2],1,ensAnte,codeErreurLigne);
 if codeErreurLigne<>0 then
   begin
@@ -326,10 +326,10 @@ var i,n1:byte;codeVoulu:byte;
     texte:shortString;
 
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de l'objet créé par l'élève}
+{contrÃ´le de l'objet crÃ©Ã© par l'Ã©lÃ¨ve}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
-{contrôle du code voulu}
+{contrÃ´le du code voulu}
 codeVoulu:=0;
 {info(phraseDeNumero(basePhrCode+cm_F9EquationReduite),'phrase');
 info(donneesEnOrdre[2],'donneesEnOrdre[2]');}
@@ -393,7 +393,7 @@ case numMot of
 		afficheMessageErreurN(fenetre,codeErreurLigne);
 		result:=tst_phraseNonComprise;exit;end;
 	end;{of case}
-{contrôle de l'objet créé par l'élève}
+{contrÃ´le de l'objet crÃ©Ã© par l'Ã©lÃ¨ve}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
 {comparaison des genres}
@@ -416,40 +416,40 @@ vec:=false;
 if  (pos('vec',ch1)>0)or(pos('vec',ch2)>0) then vec:=true;
 NbOCavant:=NbOC;
 
-{contrôle de l'objet 1}genre1:=genreDonnee(fig,ch1);
-{contrôle de l'objet 2}genre2:=genreDonnee(fig,ch2);
+{contrÃ´le de l'objet 1}genre1:=genreDonnee(fig,ch1);
+{contrÃ´le de l'objet 2}genre2:=genreDonnee(fig,ch2);
 {infonubox(genre1,'genre1');}
 
 if genre1=0 then
 begin
 	if (NbOC=NbOCmax) then begin
   	result:=tst_objetInexistant;exit;end;
-	{recherche d'un nom inutilisé pour le nouvel objet}
+	{recherche d'un nom inutilisÃ© pour le nouvel objet}
   	for i:=0 to 255 do begin nom1:='Z'+chaine(i);nom1vec:='vec('+nom1+')';
     if (numOCSelonNomAvecVec(nom1)=0)and(numOCSelonNomAvecVec(nom1vec)=0) then break;end;
   if vec then nom1:=nom1vec;
-	{création d'un nouvel objet}
+	{crÃ©ation d'un nouvel objet}
   	signalerProblemes:=false;{si on ne veut pas le message d'erreur}
  	    if not creeObjetParTexte(fig,ch1+';'+nom1,1,cm_calculAlgebrique,nom1,objHS,objRedef) then
   	  begin result:=tst_objetInexistant;signalerProblemes:=true;exit;end;
   	signalerProblemes:=true;
-  	ch1:=nom1;{c'est le nouvel objet créé qui va être utilisé pour le test}
+  	ch1:=nom1;{c'est le nouvel objet crÃ©Ã© qui va Ãªtre utilisÃ© pour le test}
   	genre1:=OC[NbOC].genre;
 end;
 if genre2=0 then
 begin 
 	if (NbOC=NbOCmax) then begin
   	result:=tst_objetInexistant;exit;end;
-	{recherche d'un nom inutilisé pour le nouvel objet}
+	{recherche d'un nom inutilisÃ© pour le nouvel objet}
   	for i:=0 to 255 do begin nom2:='Z'+chaine(i);nom2vec:='vec('+nom2+')';
     if (numOCSelonNomAvecVec(nom2)=0)and(numOCSelonNomAvecVec(nom2vec)=0) then break;end;
   if vec then nom2:=nom2vec;
-	{création d'un nouvel objet}
+	{crÃ©ation d'un nouvel objet}
   	signalerProblemes:=false;{si on ne veut pas le message d'erreur}
  	 if not creeObjetParTexte(fig,ch2+';'+nom2,1,cm_calculAlgebrique,nom2,objHS,objRedef) then
   	begin result:=tst_objetInexistant;signalerProblemes:=true;exit;end;
   	signalerProblemes:=true;
-  	ch2:=nom2;{c'est le nouvel objet créé qui va être utilisé pour le test}
+  	ch2:=nom2;{c'est le nouvel objet crÃ©Ã© qui va Ãªtre utilisÃ© pour le test}
   	genre2:=OC[NbOC].genre;
 end;
 
@@ -481,7 +481,7 @@ function exeLigEgaliteDesEnsemblesPrecision(fig:PfigureGeoplan;
   var tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do
 begin
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
@@ -505,7 +505,7 @@ function exeLigEgaliteDesValeursPrecision(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
@@ -519,7 +519,7 @@ function exeLigEgaliteDesObjetsPrecision(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
@@ -533,7 +533,7 @@ function exeLigEgaliteDesValeursDesFonctions(fig:PfigureGeoplan;
 				 ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la fonction 1}
+{contrÃ´le de la fonction 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 {info('','passage dans GPexetes');}
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
@@ -543,7 +543,7 @@ if (genre1<>ge_fonction)and (genre1<>ge_suite) then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>genre1 then
@@ -564,7 +564,7 @@ if (codeErreurLigne<>0) then begin
 	nomConteste:=donneesEnOrdre[4];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
-{test d'égalité par valeur}
+{test d'Ã©galitÃ© par valeur}
 case egaliteStandard(fig,donneesRegroupees,genre1,0,parValeur) of
 	0:result:=tst_reussi;
 	2:result:= tst_PremierSeulHS;
@@ -577,7 +577,7 @@ function exeLigEgaliteDesValeursDesFonctionsPrecision(fig:PfigureGeoplan;
 				 ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2,tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la fonction 1}
+{contrÃ´le de la fonction 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if (genre1<>ge_fonction)and (genre1<>ge_suite) then
@@ -586,7 +586,7 @@ if (genre1<>ge_fonction)and (genre1<>ge_suite) then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>genre1 then
@@ -606,17 +606,17 @@ if (codeErreurLigne<>0) then begin
 	nomConteste:=donneesEnOrdre[4];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[5],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[5];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
 tolerance:=round(valeur);
-{on retire la tolérance des données regroupées}
+{on retire la tolÃ©rance des donnÃ©es regroupÃ©es}
 donneesRegroupees:=donneesEnOrdre[1]+';'+donneesEnOrdre[2]+';'
 +donneesEnOrdre[3]+';'+donneesEnOrdre[4];
-{test d'égalité par valeur}
+{test d'Ã©galitÃ© par valeur}
 case egaliteStandard(fig,donneesRegroupees,genre1,tolerance,parValeur) of
 	0:result:=tst_reussi;
 	2:result:= tst_PremierSeulHS;
@@ -629,7 +629,7 @@ function exeLigEgaliteDesFonctions(fig:PfigureGeoplan;
 				 ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la fonction 1}
+{contrÃ´le de la fonction 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if (genre1<>ge_fonction)and (genre1<>ge_suite) then
@@ -638,7 +638,7 @@ if (genre1<>ge_fonction)and (genre1<>ge_suite) then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>genre1 then
@@ -658,14 +658,14 @@ if (codeErreurLigne<>0) then begin
 	nomConteste:=donneesEnOrdre[4];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
-{test d'égalité par valeur}
+{test d'Ã©galitÃ© par valeur}
 if egaliteStandard(fig,donneesRegroupees,genre2,0,parValeur)=1
  then begin result:=tst_inegauxParValeur;exit;end;
 if egaliteStandard(fig,donneesRegroupees,genre2,0,parValeur)=2
  then begin result:=tst_PremierSeulHS;exit;end;
 if egaliteStandard(fig,donneesRegroupees,genre2,0,parValeur)=3
  then begin result:=tst_DeuxiemeSeulHS;exit;end;
-{test d'égalité par objet}
+{test d'Ã©galitÃ© par objet}
 case egaliteStandard(fig,donneesRegroupees,genre2,0,parObjet) of
 	0:result:=tst_reussi;
 	2:result:= tst_PremierSeulHS;
@@ -679,7 +679,7 @@ function exeLigEgaliteDesFonctionsPrecision(fig:PfigureGeoplan;
 				 ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2,tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la fonction 1}
+{contrÃ´le de la fonction 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if (genre1<>ge_fonction)and (genre1<>ge_suite) then
@@ -688,7 +688,7 @@ if (genre1<>ge_fonction)and (genre1<>ge_suite) then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>genre1 then
@@ -708,24 +708,24 @@ if (codeErreurLigne<>0) then begin
 	nomConteste:=donneesEnOrdre[4];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[5],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[5];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
 tolerance:=round(valeur);
-{on retire la tolérance des données regroupées}
+{on retire la tolÃ©rance des donnÃ©es regroupÃ©es}
 donneesRegroupees:=donneesEnOrdre[1]+';'+donneesEnOrdre[2]+';'
 +donneesEnOrdre[3]+';'+donneesEnOrdre[4];
-{test d'égalité par valeur}
+{test d'Ã©galitÃ© par valeur}
 if egaliteStandard(fig,donneesRegroupees,genre2,tolerance,parValeur)=1
  then begin result:=tst_inegauxParValeur;exit;end;
 if egaliteStandard(fig,donneesRegroupees,genre2,tolerance,parValeur)=2
  then begin result:=tst_PremierSeulHS;exit;end;
 if egaliteStandard(fig,donneesRegroupees,genre2,tolerance,parValeur)=3
  then begin result:=tst_DeuxiemeSeulHS;exit;end;
-{test d'égalité par objet}
+{test d'Ã©galitÃ© par objet}
 case egaliteStandard(fig,donneesRegroupees,genre2,tolerance,parObjet) of
 	0:result:=tst_reussi;
 	2:result:= tst_PremierSeulHS;
@@ -738,7 +738,7 @@ function exeLigValeurDuPointSurValeurDe(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2:byte;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle du point}
+{contrÃ´le du point}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_point then
@@ -747,7 +747,7 @@ if genre1<>ge_point then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if not(genre2 in [ge_segment,ge_droite,ge_demiDroite,ge_cercle,ge_arc]) then begin nomConteste:=donneesEnOrdre[2];
@@ -765,7 +765,7 @@ function exeLigPointSur(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle du point}
+{contrÃ´le du point}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_point then
@@ -774,7 +774,7 @@ if genre1<>ge_point then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if not(genre2 in [ge_segment,ge_droite,ge_demiDroite,ge_cercle,ge_arc]) then begin nomConteste:=donneesEnOrdre[2];
@@ -796,7 +796,7 @@ function exeLigValeurDuPointSurValeurDePrecision(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var genre1,genre2,tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle du point}
+{contrÃ´le du point}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_point then
@@ -805,20 +805,20 @@ if genre1<>ge_point then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if not(genre2 in [ge_segment,ge_droite,ge_demiDroite,ge_cercle,ge_arc]) then begin nomConteste:=donneesEnOrdre[2];
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
 tolerance:=round(valeur);
-{on retire la tolérance des données regroupées}
+{on retire la tolÃ©rance des donnÃ©es regroupÃ©es}
 donneesRegroupees:=donneesEnOrdre[1]+';'+donneesEnOrdre[2];
 {test d'appartenance par valeur}
 if (PointSur(fig,donneesRegroupees,genre2,tolerance,true{par valeur})=0)
@@ -832,7 +832,7 @@ function exeLigPointSurPrecision(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee):byte;
 var tolerance,genre1,genre2:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle du point}
+{contrÃ´le du point}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_point then
@@ -841,20 +841,20 @@ if genre1<>ge_point then
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;
    end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if not(genre2 in [ge_segment,ge_droite,ge_demiDroite,ge_cercle,ge_arc]) then begin nomConteste:=donneesEnOrdre[2];
 		result:=tst_phraseNonComprise;
 		afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
 tolerance:=round(valeur);
-{on retire la tolérance des données regroupées}
+{on retire la tolÃ©rance des donnÃ©es regroupÃ©es}
 donneesRegroupees:=donneesEnOrdre[1]+';'+donneesEnOrdre[2];
 {test }
 result:=tst_egauxParValeurMaisNonParObjet;{en attente}
@@ -872,13 +872,13 @@ function exeLigPositionRelativeDesValeursDesDroites(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee;typeposition:byte):byte;
 var genre1,genre2:byte;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la droite 1}
+{contrÃ´le de la droite 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_droite then begin
 	nomConteste:=donneesEnOrdre[1];result:=tst_phraseNonComprise;
 	afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{contrôle de la droite 2}
+{contrÃ´le de la droite 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>ge_droite then begin
@@ -895,13 +895,13 @@ function exeLigPositionRelativeDesDroites(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee;typeposition:byte):byte;
 var genre1,genre2:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la droite 1}
+{contrÃ´le de la droite 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_droite then begin
 	nomConteste:=donneesEnOrdre[1];result:=tst_phraseNonComprise;
 	afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{contrôle de la droite 2}
+{contrÃ´le de la droite 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>ge_droite then begin
@@ -923,26 +923,26 @@ function exeLigPositionRelativeDesValeursDesDroitesPrecision(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee;typeposition:byte):byte;
 var genre1,genre2,tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la droite 1}
+{contrÃ´le de la droite 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_droite then begin
 	nomConteste:=donneesEnOrdre[1];result:=tst_phraseNonComprise;
 	afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{contrôle de la droite 2}
+{contrÃ´le de la droite 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>ge_droite then begin
 	nomConteste:=donneesEnOrdre[2];result:=tst_phraseNonComprise;
 	afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
 tolerance:=round(valeur);
-{on retire la tolérance des données regroupées}
+{on retire la tolÃ©rance des donnÃ©es regroupÃ©es}
 donneesRegroupees:=donneesEnOrdre[1]+';'+donneesEnOrdre[2];
 {test de position relative par valeur}
 case PositionRelativeDroites
@@ -956,26 +956,26 @@ function exeLigPositionRelativeDesDroitesPrecision(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee;typeposition:byte):byte;
 var genre1,genre2,tolerance:byte;valeur:real;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle de la droite 1}
+{contrÃ´le de la droite 1}
 genre1:=genreDonnee(fig,donneesEnOrdre[1]);
 if genre1=0 then begin result:=tst_objetInexistant;exit;end;
 if genre1<>ge_droite then begin
 	nomConteste:=donneesEnOrdre[1];result:=tst_phraseNonComprise;
 	afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{contrôle de la droite 2}
+{contrÃ´le de la droite 2}
 genre2:=genreDonnee(fig,donneesEnOrdre[2]);
 if genre2=0 then begin result:=tst_objetInexistant;exit;end;
 if genre2<>ge_droite then begin
 	nomConteste:=donneesEnOrdre[2];result:=tst_phraseNonComprise;
 	afficheMessageErreurN(fenetre,er_motNonReconnu);exit;end;
-{lecture de la tolérance}
+{lecture de la tolÃ©rance}
 calculValeurDonnee(fig,donneesEnOrdre[3],1,valeur,codeErreurLigne);
 if (codeErreurLigne<>0)or(valeur<1)or(valeur>100) then begin
 	nomConteste:=donneesEnOrdre[3];codeErreurLigne:=er_motNonReconnu;
 	afficheMessageErreurN(fenetre,codeErreurLigne);
 	result:=tst_phraseNonComprise;exit;end;
 tolerance:=round(valeur);
-{on retire la tolérance des données regroupées}
+{on retire la tolÃ©rance des donnÃ©es regroupÃ©es}
 donneesRegroupees:=donneesEnOrdre[1]+';'+donneesEnOrdre[2];
 {test }
 result:=tst_egauxParValeurMaisNonParObjet;{en attente}
@@ -993,7 +993,7 @@ function exeLigVariable(fig:PfigureGeoplan;
 	ligneEpluchee:PligneEpluchee;TypeVar:byte):byte;
 var i,n1:byte;codeVoulu:byte;
 begin with fig^,ligneEpluchee^ do begin result:=0;
-{contrôle de l'objet}
+{contrÃ´le de l'objet}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
 Case EstVariable(fig,donneesEnOrdre[1],TypeVar) of
@@ -1006,10 +1006,10 @@ function exeLigMemesAntecedentsDirects(fig:PfigureGeoplan;ligneEpluchee:PligneEp
 var i,n1,n2:byte;
 ens1,ens2:byteSet;
 begin with fig^,ligneEpluchee^ do begin
-{contrôle des objets}
+{contrÃ´le des objets}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[1],1,n1,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
-{contrôle de l'objet 2}
+{contrÃ´le de l'objet 2}
 controleObjetExistantSansGenre(fig,donneesEnOrdre[2],1,n2,codeErreurLigne);
 if codeErreurLigne<>0 then begin result:=tst_objetInexistant;exit;end;
 EnsembleAntecedents(fig,n1,ens1);
@@ -1028,36 +1028,36 @@ if abs(NbOC-NbOCavant-2)<1E-1 then detruitSelection(fig,[NbOC,NbOC-1]) end;
 begin with fig^ do begin  result:=0;
 constanteDeChoix:=Inferieur_A;
 NbOCavant:=NbOC;
-{contrôle de l'objet 1}genre1:=genreDonnee(fig,ch1);
-{contrôle de l'objet 2}genre2:=genreDonnee(fig,ch2);
+{contrÃ´le de l'objet 1}genre1:=genreDonnee(fig,ch1);
+{contrÃ´le de l'objet 2}genre2:=genreDonnee(fig,ch2);
 if genre1=0 then
 begin
 	if (NbOC=NbOCmax) then begin
   	result:=tst_objetInexistant;exit;end;
-	{recherche d'un nom inutilisé pour le nouvel objet}
+	{recherche d'un nom inutilisÃ© pour le nouvel objet}
   	for i:=0 to 255 do begin nom1:='Z'+chaine(i);
  	if (numOCSelonNomAvecVec(nom1)=0) then break;end;
-	{création d'un nouvel objet}
+	{crÃ©ation d'un nouvel objet}
   	signalerProblemes:=false;{si on ne veut pas le message d'erreur}
  	 if not creeObjetParTexte(fig,ch1+';'+nom1,1,cm_calculAlgebrique,nom1,objHS,objRedef) then
   	begin result:=tst_objetInexistant;signalerProblemes:=true;exit;end;
   	signalerProblemes:=true;
-  	ch1:=nom1;{c'est le nouvel objet créé qui va être utilisé pour le test}
+  	ch1:=nom1;{c'est le nouvel objet crÃ©Ã© qui va Ãªtre utilisÃ© pour le test}
   	genre1:=OC[NbOC].genre;
 end;
 if genre2=0 then 
 begin 
 	if (NbOC=NbOCmax) then begin
   	result:=tst_objetInexistant;exit;end;
-	{recherche d'un nom inutilisé pour le nouvel objet}
+	{recherche d'un nom inutilisÃ© pour le nouvel objet}
   	for i:=0 to 255 do begin nom2:='Z'+chaine(i);
     	if (numOCSelonNomAvecVec(nom2)=0) then break;end;
-	{création d'un nouvel objet}
+	{crÃ©ation d'un nouvel objet}
   	signalerProblemes:=false;{si on ne veut pas le message d'erreur}
  	 if not creeObjetParTexte(fig,ch2+';'+nom2,1,cm_calculAlgebrique,nom2,objHS,objRedef) then
   	begin result:=tst_objetInexistant;signalerProblemes:=true;exit;end;
   	signalerProblemes:=true;
-  	ch2:=nom2;{c'est le nouvel objet créé qui va être utilisé pour le test}
+  	ch2:=nom2;{c'est le nouvel objet crÃ©Ã© qui va Ãªtre utilisÃ© pour le test}
   	genre2:=OC[NbOC].genre;
 end;
 {controle des genres}
@@ -1104,7 +1104,7 @@ codeErreur:=0;
 new(expr);
 with expr^ do begin niveauControleExp:=nivControle;NbVarMu:=0;
   texteformule:=donneesEnOrdre[1];
-	{5/a/numérique}genreResultat:=ge_scalaire;
+	{5/a/numÃ©rique}genreResultat:=ge_scalaire;
 	analyseExpression(fig,expr,false,codeErreur);
 	if codeErreur<er_lim then result:=tst_reussi else result:=tst_codeOUgenreIncorrect;
 		dispose(expr);exit;end;
@@ -1119,7 +1119,7 @@ with expr^ do begin niveauControleExp:=nivControle;NbVarMu:=0;
 		dispose(expr);exit;end;
 	end;{with expr^}
 {dispose(expr);
- infonubox(1,'procédure non faite');
+ infonubox(1,'procÃ©dure non faite');
  case ensembleSimplifiable(DonneesEnOrdre[1]) of
  err_Aincorrect:result:=tst_PasUnEnsemble;
  err_simplifiable:result:=tst_EnsembleSimplifiable;
@@ -1137,7 +1137,7 @@ codeErreur:=0;
 new(expr);
 with expr^ do begin niveauControleExp:=nivControle;NbVarMu:=0;
   texteformule:=donneesEnOrdre[1];
-	{5/a/numérique}genreResultat:=ge_vecteur;
+	{5/a/numÃ©rique}genreResultat:=ge_vecteur;
 	analyseExpression(fig,expr,false,codeErreur);
 	if codeErreur<er_lim then result:=tst_reussi else result:=tst_codeOUgenreIncorrect;
 		dispose(expr);exit;end;
@@ -1159,9 +1159,9 @@ if (codeErreurLigne<>0)or(numeroPhrase<phraseDeTestMin)
 	info(strpas(texte),'Phrase de test non reconnue');
 	result:=tst_phraseNonComprise;dispose(ligneEpluchee);exit;end;
 regroupeDonnees;
-{La donnée correspondant à #1 se trouve dans donneesEnOrdre[1], etc...
-donneesGroupees contient toutes les données, dans l'ordre correspondant
-à #1, #2, etc... séparées par des point-virgules}
+{La donnÃ©e correspondant Ã  #1 se trouve dans donneesEnOrdre[1], etc...
+donneesGroupees contient toutes les donnÃ©es, dans l'ordre correspondant
+Ã  #1, #2, etc... sÃ©parÃ©es par des point-virgules}
 case numeroPhrase of
     phrTestExistenceValeurEgaleAPrecision:result:=exeLigExistenceValeurEgaleAPrecision
 		(tableDesFigures[numFig],ligneEpluchee);

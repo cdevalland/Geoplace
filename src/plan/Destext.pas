@@ -1,83 +1,83 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {FM le 23 juin}
 {rectangles SH 21 Nov 95, puis 24 nov
-FM le 8 décembre 1995 petite rectification dans EmessStylePave
-le 3 février pour accolade
-FM le 11 mars 1998 pour lfwidth mis à zéro dans le cas de taille normale
+FM le 8 dÃ©cembre 1995 petite rectification dans EmessStylePave
+le 3 fÃ©vrier pour accolade
+FM le 11 mars 1998 pour lfwidth mis Ã  zÃ©ro dans le cas de taille normale
 PS le 14 mars pour conseils delphi PS le 15-11-00 pour couleurs ligne 347}
 {PSle 11-01-2001 pour couleursRVB}
-//16-01-02 SH emessStyleG et emessStyle: passé col et aFontType en var pour Expform
-//06-05-02 emessStyleG: ajoué $m, qui met en style normal et ne change pas la taille
+//16-01-02 SH emessStyleG et emessStyle: passÃ© col et aFontType en var pour Expform
+//06-05-02 emessStyleG: ajouÃ© $m, qui met en style normal et ne change pas la taille
 unit desText;
 
 interface
 uses Windows,SysUtils,baseType,baseProc;
 
-{variables à utiliser uniquement dans les autres unit de la dll}
+{variables Ã  utiliser uniquement dans les autres unit de la dll}
 var  largL,hautL,OldLargL,OldHautL:byte;
 		 TheLogPen:TLogPen;
 		 TheLogBrush:TlogBrush;
 		 TheLogFont,OldLogFont:TLogFont;
-		 CouleurTexteLRVB:integer;{dans un metaFile, on ne peut pas récupérer
-la couleur actuelle du texte d'un DC, on va systématiquement la stocker}
+		 CouleurTexteLRVB:integer;{dans un metaFile, on ne peut pas rÃ©cupÃ©rer
+la couleur actuelle du texte d'un DC, on va systÃ©matiquement la stocker}
 
 
 function larg:byte;export;
 function haut:byte;export;
 
 function CouleurTexte:integer;export;
-function GetTexteCoul(DC:hDC):integer;export; {renvoie le byte associé au
+function GetTexteCoul(DC:hDC):integer;export; {renvoie le byte associÃ© au
 			TColorRef du texte}
 procedure SetTexteCoul(DC:hDC;col:integer);export;{stocke la couleur dans
 CouleurTexteL et fait le setTextColor idoine}
 
-procedure SauveFont;export;{pour mettre de côté les caractéristiques
+procedure SauveFont;export;{pour mettre de cÃ´tÃ© les caractÃ©ristiques
 du logFont actuel}
 procedure RecupereFont;export;
 
-{pour sélectionner le TheLogFont avec une taille et ou un type donné
+{pour sÃ©lectionner le TheLogFont avec une taille et ou un type donnÃ©
  indispensable avant TextOut, inutile avant Emess ou Expform}
 procedure SelectFontTailleEtType(aDC:hDC;Taille:FontTaille;
 		aFontType:FontType);export;
-	{pour sélectionner TheLogFont dans le style aFontType, avec la taille
+	{pour sÃ©lectionner TheLogFont dans le style aFontType, avec la taille
 	 Taille !}
 procedure SelectFontType(aDC:hDC;aFontType:FontType);export;
-	{pour sélectionner TheLogFont dans le style aFontType}
+	{pour sÃ©lectionner TheLogFont dans le style aFontType}
 procedure SelectFontTaille(aDC:hDC;Taille:FontTaille);export;
 
-{Pour mettre à jour la taille et le style du TheLogFont, suffisant devant
-	Emess ou expForm qui se charge de faire la sélection et le delete nécessaire}
+{Pour mettre Ã  jour la taille et le style du TheLogFont, suffisant devant
+	Emess ou expForm qui se charge de faire la sÃ©lection et le delete nÃ©cessaire}
 procedure SetFontTailleEtType(Taille:FontTaille;aFontType:FontType);export;
 	{pour mettre TheLogFont dans le style aFontType, avec la taille
 	 Taille !}
@@ -85,18 +85,18 @@ procedure SetFontType(aFontType:FontType);export;
 	{pour mettre TheLogFont dans le style aFontType}
 procedure SetFontTaille(Taille:FontTaille);export;
 
-function GetFontTaille:FontTaille;export;{pour récupérer la taille}
-function GetFontType:FontType;export;{récupère le style de TheLogFont}
+function GetFontTaille:FontTaille;export;{pour rÃ©cupÃ©rer la taille}
+function GetFontType:FontType;export;{rÃ©cupÃ¨re le style de TheLogFont}
 
-procedure EmessG(DC:HDC;m:string;x,y:real);export;{pour écrire en coordonnées
+procedure EmessG(DC:HDC;m:string;x,y:real);export;{pour Ã©crire en coordonnÃ©es
 	graphiques... dans la couleur et avec le style du LogFont courant}
 procedure emessGStyle(DC:HDC;m:string;x,y:real;var col:integer;var aFontType:FontType);
 	{idem pour graphiques... mais avec changements de styles et de couleurs}
-procedure Emess(DC:HDC;m:string;ht,vt:real);export;{même chose en coord Texte...}
+procedure Emess(DC:HDC;m:string;ht,vt:real);export;{mÃªme chose en coord Texte...}
 procedure EmessStyle(DC:HDC;m:string;ht,vt:real;var col:integer;var aFontType:FontType);export;
 
 
-{pour dessiner sans sélectionner et "deleter" les objets}
+{pour dessiner sans sÃ©lectionner et "deleter" les objets}
 procedure DessineRoundRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
 procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
 procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
@@ -105,7 +105,7 @@ procedure DessineRoundPave(DC:HDC;X1,Y1,X2,Y2:real;col:integer);export;
 procedure EncadreChaine(DC:hDC;m:string;ht,vt:real;col:integer);export;
 procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
 	 colTexte,colFond:integer;aFontType:FontType);export;
-{ces 3 procs sont à vérifier pour les ressources (select etc..)}
+{ces 3 procs sont Ã  vÃ©rifier pour les ressources (select etc..)}
 
 procedure accolade(DC:hDC;ht,vt,taille:real;col:integer);export;
 procedure CrochetOuvrant(DC:hDC;ht,vt,taille:real;col:integer);
@@ -160,7 +160,7 @@ begin	TheLogFont:=OldLogFont;LargL:=OldLargL;HautL:=OldHautL;end;
 procedure SetFontTaille(Taille:FontTaille);
 begin
 	with thelogFont do	StrCopy(lfFaceName,'Courier New');
-	{dans le cas où on utilise une autre police c'est tranformé ailleurs}
+	{dans le cas oÃ¹ on utilise une autre police c'est tranformÃ© ailleurs}
 	case Taille of
 		TaillePetite:begin
 			with TheLogFont do begin lfHeight:=14;lfWidth:=7;end;
@@ -243,7 +243,7 @@ begin
 	DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
 	{bien qu'ILS disent tous qu'on ne peut pas effacer
 	 un objet du stock, il semble que le fait d'effacer le system_font
-	 n'agit pas de façon néfaste !!}
+	 n'agit pas de faÃ§on nÃ©faste !!}
  end;
 {-----------------------------------------------------------------}
 Procedure SelectFontTaille(aDC:hDC;Taille:FontTaille);
@@ -276,7 +276,7 @@ var c:char;i:byte;IndicSymb:boolean;
 begin
  i:=1;if m='' then EXIT;
  OldFontType:=getFontType;OldFontTaille:=getFontTaille;
- SelectFontTailleEtType(DC,OldFontTaille,OldFontType);{pour sélectionner  TheLogFont avec
+ SelectFontTailleEtType(DC,OldFontTaille,OldFontType);{pour sÃ©lectionner  TheLogFont avec
 	la FontTaille et le FontType en cours}
  repeat
 		c:=m[i];IndicSymb:=(c=Symb); {true si m[i]=symb}
@@ -306,14 +306,14 @@ var c:char;i,j:byte;
 {		FaceNameMemo:String[Lf_FACESIZE];}
 		mm:string;
 {col et aLogType sont la couleur et le style de TheLogFont
- au début d'écriture, on indique les changements de type, de couleur et
+ au dÃ©but d'Ã©criture, on indique les changements de type, de couleur et
  de ligne par $ suivi d'une des lettres ci-dessous}
 {styles : N normal,i italique,g gras, J italiqueGras,
-	S Souligné,I italiqueSouligne G grasSouligne, B biffe, S Symbol}
-{les couleurs sont représentées par
+	S SoulignÃ©,I italiqueSouligne G grasSouligne, B biffe, S Symbol}
+{les couleurs sont reprÃ©sentÃ©es par
 	n noir,r rouge,k bleu,y jaune, v vert,p rose,c ciel,q gris,b blanc
 				 R rougeFonce,K bleuFonce .....}
-{le changement de ligne par $(il faut donc écrire '$$')}
+{le changement de ligne par $(il faut donc Ã©crire '$$')}
 begin
 xMemo:=x;
 OldFontType:=getFontType;OldFontTaille:=getFontTaille;
@@ -337,8 +337,8 @@ repeat
 			inc(i);
  until i>length(mm);
  if j<>0 then begin  {changement de style ou de couleur ou de ligne}
-	 c:=m[j+1];delete(m,1,j+1);{on prend le caractère qui suit le '$' et on
-	 efface tout le début de la chaine}
+	 c:=m[j+1];delete(m,1,j+1);{on prend le caractÃ¨re qui suit le '$' et on
+	 efface tout le dÃ©but de la chaine}
 	 x:=round(x)+(i-1)*largL;{actualisation du x}
 	 case c of
 		 '$':begin y:=y+hautL;x:=xMemo;end;
@@ -361,7 +361,7 @@ until j=0;
 aFontType:=GetFontType;col:=GetTexteCoul(DC);
 SetFontTailleEtType(OldFontTaille,OldFontType);
 {SetTexteCoul(DC,OldCoul);}
-{on remet les données comme avant, mais pas la couleur}
+{on remet les donnÃ©es comme avant, mais pas la couleur}
 DeleteObject(SelectObject(DC,GetStockObject(SYSTEM_FONT)));
 end;
 {-----------------------------------------------------------------}
@@ -436,7 +436,7 @@ begin
 	hx:=round(X1)+round(X2-X1-lgT*largL) div 2;
 	vy:=round(Y1)+round(Y2-Y1-hgT*hautL) div 2;
 	if Souligner and (vy>1) then vy:=vy-1;
-	{OldBkMode:=}SetBkMode(DC,TRANSPARENT);{A vérifier par FM ou SH}
+	{OldBkMode:=}SetBkMode(DC,TRANSPARENT);{A vÃ©rifier par FM ou SH}
 	EmessGStyle(DC,m,hx,vy,colTexte,aFontType);
 	selectObject(DC,GetStockObject(black_Pen));
 	setbkMode(DC,oldBkMode);

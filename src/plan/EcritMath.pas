@@ -1,36 +1,36 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
-{SH 9 janv 00: codage RC par ¶
+{SH 9 janv 00: codage RC par Â¶
 2 mars 00
 PS le 11-01-2001 pour couleurs RVB}
 
@@ -76,19 +76,19 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes:integer;
     If i=Length(E)then E:=Copy(E,1,i-1);If Exposant[1]='^' then delete(Exposant,1,1);
     NumeroLigne:=1;NumeroColonne:=1;
     repeat
-      FinColonne:=Pos('‡',E); {marqueur de fin de colonne}
-      if FinColonne>0 then  {ce n'est pas la dernière colonne}
+      FinColonne:=Pos('â€¡',E); {marqueur de fin de colonne}
+      if FinColonne>0 then  {ce n'est pas la derniÃ¨re colonne}
        begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne);end
-      else E1:=E; {dernière colonne}
+      else E1:=E; {derniÃ¨re colonne}
       NumeroLigne:=1;i:=1;
         Repeat
-         i:=pos('†',E1);
-         if i>0 then {fin d'élément de la colonne}
-          begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tête à '†'}
+         i:=pos('â€ ',E1);
+         if i>0 then {fin d'Ã©lÃ©ment de la colonne}
+          begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tÃªte Ã  'â€ '}
           inc(NumeroLigne);if NumeroLigne>NbMaxLig then begin Erreur:=True;EXIT;end;
-          delete(E1,1,i);end; {on retire la tête y compris '†}
-        until i=0;{plus de '†' dans E1}
-        MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier élément: ce qui reste}
+          delete(E1,1,i);end; {on retire la tÃªte y compris 'â€ }
+        until i=0;{plus de 'â€ ' dans E1}
+        MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier Ã©lÃ©ment: ce qui reste}
         if FinColonne>0 then inc(NumeroColonne);
         if NumeroColonne>nbMaxCol then begin Erreur:=True;EXIT;end;
     until FinColonne=0;
@@ -142,19 +142,19 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes:integer;
     If i=Length(E)then E:=Copy(E,1,i-1);If Exposant[1]='^' then delete(Exposant,1,1);
     NumeroLigne:=1;NumeroColonne:=1;
     repeat
-      FinColonne:=Pos('‡',E); {marqueur de fin de colonne}
-      if FinColonne>0 then  {ce n'est pas la dernière colonne}
+      FinColonne:=Pos('â€¡',E); {marqueur de fin de colonne}
+      if FinColonne>0 then  {ce n'est pas la derniÃ¨re colonne}
        begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne);end
-      else E1:=E; {dernière colonne}
+      else E1:=E; {derniÃ¨re colonne}
       NumeroLigne:=1;i:=1;
         Repeat
-         i:=pos('†',E1);
-         if i>0 then {fin d'élément de la colonne}
-          begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tête à '†'}
+         i:=pos('â€ ',E1);
+         if i>0 then {fin d'Ã©lÃ©ment de la colonne}
+          begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tÃªte Ã  'â€ '}
           inc(NumeroLigne);if NumeroLigne>NbMaxLig then begin Erreur:=True;EXIT;end;
-          delete(E1,1,i);end; {on retire la tête y compris '†}
-        until i=0;{plus de '†' dans E1}
-        MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier élément: ce qui reste}
+          delete(E1,1,i);end; {on retire la tÃªte y compris 'â€ }
+        until i=0;{plus de 'â€ ' dans E1}
+        MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier Ã©lÃ©ment: ce qui reste}
         if FinColonne>0 then inc(NumeroColonne);
         if NumeroColonne>nbMaxCol then begin Erreur:=True;EXIT;end;
     until FinColonne=0;
@@ -192,7 +192,7 @@ var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes,HauteurFenetre,Haut
     Erreur:Boolean;X,Y,CorrectionHauteur:real;R:TRect;Fermant:Char;audessus,audessous,longueur:integer;OKsyntax:boolean;
 
 procedure BarreVerticale(DC:hDC;x,y,Taille:real;col:integer);
-{pour déterminants en ht,vt}
+{pour dÃ©terminants en ht,vt}
 var oldBkMode:integer;
 begin
 	OldBkMode:=setbkMode(DC,transparent);
@@ -219,19 +219,19 @@ end;
     If i=Length(E)then E:=Copy(E,1,i-1);If Exposant[1]='^' then delete(Exposant,1,1);
     NumeroLigne:=1;NumeroColonne:=1;
     repeat
-      FinColonne:=Pos('‡',E); {marqueur de fin de colonne}
-      if FinColonne>0 then  {ce n'est pas la dernière colonne}
+      FinColonne:=Pos('â€¡',E); {marqueur de fin de colonne}
+      if FinColonne>0 then  {ce n'est pas la derniÃ¨re colonne}
        begin E1:=copy(E,1,FinColonne-1);Delete(E,1,FinColonne);end
-      else E1:=E; {dernière colonne}
+      else E1:=E; {derniÃ¨re colonne}
       NumeroLigne:=1;i:=1;
         Repeat
-         i:=pos('†',E1);
-         if i>0 then {fin d'élément de la colonne}
-          begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tête à '†'}
+         i:=pos('â€ ',E1);
+         if i>0 then {fin d'Ã©lÃ©ment de la colonne}
+          begin MatriceChaines[NumeroLigne,NumeroColonne]:=copy(E1,1,i-1);{on prend de la tÃªte Ã  'â€ '}
           inc(NumeroLigne);if NumeroLigne>NbMaxLig then begin Erreur:=True;EXIT;end;
-          delete(E1,1,i);end; {on retire la tête y compris '†}
-        until i=0;{plus de '†' dans E1}
-        MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier élément: ce qui reste}
+          delete(E1,1,i);end; {on retire la tÃªte y compris 'â€ }
+        until i=0;{plus de 'â€ ' dans E1}
+        MatriceChaines[NumeroLigne,NumeroColonne]:=E1; {dernier Ã©lÃ©ment: ce qui reste}
         if FinColonne>0 then inc(NumeroColonne);
         if NumeroColonne>nbMaxCol then begin Erreur:=True;EXIT;end;
     until FinColonne=0;
@@ -327,9 +327,9 @@ Function HauteurExpression(Expression:Pchar;IndicTaille:byte):integer;stdcall;
            Result:=Round(Audessous-Audessus);
           end;
     end{case}
-  Else begin{sur la ligne: destiné à être positionné en milieu absolu}
+  Else begin{sur la ligne: destinÃ© Ã  Ãªtre positionnÃ© en milieu absolu}
         EncombrementTexteG(Expression,Audessus,Audessous,Longueur);
-        Result:=Round(2*Max(Audessous,-Audessus));{équilibrer audessus et en dessous}
+        Result:=Round(2*Max(Audessous,-Audessus));{Ã©quilibrer audessus et en dessous}
        end;
   If result<0 then Result:=0;
  end;
@@ -350,7 +350,7 @@ Function HauteurExpression(Expression:Pchar;IndicTaille:byte):integer;stdcall;
            Result:=Round(Audessus);
           end;
     end{case}
-  Else begin{sur la ligne: destiné à être positionné en milieu absolu}
+  Else begin{sur la ligne: destinÃ© Ã  Ãªtre positionnÃ© en milieu absolu}
         EncombrementTexteG(Expression,Audessus,Audessous,Longueur);
         Result:=Round(Audessus);
        end;
@@ -374,7 +374,7 @@ Function HauteurExpression(Expression:Pchar;IndicTaille:byte):integer;stdcall;
            Result:=Round(Audessous);
           end;
     end{case}
-  Else begin{sur une ligne: destiné à être positionné en milieu absolu}
+  Else begin{sur une ligne: destinÃ© Ã  Ãªtre positionnÃ© en milieu absolu}
         EncombrementTexteG(Expression,Audessus,Audessous,Longueur);
         Result:=Round(Audessous);
        end;
@@ -404,7 +404,7 @@ var  R:TRect;CorrigeHaut,Position:real;Taille:FontTaille;audessus,audessous,long
 OKsyntax:boolean;TypExp,TypTexte:FontType;couleurRVB:integer;
  begin couleurRVB:=coulRVBdeNonRVB(couleur); TypTexte:=normal;
  if (expression=nil) or (expression='') then exit;
-  Case IndicTaille mod 8 of  {à ajuster}
+  Case IndicTaille mod 8 of  {Ã  ajuster}
    1:begin HautL:=10;LargL:=7;Taille:=TaillePetite;corrigeHaut:=0.5;end;
    2:begin HautL:=15;LargL:=8;Taille:=TailleNormale;corrigeHaut:=0.5;end;
    3:begin HautL:=15;LargL:=10;Taille:=Taille12;corrigeHaut:=0.5;end;
@@ -415,7 +415,7 @@ OKsyntax:boolean;TypExp,TypTexte:FontType;couleurRVB:integer;
   GetWindowRect(hFenEcritMath,R);
   {E:=StrPas(Expression);RetireLineFeedEtc(E);}
   Case IndicTaille div 8 of
-   0:TypExp:=Gras; {par défaut}
+   0:TypExp:=Gras; {par dÃ©faut}
    1:TypExp:=Italique;
    2:TypExp:=ItaliqueGras;
    3:TypExp:=Normal
@@ -439,7 +439,7 @@ OKsyntax:boolean;TypExp,TypTexte:FontType;couleurRVB:integer;
        end;
    Else
     begin
-      If StrPos(Expression,#13)<>NIL then{si plusieurs lignes, traiter comme un système}
+      If StrPos(Expression,#13)<>NIL then{si plusieurs lignes, traiter comme un systÃ¨me}
        begin
         EncomBrementTexteG(Expression,Audessus,Audessous,Longueur);
         Position:=(R.bottom-R.Top-Audessous+Audessus)/(2*HautL);
@@ -461,7 +461,7 @@ Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar
 var  R:TRect;CorrigePourWord,Position:real;Taille:FontTaille;audessus,audessous,longueur:integer;
 OKsyntax:boolean;E:string;TypExp:FontType;couleurRVB:integer;
  begin couleurRVB:=coulRVBdeNonRVB(couleur);
-  Case IndicTaille mod 8 of  {à ajuster}
+  Case IndicTaille mod 8 of  {Ã  ajuster}
    1:begin HautL:=10;LargL:=7;Taille:=TaillePetite;CorrigePourWord:=0.9;end;
    2:begin HautL:=15;LargL:=8;Taille:=TailleNormale;CorrigePourWord:=1.2;end;
    3:begin HautL:=15;LargL:=10;Taille:=Taille12;CorrigePourWord:=1.2;end;
@@ -472,7 +472,7 @@ OKsyntax:boolean;E:string;TypExp:FontType;couleurRVB:integer;
   GetWindowRect(hFenEcritMath,R);
   {E:=StrPas(Expression);RetireLineFeedEtc(E);}
   Case IndicTaille div 8 of
-   0:TypExp:=Gras; {par défaut}
+   0:TypExp:=Gras; {par dÃ©faut}
    1:TypExp:=Italique;
    2:TypExp:=ItaliqueGras;
    3:TypExp:=Normal

@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 26-03-2001}
 unit GEAnim;
@@ -40,11 +40,11 @@ uses Windows,SysUtils,GCconst,gEconst,baseProc,GEType,GEConstr,GEBascal,GPbascal
 {-------------------------------------}
 Const
    NbDAff=10;DoubleND=2*ND;
-			NbDAff2=50;{pour AnimFigJQFI, 50 positions intermédiaires maxi}
+			NbDAff2=50;{pour AnimFigJQFI, 50 positions intermÃ©diaires maxi}
 			rac=1.4142135;
    pi=3.1415927;
 			ToutAgiter=255;
-			NbOCPredef=10;{Nbre d'objets prédéfinis :o, ox, ...}
+			NbOCPredef=10;{Nbre d'objets prÃ©dÃ©finis :o, ox, ...}
 			EnsLibres=[cm_PointLibre,cm_PointMobileDansPlan,cm_VariableReelleLibre,
 			 cm_PointMobileSurSegment,cm_PointMobileSurArc,cm_PointMobileSurCercle,
 			 cm_VariableReelle,cm_VariableEntiere,
@@ -68,9 +68,9 @@ type PourPente=array[1..NA] of real;
 		 TabN3=array[1..3] of byte;
 		 TPositionsIntermediaires=array [1..NbDAff2] of array40real;
 		 TCasContinu=record
-			Continu:Boolean; {sert à trier entre mouvement "continu" vers une position
-			ou mouvement plutôt aléatoire; dans le premier cas la valeur de retour
-			indique une éventuelle impossibilité (exemple un point sur un cercle
+			Continu:Boolean; {sert Ã  trier entre mouvement "continu" vers une position
+			ou mouvement plutÃ´t alÃ©atoire; dans le premier cas la valeur de retour
+			indique une Ã©ventuelle impossibilitÃ© (exemple un point sur un cercle
 			ne peut aller vers le centre)}
 			Buts:TNAChaines;
 			Diviseur:byte;
@@ -78,12 +78,12 @@ type PourPente=array[1..NA] of real;
 			end;
 
      UnObjetAagiter=record
-		 numeroOC:byte;{numéro d'objet construit de l'objet à agiter}
-     nombreCR:byte;{nombre de cr à agiter}
-		 TableauCR:TabN3;{est-ce suffisantQ à voir}{les numéros des CR à agiter}
-		 TailleAFF:TabN3;{pour chaque CR, le nombre d'affectations à faire}
+		 numeroOC:byte;{numÃ©ro d'objet construit de l'objet Ã  agiter}
+     nombreCR:byte;{nombre de cr Ã  agiter}
+		 TableauCR:TabN3;{est-ce suffisantQ Ã  voir}{les numÃ©ros des CR Ã  agiter}
+		 TailleAFF:TabN3;{pour chaque CR, le nombre d'affectations Ã  faire}
 		 TableauAff:array[1..3,1..NbDAff2] of real;{au plus 50 affect}
-       {pour chaque CR, la liste des affectations à faire}
+       {pour chaque CR, la liste des affectations Ã  faire}
 		 end;
 
 		 ObjetsAagiter=array[1..NA] of UnObjetAagiter;
@@ -94,7 +94,7 @@ export;
 
 Procedure AnimFigJQFi(Fig:PfigureGeospace;Parametres:PAgit;
 					var Resultat:PboolRes);export;
-					{pour AnimFigJQFI, 50 positions intermédiaires maxi}
+					{pour AnimFigJQFI, 50 positions intermÃ©diaires maxi}
 procedure AtteintPosition(fig:PfigureGeospace;Parametres:PAgit;
 					var Resultat:PboolRes);export;
 
@@ -102,7 +102,7 @@ procedure ConstruitLesAgites(fig:PfigureGeospace;PourAgiter:TNAChaines;NombreDAA
 					vitesse:real;
 					var ObjetsAgites:ObjetsAagiter;var NombreDAgites:byte;var CasContinu:TCasContinu;
 					var IntervalleDeTemps:byte);{a priori NombreDAgiter et NombreDAgites sont identiques :
-     survivance du temps passé que je n'ose pas modifier .... A voir}
+     survivance du temps passÃ© que je n'ose pas modifier .... A voir}
 procedure PrepareUneAgitation(fig:PfigureGeospace;var PourAgiter:TNAChaines;var NombreDAAgiter:byte;
 					var Ampli:TNALong;var Ens:ByteSet;var tendance:TTendance;var pente:pourPente;var alea,Rebond,RebondRef:TAlea);
 procedure CalculeNombreDaAgiter(fig:PfigureGeospace;PasAgites:shortString;var PourAgiter:TNAChaines;
@@ -149,8 +149,8 @@ procedure ConstruitLesAgites(fig:PfigureGeospace;PourAgiter:TNAChaines;NombreDAA
 					var NombreDAgites:byte;Var CASContinu:TCasContinu;
 					var IntervalleDeTemps:byte);
 var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
-{codage des types d'affectation réel=1, réel dans [0,1]=2 ,réel dans -pi pi = 3
-							 entier=4, réel positif=5, réel dans -180 180 = 6suivi de réel dans -90 90 = 7}
+{codage des types d'affectation rÃ©el=1, rÃ©el dans [0,1]=2 ,rÃ©el dans -pi pi = 3
+							 entier=4, rÃ©el positif=5, rÃ©el dans -180 180 = 6suivi de rÃ©el dans -90 90 = 7}
 		codeErreur:Word;
 		NBFI:REELS3;
 		favorable:boolean;
@@ -175,7 +175,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 					end;
 				cm_PointMobileSurCercle,cm_PointMobileSurArc:
 					begin
-					dist:={ici l''écart angulaire en rd}-CR3(i)+NBFi[1];
+					dist:={ici l''Ã©cart angulaire en rd}-CR3(i)+NBFi[1];
      if (CAsContinu.SensTri[NumObj]) and (dist<0) then dist:=2*pi+dist;
 					if(not CasContinu.SensTri[NumObj])and(dist>0) then dist:=-2*pi+dist;
 					end;
@@ -211,7 +211,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								For i:= 1 to diviseur1{+coeff} do
 								begin
 								modif:=-(Valreference-NbFI[j])/(diviseur1{+coeff});
-								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{réels}
+								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{rÃ©els}
 								end;
 								ObjetsAgites[k].TailleAFF[j]:=diviseur1{+coeff};
 								end;
@@ -226,7 +226,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								For i:= 1 to diviseur1 do
 								begin
 								modif:=modele/(diviseur1);
-								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{réels}
+								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{rÃ©els}
 								end;
 								ObjetsAgites[k].TailleAFF[j]:=diviseur1;
 								end;
@@ -243,7 +243,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								For i:= 1 to diviseur1 do
 								begin
 								modif:=modele/(diviseur1);
-								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{réels}
+								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{rÃ©els}
 								end;
 								ObjetsAgites[k].TailleAFF[j]:=diviseur1;
 								end;
@@ -285,7 +285,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								end;
 									end;
 									{affectation dans le cas ou diviseur1 est trop petit donc
-									modif peut-être plus grande que 1}
+									modif peut-Ãªtre plus grande que 1}
 								if n>diviseur1 then
 									begin
 								ObjetsAgites[k].TailleAFF[j]:=diviseur1;
@@ -296,7 +296,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								ObjetsAgites[k].TableauAff[j,diviseur1]:=NBfi[j];
 									end;
 							 end;{**}
-        6:begin {résevé aux points sur sphère}
+        6:begin {rÃ©sevÃ© aux points sur sphÃ¨re}
 								{For j:=1 to ObjetsAgites[k].NombreCR do}
 								begin
         j:=1;
@@ -309,7 +309,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								For i:= 1 to diviseur1 do
 								begin
 								modif:=modele/(diviseur1);
-								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{réels}
+								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{rÃ©els}
 								end;
 								ObjetsAgites[k].TailleAFF[j]:=diviseur1;
 								end;
@@ -323,7 +323,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								For i:= 1 to diviseur1 do
 								begin
 								modif:=modele/(diviseur1);
-								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{réels}
+								ObjetsAgites[k].TableauAff[j,i]:=ValReference+(i)*modif;{rÃ©els}
 								end;
 								ObjetsAgites[k].TailleAFF[j]:=diviseur1;
 								end;
@@ -333,8 +333,8 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 							 {------------------------------------------}
 						procedure PrepareAffectations(param:byte);
 							 var i,j:byte;
-        {dans ce cas TailleAff[j] transporte le genre de l'affectaion à effectuer :réel ou
-        réel dans [0,1] ou réel positif ou entier ou réel dans -pi pi}
+        {dans ce cas TailleAff[j] transporte le genre de l'affectaion Ã  effectuer :rÃ©el ou
+        rÃ©el dans [0,1] ou rÃ©el positif ou entier ou rÃ©el dans -pi pi}
 							 begin
 							 case param of
          1:For j:=1 to ObjetsAgites[k].NombreCR do
@@ -360,7 +360,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
 								begin For i:= 1 to NBDAff do
 								ObjetsAgites[k].TailleAFF[j]:=5;
 								end;
-        6:{réservé aux points sur sphere}
+        6:{rÃ©servÃ© aux points sur sphere}
 								begin {For i:= 1 to NBDAff do}
 								ObjetsAgites[k].TailleAFF[1]:=6;
         ObjetsAgites[k].TailleAFF[2]:=7;
@@ -370,7 +370,7 @@ var i,j,k,NumObj{l},NumFi,NiveauControle,diviseur1,NBre:byte;
                end;
 
 					{----------------------------------------------------}
-begin{µµµ}
+begin{ÂµÂµÂµ}
 	 k:=0;
  begin{***}with fig^ do begin
 	With CasContinu do begin
@@ -395,7 +395,7 @@ begin{µµµ}
 					k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=3;
 					ObjetsAgites[k].tableauCR[1]:=0;ObjetsAgites[k].tableauCR[2]:=1;
      ObjetsAgites[k].tableauCR[3]:=2;
-					{premier et deuxième et troisième réels associés}
+					{premier et deuxiÃ¨me et troisiÃ¨me rÃ©els associÃ©s}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -416,7 +416,7 @@ begin{µµµ}
     cm_PointMobileDansPlan:begin
 					k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=2;
 					ObjetsAgites[k].tableauCR[1]:=3;ObjetsAgites[k].tableauCR[2]:=4;
-					{ quatrième et cinquième réels associés}
+					{ quatriÃ¨me et cinquiÃ¨me rÃ©els associÃ©s}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -437,7 +437,7 @@ begin{µµµ}
 			 cm_VariableReelleLibre:begin
 					k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=1;
 					ObjetsAgites[k].tableauCR[1]:=0;
-					{premier réel associé}
+					{premier rÃ©el associÃ©}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -466,7 +466,7 @@ begin{µµµ}
 			 cm_PointMobileSurSegment,cm_PointMobileSurArc:
 				 begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;
 					ObjetsAgites[k].NombreCR:=1;
-					ObjetsAgites[k].tableauCR[1]:=3;{quatrième réel associé}
+					ObjetsAgites[k].tableauCR[1]:=3;{quatriÃ¨me rÃ©el associÃ©}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -481,12 +481,12 @@ begin{µµµ}
 					IntervalleDeTemps:=Temps(OC[i].code);
 					prepareAffectationsCONT(2,NbFi,diviseur);
 					end else
-					prepareAffectations(2);{réel dans [0,1]}
+					prepareAffectations(2);{rÃ©el dans [0,1]}
 				 end;
 			 cm_PointMobileSurCercle:
 				 begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;
 					ObjetsAgites[k].NombreCR:=1;
-					ObjetsAgites[k].tableauCR[1]:=3;{quatrième réel associé}
+					ObjetsAgites[k].tableauCR[1]:=3;{quatriÃ¨me rÃ©el associÃ©}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -501,12 +501,12 @@ begin{µµµ}
 					IntervalleDeTemps:=Temps(OC[i].code);
 					prepareAffectationsCONT(3,NbFi,diviseur);
 					end else
-					prepareAffectations(3);{réel dans -pi pi}
+					prepareAffectations(3);{rÃ©el dans -pi pi}
 				 end;
     cm_PointLibreSurSphere:begin
 					k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=2;
 					ObjetsAgites[k].tableauCR[1]:=3;ObjetsAgites[k].tableauCR[2]:=4;
-					{ cinquième et quatrième réels associés}
+					{ cinquiÃ¨me et quatriÃ¨me rÃ©els associÃ©s}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -526,7 +526,7 @@ begin{µµµ}
 					end;
 			 cm_VariableReelle,cm_VariableEntiere:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;
 					ObjetsAgites[k].NombreCR:=1;
-					ObjetsAgites[k].tableauCR[1]:=3;{quatrième réel associé}
+					ObjetsAgites[k].tableauCR[1]:=3;{quatriÃ¨me rÃ©el associÃ©}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -549,12 +549,12 @@ begin{µµµ}
 						end;
 					prepareAffectationsCONT(2,NbFi,diviseur);
 					end else
-					prepareAffectations(2);{réel dans [0,1]}
+					prepareAffectations(2);{rÃ©el dans [0,1]}
 					end;
 {Pour les entiers, ce n'est pas bien beau ; mais si l'on agit directement
-sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à la construction}
+sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert Ã  la construction}
 			 cm_PointMobileSurDemiDroite:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=1;
-					ObjetsAgites[k].tableauCR[1]:=3;{quatrième réel associé}
+					ObjetsAgites[k].tableauCR[1]:=3;{quatriÃ¨me rÃ©el associÃ©}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -570,7 +570,7 @@ sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à
 
 					prepareAffectationsCONT(5,NbFi,diviseur);
 					end else
-					prepareAffectations(5);{réel positif}
+					prepareAffectations(5);{rÃ©el positif}
 				 end;
 
 			 cm_PointMobileSurDroite:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=1;
@@ -589,12 +589,12 @@ sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à
 					IntervalleDeTemps:=Temps(OC[i].code);
 					prepareAffectationsCONT(1,NbFi,diviseur);
 					end else
-				prepareAffectations(1);{réel}
+				prepareAffectations(1);{rÃ©el}
 				 end;
 
 			 cm_pointLibreDansPolygone:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=2;
     ObjetsAgites[k].tableauCR[1]:=3;ObjetsAgites[k].tableauCR[2]:=4;
-					{cinquième et quatrième réels associés}
+					{cinquiÃ¨me et quatriÃ¨me rÃ©els associÃ©s}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -611,12 +611,12 @@ sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à
 					prepareAffectationsCONT(2,NbFi,diviseur);
 					end else
 					prepareAffectations(2);
-          {réels dans [0,1], pas terrible mais on ne sait pas dans quoi cela varie}
+          {rÃ©els dans [0,1], pas terrible mais on ne sait pas dans quoi cela varie}
          end;
 			 cm_PointACoordonneesEntieres:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=3;
           ObjetsAgites[k].tableauCR[1]:=3;ObjetsAgites[k].tableauCR[2]:=4;
           ObjetsAgites[k].tableauCR[3]:=5;
-					{4,5,6 réels associés}
+					{4,5,6 rÃ©els associÃ©s}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -635,7 +635,7 @@ sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à
 				 end;
 			 cm_VariableEntiereLibre:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=1;
 					ObjetsAgites[k].tableauCR[1]:=0;
-					{premier réel associé}
+					{premier rÃ©el associÃ©}
 					if Continu then
 				begin
 					codeerreur:=0;
@@ -659,11 +659,11 @@ sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à
 						end;
 					prepareAffectationsCONT(4,NbFi,diviseur);
 					end else
-					prepareAffectations(4);{réel dans [0,1]}
+					prepareAffectations(4);{rÃ©el dans [0,1]}
 					end;
 			 cm_PointAabscisseEntiere:begin k:=k+1;ObjetsAgites[k].NumeroOC:=i;ObjetsAgites[k].NombreCR:=1;
 					ObjetsAgites[k].tableauCR[1]:=3;
-					{quatrième réel associé}
+					{quatriÃ¨me rÃ©el associÃ©}
 					if Continu then
 					begin
 					codeerreur:=0;
@@ -687,9 +687,9 @@ sur le CR1, ce qui parait plus naturel, il faudrait recalculer le Cr4 qui sert à
  end;{de fig^}end;{***}
 NombreDAgites:=k;
 {if NombreDagites<>NombreDAAgiter then
-info('NombreDagites et NombreDAAgiter peuvent être distincts',
-'Prévenir AM Serfati SVP');}
-end;{µµµ}
+info('NombreDagites et NombreDAAgiter peuvent Ãªtre distincts',
+'PrÃ©venir AM Serfati SVP');}
+end;{ÂµÂµÂµ}
 
 {--------------------------------------------------------}
 procedure PrepareUneAgitation(fig:PfigureGeospace;var PourAgiter:TNAChaines;var NombreDAAgiter:byte;
@@ -697,8 +697,8 @@ procedure PrepareUneAgitation(fig:PfigureGeospace;var PourAgiter:TNAChaines;var 
 					var tendance:TTendance;var pente:pourPente;var alea,Rebond,RebondRef:TAlea);
 Type PVarLoc=^TVarLoc;
 	TVarLoc=record
-		k,l,decalage,NumAG:byte; {codage des types d'affectation réel=1, réel dans [0,1]=2
-							 réel dans [a,b]=3, entier=4, réel positif=5}
+		k,l,decalage,NumAG:byte; {codage des types d'affectation rÃ©el=1, rÃ©el dans [0,1]=2
+							 rÃ©el dans [a,b]=3, entier=4, rÃ©el positif=5}
 		a,b,c,d,e,Valreference,modif,XR,NewVal1,NewVal2,angle,p,r:real;
   modifX,modifY,modifZ:real;
   X,Y:integer;
@@ -741,7 +741,7 @@ const epsilon=0.1;
 		RecupereFrigoLocal(fig);
 	end;
 	{-----------------------------------------------------------------------}
-begin{µµµ}
+begin{ÂµÂµÂµ}
 New(VarLoc);
 With VarLoc^ do begin
  For i:=1 to NombreDAAgiter do
@@ -772,7 +772,7 @@ With VarLoc^ do begin
 	 begin
 		 case OC[i].code of
 
-cm_PointLibre:{premier deuxième er troisième réels associés}
+cm_PointLibre:{premier deuxiÃ¨me er troisiÃ¨me rÃ©els associÃ©s}
 {pas de rebond dans ce cas}
 							begin ens:=ens+[i];
         (*
@@ -783,7 +783,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 									then Rebond[NumAg]:=true;
 								estdehors:=false;  *)
 								signe:=tendance[NUMAG,1];
-								p:=ampli[NumAG]/CoefReelsPixels;{p amplitude modif max sur coordonnées dans repère Roxyz}
+								p:=ampli[NumAG]/CoefReelsPixels;{p amplitude modif max sur coordonnÃ©es dans repÃ¨re Roxyz}
         j:=0;
 								if alea[NumAg] then
 								begin
@@ -829,7 +829,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 										begin
            signe:=-signe;tendance[NumAG,1]:=-tendance[NumAG,1];estdehors:=true;
            {ici, on rebondit sur le bord ; on en profite pour changer la pente}
-           {réfléchir à comment tirer une pente}
+           {rÃ©flÃ©chir Ã  comment tirer une pente}
            repeat r:=random(10) until r<>0;
 											repeat p:=random until p<>0;
 											q:=random(2);
@@ -848,21 +848,21 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 										end;{*}
           end;
 								 until (not estdehors)or(j>10);
-         if (j>10) then begin info('dans PrepareUneAgitation','problème');dispose(varloc);exit;end;
+         if (j>10) then begin info('dans PrepareUneAgitation','problÃ¨me');dispose(varloc);exit;end;
 									cr[OC[i].NuCR]:=Xreal(XE);
          cr[OC[i].NuCR+1]:=Yreal(YE);   *)
 
 														end;
-   cm_PointMobileDansPlan:{quatrième et cinquième réels associés}
-   {si j'ai bien compris ces réels sont des coordonnées dans un repère du plan que je ne maîtrise
-   pas ; je suis donc incapable de donner un sens précis à amplitude ; il faudra
-    régler l'amplitude en faisant des essais et sans savoir l'impact d'un changement
+   cm_PointMobileDansPlan:{quatriÃ¨me et cinquiÃ¨me rÃ©els associÃ©s}
+   {si j'ai bien compris ces rÃ©els sont des coordonnÃ©es dans un repÃ¨re du plan que je ne maÃ®trise
+   pas ; je suis donc incapable de donner un sens prÃ©cis Ã  amplitude ; il faudra
+    rÃ©gler l'amplitude en faisant des essais et sans savoir l'impact d'un changement
     du plan......; pas de rebond pour l'instant dans ce cas }
 
 							begin ens:=ens+[i];
 
 								signe:=tendance[NUMAG,1];
-								p:=ampli[numAg]/10;{p amplitude modif max sur coordonnées dans repère du plan}
+								p:=ampli[numAg]/10;{p amplitude modif max sur coordonnÃ©es dans repÃ¨re du plan}
 								if alea[NumAg] then
 								begin
 								 signe:=random(2);
@@ -898,7 +898,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 			 cm_VariableReelle{dans un intervalle}:
 								begin
 								ens:=ens+[i];
-								decalage:=3; {quatrième réel associé }
+								decalage:=3; {quatriÃ¨me rÃ©el associÃ© }
         a:=0;b:=1;estdehors:=false;
 								if alea[NumAg] then
 								begin
@@ -907,7 +907,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 															modif:=random;
                until (abs(modif-Valreference)<(2.5/diviseur1[numAG]));
                cr[OC[i].NuCR+decalage]:=modif;
-         					{	partie retirée retrouvable dans GPAnim}
+         					{	partie retirÃ©e retrouvable dans GPAnim}
 
 
 								end else
@@ -915,7 +915,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
         ValReference:=cr[OC[i].NuCR+decalage];
 								modif:=signe*1/{5}diviseur1[NumAg];
 								if (ValReference+modif<=b)and (ValReference+modif>=a) then
-								cr[OC[i].NuCR+decalage]:=ValReference+modif{réel entre a et b}
+								cr[OC[i].NuCR+decalage]:=ValReference+modif{rÃ©el entre a et b}
 								else
 										begin
 									tendance[NumAG,1]:=-tendance[NUMAG,1];
@@ -926,7 +926,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 			 cm_PointMobileSurArc,cm_PointMobileSurCercle:
 								begin
 								ens:=ens+[i];
-								decalage:=3; {quatrième réel associé}
+								decalage:=3; {quatriÃ¨me rÃ©el associÃ©}
 								if (OC[i].code=cm_PointMobileSurArc)
 								 then begin a:=0;b:=1;angle:=abs(CR[OC[AN1(i)].nuCR+10]);end;
 								if OC[i].code=cm_PointMobileSurCercle then begin angle:=1;a:=-10000;b:=10000;end;
@@ -953,7 +953,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 								modif:=signe*pi*(ampli[numAG]/angle)/180;
 								if (ValReference+modif<=b)and (ValReference+modif>=a) then
          begin
-								  cr[OC[i].NuCR+decalage]:=ValReference+modif;{réel entre a et b}
+								  cr[OC[i].NuCR+decalage]:=ValReference+modif;{rÃ©el entre a et b}
           e:=ValReference+modif;
            if (OC[i].code=cm_PointMobileSurCercle)and((e>pi)or(e<-pi))then
             begin
@@ -1129,7 +1129,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
         end;
 
 	cm_pointLibreDansPolygone:
-					{quatrième et cinquième réels associés}
+					{quatriÃ¨me et cinquiÃ¨me rÃ©els associÃ©s}
 								begin ens:=ens+[i];
         	if alea[NumAg] then begin
 														cr[OC[i].NuCR+3]:=random;
@@ -1139,7 +1139,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
           a:=0;b:=1;ValReference:=cr[OC[i].NuCR+3];
 								modif:=signe*1/{5}diviseur1[NumAg];
 								if (ValReference+modif<=b)and (ValReference+modif>=a) then
-								cr[OC[i].NuCR+3]:=ValReference+modif{réel entre a et b}
+								cr[OC[i].NuCR+3]:=ValReference+modif{rÃ©el entre a et b}
 								else
 										begin
 									tendance[NumAG,1]:=-tendance[NUMAG,1];
@@ -1148,7 +1148,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
           ValReference:=cr[OC[i].NuCR+4];
 								modif:=signe*1/{5}diviseur1[NumAg];
 								if (ValReference+modif<=b)and (ValReference+modif>=a) then
-								cr[OC[i].NuCR+4]:=ValReference+modif{réel entre a et b}
+								cr[OC[i].NuCR+4]:=ValReference+modif{rÃ©el entre a et b}
 								else
 										begin
 									tendance[NumAG,1]:=-tendance[NUMAG,1];
@@ -1159,7 +1159,7 @@ cm_PointLibre:{premier deuxième er troisième réels associés}
 cm_PointLibreSurSphere:
 								begin {**}
 								ens:=ens+[i];
-								decalage:=3; {quatrième réel associé}
+								decalage:=3; {quatriÃ¨me rÃ©el associÃ©}
 								a:=-180;b:=180;
         ValReference:=CR[OC[i].NUCR+decalage];
 								if alea[NumAg] then
@@ -1173,12 +1173,12 @@ cm_PointLibreSurSphere:
         until (abs(modif-Valreference))<(2*ampli[numAG]);
         cr[OC[i].NuCR+4]:=modif;
 								end else
-        begin {pas aléatoire}
+        begin {pas alÃ©atoire}
         ValReference:=cr[OC[i].NuCR+3];a:=-180;b:=180;
 								modif:=signe*(ampli[numAG]);
 								if (ValReference+modif<=b)and (ValReference+modif>=a) then
          begin
-								  cr[OC[i].NuCR+decalage]:=ValReference+modif;{réel entre a et b}
+								  cr[OC[i].NuCR+decalage]:=ValReference+modif;{rÃ©el entre a et b}
           e:=ValReference+modif;
            if ((e>180)or(e<-180))then
             begin
@@ -1193,13 +1193,13 @@ cm_PointLibreSurSphere:
 										begin
 									tendance[NumAG,1]:=-tendance[NUMAG,1];cr[OC[i].NuCR+decalage]:=ValReference-modif;
         end;
-        decalage:=4; {cinquième réel associé}
+        decalage:=4; {cinquiÃ¨me rÃ©el associÃ©}
 								a:=-90;b:=90;
         ValReference:=cr[OC[i].NuCR+decalage];
 								modif:=signe*(ampli[numAG]);
 								if (ValReference+modif<=b)and (ValReference+modif>=a) then
          begin
-								  cr[OC[i].NuCR+decalage]:=ValReference+modif;{réel entre a et b}
+								  cr[OC[i].NuCR+decalage]:=ValReference+modif;{rÃ©el entre a et b}
           e:=ValReference+modif;
            if ((e>90)or(e<-90))then
             begin
@@ -1214,12 +1214,12 @@ cm_PointLibreSurSphere:
 										begin
 									tendance[NumAG,1]:=-tendance[NUMAG,1];cr[OC[i].NuCR+decalage]:=ValReference-modif;
 										end;
-          end; {pas aléatoire}
+          end; {pas alÃ©atoire}
         end;{**}
 
 
 			 cm_PointACoordonneesEntieres,cm_PointaAbscisseEntiere:
-				{troisième et quatrième réels associés oU premier}
+				{troisiÃ¨me et quatriÃ¨me rÃ©els associÃ©s oU premier}
 								begin
 								ens:=ens+[i];
 								ChangeDeSigne:=0;Impossible:=0;
@@ -1263,9 +1263,9 @@ cm_PointLibreSurSphere:
 								until (not estdehors) or (Impossible>20);
 							{end;}{*}
 								end;
-					{réels dans [0,1]}
+					{rÃ©els dans [0,1]}
  cm_VariableEntiereLibre:
-				{troisième et quatrième réels associés oU premier}
+				{troisiÃ¨me et quatriÃ¨me rÃ©els associÃ©s oU premier}
 								begin
 								ens:=ens+[i];decalage:=0;
 								ValReference:=cr[OC[i].NuCR+decalage];
@@ -1285,7 +1285,7 @@ cm_PointLibreSurSphere:
  end;
  end;
  dispose(VarLoc);
-end;{µµµ}
+end;{ÂµÂµÂµ}
 {-----------------------------------------------}
 procedure CalculeNombreDaAgiter(fig:PfigureGeospace;PasAgites:shortString;var PourAgiter:TNAChaines;
 					var NombreDAAgiter:byte);
@@ -1326,7 +1326,7 @@ uneDonnee:string;
 			 begin NombreDAAgiter:=NA;exit;end;
 			 end;
 			 end;{of case}
-    end;{i n'est pas un numéro à ne pas agiter}
+    end;{i n'est pas un numÃ©ro Ã  ne pas agiter}
 		end;{**}
 							end;
 		end;
@@ -1411,13 +1411,13 @@ var VarLoc:PVarLoc;
   decalage:=ObjetsAgites[i].TableauCR[j];
   reel:=random;
 	case ObjetsAgites[i].TailleAFF[j] of
- 1:begin newval:=100*reel-50;end;  {réel entre -50 et 50}
- 2:newval:=reel;{réel entre 0 et 1}
+ 1:begin newval:=100*reel-50;end;  {rÃ©el entre -50 et 50}
+ 2:newval:=reel;{rÃ©el entre 0 et 1}
  3:begin newval:=pi*2*reel-pi;end;
- 5:begin newval:=50*reel;end;{réel positif entre 0 et 50}
+ 5:begin newval:=50*reel;end;{rÃ©el positif entre 0 et 50}
  4:begin wo:=random(100);newval:=wo-50{;info(chaine(newval),'')};end;{entier entre -50 et 50}
- 6:begin newval:=360*reel-180;end;  {réel entre -180 et 180}
- 7:begin newval:=180*reel-90;end;  {réel entre -90 et 90}
+ 6:begin newval:=360*reel-180;end;  {rÃ©el entre -180 et 180}
+ 7:begin newval:=180*reel-90;end;  {rÃ©el entre -90 et 90}
  end;{of case}
     with fig^ do cr[OC[numero].NuCR+decalage]:=newVal;
   end;end;
@@ -1465,7 +1465,7 @@ end;
 						signe:=random(2);
 						if signe=0 then signe:=-1;
     						repeat r:=random(10)until r<>0;
-    {réfléchir à comment tirer une pente}
+    {rÃ©flÃ©chir Ã  comment tirer une pente}
 
 											repeat p:=random until p<>0;
 											q:=random(2);
@@ -1585,16 +1585,16 @@ begin
 			With CasContinu do begin
 				With Resultat^do begin
     if NbAffectation>50 then NBAffectation:=50;
-{repérage des agités}k:=0;TestReussi:=true;
+{repÃ©rage des agitÃ©s}k:=0;TestReussi:=true;
 		DonneesAgitees(fig,Agites,PourAgiter,NombreDAAgiter);
 		DonneesButs(fig,FI,Buts,NombreDeButs);
 		if (NombreDAAgiter=ToutAgiter)or(NombreDAAgiter<>NombreDeButs) then
 		 begin
-   {info('Nombre d''objets libres différent du nombre de positions finales.','Animation impossible');}
+   {info('Nombre d''objets libres diffÃ©rent du nombre de positions finales.','Animation impossible');}
 			dispose(VarLoc);TestReussi:=false;exit;end;
   if (NbAffectation<=0)or(NbAffectation>255) then
 		 begin
-   {info('Le nombre de positions intermédiaires doit être entre 0, exclu, et 255.','Animation impossible');}
+   {info('Le nombre de positions intermÃ©diaires doit Ãªtre entre 0, exclu, et 255.','Animation impossible');}
 			dispose(VarLoc);TestReussi:=false;exit;end;
 		Continu:=true;Diviseur:=NBaffectation;SensTri:=SensTrigo;
 		{stockage de la position initiale}
@@ -1645,7 +1645,7 @@ end;
 {-------------------------------------------------------------}
 (*
 Procedure PrepareAtteintPosition(fig:PfigureGeospace;var resultat:PboolRes);
-{cette procédure nettoie la PositionParticuliere récupérée par Stocke pour
+{cette procÃ©dure nettoie la PositionParticuliere rÃ©cupÃ©rÃ©e par Stocke pour
 une utilisation dans AtteintPosition}
 Type PVarLoc=^TVarLoc;
 	TVarLoc=record
@@ -1680,10 +1680,10 @@ begin
 						{fin de la fin}
 						end;
 						cm_PointAcoordonneesEntieres,cm_PointDansCadre:begin
-						{nettoyage du début}
+						{nettoyage du dÃ©but}
 						Nbrecr:=NbrecR-2;
 						For j:=NumCR to NbreCr do LesCr[j]:=LesCr[j+2];
-						{fin du début}
+						{fin du dÃ©but}
 						numcr:=numCR+2;{on conserve le 3 et le 4}
 						{nettoyage de la fin}
 						NbreCr:=NbreCR-(Oc[i].NoCR-4);
@@ -1693,10 +1693,10 @@ begin
 						cm_PointMobileSurSegment,cm_PointMobileSurDroite,cm_PointMobileSurDemiDroite,
 						cm_PointMobileSurCercle,cm_PointMobileSurArc,cm_pointAabscisseEntiere:
 						begin
-						{nettoyage du début}
+						{nettoyage du dÃ©but}
 						Nbrecr:=NbrecR-2;
 						For j:=NumCR to NbreCr do LesCr[j]:=LesCr[j+2];
-						{fin du début}
+						{fin du dÃ©but}
 						numcr:=numCr+1;{on conserve le 3}
 						{nettoyage de la fin}
 						NbreCr:=NbreCR-(Oc[i].NoCR-3);
@@ -1705,10 +1705,10 @@ begin
 						end;
 						cm_VariableEntiere,cm_VariableReelle:
 						begin
-						{nettoyage du début}
+						{nettoyage du dÃ©but}
 						NbreCr:=NbrecR-3;
 						For j:=NumCR to NbreCr do LesCr[j]:=LesCr[j+3];
-						{fin du début}
+						{fin du dÃ©but}
 						numCr:=NumCR+1;{on conserve le 4}
 						{nettoyage de la fin}
 						NbreCr:=NbreCR-(Oc[i].NoCR-4);

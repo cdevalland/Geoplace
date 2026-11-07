@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 07-01-2003}
 unit GPdialog;
@@ -79,31 +79,31 @@ type
     procedure FormShow(Sender: TObject);
     {procedure WMActivate(var Message: TWMActivate); message WM_ACTIVATE;}
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
   cEdit:array[1..10] of Tedit;{copie des autres sous forme de tableau}  
   copieDuDialogue:structureDialogue;
-  lFen,hFen:word;{dimensions de la fenêtre}
+  lFen,hFen:word;{dimensions de la fenÃªtre}
   texteQuelconque:string[80];
-  NumLine:byte;{Index de la ligne de réponse courante}
-	OldNumLine:byte;{Index de la ligne antérieure}
-	yligne:word;{ordonnée de la ligne courante}
+  NumLine:byte;{Index de la ligne de rÃ©ponse courante}
+	OldNumLine:byte;{Index de la ligne antÃ©rieure}
+	yligne:word;{ordonnÃ©e de la ligne courante}
   ExpressionAttendue:boolean;{true si on attend au moins une expression}
   LTexte:word;{longueur d'un pchar}
   xFenRep,lEditRep,yFenInv,yFenRep,longInv:array[0..MaxInvites] of word;
-  {position des invites et des réponses}
+  {position des invites et des rÃ©ponses}
   texteInv:array[0..MaxInvites+1] of mot;
-	ReponsesToutesDessous:boolean;{permet de positionner le début
+	ReponsesToutesDessous:boolean;{permet de positionner le dÃ©but
 			des invites}
-  lMaxInvGd,lMaxInvPt,lMaxInvSeul,lMaxRepGd,lMaxRepPt,lMaxRepMini,lMaxRepSeul:word;{longueur des différents controles
-	si la réponse est attendue à côté, trois possibilités de boîtes ..Gd ..Pt et Mini}
-  xFenRepPt,xFenRepGd,xFenInv,xFenRepSeul,xFenRepMini:word;{position des différents controles}
+  lMaxInvGd,lMaxInvPt,lMaxInvSeul,lMaxRepGd,lMaxRepPt,lMaxRepMini,lMaxRepSeul:word;{longueur des diffÃ©rents controles
+	si la rÃ©ponse est attendue Ã  cÃ´tÃ©, trois possibilitÃ©s de boÃ®tes ..Gd ..Pt et Mini}
+  xFenRepPt,xFenRepGd,xFenInv,xFenRepSeul,xFenRepMini:word;{position des diffÃ©rents controles}
   nbControles:byte;{nombre de Edit et Boutons pour parcourir  avec Tab}
 	{zone du commentaire}
-	xCommentaire,lCommentaire,hCommentaire:word;{paramètres de commentaire}
+	xCommentaire,lCommentaire,hCommentaire:word;{paramÃ¨tres de commentaire}
 	{zone des comboBox}
 	ComboULaMontrer:boolean;{pour afficher ou non le ComboUL}
-	lCombo,hCombo:word;{paramètres de la zone des combobox}
-	xComboRep,xcomboUL,lComboRep,lComboUL:word;{paramètres de la ou des ComboBox pour choix Repere}
+	lCombo,hCombo:word;{paramÃ¨tres de la zone des combobox}
+	xComboRep,xcomboUL,lComboRep,lComboUL:word;{paramÃ¨tres de la ou des ComboBox pour choix Repere}
 {zone des boutons barre d'outils}
 	lBnOutil,hBnOutil:byte;{nbre,largeur,hauteur boutons barre outil pour expression}
   yhBnOutil,ybBnOutil:integer;
@@ -114,16 +114,16 @@ type
 	xBnBas,lBnBas,hBnBas:word;{position,largeur et hauteur des boutons du bas}
 	NbBnBas:byte;{nbre de boutons du bas}
 	hBn:word;{hauteur du domaine des boutons du bas}
-{zone des boutons de côté : E et R}
-	xBnCote,yBnCote:word;{position Boutons de côté}
+{zone des boutons de cÃ´tÃ© : E et R}
+	xBnCote,yBnCote:word;{position Boutons de cÃ´tÃ©}
 	NbBnCote,lBnCote,hBnCote:word;{nbre,largeur et hauteur des boutons de cote}
-	lCote:word;{largeur de la zone des boutons de coté}
+	lCote:word;{largeur de la zone des boutons de cotÃ©}
 {zone de saisie}
-	NbLSaisie,hSaisie,ySaisie,lSaisie:word;{nombre de lignes,paramètres du domaine de saisie}
-  InterBnBas:byte;{dimension des intervalles entre les éléments}
+	NbLSaisie,hSaisie,ySaisie,lSaisie:word;{nombre de lignes,paramÃ¨tres du domaine de saisie}
+  InterBnBas:byte;{dimension des intervalles entre les Ã©lÃ©ments}
 	IdxBn:byte;{index des boutons}
   annulationDemandee:boolean;
-  posDeBut,PosFin:integer;{sélection du TeditActif}
+  posDeBut,PosFin:integer;{sÃ©lection du TeditActif}
   modifierDupliquerEnCours:boolean;
   nomImprimante,nomFigureImprimante:string;
   printDC:hDC;
@@ -139,7 +139,7 @@ type
 	procedure insereMot(bout:mot);{dans le TeditActif}
 	procedure WMSaisie(var Message: TMessage); message WM_user+WM_Saisie;
 	public
-		{ Déclarations publiques}
+		{ DÃ©clarations publiques}
 	end;
 
 procedure GPAfficheDialogue(numeroFigure:word;codeMenu:word);
@@ -159,15 +159,15 @@ uses baseProc,arbana,desexp,destext,GPexecom,GPinterF,GPcreObj,
 const hMin=25;lMin=8;{hauteur et largeur minimum pour les TEdit}
 	hMinCombo=24;lMinCombo=7.5;{hauteur et largeur minimum pour les TComboBox}
 	hCar=16;{hauteur pour nos staticS}
-	DS=3;{decalage de hauteur pour que le texte du static soit à la même
-		 hauteur que le texte d'un edit qui commence sur la même ligne}
-		 {???Ces numéros donnent l'ordre de parcours des boutons
-			à l'aide de la touche tab}
+	DS=3;{decalage de hauteur pour que le texte du static soit Ã  la mÃªme
+		 hauteur que le texte d'un edit qui commence sur la mÃªme ligne}
+		 {???Ces numÃ©ros donnent l'ordre de parcours des boutons
+			Ã  l'aide de la touche tab}
 	InterGd=5;InterPt=3;
 
 var FenetreDuDialogue:TFenDialog;
 
-	{méthodes de TFenDialog}
+	{mÃ©thodes de TFenDialog}
 {-----------------------------------------------------------------}
 procedure TFenDialog.miseAjourSortie;
 var i:integer;
@@ -212,7 +212,7 @@ else with TableDesFigures[numeroFigureClienteDialogue]^ do begin
   Afermer:=true;result:=true;
   CommandePrecedente:=CommandeEnCours;
   if commandeEnCours=cm_creerPrototype then GPdetruitMenuFigure(numeroFigureClienteDialogue);{pour forcer
-  sa recréation au prochain appel du menu interne}
+  sa recrÃ©ation au prochain appel du menu interne}
   if commandeEnCours in ensCmActualiserMenu then actualiseMenuFigure(TableDesFigures[numeroFigureClienteDialogue]);
   figureModifiee:=true;
   case commandeEnCours of
@@ -257,7 +257,7 @@ aideDemandee:=false;
 top:=1;left:=0;
 edit1.autoselect:=false;
 Formule[1]:='PI';Formule[2]:='rac(a)';Formule[3]:='abs(a)';
-Formule[4]:='µ()';Formule[5]:='vec(u)';Formule[6]:='vec(A,B)';
+Formule[4]:='Âµ()';Formule[5]:='vec(u)';Formule[6]:='vec(A,B)';
 Formule[7]:='norm(vec(u))';Formule[8]:='vec(u)&vec(v)';
 hBnOutil:=22{ancienne valeur 24};lBnOutil:=30{ancienne valeur 32};
 lBnBas:=60;hBnBas:=hMin-3;lBnCote:=18;
@@ -364,7 +364,7 @@ if commentaire>0 then begin
 	lMaxrepSeul:=lSaisie;{ce serait idiot de limiter si par ailleurs, la largeur
 	est plus grande que 30}
 	lSaisie:=lSaisie+2*InterPt;
-{prise en compte des boutons du côté}
+{prise en compte des boutons du cÃ´tÃ©}
 	NbBnCote:=1;
 	if ExpressionAttendue then Inc(NbBnCote);
 	lCote:=NbBncote*(lBnCote)+interGd*(NbBnCote-1);
@@ -378,20 +378,20 @@ if commentaire>0 then begin
 						{gd intervalle entre les boutons}
 	inc(NbControles,NbBnBas);
 	hFen:=hFen+hBnBas;
-{prise en compte de la barre de boutons outils pour l'entrée des expressions};
+{prise en compte de la barre de boutons outils pour l'entrÃ©e des expressions};
 	if AvecBarreOutilsExpression and ExpressionAttendue then begin
 		lFen:=round(Max(lFen,NbBnOutil*(lBnOutil+InterPt)-InterPt));
 		hFen:=hFen+2*interGd+hBnOutil;
 	end;
-{on réajuste dans le cas où on attend des expressions et où la limitation
- de la largeur de la zone de saisie est idiote par rapport à la largeur de
- la fenêtre}
+{on rÃ©ajuste dans le cas oÃ¹ on attend des expressions et oÃ¹ la limitation
+ de la largeur de la zone de saisie est idiote par rapport Ã  la largeur de
+ la fenÃªtre}
 	if (lSaisie+interGd+lCote<lFen) and ExpressionAttendue then begin
 		lSaisie:=lFen-interGd-lCote;
 		lMaxRepGd:=lSaisie-lMaxInvGd-3*InterPt;
 		lMaxrepSeul:=lSaisie-2*InterPt;
 	end;
-{détermination finale des paramètres}
+{dÃ©termination finale des paramÃ¨tres}
 	lFen:=LFen+2*InterGd;{pour les bords}
 	hFen:=hfen+2*InterGd;
 	if hcombo>0 then begin xComboRep:=Lfen-InterGd-lcomboRep;
@@ -437,7 +437,7 @@ if hCombo>0 then begin
 				Items.add(reponse);reponse:='';
 			end;
 		until (i=0)or(reponse='');
-		ItemIndex:=0;{sélectionne le premier de la liste}
+		ItemIndex:=0;{sÃ©lectionne le premier de la liste}
 		end;
 	if dlgUL then with LDlg[NbLignes+1],comboUL do	if invite>0 then begin
 		if ComboBoxSurDeuxLignes then	begin
@@ -461,14 +461,14 @@ if hCombo>0 then begin
 				Items.add(reponse);reponse:='';
 			end;
 		until i=0;
-		ItemIndex:=0;{sélectionne le premier de la liste}
+		ItemIndex:=0;{sÃ©lectionne le premier de la liste}
     with TableDesFigures[numeroFigureClienteDialogue]^ do if not comboULaMontrer
     	and modifierDupliquerEnCours and(OC[numObjetAmodifier].nuUL<>0)
     	then comboULAmontrer:=true;
 		visible:=comboULaMontrer;
   end;
 	end;
-{positionnement et préremplissage des Tedit}
+{positionnement et prÃ©remplissage des Tedit}
 for i:=1 to NbLignes do with Ldlg[i] do begin
 	if longRep=0 then longRep:=2;
 	if aCote then
@@ -482,7 +482,7 @@ for i:=1 to NbLignes do with cEdit[i],Ldlg[i] do begin visible:=true;autoselect:
 	width:=lEditRep[i];font.color:=clBlack;font.style:=[fsBold];font.height:=-14;
   font.color:=clNavy;end;
 for i:=NbLignes+1 to 10 do cEdit[i].visible:=false;
-{positionnement des boutons de côté}
+{positionnement des boutons de cÃ´tÃ©}
 xBnCote:=InterGd+lSaisie+InterGd;
 hBnCote:=Round(Min(hSaisie-2*InterPt,60));
 yBnCote:=ySaisie+(hSaisie-hBnCote) div 2;
@@ -586,7 +586,7 @@ if commentaire>0 then begin
 	end;
 {peinture de la zone des comboBox}
 if hcombo>0 then begin
-  {ligne de séparation entre les comboBox et les invites}
+  {ligne de sÃ©paration entre les comboBox et les invites}
   yligne:=hCommentaire+hCombo;
   moveTo(1,yligne-1);pen.color:=clWhite;lineTo(lFen,yligne-1);
   moveTo(1,yligne+1);pen.color:=clBlack;lineTo(lFen,yligne+1);
@@ -594,7 +594,7 @@ if hcombo>0 then begin
   if dlgAvec<>dlg_AvecRien then with LDlg[0] do	if invite>0 then begin
     ExpFormGN(texteInv[0],xcomboRep/larg,(hcommentaire+InterPt+DS)/haut,bleuCR);
 		end;
-	{invite du comboBox de la dernière ligne}
+	{invite du comboBox de la derniÃ¨re ligne}
 	if comboULaMontrer then with LDlg[NbLignes+1] do	if invite>0 then begin
 		if ComboBoxSurDeuxLignes then	begin
 				xComboUL:=lFen-InterGd-lComboUL;yLigne:=hMinCombo+InterPt;
@@ -610,16 +610,16 @@ lineTo(InterGd,ysaisie+hSaisie);
 pen.color:=clwhite;
 lineTo(InterGd+lsaisie,ySaisie+hsaisie);
 lineTo(InterGd+lsaisie,ysaisie);
-{écriture des invites}
+{Ã©criture des invites}
 for i:=1 to NbLignes do begin
   if i=numLine then colExp:=rougeCR else colExp:=bleuCR;
   expformGN(texteInv[i],(xFenInv+1)/larg,(yFenInv[i]+1)/haut,colExp);
   end;
-{ligne de séparation entre les invites et les boutons}
+{ligne de sÃ©paration entre les invites et les boutons}
 yLigne:=ysaisie+hsaisie+interGd;
 moveTo(1,yligne-1);pen.color:=clWhite;lineTo(lFen,yligne-1);
 moveTo(1,yligne+1);pen.color:=clBlack;lineTo(lFen,yligne+1);
-{ligne de séparation entre les boutons et la barre outils}
+{ligne de sÃ©paration entre les boutons et la barre outils}
 if copieduDialogue.AvecBarreOutilsExpression and ExpressionAttendue then begin
 	yLigne:=ysaisie+hsaisie+3*interGd+hBnBas;
   moveTo(1,yligne-1);pen.color:=clWhite;lineTo(lFen,yligne-1);
@@ -638,7 +638,7 @@ if copieduDialogue.AvecBarreOutilsExpression and ExpressionAttendue then begin
 		end;
 	brush.style:=bsclear;
 	end;
-{remise en état du handle (nécessaire?)}
+{remise en Ã©tat du handle (nÃ©cessaire?)}
 SetFontTailleEtType(TailleNormale,Normal);
 SetBkMode(handle,OldBkMode);
 end;end;
@@ -793,12 +793,12 @@ with TableDesFigures[numeroFigure]^, tableDesVariablesPartagees^ do begin
 if fenetreDialogueOuverte and fenetreDuDialogue.modifierDupliquerEnCours then
 	with fenetreDuDialogue do begin
   commandeEnCours:=codeMenu;prepareFenetreDialogue;exit;end;
-{tests particuliers avant ouverture qui peuvent conduire à y renoncer}
+{tests particuliers avant ouverture qui peuvent conduire Ã  y renoncer}
 if (codeMenu=Cm_ModifierParametresPilotage)and(NlibreActif=0) then begin
 	infoNumPhrIcon(MessGoFenetrPasDeLibreActif,MessGoFenetrModifParamPilotage,mb_IconExclamation);
 	exit;end;
 if (codeMenu=Cm_ModifierParametresPilotage)and(OC[NlibreActif].AccesInterdit) then begin
-	infoIcon('Vous n''avez pas accès au paramétrage de '+nomOC(NlibreActif),
+	infoIcon('Vous n''avez pas accÃ¨s au paramÃ©trage de '+nomOC(NlibreActif),
   	phraseDeNumero(MessGoFenetrModifParamPilotage),mb_IconExclamation);
 	exit;end;
 if codeMenu=cm_imprimer then with TableDesFigures[numeroFigure]^ do begin
@@ -811,7 +811,7 @@ if codeMenu=cm_imprimer then with TableDesFigures[numeroFigure]^ do begin
 		  phraseDeNumero(MessGoFenetrImpressionInutile),mb_IconExclamation);
     exit;end;
   end;
-{début de la procédure d'ouverture proprement dite}
+{dÃ©but de la procÃ©dure d'ouverture proprement dite}
 if not autoriseOuvertureFenetreAnnexe(fenetreCourrier,numeroFigure) then exit;
 FenetreDuDialogue:=TFenDialog.Create(nil);
 fenetreDialogueOuverte:=true;

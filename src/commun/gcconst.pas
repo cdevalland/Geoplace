@@ -1,48 +1,48 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 31-03-2004}
 unit gcconst;
 interface
 uses Windows;
 const
-{0:réservé pour langue non détectée}
+{0:rÃ©servÃ© pour langue non dÃ©tectÃ©e}
 Francais=1;Anglais=2;Allemand=3;Italien=4;Espagnol=5;
-{numéros des options des menus de communes à GP32 et GE32}
+{numÃ©ros des options des menus de communes Ã  GP32 et GE32}
 BasePhrTit=4500;{base pour les phrases de titre}
 BasePhrCode=5000;{base pour les phrases de code
-utilisées dans les tests d'existence selon code}
-BasePhrCodeBis=5500;{pour gérer certaines anciennes phrases de code}
-BasePhrPourGP0=6000;{base pour des phrases pour le contrôle GP0}
+utilisÃ©es dans les tests d'existence selon code}
+BasePhrCodeBis=5500;{pour gÃ©rer certaines anciennes phrases de code}
+BasePhrPourGP0=6000;{base pour des phrases pour le contrÃ´le GP0}
 {les menus de la figure}
 cm_PointaAbscisseEntiere=1;
 cm_PointACoordonneesEntieres = 2;
@@ -156,7 +156,7 @@ cm_AutoriserAcces = 109;
 cm_InterdireAcces = 110;
 cm_DeProteger = 111;
 cm_Import = 112;
-cm_F9LongueurSegment = 113;{à supprimer}
+cm_F9LongueurSegment = 113;{Ã  supprimer}
 cm_AffichageLongueurSegment=113;
 cm_ModifierMenus = 114;
 cm_modifierParametresPilotage= 115;
@@ -175,8 +175,8 @@ cm_comTableauDeValeurs=127;
 cm_fonctionDefinieParValeurs=128;
 cm_indicePremierNul=129;
 cm_demiDroiteNommee=130;
-cm_grapheFonction=131;{non déjà créée}
-{à partir d'ici les chaines diffèrent entre le plan et l'espace}
+cm_grapheFonction=131;{non dÃ©jÃ  crÃ©Ã©e}
+{Ã  partir d'ici les chaines diffÃ¨rent entre le plan et l'espace}
 cm_PointLibre = 132;{GP et GE}
 cm_PointDansCadre = 133;{GP}
 cm_PointRepereEspace = 133;{GE}
@@ -361,8 +361,8 @@ cm_comChangementDevue= baseSousMenu+33;
 cm_maillage= baseSousMenu+34;
 MaxMenuModifiableGE = baseSousMenu+34;
 
-{les objets donnés dans les macros pas de phrase-menu associée}
-{ces codes ne doivent pas dépasser 255 en étant supérieurs
+{les objets donnÃ©s dans les macros pas de phrase-menu associÃ©e}
+{ces codes ne doivent pas dÃ©passer 255 en Ã©tant supÃ©rieurs
 aux autres codes d'objets voir ci-dessus actuellement 219}
 BaseCmObjetsDonnes=226;
 cm_pointDonne=BaseCmObjetsDonnes;
@@ -378,9 +378,9 @@ cm_fonctionDonnee=BaseCmObjetsDonnes+9;
 cm_suiteDonnee=BaseCmObjetsDonnes+10;
 cm_fonction2variablesDonnee=BaseCmObjetsDonnes+11;
 cm_fonction3variablesDonnee=BaseCmObjetsDonnes+12;
-cm_fonction2variablesParPrototype=BaseCmObjetsDonnes+13;{pour l'objet résultat}
-cm_fonction3variablesParPrototype=BaseCmObjetsDonnes+14;{pour l'objet résultat}
-cm_fonction1variableParPrototype=BaseCmObjetsDonnes+15;{pour l'objet résultat}
+cm_fonction2variablesParPrototype=BaseCmObjetsDonnes+13;{pour l'objet rÃ©sultat}
+cm_fonction3variablesParPrototype=BaseCmObjetsDonnes+14;{pour l'objet rÃ©sultat}
+cm_fonction1variableParPrototype=BaseCmObjetsDonnes+15;{pour l'objet rÃ©sultat}
 cm_variableMuette=BaseCmObjetsDonnes+16;
 cm_droiteDonnee=BaseCmObjetsDonnes+17;
 cm_segmentDonne =BaseCmObjetsDonnes+18;
@@ -393,7 +393,7 @@ cm_polygoneConvexeDonne=BaseCmObjetsDonnes+24;
 cm_planDonne=BaseCmObjetsDonnes+25;
 cm_complexeDonne=BaseCmObjetsDonnes+26;
 cm_fonctionDeCdansCDonnee=BaseCmObjetsDonnes+27;
-cm_fonctionDeCdansCParPrototype=BaseCmObjetsDonnes+28;{pour l'objet résultat}
+cm_fonctionDeCdansCParPrototype=BaseCmObjetsDonnes+28;{pour l'objet rÃ©sultat}
 cm_variableComplexeMuette=BaseCmObjetsDonnes+29;
 
 {les menus de Geoplace}
@@ -406,9 +406,9 @@ cm_boutonReculeHistorique=BaseMenuGeoplanW+4;
 cm_boutonAideHistorique=BaseMenuGeoplanW+5;
 
 cm_DebutPrototype=1000;
-{attention on a besoin jusqu'à 1050}
+{attention on a besoin jusqu'Ã  1050}
 
-{constantes de phrases d'interface communes à GP32 et GE32}
+{constantes de phrases d'interface communes Ã  GP32 et GE32}
 
 {phrases de commentaire de certains dialogues}
 phrasesInterfaceCommunMin=4000;
@@ -542,8 +542,8 @@ phrasesInterfaceCommunMax=PhrInvCommunesMin+104;
 
 
 {principalement pour les invites de prototype}
-BasePhrInfo=9900;{à transférer au-dessus de 10000
-dès que les phrases de l'espace de cette liste auront été transférées
+BasePhrInfo=9900;{Ã  transfÃ©rer au-dessus de 10000
+dÃ¨s que les phrases de l'espace de cette liste auront Ã©tÃ© transfÃ©rÃ©es
 dans les GPchaines}
 phrInfoAccesInterdit=BasePhrInfo+1;
 phrInfoBloque=BasePhrInfo+2;
@@ -590,7 +590,7 @@ phrInfoNombreComplexe=BasePhrInfo+42;
 phrInfoFonctionDeCdansC=BasePhrInfo+43;
 {phrases d'erreur}
 BaseErreurs=416;
-{motif d'invalidité autorisant la création}
+{motif d'invaliditÃ© autorisant la crÃ©ation}
 er_MotifNonPrecise=baseErreurs;
 er_DemiDroiteInvalide=baseErreurs+1;
 er_PointsConfondus=baseErreurs+2;
@@ -648,7 +648,7 @@ er_tropDaretes=baseErreurs+56;
 er_tropDeCotes=baseErreurs+57;
 er_sommetsCoplanaires=baseErreurs+58;
 er_tropDeFaces=baseErreurs+59;
-er_RayonPositifouNul=baseErreurs+60;{à revoir}
+er_RayonPositifouNul=baseErreurs+60;{Ã  revoir}
 er_VecteursCoplanaires=baseErreurs+61;
 er_PlanInvalide=baseErreurs+62;
 er_DroitesParalleles=baseErreurs+63;
@@ -686,9 +686,9 @@ er_sommetSurArete=baseErreurs+94;
 er_sommetsConfondus=baseErreurs+95;
 
 er_OptionImpossibleDeCreer=baseErreurs+99;
-er_Lim=baseErreurs+100;{si le numéro est supérieur, création impossible,
- s'il est inférieur, l'objet sera HS mais pourra être créé}
- {Erreur interdisant la création}
+er_Lim=baseErreurs+100;{si le numÃ©ro est supÃ©rieur, crÃ©ation impossible,
+ s'il est infÃ©rieur, l'objet sera HS mais pourra Ãªtre crÃ©Ã©}
+ {Erreur interdisant la crÃ©ation}
 er_NomIncorrect=er_lim+1;
 er_creationAbandonnee=er_lim+2;{pas de message dans ce cas}
 er_StructureSaturee=er_lim+3;
@@ -754,12 +754,12 @@ er_virguleHorsFonctionAdeuxVariables=er_lim+62;
 er_nomDuneSuiteIncorrect=er_lim+63;
 er_nomDunObjetExistantNeConvenantPas=er_lim+64;{mauvais genre}
 er_ToucheNonValable=er_lim+65;
-er_toucheReservee=er_lim+66;{commande à acces interdit}
+er_toucheReservee=er_lim+66;{commande Ã  acces interdit}
 er_pointAuLieuDeDroite=er_lim+67;
 er_objetNonAccessible=er_lim+68;
 er_objetNePouvantEtrePilote=er_lim+69;
 er_listesIncompatibles=er_lim+70;
-{les 2 listes ne comportent pas le même nombre d'éléments}
+{les 2 listes ne comportent pas le mÃªme nombre d'Ã©lÃ©ments}
 er_ManqueVariableMuette=er_lim+71;
 er_ObjetNonLibre=er_lim+72;
 er_AffectationImpossible=er_lim+73;
@@ -868,10 +868,10 @@ er_protoInviteManquante=baseErreursPrototype+18;
 {********************************************************}
 
 basePhrasesCommunes=10000;
-{principe : toutes les phrases utilisées par Geoplace ou GE32
-ayant un numéro supérieur à celui-là seront prise dans GP32
-Elles sont réparties en 3 parties : les invites, les erreurs et les autres}
-{à terme, toutes les phrases d'interface seront là}
+{principe : toutes les phrases utilisÃ©es par Geoplace ou GE32
+ayant un numÃ©ro supÃ©rieur Ã  celui-lÃ  seront prise dans GP32
+Elles sont rÃ©parties en 3 parties : les invites, les erreurs et les autres}
+{Ã  terme, toutes les phrases d'interface seront lÃ }
 baseInvitesCommunes=basePhrasesCommunes;
 baseAutresCommunes=basePhrasesCommunes+1000;
 baseErreursCommunes=BasePhrasesCommunes+2000;
@@ -972,7 +972,7 @@ cm_fichier=baseAutresCommunes+1;
 cm_ToutSelectionner=baseAutresCommunes+2;
 cm_redo=baseAutresCommunes+3;
 cm_ListeDesPhrases =baseAutresCommunes+4;
-cm_exit = baseAutresCommunes+5;{à faire}
+cm_exit = baseAutresCommunes+5;{Ã  faire}
 cm_fileSaveAs = baseAutresCommunes+6;
 cm_fileSave = baseAutresCommunes+7;
 cm_FileNew = baseAutresCommunes+8;{sans doute inutile}
@@ -991,7 +991,7 @@ phrFiltreEnregistrerImage = baseAutresCommunes+20;
 phrToucheCommandeDejaUtilisee=baseAutresCommunes+21;
 
 BaseMenuEditeur=baseAutresCommunes+50;
-{pour l'éditeur de texte}
+{pour l'Ã©diteur de texte}
 cm_AideEditeur=BaseMenuEditeur;
 cm_HelpTexteEditeur=BaseMenuEditeur+1;
 cm_PrintTexteEditeur=BaseMenuEditeur+3;
@@ -1207,8 +1207,8 @@ survolBoutonPlanDeFaceMaintenuGeoplace=BaseGeoplace+37;
 survolBoutonPlanIsoleGeoplace=BaseGeoplace+38;
 figureGeoplanOuGeospace=BaseGeoplace+39;
 texteErroneAcorriger=BaseGeoplace+40;
-itemFermer=BaseGeoplace+41;{utilisé dans GPEdit et GEedit}
-itemAutreTexte=BaseGeoplace+42;{utilisé dans GPEdit et GEedit}
+itemFermer=BaseGeoplace+41;{utilisÃ© dans GPEdit et GEedit}
+itemAutreTexte=BaseGeoplace+42;{utilisÃ© dans GPEdit et GEedit}
 phrTexteAuxiliaireModifie=BaseGeoplace+43;
 phrTitAidePourPrototype=BaseGeoplace+44;
 phrBtnAideGenerale=BaseGeoplace+45;
@@ -1253,11 +1253,11 @@ PhrGP0DessinPassif=BasePhrPourGP0;{Pour GP0}
 
 {*******************************************************}
 {********************************************************}
-{********* Constantes non associées à des phrases ******}
+{********* Constantes non associÃ©es Ã  des phrases ******}
 {********************************************************}
 {********************************************************}
 
- {Constantes utilisées dans des messages utilisateur}
+ {Constantes utilisÃ©es dans des messages utilisateur}
   wm_Saisie=1001;
 	id_SaisieOk=1002;
 	id_SaisieAnnuler=1003;
@@ -1276,14 +1276,14 @@ PhrGP0DessinPassif=BasePhrPourGP0;{Pour GP0}
   id_fermeBoiteRappelPour=3;
   id_fermeBoiteDeStyle=4;
   id_importationAintegrer=5;
-  {constantes à partir de 1050 définies dans baseType
+  {constantes Ã  partir de 1050 dÃ©finies dans baseType
   et en usage commun dans GP32 etGE32}
 
  {constantes de windows }
 	wm_First    = $0000;  { $0000-$7FFF window messages }
 
   Timer_Id  = 271;
-Timer_wmSize = Timer_Id+1;{utilisé par gpfenFig pour rafraichissements}
+Timer_wmSize = Timer_Id+1;{utilisÃ© par gpfenFig pour rafraichissements}
 
   {constantes de genre pour GP et GE}
 	ge_point=1;
@@ -1328,7 +1328,7 @@ Timer_wmSize = Timer_Id+1;{utilisé par gpfenFig pour rafraichissements}
  {utile pour rechercheObjet de GPObjCli et GEobjCli}
 TypSel_FenSaisie=1;
 TypSel_FenStyle=2;
- {pour les types de copie ajustée}
+ {pour les types de copie ajustÃ©e}
  typCopie_BitmapCouleurAjustee=1;
  typCopie_VectoriseeCouleur=2;
  typCopie_VectoriseeNoirEtBlanc=3;
@@ -1344,7 +1344,7 @@ Dlg_AvecOuvertFerme=50;
 Dlg_AvecTypeCopie=51;
 Dlg_AvecLargeurImage=52;
 
-	{Constantes de sélection (Yves)}
+	{Constantes de sÃ©lection (Yves)}
 	 Sel_Tout=0;
 	 Sel_Point=1;{tous les points (y compris o)}
 	 Sel_Cercle=3;{tous les cercles}
@@ -1352,20 +1352,20 @@ Dlg_AvecLargeurImage=52;
 	 Sel_Repere=5;
 	 Sel_RepereON=6;
 	 Sel_Cadre=7;{objets pouvant limiter des dessins}
-	 Sel_PointPlanNomme=8;{points et plans nommés}
+	 Sel_PointPlanNomme=8;{points et plans nommÃ©s}
 	 Sel_PilotepourLieu=9;{tous les points mobiles sur segment, cercle, arc
-		et les variables réelles/choix du point ou de la variable pilote}
-	 Sel_PointSegment=10;{tous les points ou segments/milieu ou diamètre}
+		et les variables rÃ©elles/choix du point ou de la variable pilote}
+	 Sel_PointSegment=10;{tous les points ou segments/milieu ou diamÃ¨tre}
 	 Sel_PointDemidroite=11;{/choix de la demidr sur laquelle est un point mobile}
 	 Sel_PointDroite=12;{/idem pour point sur droite ou intersection de droite}
-	 {Sel_PointSegmentDemidroiteDroite=13;{/choix de direction de parallélisme}
+	 {Sel_PointSegmentDemidroiteDroite=13;{/choix de direction de parallÃ©lisme}
 	 Sel_Transformation=14;{/pour ensemble image}
 	 Sel_Scalaire=15;
    Sel_DessineNP=16;
-	 Sel_Dessinable=17;{non utilisé dans GPinterF}
-	 Sel_Tracable=18;{liste avec séparateur}
+	 Sel_Dessinable=17;{non utilisÃ© dans GPinterF}
+	 Sel_Tracable=18;{liste avec sÃ©parateur}
 	 sel_Retirable=19;
-	 Sel_Renommable=20;{liste avec séparateur}
+	 Sel_Renommable=20;{liste avec sÃ©parateur}
 	 Sel_PointOuDroiteAvecRepere=21;
 	 Sel_suite=22;{objet unique}
 	 Sel_pointOuPlanAvecRepere=23;
@@ -1376,22 +1376,22 @@ Dlg_AvecLargeurImage=52;
 	 sel_polygonePourLibre=28;
 	 sel_pourPolyedreEnveloppe=29;
 	 sel_pourPolygoneEnveloppe=30;
-		 {constantes de sélection en vue d'une modification (Style)
-	 ou d'une redefinition donc ne concerne que les objets non-préservés (NP)}
-	 Sel_DessinableNP=51;{tous les objets dessinables NP plus oxy}{liste avec séparateur}
-	 Sel_LignecontinueNP=52;{tout(NP)sauf points(et repères et maillage?)}
+		 {constantes de sÃ©lection en vue d'une modification (Style)
+	 ou d'une redefinition donc ne concerne que les objets non-prÃ©servÃ©s (NP)}
+	 Sel_DessinableNP=51;{tous les objets dessinables NP plus oxy}{liste avec sÃ©parateur}
+	 Sel_LignecontinueNP=52;{tout(NP)sauf points(et repÃ¨res et maillage?)}
 	 Sel_LignenoncontinueNP=53;{droites,demidr,seg,courbe,maillage}
 	 Sel_PointNP=54;
 	 Sel_DroitenommeeNP=55;{redefinition de droites}
 	 Sel_CercleNP=56;{tous les cercles}
 	 Sel_ArcNP=57;{tous les arcs}
-	 Sel_RepereNP=58;{y compris oxy/style gradué ou quadrillé}
-	 Sel_ReperecreeNP=59;{/style non gradué}
-	 Sel_CadreNP=60;{/redéfinition de cadre}
-	 Sel_CourbeNP=61;{graphes et lieu/ pour redéfinir}
+	 Sel_RepereNP=58;{y compris oxy/style graduÃ© ou quadrillÃ©}
+	 Sel_ReperecreeNP=59;{/style non graduÃ©}
+	 Sel_CadreNP=60;{/redÃ©finition de cadre}
+	 Sel_CourbeNP=61;{graphes et lieu/ pour redÃ©finir}
 	 Sel_PolygoneNP=62;
    Sel_RectangleNP=63;
-   Sel_RectangleCadreNP=64;{/pour style "ombré"}
+   Sel_RectangleCadreNP=64;{/pour style "ombrÃ©"}
 	 Sel_RemplissableNP=65;{cercle,arc,cadre(?),polygone}
 	 Sel_TransformationNP=66;
 	 Sel_ScalaireNP=67;
@@ -1400,7 +1400,7 @@ Dlg_AvecLargeurImage=52;
 	 sel_sphereNP=70;
    Sel_PlanNP=71;
 	 Sel_AffichageNP=72;
-	 {Constantes de sélection des objets pilotables}
+	 {Constantes de sÃ©lection des objets pilotables}
 	 Sel_PointsPilotables=73;
 	 Sel_VariablesPilotables=74;
 	 Sel_Pilotable=75;
@@ -1444,21 +1444,21 @@ Dlg_AvecLargeurImage=52;
    Sel_fonctionDeCdansC=113;
    ensSelListeAvecSeparateur=[Sel_DessinableNP,Sel_Affectablesalea,Sel_Memorisables,
    Sel_Tracable,Sel_Pilotable];
-   {les codes de sélection de cet ensemble doivent provoquer les actions suivantes :
-   - si un objet est sélectionné alors que la ligne
-   n'est pas vide, un séparateur doit être ajouté s'il n'y est pas déjà
-   - le nom doit être mis avec si nécessaire parenthèses ou crochets}
+   {les codes de sÃ©lection de cet ensemble doivent provoquer les actions suivantes :
+   - si un objet est sÃ©lectionnÃ© alors que la ligne
+   n'est pas vide, un sÃ©parateur doit Ãªtre ajoutÃ© s'il n'y est pas dÃ©jÃ 
+   - le nom doit Ãªtre mis avec si nÃ©cessaire parenthÃ¨ses ou crochets}
    ensSelListeObjetSimple=[Sel_Cercle,Sel_Arc,Sel_Repere,Sel_Cadre,Sel_PilotepourLieu,
    	Sel_Transformation,Sel_Scalaire,Sel_VariablesPilotables,Sel_PointsPilotables];
-   {Les codes de sélection de cet ensemble doivent provoquer les actions suivantes :
-   - Le nom de l'objet sélectionné remplace la réponse précédente
-   - Passage automatique à la réponse suivante}
+   {Les codes de sÃ©lection de cet ensemble doivent provoquer les actions suivantes :
+   - Le nom de l'objet sÃ©lectionnÃ© remplace la rÃ©ponse prÃ©cÃ©dente
+   - Passage automatique Ã  la rÃ©ponse suivante}
    ensSelPointsLigne=[Sel_PointSegment,Sel_PointDemidroite,Sel_PointDroite];
-   {les codes de sélection de cet ensemble doivent provoquer les actions suivantes :
-   - Si l'objet sélectionné est une ligne, il remplace la réponse et on passe à la ligne
-   - Si l'objet sélectionné est un point et que la réponse n'était pas vide :
-     - si la réponse contenait un point, on ajoute l'autre et on passe à la ligne
-     - si la réponse contenait une ligne, on la remplace par le nom du point}
+   {les codes de sÃ©lection de cet ensemble doivent provoquer les actions suivantes :
+   - Si l'objet sÃ©lectionnÃ© est une ligne, il remplace la rÃ©ponse et on passe Ã  la ligne
+   - Si l'objet sÃ©lectionnÃ© est un point et que la rÃ©ponse n'Ã©tait pas vide :
+     - si la rÃ©ponse contenait un point, on ajoute l'autre et on passe Ã  la ligne
+     - si la rÃ©ponse contenait une ligne, on la remplace par le nom du point}
    {---------------------------------------------------------------------}
 implementation
 Begin end.

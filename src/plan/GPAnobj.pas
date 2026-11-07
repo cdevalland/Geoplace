@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 06-04-2004}
 unit GPanobj;
@@ -36,13 +36,13 @@ interface
 uses winDows,GCconst,GPconst,baseProc,baseType,GPatome,GPensCm,GPNumero,
 	GPtype,GPbasCal,GPconstr,GPctExpr,GPctrl,desText,GPmodele,GPfonction;
 
-{ces deux fonctions sont reportées dans BaseProc
+{ces deux fonctions sont reportÃ©es dans BaseProc
 function phraseRemplieSimple(numPhrase:word;donnees:string):string; export;
 function phraseRemplie(numPhrase:word;donnees:string;tab:byte):string; export;
 }procedure AnalyseObjet(fig:PfigureGeoplan;num:byte;var ch:shortString);
 		export;
 {function TexteExpression(fig:PfigureGeoplan;NumEx:word;pourDessin:boolean):mot;
- déménagée dans GPctrl} {sans le ; final}
+ dÃ©mÃ©nagÃ©e dans GPctrl} {sans le ; final}
 function phraseObjetSansAttributs(fig:PfigureGeoplan;num:byte):ANSIstring;export;
 function phraseInfoObjet(fig:PfigureGeoplan;num:byte):ANSIstring;
 function phraseObjet(fig:PfigureGeoplan;num:byte):ANSIstring;export;
@@ -53,10 +53,10 @@ const largeurDefaut=77;
 var largeurPourDessin:byte;
 
 implementation
-var incPhrase:byte;{utilisée pour incrémenter le numéro de phrase dans le cas
-du graphe d'une fonction définie par valeurs. Cette variable est presque toujours nulle.
-Pour le cas précédemment cité, elle sera égaleà 2 voir gincH
-L'incrémentation est décidée dans analyseObjetGénéral pour cm_Courbegraphe} 
+var incPhrase:byte;{utilisÃ©e pour incrÃ©menter le numÃ©ro de phrase dans le cas
+du graphe d'une fonction dÃ©finie par valeurs. Cette variable est presque toujours nulle.
+Pour le cas prÃ©cÃ©demment citÃ©, elle sera Ã©galeÃ  2 voir gincH
+L'incrÃ©mentation est dÃ©cidÃ©e dans analyseObjetGÃ©nÃ©ral pour cm_Courbegraphe} 
 
 function phraseRemplieSimpleAvecPhrase(phrase,donnees:shortString):shortString;
 var i,nuBout,poBout:byte;donnee:shortString;
@@ -84,7 +84,7 @@ phraseRemplieSimplePourDessin:=phrase;end;
 {-----------------------------------------------------------------}
 (*
 function phraseRemplie(numPhrase:word;donnees:string;tab:byte):string;
-{tab indique le nombre d'espaces à insérer éventuellement en début de ligne}
+{tab indique le nombre d'espaces Ã  insÃ©rer Ã©ventuellement en dÃ©but de ligne}
 var i:byte;
 begin donnees:=phraseRemplieSimple(numPhrase,donnees);
 for i:=1 to tab do insert(' ',donnees,1);phraseRemplie:=#13#10+donnees;end;
@@ -111,13 +111,13 @@ end{of case};end;end;
 function TexteExpressionFonction(fig:PfigureGeoplan;numEx:word;
 				 pourDessin,casTeta:boolean;NbVarMu:byte):string;
 {expression seulement}
-{numEx: n° de l'expression de la fonction à écrire}
+{numEx: nÂ° de l'expression de la fonction Ã  Ã©crire}
 var i,po,num:byte;texte1,texte2,ls,lf:shortString;c,ci,cj:char;var1,ch:chaine10;j:word;
-  var2,var3:char;premNonMu:char;{première lettre B ou C ou D non variable muette}
+  var2,var3:char;premNonMu:char;{premiÃ¨re lettre B ou C ou D non variable muette}
 begin texte1:='';texte2:='';var2:=' ';var3:=' ';
 with fig^,Ex[NumEx] do if EXnoCH>0 then
 	for j:=ExNuCh to ExNuCh+ExNoCh-1 do texte1:=texte1+CHEX[j];
-{texte1 est le texte de la fonction où les var sont codées et la var muette en tête}
+{texte1 est le texte de la fonction oÃ¹ les var sont codÃ©es et la var muette en tÃªte}
 if pourDessin then remplacePetit2(texte1);
 lf:='';ls:='';if pos(sp_i,texte1)>0 then ls:='i,';
 remplaceSp_i(texte1);
@@ -129,7 +129,7 @@ with fig^,Ex[NumEx] do begin premNonMu:='B';
   if NbVarMu>2 then begin var3:=texte1[1];delete(texte1,1,1);ls:=ls+var3+',';
   	premNonMu:='D';end;
 	if ExnoBC=0 then texte2:=texte1 {fonction constante ex f(x)=3+sqrt(2)}
-	else  {il y a au moins un antécédent} begin
+	else  {il y a au moins un antÃ©cÃ©dent} begin
 		if pourDessin then begin {rajouteDist}
 			po:=1;
 			while po<length(texte1) do begin
@@ -142,7 +142,7 @@ with fig^,Ex[NumEx] do begin premNonMu:='B';
 			inc(po);end;
 		end;
 		if pourDessin then for i:=1 to BC[EXnuBC+1] do begin
-		 {récolte des noms des antécédents pour le dessin}
+		 {rÃ©colte des noms des antÃ©cÃ©dents pour le dessin}
 			num:=BC[EXnuBC+2+i];case OC[num].genre of
 				ge_fonction,ge_fonctionA2variables,ge_fonctionA3variables,
           ge_fonctionDeCdansC:lf:=lf+nomOc(num)+',';
@@ -155,17 +155,17 @@ with fig^,Ex[NumEx] do begin premNonMu:='B';
 				'C':texte2:=texte2+var3;
 				end
 			else {parametre} begin num:=BC[ExnuBC+ord(c)-(62+NbVarMu)];
-						 {numéro de l'antécédent correspondant à la lettre}
-					texte2:=texte2+nomOc(num);{remplacer la lettre par le nom de l'antécédent}
+						 {numÃ©ro de l'antÃ©cÃ©dent correspondant Ã  la lettre}
+					texte2:=texte2+nomOc(num);{remplacer la lettre par le nom de l'antÃ©cÃ©dent}
 					if pourDessin and (OC[num].genre=ge_suite) then
 						texte2:=texte2+sp_indice;
 					end;
 			end;{for}
-		end;{cas général}
+		end;{cas gÃ©nÃ©ral}
 	end;
 if pourDessin then begin parentheseTermeSuite(texte2);
-	if ls<>'' then Delete(ls,length(ls),1); {retirer la virgule à la fin}
-	if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule à la fin}
+	if ls<>'' then Delete(ls,length(ls),1); {retirer la virgule Ã  la fin}
+	if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule Ã  la fin}
 	if ls<>'' then begin texte2:=texte2+#255+'s:'+ls;
 			if lf<>'' then texte2:=texte2+#255+'f:'+lf;end
 		else if lf<>'' then texte2:=texte2+#255+'f:'+lf;
@@ -176,15 +176,15 @@ end;
 {-----------------------------------------------------------------}
 function TexteExpressionTermeDindiceN(fig:PfigureGeoplan;numObj:byte;
 				 pourDessin,pourModifierDupliquer:boolean):string;
-{égalité du type U(n)=...}
-{numEx: n° de l'expression de la fonction à écrire}
+{Ã©galitÃ© du type U(n)=...}
+{numEx: nÂ° de l'expression de la fonction Ã  Ã©crire}
 var i,po,num:byte;texte1,texte2,ls,lf:shortString;c,ci,cj:char;nomObj,ch:chaine10;
 	j:word;NbVarMu:byte;
-	premNonMu:char;{première lettre B ou C ou D non variable muette}
+	premNonMu:char;{premiÃ¨re lettre B ou C ou D non variable muette}
 begin texte1:='';texte2:='';
 with fig^,OC[numObj],Ex[NuEx+1] do if EXnoCH>0 then
 	for j:=ExNuCh to ExNuCh+ExNoCh-1 do texte1:=texte1+CHEX[j];
-{texte1 est le texte codées et la var muette en tête}
+{texte1 est le texte codÃ©es et la var muette en tÃªte}
 if pourDessin then remplacePetit2(texte1);
 lf:='';ls:='';if pos(sp_i,texte1)>0 then ls:='i,';
 remplaceSp_i(texte1);
@@ -200,7 +200,7 @@ with fig^,OC[numObj],Ex[NuEx+1] do begin
 		end;
 	premNonMu:='A';inc(premNonMu,NbVarMu);
 	if ExnoBC=0 then texte2:=texte1 {fonction constante ex f(x)=3+sqrt(2)}
-	else  {il y a au moins un antécédent} begin
+	else  {il y a au moins un antÃ©cÃ©dent} begin
 		if pourDessin then begin {rajouteDist}
 			po:=1;
 			while po<length(texte1) do begin
@@ -213,7 +213,7 @@ with fig^,OC[numObj],Ex[NuEx+1] do begin
 			inc(po);end;
 		end;
 		if pourDessin then for i:=1 to BC[EXnuBC+1] do begin
-		 {récolte des noms des antécédents pour le dessin}
+		 {rÃ©colte des noms des antÃ©cÃ©dents pour le dessin}
 			num:=BC[EXnuBC+2+i];case OC[num].genre of
 				ge_fonction,ge_fonctionA2variables,ge_fonctionA3variables,
           ge_fonctionDeCdansC:lf:=lf+nomOc(num)+',';
@@ -226,18 +226,18 @@ with fig^,OC[numObj],Ex[NuEx+1] do begin
 				'C':texte2:=texte2+nomObj+'(n-2)';
 				end
 			else {parametre} begin num:=BC[ExnuBC+ord(c)-(62+nbVarMu)];
-				{numéro de l'antécédent correspondant à la lettre}
-				texte2:=texte2+nomOc(num);{remplacer la lettre par le nom de l'antécédent}
+				{numÃ©ro de l'antÃ©cÃ©dent correspondant Ã  la lettre}
+				texte2:=texte2+nomOc(num);{remplacer la lettre par le nom de l'antÃ©cÃ©dent}
 				if pourDessin and (OC[num].genre=ge_suite) then
 					texte2:=texte2+sp_indice;
 				end;
 		end;{for}
-	end;{cas général}
+	end;{cas gÃ©nÃ©ral}
 	if not pourModifierDupliquer then
 		texte2:=nomObj+'(n)='+texte2;{on remet U(n)= devant}
 	end;{with fig^}
 if pourDessin then begin parentheseTermeSuite(texte2);
-	if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule à la fin}
+	if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule Ã  la fin}
 	if ls<>'' then begin texte2:=texte2+#255+'s:'+ls;
 			if lf<>'' then texte2:=texte2+#255+'f:'+lf;end
 		else if lf<>'' then texte2:=texte2+#255+'f:'+lf;
@@ -269,7 +269,7 @@ if pourDessin then begin {rajouteDist}
 			inc(po);end;
 		end;
 if pourDessin then for i:=1 to BC[EXnuBC+1] do begin
-		 {récolte des noms des antécédents pour le dessin}
+		 {rÃ©colte des noms des antÃ©cÃ©dents pour le dessin}
 			num:=BC[EXnuBC+2+i];case OC[num].genre of
 				ge_fonction,ge_fonctionA2variables,ge_fonctionA3variables,
           ge_fonctionDeCdansC:lf:=lf+nomOc(num)+',';
@@ -279,9 +279,9 @@ for i:=1 to length(texte1) do begin c:=texte1[i];
 		'A':texte2:=texte2+'X';
 		'B':texte2:=texte2+'Y';
 		'C'..'Z':begin num:=BC[ExnuBC+1+ord(c)-65];
-			 {numéro de l'antécédent correspondant à la lettre}
+			 {numÃ©ro de l'antÃ©cÃ©dent correspondant Ã  la lettre}
 			 texte2:=texte2+nomOc(num);
-				{remplacer la lettre par le nom de l'antécédent}
+				{remplacer la lettre par le nom de l'antÃ©cÃ©dent}
 			 if pourDessin and (OC[num].genre=ge_suite) then
 						texte2:=texte2+sp_indice;
 		 end
@@ -289,8 +289,8 @@ for i:=1 to length(texte1) do begin c:=texte1[i];
 	end;{case c of}
 end;
 if pourDessin then begin parentheseTermeSuite(texte2);
-	if ls<>'' then Delete(ls,length(ls),1); {retirer la virgule à la fin}
-	if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule à la fin}
+	if ls<>'' then Delete(ls,length(ls),1); {retirer la virgule Ã  la fin}
+	if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule Ã  la fin}
 	texte2:=texte2+#255+'s:'+ls;
   if lf<>'' then texte2:=texte2+#255+'f:'+lf;
 	texte2:='\'+texte2+'\';
@@ -299,7 +299,7 @@ texteEquationDroite:=texte2+';';
 end;end;
 {-----------------------------------------------------------------}
 function nomAvecFrere(fig:PfigureGeoplan;num:byte):chaine10;
-{pour compléter intersection double dans modifierDupliquer}
+{pour complÃ©ter intersection double dans modifierDupliquer}
 var i:byte;
 begin with fig^ do begin
 for i:=premOC to NbOC do if (i<>num)and(OC[i].code=OC[num].code)
@@ -317,46 +317,46 @@ var nom:mot;i,NbObj,numRelEX,numAN:byte;
 
 	function no(n:byte):chaine10;  begin no:=fig^.nomOCavecVec(n);end;
 
-	function noS(n:byte):mot; {cas d'un identificateur à écrire seul}
+	function noS(n:byte):mot; {cas d'un identificateur Ã  Ã©crire seul}
 	begin if not pourDessin then noS:=no(n) else
 		if (fig^.OC[n].genre=ge_vecteur)or(n in [2,3]) then noS:='\'+no(n)+'\'
 		else noS:='\'+no(n)+#255+'s:'+no(n)+'\';end;
 
-	function noR(n1:byte):mot;{n1 est relatif à OC[num]}
+	function noR(n1:byte):mot;{n1 est relatif Ã  OC[num]}
 	begin with fig^,OC[num] do noR:=noS(AN[nuAN+n1-1]);end;
 
 	function noUL:mot;
 	begin with fig^,OC[num] do noUL:=noS(nuUL)+';';end;
 
-	function no2R(n1,n2:byte):mot;{n1 et n2 sont relatifs à OC[num]}
+	function no2R(n1,n2:byte):mot;{n1 et n2 sont relatifs Ã  OC[num]}
 	begin no2R:=noR(n1)+noR(n2);end;
 
-	function no3R(n1,n2,n3:byte):mot;{n1, n2 et n3 sont relatifs à OC[num]}
+	function no3R(n1,n2,n3:byte):mot;{n1, n2 et n3 sont relatifs Ã  OC[num]}
 	begin no3R:=noR(n1)+noR(n2)+noR(n3);end;
 
-	function noP(n1:byte):mot;{n1 est relatif à OC[num]}
+	function noP(n1:byte):mot;{n1 est relatif Ã  OC[num]}
 	begin noP:=noR(n1)+';';end;
 
-	function noV(n1:byte):mot;{n1 est relatif à OC[num]}
+	function noV(n1:byte):mot;{n1 est relatif Ã  OC[num]}
 	begin noV:=noR(n1)+', ';end;
 
-	function no2P(n1,n2:byte):mot;{n1 et n2 sont relatifs à OC[num]}
+	function no2P(n1,n2:byte):mot;{n1 et n2 sont relatifs Ã  OC[num]}
 	begin no2P:=no2R(n1,n2)+';';end;
 
-  function noSg(n1,n2:byte):mot;{n1 et n2 sont relatifs à OC[num]}
+  function noSg(n1,n2:byte):mot;{n1 et n2 sont relatifs Ã  OC[num]}
 	begin with fig^,OC[num] do if AN[nuAN+n2-1]=0 then noSg:=noP(n1)
 	else if pourModifierDupliquer then noSg:=no2P(n1,n2)
 	else noSg:='['+no2R(n1,n2)+'];';end;
 
-	function no3P(n1,n2,n3:byte):mot;{n1, n2 et n3 sont relatifs à OC[num]}
+	function no3P(n1,n2,n3:byte):mot;{n1, n2 et n3 sont relatifs Ã  OC[num]}
 	begin no3P:=no3R(n1,n2,n3)+';';end;
 
-	function nomDr(n1,n2:byte):mot;{n1 et n2 sont relatifs à OC[num]}
+	function nomDr(n1,n2:byte):mot;{n1 et n2 sont relatifs Ã  OC[num]}
 	begin with fig^,OC[num] do if AN[nuAN+n2-1]=0 then nomDr:=noP(n1)
 	else if pourModifierDupliquer then nomDr:=no2P(n1,n2)
 	else nomDr:='('+no2R(n1,n2)+');';end;
 
-	function nomDdr(n1,n2:byte):mot;{n1 et n2 sont relatifs à OC[num]}
+	function nomDdr(n1,n2:byte):mot;{n1 et n2 sont relatifs Ã  OC[num]}
 	begin with fig^,OC[num] do if AN[nuAN+n2-1]=0 then nomDdr:=noP(n1)
 	else if pourModifierDupliquer then nomDdr:=no2P(n1,n2)
 	else nomDdr:='['+no2R(n1,n2)+');';end;
@@ -393,7 +393,7 @@ var nom:mot;i,NbObj,numRelEX,numAN:byte;
 	else if pourModifierDupliquer then no1ou2:=''
 	else no1ou2:=c+';';end;
 
-	function tex(n1:byte):string;{relatif à OC[num]}
+	function tex(n1:byte):string;{relatif Ã  OC[num]}
 	begin with fig^,OC[num] do tex:=texteExpression(fig,nuEX+n1-1,pourDessin);end;
 	function texP(n1:byte):string;	begin texP:=tex(n1)+';';end;
 	function texV(n1:byte):string;	begin texV:=tex(n1)+', ';end;
@@ -409,7 +409,7 @@ var nom:mot;i,NbObj,numRelEX,numAN:byte;
 	function texFCasTeta(n1:byte):string;  begin with fig^,OC[num] do
 	texFCasTeta:=texteExpressionFonction(fig,nuEX+n1-1,pourDessin,true,1);end;
 
-	function noRavecCrochets(n1:byte):mot;{n1 est relatif à OC[num]}
+	function noRavecCrochets(n1:byte):mot;{n1 est relatif Ã  OC[num]}
 	begin with fig^ do begin n1:=AN[OC[num].nuAN+n1-1];{n1 devient absolu}
 	case OC[n1].code of
 		cm_Droites2pts:noRavecCrochets:='('+noS(AN1(n1))+noS(AN2(n1))+')';
@@ -418,7 +418,7 @@ var nom:mot;i,NbObj,numRelEX,numAN:byte;
 		else noRavecCrochets:=noS(n1);end;end;end;
 
 	function  ListeAnte(n1,n2:byte):string;
-	{antécédents de n1 à n2 (relatif) de OC[num], séparés par des virgules}
+	{antÃ©cÃ©dents de n1 Ã  n2 (relatif) de OC[num], sÃ©parÃ©s par des virgules}
 	var i:integer;Liste:string;
 	begin Liste:=noRavecCrochets(n1);
 	for i:=n1+1 to n2 do Liste:=Liste+', '+noRavecCrochets(i);
@@ -483,10 +483,10 @@ case code of
 	cm_PointMobileSurDemiDroite:ch:=nomDdr(1,2);{demi-droite}
 	cm_PointMobileSurCercle,cm_PointMobileSurArc,cm_PointDansCadre,
 	cm_PointACoordonneesEntieres,cm_CentreCerclePredefini
-		:ch:=noP(1);{antécédent unique}
+		:ch:=noP(1);{antÃ©cÃ©dent unique}
 	cm_PointRepereSurCercle:ch:=noUA+noP(1)+texP(1);{UA;cercle;angle/ox}
 	cm_PointRepereSurDroite:ch:=nomDr(1,2)+TexP(1);{droite;abscisse}
-	cm_PointRepereDansPlan:ch:=noP(1)+texP(1)+texP(2);{repère;abscisse;ordonnée}
+	cm_PointRepereDansPlan:ch:=noP(1)+texP(1)+texP(2);{repÃ¨re;abscisse;ordonnÃ©e}
 	cm_barycentre:begin for i:=1 to noAN do begin ch:=ch+'('+noR(i)+','+tex(i)+')';
 		if i<noAN then ch:=ch+' ';end;ch:=ch+';';end;
 	cm_PointRepereSurDemiDroite:ch:=noUL+nomDdr(1,2)+texP(1);{UL;demi-droite;abscisse}
@@ -497,85 +497,85 @@ case code of
 	cm_InterCC1pt:ch:=noP(1)+noP(2)+noP(3);{cercles;point connu}
 	cm_CentreDeGravite,cm_CentreCercleInscrit,cm_CentreCercleCirconscrit,
 	cm_Orthocentre:ch:=no3P(1,2,3);{triangle}
-	cm_ParPredefinie:ch:=noP(2)+noP(1);{transformation;antécédent}
-	cm_ParTranslation:ch:=texP(1)+noP(1);{vecteur;antécédent}
+	cm_ParPredefinie:ch:=noP(2)+noP(1);{transformation;antÃ©cÃ©dent}
+	cm_ParTranslation:ch:=texP(1)+noP(1);{vecteur;antÃ©cÃ©dent}
 	cm_ParTranslationPointImage:ch:=noP(2)+noP(3)+noP(1);
-		{pointt;image de ce point;antécédent}
-	cm_ParSymetrieCentrale:ch:=noP(2)+noP(1);{centre;antécédent}
-	cm_ParSymetrieAxiale,cm_ParProjection:ch:=nomDR(2,3)+noP(1);{droite;antécédent}
-	cm_ParHomRapport:ch:=noP(2)+texP(1)+noP(1);{centre;rapport;antécédent}
+		{pointt;image de ce point;antÃ©cÃ©dent}
+	cm_ParSymetrieCentrale:ch:=noP(2)+noP(1);{centre;antÃ©cÃ©dent}
+	cm_ParSymetrieAxiale,cm_ParProjection:ch:=nomDR(2,3)+noP(1);{droite;antÃ©cÃ©dent}
+	cm_ParHomRapport:ch:=noP(2)+texP(1)+noP(1);{centre;rapport;antÃ©cÃ©dent}
 	cm_ParHomImage,cm_ParSimilitudeCentrePointImage:ch:=noP(2)+noP(3)+noP(4)+noP(1);
-		{centre;antécédent donné;son image;antécédent du point à créer}
-	cm_ParRotAngleNum:ch:=noUA+noP(2)+texP(1)+noP(1);{UA;centre;angle;antécédent}
-	cm_ParRotAngle3pt:ch:=noP(2)+no3P(4,3,5)+noP(1);{centre;angle(sommet AN3);antécédent}
+		{centre;antÃ©cÃ©dent donnÃ©;son image;antÃ©cÃ©dent du point Ã  crÃ©er}
+	cm_ParRotAngleNum:ch:=noUA+noP(2)+texP(1)+noP(1);{UA;centre;angle;antÃ©cÃ©dent}
+	cm_ParRotAngle3pt:ch:=noP(2)+no3P(4,3,5)+noP(1);{centre;angle(sommet AN3);antÃ©cÃ©dent}
 	cm_ParSimilitudeCentreAngleRapport:ch:=noUA+noP(2)+texP(1)+texP(2)+noP(1);
-    {centre;angle;rapport;antécédent}
+    {centre;angle;rapport;antÃ©cÃ©dent}
   cm_ParProjectionSurDroiteParallelementADroite:ch:=nomDr(2,3)+nomDr(4,5)+noP(1);
-     {droite sur laquelle on projette, droite direction, antécédent}
+     {droite sur laquelle on projette, droite direction, antÃ©cÃ©dent}
 {analyse des cercles}
 	cm_CerCentrePoint:ch:=noP(1)+noP(2);{centre;point du cercle}
 	cm_CerCirconscrit,cm_CerInscrit:ch:=no3P(1,2,3);{triangle}
 	cm_CerCentreTangente:ch:=noP(1)+nomDR(2,3);{centre;droite}
-	cm_CerDiametre:ch:=noSg(1,2);{diamètre}
+	cm_CerDiametre:ch:=noSg(1,2);{diamÃ¨tre}
 	cm_CerCentreRayon:ch:=noUL+noP(1)+texP(1);{UL;centre;rayon}
-	cm_CerImage:ch:=noP(1)+noP(2);{cercle antécédent;transformation}
+	cm_CerImage:ch:=noP(1)+noP(2);{cercle antÃ©cÃ©dent;transformation}
 {analyse des arcs}
-	cm_DemiCercle:ch:=noP(1)+noP(2);{origine;extrémité}
+	cm_DemiCercle:ch:=noP(1)+noP(2);{origine;extrÃ©mitÃ©}
 	cm_ArcDefiniParCentre,cm_ArcDefiniParCercle:ch:=noP(3)+noP(1)+noP(2);
-												 {centre ou cercle;origine;extrémité}
+												 {centre ou cercle;origine;extrÃ©mitÃ©}
 {analyse des courbes}
-	cm_CourbeLieu:ch:=noP(2)+noP(1)+texP(1);{pilote;pt piloté;nb de points}
+	cm_CourbeLieu:ch:=noP(2)+noP(1)+texP(1);{pilote;pt pilotÃ©;nb de points}
 	cm_CourbeGraphe:begin ch:=noP(1)+noP(2)+texBornes(1);
   	if not pourModifierDupliquer and (OC[AN[nuAN+1]].code=cm_fonctionDefinieParValeurs)
      then incPhrase:=2 else ch:=ch+texP(3);
     end;
-		{repère;fonction;bornes;découpage sauf si fonction définie par valeur
-    à moins que ce soit pour modifier dupliquer}
-	cm_courbeParametree:ch:=noP(1){repère}+varMuS(4){paramètre}
+		{repÃ¨re;fonction;bornes;dÃ©coupage sauf si fonction dÃ©finie par valeur
+    Ã  moins que ce soit pour modifier dupliquer}
+	cm_courbeParametree:ch:=noP(1){repÃ¨re}+varMuS(4){paramÃ¨tre}
 		+texF(4){abscisse}+texF(5){ordonnee}+texBornes(1){bornes}
-		+texP(3){découpage};
-	cm_polaire:begin ch:=noP(1){repère};
+		+texP(3){dÃ©coupage};
+	cm_polaire:begin ch:=noP(1){repÃ¨re};
     if pourDessin then ch:=ch+'\~q'+#255+'s:~q\;'
-       else ch:=ch+varMuS(4);{paramètre}
+       else ch:=ch+varMuS(4);{paramÃ¨tre}
 		ch:=ch+texFCasTeta(4){rayon-vecteur}+texBornes(1){bornes}
-			+texP(3){découpage};end;
-	cm_grapheFonction:ch:=noP(1){repère}+texF(4){ordonnée}
-		+texBornes(1){bornes}+texP(3){découpage};
-	cm_GrapheSuite:ch:=noP(1)+noP(2)+texBornes(1);{repère;suite;bornes}
+			+texP(3){dÃ©coupage};end;
+	cm_grapheFonction:ch:=noP(1){repÃ¨re}+texF(4){ordonnÃ©e}
+		+texBornes(1){bornes}+texP(3){dÃ©coupage};
+	cm_GrapheSuite:ch:=noP(1)+noP(2)+texBornes(1);{repÃ¨re;suite;bornes}
 {analyse des polygones}
 	cm_PolygoneParSommets:begin ch:=';';for i:=NoAn downto 1 do ch:=noR(i)+ch;end;
-			{les sommets sont les antécédents de l'objet}
+			{les sommets sont les antÃ©cÃ©dents de l'objet}
 	cm_PolygoneRegulier:ch:=texP(1)+noP(1)+noP(2);{nombre de sommets;centre;premier sommet}
 {analyse des demi-plans}
 	cm_demiPlanDroitePoint:ch:=noOF+nomDr(1,2)+noP(3);{droite-limite;point}
 	cm_demiPlanInequation:ch:=noP(1)+TexteEquationdroite(fig,EX1(num),pourDessin);
-		{repère;inéquation}
+		{repÃ¨re;inÃ©quation}
 {analyse des segments, demi-droites et droites}
 	cm_Segments:ch:='['+noR(1)+noR(2)+']';{point 1 point 2}
-  cm_SegmentNomme:ch:=no2P(1,2);{extrémités deux points}
+  cm_SegmentNomme:ch:=no2P(1,2);{extrÃ©mitÃ©s deux points}
 	cm_DemiDroites:ch:='['+noR(1)+noR(2)+')';{point 1 point 2}
   cm_DemiDroiteNommee:ch:=noP(1)+noP(2);{origine;autre point}
 	cm_Droites2pts:ch:='('+noR(1)+noR(2)+')';{point 1 point 2}
 	cm_Parallele,cm_Perpendiculaire:ch:=noP(3)+nomDR(1,2);{point;droite}
 	cm_Mediatrice:ch:=noSg(1,2);{segment}
-	cm_DroitePtCoef:ch:=noP(1)+noP(2)+texP(1);{repère;point;coef. directeur}
+	cm_DroitePtCoef:ch:=noP(1)+noP(2)+texP(1);{repÃ¨re;point;coef. directeur}
 	cm_Bissectrice:ch:=no3P(1,2,3);{angle 3 points, sommet en 2}
 	cm_DroiteEquation:ch:=noP(1)+TexteEquationdroite(fig,EX1(num),pourDessin);
-		{repère;équation}
+		{repÃ¨re;Ã©quation}
 	cm_DroiteImage:ch:=nomDR(1,2)+noP(3);{droite;transformation}
 	cm_DroiteAvecRepere:ch:=noP(1)+texP(1)+texP(2);{origine;vecteur;pas de graduation}
   cm_DroiteNommeeDeuxPoints:ch:=no2P(1,2);{point 1 point 2}
-{analyse des cadres, rectangles, repères, vecteurs, unités de longueur}
+{analyse des cadres, rectangles, repÃ¨res, vecteurs, unitÃ©s de longueur}
 	cm_Cadre,cm_RectDiagonale:ch:=noSg(1,2);{diagonale}
 	cm_RectNumerique:ch:=noP(1)+texP(1)+texP(2)+texP(3)+texP(4);
-		 {repère;Xgauche;Ybas;largeur;hauteur}
+		 {repÃ¨re;Xgauche;Ybas;largeur;hauteur}
 	cm_Repere:ch:=noP(1)+texP(1)+texP(2)+texP(3)+texP(4);
 		 {origine;vecteur 1;vecteur 2;pas graduation 1;pas de graduation 2}
 	cm_UniteDeLongueur:ch:=texP(1);{expression vectorielle}
 	cm_CalculVectoriel:ch:=texP(1);{expression vectorielle}
-	cm_VecteurRepere:ch:=noP(1)+texP(1)+texP(2);{repère;abscisse;ordonnée}
+	cm_VecteurRepere:ch:=noP(1)+texP(1)+texP(2);{repÃ¨re;abscisse;ordonnÃ©e}
 {analyse des scalaires}
-	cm_CalculAlgebrique:ch:=texP(1);{expression algébrique}
+	cm_CalculAlgebrique:ch:=texP(1);{expression algÃ©brique}
 	cm_VariableEntiere,cm_VariableReelle:ch:=texBornes(1);{bornes}
 	cm_CalLongueurSegment:ch:=noUL+noSg(1,2);{UL;segment}
 	cm_CalDistancePointDroite:ch:=noUL+noP(1)+nomDR(2,3);{UL;point;droite}
@@ -583,13 +583,13 @@ case code of
 	cm_CalAireTriangle:ch:=noUL+no3P(1,2,3);{UL;triangle}
 	cm_CalProduitScalaire:ch:=noUL+texP(1)+texP(2);{UL;vecteur 1;vecteur 2}
 	cm_CalAngleVecteurs:ch:=noUA+texP(1)+texP(2);{UA;vecteur 1;vecteur 2}
-	cm_CalAngleGeometrique:ch:=noUA+no3P(1,2,3);{UA;angle défini par 3 pts, sommet en 2}
-	cm_CalAbscissePointSurDroite:ch:=noP(1)+nomDr(2,3);{point;droite repérée ou 2 pts}
+	cm_CalAngleGeometrique:ch:=noUA+no3P(1,2,3);{UA;angle dÃ©fini par 3 pts, sommet en 2}
+	cm_CalAbscissePointSurDroite:ch:=noP(1)+nomDr(2,3);{point;droite repÃ©rÃ©e ou 2 pts}
 	cm_CalAbscissePointDansPlan,cm_CalOrdonneePointDansPlan:ch:=noP(1)+noP(2);
-										{repère;point}
+										{repÃ¨re;point}
 	cm_CalAbscisseVecteur,cm_CalOrdonneeVecteur:ch:=noP(1)+texP(1);
-										 {repère;vecteur}
-	cm_CalCoefficientDirecteur:ch:=noP(1)+nomDR(2,3);{repère;droite}
+										 {repÃ¨re;vecteur}
+	cm_CalCoefficientDirecteur:ch:=noP(1)+nomDR(2,3);{repÃ¨re;droite}
   cm_indicePremierNul:ch:=noP(1);{suite}
 	cm_FonctionNumerique:ch:=VarMuS(1)+texF(1);
 		{variable muette;expression de la fonction}
@@ -605,7 +605,7 @@ case code of
 		+texP(3){premier terme}
 		+texteExpressionTermeDindiceN(fig,num,pourdessin,pourModifierDupliquer);
 	cm_suiteRecurrenteDordre2:ch:=texP(1){indice initial}
-		+texP(3){premier terme}+texP(4){deuxième terme}
+		+texP(3){premier terme}+texP(4){deuxiÃ¨me terme}
 		+texteExpressionTermeDindiceN(fig,num,pourdessin,pourModifierDupliquer);
 {analyse des transformations}
 	cm_Translation:ch:=texP(1);{vecteur}
@@ -614,21 +614,21 @@ case code of
 	cm_SymetrieCentrale:ch:=noP(1);{centre}
 	cm_SymetrieAxiale:ch:=nomDr(1,2);{axe}
 	cm_HomothetieDefinieParRapport:ch:=noP(1)+texP(1);{centre;rapport}
-	cm_HomothetieDefinieParImage:ch:=noP(1)+noP(2)+noP(3);{centre;antécédent;son image}
+	cm_HomothetieDefinieParImage:ch:=noP(1)+noP(2)+noP(3);{centre;antÃ©cÃ©dent;son image}
 	cm_RotAngleNum:ch:=noUA+noP(1)+texP(1);{UA;centre;expression angulaire}
-	cm_RotAngle3pt:ch:=noP(1)+no3P(3,2,4);{centre;angle défini par 3 pts, sommet en 2}
+	cm_RotAngle3pt:ch:=noP(1)+no3P(3,2,4);{centre;angle dÃ©fini par 3 pts, sommet en 2}
 	cm_SimilitudeCentreAngleRapport:ch:=noUA+noP(1)+texP(1)+texP(2);
 							 {UA;centre;angle;rapport}
-	cm_SimilitudeCentrePointImage:ch:=noP(1)+noP(2)+noP(3);{centre;antécédent;son image}
+	cm_SimilitudeCentrePointImage:ch:=noP(1)+noP(2)+noP(3);{centre;antÃ©cÃ©dent;son image}
 {analyse des affichages}
-	cm_F9scalaireDejaDefini:ch:=noP(1)+texP(1);{scalaire;nb de décimales}
-	cm_F9coordonneesPoint:ch:=noP(1)+noP(2)+texP(1);{repère;point;nb de décimales}
+	cm_F9scalaireDejaDefini:ch:=noP(1)+texP(1);{scalaire;nb de dÃ©cimales}
+	cm_F9coordonneesPoint:ch:=noP(1)+noP(2)+texP(1);{repÃ¨re;point;nb de dÃ©cimales}
 	cm_F9equationdroite,cm_F9equationreduite:ch:=noP(1)+nomDR(2,3)+texP(1);
-							 {repère;droite;nb de décimales}
-  cm_AffichageLongueurSegment:ch:=noUL+noSg(1,2)+texP(1);{UL;segment;nb de décimales}
-  cm_AffichageAireTriangle:ch:=noUL+no3P(1,2,3)+texP(1);{UL;triangle;nb de décimales}
+							 {repÃ¨re;droite;nb de dÃ©cimales}
+  cm_AffichageLongueurSegment:ch:=noUL+noSg(1,2)+texP(1);{UL;segment;nb de dÃ©cimales}
+  cm_AffichageAireTriangle:ch:=noUL+no3P(1,2,3)+texP(1);{UL;triangle;nb de dÃ©cimales}
   cm_AffichageAngleGeometrique:ch:=noUA+no3P(1,2,3)+texP(1);
-    {UA;angle défini par 3 pts, sommet en 2, nb de décimales}
+    {UA;angle dÃ©fini par 3 pts, sommet en 2, nb de dÃ©cimales}
   cm_affichageTexte:begin ch:=alias(num);
 		if pourDessin then prepareTextePourDessinRappels(fig,ch);
 		metDieze255PourPointVirgule(ch);ch:=ch+';';end;
@@ -644,7 +644,7 @@ case code of
 		for i:=1 to NbObj do if OC[AN[nuAN+i-1]].genre=ge_point then begin
 			inc(numAN);ch:=ch+noV(numAN);end
 			else begin inc(numRelEX);ch:=ch+texV(numRElEX);end;
-		delete(ch,length(ch)-1,2);{enlève le dernier ', '}
+		delete(ch,length(ch)-1,2);{enlÃ¨ve le dernier ', '}
 		ch:=ch+';'+noTouche;end;
 	cm_comSelection:ch:=noP(1)+noTouche;
 	cm_comRepetition:ch:=ListeAnte(1,noAN)+texP(1)+texP(2)+noTouche;

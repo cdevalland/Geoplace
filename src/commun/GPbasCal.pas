@@ -1,41 +1,41 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 04-12-2002}
 unit GPBasCal;
 interface
 uses windows,math,baseType,baseProc,gcconst;
 
-const {codes des caractères spéciaux (provisoire?)}
+const {codes des caractÃ¨res spÃ©ciaux (provisoire?)}
       sp_SupEgal=#242;
       sp_InfEgal=#243;
 			sp_et=#244;
@@ -47,7 +47,7 @@ const {codes des caractères spéciaux (provisoire?)}
        sp_arcCos=#11;
 			 sp_arcSin=#12;
 			 sp_arcTan=#13;
-			 sp_rac=#14;{racine carrée}
+			 sp_rac=#14;{racine carrÃ©e}
 			 sp_min=#15;
 			 sp_max=#16;
 			 sp_sqrt=#17;
@@ -76,26 +76,26 @@ const {codes des caractères spéciaux (provisoire?)}
        sp_arcSinh=#137;
        sp_arcTanh=#138;
 
-			 sp_Unmoins1=#251;{variable muette fictive utilisée pour U(n-1)
-			 pour le contrôle des suites définies par récurrence}
-			 sp_Unmoins2=#252;{variable muette fictive utilisée pour U(n-2)
-			 pour le contrôle des suites définies par récurrence d'ordre 2}
+			 sp_Unmoins1=#251;{variable muette fictive utilisÃ©e pour U(n-1)
+			 pour le contrÃ´le des suites dÃ©finies par rÃ©currence}
+			 sp_Unmoins2=#252;{variable muette fictive utilisÃ©e pour U(n-2)
+			 pour le contrÃ´le des suites dÃ©finies par rÃ©currence d'ordre 2}
 
 const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
       integerMaxLong=2000000000;integerMinLong=-integerMaxLong;
 			AfCalDecimaux=1;AfCalFractions=2;AfCalPi=3;AfCalRacines=4;
-      {constantes de codes d'opération à transférer dans un header ?}
- { code 1 à 25 : opérations avec 1 réel en entrée et un réel en sortie}
-  {opérations unaires}
-	op_opp=1;{opposé d'un réel}
-  op_inv=2;{inverse d'un réel}
+      {constantes de codes d'opÃ©ration Ã  transfÃ©rer dans un header ?}
+ { code 1 Ã  25 : opÃ©rations avec 1 rÃ©el en entrÃ©e et un rÃ©el en sortie}
+  {opÃ©rations unaires}
+	op_opp=1;{opposÃ© d'un rÃ©el}
+  op_inv=2;{inverse d'un rÃ©el}
 	op_carre=3;
 	op_cube=4;
 	op_fact=5;{factorielle}
   op_non=6;
   op_plusUnaire=7;
-  {fonctions numériques à une variable}
-  op_rac=11;{racine carrée}
+  {fonctions numÃ©riques Ã  une variable}
+  op_rac=11;{racine carrÃ©e}
   op_cos=12;
 	op_sin=13;
   op_tan=14;
@@ -103,8 +103,8 @@ const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
 	op_ArcSin=16;
 	op_ArcTan=17;
 	op_Exp=18;{exponentielle}
-  op_Ln=19;{logarithme népérien}
-	op_int=20;{partie entière}
+  op_Ln=19;{logarithme nÃ©pÃ©rien}
+	op_int=20;{partie entiÃ¨re}
   op_abs=21;{valeur absolue}
   op_sinh=22;
   op_cosh=23;
@@ -113,8 +113,8 @@ const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
   op_arcSinh=26;
   op_arcTanh=27;
 
-  { 25< code < 50 : opérations avec 2 réels en entrée et un réel en sortie}
-  {opérations binaires sur 2 réels}
+  { 25< code < 50 : opÃ©rations avec 2 rÃ©els en entrÃ©e et un rÃ©el en sortie}
+  {opÃ©rations binaires sur 2 rÃ©els}
   op_som=31;
   op_diff=32;
   op_mul=33;
@@ -125,7 +125,7 @@ const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
   op_Inf=38;
   op_SupEgal=39;
   op_InfEgal=40;
-  op_puissE=41;{puissance entière}
+  op_puissE=41;{puissance entiÃ¨re}
   op_puiss=42;
   op_min=43;
 	op_max=44;
@@ -134,39 +134,39 @@ const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
   op_et=47;
   op_ou=48;
 
-  {tous les autres codes doivent aller de 51 à 200}
-  {opérations concernant les complexes}
-  op_somRC=51;{réel + complexe}
-  op_somCR=52;{complexe + réel}
+  {tous les autres codes doivent aller de 51 Ã  200}
+  {opÃ©rations concernant les complexes}
+  op_somRC=51;{rÃ©el + complexe}
+  op_somCR=52;{complexe + rÃ©el}
   op_somCC=53;{complexe + complexe}
-  op_diffRC=54;{réel - complexe}
-  op_diffCR=55;{complexe - réel}
+  op_diffRC=54;{rÃ©el - complexe}
+  op_diffCR=55;{complexe - rÃ©el}
   op_diffCC=56;{complexe - complexe}
-  op_mulRC=57;{réel * complexe}
-  op_mulCR=58;{complexe * réel}
+  op_mulRC=57;{rÃ©el * complexe}
+  op_mulCR=58;{complexe * rÃ©el}
   op_mulCC=59;{complexe * complexe}
-  op_egalRC=60;{réel = complexe}
-  op_egalCR=61;{complexe = réel}
+  op_egalRC=60;{rÃ©el = complexe}
+  op_egalCR=61;{complexe = rÃ©el}
   op_egalCC=62;{complexe = complexe}
-  op_nonEgalRC=63;{réel <> complexe}
-  op_nonEgalCR=64;{complexe <> réel}
+  op_nonEgalRC=63;{rÃ©el <> complexe}
+  op_nonEgalCR=64;{complexe <> rÃ©el}
   op_nonEgalCC=65;{complexe <> complexe}
-  op_divRC=66;{réel / complexe}
-  op_divCR=67;{complexe / réel}
+  op_divRC=66;{rÃ©el / complexe}
+  op_divCR=67;{complexe / rÃ©el}
   op_divCC=68;{complexe / complexe}
-  op_carreC=69;{carré d'un complexe}
-  op_oppC=70;{opposé d'un complexe}
-  op_puissC=71;{puissance réelle d'un complexe}
-  op_partieReelle=72;{partie réelle d'un complexe}
+  op_carreC=69;{carrÃ© d'un complexe}
+  op_oppC=70;{opposÃ© d'un complexe}
+  op_puissC=71;{puissance rÃ©elle d'un complexe}
+  op_partieReelle=72;{partie rÃ©elle d'un complexe}
   op_partieImaginaire=73;{partie imaginaire d'un complexe}
-  op_conjugue=74;{conjugué d'un complexe}
-  op_module=75;{module d'un complexe}{module d'un réel : op_abs}
+  op_conjugue=74;{conjuguÃ© d'un complexe}
+  op_module=75;{module d'un complexe}{module d'un rÃ©el : op_abs}
   op_argument=76;{argument d'un complexe}
   op_expComplexe=77;{exponentielle d'un complexe}
-  op_conjugueR=78;{conjugué d'un réel}
-  op_argumentR=79;{argument d'un réel}
-  op_partieReelleR=80;{partie réelle d'un réel}
-  op_partieImaginaireR=81;{partie imaginaire d'un réel}
+  op_conjugueR=78;{conjuguÃ© d'un rÃ©el}
+  op_argumentR=79;{argument d'un rÃ©el}
+  op_partieReelleR=80;{partie rÃ©elle d'un rÃ©el}
+  op_partieImaginaireR=81;{partie imaginaire d'un rÃ©el}
   op_cosC=82;{cosinus d'un complexe}
   op_sinC=83;{sinus d'un complexe}
   op_tanC=84;{tangente d'un complexe}
@@ -180,7 +180,7 @@ const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
   op_arcsinhC=92;{arcsinus hyperbolique d'un complexe}
   op_arctanhC=93;{arctangente hyperbolique d'un complexe}
   op_reelAcomplexe=94;{transtypage x donne x+0i}
-  {opérations concernant les ensembles}
+  {opÃ©rations concernant les ensembles}
   op_valeurIsolee=101;
   op_moinsInfiniOuvert=102;
   op_moinsInfiniFerme=103;
@@ -191,119 +191,119 @@ const integerMax=32*32760{*32000};integerMin=-integerMax;maxReal=1e307;
   op_semiOuvert0F=108;
   op_demiOuvertFO=109;
 
-  {opérations géométriques}
+  {opÃ©rations gÃ©omÃ©triques}
  	op_norm=111;
   op_carreScal=112;
   op_scal=113;{produit scalaire de 2 vecteurs}
-	op_egalV=114;{égalité de 2 vecteurs}
-	op_nonEgalV=115;{non égalité de 2 vecteurs}
+	op_egalV=114;{Ã©galitÃ© de 2 vecteurs}
+	op_nonEgalV=115;{non Ã©galitÃ© de 2 vecteurs}
   op_dist=116;{distance de 2 points}
-  op_oppV=117;{opposé d'un vecteur}
-  op_mulV=118;{multiplication réel par vecteur}
+  op_oppV=117;{opposÃ© d'un vecteur}
+  op_mulV=118;{multiplication rÃ©el par vecteur}
 	op_divV=119;{division d'un vecteur par un nombre}
  	op_somV=120;{somme de 2 vecteurs}
-	op_diffV=121;{différence de 2 vecteurs}
+	op_diffV=121;{diffÃ©rence de 2 vecteurs}
 	op_Bipoint=122;{2points donne un vecteur}
 
-  {opérations dans Geospace}
+  {opÃ©rations dans Geospace}
 	{op_somV3D=131;{somme de 2 vecteurs de l'espace}
-	{op_diffV3D=132;{différence de 2 vecteurs de l'espace}
+	{op_diffV3D=132;{diffÃ©rence de 2 vecteurs de l'espace}
 	{op_Bipoint3D=133;{2points donne un vecteur de l'espace}
 	op_produitVectoriel=134;
-	{op_mulV3D=135;{multiplication réel par vecteur de l'espace}
+	{op_mulV3D=135;{multiplication rÃ©el par vecteur de l'espace}
 	{op_divV3D=136;{division d'un vecteur de l'espace par un nombre}
-	{op_oppV3D=137;{opposé d'un vecteur de l'espace}
+	{op_oppV3D=137;{opposÃ© d'un vecteur de l'espace}
 	{op_scal3D=138;{produit scalaire de 2 vecteurs de l'espace}
-	{op_egalV3D=139;{égalité de 2 vecteurs de l'espace}
-	{op_nonEgalV3D=140;{non égalité de 2 vecteurs de l'espace}
+	{op_egalV3D=139;{Ã©galitÃ© de 2 vecteurs de l'espace}
+	{op_nonEgalV3D=140;{non Ã©galitÃ© de 2 vecteurs de l'espace}
 	{op_dist3D=141;{distance de 2 points de l'espace}
 	{op_norm3D=142;{norme d'un vecteur de l'espace}
-	{op_carreScal3D=143;{carré scalaire d'un vecteur de l'espace}
+	{op_carreScal3D=143;{carrÃ© scalaire d'un vecteur de l'espace}
 
 
 type PcercleDecoupe=^TcercleDecoupe;
 	TcercleDecoupe=record
-	{données fournies par l'extérieur}
+	{donnÃ©es fournies par l'extÃ©rieur}
 		rect:Trect;{cadre fourni}
-		XL,YT,XR,YB:integer;{coordonnées extrêmes du cercle}
+		XL,YT,XR,YB:integer;{coordonnÃ©es extrÃªmes du cercle}
 		casAremplir{vrai pour disque ou pie},
 		casArc{vrai pour arc ou pie}:boolean;
 		Xdeb,Ydeb,Xfin,Yfin:integer;{fourni pour arc ou pie}
 
-	{données renvoyées pour le dessin}
+	{donnÃ©es renvoyÃ©es pour le dessin}
 		horsCadre,{l'objet est hors du cadre: pas de dessin}
 		entier:boolean;{l'objet est inclus dans le cadre: pas de clipping}
-		{pour le tracé des arcs (et chords si à remplir)}
+		{pour le tracÃ© des arcs (et chords si Ã  remplir)}
 		NbArc:byte;
 		X1arc,X2arc,Y1arc,Y2arc:array[1..8] of integer;
-		{pour les bords du pie à tracer}
+		{pour les bords du pie Ã  tracer}
 		X1B,Y1B,X2B,Y2B,X3B,Y3B,X4B,Y4B:integer;
 		bord1Atracer,bord2Atracer:boolean;
-		{pour le tracé du polygone à remplir}
+		{pour le tracÃ© du polygone Ã  remplir}
 		NbSom:byte;
 		sommet:array[1..12] of Tpoint;
-	{données à usage interne}
+	{donnÃ©es Ã  usage interne}
 		X0,Y0,R2,rayon,demicorde:real;
 		pos1,pos2:integer;
 		entreeManquante:boolean;
 		cadreInclus:boolean;{signifie que le cadre est inclus dans l'objet}
 		entreeInitiale:byte;
 		RTin,TLin,LBin,BRin:boolean;{coins du cadre dans le cercle}
-		XVdeb,YVdeb:real;{vecteur du centre du cercle au début de l'arc}
-		finArc:real;{mesure sur [0,360[ de l'arc non clippé}
-		debBout,finBout:real;{début et fin sur  [0,360[ d'un bout d'arc
-			par rapport au début de l'arc non clippé}
+		XVdeb,YVdeb:real;{vecteur du centre du cercle au dÃ©but de l'arc}
+		finArc:real;{mesure sur [0,360[ de l'arc non clippÃ©}
+		debBout,finBout:real;{dÃ©but et fin sur  [0,360[ d'un bout d'arc
+			par rapport au dÃ©but de l'arc non clippÃ©}
 		nuArc,nuSom:byte;
 		centre:Tpoint;
 		centreIn:boolean;{centre du pie dans le cadre}
 		end;
 
     const NbCoupuresMax=60;
-      {codage des différents types d'intervalles}
+      {codage des diffÃ©rents types d'intervalles}
       ci_valeurIsolee=1;
       ci_ouvert=2;
       ci_ferme=3;
-      ci_semiOuvertFO=4;{fermé à gauche ouvert à droite}
-      ci_semiOuvertOF=5;{ouvert à gauche fermé à droite}
-      ci_moinsInfiniOuvert=6;{-inf à gauche ouvert à droite}
-      ci_moinsInfiniFerme=7;{-inf à gauche fermé à droite}
-      ci_plusInfiniOuvert=8;{ouvert à gauche +inf à droite}
-      ci_plusInfiniFerme=9;{fermé à gauche +inf à droite}
+      ci_semiOuvertFO=4;{fermÃ© Ã  gauche ouvert Ã  droite}
+      ci_semiOuvertOF=5;{ouvert Ã  gauche fermÃ© Ã  droite}
+      ci_moinsInfiniOuvert=6;{-inf Ã  gauche ouvert Ã  droite}
+      ci_moinsInfiniFerme=7;{-inf Ã  gauche fermÃ© Ã  droite}
+      ci_plusInfiniOuvert=8;{ouvert Ã  gauche +inf Ã  droite}
+      ci_plusInfiniFerme=9;{fermÃ© Ã  gauche +inf Ã  droite}
       ci_R=10;
       ci_vide=11;
     type PensembleCalcule=^TensembleCalcule;
     	TensembleCalcule=object
-      NbCoup:byte;{Doit être initialisé à 0 avant la construction}
+      NbCoup:byte;{Doit Ãªtre initialisÃ© Ã  0 avant la construction}
       precision:real;
-      reduitAlaConstruction:boolean;{si true, indique que les intervalles ou valeurs isolées
-      	ajoutées n'étaient pas tous disjoints.
-        Doit être initialisé à false avant la construction}
+      reduitAlaConstruction:boolean;{si true, indique que les intervalles ou valeurs isolÃ©es
+      	ajoutÃ©es n'Ã©taient pas tous disjoints.
+        Doit Ãªtre initialisÃ© Ã  false avant la construction}
       xCoup:array[1..NbCoupuresMax] of real;
-      ensPartiesIncluses:byteSet;{initialisé à vide avant la construction}
+      ensPartiesIncluses:byteSet;{initialisÃ© Ã  vide avant la construction}
       function ensembleDesReels:boolean;
       function ensembleVide:boolean;
-      function numeroPartie(x:real):byte;{donne le numéro de la partie à laquelle
-        le réel appartient}
+      function numeroPartie(x:real):byte;{donne le numÃ©ro de la partie Ã  laquelle
+        le rÃ©el appartient}
       procedure retireCoupure(numero:byte);
-      {Une coupure est à retirer si elle est comprise entre deux intervalles
-      qui sont dans le même état (inclus ou non inclus) qu'elle-même}
+      {Une coupure est Ã  retirer si elle est comprise entre deux intervalles
+      qui sont dans le mÃªme Ã©tat (inclus ou non inclus) qu'elle-mÃªme}
       procedure ajouteCoupure(x:real;numero:byte;incluse:boolean);
       procedure retireCoupuresSuperflues;
       function appartient(x:real):boolean;
       function appartientNumero(x:real;var numero:byte):boolean;
-      {cette fonction renvoie aussi le numero de la partie à laquelle appartient x}
+      {cette fonction renvoie aussi le numero de la partie Ã  laquelle appartient x}
       procedure complementarise;
       procedure ajouteIntervalle(code:byte;x1,x2:real);
       procedure unionAvec(B:PensembleCalcule);
       procedure intersectionAvec(B:PensembleCalcule);
 
-      (*{Les NbCoup réels partagent R en 2*NbCoup+1 parties numérotées de 0 à 2*NbCoup
-      La partie 0 va de - inf à la coupure 1
-      La partie 1 correspond à la première coupure
-      La partie 2 à l'intervalle ouvert entrre la première coupure et la deuxième coupure
-      La partie 3 à la deuxième coupure
+      (*{Les NbCoup rÃ©els partagent R en 2*NbCoup+1 parties numÃ©rotÃ©es de 0 Ã  2*NbCoup
+      La partie 0 va de - inf Ã  la coupure 1
+      La partie 1 correspond Ã  la premiÃ¨re coupure
+      La partie 2 Ã  l'intervalle ouvert entrre la premiÃ¨re coupure et la deuxiÃ¨me coupure
+      La partie 3 Ã  la deuxiÃ¨me coupure
       etc...
-      La dernière partie va de la dernière coupure à + inf
+      La derniÃ¨re partie va de la derniÃ¨re coupure Ã  + inf
       Exemple : ]- inf , -3 ] U {4}
       Il y a 2 coupures qui sont -3 et 4.
       Ce qui donne 5 parties :
@@ -314,11 +314,11 @@ type PcercleDecoupe=^TcercleDecoupe;
       Partie 4 : ]4 ; +inf[
       Ici les parties incluses seraient les parties 0, 1 et 3.
       On aurait donc : ensPartiesIncluses:=[0,1,3]
-      On remarque que les parties de numéros pairs correspondent aux intervalles
-      et les parties de numéros impairs correspondent aux singletons qui les séparent.
-      La coupure n a pour numéro 2 n - 1
-      L'intervalle qui précède la coupure n a pour numéro 2 n - 2
-      L'intervalle qui suit la coupure n a pour numéro 2 n
+      On remarque que les parties de numÃ©ros pairs correspondent aux intervalles
+      et les parties de numÃ©ros impairs correspondent aux singletons qui les sÃ©parent.
+      La coupure n a pour numÃ©ro 2 n - 1
+      L'intervalle qui prÃ©cÃ¨de la coupure n a pour numÃ©ro 2 n - 2
+      L'intervalle qui suit la coupure n a pour numÃ©ro 2 n
       *)
       end;
   	TblocCalculCommun=object
@@ -374,21 +374,21 @@ procedure interDroiteCerclePV(XPD,YPD,XV,YV,X0,Y0,R:real;sens:integer;
 procedure operationBinaire(codOp:byte;x1,x2:real;var y:real;var HS:boolean);
 procedure operationUnaire(codOp:byte;x:real;var y:real;var HS:boolean);
 function NbArg(codOp:byte):byte;
- {cette fonction déduit du code d'une opération le nombre de ses arguments}
+ {cette fonction dÃ©duit du code d'une opÃ©ration le nombre de ses arguments}
 function angleExcessif(XL,YL:real;var Xdir,Ydir,XLPrec,YLPrec:real):boolean;
 function egaleVecteurLongueur(X,Y,R:real):boolean;
 procedure chercheGraduationsPourAxe(xMin,xMax:real;var nb:byte;var re:R1Tab);
-{cette procédure cherche des réels les plus simples possibles, au moins 2
- et au plus 4 pour graduer un axe. Elle renvoie nb le nombre de ces réels et
- re tableau où ils sont rangés à partir de 1. Elle renvoie nb=0 si
- l'écriture de ces réels nécessite plus de 9 caractères}
+{cette procÃ©dure cherche des rÃ©els les plus simples possibles, au moins 2
+ et au plus 4 pour graduer un axe. Elle renvoie nb le nombre de ces rÃ©els et
+ re tableau oÃ¹ ils sont rangÃ©s Ã  partir de 1. Elle renvoie nb=0 si
+ l'Ã©criture de ces rÃ©els nÃ©cessite plus de 9 caractÃ¨res}
 function interLigneRectangleReel(Xmin,Xmax,Ymin,Ymax:real;
 	var X1,Y1,X2,Y2:real):boolean;
 {renvoie false si l'intersection est vide}
 function interLigneRectangle(var X1,Y1,X2,Y2:integer;var rect:Trect):integer;
 {0 si l'intersection est vide
 1 si les 2 points sont dedans
-2 dans les autres cas, sera diversifié en cas de besoin}
+2 dans les autres cas, sera diversifiÃ© en cas de besoin}
 function interPolygoneRectangle(Nbpt:byte;var Ptdonnes:array40Pt;
 	var PtRenvoyes:array80Pt;var nbPtRenvoyes:byte;var rect:Trect):integer;
 {renvoie 0 si l'intersection est vide
@@ -590,8 +590,8 @@ begin try case codOp of
 	op_fact:calculeFactorielle(x,y,HS);
 	op_inv:y:=1/x;
 	op_non:y:=1-x;
-  op_partieReelleR:y:=x;{partie réelle d'un réel}
-  op_partieImaginaireR:y:=0;{partie imaginaire d'un réel}
+  op_partieReelleR:y:=x;{partie rÃ©elle d'un rÃ©el}
+  op_partieImaginaireR:y:=0;{partie imaginaire d'un rÃ©el}
 	end;
 except HS:=true;end;end;
 {-----------------------------------------------------------------}
@@ -630,7 +630,7 @@ var x,largeur,decalage:real;ordre,intMin,intMax,mulMin,mulMax:integer;
 begin nb:=0;largeur:=xMax-xMin;ordre:=0;
 if (xMin<=-1E8)or(xMax>=1E9) then exit; {trop de chiffres}
 xMin:=xMin+largeur*0.05;xMax:=xMax-largeur*0.05;
-largeur:=largeur*0.95;{car ne pas écrire trop sur les bords}
+largeur:=largeur*0.95;{car ne pas Ã©crire trop sur les bords}
 while largeur>=50 do begin inc(ordre);largeur:=largeur/10;
 	xMax:=xMax/10;xMin:=xMin/10;end;
 while largeur<5 do begin dec(ordre);largeur:=largeur*10;
@@ -640,8 +640,8 @@ x:=int(xMax);if xMax>=x then xMax:=x else xMax:=x-1;
 if (xMin<=-1E8)or(xMax>=1E9) then exit; {trop de chiffres}
 decalage:=int(xMin/20);
 if decalage>xMin/20 then decalage:=decalage-1;decalage:=decalage*20;
-{decalage est le plus grand multiple de 20 inférieur à xMin
- il est retiré, puis sera rajouté ultèrieurement}
+{decalage est le plus grand multiple de 20 infÃ©rieur Ã  xMin
+ il est retirÃ©, puis sera rajoutÃ© ultÃ¨rieurement}
  xMin:=xMin-decalage;xMax:=xMax-decalage;
 intMin:=round(xMin);{entier entre 10 et 19}
 if intMin<xMin then inc(intMin);
@@ -663,7 +663,7 @@ var Pt1inRect,Pt2inRect,PtsEchanges:boolean;
 	function XYinRect(X,Y:real):boolean;
 	begin XYinRect:=(X>=Xmin)and(X<=Xmax)and(Y>=Ymin)and(Y<=Ymax);end;
 	function anglePositif(XS,YS:real):boolean;
-	{il s'agit de l'angle (P1P2,P1S) S étant un sommet du rectangle}
+	{il s'agit de l'angle (P1P2,P1S) S Ã©tant un sommet du rectangle}
 	begin anglePositif:=XV*(YS-Y1)>(XS-X1)*YV;end;
 	function absInter(ordonnee:real):real;
 	begin absInter:=X1+XV/YV*(ordonnee-Y1);end;
@@ -675,10 +675,10 @@ begin interLigneRectangleReel:=true;PtsEchanges:=false;
 Pt1inRect:=XYinRect(X1,Y1);
 if (X1=X2)and(Y1=Y2) then begin {point}
 	if not Pt1inRect then interLigneRectangleReel:=false;exit;end;
-{points distincts à partir d'ici}
+{points distincts Ã  partir d'ici}
 Pt2inRect:=XYinRect(X2,Y2);
 if Pt1inRect and Pt2inRect then exit;{les 2 points sont dedans}
-{au moins un point dehors à partir d'ici}
+{au moins un point dehors Ã  partir d'ici}
 if X1=X2 then begin{verticale}
 	if (X1<Xmin)or(X1>Xmax)then begin interLigneRectangleReel:=false;
 		exit;end;
@@ -692,19 +692,19 @@ if Y1=Y2 then begin{horizontale}
 	if X2<Xmin then X2:=Xmin else if X2>Xmax then X2:=Xmax;
 	if X1=X2 then interLigneRectangleReel:=false;
 	exit;end;
-{ligne oblique à partir d'ici}
+{ligne oblique Ã  partir d'ici}
 if Pt1inRect or Pt2inRect then begin
-	{le point 1 est dedans et le point 2 dehors après échange éventuel}
+	{le point 1 est dedans et le point 2 dehors aprÃ¨s Ã©change Ã©ventuel}
 	if Pt2inRect then echange;
 	XV:=X2-X1;YV:=Y2-Y1;
-	if X2<Xmin then begin{Pt2 à gauche}
+	if X2<Xmin then begin{Pt2 Ã  gauche}
 		if X1=Xmin then begin interLignerectangleReel:=false;exit;end;
 		YY:=ordInter(Xmin);
 		if YY<Ymin then begin X2:=absInter(Ymin);Y2:=Ymin;end
 		else if YY>Ymax then begin X2:=absInter(Ymax);Y2:=Ymax;end
 		else begin Y2:=YY;X2:=Xmin;end;
 		end
-	else if X2>Xmax then begin{pt2 à droite}
+	else if X2>Xmax then begin{pt2 Ã  droite}
 		if X1=Xmax then begin interLignerectangleReel:=false;exit;end;
 		YY:=ordInter(Xmax);
 		if YY<Ymin then begin X2:=absInter(Ymin);Y2:=Ymin;end
@@ -717,7 +717,7 @@ if Pt1inRect or Pt2inRect then begin
 		X2:=absInter(Ymin);Y2:=Ymin;end;
 	if PtsEchanges then echange;
 	exit;end;{fin du cas 1 point dedans et 1 dehors}
-{à partir d'ici les 2 points sont dehors}
+{Ã  partir d'ici les 2 points sont dehors}
 if ((Y1<Ymin)and(Y2<Ymin))or((Y1>Ymax)and(Y2>Ymax))
 	or((X1<Xmin)and(X2<Xmin))or((X1>Xmax)and(X2>Xmax)) then begin
 	interLigneRectangleReel:=false;exit;end;
@@ -743,19 +743,19 @@ end;
 {-----------------------------------------------------------------}
 function interLigneRectangle1pt(X1,Y1,X2,Y2:integer;var X,Y:integer;var rect:Trect):boolean;
 {cette fonction suppose le premier point dedans ou dessus et le second dehors
-elle ne crée pas de point si la ligne est tangente au rectangle.
-Elle renvoie craie si elle a créé un point}
+elle ne crÃ©e pas de point si la ligne est tangente au rectangle.
+Elle renvoie craie si elle a crÃ©Ã© un point}
 var XV,YV:integer;
 	procedure sectionHaut; begin Y:=rect.top;X:=round(X1+XV/YV*(Y-Y1));end;
 	procedure sectionBas; begin Y:=rect.bottom;X:=round(X1+XV/YV*(Y-Y1));end;
 	procedure sectionGauche;begin X:=rect.left;Y:=round(Y1+YV/XV*(X-X1));end;
 	procedure sectionDroite; begin X:=rect.right;Y:=round(Y1+YV/XV*(X-X1));end;
 	function passeAgaucheDe(XC,YC:real):boolean;
-	begin passeAgaucheDe:=(XC-X1)*YV-(YC-Y1)*XV<0;end;{le repère est indirect}
+	begin passeAgaucheDe:=(XC-X1)*YV-(YC-Y1)*XV<0;end;{le repÃ¨re est indirect}
 begin with rect do begin
 interLigneRectangle1pt:=false;
 if ((X1=left)and(X2<=left))or((X1=right)and(X2>=right))or((Y1=top)and(Y2<=top))
-	or((Y1=bottom)and(Y2>=bottom))  then exit;{pas de point rajouté}
+	or((Y1=bottom)and(Y2>=bottom))  then exit;{pas de point rajoutÃ©}
 XV:=X2-X1;YV:=Y2-Y1;
 if Y2<top then begin
 	if X2<left then begin
@@ -773,7 +773,7 @@ end else if X2<left then sectionGauche else sectionDroite;
 interLigneRectangle1pt:=true;end;end;
 {-----------------------------------------------------------------}
 function interLigneRectangle2pt(X1,Y1,X2,Y2:integer;var X3,Y3,X4,Y4:integer;var rect:Trect):boolean;
-{les deux points sont réputés dehors}
+{les deux points sont rÃ©putÃ©s dehors}
 var XV,YV:real;
 	procedure sectionHaut(var X,Y:integer);
 	begin Y:=rect.top;X:=round(X1+XV/YV*(Y-Y1));end;
@@ -783,7 +783,7 @@ var XV,YV:real;
 	begin X:=rect.left;Y:=round(Y1+YV/XV*(X-X1));end;
 	procedure sectionDroite(var X,Y:integer);
 	begin X:=rect.right;Y:=round(Y1+YV/XV*(X-X1));end;
-	function passeAgaucheDe(XC,YC:real):boolean;{le repère est indirect}
+	function passeAgaucheDe(XC,YC:real):boolean;{le repÃ¨re est indirect}
 	begin passeAgaucheDe:=(XC-X1)*YV-(YC-Y1)*XV<=0;end;
 	function passeADroiteDe(XC,YC:real):boolean;
 	begin passeADroiteDe:=(XC-X1)*YV-(YC-Y1)*XV>=0;end;
@@ -816,7 +816,7 @@ interLigneRectangle2pt:=true;end;end;
 function interLigneRectangle(var X1,Y1,X2,Y2:integer;var rect:Trect):integer;
 {renvoie 0 si l'intersection est vide
 1 si les 2 points sont dedans
-2 dans les autres cas, sera diversifié en cas de besoin}
+2 dans les autres cas, sera diversifiÃ© en cas de besoin}
 var Pt1inRect,Pt2inRect:boolean;
 	function XYinRect(X,Y:integer):boolean;
 	begin with rect do XYinRect:=(X>=left)and(X<=right)and(Y>=Top)and(Y<=bottom);end;
@@ -824,10 +824,10 @@ begin with rect do begin interLigneRectangle:=1;
 Pt1inRect:=XYinRect(X1,Y1);
 if (X1=X2)and(Y1=Y2) then begin {point}
 	if not Pt1inRect then interLigneRectangle:=0;exit;end;
-{points distincts à partir d'ici}
+{points distincts Ã  partir d'ici}
 Pt2inRect:=XYinRect(X2,Y2);
 if Pt1inRect and Pt2inRect then exit;{les 2 points sont dedans}
-{au moins un point dehors à partir d'ici}
+{au moins un point dehors Ã  partir d'ici}
 interligneRectangle:=0;
 if Pt1inRect then begin if interLigneRectangle1pt(X1,Y1,X2,Y2,X2,Y2,rect) then
 	interligneRectangle:=2;exit;
@@ -837,15 +837,15 @@ end else begin if interLigneRectangle2pt(X1,Y1,X2,Y2,X1,Y1,X2,Y2,rect) then
 	interligneRectangle:=2;exit;end;
 end;end;
 {-----------------------------------------------------------------}
-{outils pour le calcul de la zone à hachurer interPolygoneRectangle}
+{outils pour le calcul de la zone Ã  hachurer interPolygoneRectangle}
 function angleVec(X1,Y1,X2,Y2:real):real;
 begin result:=arcTan2(X1*Y2-X2*Y1,X1*X2+Y1*Y2);end;
 {-----------------------------------------------------------------}
 const dans=0{point dans le rectangle};sur_g=1{point sur le bord gauche};
-	sur_gb=2{point dans le coin en bas à gauche};sur_b=3{point sur le bord bas};
-  sur_db=4{point dans le coin en bas à droite};sur_d=5{point sur le bord droit};
-  sur_dh=6{point dans le coin en haut à droite};sur_h=7{point sur le bord haut};
-  sur_gh=8{point dans le coin en haut à gauche};hors=9{point hors du rectangle};
+	sur_gb=2{point dans le coin en bas Ã  gauche};sur_b=3{point sur le bord bas};
+  sur_db=4{point dans le coin en bas Ã  droite};sur_d=5{point sur le bord droit};
+  sur_dh=6{point dans le coin en haut Ã  droite};sur_h=7{point sur le bord haut};
+  sur_gh=8{point dans le coin en haut Ã  gauche};hors=9{point hors du rectangle};
 type Tsommet=object
 		XS,YS:integer;
 		code:byte;
@@ -921,18 +921,18 @@ var varLoc:Pvarloc;i,j:byte;
 	end;end;
 
 	procedure ajouteAngle(n:byte);
-	begin with varLoc^ do begin angle:=angle-{repère indirect}
+	begin with varLoc^ do begin angle:=angle-{repÃ¨re indirect}
 		angleVec(XV,YV,s[n].XS-XC,s[n].YS-YC);XV:=s[n].XS-XC;YV:=s[n].YS-YC;end;end;
 
 begin new(varLoc);with varLoc^,rect do begin NbPtRenvoyes:=0;interPolygoneRectangle:=0;
-{première étape: on recense les sommets et on code leur position}
+{premiÃ¨re Ã©tape: on recense les sommets et on code leur position}
 NbS:=NbPt;
 for i:=1 to NbS do with s[i],PtDonnes[i] do begin XS:=X;YS:=Y;codeSommet(rect);end;
 tousDeDansOuDessus:=true;
 for i:=1 to NbS do if not s[i].dedansOuDessus then begin tousDedansOuDessus:=false;break;end;
 if tousDedansOuDessus then begin interPolygoneRectangle:=1;dispose(varLoc);exit;end;
-{deuxième étape: on ajoute toutes les intersections intermédiaires}
-inc(NbS);s[NbS]:=s[1];{ce dernier sommet pour simplifier les boucles sera retiré plus tard}
+{deuxiÃ¨me Ã©tape: on ajoute toutes les intersections intermÃ©diaires}
+inc(NbS);s[NbS]:=s[1];{ce dernier sommet pour simplifier les boucles sera retirÃ© plus tard}
 rectangleTraverse:=false;
 sectionAjoutee:=false;for i:=NbS-1 downto 1 do ajouteIntersections(i,i+1);
 if not sectionAjoutee and not rectangleTraverse then begin {intersection vide ou rectangle entier}
@@ -942,14 +942,14 @@ if not sectionAjoutee and not rectangleTraverse then begin {intersection vide ou
 		enregistre(left,top);enregistre(left,bottom);enregistre(right,bottom);enregistre(right,top);
 	end else interPolygoneRectangle:=0;{intersection vide}
 	deleteObject(Rg);dispose(varLoc);exit;end;
-dec(NbS);{abandon de s[1] en double avant la permutation éventuelle}
-{troisième étape: on permute circulairement les sommets pour démarrer et finir dedans ou dessus}
+dec(NbS);{abandon de s[1] en double avant la permutation Ã©ventuelle}
+{troisiÃ¨me Ã©tape: on permute circulairement les sommets pour dÃ©marrer et finir dedans ou dessus}
 num:=1;while not s[num].dedansOuDessus do inc(num);
 if num>1 then begin for i:=1 to num-1 do s[NbS+i]:=s[i];
 	for i:=1 to NbS do s[i]:=s[i+num-1];end;
-{quatrième étape: on supprime les sommets externes et on rajoute les sommets du rectangle
+{quatriÃ¨me Ã©tape: on supprime les sommets externes et on rajoute les sommets du rectangle
 selon le sens de rotation}
-inc(NbS);s[NbS]:=s[1];{ce dernier sommet pour simplifier les boucles ne sera pas enregistré}
+inc(NbS);s[NbS]:=s[1];{ce dernier sommet pour simplifier les boucles ne sera pas enregistrÃ©}
 onEstSorti:=false;XC:=(left+right)div 2;YC:=(top+bottom)div 2;
 for i:=1 to NbS do begin
 	if not onEstSorti and s[i].dedansOuDessus then begin if i<NbS then enregistreN(i);continue;end;
@@ -959,10 +959,10 @@ for i:=1 to NbS do begin
 	if onEstSorti and not s[i].dedansOuDessus then begin ajouteAngle(i);continue;end;
 	onEstSorti:=false;ajouteAngle(i);codeEntree:=s[i].code;
 	if (codeSortie=codeEntree)and(abs(angle)<pi) then begin if i<NbS then enregistreN(i);continue;end;
-	if angle>0 then begin{on a tourné dans le sens trigonométrique}
+	if angle>0 then begin{on a tournÃ© dans le sens trigonomÃ©trique}
 		if codeEntree<=codeSortie then inc(codeEntree,8);
 		for j:=codeSortie+1 to codeEntree-1 do enregistreC(j);
-	end else begin {on a tourné dans l'autre sens}
+	end else begin {on a tournÃ© dans l'autre sens}
 		if codeEntree>=codeSortie then inc(codeSortie,8);
 		for j:=codeSortie+1 downto codeEntree-1 do enregistreC(j);
 	end;
@@ -1009,11 +1009,11 @@ var i,j:byte;
 	pos1:=round(Y0+demiCorde);pos2:=round(Y0-demiCorde);
 	end;end;
 
-	function angle(X,Y:real):real;{X,Y sont les coordonnées du point,
-		angle donne l'angle sur [0,360] par rapport au début de l'arc}
+	function angle(X,Y:real):real;{X,Y sont les coordonnÃ©es du point,
+		angle donne l'angle sur [0,360] par rapport au dÃ©but de l'arc}
 	begin with cercleDecoupe^do begin X:=X-X0;Y:=Y-Y0;unitarise(X,Y);
 	angle:=anglePourArc(XVdeb*X+YVdeb*Y,YVdeb*X-XVdeb*Y);end;end;
-	{moins sinus car le repère est indirect}
+	{moins sinus car le repÃ¨re est indirect}
 
 	function PtinCercle(X,Y:real):boolean;
 	begin with cercleDecoupe^ do PtinCercle:=hypot(X-X0,Y-Y0)<=rayon;end;
@@ -1047,7 +1047,7 @@ var i,j:byte;
 
 	procedure insereDebutAsaPlace;
 	{ajoute le sommet d'intersection du rayon initial avec le bord du rectangle
-	 et du polygone, de façon que celui-ci reste convexe}
+	 et du polygone, de faÃ§on que celui-ci reste convexe}
 	var nu:byte;trouve:boolean;
 	begin with cercleDecoupe^,rect do begin nu:=0;
 	{if (X2B=Xdeb)and(Y2B=Ydeb) then exit;}
@@ -1064,7 +1064,7 @@ var i,j:byte;
 
 	procedure insereFinAsaPlace;
 	{ajoute le sommet d'intersection du rayon final avec le bord du rectangle
-	 et du polygone, de façon que celui-ci reste convexe}
+	 et du polygone, de faÃ§on que celui-ci reste convexe}
 	var nu:byte;trouve:boolean;
 	begin with cercleDecoupe^,rect do begin nu:=0;
 	{if (X4B=Xfin)and(Y4B=Yfin) then exit;}
@@ -1175,18 +1175,18 @@ for i:=NbArc downto 1 do if
 	dec(NbArc);for j:=i to NbArc do begin
 		X1arc[j]:=X1arc[j+1];X2arc[j]:=X2arc[j+1];
 		Y1arc[j]:=Y1arc[j+1];Y2arc[j]:=Y2arc[j+1];end;end;
-if not casArc then begin corrigePolygone;exit;end;{cercle ou disque terminé}
+if not casArc then begin corrigePolygone;exit;end;{cercle ou disque terminÃ©}
 XVdeb:=Xdeb-X0;YVdeb:=Ydeb-Y0;unitarise(XVdeb,YVdeb);
 finArc:=angle(Xfin,Yfin);
 centre.X:=round(X0);centre.Y:=round(Y0);centreIn:=PtInRect(rect,centre);
 if NbSom=2 then begin sommet[3]:=sommet[1];sommet[1]:=sommet[2];
 				sommet[2]:=sommet[3];end;{sinon ordre inverse de l'arc}
-{il faut dédoubler un éventuel angle rentrant à cause du chord}
+{il faut dÃ©doubler un Ã©ventuel angle rentrant Ã  cause du chord}
 if casAremplir and(NbArc>0) then begin
 	nuArc:=1;
 	while nuArc<=NbArc do begin
 		if (X1arc[nuArc]-X0)*(Y2arc[nuArc]-Y0)-(X2arc[nuArc]-X0)*(Y1arc[nuArc]-Y0)>0
-		then begin {on dédouble l'arc}
+		then begin {on dÃ©double l'arc}
 			for i:=NbArc downto nuArc do begin X1arc[i+1]:=X1arc[i];
 				Y1arc[i+1]:=Y1arc[i];X2arc[i+1]:=X2arc[i];Y2arc[i+1]:=Y2arc[i];end;
 			inc(NbArc);
@@ -1200,16 +1200,16 @@ if casAremplir and(NbArc>0) then begin
 		inc(nuArc);
 		end;
 	end;
-if NbArc>0 then begin {redécoupage des arcs}
+if NbArc>0 then begin {redÃ©coupage des arcs}
 	nuArc:=1;
 	while nuArc<=NbArc do begin debBout:=angle(X1arc[nuArc],Y1arc[nuArc]);
 		finBout:=angle(X2Arc[nuArc],Y2Arc[nuArc]);
 		if debBout<finBout then begin
-			if debBout>=finArc then begin {on élimine l'arc}
+			if debBout>=finArc then begin {on Ã©limine l'arc}
 				for i:=nuArc to NbArc-1 do begin X1arc[i]:=X1arc[i+1];
 					Y1arc[i]:=Y1arc[i+1];X2arc[i]:=X2arc[i+1];Y2arc[i]:=Y2arc[i+1];end;
 				dec(NbArc);dec(nuArc);
-			end else if finBout>finArc then begin {on enlève la fin}
+			end else if finBout>finArc then begin {on enlÃ¨ve la fin}
 				insereAvant(X2arc[nuArc],Y2arc[nuArc],Xfin,Yfin);
 				X2arc[nuArc]:=Xfin;Y2arc[nuArc]:=Yfin;end;
 		end else if finBout>finArc then begin {l'arc est dans le bout}
@@ -1218,10 +1218,10 @@ if NbArc>0 then begin {redécoupage des arcs}
 			insereAvant(Xfin,Yfin,Xdeb,Ydeb);
 			NbArc:=1;X1arc[1]:=Xdeb;Y1arc[1]:=Ydeb;X2arc[1]:=Xfin;Y2arc[1]:=Yfin;
 			break;{on sort du while}
-		end else if debBout>finArc then begin {on enlève le début}
+		end else if debBout>finArc then begin {on enlÃ¨ve le dÃ©but}
 			insereAvant(X2Arc[nuArc],Y2Arc[nuArc],Xdeb,Ydeb);
 			X1arc[nuArc]:=Xdeb;Y1arc[nuArc]:=Ydeb;
-		end else begin{on dédouble l'arc}
+		end else begin{on dÃ©double l'arc}
 			insereAvant(X2Arc[nuArc],Y2Arc[nuArc],Xdeb,Ydeb);
 			insereAvant(Xdeb,Ydeb,Xfin,Yfin);
 			for i:=NbArc downto nuArc do begin X1arc[i+1]:=X1arc[i];
@@ -1232,10 +1232,10 @@ if NbArc>0 then begin {redécoupage des arcs}
 		end;
 		inc(nuArc);
 	end;{of while}
-end;{redécoupage des arcs}
+end;{redÃ©coupage des arcs}
 horsCadre:=not casAremplir and(NbArc=0);if horsCadre then exit;
 if not casAremplir then exit;
-{redécoupage du polygone et éventuellement d'un arc rentrant}
+{redÃ©coupage du polygone et Ã©ventuellement d'un arc rentrant}
 X1B:=round(X0);Y1B:=round(Y0);X2B:=Xdeb;Y2B:=Ydeb;
 X3B:=X1B;Y3B:=Y1B;X4B:=Xfin;Y4B:=Yfin;
 bord1Atracer:=interligneRectangle(X1B,Y1B,X2B,Y2B,rect)<>0;
@@ -1249,7 +1249,7 @@ if bord1Atracer then begin insereDebutAsaPlace;
 	insereAvant(X2B,Y2B,X1B,Y1B);end;
 if bord2Atracer then begin insereFinAsaPlace;
 	insereApres(X4B,Y4B,X3B,Y3B);end;
-{reste à retirer les sommets externes}
+{reste Ã  retirer les sommets externes}
 for i:=NbSom downto 1 do if not PtInPie(sommet[i].X,sommet[i].Y) then
 	begin dec(NbSom);for j:=i to NbSom do sommet[j]:=sommet[j+1];end;
 for i:=NbArc downto 1 do if
@@ -1260,7 +1260,7 @@ for i:=NbArc downto 1 do if
 corrigePolygone;end;end;
 {-----------------------------------------------------------------}
 {************************************}
-{méthodes de l'objet TensembleCalcule}
+{mÃ©thodes de l'objet TensembleCalcule}
 {************************************}
 function TensembleCalcule.ensembleDesReels:boolean;
 begin result:=(NbCoup=0)and(0 in ensPartiesIncluses);end;
@@ -1273,11 +1273,11 @@ var nu:byte;
 begin
 if NbCoup=0 then {ensemble vide ou R} begin
 	result:=0;exit;end;
-if x<xCoup[1]-precision then begin {x inférieur à la première coupure}
+if x<xCoup[1]-precision then begin {x infÃ©rieur Ã  la premiÃ¨re coupure}
   result:=0;exit;end;
-if x>xCoup[NbCoup]+precision then begin {x supérieur à la dernière coupure}
+if x>xCoup[NbCoup]+precision then begin {x supÃ©rieur Ã  la derniÃ¨re coupure}
 	result:=2*NbCoup;exit;end;
-if x<=xCoup[1]+precision then begin {x égal à la première coupure}
+if x<=xCoup[1]+precision then begin {x Ã©gal Ã  la premiÃ¨re coupure}
   result:=1;exit;end;
 nu:=1;
 while (nu<NbCoup)and(x>=xCoup[nu]-precision) do inc(nu);dec(nu);
@@ -1305,15 +1305,15 @@ dec(NbCoup);
 reduitAlaConstruction:=true;end;
 {-----------------------------------------------------------------}
 procedure TensembleCalcule.ajouteCoupure(x:real;numero:byte;incluse:boolean);
-{numero est le demi-numéro (en tant que partie) de l'intervalle dans lequel
- doit s'insérer la coupure. Le numéro du réel (en tant que coupure) sera numero+1}
+{numero est le demi-numÃ©ro (en tant que partie) de l'intervalle dans lequel
+ doit s'insÃ©rer la coupure. Le numÃ©ro du rÃ©el (en tant que coupure) sera numero+1}
 var nu:byte;intervalleInclus:boolean;
 begin if NbCoup=NbCoupuresMax then exit;
 intervalleInclus:=2*numero in ensPartiesIncluses;
-{on décale les réels et on ajoute le nouveau}
+{on dÃ©cale les rÃ©els et on ajoute le nouveau}
 for nu:=NbCoup downto numero+1 do xCoup[nu+1]:=xCoup[nu];
 xCoup[numero+1]:=x;
-{on décale les booléens et on ajoute les nouveaux}
+{on dÃ©cale les boolÃ©ens et on ajoute les nouveaux}
 for nu:=2*NbCoup downto 2*numero do if nu in ensPartiesIncluses then begin
 	exclude(ensPartiesIncluses,nu);include(ensPartiesIncluses,nu+2);end;
 if intervalleInclus then include(ensPartiesIncluses,2*numero);
@@ -1333,7 +1333,7 @@ end;end;
 procedure TensembleCalcule.ajouteIntervalle(code:byte;x1,x2:real);
 var nu,nu1,nu2:byte;x3:real;ferme1,ferme2,moinsInfini:boolean;
 begin ferme1:=false;ferme2:=false;moinsInfini:=false;
-if code=ci_valeurIsolee then begin {ajout d'une valeur isolée}
+if code=ci_valeurIsolee then begin {ajout d'une valeur isolÃ©e}
   nu1:=numeroPartie(x1);
   if nu1 in ensPartiesIncluses then begin reduitAlaConstruction:=true;exit;end;
   if nu1 div 2 = 1 then {x1 est une coupure existante} begin
@@ -1342,7 +1342,7 @@ if code=ci_valeurIsolee then begin {ajout d'une valeur isolée}
   ajouteCoupure(x1,nu1 div 2,true);
   exit;end;
 {cas des intervalles semi-infinis}
-{la valeur de la borne finie est supposée se trouver dans x1}
+{la valeur de la borne finie est supposÃ©e se trouver dans x1}
 if code in [ci_moinsInfiniFerme,ci_plusInfiniFerme,ci_moinsInfiniOuvert,ci_plusInfiniOuvert]
 	then begin nu1:=numeroPartie(x1);
 	ferme1:=code in [ci_moinsInfiniFerme,ci_plusInfiniFerme];
@@ -1357,25 +1357,25 @@ if code in [ci_moinsInfiniFerme,ci_plusInfiniFerme,ci_moinsInfiniOuvert,ci_plusI
     retireCoupuresSuperflues;exit;end;
   {cas d'une nouvelle coupure}
   ajouteCoupure(x1,nu1 div 2,ferme1);
-  inc(nu1);{pour que nu1 vise la nouvelle coupure et non l'intervalle précédent}
+  inc(nu1);{pour que nu1 vise la nouvelle coupure et non l'intervalle prÃ©cÃ©dent}
   if moinsInfini then for nu:=0 to nu1-1 do include(ensPartiesIncluses,nu)
     else for nu:=nu1+1 to 2*NbCoup do include(ensPartiesIncluses,nu);
   retireCoupuresSuperflues;
   exit;end;
-{à partir d'ici, on traite les intervalles finis de bornes x1 et x2}
+{Ã  partir d'ici, on traite les intervalles finis de bornes x1 et x2}
 if x2<x1 then begin x3:=x1;x1:=x2;x2:=x3;
   if code=ci_semiOuvertOF then code:=ci_semiOuvertFO
   else if code=ci_semiOuvertFO then code:=ci_semiOuvertOF;
-	end;{x1 maintenant inférieur à x2}
-if x2<=x1+precision then begin {intervalle traité comme une valeur isolee}
+	end;{x1 maintenant infÃ©rieur Ã  x2}
+if x2<=x1+precision then begin {intervalle traitÃ© comme une valeur isolee}
   if code=ci_ouvert then begin reduitAlaConstruction:=true;exit;end;
 	ajouteIntervalle(ci_valeurIsolee,x1,0);exit;end;
-{cas de deux bornes considérées comme distinctes}
+{cas de deux bornes considÃ©rÃ©es comme distinctes}
 nu1:=numeroPartie(x1);nu2:=numeroPartie(x2);
-if (nu1=nu2)and(nu1 div 2=1) then {bornes qui se confondent avec la même valeur isolée}
+if (nu1=nu2)and(nu1 div 2=1) then {bornes qui se confondent avec la mÃªme valeur isolÃ©e}
   begin if code=ci_ouvert then begin reduitAlaConstruction:=true;exit;end;
 	ajouteIntervalle(ci_valeurIsolee,x1,0);exit;end;
-{les deux bornes seront maintenant traitées séparément}
+{les deux bornes seront maintenant traitÃ©es sÃ©parÃ©ment}
 ferme1:=code in [ci_ferme,ci_semiOuvertFO];
 ferme2:=code in [ci_ferme,ci_semiOuvertOF];
 {on commence par la borne de droite}
@@ -1392,7 +1392,7 @@ if nu1 div 2 = 1 {coupure existante} then begin
 	else {nouvelle coupure} begin
   ajouteCoupure(x1,nu1 div 2,ferme1);inc(nu1);inc(nu2,2);
   end;
-{ensuite, on incorpore les parties intermédiaires}
+{ensuite, on incorpore les parties intermÃ©diaires}
 for nu:=nu1+1 to nu2-1 do include(ensPartiesincluses,nu);
 retireCoupuresSuperflues;
 end;
@@ -1405,7 +1405,7 @@ for nu:=0 to 2*B.NbCoup do begin
   if not(nu in B.ensPartiesIncluses) then continue;
   if (nu div 2 = 1) and((nu-1 in B.ensPartiesIncluses)or(nu+1 in B.ensPartiesIncluses))
     then continue;
-  if nu div 2 = 1 then {valeur isolée}
+  if nu div 2 = 1 then {valeur isolÃ©e}
   	ajouteIntervalle(ci_valeurIsolee,B.xCoup[(nu+1)div 2],0)
   else begin {intervalle}
     if nu=0 then begin {intervalle -inf}
@@ -1414,10 +1414,10 @@ for nu:=0 to 2*B.NbCoup do begin
     end else if nu=2*B.NbCoup then begin {intervalle + inf}
       if nu-1 in B.ensPartiesIncluses then ajouteIntervalle(ci_plusInfiniFerme,B.xCoup[B.NbCoup],0)
         else ajouteIntervalle(ci_plusInfiniOuvert,B.xCoup[B.NbCoup],0);
-    end else begin {intervalle borné}
-      if nu-1 in B.ensPartiesIncluses then begin {fermé à gauche}
+    end else begin {intervalle bornÃ©}
+      if nu-1 in B.ensPartiesIncluses then begin {fermÃ© Ã  gauche}
         if nu+1 in B.ensPartiesIncluses then code:=ci_ferme else code:=ci_semiOuvertFO;
-      end else begin {ouvert à gauche}
+      end else begin {ouvert Ã  gauche}
         if nu+1 in B.ensPartiesIncluses then code:=ci_semiOuvertOF else code:=ci_ouvert;
       	end;
       ajouteIntervalle(code,B.Xcoup[nu div 2],B.Xcoup[(nu div 2) + 1]);
@@ -1500,7 +1500,7 @@ end;
 {-----------------------------------------------------------------}
 procedure remplacePetit2(var texteExpression:shortString);
 var i:byte;
-begin i:=0;repeat i:=pos('²',texteExpression);
+begin i:=0;repeat i:=pos('Â²',texteExpression);
 	if i>0 then begin delete(texteExpression,i,1);insert('^2',texteExpression,i);end;
 	until i=0;end;
 {-----------------------------------------------------------------}
@@ -1517,7 +1517,7 @@ begin i:=0;repeat i:=pos('conj(',texteExpression);
 	until i=0;end;
 {-----------------------------------------------------------------}
 procedure parentheseTermeSuite(var texteExpression:shortString);
-{ajoute des parenthèses autour de U(n) si suivi d'un ^ ou !}
+{ajoute des parenthÃ¨ses autour de U(n) si suivi d'un ^ ou !}
 var profPar:integer;po,po1:byte;
 begin po:=1;while po<length(texteExpression) do begin inc(po);
 	if not(texteExpression[po] in ['^','!']) then continue;
@@ -1526,7 +1526,7 @@ begin po:=1;while po<length(texteExpression) do begin inc(po);
 	while (profPar<>0) or (texteExpression[po1]<>'(') do begin
 		if texteExpression[po1]=')' then inc(profPar);
 		if texteExpression[po1]='(' then dec(profPar);
-		dec(po1);end;{on cherche la parenthèse ouvrante appariée}
+		dec(po1);end;{on cherche la parenthÃ¨se ouvrante appariÃ©e}
 		if not(texteExpression[po1-1]='_') then continue;
 		insert(')',texteExpression,po);insert('(',texteExpression,po1-2);
 		inc(po,2);end;
@@ -1534,16 +1534,16 @@ end;
 {-----------------------------------------------------------------}
 procedure controleBinaire(ge1,ge2:byte;sep:char;var codOp,geRes:byte;var codeErreur:word);
 var stoCodeErreur:word;
-{cette procédure contrôle si l'opération binaire ou la fonction à 2 variables
-correspondant au caractère sep est compatibles avec les 2 arguments de genre ge1 et ge2,
- et détermine le code de l'opération et le genre du résultat}
+{cette procÃ©dure contrÃ´le si l'opÃ©ration binaire ou la fonction Ã  2 variables
+correspondant au caractÃ¨re sep est compatibles avec les 2 arguments de genre ge1 et ge2,
+ et dÃ©termine le code de l'opÃ©ration et le genre du rÃ©sultat}
 begin stoCodeErreur:=codeErreur;geres:=ge1;
 codeErreur:=er_typesIncompatiblesDansUneOperation;
 case sep of
-  {opération binaire sur des nombres ou des vecteurs}
+  {opÃ©ration binaire sur des nombres ou des vecteurs}
 	'&':begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
      geRes:=ge_scalaire;codOp:=op_scal;end;
-  '§':begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
+  'Â§':begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
      geRes:=ge_vecteur;codOp:=op_produitVectoriel;end;
 	'+':case ge1 of
       ge_scalaire:begin if ge2=ge_scalaire then begin geRes:=ge_scalaire;codOp:=op_som;end
@@ -1587,10 +1587,10 @@ case sep of
       ge_scalaire:begin codOp:=op_puiss;geRes:=ge_scalaire;end;
       ge_complexe:begin codOp:=op_puissC;geRes:=ge_complexe;end;
       ge_vecteur:begin codOp:=op_puiss;geRes:=ge_scalaire;
-      	{il sera contrôlé plus tard qu'il s'agit bien du carré scalaire}end;
+      	{il sera contrÃ´lÃ© plus tard qu'il s'agit bien du carrÃ© scalaire}end;
       else exit;end;
     end;
-  {opérations binaires sur des conditions}
+  {opÃ©rations binaires sur des conditions}
   '=':begin geRes:=ge_condition;
     case ge1 of
       ge_scalaire:begin if ge2=ge_scalaire then codOp:=op_egal
@@ -1627,7 +1627,7 @@ case sep of
     geRes:=ge_condition;codOp:=op_et;end;
   sp_ou:begin if not((ge1=ge_condition)and(ge2=ge_condition)) then exit;
     geRes:=ge_condition;codOp:=op_ou;end;
-  {fonction à deux variables}
+  {fonction Ã  deux variables}
   sp_min:begin if not((ge1=ge_scalaire)and(ge2=ge_scalaire)) then exit;
   	codOp:=op_min;geRes:=ge_scalaire;end;
   sp_max:begin if not((ge1=ge_scalaire)and(ge2=ge_scalaire)) then exit;
@@ -1641,7 +1641,7 @@ case sep of
   sp_bipoint:begin if not((ge1=ge_point)and(ge2=ge_point)) then exit;
   	codOp:=op_bipoint;geRes:=ge_vecteur;end;
   {fonction utilisateur: A (#65) donne 201, B donne 202, ...
-  	ce code sera rectifié plus loin pour les variables muettes}
+  	ce code sera rectifiÃ© plus loin pour les variables muettes}
   'A'..'Z':codOp:=byte(sep)+136;
   else exit;
   end;
@@ -1649,32 +1649,32 @@ CodeErreur:=stoCodeErreur;end;
 {-----------------------------------------------------------------}
 procedure controleUnaire(ge1:byte;sep:char;var codOp,geRes:byte;var codeErreur:word);
 var stoCodeErreur:word;
-{cette procédure contrôle si l'opération unaire ou la fonction à une variable
-correspondant au caractère sep est compatible avec l'argument de genre ge1,
- et détermine le code de l'opération et le genre du résultat}
+{cette procÃ©dure contrÃ´le si l'opÃ©ration unaire ou la fonction Ã  une variable
+correspondant au caractÃ¨re sep est compatible avec l'argument de genre ge1,
+ et dÃ©termine le code de l'opÃ©ration et le genre du rÃ©sultat}
 begin stoCodeErreur:=codeErreur;
 codeErreur:=er_syntaxeIncorrecte;
 case ge1 of
 	ge_scalaire:if sep in [sp_non,sp_norm] then exit;
-  ge_vecteur:if not(sep in ['+','-','²',sp_norm]) then exit;
+  ge_vecteur:if not(sep in ['+','-','Â²',sp_norm]) then exit;
 	ge_condition:if not(sep in [sp_non]) then exit;
-	ge_complexe:if not(sep in ['+','-','²',sp_exp,sp_abs,sp_arg,sp_Re,
+	ge_complexe:if not(sep in ['+','-','Â²',sp_exp,sp_abs,sp_arg,sp_Re,
     sp_Im,sp_conj,sp_cos,sp_sin,sp_tan,sp_cosh,sp_sinh,sp_tanh
     {sp_arcCos,sp_arcSin,sp_arcTan,sp_arcCosh,sp_arcSinh,sp_arcTanh}]) then exit;
   else exit;end;
-geRes:=ge1;{sera corrigé si exception}
+geRes:=ge1;{sera corrigÃ© si exception}
 case sep of
-  {opérations unaires}
+  {opÃ©rations unaires}
   '!':codOp:=op_fact;
   '-':if ge1=ge_scalaire then codOp:=op_opp
     else if ge1=ge_complexe then codOp:=op_oppC
     else if ge1=ge_vecteur then codOp:=op_oppV;
-  '+':codOp:=op_plusUnaire;{opération qui sera supprimée comme inutile}
-  '²':if ge1=ge_vecteur then begin geRes:=ge_scalaire;codOp:=op_carreScal;end
+  '+':codOp:=op_plusUnaire;{opÃ©ration qui sera supprimÃ©e comme inutile}
+  'Â²':if ge1=ge_vecteur then begin geRes:=ge_scalaire;codOp:=op_carreScal;end
   	else if ge1=ge_complexe then codOp:=op_carreC
     else if ge1=ge_scalaire then codOp:=op_carre;
   sp_non:codOp:=op_non;
-  {fonctions à une variable}
+  {fonctions Ã  une variable}
   sp_cos:if ge1=ge_scalaire then codOp:=op_cos else codOp:=op_cosC;
   sp_sin:if ge1=ge_scalaire then codOp:=op_sin else codOp:=op_sinC;
 	sp_tan:if ge1=ge_scalaire then codOp:=op_tan else codOp:=op_tanC;
@@ -1702,27 +1702,27 @@ case sep of
   	else begin geRes:=ge_scalaire;codOp:=op_partieImaginaire;end;
   sp_conj:if ge1=ge_scalaire then codOp:=op_conjugueR else codOp:=op_conjugue;
   {fonction utilisateur: A (#65) donne 201, B donne 202, ...
-  	ce code sera rectifié plus loin pour les variables muettes}
+  	ce code sera rectifiÃ© plus loin pour les variables muettes}
   'A'..'Z':codOp:=byte(sep)+136;
   else exit;
   end;
 CodeErreur:=stoCodeErreur;end;
 {-----------------------------------------------------------------}
 function codOper(codCaractere:char;ge1,ge2,geRes:byte):byte;
-{détermine le code de l'opération pour le calcul à partir du code
- caractère et dans certains cas du genre du résultat voire du genre
+{dÃ©termine le code de l'opÃ©ration pour le calcul Ã  partir du code
+ caractÃ¨re et dans certains cas du genre du rÃ©sultat voire du genre
  du premier argument voire du second}
 begin case codCaractere of
-  {conservés pour la double inégalité}
+  {conservÃ©s pour la double inÃ©galitÃ©}
 	'<':codOper:=op_Inf;
 	'>':codOper:=op_Sup;
 	sp_infEgal:codOper:=op_infEgal;
   sp_supEgal:codOper:=op_supEgal;
-  {conservés pour 3 variables}
+  {conservÃ©s pour 3 variables}
 	'A'..'Z':codOper:=byte(codCaractere)+136;
   else codoper:=0;
 		{fonction utilisateur: A (#65) donne 201, B donne 202, etc...
-		rectifié plus loin en cas de variables muettes}
+		rectifiÃ© plus loin en cas de variables muettes}
 end;end;
 {-----------------------------------------------------------------}
 function NbArg(codOp:byte):byte;
@@ -1738,7 +1738,7 @@ begin case codOp of
     :NbArg:=2;
 	else NbArg:=0;end;end;
 {-----------------------------------------------------------------}
-{-------- méthodes de TblocCalculCommun---------------}
+{-------- mÃ©thodes de TblocCalculCommun---------------}
 function TblocCalculCommun.bcc_X1:real; begin result:=bcc_PR[bcc_PB[bcc_CpB+1]];end;
 function TblocCalculCommun.bcc_X2:real; begin result:=bcc_PR[bcc_PB[bcc_CpB+2]];end;
 function TblocCalculCommun.bcc_Y1:real; begin result:=bcc_PR[bcc_PB[bcc_CpB+1]+1];end;
@@ -1764,39 +1764,39 @@ case bcc_codOp of
   op_som,op_diff,op_mul,op_div,op_puissE,op_min,op_max,op_puiss,op_Anp,op_Cnp,
   op_nonEgal,op_egal,op_inf,op_sup,op_infEgal,op_supEgal,op_et,op_ou:
     operationBinaire(bcc_codOp,bcc_X1,bcc_X2,bcc_PR[bcc_PB[bcc_CpB]],HS);
-  op_somRC:bcc_aff2(bcc_X1+bcc_X2,bcc_Y2);{réel + complexe}
-  op_somCR:bcc_aff2(bcc_X1+bcc_X2,bcc_Y1);{complexe + réel}
+  op_somRC:bcc_aff2(bcc_X1+bcc_X2,bcc_Y2);{rÃ©el + complexe}
+  op_somCR:bcc_aff2(bcc_X1+bcc_X2,bcc_Y1);{complexe + rÃ©el}
   op_somCC:bcc_aff2(bcc_X1+bcc_X2,bcc_Y1+bcc_Y2);{complexe + complexe}
-  op_diffRC:bcc_aff2(bcc_X1-bcc_X2,-bcc_Y2);{réel - complexe}
-  op_diffCR:bcc_aff2(bcc_X1-bcc_X2,bcc_Y1);{complexe - réel}
+  op_diffRC:bcc_aff2(bcc_X1-bcc_X2,-bcc_Y2);{rÃ©el - complexe}
+  op_diffCR:bcc_aff2(bcc_X1-bcc_X2,bcc_Y1);{complexe - rÃ©el}
   op_diffCC:bcc_aff2(bcc_X1-bcc_X2,bcc_Y1-bcc_Y2);{complexe - complexe}
-  op_mulRC:bcc_aff2(bcc_X1*bcc_X2,bcc_X1*bcc_Y2);{réel * complexe}
-  op_mulCR:bcc_aff2(bcc_X1*bcc_X2,bcc_Y1*bcc_X2);{complexe * réel}
+  op_mulRC:bcc_aff2(bcc_X1*bcc_X2,bcc_X1*bcc_Y2);{rÃ©el * complexe}
+  op_mulCR:bcc_aff2(bcc_X1*bcc_X2,bcc_Y1*bcc_X2);{complexe * rÃ©el}
   op_mulCC:bcc_aff2(bcc_X1*bcc_X2-bcc_Y1*bcc_Y2,bcc_X1*bcc_Y2+bcc_Y1*bcc_X2);{complexe * complexe}
-  op_egalRC:bcc_aff1(ord((bcc_X1=bcc_X2)and(bcc_Y2=0)));{réel = complexe}
-  op_egalCR:bcc_aff1(ord((bcc_X1=bcc_X2)and(bcc_Y1=0)));{complexe = réel}
+  op_egalRC:bcc_aff1(ord((bcc_X1=bcc_X2)and(bcc_Y2=0)));{rÃ©el = complexe}
+  op_egalCR:bcc_aff1(ord((bcc_X1=bcc_X2)and(bcc_Y1=0)));{complexe = rÃ©el}
   op_egalCC:bcc_aff1(ord((bcc_X1=bcc_X2)and(bcc_Y1=bcc_Y2)));{complexe = complexe}
-  op_nonEgalRC:bcc_aff1(ord((bcc_X1<>bcc_X2)or(bcc_Y2<>0)));{réel <> complexe}
-  op_nonEgalCR:bcc_aff1(ord((bcc_X1<>bcc_X2)or(bcc_Y1<>0)));{complexe <> réel}
+  op_nonEgalRC:bcc_aff1(ord((bcc_X1<>bcc_X2)or(bcc_Y2<>0)));{rÃ©el <> complexe}
+  op_nonEgalCR:bcc_aff1(ord((bcc_X1<>bcc_X2)or(bcc_Y1<>0)));{complexe <> rÃ©el}
   op_nonEgalCC:bcc_aff1(ord((bcc_X1<>bcc_X2)or(bcc_Y1<>bcc_Y2)));{complexe <> complexe}
-  op_divRC:begin r1:=bcc_X1/(sqr(bcc_X2)+sqr(bcc_Y2));{réel / complexe}
+  op_divRC:begin r1:=bcc_X1/(sqr(bcc_X2)+sqr(bcc_Y2));{rÃ©el / complexe}
     bcc_aff2(r1*bcc_X2,-r1*bcc_Y2);end;
-  op_divCR:bcc_aff2(bcc_X1/bcc_X2,bcc_Y1/bcc_X2);{complexe / réel}
+  op_divCR:bcc_aff2(bcc_X1/bcc_X2,bcc_Y1/bcc_X2);{complexe / rÃ©el}
   op_divCC:begin r1:=1/(sqr(bcc_X2)+sqr(bcc_Y2));{complexe / complexe}
     bcc_aff2(r1*(bcc_X1*bcc_X2+bcc_Y1*bcc_Y2),r1*(bcc_Y1*bcc_X2-bcc_X1*bcc_Y2));end;
-  op_carreC:bcc_aff2(sqr(bcc_X1)-sqr(bcc_Y1),2*bcc_X1*bcc_Y1);{carré d'un complexe}
-  op_oppC:bcc_aff2(-bcc_X1,-bcc_Y1);{opposé d'un complexe}
-  op_puissC:{puissance réelle d'un complexe}calculePuissanceReelleDunComplexe
+  op_carreC:bcc_aff2(sqr(bcc_X1)-sqr(bcc_Y1),2*bcc_X1*bcc_Y1);{carrÃ© d'un complexe}
+  op_oppC:bcc_aff2(-bcc_X1,-bcc_Y1);{opposÃ© d'un complexe}
+  op_puissC:{puissance rÃ©elle d'un complexe}calculePuissanceReelleDunComplexe
     (bcc_X1,bcc_Y1,bcc_X2,bcc_PR[bcc_PB[bcc_CpB]],bcc_PR[bcc_PB[bcc_CpB]+1],HS);
-  op_partieReelle:bcc_aff1(bcc_X1);{partie réelle d'un complexe}
+  op_partieReelle:bcc_aff1(bcc_X1);{partie rÃ©elle d'un complexe}
   op_partieImaginaire:bcc_aff1(bcc_Y1);{partie imaginaire d'un complexe}
-  op_conjugue:bcc_aff2(bcc_X1,-bcc_Y1);{conjugué d'un complexe}
+  op_conjugue:bcc_aff2(bcc_X1,-bcc_Y1);{conjuguÃ© d'un complexe}
   op_module:bcc_aff1(hypot(bcc_X1,bcc_Y1));{module d'un complexe}
   op_argument:bcc_aff1(ArcTan2(bcc_Y1,bcc_X1));{argument d'un complexe}
-  op_conjugueR:bcc_aff2(bcc_X1,0);{conjugué d'un réel}
-  op_argumentR:begin HS:=bcc_X1=0;{argument d'un réel}
+  op_conjugueR:bcc_aff2(bcc_X1,0);{conjuguÃ© d'un rÃ©el}
+  op_argumentR:begin HS:=bcc_X1=0;{argument d'un rÃ©el}
     if not HS then if bcc_X1>0 then bcc_aff1(0) else bcc_aff1(pi);end;
-  op_reelAcomplexe:bcc_aff2(bcc_X1,0);{transtypage d'un réel en complexe}  
+  op_reelAcomplexe:bcc_aff2(bcc_X1,0);{transtypage d'un rÃ©el en complexe}  
   op_expComplexe:begin r1:=exp(bcc_X1);{exponentielle d'un complexe}
   	bcc_aff2(r1*cos(bcc_Y1),r1*sin(bcc_Y1));end;
   op_cosC:bcc_aff2(cos(bcc_X1)*cosh(bcc_Y1),-sin(bcc_X1)*sinh(bcc_Y1));

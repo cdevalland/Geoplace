@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 28-11-2002}
 unit GPfrigo;
@@ -41,16 +41,16 @@ procedure initFigureSansBlocDessin(fig:PfigureGeoplan);{pour une figure de proto
 function executeAnnuler(fig:PfigureGeoplan):boolean;
 function executeAnnulerAnnuler(fig:PfigureGeoplan):boolean;
 function metAuFrigo(fig,copie:PfigureGeoplan):boolean;export;
-	{vrai si l'opération a réussi}
+	{vrai si l'opÃ©ration a rÃ©ussi}
 procedure videFrigosdeFigure(fig:PfigureGeoplan);
-	{à inclure dans detruitFigure}
+	{Ã  inclure dans detruitFigure}
 
 implementation
 
 type Tfrigo=record blocMemoire:Thandle;proprietaire:PfigureGeoplan;end;
 const NbFrigoMax=30;
 var NbFrigo:byte;frigo:array[1..NbFrigoMax] of Tfrigo;
-	{les frigos sont rangés dans l'ordre de leur création}
+	{les frigos sont rangÃ©s dans l'ordre de leur crÃ©ation}
 
 procedure initPointeursAnil(fig:PfigureGeoplan);
 begin with fig^ do begin
@@ -90,7 +90,7 @@ copieImpressionLargeurImageDefaut:=true;
 copieImpressionCadreDefaut:=0;
 typeDeCopieParDefaut:=typCopie_VectoriseeCouleur{typCopie_BitmapCouleurAjustee};
 Xorig:=0;Yorig:=0;uX:=20;
-{provisoire en attendant de savoir où on met cette
+{provisoire en attendant de savoir oÃ¹ on met cette
  initialisation} ratX:=hautCadre/200;
 if largCadre>hautCadre then ratX:=hautCadre/200 else ratX:=largCadre/200;
 DCdeLaFigure:=0;cadreDessin:=0;
@@ -101,12 +101,12 @@ uXinit:=uX;XorigInit:=Xorig;YorigInit:=Yorig;
 CR[1]:=0;CR[2]:=0;{origine pour o, pour ox et pour oxy /oxy}
 CR[3]:=1;CR[4]:=0;{vecteur i ou vecteur 1 pour ox et  pour oxy /oxy}
 CR[5]:=0;CR[6]:=1;{vecteur 2 pour oxy /oxy}
-{CR[7] à CR[10] pour ranger Xmin, Xmax, Ymin, Ymax de la fenêtre /oxy}
+{CR[7] Ã  CR[10] pour ranger Xmin, Xmax, Ymin, Ymax de la fenÃªtre /oxy}
 CR[11]:=1;CR[12]:=1;{pas de graduation pour oxy}
 CR[13]:=0;CR[14]:=0;CR[15]:=0;CR[16]:=1;{origine et vecteur pour oy /oxy}
 {ceci parce que oy doit exister en tant que droite (il a le code cm_droiteReperee)
 avec ses CR successifs dans le tableau des CR}
-CR[17]:=0;{valeur du temps qui sera mis à jour à l'activation ?}
+CR[17]:=0;{valeur du temps qui sera mis Ã  jour Ã  l'activation ?}
 for i:=0 to NbOCpreDEf do with OC[i] do begin HS:=false;noAN:=0;nuAN:=0;noEX:=0;nuCdr:=0;
 	nuEX:=0;noPC:=0;nuPC:=0;nuUL:=0;end;
 for i:=0 to NbOCpreDef do if i<>4 then with OC[i] do begin GD.donneesGroupees:=0;
@@ -198,22 +198,22 @@ var i,nbFriMax:byte;figChoisie:PfigureGeoplan;
 	with fig^ do if nombreDeFrigoDe(fig)=0 then begin annulerPossible:=false;
 	annulerAnnulerPossible:=false;end;
 	end;
-begin {Si une figure non active a déjà plus de 6 frigos, on vide le plus
+begin {Si une figure non active a dÃ©jÃ  plus de 6 frigos, on vide le plus
 	vieux frigo de celle qui en a le plus.
-Sinon, si la figure demandeuse a déjà plus de 8 frigos,on lui vide le plus
+Sinon, si la figure demandeuse a dÃ©jÃ  plus de 8 frigos,on lui vide le plus
 	vieux.
-Sinon si au moins une autre figure possède un frigo,on vide le plus vieux
-	frigo de celle qui en possède le plus
+Sinon si au moins une autre figure possÃ¨de un frigo,on vide le plus vieux
+	frigo de celle qui en possÃ¨de le plus
 Sinon on vide le plus vieux frigo de la figure demandeuse
 Les 2 derniers cas ne peuvent se produire que si Windows manque de
-	mémoire même en utilisant le disque}
+	mÃ©moire mÃªme en utilisant le disque}
 for i:=1 to NumeroFigMax do if TableDesFigures[i]<>NIL then NbFriFig[i]:=nombreDeFrigoDe(TableDesFigures[i]);
 nbFriMax:=0;figChoisie:=nil;
 for i:=1 to NumeroFigMax do if (TableDesFigures[i]<>NIL)and(TableDesFigures[i]<>figureDemandeuse)
 												and(NbFriFig[i]>nbFriMax) then begin
 	nbFriMax:=NbFriFig[i];figChoisie:=TableDesFigures[i];end;
 {figChoisie est la figure qui a le plus de frigos et nbFrimax est le
- nombre de frigos qu'elle possède}
+ nombre de frigos qu'elle possÃ¨de}
 if nbFriMax>6 then begin videPlusVieuxFrigoDe(figChoisie);exit;end;
 if nombreDeFrigoDe(figureDemandeuse)>8 then begin
 	 videPlusVieuxFrigoDe(figureDemandeuse);exit;end;

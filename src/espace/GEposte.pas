@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 18-10-2002}
 unit GEposte;
@@ -56,9 +56,9 @@ function cacherGPfenAvant(fig:PfigureGeospace):boolean;
 begin with fig^ do begin result:=false;exit;
 if figureDeGeoplace or (fenetre<>fenetreCourrier) then exit;
 result:=true;montrePageHTMLSelonFig(numeroFigure);
-{active la page HTML contenant la fenêtre du contrôle et cache la fenêtre delphi}
+{active la page HTML contenant la fenÃªtre du contrÃ´le et cache la fenÃªtre delphi}
 with dernierMessage do postMessage(fenetreCourrier,msg,wparam,lparam);
-{renvoyer le même message pour être exécuté dans quelques microsecondes}
+{renvoyer le mÃªme message pour Ãªtre exÃ©cutÃ© dans quelques microsecondes}
 end;end;
 {-----------------------------------------------------------------}
 procedure interditTouches(fig:PfigureGeospace;liste:Pchar);
@@ -148,7 +148,7 @@ case c of
 				else toucheTraitee:=modifiePasRotationClavier(fig,to_CTRLPlus);
         if not toucheTraitee then exit;end;
   	toucheTraitee:=true;
-    if casControlPlusMoins then chainePas:=chaine(pasRotClavier)+'°'
+    if casControlPlusMoins then chainePas:=chaine(pasRotClavier)+'Â°'
     else with OC[NlibreActif] do chainePas:=chaine(CR[noCR+nuCR-1]);
     plusMoinsAafficher:=true;miseAJourFenetre(fig);plusMoinsAafficher:=false;
     end;
@@ -332,7 +332,7 @@ case wParam of
 		figureModifiee:=true;redessineBrutal(fig);end;
 	cm_partiesCacheesEnPointille:begin partiesCacheesEnPointille:=not partiesCacheesEnPointille;
 		resultat:=true;figureModifiee:=true;redessineBrutal(fig);end;
-	cm_oxyDessine:resultat:=optionDessinRoxy(fig){actualise elle-même};
+	cm_oxyDessine:resultat:=optionDessinRoxy(fig){actualise elle-mÃªme};
 	cm_separerLettres:resultat:=raffineAffichageDesNoms(fig);
 	cm_oyzDeFace:begin resultat:=true;appliqueOrientationEtEnregistre(fig,0,0,0);end;
 	cm_oxyDeFace:begin resultat:=true;
@@ -384,7 +384,7 @@ with tmsg do if plusMoinsAffiche and not ({on est toujours dans les Plus ou moin
  ((msg=wm_first+wm_keyDown)and((wParam=54)or(wParam=187)or(wParam=vk_add)
  	or(wParam=vk_subtract)))
  ){fin du boolean selon lequel on est dans les plus ou moins}
- then {on fait disparaître l'information} miseAjourFenetre(fig);
+ then {on fait disparaÃ®tre l'information} miseAjourFenetre(fig);
 CTRLAppuye:=word(getAsyncKeyState(Vk_Control))>255;
 MajAppuye:=word(getAsyncKeyState(Vk_Shift))>255;
 AltAppuye:=word(getAsyncKeyState(Vk_Menu))>255;

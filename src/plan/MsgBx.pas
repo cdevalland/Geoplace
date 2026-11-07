@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 16-01-2002}
 unit MsgBx;
@@ -54,9 +54,9 @@ type
     procedure Bouton5Click(Sender: TObject);
 
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
     NbBoutons:integer;
     texte:Pchar;
     PosDansTexte:Pchar;
@@ -85,7 +85,7 @@ var NomBtn:string;Btn:TButton;
     rectangleTotal:Trect;
     mb:TNotreMsgBox;
 begin result:=1;
-{messageBoxEx(0,'texte à afficher','titre',mb_ok or mb_taskModal,Lang_French);exit;}
+{messageBoxEx(0,'texte Ã  afficher','titre',mb_ok or mb_taskModal,Lang_French);exit;}
  getWindowRect(getDesktopWindow,rectangleTotal);
  LargeurTotaleDesBoutons:=4;
  mb:=TNotreMsgBox.Create(nil);
@@ -101,11 +101,11 @@ begin result:=1;
  if i>0 then begin enHaut:=true;delete(texteBoutons,i,length(',en haut'));end;
  i:= pos(',en bas',texteBoutons);
  if i>0 then begin enBas:=true;delete(texteBoutons,i,length(',en bas'));end;
- i:= pos(',à gauche',texteBoutons);
- if i>0 then begin aGauche:=true;delete(texteBoutons,i,length(',à gauche'));end;
- i:= pos(',à droite',texteBoutons);
- if i>0 then begin aDroite:=true;delete(texteBoutons,i,length(',à droite'));end;
- Repeat {Remplit le tableau des boutons à afficher}
+ i:= pos(',Ã  gauche',texteBoutons);
+ if i>0 then begin aGauche:=true;delete(texteBoutons,i,length(',Ã  gauche'));end;
+ i:= pos(',Ã  droite',texteBoutons);
+ if i>0 then begin aDroite:=true;delete(texteBoutons,i,length(',Ã  droite'));end;
+ Repeat {Remplit le tableau des boutons Ã  afficher}
   inc(NbBoutons);
   i:= pos(',',texteBoutons);
   if i=0 then begin NomBtn:=texteBoutons;texteBoutons:='';end

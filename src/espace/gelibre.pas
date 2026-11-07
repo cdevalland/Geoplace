@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe SÈrËs 
+contributeur : Philippe S√©r√®s 
 http://www.aid-creem.org
 
-Ce logiciel, appelÈ Geoplan/Geospace, est un programme informatique servant ‡ la gÈomÈtrie interactive.
+Ce logiciel, appel√© Geoplan/Geospace, est un programme informatique servant √† la g√©om√©trie interactive.
 
-Ce logiciel est rÈgi par la licence CeCILL soumise au droit franÁais et
+Ce logiciel est r√©gi par la licence CeCILL soumise au droit fran√ßais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusÈe par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffus√©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilitÈ au code source et des droits de copie,
-de modification et de redistribution accordÈs par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitÈe.  Pour les mÍmes raisons,
-seule une responsabilitÈ restreinte pËse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concÈdants successifs.
+En contrepartie de l'accessibilit√© au code source et des droits de copie,
+de modification et de redistribution accord√©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limit√©e.  Pour les m√™mes raisons,
+seule une responsabilit√© restreinte p√®se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les conc√©dants successifs.
 
-A cet Ègard  l'attention de l'utilisateur est attirÈe sur les risques
-associÈs au chargement,  ‡ l'utilisation,  ‡ la modification et/ou au
-dÈveloppement et ‡ la reproduction du logiciel par l'utilisateur Ètant 
-donnÈ sa spÈcificitÈ de logiciel libre, qui peut le rendre complexe ‡ 
-manipuler et qui le rÈserve donc ‡ des dÈveloppeurs et des professionnels
-avertis possÈdant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invitÈs ‡ charger  et  tester  l'adÈquation  du
-logiciel ‡ leurs besoins dans des conditions permettant d'assurer la
-sÈcuritÈ de leurs systËmes et ou de leurs donnÈes et, plus gÈnÈralement, 
-‡ l'utiliser et l'exploiter dans les mÍmes conditions de sÈcuritÈ. 
+A cet √©gard  l'attention de l'utilisateur est attir√©e sur les risques
+associ√©s au chargement,  √† l'utilisation,  √† la modification et/ou au
+d√©veloppement et √† la reproduction du logiciel par l'utilisateur √©tant 
+donn√© sa sp√©cificit√© de logiciel libre, qui peut le rendre complexe √† 
+manipuler et qui le r√©serve donc √† des d√©veloppeurs et des professionnels
+avertis poss√©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invit√©s √† charger  et  tester  l'ad√©quation  du
+logiciel √† leurs besoins dans des conditions permettant d'assurer la
+s√©curit√© de leurs syst√®mes et ou de leurs donn√©es et, plus g√©n√©ralement, 
+√† l'utiliser et l'exploiter dans les m√™mes conditions de s√©curit√©. 
 
-Le fait que vous puissiez accÈder ‡ cet en-tÍte signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez acceptÈ les
+Le fait que vous puissiez acc√©der √† cet en-t√™te signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez accept√© les
 termes.}
 {version delphi du 27-03-2001}
 unit GElibre;
@@ -39,7 +39,7 @@ uses windows,baseType,baseProc,GPbascal,GEbascal,GCconst,GEconst,GEtype,
 const
 	NbLibresMax=100;
 
-type PobjetLibre=^TobjetLibre;{toujours transtypÈ sauf recherche du type}
+type PobjetLibre=^TobjetLibre;{toujours transtyp√© sauf recherche du type}
 	TobjetLibre=object
 		typeLibre:byte;
 		end;
@@ -47,24 +47,24 @@ type PobjetLibre=^TobjetLibre;{toujours transtypÈ sauf recherche du type}
 	PLibreDansPolygone=^TlibreDansPolygone;
 	TlibreDansPolygone=object typeLibre:byte;
 	NbSomPoly:byte;
-	Uplan,Vplan,Wplan,Tplan:real;{Èquation du plan}
-	X0,Y0,Z0:real;{origine du repËre}
+	Uplan,Vplan,Wplan,Tplan:real;{√©quation du plan}
+	X0,Y0,Z0:real;{origine du rep√®re}
 	X1,Y1,Z1:real;{premier vecteur de base}
 	X2,Y2,Z2:real;{deuxieme vecteur de base}
 	a1,b1,c1,d1,a2,b2,c2,d2:real;{coefficients de passage (X,Y,Z)/Roxy
-		donne XX,YY /repËre du polygone: XX:=a1X+b1Y+c1Z+d; YY:=a2X+b2Y+c2Z+d}
+		donne XX,YY /rep√®re du polygone: XX:=a1X+b1Y+c1Z+d; YY:=a2X+b2Y+c2Z+d}
 	nivP,nivG:real;
-	Xpt,Ypt,Zpt:real;{coordonnÈes dans Rxyz}
-	par1,par2:real;{coordonnÈes dans le repËre liÈ au polygone}
-	{les champs qui suivent concernent l'affectation alÈatoire}
+	Xpt,Ypt,Zpt:real;{coordonn√©es dans Rxyz}
+	par1,par2:real;{coordonn√©es dans le rep√®re li√© au polygone}
+	{les champs qui suivent concernent l'affectation al√©atoire}
 	pretPourConstructionAleatoire:boolean;
-	numeroDernierTriangle:byte;{numÈrotÈs ‡ partir de 2}
+	numeroDernierTriangle:byte;{num√©rot√©s √† partir de 2}
 	numeroTriangleChoisi:byte;{utilise localement par constructionAleatoire}
 	random1,random2:real;{utilises localement par constructionAleatoire}
 	niveauTriangle,Xsommet,Ysommet:array[2..NbSommetsMax-1] of real;
-	{coordonnÈes des sommets du polygone dans le repËre constituÈ par les sommets
-	1 (coordonnÈes 0,0) 2 (coordonnÈes 1,0) et dernier (coordonnees(0,1)
-	Tous les triangles ont pour sommet le sommet 1 + 2 autres sommets consÈcutifs
+	{coordonn√©es des sommets du polygone dans le rep√®re constitu√© par les sommets
+	1 (coordonn√©es 0,0) 2 (coordonn√©es 1,0) et dernier (coordonnees(0,1)
+	Tous les triangles ont pour sommet le sommet 1 + 2 autres sommets cons√©cutifs
 	Si on a par exemple 3 triangles de surfaces 40%, 25%, 35% (pentagone), on aura:
 	niveauTriangle[2]:=0.4 (sommets 2 et 3)
 	niveauTriangle[3]:=0.65 (sommets 3 et 4)
@@ -92,13 +92,13 @@ procedure construitLibreDansPolygone(fig:PfigureGeospace;numObj:byte);
 
 implementation
 
-			{MÈthodes de TLibreDansPolygone}
+			{M√©thodes de TLibreDansPolygone}
 
 
 {-----------------------------------------------------------------}
 
 
-						{mÈthodes de TblocLibre}
+						{m√©thodes de TblocLibre}
 function TblocLibre.numeroLibre:byte;
 var numLibre:byte;
 begin numLibre:=0;
@@ -215,26 +215,26 @@ begin with fig^,OC[numObj],PblocLibre(blocLibre)^,
 	PpolyedreConvexe(convexe[OC[AN1(numObj)].nuCvx])^,face[1] do begin
 if polygoneModifieParAffectationAleatoire then begin
 	NbSomPoly:=NbCotes;
-	{Èquation du plan du polygone}
+	{√©quation du plan du polygone}
 	Uplan:=a;Vplan:=b;Wplan:=c;Tplan:=d;
-	{repËre du polygone}
+	{rep√®re du polygone}
 	with sommet[numSom[1]] do begin X0:=X;Y0:=Y;Z0:=Z;end;
 	with sommet[numSom[2]] do begin X1:=X-X0;Y1:=Y-Y0;Z1:=Z-Z0;end;
 	with sommet[numSom[NbCotes]] do begin X2:=X-X0;Y2:=Y-Y0;Z2:=Z-Z0;end;
-	{coefficients de changement de repËre}
-	if (abs(Wplan)>abs(Uplan))and(abs(Wplan)>abs(Vplan)) then begin {plutÙt // oxy}
+	{coefficients de changement de rep√®re}
+	if (abs(Wplan)>abs(Uplan))and(abs(Wplan)>abs(Vplan)) then begin {plut√¥t // oxy}
 		d2:=X1*Y2-Y1*X2;a1:=Y2/d2;b1:=-X2/d2;c1:=0;d1:=(X2*Y0-X0*Y2)/d2;
 		a2:=-Y1/d2;b2:=X1/d2;c2:=0;d2:=(Y1*X0-Y0*X1)/d2;
-		end else if abs(Vplan)>abs(Uplan) then begin {plutÙt // ‡ xoz}
+		end else if abs(Vplan)>abs(Uplan) then begin {plut√¥t // √† xoz}
 		d2:=X1*Z2-X2*Z1;a1:=Z2/d2;b1:=0;c1:=-X2/d2;d1:=(X2*Z0-X0*Z2)/d2;
 		a2:=-Z1/d2;b2:=0;c2:=X1/d2;d2:=(Z1*X0-Z0*X1)/d2;
-		end else begin {plutÙt // ‡ yoz}
+		end else begin {plut√¥t // √† yoz}
 		d2:=Y1*Z2-Z1*Y2;a1:=0;b1:=Z2/d2;c1:=-Y2/d2;d1:=(Y2*Z0-Y0*Z2)/d2;
 		a2:=0;b2:=-Z1/d2;c2:=Y1/d2;d2:=(Z1*Y0-Z0*Y1)/d2;
 		end;
 	end;
 numeroDernierTriangle:=NbCotes-1;
-{coordonnÈes des sommets autres que 1 dans le repËre liÈ au polygone}
+{coordonn√©es des sommets autres que 1 dans le rep√®re li√© au polygone}
 Xsommet[2]:=1;Ysommet[2]:=0;Xsommet[NbCotes]:=0;Ysommet[NbCotes]:=1;
 for i:=3 to numeroDernierTriangle do with sommet[numSom[i]] do begin
 	Xsommet[i]:=a1*X+b1*Y+c1*Z+d1;Ysommet[i]:=a2*X+b2*Y+c2*Z+d2;end;
@@ -279,20 +279,20 @@ if affectationAleatoireEnCours and not constructionLieuEnCours
 	constructionAleatoire(fig,numObj);exit;end;
 if not constructionLieuEnCours then pretPourConstructionAleatoire:=false;
 NbSomPoly:=NbCotes;
-{Èquation du plan du polygone}
+{√©quation du plan du polygone}
 Uplan:=a;Vplan:=b;Wplan:=c;Tplan:=d;
-{repËre du polygone}
+{rep√®re du polygone}
 with sommet[numSom[1]] do begin X0:=X;Y0:=Y;Z0:=Z;end;
 with sommet[numSom[2]] do begin X1:=X-X0;Y1:=Y-Y0;Z1:=Z-Z0;end;
 with sommet[numSom[NbCotes]] do begin X2:=X-X0;Y2:=Y-Y0;Z2:=Z-Z0;end;
-{coefficients de changement de repËre}
-if (abs(Wplan)>abs(Uplan))and(abs(Wplan)>abs(Vplan)) then begin {plutÙt // oxy}
+{coefficients de changement de rep√®re}
+if (abs(Wplan)>abs(Uplan))and(abs(Wplan)>abs(Vplan)) then begin {plut√¥t // oxy}
 	d2:=X1*Y2-Y1*X2;a1:=Y2/d2;b1:=-X2/d2;c1:=0;d1:=(X2*Y0-X0*Y2)/d2;
 	a2:=-Y1/d2;b2:=X1/d2;c2:=0;d2:=(Y1*X0-Y0*X1)/d2;
-end else if abs(Vplan)>abs(Uplan) then begin {plutÙt // ‡ xoz}
+end else if abs(Vplan)>abs(Uplan) then begin {plut√¥t // √† xoz}
 	d2:=X1*Z2-X2*Z1;a1:=Z2/d2;b1:=0;c1:=-X2/d2;d1:=(X2*Z0-X0*Z2)/d2;
 	a2:=-Z1/d2;b2:=0;c2:=X1/d2;d2:=(Z1*X0-Z0*X1)/d2;
-end else begin {plutÙt // ‡ yoz}
+end else begin {plut√¥t // √† yoz}
 	d2:=Y1*Z2-Z1*Y2;a1:=0;b1:=Z2/d2;c1:=-Y2/d2;d1:=(Y2*Z0-Y0*Z2)/d2;
 	a2:=0;b2:=-Z1/d2;c2:=Y1/d2;d2:=(Z1*Y0-Z0*Y1)/d2;
 end;

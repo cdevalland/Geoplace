@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 31-12-2001}
 unit GPValFon;
@@ -83,7 +83,7 @@ type
     procedure DefaireClick(Sender: TObject);
     procedure RefaireClick(Sender: TObject);
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
     numeroFigureClient:integer;
     annulationDemandee:boolean;
     numOC:byte;
@@ -92,9 +92,9 @@ type
     nomObj:chaine10;
     nivObjetFonc,nivRefaire:integer;
     frigoT,objetFonc:TobjetFonctionDefinieParValeurs;
-    {Lorsqu'on supprime ligne à ligne avec la touche suppr, sans autre modifs
-    intermédiaires, seul l'état initial de la figure est sauvé}
-    precedentSupprClavier:boolean;{indique que la modif précédente était une suppression
+    {Lorsqu'on supprime ligne Ã  ligne avec la touche suppr, sans autre modifs
+    intermÃ©diaires, seul l'Ã©tat initial de la figure est sauvÃ©}
+    precedentSupprClavier:boolean;{indique que la modif prÃ©cÃ©dente Ã©tait une suppression
     de lignes au clavier: si la suivante est dans ce cas aussi on n'enregistre pas}
     Tfrigo:array[1..NbFrigoFoncMax] of TobjetFonctionDefinieParValeurs;
     niveauDefaire,niveauRefaire:integer;
@@ -113,7 +113,7 @@ type
     function ajouteCouple:boolean;
     procedure enregistreFrigoT;
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   end;
 
 procedure AfficheFenetreValFon(numeroFigure:word);
@@ -128,7 +128,7 @@ uses GPrapour,gpctrl,gpctexpr,gpcreobj,gpdesfig,gpfrigo,gpPremob,GPfenFig;
 {$R *.DFM}
 var FenetreValFon: TFenetreValFon;
     
-	{méthodes de TFenetreValFon}
+	{mÃ©thodes de TFenetreValFon}
 procedure TfenetreValFon.actualiseTableau;
 var i:integer;
 begin with tableauDesValeurs,objetFonc do begin
@@ -172,7 +172,7 @@ end;
 {-----------------------------------------------------------------}
 procedure TfenetreValFon.enregistreFrigoT;
 var i:integer;
-begin if niveauDefaire=NbFrigoFoncMax then begin {on décale les frigos en perdant le plus vieux}
+begin if niveauDefaire=NbFrigoFoncMax then begin {on dÃ©cale les frigos en perdant le plus vieux}
 	for i:=1 to NbFrigoFoncMax-1 do Tfrigo[i]:=Tfrigo[i+1];dec(NiveauDefaire);end;
 if niveauDefaire=0 then defaire.enabled:=true;
 inc(NiveauDefaire);
@@ -234,7 +234,7 @@ nivObjetFonc:=0;
 nivRefaire:=0;
 if numOC<>0 then begin editNomDeLaFonction.text:=nomOC(numOC);
   numFonction:=OC[numOC].nuFonction;end;
-{récupération des données}
+{rÃ©cupÃ©ration des donnÃ©es}
 if numFonction<>0 then with PblocFonction(blocFonctions)^ do
   objetFonc:=PobjetFonctionDefinieParValeurs(objetFonction[numFonction])^;
 boutonAvecInterpolation.checked:=objetFonc.avecInterpolation;
@@ -300,7 +300,7 @@ if codeErreur=er_creationAbandonnee then exit;
 if codeErreur>er_lim then begin afficheMessageErreurN(0,codeErreur);exit;end;
 objetFonc.avecInterpolation:=boutonAvecInterpolation.checked;
 if (numOC<=NbOC)and(OC[numOC].code=cm_fonctionDefinieParValeurs) then
-  with PblocFonction(blocFonctions)^ do begin {succès garanti dans ce cas}
+  with PblocFonction(blocFonctions)^ do begin {succÃ¨s garanti dans ce cas}
 	metAuFrigo(TableDesFigures[numeroFigureClient],TableDesFigures[numeroFigureClient]);
   PobjetFonctionDefinieParValeurs(objetFonction[OC[numOC].nuFonction])^:=objetFonc;
   hide;
@@ -317,7 +317,7 @@ if numOC>NbOC then begin
   obj.nuFonction:=ajouteObjetFonction(TableDesFigures[numeroFigureClient],obj.code);
 	if obj.nuFonction=0 then begin afficheMessageErreurN(0,er_structureSaturee);exit;end;
   end;
-{à partir d'ici, le succès est garanti}
+{Ã  partir d'ici, le succÃ¨s est garanti}
 metAuFrigo(TableDesFigures[numeroFigureClient],TableDesFigures[numeroFigureClient]);
 if numOC<=NbOC then begin retireElementsObjet(TableDesFigures[numeroFigureClient],numOC);
 	obj.nuFonction:=ajouteObjetFonction(TableDesFigures[numeroFigureClient],obj.code);end;

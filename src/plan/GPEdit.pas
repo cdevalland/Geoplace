@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 28-11-2002}
 unit GPEdit;
@@ -117,7 +117,7 @@ procedure fermeFenetreEditeur;
 function fenetreEditeurActive:boolean;
 procedure ReCreeFigureDapresTexte(fig:PfigureGeoplan; texte:Pchar;
   var reussi:boolean;var ligneErreur:integer;AvecMessageBox:boolean);
- {AvecMessageBox est à true quand l'appel vient de l'éditeur et à false quand l'appel vient de
+ {AvecMessageBox est Ã  true quand l'appel vient de l'Ã©diteur et Ã  false quand l'appel vient de
  executeLigne (en fait texte)}
 
 implementation
@@ -130,8 +130,8 @@ procedure ReCreeFigureDapresTexte(fig:PfigureGeoplan; texte:Pchar;
 var stockFocus:Hwnd;P,Q: array[0..256]of char;
 begin with fig^ do begin
 GPdetruitMenuFigure(numeroFigure);
-frigoFigure(fig);blocModeles:=nil;{car le pointeur a été recopié et non dédoublé
-et la procédure reinitfigure ne doit pas le détruire}
+frigoFigure(fig);blocModeles:=nil;{car le pointeur a Ã©tÃ© recopiÃ© et non dÃ©doublÃ©
+et la procÃ©dure reinitfigure ne doit pas le dÃ©truire}
 reInitFigure(fig);
 executerPhrasesDifferees:=false;
 ligneErreur:=executeTexteFigure(fig,texte,1);
@@ -147,8 +147,8 @@ if reussi then begin
   frigoProvisoire^.figureMere:=frigoProvisoire;
 	metAuFrigo(fig,frigoProvisoire);
 	if frigoProvisoire^.blocModeles<>nil then disposeBlocModeles(frigoProvisoire);
-  {car detruitFrigo qui est utilisé aussi pour des modifications mineures
-  ne touche pas à blocModeles}
+  {car detruitFrigo qui est utilisÃ© aussi pour des modifications mineures
+  ne touche pas Ã  blocModeles}
   detruitFrigo;
 	if delaiTempsModifie then begin delaiTempsModifie:=false;
 		if tempsActif and (fenetreCourrier<>0) then begin killTimer(fenetreCourrier,timer_Id);
@@ -170,15 +170,15 @@ exportePosition(fig);
 end;end;
 {-----------------------------------------------------------------}
 Procedure RemplitArborescence(var A:TTreeView);
-{le TreeView est initialisé avec les T(identificateurs) des chaines à voir.
-On remplace ces T(identificateurs) par les chaines correspndantes nettoyées (remplacement de #n par ?)
-Si l'identificateur commence par 'Mot', on ajoute ... au début de la chaîne}
+{le TreeView est initialisÃ© avec les T(identificateurs) des chaines Ã  voir.
+On remplace ces T(identificateurs) par les chaines correspndantes nettoyÃ©es (remplacement de #n par ?)
+Si l'identificateur commence par 'Mot', on ajoute ... au dÃ©but de la chaÃ®ne}
 var index:integer;
  procedure T(NumeroPhrase:integer);
  var NomChaine,Chaine:string;i:integer;
   begin
   NomChaine:=A.Items[index].Text;Chaine:=PhrasedeNumero(NumeroPhrase);
-  {cas particulier la phrase couleur de fond: on écrit: "Couleur de fond: couleur RVB("}
+  {cas particulier la phrase couleur de fond: on Ã©crit: "Couleur de fond: couleur RVB("}
   if numeroPhrase=phrCouleurDeFond then begin delete(chaine,pos('#',chaine),2);
      chaine:=chaine+phraseDeNumero(MotSuppCouleurRVB);end;
   for i:=length(Chaine) downto 1 do if Chaine[i]='&' then delete(Chaine,i,1);{pour les chaines de menus}
@@ -189,10 +189,10 @@ var index:integer;
   end;
 begin A.font.height:=8;
  index:=0;
-{!!! respecter la hiérarchie avec des tabs: PAS D'ESPACES, QUE DES TABS!!!}
-{Pour créer le fichier texte pour le treeview, copier l'abre-ci dessous dans un fichier texte}
-//Par F11 sous Delphi ouvrir l'inspecteur d'objets, ouvrir (deuxième F11 si necessaire) celui du Treeview
-//Sélectionner Items, cliquer sur le bouton: ouverture d'une boîte de dialogue, charger le fichier texte
+{!!! respecter la hiÃ©rarchie avec des tabs: PAS D'ESPACES, QUE DES TABS!!!}
+{Pour crÃ©er le fichier texte pour le treeview, copier l'abre-ci dessous dans un fichier texte}
+//Par F11 sous Delphi ouvrir l'inspecteur d'objets, ouvrir (deuxiÃ¨me F11 si necessaire) celui du Treeview
+//SÃ©lectionner Items, cliquer sur le bouton: ouverture d'une boÃ®te de dialogue, charger le fichier texte
 T(PhrOuvreListePhrasesCreationPourTreeview);
 	T(Cm_Point);
 		T(cm_PointMobile);
@@ -694,7 +694,7 @@ with FenetreEditeur do 	begin
   {if not figureDeGeoplace then }installeFenetreAnnexe(numeroFigure,handle);
   Show;
   if texteFaux<>nil then begin texteFaux:=nil;
-   	{mémoire déjà libérée en tant que texteFigure ci-dessus}
+   	{mÃ©moire dÃ©jÃ  libÃ©rÃ©e en tant que texteFigure ci-dessus}
     AppliquerClick(nil);end;
 end;end;end;
 {-----------------------------------------------------------------}

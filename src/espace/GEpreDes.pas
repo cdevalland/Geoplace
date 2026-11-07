@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe SÈrËs 
+contributeur : Philippe S√©r√®s 
 http://www.aid-creem.org
 
-Ce logiciel, appelÈ Geoplan/Geospace, est un programme informatique servant ‡ la gÈomÈtrie interactive.
+Ce logiciel, appel√© Geoplan/Geospace, est un programme informatique servant √† la g√©om√©trie interactive.
 
-Ce logiciel est rÈgi par la licence CeCILL soumise au droit franÁais et
+Ce logiciel est r√©gi par la licence CeCILL soumise au droit fran√ßais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusÈe par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffus√©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilitÈ au code source et des droits de copie,
-de modification et de redistribution accordÈs par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitÈe.  Pour les mÍmes raisons,
-seule une responsabilitÈ restreinte pËse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concÈdants successifs.
+En contrepartie de l'accessibilit√© au code source et des droits de copie,
+de modification et de redistribution accord√©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limit√©e.  Pour les m√™mes raisons,
+seule une responsabilit√© restreinte p√®se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les conc√©dants successifs.
 
-A cet Ègard  l'attention de l'utilisateur est attirÈe sur les risques
-associÈs au chargement,  ‡ l'utilisation,  ‡ la modification et/ou au
-dÈveloppement et ‡ la reproduction du logiciel par l'utilisateur Ètant 
-donnÈ sa spÈcificitÈ de logiciel libre, qui peut le rendre complexe ‡ 
-manipuler et qui le rÈserve donc ‡ des dÈveloppeurs et des professionnels
-avertis possÈdant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invitÈs ‡ charger  et  tester  l'adÈquation  du
-logiciel ‡ leurs besoins dans des conditions permettant d'assurer la
-sÈcuritÈ de leurs systËmes et ou de leurs donnÈes et, plus gÈnÈralement, 
-‡ l'utiliser et l'exploiter dans les mÍmes conditions de sÈcuritÈ. 
+A cet √©gard  l'attention de l'utilisateur est attir√©e sur les risques
+associ√©s au chargement,  √† l'utilisation,  √† la modification et/ou au
+d√©veloppement et √† la reproduction du logiciel par l'utilisateur √©tant 
+donn√© sa sp√©cificit√© de logiciel libre, qui peut le rendre complexe √† 
+manipuler et qui le r√©serve donc √† des d√©veloppeurs et des professionnels
+avertis poss√©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invit√©s √† charger  et  tester  l'ad√©quation  du
+logiciel √† leurs besoins dans des conditions permettant d'assurer la
+s√©curit√© de leurs syst√®mes et ou de leurs donn√©es et, plus g√©n√©ralement, 
+√† l'utiliser et l'exploiter dans les m√™mes conditions de s√©curit√©. 
 
-Le fait que vous puissiez accÈder ‡ cet en-tÍte signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez acceptÈ les
+Le fait que vous puissiez acc√©der √† cet en-t√™te signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez accept√© les
 termes.}
 {version delphi du 02-01-2003}
 {fabrication de la maquette virtuelle}
@@ -39,7 +39,7 @@ uses Windows,GEconst,GCconst,baseType,baseProc,GPbasCal,GEensCm,GEnumero,
 
 type
 	{types pour les objets dessinables et le bloc dessin tournable}
-  {TobjetTournable dÈclarÈ dans GEcovex0}
+  {TobjetTournable d√©clar√© dans GEcovex0}
 
 	PpointTournable=^TpointTournable;
 	TpointTournable=object(TobjetTournable)
@@ -49,9 +49,9 @@ type
 
   TnoeudDeMaillageTournable=object {doit servir aussi pour les traces tournables}
 		NMTinvalide:boolean;
-    {le noeud tournable est invalide si le noeud rÈel est HS
+    {le noeud tournable est invalide si le noeud r√©el est HS
     ou si les limitations de dessin qui s'appliquent aux dessins
-    tournables ne sont pas respectÈes par ce point}
+    tournables ne sont pas respect√©es par ce point}
 		NMTpt:Tpoint3D;
 	end;{13 octets}
 
@@ -80,10 +80,10 @@ type
 
 	 PdroitegradueeTournable=^TdroiteGradueeTournable;
 	 TdroitegradueeTournable=object(TobjetTournable)
-		 P1,P2:Tpoint3D;{extrÈmitÈs de l'axe}
+		 P1,P2:Tpoint3D;{extr√©mit√©s de l'axe}
 		 PtT:array[1..50] of Tpoint3D;{graduations ordinaires}
 		 NbGr:byte;{nombre de graduations ordinaires}
-		 {NbChif:byte;{nombre de graduations chiffrÈes}
+		 {NbChif:byte;{nombre de graduations chiffr√©es}
 		 {placeMarque:array[1..10] of Tpoint3D;
 		 texte:array[1..10] of chaine10;}
 	 end;{300 octets}
@@ -197,9 +197,9 @@ procedure actualiseCouleur(fig:PfigureGeospace;numObj:byte);
 implementation
 uses GEmodele;
 const {constantes pour le codage des directions}
-	avantArriere=1;{plutÙt parallËle ‡ ox}
-	gaucheDroite=2;{plutÙt parallËle ‡ oy}
-	hautBas=3;{plutÙt parallËle ‡ oz}
+	avantArriere=1;{plut√¥t parall√®le √† ox}
+	gaucheDroite=2;{plut√¥t parall√®le √† oy}
+	hautBas=3;{plut√¥t parall√®le √† oz}
 
 	{*** PROCEDURES UTILITAIRES ***}
 
@@ -564,14 +564,14 @@ var ecart:real;
 
 	procedure coupeAvantArriere;
 	begin if HS then exit;
-	if X1>X2 then echange;{X1 vers l'arriËre, X2 vers l'avant}
+	if X1>X2 then echange;{X1 vers l'arri√®re, X2 vers l'avant}
 	with fig^ do HS:=((X1<coordMin)and(X2<=coordMin))or((X1>=coordMax)and(X2>coordMax));
 	if HS then exit;ecart:=X2-X1;if ecart<1E-10 then exit;
 	coupeOrigine(X1);ecart:=X2-X1;if ecart<1E-10 then exit;coupeExtremite(X2);end;
 
 	procedure coupeGaucheDroite;
 	begin if HS then exit;
-	if Y1>Y2 then echange;{Y1 ‡ gauche, Y2 ‡ droite}
+	if Y1>Y2 then echange;{Y1 √† gauche, Y2 √† droite}
 	with fig^ do HS:=((Y1<coordMin)and(Y2<=coordMin))or((Y1>=coordMax)and(Y2>coordMax));
 	if HS then exit;ecart:=Y2-Y1;if ecart<1E-10 then exit;
 	coupeOrigine(Y1);ecart:=Y2-Y1;if ecart<1E-10 then exit;coupeExtremite(Y2);end;
@@ -618,9 +618,9 @@ type PvarLoc=^Tvarloc;
 		HSlocal:boolean;
 		S1,S2:Tpoint3D;
 		pr:array[1..NbSommetsMaxPolyedre] of real;
-		nsg,nsd:byte;{sommets les plus ‡ droite ou ‡ gauche}
+		nsg,nsd:byte;{sommets les plus √† droite ou √† gauche}
 		nsh,nsb:array[1..NbSommetsMaxPolyedre] of byte;
-			{sommets de gauche ‡ droite, en haut et en bas}
+			{sommets de gauche √† droite, en haut et en bas}
 		nbsh,nbsb:byte;{nombre de sommets en haut et en bas}
 		largeur,espacement,niveau,nivh1,nivh2,nivb1,nivb2:real;
 		numh,numb,numhprec,numbprec:byte;
@@ -664,7 +664,7 @@ if hachure and not dessinHS then begin
 			{calcul des positions relatives des sommets par rapport au plan de coupe}
 			for i:=1 to NbCotes do with sommet[numSom[i]] do begin
 				pr[i]:=X2*X+Y2*Y+Z2*Z;end;
-			{recherche des sommets les plus ‡ gauche ou ‡ droite}
+			{recherche des sommets les plus √† gauche ou √† droite}
 			nsg:=1;for i:=2 to NbCotes do if pr[i]<pr[nsg] then nsg:=i;
 			nsd:=1;for i:=2 to NbCotes do if pr[i]>pr[nsd] then nsd:=i;
 			{recherche des sommets en haut et en bas}
@@ -682,7 +682,7 @@ if hachure and not dessinHS then begin
 			largeur:=pr[nsd];espacement:=espacementStandard;
 			if largeur/espacement>NbHachuresMax then espacement:=largeur/NbHachuresMax;
 			NbHTMax:=trunc(largeur/espacement);
-			if NbHTMax=0 then continue;{on passe ‡ la face suivante}
+			if NbHTMax=0 then continue;{on passe √† la face suivante}
 			{calcul des hachures}
 			numh:=0;numb:=0;{position dans les listes de sommets en haut et en bas}
 			numhprec:=numh;numbprec:=numb;
@@ -724,9 +724,9 @@ type PvarLoc=^Tvarloc;
 		HSlocal:boolean;
 		S1,S2:Tpoint3D;
 		pr:array[1..NbSommetsMaxPolyedre] of real;
-		nsg,nsd:byte;{sommets les plus ‡ droite ou ‡ gauche}
+		nsg,nsd:byte;{sommets les plus √† droite ou √† gauche}
 		nsh,nsb:array[1..NbSommetsMaxPolyedre] of byte;
-			{sommets de gauche ‡ droite, en haut et en bas}
+			{sommets de gauche √† droite, en haut et en bas}
 		nbsh,nbsb:byte;{nombre de sommets en haut et en bas}
 		largeur,espacement,niveau,nivh1,nivh2,nivb1,nivb2:real;
 		numh,numb,numhprec,numbprec:byte;
@@ -769,7 +769,7 @@ if hachure and not dessinHS then begin
 			{calcul des positions relatives des sommets par rapport au plan de coupe}
 			for i:=1 to NbCotes do with sommet[numSom[i]] do begin
 				pr[i]:=X2*X+Y2*Y+Z2*Z;end;
-			{recherche des sommets les plus ‡ gauche ou ‡ droite}
+			{recherche des sommets les plus √† gauche ou √† droite}
 			nsg:=1;for i:=2 to NbCotes do if pr[i]<pr[nsg] then nsg:=i;
 			nsd:=1;for i:=2 to NbCotes do if pr[i]>pr[nsd] then nsd:=i;
 			{recherche des sommets en haut et en bas}
@@ -787,7 +787,7 @@ if hachure and not dessinHS then begin
 			largeur:=pr[nsd];espacement:=espacementStandard;
 			if largeur/espacement>NbHachuresMax then espacement:=largeur/NbHachuresMax;
 			NbHTMax:=trunc(largeur/espacement);
-			if NbHTMax=0 then continue;{on passe ‡ la face suivante}
+			if NbHTMax=0 then continue;{on passe √† la face suivante}
 			{calcul des hachures}
 			numh:=0;numb:=0;{position dans les listes de sommets en haut et en bas}
 			numhprec:=numh;numbprec:=numb;
@@ -876,7 +876,7 @@ for i:=1 to NbPtLoc do with PC[nuPC+i-1] do begin
 	if dessinLimite and not calculPointLimite(fig,nuCdr,
   pt.x/coefReelsEntiers,pt.y/coefReelsEntiers,pt.z/coefReelsEntiers)
   {il faut diviser par coefReelsEntiers parce que les points de courbes
-  ont dÈj‡ ÈtÈ convertis avant}
+  ont d√©j√† √©t√© convertis avant}
    then begin  precedentInvalide:=true;continue;end;
 	if NbPtT=NbPCmaxPC then begin dessinHS:=true;exit;end;
 	inc(NbPtT);PtT[NbPtT]:=PC[nuPC+i-1];
@@ -1079,7 +1079,7 @@ with faceT[1] do begin NbHT:=0;
 		if not HSlocal then begin inc(NbHT);H1T[NbHT]:=S1;H2T[NbHT]:=S2;end;
 		end;
 	end;{with faceT[1]}
-{calcul des hachures latÈrales}
+{calcul des hachures lat√©rales}
 with faceT[3] do begin NbHT:=0;
 	NbS:=roundSecurite(2*pi*rayon1/espacementStandard);
 	if NbS>NbHachuresMax then NbS:=NbHachuresMax else if NbS<10 then NbS:=10;
@@ -1145,7 +1145,7 @@ var i:integer;j:word;varLoc:PvarLoc;
 begin with fig^,blocPC^,OC[num],PsphereTournable(P)^,GD,
 	PsphereConvexe(PblocConvexe(blocconvexe)^.convexe[nuCvx])^ do begin
 	new(varloc);with varloc^ do begin
-{calculs destinÈs ‡ prÈparer le calcul du contour apparent}
+{calculs destin√©s √† pr√©parer le calcul du contour apparent}
 NbS:=roundSecurite(500*rayon*UxyzParRapportAfenetre);{au pif}
 dessinHS:=(NbS>5000)or(NbS<1);if dessinHS then begin dispose(varloc);exit;end;
 if NbS>=NbPCmaxPC then NbS:=NbPCmaxPC-1;
@@ -1237,7 +1237,7 @@ if not casSphere then begin
 		precedentInvalide:=false;
 		end;
 	end;
-{calculs destinÈs ‡ prÈparer le calcul du contour apparent}
+{calculs destin√©s √† pr√©parer le calcul du contour apparent}
 NbSS:=roundSecurite(500*rayonS*UxyzParRapportAfenetre);{au pif}
 dessinHS:=(NbSS>5000)or(NbSS<1);if dessinHS then begin dispose(varloc);exit;end;
 if NbSS>=NbPCmaxPC then NbSS:=NbPCmaxPC-1;
@@ -1251,7 +1251,7 @@ if hachure and not dessinHS then begin
 	{pour la base}
 	if not casSphere then begin
 	end;
-	{pour la sphËre}
+	{pour la sph√®re}
 	X1:=0;
 	case styleObjetOpacifiable of
 		sty_hHorizontal:begin Y1:=0;Z1:=1;end;
@@ -1478,8 +1478,8 @@ visibleAvant:=ELT[num]<>nil;
 if (modeTrace or modeTraceAlaDemande)and(ELT[num]<>nil)and Alaisser then begin
   if Adessiner then enregistreTraceTournable(fig,num);
 	if modeTraceAlaDemande then
-		donneesGroupees:=donneesGroupees and $EFFF;{bit 13 ‡ 0 aprËs enregistrement
-		de la trace on remet Alaisser ‡ zÈro en attendant la demande de trace suivante}
+		donneesGroupees:=donneesGroupees and $EFFF;{bit 13 √† 0 apr√®s enregistrement
+		de la trace on remet Alaisser √† z√©ro en attendant la demande de trace suivante}
 	end;
 if (code in ensCmOpacifiables)and not filDeFer and visibleAvant
 	and opaque and not vuePlanIsole then partiesCachantesModifiees:=true;
@@ -1491,7 +1491,7 @@ if (genreObjLocal=ge_droite)and(code=cm_DroiteAvecRepere) then
 if (genreObjLocal=ge_point)and not OkLettres and not Amarquer then exit;
 actualiseCouleur(fig,num);if couleurHS then exit;
 newElementTournable(genreObjLocal,nouveau);
-{prÈvoir le cas droite graduee}dessinHS:=false;
+{pr√©voir le cas droite graduee}dessinHS:=false;
 try
 case genreObjLocal of
 	ge_point:calculeDessinTournablePoint(fig,num,nouveau,dessinHS);

@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 08-05-2002}
 unit baseProc;
@@ -39,8 +39,8 @@ var InfosSuspendues:boolean;
 
 function FirstOf(E:byteSet):byte;
 procedure PurgeClavierSouris;
-function CoulRVBdeNonRVB(col:byte):longInt;{renvoie le longInt associé}
-				 {	à la constante de couleur : voir constantes dans BaseType}
+function CoulRVBdeNonRVB(col:byte):longInt;{renvoie le longInt associÃ©}
+				 {	Ã  la constante de couleur : voir constantes dans BaseType}
 function TexteCouleurRVB(couleur:integer):mot;{exemple: 255,0,0 pour le rouge}
 
 {pour messages}
@@ -77,29 +77,29 @@ Procedure Remplace(var ch:shortString;aRemplacer:chaine10;const aInserer:mot);
 Procedure RemplaceANSI(var ch:ANSIString;aRemplacer:chaine10;const aInserer:mot);
 Procedure RemplaceMot(var ch:mot;aRemplacer:chaine10;const aInserer:mot);
 function isoleDonnee(var donnees:shortString):shortString;{renvoie jusqu'au premier
-point-virgule non-compris ou jusqu'à la fin et supprime dans donnees
-la partie sélectionnée, point-virgule compris}
+point-virgule non-compris ou jusqu'Ã  la fin et supprime dans donnees
+la partie sÃ©lectionnÃ©e, point-virgule compris}
 function isolPt(var nomPts:shortString):chaine10;{renvoie vide si incorrect}
 function isolPtMot(var nomPts:mot):chaine10;
 function isoleLigne(var posDansTexte:Pchar):string;
 function commencePar(bout:string;texte:Pchar):boolean;
 
-{transformation des réels}
+{transformation des rÃ©els}
 function Chaine(x:real):string;
 function Pchaine(x:real):PChar;
 function chaineArrondie(x:real;nb:integer):string;
 function chainearrondieComplexe(x,y:real;nb:integer):string;
-function chaineArrondieS(x:real;nb:integer):string;{variante avec passage codifié automatique
+function chaineArrondieS(x:real;nb:integer):string;{variante avec passage codifiÃ© automatique
 en notation scientifique:
 1/ Pour les petits nombres
-Si le nombre de décimale demandé est au moins égal à 6 et que le nombre est tellement petit
+Si le nombre de dÃ©cimale demandÃ© est au moins Ã©gal Ã  6 et que le nombre est tellement petit
 qu'il y a moins de 3 chiffres significatifs, on passe en notation scientifique
 avec le format #.##E-##
-Sinon on reste en notation décimale quitte à afficher 0.
+Sinon on reste en notation dÃ©cimale quitte Ã  afficher 0.
 2/ Pour les grands nombres:
-Si le nombre de décimales demandé est 0, on considère que l'on s'intéresse aux entiers
-et on passe en notation scientifique au delà de 9 chiffres (#.##E+##).
-Sinon, on passe en notation scientifique au-delà de 6 chiffres avant la virgule}
+Si le nombre de dÃ©cimales demandÃ© est 0, on considÃ¨re que l'on s'intÃ©resse aux entiers
+et on passe en notation scientifique au delÃ  de 9 chiffres (#.##E+##).
+Sinon, on passe en notation scientifique au-delÃ  de 6 chiffres avant la virgule}
 procedure chercheFractionSimple(x:real;var oui:boolean;var num,den:integer);
 function Decimaux(x:real):chaine10;
 function arrondiFrac(x:real):chaine10;
@@ -116,7 +116,7 @@ function LitFichierTexteEtRenvoieHandle(Filtre:Pchar):LongInt;stdcall;
 function RenvoieHandleNomFichier(RepertoireInitial,Filtre:pchar):LongInt;stdcall;
 function repertoireEnCours:string;
 {renvoie le nom complet d'un fichier choisi par boite de dialogue
-renvoie vide si annnulé}
+renvoie vide si annnulÃ©}
 
 
 function hMenuString(h:hMenu;P:Pchar):hMenu;
@@ -143,8 +143,8 @@ function fenetreParent(fenetre:Hwnd):Hwnd;
 procedure remplaceBis(ancien,nouveau:chaine10;var texte:shortString);
 procedure minusculise(var texte:mot);
 
-var messageBoxAppele:boolean;{ce booléen indique à la fenêtre en train de se désactiver
-que sa désactivation est le fruit de l'info et que donc il n'est pas nécessaire qu'elle se cache}
+var messageBoxAppele:boolean;{ce boolÃ©en indique Ã  la fenÃªtre en train de se dÃ©sactiver
+que sa dÃ©sactivation est le fruit de l'info et que donc il n'est pas nÃ©cessaire qu'elle se cache}
 
 
 implementation
@@ -154,8 +154,8 @@ function FirstOf(E:byteSet):byte;
 var i:byte;
 begin i:=0;while (i<255) and not (i in E) do inc(i);FirstOf:=i;end;
 {-----------------------------------------------------------------}
-function CoulRVBdeNonRVB(col:byte):longInt;{renvoie le longInt associé
-à la constante de couleur}
+function CoulRVBdeNonRVB(col:byte):longInt;{renvoie le longInt associÃ©
+Ã  la constante de couleur}
 begin case col of
 		exBlanc:result:=BlancCR;		exNoir:result:=NoirFR;
 		exGris:result:=GrisCR;	       	exGrisFonce:result:=GrisFR;
@@ -374,8 +374,8 @@ while (i<=4)and(i<=length(nomPts))and(nomPts[i] in ensPrimeChiffres) do inc(i);
 dec(i);result:=copy(nomPts,1,i);delete(nomPts,1,i);end;
 {-----------------------------------------------------------------}
 function isoleDonnee(var donnees:shortString):shortString;{renvoie jusqu'au premier
-point-virgule non-compris ou jusqu'à la fin et supprime dans donnees
-la partie sélectionnée, point-virgule compris}
+point-virgule non-compris ou jusqu'Ã  la fin et supprime dans donnees
+la partie sÃ©lectionnÃ©e, point-virgule compris}
 var pv:byte;
 begin pv:=pos(';',donnees);
 if pv=0 then begin isoleDonnee:=donnees;donnees:='';end
@@ -427,7 +427,7 @@ end else if (nb>=6)and(y+nb<3) then begin{nombre trop petit, notation scientifiq
   for i:=1 to exposant do x:=x*10;
   bout:=chaine(exposant);if length(bout)=1 then bout:='0'+bout;
   str(x:4:2,m);m:=m+'E-'+bout;
-end else begin {écriture décimale}
+end else begin {Ã©criture dÃ©cimale}
 	dec:=1;if nb>0 then for i:=1 to nb do dec:=dec*10;
 	if x*dec-int(x*dec)>=0.5 then x:=(int(x*dec)+1)/dec
 		 else x:=int(x*dec)/dec;
@@ -479,7 +479,7 @@ begin
 	if nb<0 then nb:=0;
 	if nb>11 then nb:=11;
 	if (xx>=1E11) or ((xx<=1E-11) and (nb=11)) then begin
-	 {passage en notation scientifique donne _.___ x 10^- … écrire avec expform}
+	 {passage en notation scientifique donne _.___ x 10^- â€¦ Ã©crire avec expform}
 		str(xx:30,m);while m[1]=' ' do delete(m,1,1);
 		i:=pos('E',m);
 		if i>0 then begin
@@ -566,12 +566,12 @@ pbout:=strpos(texte,@bout[1]);
 result:=(pbout<>nil)and((p13=nil)or(pbout<p13))and((p10=nil)or(pbout<p10));end;
 {-----------------------------------------------------------------}
 function isoleLigne(var posDansTexte:Pchar):string;
-{à la sortie, posDansTexte pointe sur la fin de la ligne
-	et non le début de la ligne suivante}
+{Ã  la sortie, posDansTexte pointe sur la fin de la ligne
+	et non le dÃ©but de la ligne suivante}
 var finLigne:pchar;c:char;ligne:string;postab:byte;
 begin finLigne:=posDansTexte;
-while not (finLigne^ in [#13,#10,#0,'¶']) do inc(finligne); //SH
-//repeat inc(finLigne) until finLigne^ in [#13,#10,#0,'¶'];
+while not (finLigne^ in [#13,#10,#0,'Â¶']) do inc(finligne); //SH
+//repeat inc(finLigne) until finLigne^ in [#13,#10,#0,'Â¶'];
 c:=finLigne^;finLigne^:=#0;
 if finLigne=posDansTexte then Ligne:='' else Ligne:=strpas(posdansTexte);
 while pos(#9,ligne)>0 do begin postab:=pos(#9,ligne);
@@ -583,11 +583,11 @@ finLigne^:=c;posDansTexte:=finLigne;end;
 {les fichiers}
 {-----------------------------------------------------------------}
 procedure CreeCheminFicCible(FicSource,FicCible,Path,NomCompletCible:PChar);
-{détermine le chemin Path de FicSource et l'affecte à FicCible et crée ainsi NomCompletCible}
-{si FicCible est un fichier dans le même répertoire que FicSource sinon FicCible=NomCompletCible}
+{dÃ©termine le chemin Path de FicSource et l'affecte Ã  FicCible et crÃ©e ainsi NomCompletCible}
+{si FicCible est un fichier dans le mÃªme rÃ©pertoire que FicSource sinon FicCible=NomCompletCible}
 begin
 	if GetModuleFileName(GetModuleHandle(FicSource),Path,153)=0 then exit;
- {détermine le chemin de FicSource s'il existe sinon on sort}
+ {dÃ©termine le chemin de FicSource s'il existe sinon on sort}
 	StrLCopy(Path,Path,StrLen(Path)-StrLen(FicSource)); {pour isoler le chemin}
 	If (Pos('\',StrPas(FicCible))=0) and (Pos(':',StrPas(FicCible))=0) and (StrPas(FicCible)<>'')
 	then StrCopy(NomCompletCible,Path) else NomCompletCible^:=#0;{StrCopy(NomCompletCible,'');
@@ -610,7 +610,7 @@ function ControleAcces(Nom:string):boolean;
 begin   ControleAcces:=FileGetAttr(Nom)<>0; end;
 {-----------------------------------------------------------------}
 function NomFig(Nom:string):string;
-{à partir d'un nom complet de fichier renvoie le nom sans le chemin
+{Ã  partir d'un nom complet de fichier renvoie le nom sans le chemin
  et sans l'extension (mot=sting[80]) }
 begin
  while pos('\',Nom)>0 do delete(Nom,1,1);
@@ -643,10 +643,10 @@ var htxt:LongInt;Texte:array[0..65535]of char;
 begin if LitFichierTexte(Texte,Filtre,65534)=0 then begin
   htxt:=GlobalAlloc(GMEM_FIXED,StrLen(Texte)+1);{+1 car StrLen ne compte pas le 0 terminal}
   if htxt<>0 then strCopy(globalLock(htxt),Texte);
-  {l'utilisateur doit libérer htxt par un globalfree}
+  {l'utilisateur doit libÃ©rer htxt par un globalfree}
   globalUnlock(htxt);result:=htxt;
   end
-  else result:=0;{annulation par l'utilisateur ou échec}
+  else result:=0;{annulation par l'utilisateur ou Ã©chec}
 end;
 {-----------------------------------------------------------------} 
 function RenvoieHandleNomFichier(RepertoireInitial,Filtre:pchar):LongInt;stdcall;
@@ -659,17 +659,17 @@ begin
   begin
   if FileExists(OpenDialog.FileName) then
   StrPCopy(PFileName,OpenDialog.FileName);
-  htxt:=GlobalAlloc(GMEM_FIXED,256);{ce handle permet à l'appelant de connaître FileName}
+  htxt:=GlobalAlloc(GMEM_FIXED,256);{ce handle permet Ã  l'appelant de connaÃ®tre FileName}
   StrPCopy(GlobalLock(htxt),PFileName);globalUnlock(htxt);
   end;
- result:=htxt;{l'utilisateur doit libérer par un globalfree}
+ result:=htxt;{l'utilisateur doit libÃ©rer par un globalfree}
  OpenDialog.Free;
 end;
 {-----------------------------------------------------------------}
 {les menus}
 {-----------------------------------------------------------------}
 procedure SetStateByString(h:hmenu;P:Pchar;State:word);
-{Dans le menu h, met l'item de chaîne P dans l'état State}
+{Dans le menu h, met l'item de chaÃ®ne P dans l'Ã©tat State}
 var i:byte;k:hMenu;
 		Q:Array[0..45]of char;
  begin
@@ -734,10 +734,10 @@ function ItemPos(h:hMenu;P:Pchar):integer;
  end;
 {-----------------------------------------------------------------}
 function hMenuString(h:hMenu;P:Pchar):hMenu;
-{renvoie le handle du (sous-)menu contenant l'item ou le sous-menu de chaîne P}
+{renvoie le handle du (sous-)menu contenant l'item ou le sous-menu de chaÃ®ne P}
  var k1:hMenu;
  procedure MenuSt(h:hMenu;var k:hMenu);
- {récursion affectant la variable k, de chaîne P, par exploration des sous-menus}
+ {rÃ©cursion affectant la variable k, de chaÃ®ne P, par exploration des sous-menus}
  var l:hMenu;pos,posmax:byte;Q:Array[0..45]of char;
 	begin
 	 posmax:=GetMenuItemCount(h)-1;pos:=0;
@@ -745,7 +745,7 @@ function hMenuString(h:hMenu;P:Pchar):hMenu;
 		begin
 		 GetMenuString(h,pos,Q,45,MF_BYPOSITION);
 		 if StrPas(P)=StrPas(Q) then k:=h
-		 {si le texte de l'item n°pos est P, alors sortir avec k=h}
+		 {si le texte de l'item nÂ°pos est P, alors sortir avec k=h}
 		 else
 			begin
 			 l:=GetSubMenu(h,pos);if (l<>0)and(GetMenuItemCount(l)>0) then MenuSt(l,k);
@@ -754,7 +754,7 @@ function hMenuString(h:hMenu;P:Pchar):hMenu;
 		 inc(pos)
 		end;
 	end;
- begin k1:=0;MenuSt(h,k1);hMenuString:=k1;end;{NB vérifier renvoi 0 si pas trouvé P}
+ begin k1:=0;MenuSt(h,k1);hMenuString:=k1;end;{NB vÃ©rifier renvoi 0 si pas trouvÃ© P}
 {-----------------------------------------------------------------}
 Procedure MoveTo(DC:hDC;X,Y:integer); {D2}
  begin MoveToEx(DC,X,Y,Nil);end;

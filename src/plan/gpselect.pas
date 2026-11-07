@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {Version du 04-04-2004}
 unit GPSelect;
@@ -36,12 +36,12 @@ interface
 uses BaseType,BaseProc,GPtype,GCconst,GPconst,GPnumero;
 
 function codeSelectionSelonStyle(styleSelectionne:word):word;export;
-	{détermine la constante de sel_ en fonction du styleSelectionne de fig
-	 concerne la fenêtre de rappel pour les styles et les objets cliques quand
+	{dÃ©termine la constante de sel_ en fonction du styleSelectionne de fig
+	 concerne la fenÃªtre de rappel pour les styles et les objets cliques quand
 	 la fenetre de style est ouverte}
 
-{dans les commentaires, on indique d'abord l'ensemble visé, puis, éventuellement,
-après un "/" le type de situation concernée par cet ensemble}
+{dans les commentaires, on indique d'abord l'ensemble visÃ©, puis, Ã©ventuellement,
+aprÃ¨s un "/" le type de situation concernÃ©e par cet ensemble}
 procedure ConstruitSelection(Fig:PFigureGeoplan;CodeSelection:word;pourSouris:boolean;var Selection : byteSet);
 function aucunObjetDisponible(fig:PfigureGeoplan;codeSelection:byte):boolean;
 function selectionSelonOption(cm:word):word;
@@ -141,7 +141,7 @@ case CodeSelection of
 			 if (genre=ge_point)or(code=cm_DroiteAvecRepere)
 				 then include(selection,i);
 {--------------------------------------------------------------------------------------------}
-{selection d'objets non-protégés}
+{selection d'objets non-protÃ©gÃ©s}
 
 			Sel_DessineNP:begin
 			 if OC[4].GD.Adessiner then Selection:=[4];
@@ -248,7 +248,7 @@ case CodeSelection of
 		 else  Selection:=[1..255];{provisoire}
 
 end;{of case}
-{retire les objets d'accès interdit sauf pour le message autoriser acces}
+{retire les objets d'accÃ¨s interdit sauf pour le message autoriser acces}
 if AFiltrer then for i:=1 to NbOC do with OC[i] do
 								 if accesInterdit then exclude(selection,i);
 end;end;

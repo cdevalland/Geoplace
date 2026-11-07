@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 05-01-2003}
 unit GPpreDes;
@@ -98,10 +98,10 @@ type PpointAdessiner=^TpointAdessiner;
 			 EGD:TgroupeDessin;
 			 EnuCdr:byte;
 			 typ:byte;
-			 P1,P2,P3,P4:Tpoint;{P1P2 axe des abscisses, P3P4 axe des ordonnées}
+			 P1,P2,P3,P4:Tpoint;{P1P2 axe des abscisses, P3P4 axe des ordonnÃ©es}
 			 NbG1,NbG2:word;{nombre de graduation dans chaque sens}
 			 XG1,XG2,YG1,YG2:integer;{amplitude des graduations}
-			 Pt1,Pt2:array[1..50] of Tpoint;{points de départ pour au maximum
+			 Pt1,Pt2:array[1..50] of Tpoint;{points de dÃ©part pour au maximum
 						50 graduations ou ligne de quadrillage dans chaque sens}
 			 NbChif:byte;
 			 chif:array[1..20] of TindicationChiffree;
@@ -115,11 +115,11 @@ type PpointAdessiner=^TpointAdessiner;
 		 EGD:TgroupeDessin;
 		 EnuCdr:byte;
 		 typ:byte;
-		 P1,P2:Tpoint;{extrémités de l'axe}
-		 directionAxe:byte;{code de 1 à 6}
+		 P1,P2:Tpoint;{extrÃ©mitÃ©s de l'axe}
+		 directionAxe:byte;{code de 1 Ã  6}
 		 Pt1:array[1..50] of Tpoint;{graduations ordinaires}
 		 NbG1:byte;{nombre de graduations ordinaires}
-		 NbChif:byte;{nombre de graduations chiffrées}
+		 NbChif:byte;{nombre de graduations chiffrÃ©es}
 		 placeMarque:array[1..10] of Tpoint;
 		 texte:array[1..10] of chaine10;
 	 end;{300 octets}
@@ -147,7 +147,7 @@ type PpointAdessiner=^TpointAdessiner;
 			 EGD:TgroupeDessin;
 			 EnuCdr:byte;
 			 typ:byte;
-			 xG,yH:integer;{coordonnées écran du coin haut-gauche de l'affichage}
+			 xG,yH:integer;{coordonnÃ©es Ã©cran du coin haut-gauche de l'affichage}
 			 largeurAffichage,hauteurAffichage,yHautAffichage:integer;
 			 texteAafficher:shortString;
 			end;{64 octets}
@@ -165,8 +165,8 @@ type PpointAdessiner=^TpointAdessiner;
        hauteurHistorique,ligneHistorique,hautHistorique,basHistorique:integer;
        OkSyntaxHistorique:boolean;
 			 EL:array[4..255] of  Pointer;{4x252=1004 octets}
-			 cadre:array[premOC..255] of Tcadre;{Si l'élément construit numéro i n'est
-					pas un cadre, cadre[i] est HS...pas très économique mais pratique}
+			 cadre:array[premOC..255] of Tcadre;{Si l'Ã©lÃ©ment construit numÃ©ro i n'est
+					pas un cadre, cadre[i] est HS...pas trÃ¨s Ã©conomique mais pratique}
        bitmapAdessiner:Tbitmap;   
 			 end;
 					{14x200+4x400=5200 octets}
@@ -210,13 +210,13 @@ type
 			end;
 
 var deplacementAffichageEnCours:boolean;numeroAffichageAdeplacer:byte;
-		{variables utilisées par GPsouris}
+		{variables utilisÃ©es par GPsouris}
 		dessinPartiel:boolean;
 		decalageHorizontal,decalageVertical:integer;{si dessin partiel}
-		{utilisés pour du simple dessin dans un DC
-		par la procédure dessineFigureDapresTexte de GPcharge}
+		{utilisÃ©s pour du simple dessin dans un DC
+		par la procÃ©dure dessineFigureDapresTexte de GPcharge}
 		echelleSpecialeEnCours:boolean;echelleAappliquer:real;
-			{pour un changement d'échelle dans une copie ou une impression}
+			{pour un changement d'Ã©chelle dans une copie ou une impression}
     tireteAlaMainAvenir:boolean;
 		largCadreImpressionCopie,hautCadreImpressionCopie:integer;
 		coinGaucheImpressionCopie,coinHautImpressionCopie:integer;
@@ -254,7 +254,7 @@ begin if not tableDesVariablesPartagees^.fondNoirDansGeoplace then result:=color
 		BlancCR:result:=NoirFR;
 		NoirFR:result:=BlancCR;
 	 {pour l'instant, on ne change que blanc et noir selon la couleur du fond,
-		éventuellemnt il faudra en changer d'autres.}
+		Ã©ventuellemnt il faudra en changer d'autres.}
 		else    result:=color;end;
 end;
 {-----------------------------------------------------------------}
@@ -296,7 +296,7 @@ P:=nil;
 end;end;
 {-----------------------------------------------------------------}
 
-	 {******  PROCEDURES DE TRACE  (indépendantes de la figure) }
+	 {******  PROCEDURES DE TRACE  (indÃ©pendantes de la figure) }
 
 procedure lineTireteAlaMain(DC:HDC;X1,Y1,X2,Y2:integer);
 const lTiret=3;
@@ -410,7 +410,7 @@ ancienPinceau:=selectObject(DCdeLaFigure,GetStockObject(null_Brush));
 if pinceauCree then deleteObject(ancienPinceau);pinceauCree:=false;end;end;
 {-----------------------------------------------------------------}
 procedure marqueNom(DC:HDC;Xnom,Ynom:integer;nom:mot;casAffichage,enGros:boolean);
-var posi,dcai:byte;{dernier caractère avant indice}ColExp:integer;TypExp:FontType;
+var posi,dcai:byte;{dernier caractÃ¨re avant indice}ColExp:integer;TypExp:FontType;
 begin  TypExp:=gras;ColExp:=couleurTexte;
 if casAffichage then begin 
 	if passageEnGrosCaracteres then begin
@@ -516,10 +516,10 @@ if g<0 then g:=0;if h<0 then h:=0;if d>largCadre then d:=largCadre;
 if b>hautCadre then b:=hautCadre;
 coinGaucheImpressioncopie:=g;coinHautImpressionCopie:=h;
 largCadreImpressionCopie:=d-g+1;hautCadreImpressionCopie:=b-h+1;
-gaucheAimprimerCopier:=g;{en pixel écran}
-HautAimprimerCopier:=h; {en pixel écran}
-LargeurAimprimerCopier:=d-g+1; {en pixel écran}
-HauteurAimprimerCopier:=b-h+1; {en pixel écran}
+gaucheAimprimerCopier:=g;{en pixel Ã©cran}
+HautAimprimerCopier:=h; {en pixel Ã©cran}
+LargeurAimprimerCopier:=d-g+1; {en pixel Ã©cran}
+HauteurAimprimerCopier:=b-h+1; {en pixel Ã©cran}
 numCadreCopieImpressionEnCours:=0;
 end;end;
 {-----------------------------------------------------------------}
@@ -577,7 +577,7 @@ if cadreDessin<>0 then deleteObject(cadreDessin);cadreDessin:=0;end;end;
 {-----------------------------------------------------------------}
 procedure placeChiffres(DC:HDC;texte:chaine10;directionAxe:byte;
 												var placeTexte:Tpoint);
-{à l'entrée, placeTexte doit correspondre au point sur l'axe}
+{Ã  l'entrÃ©e, placeTexte doit correspondre au point sur l'axe}
 var dimTex:longint;largeur,hauteur:word;
 begin {dimTex:=getTextExtent(DC,@texte[1],length(texte));}
 largeur:=larg*length(texte);hauteur:=haut;
@@ -606,7 +606,7 @@ procedure ecritTexte(DC:HDC;texte:mot;place:Tpoint);
 begin with place do ecritTexteXY(DC,texte,x,y);end;
 {-----------------------------------------------------------------}
 
-{**** Procédures de dessin corrigées par un éventuel changement d'échelle}
+{**** ProcÃ©dures de dessin corrigÃ©es par un Ã©ventuel changement d'Ã©chelle}
 
 function pointDehors(X,Y:integer):boolean;
 begin with cadreEnCours do
@@ -625,12 +625,12 @@ begin appliqueEchellePC(pc1,X1,Y1);appliqueEchellePC(pc2,X2,Y2);
 lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
 procedure lineCorrigeSpecial(DC:HDC;X1,Y1,X2,Y2:integer);
-{Pour une cloison à ne pas déplacer verticalement malgré l'échelle spéciale}
+{Pour une cloison Ã  ne pas dÃ©placer verticalement malgrÃ© l'Ã©chelle spÃ©ciale}
 begin if echelleSpecialeEnCours then begin appliqueEchelleX(X1);
 appliqueEchelleX(X2);end;lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
 procedure lineCorrigeImpression(DC:HDC;X,Y,dX,dY:integer);
-{Pour les traits de graduation : on ne fait pas l'homothétie sur le dX et dY}
+{Pour les traits de graduation : on ne fait pas l'homothÃ©tie sur le dX et dY}
 begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);
  lineSi(DC,X,Y,X+dX,Y+dY);end;
 {-----------------------------------------------------------------}
@@ -745,7 +745,7 @@ var i:integer;Ptbis:array80Pt;NbPtBis:byte;St:string;
 	begin if casDemiPlan and not ferme then exit;
 	for i:=1 to NbPt-1 do lineSi(DC,Pt[i].x,Pt[i].y,Pt[i+1].x,Pt[i+1].y);
 		lineSi(DC,Pt[NbPt].x,Pt[NbPt].y,Pt[1].x,Pt[1].y);end;
-	procedure demiPlan;{non recoupé}
+	procedure demiPlan;{non recoupÃ©}
 	begin rendCrayon(fig);
 	if ferme then begin selectObject(DC,createPen(ps_solid,2,couleur));
 		fig^.crayonCree:=true;polygon(DC,Pt,NbPt);rendCrayon(fig);end
@@ -758,7 +758,7 @@ if not Aremplir then  traceBords
 	else case interPolygoneRectangle(NbPt,Pt,Ptbis,NbPtbis,cadreEnCours) of
 		0:{pas d'intersection}exit;
 		1:{inclus}if casDemiPlan then demiPlan else polygon(DC,Pt,NbPt);
-		2:{recoupé}begin rendCrayon(fig);
+		2:{recoupÃ©}begin rendCrayon(fig);
 			selectObject(DC,getStockObject(null_pen));
 			polygon(DC,PtBis,NbPtBis);
 			if casDemiPlan then selectObject(DC,createPen(ps_solid,2,couleur))
@@ -773,9 +773,9 @@ begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);
 if pointDehors(X,Y) then exit;marqueNom(DC,X,Y,nom,alias,enGros);end;
 {-----------------------------------------------------------------}
 procedure marqueNomPointImpression(DC:HDC;Pt,Pn:TPoint;nom:mot;alias,enGros:boolean);
-{on fait le changement avec EchelleAAppliquer sur Pt, mais de la même façon sur Pn}
-var xP,yP,dx,dy:integer;{coordonnées du point et du coin haut gauche du nom,
-écarts entre les deux}
+{on fait le changement avec EchelleAAppliquer sur Pt, mais de la mÃªme faÃ§on sur Pn}
+var xP,yP,dx,dy:integer;{coordonnÃ©es du point et du coin haut gauche du nom,
+Ã©carts entre les deux}
 begin
 	xP:=Pt.X;yP:=Pt.Y;dx:=Pn.X-xP;dy:=Pn.Y-yP;
 	if echelleSpecialeEnCours then appliqueEchelleXY(xP,yP);
@@ -784,9 +784,9 @@ begin
 end;
 {-----------------------------------------------------------------}
 procedure marqueGraduationImpression(DC:HDC;Pt,Pn:TPoint;nom:chaine10);
-{on fait le changement avec EchelleAAppliquer sur Pt, mais de la même façon sur Pn}
-var xP,yP,dx,dy:integer;{coordonnées du point et du coin haut gauche du nom,
-écarts entre les deux}
+{on fait le changement avec EchelleAAppliquer sur Pt, mais de la mÃªme faÃ§on sur Pn}
+var xP,yP,dx,dy:integer;{coordonnÃ©es du point et du coin haut gauche du nom,
+Ã©carts entre les deux}
 begin
 	xP:=Pt.X;yP:=Pt.Y;dx:=Pn.X-xP;dy:=Pn.Y-yP;
 	if echelleSpecialeEnCours then appliqueEchelleXY(xP,yP);
@@ -847,7 +847,7 @@ if casOxy then begin {o, x, y}
 		ecritTexteXYcorrige(DCdeLaFigure,'o',P3.x-lg-1,P1.y+1);
 	end;
 end;
-if Achiffrer then {indications numériques}
+if Achiffrer then {indications numÃ©riques}
 	if impressionEncours or copieEnCours then	for i:=1 to NbChif do with chif[i] do begin
 		placeTexte:=placeMarque;placeChiffres(DCdeLaFigure,texte,directionAxe,placeTexte);
     if chiffrageVerticalEnBordure and(directionAxe=1){vertical}
@@ -855,7 +855,7 @@ if Achiffrer then {indications numériques}
     if chiffrageHorizontalEnBordure and(directionAxe=2){horizontal}
       then placeTexte.Y:=hautCadre-haut-1;
 		MarqueGraduationImpression(DCdeLaFigure,placeMarque,placeTexte,texte);{pour ne pas faire
-			l'homothétie sur l'écart entre placeMarque et PlaceTexte}
+			l'homothÃ©tie sur l'Ã©cart entre placeMarque et PlaceTexte}
 		with placeMarque do if directionAxe in [1,3,4] then lineCorrigeImpression(DCdeLaFigure,x,y,2,0)
 			else begin X1:=x;Y1:=y;AppliqueEchelleXY(X1,Y1);lineSi(DCdeLaFigure,X1,Y1-2,X1,Y1);end;
 	end else for i:=1 to NbChif do with chif[i] do begin
@@ -889,7 +889,7 @@ setTextColor(DCdeLaFigure,col);
 if Achiffrer then if impressionEncours or copieEnCours then	for i:=1 to NbChif do begin
 	placeTexte:=placeMarque[i];placeChiffres(DCdeLaFigure,texte[i],directionAxe,placeTexte);
 	MarqueGraduationImpression(DCdeLaFigure,placeMarque[i],placeTexte,texte[i]);{pour ne pas faire
-	l'homothétie sur l'écart entre placeMarque et PlaceTexte}
+	l'homothÃ©tie sur l'Ã©cart entre placeMarque et PlaceTexte}
 	with placeMarque[i] do if directionAxe in [1,3,4] then lineCorrigeImpression(DCdeLaFigure,x,y,3,0)
 		else begin X1:=x;Y1:=y;AppliqueEchelleXY(X1,Y1);lineSi(DCdeLaFigure,X1,Y1-3,X1,Y1);end;
 end else for i:=1 to NbChif do begin
@@ -901,7 +901,7 @@ end;
 end;end;
 {-----------------------------------------------------------------}
 procedure dessineAffichage(fig:PfigureGeoplan;num:byte;col:longInt);
-var xG2:integer;{début de l'écriture de l'affichage}
+var xG2:integer;{dÃ©but de l'Ã©criture de l'affichage}
 		EchelleSpecialeEnCoursMemo:boolean;
 begin with fig^ do with PblocDessin(blocAdessiner)^ do
 	with PaffichageAdessiner(El[num])^ do begin
@@ -909,7 +909,7 @@ setTextColor(DCdeLaFigure,col);{D2}
 {if yH-yHautAffichage+hauteurAffichage>Ycloison then exit;}
 xG2:=xG;if EchelleSpecialeEnCours then AppliqueEchelleX(xG2);
 EchelleSpecialeEnCoursMemo:=EchelleSpecialeEnCours;
-EchelleSpecialeEnCours:=false; {pour qu'il n'y ait plus de changement d'échelle}
+EchelleSpecialeEnCours:=false; {pour qu'il n'y ait plus de changement d'Ã©chelle}
 rendPinceau(fig);rendCrayon(fig);
 marqueNomCorrige(DCdeLaFigure,xG2,yH-yHautAffichage,texteAafficher,true,true);
 EchelleSpecialeEnCours:=EchelleSpecialeEnCoursMemo;
@@ -957,10 +957,10 @@ case typ of
 		if EGD.pointsNonLies then begin
 			prendCrayonPourPoint(fig,EGD.epaisseurCrayon+1,coulD);
 			for jj:=1 to NbPt do with pcd[jj] do setPixelCorrige(DCdeLaFigure,Xec,Yec,coulD)
-		end else for jj:=2 to NbPt do with pcd[jj] do {points liés}
+		end else for jj:=2 to NbPt do with pcd[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DCdeLaFigure,pcd[jj-1],pcd[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcd[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcd[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DCdeLaFigure,pcd[jj-1],coulD);
 {				 SetPixelCorrige(DC,Xec,Yec,coulD);}
 			 if jj=NbPt then setPointIsoleSurCourbeCorrige(DCdeLaFigure,pcd[jj],coulD);
@@ -983,7 +983,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure rafraichitTraces(fig:PfigureGeoplan);
 var i,jj:integer;j:byte;coulD:longInt;Aremplir:boolean;eps:integer;
-		numInt:integer;{numero de l'entier pointé dans le tableau tabInt}
+		numInt:integer;{numero de l'entier pointÃ© dans le tableau tabInt}
 		msg:Tmsg;ancienCadreDessin:HRgn;
 
 begin with fig^ do with PtracesArafraichir(tracesArafraichir)^ do
@@ -1031,10 +1031,10 @@ for j:=premOC to NbOC do if ElAraf[j]<>nil then with OC[j] do with GD do begin
 				if pointsNonLies then begin
 					for jj:=1 to NbPtR do with pcdR[jj] do setPixelCorrige(DCdeLaFigure,Xec,Yec,coulD);
 				end	else
-					for jj:=2 to NbPtR do with pcdR[jj] do {points liés}
+					for jj:=2 to NbPtR do with pcdR[jj] do {points liÃ©s}
 						if not debut then lineCorrigePC(DCdeLaFigure,pcdR[jj-1],pcdR[jj])
-						else begin {le point n'est pas lié au précédent}
-						 if pcdR[jj-1].debut then {le précédent non plus}
+						else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+						 if pcdR[jj-1].debut then {le prÃ©cÃ©dent non plus}
 							 setPointIsoleSurCourbeCorrige(DCdeLaFigure,pcdR[jj-1],coulD);
 						 if jj=NbPtR then setPointIsoleSurCourbeCorrige(DCdeLaFigure,pcdR[jj],coulD);
 
@@ -1092,8 +1092,8 @@ var i:byte;j,rh,rv,X2,Y2:integer;dernierAdessiner:byte;
   ColTexte:integer;TypTexte,typExp:FontType;
 begin with fig^,PblocDessin(blocAdessiner)^ do if DCdeLaFigure<>0 then begin
 selectFontTailleEtType(DCdeLaFigure,tailleNormale,normal);cadreEnCours:=cadreTotal;
-{on abandonne le temps de la procédure le fond noir provisoire de Geoplace dans les cas suivants:
-- la figure n'appartient pas à Geoplace
+{on abandonne le temps de la procÃ©dure le fond noir provisoire de Geoplace dans les cas suivants:
+- la figure n'appartient pas Ã  Geoplace
 - Il y a copie ou impression en cours}
 fondNoirMemo:=tableDesVariablesPartagees^.fondNoirDansGeoplace;
 tableDesVariablesPartagees^.fondNoirDansGeoplace:=
@@ -1105,7 +1105,7 @@ if impressionEncours then begin
 	yCloisonMemo:=yCloison;
 	if (yCloison>0) and (yCloison<5) then	yCloison:=0;
 	EchelleSpecialeEnCours:=true;
-	calculeCadresEcran(fig);{pour faire le changement d'échelle sur le cadre de clipping à la main}
+	calculeCadresEcran(fig);{pour faire le changement d'Ã©chelle sur le cadre de clipping Ã  la main}
 	end;
 SetFontTailleEtType(tailleNormale,normal);
 if historiqueEnCours then dernierAdessiner:=listeHistorique[posDansListeHistorique]
@@ -1190,7 +1190,7 @@ if historiqueEnCours then begin
 	selectObject(DCdeLaFigure,GetStockObject(black_Pen));
 	setbkMode(DCdeLaFigure,oldBkMode);
 	DeleteObject(SelectObject(DCdeLaFigure,OldBrush));
-  {ligne de séparation}
+  {ligne de sÃ©paration}
   if tableDesVariablesPartagees^.fondNoirDansGeoplace then
     	selectObject(DCdeLaFigure,GetStockObject(white_Pen));
 	lineCorrige(DCdeLaFigure,0,ligneHistorique,largCadre,ligneHistorique);
@@ -1207,7 +1207,7 @@ if historiqueEnCours then begin
   	(hautHistorique+4-AudessusHistorique)/haut,colTexte,ColTexte,TypExp,TypTexte,tailleNormale);
 	end;
 {fin de la gestion de l'historique}
-{bordure fenetre delphi de contrôle}
+{bordure fenetre delphi de contrÃ´le}
 rendCadrePrincipal(fig);
 if impressionEncours then begin
 	rv:=largCadreImpressionCopie;rh:=hautCadreImpressioncopie;appliqueEchelleXY(rv,rh);

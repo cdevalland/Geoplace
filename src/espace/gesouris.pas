@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 02-01-2003}
 unit GEsouris;
@@ -47,13 +47,13 @@ function objetClique(fig:PfigureGeospace;var msg:Tmessage;
 procedure SourisDeplacee(fig:PfigureGeospace;var msg:Tmessage);
 
 var AltAppuye,MAJappuye,CTRLappuye:boolean;
-    stockNLibreActif:byte;{pour le remettre après la souris à celui
+    stockNLibreActif:byte;{pour le remettre aprÃ¨s la souris Ã  celui
 									du clavier}
 
 implementation
 
 uses geStyle,gerapour,gedialog,geFenCom;
-{procédures concernant le blocSouris}
+{procÃ©dures concernant le blocSouris}
 
 procedure disposeBlocSouris(fig:PfigureGeospace);
 begin with fig^ do if blocSouris<>nil then with PblocSouris(blocSouris)^ do begin
@@ -92,12 +92,12 @@ SetCapture(fenetre);
 end;end;end;
 {-----------------------------------------------------------------}
 
-{************* procédures de calcul souris/paramètres}
+{************* procÃ©dures de calcul souris/paramÃ¨tres}
 
-{il s'agit de reconstituer les coordonnées d'un point par rapport à Rxyz
-à partir de l'équation par rapport à Rxyz du plan auquel appartient le point
-et des coordonnées écran de la souris
-	Dans un 2° temps, on peut en déduire les paramètres de l'objet libre}
+{il s'agit de reconstituer les coordonnÃ©es d'un point par rapport Ã  Rxyz
+Ã  partir de l'Ã©quation par rapport Ã  Rxyz du plan auquel appartient le point
+et des coordonnÃ©es Ã©cran de la souris
+	Dans un 2Â° temps, on peut en dÃ©duire les paramÃ¨tres de l'objet libre}
 procedure calculCR1CR2CR3(fig:PfigureGeospace);
 begin with fig^,PblocSouris(blocSouris)^,OC[NlibreActif] do begin
 coordonneesV3DR3D(
@@ -107,11 +107,11 @@ coordonneesV3DR3D(
 	Xsouris-XorigEcr,Ysouris-YorigEcr,-Dplan,
 	XS,YS,ZS,possible);
 if code=cm_pointLibreSurSphere then begin
-	{on ramène le point dans le grand cercle de base}
+	{on ramÃ¨ne le point dans le grand cercle de base}
 	psX:=norme3D(XS-X0,YS-Y0,ZS-Z0);
 	if psX>rayon then begin XS:=X0+(XS-X0)*rayon/psX;YS:=Y0+(YS-Y0)*rayon/psX;
 		ZS:=Z0+(ZS-Z0)*rayon/psX;psX:=rayon;end;
-	{on projette le point sur la sphère}
+	{on projette le point sur la sphÃ¨re}
 	if psX<rayon then begin psY:=sqrt(sqr(rayon)-sqr(psX));
 		if not versLavant then psY:=-psY;
 		XS:=XS+psY*Xdebout;YS:=YS+psY*Ydebout;ZS:=ZS+psY*Zdebout;
@@ -119,7 +119,7 @@ if code=cm_pointLibreSurSphere then begin
 	end;
 possible:=possible and not dehors(XS) and not dehors(YS) and not dehors(ZS);
 if possible and planSurLaTranche then begin {il faut projeter orthogonalement
-	le point (XS,YS,ZS) sur la droite sélectionnée dans PrepareCalculsDansPlan}
+	le point (XS,YS,ZS) sur la droite sÃ©lectionnÃ©e dans PrepareCalculsDansPlan}
 	param3:=XVtranche*(XS-XPtranche)+YVtranche*(YS-YPtranche)+ZVtranche*(ZS-ZPtranche);
 	XS:=XPtranche+param3*XVtranche;YS:=YPtranche+param3*YVtranche;
 	ZS:=ZPtranche+param3*ZVtranche;
@@ -202,12 +202,12 @@ begin with fig^,Pblocdessin(blocAdessiner)^ do begin numero:=0;
 for i:=premOC to NbOC do if EL[i]<>nil then with OC[i],GD do if
 	libre and not bloque then with PpointAdessiner(EL[i])^ do if
 	procheSouris(i){il ne doit pas etre trop loin de la souris}
-	and((numero=0){aucun mobile n'a été trouvé avant lui}
-		or presqueConfondus(numero,i){ambiguité: on prend le dernier créé}
-		or(distanceSouris(numero)>distanceSouris(i))){plus près de la souris}
-	and not((code=cm_PointMobileSurSegment)and tropPres(AN1(i),AN2(i))){coincé}
+	and((numero=0){aucun mobile n'a Ã©tÃ© trouvÃ© avant lui}
+		or presqueConfondus(numero,i){ambiguitÃ©: on prend le dernier crÃ©Ã©}
+		or(distanceSouris(numero)>distanceSouris(i))){plus prÃ¨s de la souris}
+	and not((code=cm_PointMobileSurSegment)and tropPres(AN1(i),AN2(i))){coincÃ©}
 	and not((code=cm_PointMobileSurArc)and tropPres(AN3(AN1(i)),AN4(AN1(i))))
-		{coincé}
+		{coincÃ©}
 		then numero:=i;
 end;end;
 {-----------------------------------------------------------------}
@@ -245,7 +245,7 @@ psY:=produitScalaire3D(X1,Y1,Z1,coefVX,coefVY,coefVZ);
 possible:=(abs(psX)>1E-10)or(abs(psY)>1E-10);
 if not possible then exit;
 XminVis:=-1E10;XmaxVis:=1E10;
-{pour ne pas sortir du cube de visibilité}
+{pour ne pas sortir du cube de visibilitÃ©}
 if X1>1E-6 then begin tmin:=(0.999*coordMin-CR1(n1))/X1;
 		tmax:=(0.999*coordMax-CR1(n1))/X1;enregistre;end
 else if X1<-1E-6 then begin tmin:=(0.999*coordMax-CR1(n1))/X1;
@@ -261,13 +261,13 @@ else if Z1<-1E-6 then begin tmin:=(0.999*coordMax-CR3(n1))/Z1;
 plutotH:=abs(psX)>abs(psY);
 if plutotH then unite:=psX else unite:=psY;
 unite:=unite*coefReelsEntiers;
-{unite est le coefficient de passage du paramètre sur la ligne
-	à l'abscisse-écran ou l'ordonnée-écran}
+{unite est le coefficient de passage du paramÃ¨tre sur la ligne
+	Ã  l'abscisse-Ã©cran ou l'ordonnÃ©e-Ã©cran}
 if plutotH then X0:=XorigEcr
 	+coefReelsEntiers*(CR1(n1)*coefHX+CR2(n1)*coefHY+CR3(n1)*coefHZ)
 else X0:=YorigEcr
 	+coefReelsEntiers*(CR1(n1)*coefVX+CR2(n1)*coefVY+CR3(n1)*coefVZ)
-{X0 est l'abscisse-écran ou l'ordonnée-écran de l'origine sur la ligne}
+{X0 est l'abscisse-Ã©cran ou l'ordonnÃ©e-Ã©cran de l'origine sur la ligne}
 end;end;
 {-----------------------------------------------------------------}
 procedure prepareCalculsPointLibre(fig:PfigureGeospace;numOb:byte);
@@ -306,7 +306,7 @@ procedure prepareCalculsSurCercle(fig:PfigureGeospace;numOb:byte);
 begin with fig^,PblocSouris(blocSouris)^ do begin n1:=AN1(numOb);
 Aplan:=CR4(n1);Bplan:=CR5(n1);Cplan:=CR6(n1);
 possible:=abs(produitScalaire3D(Aplan,Bplan,Cplan,Xdebout,Ydebout,Zdebout))>1E-2;
-if not possible then exit;{plan trop orthogonal à l'écran}
+if not possible then exit;{plan trop orthogonal Ã  l'Ã©cran}
 X0:=CR1(n1);Y0:=CR2(n1);Z0:=CR3(n1);
 Dplan:=-(Aplan*X0+Bplan*Y0+Cplan*Z0);
 X1:=CR8(n1)-X0;Y1:=CR9(n1)-Y0;Z1:=CR10(n1)-Z0;
@@ -328,13 +328,13 @@ begin with fig^,PblocSouris(blocSouris)^ do begin n1:=AN1(numOb);
 equaplanN(AN1(numOb),AN2(numOb),AN3(numOb),Aplan,Bplan,Cplan,Dplan,possible{HS});
 possible:=true;
 planSurLaTranche:=abs(produitScalaire3D(Aplan,Bplan,Cplan,Xdebout,Ydebout,Zdebout))<1E-2;
-if planSurLaTranche then begin {on sélectionne la droite contenant la position
-	actuelle du point, contenue dans le plan et parallèle à l'écran}
+if planSurLaTranche then begin {on sÃ©lectionne la droite contenant la position
+	actuelle du point, contenue dans le plan et parallÃ¨le Ã  l'Ã©cran}
 	XPtranche:=CR1(numOb);YPtranche:=CR2(numOb);ZPtranche:=CR3(numOb);
 	produitVectoriel(Aplan,Bplan,Cplan,Xdebout,Ydebout,Zdebout,XVtranche,YVtranche,ZVtranche);
 	unitarise3D(XVtranche,YVtranche,ZVtranche);
-	{la souris sera projetée dans un premier temps dans un plan contenant cette droite
-	et parallèle à l'écran, puis projeté orthogonalement sur cette droite}
+	{la souris sera projetÃ©e dans un premier temps dans un plan contenant cette droite
+	et parallÃ¨le Ã  l'Ã©cran, puis projetÃ© orthogonalement sur cette droite}
 	Aplan:=Xdebout;Bplan:=YdeBout;Cplan:=Zdebout;
 	Dplan:=-(Aplan*XPtranche+Bplan*YPtranche+Cplan*ZPtranche);
 	end;
@@ -347,13 +347,13 @@ PblocSouris(blocSouris)^,OC[NumOb],PblocLibre(blocLibre)^,
 Aplan:=Uplan;Bplan:=Vplan;Cplan:=Wplan;Dplan:=Tplan;
 possible:=true;
 planSurLaTranche:=abs(produitScalaire3D(Aplan,Bplan,Cplan,Xdebout,Ydebout,Zdebout))<1E-2;
-if planSurLaTranche then begin {on sélectionne la droite contenant la position
-	actuelle du point, contenue dans le plan et parallèle à l'écran}
+if planSurLaTranche then begin {on sÃ©lectionne la droite contenant la position
+	actuelle du point, contenue dans le plan et parallÃ¨le Ã  l'Ã©cran}
 	XPtranche:=CR1(numOb);YPtranche:=CR2(numOb);ZPtranche:=CR3(numOb);
 	produitVectoriel(Aplan,Bplan,Cplan,Xdebout,Ydebout,Zdebout,XVtranche,YVtranche,ZVtranche);
 	unitarise3D(XVtranche,YVtranche,ZVtranche);
-	{la souris sera projetée dans un premier temps dans un plan contenant cette droite
-	et parallèle à l'écran, puis projeté orthogonalement sur cette droite}
+	{la souris sera projetÃ©e dans un premier temps dans un plan contenant cette droite
+	et parallÃ¨le Ã  l'Ã©cran, puis projetÃ© orthogonalement sur cette droite}
 	Aplan:=Xdebout;Bplan:=YdeBout;Cplan:=Zdebout;
 	Dplan:=-(Aplan*XPtranche+Bplan*YPtranche+Cplan*ZPtranche);
 	end;
@@ -363,7 +363,7 @@ procedure prepareCalculsSurArc(fig:PfigureGeospace;numOb:byte);
 begin with fig^,PblocSouris(blocSouris)^ do begin n1:=AN1(numOb);
 Aplan:=CR4(n1);Bplan:=CR5(n1);Cplan:=CR6(n1);
 possible:=abs(produitScalaire3D(Aplan,Bplan,Cplan,Xdebout,Ydebout,Zdebout))>1E-2;
-if not possible then exit;{plan trop orthogonal à l'écran}
+if not possible then exit;{plan trop orthogonal Ã  l'Ã©cran}
 X0:=CR1(n1);Y0:=CR2(n1);Z0:=CR3(n1);
 Dplan:=-(Aplan*X0+Bplan*Y0+Cplan*Z0);
 X1:=CR8(n1)-X0;Y1:=CR9(n1)-Y0;Z1:=CR10(n1)-Z0;
@@ -487,18 +487,18 @@ case code of
 	end;
 if numeroAimant<>0 then begin reconstruitPartieMobile(fig);
   if OC[numeroAimant].HS or pointHorsEcranLocal(CR1(numeroAimant),CR2(numeroAimant)
-     ,CR3(numeroAimant)) then if not colleAvant then begin {on renonce à coller}
+     ,CR3(numeroAimant)) then if not colleAvant then begin {on renonce Ã  coller}
       reDessinePartieMobile(fig);noteParametresPrecedents(fig);
       ExporteMouvement(fig,0);exit;end
-    else begin {on renonce à bouger}
+    else begin {on renonce Ã  bouger}
       CR[nuCR]:=X0;CR[nuCR+1]:=Y0;CR[nuCR+2]:=Z0;reconstruitPartieMobile(fig);
       exit;end;
-	{à partir d'ici, l'aimant n'est pas HS}
-  X0:=CR[nuCR];Y0:=CR[nuCR+1];Z0:=CR[nuCR+2];{ex coordonnées du point à coller}
+	{Ã  partir d'ici, l'aimant n'est pas HS}
+  X0:=CR[nuCR];Y0:=CR[nuCR+1];Z0:=CR[nuCR+2];{ex coordonnÃ©es du point Ã  coller}
   CR[nuCR]:=CR1(numeroAimant);CR[nuCR+1]:=CR2(numeroAimant);CR[nuCR+2]:=CR3(numeroAimant);
   reconstruitPartieMobile(fig);
   if OC[numeroAimant].HS or not pointsConfondus(fig,NlibreActif,numeroAimant) then begin
-     {on renonce à coller}
+     {on renonce Ã  coller}
      CR[nuCR]:=X0;CR[nuCR+1]:=Y0;CR[nuCR+2]:=Z0;reconstruitPartieMobile(fig);
      reDessinePartieMobile(fig);noteParametresPrecedents(fig);ExporteMouvement(fig,0);
      exit;end
@@ -661,7 +661,7 @@ if not boutonGaucheEnService then	boutonGaucheAppuyePourCadreImpressionCopie(fig
 if not boutonGaucheEnService then	boutonGaucheAppuyePourCloison(fig,msg);
 if not boutonGaucheEnService then boutonGaucheAppuyePourAffichage(fig,msg);
 if not boutonGaucheEnService then begin disposeBlocSouris(fig);exit;end;
-end;end;end;{fin de procédure}
+end;end;end;{fin de procÃ©dure}
 {-----------------------------------------------------------------}
 
 procedure boutonGaucheLache(fig:PfigureGeospace;var msg:Tmessage);

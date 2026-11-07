@@ -1,63 +1,63 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 unit GEDeTest;{24/10/2001}
-{10/7/2000 : modification de la procédure deux polygones inclus pour
-la désymétriser}
+{10/7/2000 : modification de la procÃ©dure deux polygones inclus pour
+la dÃ©symÃ©triser}
 {A adapter :pour rajouter une constante de choix, il faut intervenir:
 	dans GIncH (nom et valeur de la constante) et
 	dans GPTest (rajouter la constante dans la
-	procédure EffectueLeTest ; rajouter la constante dans la procédure
+	procÃ©dure EffectueLeTest ; rajouter la constante dans la procÃ©dure
 	DonneesNumeros),
- dans GPDeTest:créer la procédureQ ad hoc  et la mettre dans l'interface}
+ dans GPDeTest:crÃ©er la procÃ©dureQ ad hoc  et la mettre dans l'interface}
  {Les HS douteux : chercher "cas douteux" ; ce sont :
-	quand il ne reste qu'un objet:jamais confondus (pts , droites),jamais parallèles,jamais perpendiculaires
-	quand un sommet est HS : triangles isométriques, triangles égaux}
- {les hs dans les recherches d'égalités : logiquement si l'un est HS, il faudrait exiger
-	que tous le soient ; ce n'est pas le choix qui a été fait après discussion au cnam ;
- on néglige les objets HS et on continue le test avec ce qui reste
- FM le 30/11/96 pour séparer les ressources
+	quand il ne reste qu'un objet:jamais confondus (pts , droites),jamais parallÃ¨les,jamais perpendiculaires
+	quand un sommet est HS : triangles isomÃ©triques, triangles Ã©gaux}
+ {les hs dans les recherches d'Ã©galitÃ©s : logiquement si l'un est HS, il faudrait exiger
+	que tous le soient ; ce n'est pas le choix qui a Ã©tÃ© fait aprÃ¨s discussion au cnam ;
+ on nÃ©glige les objets HS et on continue le test avec ce qui reste
+ FM le 30/11/96 pour sÃ©parer les ressources
 	Modification de Tolerance dans certains cas le 18/3/97 : voir le .DOC
-	AMS le 24/10/97 : modification de la gestion des HS pour les tests d'égalités :
-	 s'ils n'ont pas tous la même valeur de HS le test est raté
-		le 6/12/97 modifié le nom de la constante de choix pour droites orthogonales à droite : elle s'appelle
-	maintenant Droites_OrthogonalesADroite et ajouté une constante de choix :
+	AMS le 24/10/97 : modification de la gestion des HS pour les tests d'Ã©galitÃ©s :
+	 s'ils n'ont pas tous la mÃªme valeur de HS le test est ratÃ©
+		le 6/12/97 modifiÃ© le nom de la constante de choix pour droites orthogonales Ã  droite : elle s'appelle
+	maintenant Droites_OrthogonalesADroite et ajoutÃ© une constante de choix :
 	Droites_PerpendiculairesAPlan
 	le 14/3/98 : on oublie tout  ce qu'on a fait le 24/10/97 et on recommence :
-	 HS ne sera mis à true dans les tests d'égalité
+	 HS ne sera mis Ã  true dans les tests d'Ã©galitÃ©
   que lorsque l'un est HS et pas l'autre ; de plus on continue alors le test
-  qui est réussi si tous les tests pour les non HS sont réussis ;
-		si les deux sont hS en même temps, on considère le test réussi
-  et on laisse HS à false.}
+  qui est rÃ©ussi si tous les tests pour les non HS sont rÃ©ussis ;
+		si les deux sont hS en mÃªme temps, on considÃ¨re le test rÃ©ussi
+  et on laisse HS Ã  false.}
 
 
 Interface
@@ -67,11 +67,11 @@ uses math,SysUtils,GEType,GEConstr,GPbascal,GEBascal,GEpremob,GEctrl,GEDesfig,ba
      GECovex0,GEcovex2,GETronc,GeFonction,GEprecon;
 
 const NombreDePointsDeFonction=500;
-			EstUnNombre=255;{pour distinguer les données numériques expressions des autres}
-			PasVide=255;{pour initialiser les NombresATester ; je crois que cela ne sert à rien}
+			EstUnNombre=255;{pour distinguer les donnÃ©es numÃ©riques expressions des autres}
+			PasVide=255;{pour initialiser les NombresATester ; je crois que cela ne sert Ã  rien}
 
 Type {PourStock=array[1..6,1..NA]of real;}
-		 TBooleen=array[1..doubleND] of boolean;{pour repérer les données hs dans les tests d'égalités}
+		 TBooleen=array[1..doubleND] of boolean;{pour repÃ©rer les donnÃ©es hs dans les tests d'Ã©galitÃ©s}
 		 TTableauDeHS=array[1..NBPCMax] of boolean;{pour les comparaisons de graphes}
 
 var Ecart:real;{pour les tests approximatifs}
@@ -206,7 +206,7 @@ function presqueMemeDirection(X1,Y1,X2,Y2:real):boolean;{vecteurs unitaires}
 begin presqueMemeDirection:=X1*X2+Y1*Y2>0.95;end;
 
  (*procedure construitGraphe,procedure traiteFonction,function GraphesEgaux
-	en réserve dans PoubEsp*)
+	en rÃ©serve dans PoubEsp*)
 {-------------------------------------------------}
 function ImagesEgales(fig:PfigureGeospace;MesDonnees:TDonn;NombresATester:REElS3;err:real):boolean;
 type PVarLoc=^TVarLoc;
@@ -598,7 +598,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-2;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -609,7 +609,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-{repérage de la droite HS}
+{repÃ©rage de la droite HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-1];n2:=MesDonnees[i];HS:=false;
   VecteurU(n1,n2,XV,YV,ZV,HS);
@@ -640,7 +640,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[mesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-2;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -651,7 +651,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-  {repérage de la droite HS}
+  {repÃ©rage de la droite HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-1];n2:=MesDonnees[i];HS:=false;
   VecteurU(n1,n2,XV,YV,ZV,HS);
@@ -682,7 +682,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-2;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -693,7 +693,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-  {repérage de la droite HS}
+  {repÃ©rage de la droite HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-1];n2:=MesDonnees[i];HS:=false;
   VecteurU(n1,n2,XV,YV,ZV,HS);
@@ -725,7 +725,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-1;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -736,7 +736,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-  {repérage de la sphère HS}
+  {repÃ©rage de la sphÃ¨re HS}
   i:=nombreDeDonnees;
   if (MesHS[i])
   then
@@ -779,7 +779,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-1;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -790,7 +790,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-  {repérage du cercle HS}
+  {repÃ©rage du cercle HS}
   i:=nombreDeDonnees;
   if (MesHS[i])
   then
@@ -807,7 +807,7 @@ if (not Aucun) then
    if Not MesHS[i] then
    BEGIN
 			n2:=MesDonnees[i];
-   D1:=cr1(n2);D2:=Cr2(n2);D3:=CR3(n2);  {les coordonnées du point M que l'on teste}
+   D1:=cr1(n2);D2:=Cr2(n2);D3:=CR3(n2);  {les coordonnÃ©es du point M que l'on teste}
 			X:=D1-C1;Y:=D2-C2;Z:=D3-C3;  { le vecteur OM}
 			If (Ecart<>0) then err:=Ecart/(CoefReelsPixels) else err:=1E-4;
 			bool:=(abs(normeN(n1,n2)-R)<err)and (prodscalNulDT(fig,X,Y,Z,C4,C5,C6));
@@ -864,7 +864,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-1;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -875,7 +875,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-  {repérage de l'arc HS}
+  {repÃ©rage de l'arc HS}
   i:=nombreDeDonnees;
   if (MesHS[i])
   then
@@ -893,7 +893,7 @@ if (not Aucun) then
 		begin
   if Not MesHS[i] then
   BEGIN
-			n2:=MesDonnees[i];D1:=cr1(n2);D2:=Cr2(n2);D3:=CR3(n2);  {les coordonnées du point M que l'on teste}
+			n2:=MesDonnees[i];D1:=cr1(n2);D2:=Cr2(n2);D3:=CR3(n2);  {les coordonnÃ©es du point M que l'on teste}
 			X:=D1-C1;Y:=D2-C2;Z:=D3-C3;  { le vecteur OM}
    X1:=C8-C1;Y1:=C9-C2;Z1:=C10-C3;{ le vecteur OA}
 			If (Ecart<>0) then err:=Ecart/(CoefReelsPixels)else err:=1E-4;
@@ -939,7 +939,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous)then
@@ -987,7 +987,7 @@ begin with fig^ do begin
 ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -997,10 +997,10 @@ if tous then
 if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;UnHS:=true;PlaceDuHS:=PlaceDuPremierHS;
-	{exit;}{modifié le 24/10/97}
+	{exit;}{modifiÃ© le 24/10/97}
  end;
 				{affectation de testReussi}
-				if DernierPashS=1 then     {alléger cette procédure quand j'aurai le temps : dernierpasHS ne sert plus à rien}
+				if DernierPashS=1 then     {allÃ©ger cette procÃ©dure quand j'aurai le temps : dernierpasHS ne sert plus Ã  rien}
 				begin
 				if (not jamais) then begin Testreussi:=true;exit;end
 
@@ -1056,7 +1056,7 @@ procedure MilieuQ(fig:PfigureGeospace;MesDonnees:TDonn;NombreDeDonnees:byte;
 var n1,n2,i:byte;
 		xm,ym,zm,X,Y,Z,err:real;
 begin with fig^ do
-begin {contrôle des HS}
+begin {contrÃ´le des HS}
 ObjetsHS:=false;
 For i:=1 to NombreDeDonnees do if OC[MesDonnees[i]].HS then
 begin  ObjetsHS:=true;TestReussi:=true;exit;end;
@@ -1078,11 +1078,11 @@ var i,n:byte;
   NombreObjets:byte;
 begin
 with fig^ do
-	begin {contrôle des HS}
+	begin {contrÃ´le des HS}
 		ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-1;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -1093,7 +1093,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
- {contrôle de transformation HS}
+ {contrÃ´le de transformation HS}
  if MesHs[NombreDeDonnees] then
   begin
    ObjetsHS:=true;Testreussi:=true;exit;
@@ -1126,7 +1126,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des points HS}
+{contrÃ´le des points HS}
 NombreObjets:=NombreDeDonnees-3;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -1137,7 +1137,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-{repérage du plan HS}
+{repÃ©rage du plan HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-2];n2:=MesDonnees[i-1];n3:=MesDonnees[i];HS:=false;
   hs1:=false;hs2:=false;hs3:=false;
@@ -1171,7 +1171,7 @@ var i,n1,n2:byte;
   NombreObjets:byte;
   MesHs:Tbooleen;
 begin with fig^ do
-begin{contrôle des HS}nul:=false;
+begin{contrÃ´le des HS}nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 		If (Tous) {elles sont toutes HS }then
@@ -1217,7 +1217,7 @@ var i,n1,n2:byte;
   NombreObjets:byte;
   MesHs:Tbooleen;
 begin with fig^ do
-begin{contrôle des HS}nul:=false;
+begin{contrÃ´le des HS}nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 		If (Tous)  {elles sont toutes hS}then
@@ -1233,7 +1233,7 @@ begin{contrôle des HS}nul:=false;
 if (DernierPashS<>Round(NombreObjets/2)) then
 				begin
 				if (not jamais) then begin Testreussi:=true;exit;end
-				else begin Testreussi:=true{false bof!info('La droite de référence est HS.','Cas douteux')};exit;end;
+				else begin Testreussi:=true{false bof!info('La droite de rÃ©fÃ©rence est HS.','Cas douteux')};exit;end;
 				end else
 				begin
      i:=Dernierpashs;
@@ -1262,7 +1262,7 @@ var i,n1,n2,j:byte;
   Tous,Aucun:boolean;
   NombreObjets:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
  nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;UnHS:=false;PlaceDUHS:=0;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
@@ -1306,7 +1306,7 @@ var i,n1,n2,j:byte;
   NombreObjets:byte;
   MesHs:Tbooleen;
 begin with fig^ do
-	begin{contrôle des HS}nul:=false;
+	begin{contrÃ´le des HS}nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;UnHS:=false;PLaceDuHS:=0;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 		If (Tous)  {elles sont toutes HS}then
@@ -1348,7 +1348,7 @@ MesHs:TBooleen;
 		Tous,Aucun:boolean;
   DernierpasHS,PremierPasHS,PlaceDuPremierHS:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
 {infonubox(NombreDeDonnees,'');infonubox(n2,'n2'); }
  ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
 	nul:=false;
@@ -1413,7 +1413,7 @@ var i,n1,n2,n3,j:byte;
   Tous,Aucun:boolean;
   NombreObjets:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
  nul:=false;
  NombreObjets:=NombreDeDonnees-3;ObjetsHS:=false;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
@@ -1427,7 +1427,7 @@ begin with fig^ do
     Testreussi:=true;ObjetsHS:=true;
 			end;
 			{affectation de testReussi si pas tous hs}
-			{repérage du plan HS}
+			{repÃ©rage du plan HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-2];n2:=MesDonnees[i-1];n3:=MesDonnees[i];HS:=false;
   hs1:=false;hs2:=false;hs3:=false;
@@ -1462,7 +1462,7 @@ var i,n1,n2,n3,j:byte;
   Tous,Aucun:boolean;
   NombreObjets:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
  nul:=false;
  NombreObjets:=NombreDeDonnees-3;ObjetsHS:=false;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
@@ -1476,7 +1476,7 @@ begin with fig^ do
     Testreussi:=true;ObjetsHS:=true;
 			end;
 			{affectation de testReussi si pas tous hs}
-			{repérage du plan HS}
+			{repÃ©rage du plan HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-2];n2:=MesDonnees[i-1];n3:=MesDonnees[i];HS:=false;
   hs1:=false;hs2:=false;hs3:=false;
@@ -1509,7 +1509,7 @@ var i,n1,n2,n3,j:byte;
   Tous,Aucun:boolean;
   NombreObjets:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
  nul:=false;
  NombreObjets:=NombreDeDonnees-3;ObjetsHS:=false;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
@@ -1523,7 +1523,7 @@ begin with fig^ do
     Testreussi:=true;ObjetsHS:=true;
 			end;
 			{affectation de testReussi si pas tous hs}
-			{repérage du plan HS}
+			{repÃ©rage du plan HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-2];n2:=MesDonnees[i-1];n3:=MesDonnees[i];HS:=false;
   hs1:=false;hs2:=false;hs3:=false;
@@ -1558,7 +1558,7 @@ var i,n1,n2,n3:byte;
   NombreObjets:byte;
   MesHs:Tbooleen;
 begin with fig^ do
-begin{contrôle des HS}nul:=false;
+begin{contrÃ´le des HS}nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;
  LesHS2Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 		If (Tous) {elles sont toutes HS }then
@@ -1606,11 +1606,11 @@ var i,n1,n2,n3,n4,n5,n6,j:byte;
   Tous,Aucun:boolean;
   NombreObjets:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
  nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
  LesHS3Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
-		If (Tous) {tous HS sauf peut-être un}then
+		If (Tous) {tous HS sauf peut-Ãªtre un}then
 			begin
 				Testreussi:=true;ObjetsHS:=true;
 				exit;
@@ -1649,11 +1649,11 @@ var i,n1,n2,n3,n4,n5,n6,j:byte;
   Tous,Aucun:boolean;
   NombreObjets:byte;
 begin with fig^ do
-	begin{contrôle des HS}
+	begin{contrÃ´le des HS}
  nul:=false;
  NombreObjets:=NombreDeDonnees;ObjetsHS:=false;
  LesHS3Don(fig,MesDonnees,NombreObjets,MesHS,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
-		If (Tous) or (DernierPasHS=1) {tous HS sauf peut-être un}then
+		If (Tous) or (DernierPasHS=1) {tous HS sauf peut-Ãªtre un}then
 			begin
 				Testreussi:=true;ObjetsHS:=true;
 				exit;
@@ -1739,7 +1739,7 @@ begin
        Testreussi:=false;
 							dispose(VarLoc);exit;
       end;
-      {définition de l'erreur acceptée pour tous les tests qui suivent}
+      {dÃ©finition de l'erreur acceptÃ©e pour tous les tests qui suivent}
     if ecart=0 then err:=1E-4 else err:=Ecart/CoefReelsPixels;
       {les plans des polygones}
      NbSom:=poly1^.NBSommets;
@@ -1830,13 +1830,13 @@ begin
       {nombre de sommets}
      if poly1^.NbSommets>poly2^.NbSommets then
       begin
-        {ancienne procédure}
-       (*poly:=poly1;poly1:=poly2;poly2:=poly;{on met en deuxième celui qui a le plus de sommets}*)
-        {nouvelle procédure}
+        {ancienne procÃ©dure}
+       (*poly:=poly1;poly1:=poly2;poly2:=poly;{on met en deuxiÃ¨me celui qui a le plus de sommets}*)
+        {nouvelle procÃ©dure}
         Testreussi:=false;dispose(VarLoc);exit;
       end;
      NBSom1:=poly1^.NbSommets;NBSom2:=poly2^.NbSommets;
-      {définition de l'erreur acceptée pour tous les tests qui suivent}
+      {dÃ©finition de l'erreur acceptÃ©e pour tous les tests qui suivent}
     if ecart=0 then err:=1E-4 else err:=Ecart/CoefReelsPixels;
       {les plans des polygones}
 
@@ -1874,7 +1874,7 @@ begin
 	dispose(VarLoc);
 end;
 {---------------------------------------}
-{les triangles et les quadrilatères en réserve dans PoubEsp}
+{les triangles et les quadrilatÃ¨res en rÃ©serve dans PoubEsp}
 
 {---------------------------------------}
 {les cercles}
@@ -1895,7 +1895,7 @@ begin
  ObjetsHS:=false;UnHS:=false;PlaceDuhS:=0;
  For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des cercles HS}
+{contrÃ´le des cercles HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous){or (DernierpashS=1)} then
@@ -1912,7 +1912,7 @@ if (not aucun) then
 {affectation de testReussi}
 if nombreDeDonnees<=1 then testReussi:=true else
 		begin
-	 {le premier cercle sert de référence}n1:=MesDonnees[premierPasHS];
+	 {le premier cercle sert de rÃ©fÃ©rence}n1:=MesDonnees[premierPasHS];
 	 C1:=CR1(n1);C2:=CR2(n1);C3:=CR3(n1);C4:=CR4(n1);C5:=CR5(n1);C6:=CR6(n1);
 		C7:=CR7(n1);
   i:=PremierPasHS+1;
@@ -1924,7 +1924,7 @@ if nombreDeDonnees<=1 then testReussi:=true else
 	D7:=CR7(n2);
  If (Ecart<>0) then err:=Ecart*0.01 else err:=1E-4;
  bool1:=QuatreCoefEgaux(C4,C5,C6,C7,D4,D5,D6,D7,err);
-	{je teste ici les vecteurs normaux égaux ou opposés et les rayons égaux}
+	{je teste ici les vecteurs normaux Ã©gaux ou opposÃ©s et les rayons Ã©gaux}
  bool2:=QuatreCoefEgaux(C4,C5,C6,C7,-D4,-D5,-D6,D7,err);
  bool1:=bool1 or bool2;
  bool2:=TroisCoefEgaux(C1,C2,C3,D1,D2,D3,err);{test pour les centres}
@@ -1932,7 +1932,7 @@ if nombreDeDonnees<=1 then testReussi:=true else
  if not testreussi then exit else inc(i);
  end else begin testreussi:=true;inc(i);end;
 	end;{while}
-		end;{nombreDedonnees supérieur à 1}
+		end;{nombreDedonnees supÃ©rieur Ã  1}
 	end;{fig}
 end;
 {------------------------------------------------------------}
@@ -1949,7 +1949,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des cercles HS}
+{contrÃ´le des cercles HS}
 NombreObjets:=NombreDeDonnees-3;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if tous then
@@ -1960,7 +1960,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{en attendant la suite}
  end;
-{repérage du plan HS}
+{repÃ©rage du plan HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i-2];n2:=MesDonnees[i-1];n3:=MesDonnees[i];HS:=false;
   hs1:=false;hs2:=false;hs3:=false;
@@ -2005,7 +2005,7 @@ begin with fig^ do begin
 ObjetsHS:=false;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des cercles HS}
+{contrÃ´le des cercles HS}
 NombreObjets:=NombreDeDonnees-1;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 {infonubox(premierpasHS,'premier pas hs');
@@ -2018,7 +2018,7 @@ if (not Aucun) then
  begin
   ObjetsHS:=true;Testreussi:=true;{info('2','')}{en attendant la suite}
  end;
-{repérage de la sphère HS}
+{repÃ©rage de la sphÃ¨re HS}
   i:=nombreDeDonnees;
   n1:=MesDonnees[i];
   HS:=OC[n1].hs;
@@ -2046,7 +2046,7 @@ inc(i);
 until(i>DernierpasHS) or (Not testReussi);
 end;end;
 {------------------------------------------------------------}
-{les arcs}{ le reste des cercles en réserve dans PoubEsp}
+{les arcs}{ le reste des cercles en rÃ©serve dans PoubEsp}
 procedure ArcsConfondusQ(fig:PfigureGeospace;MesDonnees:TDonn;NombreDeDonnees:byte;
 					var TestReussi,ObjetsHS,UnHS:boolean;var PlaceDuHS:byte);
 var i:byte;
@@ -2061,7 +2061,7 @@ begin with fig^ do begin
 ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des transfo HS}
+{contrÃ´le des transfo HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous) then
@@ -2076,7 +2076,7 @@ if (not aucun) then
 				{affectation de testReussi}
 					if nombreDeDonnees<=1 then testReussi:=true else
 			begin
-			{le premier non HS sert de référence}i:=PremierPasHS+1;
+			{le premier non HS sert de rÃ©fÃ©rence}i:=PremierPasHS+1;
 				If (Ecart<>0) then err:=Ecart*0.01 else err:=1E-4;
     {info(chaine(CoefReelsPixels),'');}
 				while i<=DernierPasHS do 	begin
@@ -2086,7 +2086,7 @@ if (not aucun) then
 						if Testreussi then inc(i) else exit;
 					end else begin Testreussi:=true;inc(i);end;
      end;{while}
-			end;{nombrededonnees sup à 1}
+			end;{nombrededonnees sup Ã  1}
 	end;{fig}
 end;
 {---------------------------------------}
@@ -2147,7 +2147,7 @@ begin
        Testreussi:=false;
 							dispose(VarLoc);exit;
       end;
-      {définition de l'erreur acceptée pour tous les tests qui suivent}
+      {dÃ©finition de l'erreur acceptÃ©e pour tous les tests qui suivent}
     if ecart=0 then err:=1E-4 else err:=Ecart/CoefReelsPixels;
     NbSom:=poly1^.NBSommets;
       {nombre de faces}
@@ -2194,7 +2194,7 @@ begin
  ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
  For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des sphères HS}
+{contrÃ´le des sphÃ¨res HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous) then
@@ -2210,7 +2210,7 @@ if (not aucun) then
 {affectation de testReussi}
 if nombreDeDonnees<=1 then testReussi:=true else
 		begin
-	 {la premiere sphère sert de référence}n1:=MesDonnees[premierPasHS];
+	 {la premiere sphÃ¨re sert de rÃ©fÃ©rence}n1:=MesDonnees[premierPasHS];
 	 C1:=CR1(n1);C2:=CR2(n1);C3:=CR3(n1);C4:=CR4(n1);
   i:=PremierPasHS+1;
 	while i<=DernierPasHS do begin
@@ -2222,7 +2222,7 @@ if nombreDeDonnees<=1 then testReussi:=true else
  if not testreussi then exit else inc(i);
  end else begin testreussi:=true;inc(i);end;
 	end;{while}
-		end;{nombreDedonnees supérieur à 1}
+		end;{nombreDedonnees supÃ©rieur Ã  1}
 	end;{fig}
 end;
 {---------------------------------------}
@@ -2250,7 +2250,7 @@ begin
 ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des transfo HS}
+{contrÃ´le des transfo HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous) then
@@ -2265,7 +2265,7 @@ if (not Aucun) then
 				{affectation de testReussi}
 					if nombreDeDonnees<=1 then testReussi:=true else
 			begin
-			{le premier non HS sert de référence}i:=PremierPasHS+1;
+			{le premier non HS sert de rÃ©fÃ©rence}i:=PremierPasHS+1;
     n1:=MesDonnees[premierPasHS];
   with OC[n1],PblocConvexe(blocConvexe)^ do
 		  begin
@@ -2289,7 +2289,7 @@ if (not Aucun) then
 						if Testreussi then inc(i) else exit;
 					end else begin Testreussi:=true;inc(i);end;
      end;{while}
-			end;{nombrededonnees sup à 1}
+			end;{nombrededonnees sup Ã  1}
 	end;{fig}
 end;{varLoc}
 dispose(Varloc);
@@ -2309,7 +2309,7 @@ begin with fig^ do begin
 ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des transfo HS}
+{contrÃ´le des transfo HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous) then
@@ -2324,7 +2324,7 @@ if (not aucun) then
 				{affectation de testReussi}
 					if nombreDeDonnees<=1 then testReussi:=true else
 			begin
-			{lA premiére transfo non HS sert de référence}i:=PremierPasHS+1;
+			{lA premiÃ©re transfo non HS sert de rÃ©fÃ©rence}i:=PremierPasHS+1;
 				If (Ecart<>0) then err:=Ecart*0.01 else err:=1E-4;
     {info(chaine(CoefReelsPixels),'');}
 				while i<=DernierPasHS do 	begin
@@ -2333,7 +2333,7 @@ if (not aucun) then
 						if Testreussi then inc(i) else exit;
 					end else begin Testreussi:=true;inc(i);end;
      end;{while}
-			end;{nombrededonnees sup à 1}
+			end;{nombrededonnees sup Ã  1}
 	end;{fig}
 end;
 {les vecteurs}
@@ -2351,7 +2351,7 @@ ObjetsHS:=false;
 UnHS:=false;PlaceDuHS:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des vecteurs HS}
+{contrÃ´le des vecteurs HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,placeDuPremierHS,Tous,Aucun);
 if (tous){or (dernierPasHS=1)} then
@@ -2366,7 +2366,7 @@ if (not Aucun) then
 				{affectation de testReussi}
 					if nombreDeDonnees<=1 then testReussi:=true else
 			begin
-			{le premier vecteur non HS sert de référence}i:=PremierPasHS+1;
+			{le premier vecteur non HS sert de rÃ©fÃ©rence}i:=PremierPasHS+1;
 				If (Ecart<>0) then err:=Ecart*0.01 else err:=1E-4;
 				while i<=DernierPasHS do 	begin
     if (not mesHS[i]) then begin
@@ -2374,10 +2374,10 @@ if (not Aucun) then
 						if Testreussi then inc(i) else exit;
 					end else begin Testreussi:=true;inc(i);end;
      end;{while}
-			end;{nombrededonnees sup à 1}
+			end;{nombrededonnees sup Ã  1}
 	end;{fig}
 end;
-{les unités de longueur}
+{les unitÃ©s de longueur}
 {---------------------------------------------------------------}
 procedure UnitesDeLongueurEgalesQ(fig:PfigureGeospace;MesDonnees:TDonn;NombreDeDonnees:byte;
 					var TestReussi,ObjetsHS,UnHS:boolean;var PlaceDuHS:byte);
@@ -2392,7 +2392,7 @@ ObjetsHS:=false;
 UnHS:=false;PlaceDuHS:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des HS}
+{contrÃ´le des HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,placeDuPremierHS,Tous,Aucun);
 if (tous){or (dernierPasHS=1)} then
@@ -2407,7 +2407,7 @@ if (not Aucun) then
 				{affectation de testReussi}
 					if nombreDeDonnees<=1 then testReussi:=true else
 			begin
-			{le premier non HS sert de référence}i:=PremierPasHS+1;
+			{le premier non HS sert de rÃ©fÃ©rence}i:=PremierPasHS+1;
 				If (Ecart<>0) then err:=Ecart*0.01 else err:=1E-4;
 				while i<=DernierPasHS do 	begin
     if (not mesHS[i]) then begin
@@ -2415,7 +2415,7 @@ if (not Aucun) then
 						if Testreussi then inc(i) else exit;
 					end else begin Testreussi:=true;inc(i);end;
      end;{while}
-			end;{nombrededonnees sup à 1}
+			end;{nombrededonnees sup Ã  1}
 	end;{fig}
 end;
 {---------------------------------------}
@@ -2425,7 +2425,7 @@ procedure NombresEgauxQ(fig:PfigureGeospace;MesDonnees:TDonn;NombresATester:REEL
 					var TestReussi,ObjetsHS,UnHS:boolean;var PlaceDuHS:byte);
 var i:integer;err:real;
 		Hs1,Hs2:boolean;
-begin {contrôle des HS}
+begin {contrÃ´le des HS}
 Hs1:=false;hs2:=false;ObjetsHS:=false;UnHS:=false;PlaceDuHS:=0;
 	with fig^ do
 		begin
@@ -2450,7 +2450,7 @@ end;
 procedure InferieurQ(fig:PfigureGeospace;MesDonnees:TDonn;NombresATester:REELS3;NombreDeDonnees:byte;
 					var TestReussi,ObjetsHS:boolean);
 var i:integer;err:real;
-begin {contrôle des HS}
+begin {contrÃ´le des HS}
 ObjetsHS:=false;
 For i:=1 to 2 do if (MesDonnees[i]<>EstUnNombre) then
 begin with fig^ do begin if OC[mesDonnees[i]].HS then
@@ -2504,7 +2504,7 @@ Hs1:=false;hs2:=false;hs3:=false;ObjetsHS:=false;
 UnHS:=false;PlaceDuHS:=0;
 	with fig^ do
 		begin
-			{contrôle des HS}
+			{contrÃ´le des HS}
 			if (MesDonnees[3]<>EstUnNombre)then if OC[mesDonnees[3]].HS then Hs1:=true else
 			NombresATester[1]:=cr1(mesDonnees[3]);
 			if (MesDonnees[4]<>EstUnNombre)then if OC[mesDonnees[4]].HS then Hs2:=true else
@@ -2515,8 +2515,8 @@ UnHS:=false;PlaceDuHS:=0;
 			 then
 				begin
 					objetsHS:=true;{Testreussi:=true;}UnHs:=true;PlaceDuHS:=255;exit;
-                    {ici on sort avec place du HS à 255 ce qui signifie que le HS
-                            se trouve dans l'intervalle donné ou dans le nombre de points à tester}
+                    {ici on sort avec place du HS Ã  255 ce qui signifie que le HS
+                            se trouve dans l'intervalle donnÃ© ou dans le nombre de points Ã  tester}
 				end;
 					HS1:=OC[mesDonnees[1]].HS;hs2:=OC[mesDonnees[2]].HS;
 					If Hs1 and Hs2 {les deux hs}then
@@ -2554,7 +2554,7 @@ UnHS:=false;PlaceDuHS:=0;
 {info('','j''arrive dans suitesegales');}
 	with fig^ do
 		begin
-			{contrôle des HS}
+			{contrÃ´le des HS}
 			if (MesDonnees[3]<>EstUnNombre)then if OC[mesDonnees[3]].HS then Hs1:=true else
 			NombresATester[1]:=cr1(mesDonnees[3]);
 			if (MesDonnees[4]<>EstUnNombre)then if OC[mesDonnees[4]].HS then Hs2:=true else
@@ -2568,8 +2568,8 @@ UnHS:=false;PlaceDuHS:=0;
 			 then
 				begin
 					objetsHS:=true;{Testreussi:=true;}UnHs:=true;PlaceDuHS:=255;exit;
-                    {ici on sort avec place du HS à 255 ce qui signifie que le HS
-                    se trouve dans l'intervalle donné ou dans le nombre de points à tester
+                    {ici on sort avec place du HS Ã  255 ce qui signifie que le HS
+                    se trouve dans l'intervalle donnÃ© ou dans le nombre de points Ã  tester
                     ou que l'une des bornes n'est pas un entier naturel}
 				end;
 					HS1:=OC[mesDonnees[1]].HS;hs2:=OC[mesDonnees[2]].HS;
@@ -2597,7 +2597,7 @@ end;
 	end;{with fig^}
 end;
 {----------------------------------------------}
-{les repères}
+{les repÃ¨res}
 {---------------------------------------------------------------}
 procedure ReperesEgauxQ(fig:PfigureGeospace;MesDonnees:TDonn;NombreDeDonnees:byte;
 					var TestReussi,ObjetsHS,UnHS:boolean;var PlaceDuHS:byte);
@@ -2611,7 +2611,7 @@ begin with fig^ do begin
 ObjetsHS:=false;UnHS:=false;PlaceDuHs:=0;
 For i:=1 to DoubleND do MesHs[i]:=false;
 For i:=1 to NombreDeDonnees do MesHs[i]:=OC[MesDonnees[i]].HS;
-{contrôle des transfo HS}
+{contrÃ´le des transfo HS}
 NombreObjets:=NombreDeDonnees;
 LesHs1Don(MesHS,NombreObjets,PremierPasHS,DernierPasHS,PlaceDuPremierHS,Tous,Aucun);
 if (tous) then
@@ -2626,7 +2626,7 @@ if (not aucun) then
 				{affectation de testReussi}
 					if nombreDeDonnees<=1 then testReussi:=true else
 			begin
-			{le premier repere non HS sert de référence}i:=PremierPasHS+1;
+			{le premier repere non HS sert de rÃ©fÃ©rence}i:=PremierPasHS+1;
 				If (Ecart<>0) then err:=Ecart*0.01 else err:=1E-4;
 				while i<=DernierPasHS do 	begin
     if (not mesHS[i]) then begin
@@ -2634,7 +2634,7 @@ if (not aucun) then
 						if Testreussi then inc(i) else exit;
 					end else begin Testreussi:=true;inc(i);end;
      end;{while}
-			end;{nombrededonnees sup à 1}
+			end;{nombrededonnees sup Ã  1}
 	end;{fig}
 end;
 {____________________________________________________________________________}

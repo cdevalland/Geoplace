@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 15-09-2002}
 unit GEcovex0;
@@ -64,8 +64,8 @@ const
   maxTracesMaillageTournable=20;
 	maxTracesArcTournable=100;
 	maxTracesPolyligne=100;
-	NbPtHCTmax=240;{pour une hachure de sphère}
-	NbPtHCDmax=4368;{241x18 pour l'ensemble de la sphère}
+	NbPtHCTmax=240;{pour une hachure de sphÃ¨re}
+	NbPtHCDmax=4368;{241x18 pour l'ensemble de la sphÃ¨re}
 	NbHachuresMax=50;{pour une face}
 	NbLignesMax=160;
 
@@ -112,7 +112,7 @@ type
 		typT:byte;
 		dansPlanIsole:boolean;
     couleurTournable:integer;
-		end;{toujours transtypé}
+		end;{toujours transtypÃ©}
 
 	PpolyedreTournable=^TpolyedreTournable;
 	TpolyedreTournable=object(TobjetTournable)
@@ -267,24 +267,24 @@ type
 		end;
 
 
-	PobjetConvexe=^TobjetConvexe;{toujours transtypé sauf recherche du type}
+	PobjetConvexe=^TobjetConvexe;{toujours transtypÃ© sauf recherche du type}
 	TobjetConvexe=object
 		typeConvexe:byte;
 		end;
 
 	TplanCachant=record u,v,w,t:real;end;
-		{équation ux*+vy+wz+t=0 avec (u,v,w) vecteur normal vers l'extérieur}
+		{Ã©quation ux*+vy+wz+t=0 avec (u,v,w) vecteur normal vers l'extÃ©rieur}
 	arrayBytesAretes=array[1..NbAretesMax] of byte;
 	Tarete=record P1,P2,F1,F2:byte;autoVisible:boolean;
-		{autovisible: non cachée par le convexe auquel elle appartient}
+		{autovisible: non cachÃ©e par le convexe auquel elle appartient}
 		end;
 	Tface=object NbCotes:byte;
 		cachante:boolean;
-		faceSautee:boolean;{utilisé pour la gestion de l'ordonnancement des
-			faces en prévision des patrons}
+		faceSautee:boolean;{utilisÃ© pour la gestion de l'ordonnancement des
+			faces en prÃ©vision des patrons}
 		numSom:array[1..NbCotesMax+1] of byte;
-		a,b,c:real;{vecteur normal unitaire dirigé vers l'extérieur}
-		d:real;{pour l'équation aX+bY+cZ+d=0 de la face en coordonnées réelles}
+		a,b,c:real;{vecteur normal unitaire dirigÃ© vers l'extÃ©rieur}
+		d:real;{pour l'Ã©quation aX+bY+cZ+d=0 de la face en coordonnÃ©es rÃ©elles}
 		faceDeRattachement:byte;{pour patron, vaut 0 pour la face 1}
 		numeroCoteRattachement:byte;{pour patron, vaut 0 pour la face 1}
 		function sommetDeFace(numS:byte):boolean;
@@ -294,10 +294,10 @@ type
 	TpolyedreConvexe=object typeConvexe:byte;
 		casPolygone,casAvecSommets:boolean;
 		{Principes:
-			1/ Les sommets confondus ou sur une arête sont tolérés pour les polygones
-			2/ Les sommets à l'intérieur ou à la surface ou sur le bord sont tolérés
+			1/ Les sommets confondus ou sur une arÃªte sont tolÃ©rÃ©s pour les polygones
+			2/ Les sommets Ã  l'intÃ©rieur ou Ã  la surface ou sur le bord sont tolÃ©rÃ©s
 				pour les enveloppes
-			3/ Les sommets tolérés mais qui ne sont pas vraiment des sommets sont retirés
+			3/ Les sommets tolÃ©rÃ©s mais qui ne sont pas vraiment des sommets sont retirÃ©s
 				de la liste officielle des sommets}
 		polygoneModifieParAffectationAleatoire:boolean;{pour point libre dans polygone}
 		NbSommets,NbAretes,NbFaces:byte;
@@ -305,17 +305,17 @@ type
 		arete:array[1..NbAretesMax] of Tarete;
 		face:array[1..NbFacesMax] of Tface;
 		xG,yG,zG:real;
-		{champs utilisés par la méthode calculeFacesEtAretes ou ses sous-méthodes}
+		{champs utilisÃ©s par la mÃ©thode calculeFacesEtAretes ou ses sous-mÃ©thodes}
 		ensSommetsReliesA,ensSommetsInterditsPour:
 			array[1..NbSommetsMaxPolyedre] of byteSet;
 		pointsDevant,pointsderriere:boolean;
 		ensSommetsAbandonnes:byteSet;
 		numSconteste,numSconteste2,numSconteste3:byte;
-		{la situation de ces sommets ne rend pas le polyèdre ou polygone HS
-		ils seront retirés de la liste en fin de procédure}
-		{champ utilisé par la méthode ordonneFace}
+		{la situation de ces sommets ne rend pas le polyÃ¨dre ou polygone HS
+		ils seront retirÃ©s de la liste en fin de procÃ©dure}
+		{champ utilisÃ© par la mÃ©thode ordonneFace}
 		ensSommetsDansFace,ensSommetsSurSegment,ensSommetsInterdits:byteSet;
-		{pour la gestion des parties cachées}
+		{pour la gestion des parties cachÃ©es}
 		NbPlansCachants:byte;
 		planCachant:array[1..NbFacesMax+NbCotesMax] of TplanCachant;
 
@@ -340,17 +340,17 @@ type
 	TcercleConvexe=object typeConvexe:byte;
 		cer_XC,cer_YC,cer_ZC,cer_XP,cer_YP,cer_ZP,cer_a,cer_b,cer_c,cer_d,rayon:real;
 		{plan du cercle:aX+bY+cZ+d=0 avec (a,b,c) unitaire}
-		XCP,YCP,ZCP,XCQ,YCQ,ZCQ:real;{repère orthogonal dans le plan du cercle
-			les 2 vecteurs ayant une norme égale au rayon du cercle}
-		cer_u,cer_v,cer_w,cer_t:real;{idem mais tourné vers l'extérieur et pour coordonnées entières}
-		cosi:real;{cosinus de l'angle du vecteur normal extérieur
-			et du vecteur normal de l'écran}
+		XCP,YCP,ZCP,XCQ,YCQ,ZCQ:real;{repÃ¨re orthogonal dans le plan du cercle
+			les 2 vecteurs ayant une norme Ã©gale au rayon du cercle}
+		cer_u,cer_v,cer_w,cer_t:real;{idem mais tournÃ© vers l'extÃ©rieur et pour coordonnÃ©es entiÃ¨res}
+		cosi:real;{cosinus de l'angle du vecteur normal extÃ©rieur
+			et du vecteur normal de l'Ã©cran}
 		cachant:boolean;{s'il n'est pas sur la tranche}
 		XTR,YTR,ZTR:real;{pour translater les points dans le plan du cercle,
-		parallèlement au vecteur normal de l'écran}
-		R2T:real;{carré du rayon en coordonnées tournables}
-		XCT,YCT,ZCT:real;{centre en coordonnées tournables}
-		{pour la gestion des lignes cachées}
+		parallÃ¨lement au vecteur normal de l'Ã©cran}
+		R2T:real;{carrÃ© du rayon en coordonnÃ©es tournables}
+		XCT,YCT,ZCT:real;{centre en coordonnÃ©es tournables}
+		{pour la gestion des lignes cachÃ©es}
 		XAB,YAB,ZAB,XCA,YCA,ZCA,CAAB,AB2,delta,k1,k2,ps2:real;
 
 		function cachePoint(X,Y,Z:real):boolean;
@@ -365,15 +365,15 @@ type
 	TsphereConvexe=object typeConvexe:byte;
 		sph_XC,sph_YC,sph_ZC,XP,YP,ZP,sph_a,sph_b,sph_c,sph_d,rayon:real;
 		{plan du cercle:aX+bY+cZ+d=0 avec (a,b,c) unitaire}
-		sph_u,sph_v,sph_w,sph_t:real;{idem mais tourné vers l'extérieur et pour coordonnées entières}
+		sph_u,sph_v,sph_w,sph_t:real;{idem mais tournÃ© vers l'extÃ©rieur et pour coordonnÃ©es entiÃ¨res}
 		cachant:boolean;{s'il n'est pas sur la tranche}
 		XTR,YTR,ZTR:real;{pour translater les points dans le plan du cercle,
-		parallèlement au vecteur normal de l'écran}
-		R2T:real;{carré du rayon en coordonnées tournables}
-		XCT,YCT,ZCT:real;{centre en coordonnées tournables}
+		parallÃ¨lement au vecteur normal de l'Ã©cran}
+		R2T:real;{carrÃ© du rayon en coordonnÃ©es tournables}
+		XCT,YCT,ZCT:real;{centre en coordonnÃ©es tournables}
 		uP1,vP1,wP1,tP1,uP2,vP2,wP2,tP2,RTmin,R2Tmin,
 		n1P1,n1P2,n1P3:real;
-		{pour la gestion des lignes cachées}
+		{pour la gestion des lignes cachÃ©es}
 		XAB,YAB,ZAB,XCA,YCA,ZCA,CAAB,AB2,EF2,CEEF,delta,k1,k2,ps2,CA2:real;
 		k1devant,k2devant:boolean;
 
@@ -388,51 +388,51 @@ type
 
 		PcalotteConvexe=^TcalotteConvexe;
 	TcalotteConvexe=object typeConvexe:byte;
-		{champs dont la valeur est déterminée à la construction}
+		{champs dont la valeur est dÃ©terminÃ©e Ã  la construction}
 		casSphere,casDemiSphere,petiteCalotte:boolean;
-		rayonS,rayonC,{rayons de la sphère et de la base}
-		rayonScarre,rayonCcarre,{carrés de ceux-ci}
+		rayonS,rayonC,{rayons de la sphÃ¨re et de la base}
+		rayonScarre,rayonCcarre,{carrÃ©s de ceux-ci}
 		niveauCentre,{valeur de a*XS+b*YS+c*ZS+d}
-		XS,YS,ZS,XC,YC,ZC,{centres de la sphère et de la base}
-		XSC,YSC,ZSC,{vecteur du centre de la sphère au centre du cercle de base}
-		XCP,YCP,ZCP,XCQ,YCQ,ZCQ:real;{repère orthogonal dans le plan du cercle
-			les 2 vecteurs ayant une norme égale au rayon du cercle}
-		a,b,c,d:real;{plan du cercle de base avec (a,b,c) unitaire vers l'extérieur}
+		XS,YS,ZS,XC,YC,ZC,{centres de la sphÃ¨re et de la base}
+		XSC,YSC,ZSC,{vecteur du centre de la sphÃ¨re au centre du cercle de base}
+		XCP,YCP,ZCP,XCQ,YCQ,ZCQ:real;{repÃ¨re orthogonal dans le plan du cercle
+			les 2 vecteurs ayant une norme Ã©gale au rayon du cercle}
+		a,b,c,d:real;{plan du cercle de base avec (a,b,c) unitaire vers l'extÃ©rieur}
 
-		{champs à usage de variables locales utilisées par certaines procédures}
+		{champs Ã  usage de variables locales utilisÃ©es par certaines procÃ©dures}
 		ps,nu,m,t1,t2,XAB,YAB,ZAB,XCA,YCA,ZCA,CAAB,AB2,EF2,CEEF,delta,k1,k2,ps2,CA2:real;
 		k1devant,k2devant:boolean;
 
-		{champs utilisés pour la gestion des parties cachées}
+		{champs utilisÃ©s pour la gestion des parties cachÃ©es}
 		XTR,YTR,ZTR:real;{pour translater les points dans le plan du cercle,
-		parallèlement au vecteur normal de l'écran}
-		R2T:real;{carré du rayon en coordonnées tournables}
-		XCT,YCT,ZCT:real;{centre en coordonnées tournables}
+		parallÃ¨lement au vecteur normal de l'Ã©cran}
+		R2T:real;{carrÃ© du rayon en coordonnÃ©es tournables}
+		XCT,YCT,ZCT:real;{centre en coordonnÃ©es tournables}
 		RTmin,R2Tmin:real;
 		cosAxeDeBout,sinAxeDeBout:real;{angle entre l'axe et le vecteur de bout}
 		baseVisible,baseSecanteContourSphere,baseDeFace,baseSurLaTranche:boolean;
 		{P1: plan sur la tranche contenant l'axe}
-		uP1,vP1,wP1,tP1:real;{équation de P1 en coordonnées tournables}
-		n1P1,nVP1:real;{niveau d'un point /P1 en coordonnées tournables}
-		{P2: plan sur la tranche orthogonal à P1 et passant par le centre de la sphere
-			avec un vecteur normal dirigé vers le centre du cercle de base.}
-		uP2,vP2,wP2,tP2:real;{équation de P2 en coordonnées tournables}
-		niveauMinP2,niveauMaxP2,{niveaux des plans tangents parallèles à P2}
-		niveauSection,{niveau du plan parallèle à P2 passant par les points
+		uP1,vP1,wP1,tP1:real;{Ã©quation de P1 en coordonnÃ©es tournables}
+		n1P1,nVP1:real;{niveau d'un point /P1 en coordonnÃ©es tournables}
+		{P2: plan sur la tranche orthogonal Ã  P1 et passant par le centre de la sphere
+			avec un vecteur normal dirigÃ© vers le centre du cercle de base.}
+		uP2,vP2,wP2,tP2:real;{Ã©quation de P2 en coordonnÃ©es tournables}
+		niveauMinP2,niveauMaxP2,{niveaux des plans tangents parallÃ¨les Ã  P2}
+		niveauSection,{niveau du plan parallÃ¨le Ã  P2 passant par les points
 		d'intersection du cercle de base avec le contour apparent, s'ils existent,
-		c'est-à-dire si baseSecanteContourSphere = true}
-		n1P2,nVP2:real;{niveau d'un point / P2 en coordonnées tournables}
-		{P3: plan de la base avec un vecteur normal dirigé vers l'extérieur}
-		tP3:real;{équation de P3 en coordonnées tournables (autres coeff: a,b,c)}
-		n1P3,nVP3:real;{niveau d'un point / P3 en coordonnées tournables}
-		{P4: plan orthogonal à P1 et P3 contenant l'axe et formant avec eux
-		un repère orthonormé}
-		uP4,vP4,wP4,tP4:real;{équation de P4 en coordonnées tournables}
-		n1P4,nVP4:real;{niveau d'un point / P4 en coordonnées tournables}
-		{P5: plan de face passant par le centre de la sphère, formant avec P1 et P2
-		un repère orthonormé}
-		tP5:real;{équation de P5 en coordonnées tournables (autres coef: Xdebout, etc...)k; }
-		n1P5,nVP5:real;{niveau d'un point / P5 en coordonnées tournables}
+		c'est-Ã -dire si baseSecanteContourSphere = true}
+		n1P2,nVP2:real;{niveau d'un point / P2 en coordonnÃ©es tournables}
+		{P3: plan de la base avec un vecteur normal dirigÃ© vers l'extÃ©rieur}
+		tP3:real;{Ã©quation de P3 en coordonnÃ©es tournables (autres coeff: a,b,c)}
+		n1P3,nVP3:real;{niveau d'un point / P3 en coordonnÃ©es tournables}
+		{P4: plan orthogonal Ã  P1 et P3 contenant l'axe et formant avec eux
+		un repÃ¨re orthonormÃ©}
+		uP4,vP4,wP4,tP4:real;{Ã©quation de P4 en coordonnÃ©es tournables}
+		n1P4,nVP4:real;{niveau d'un point / P4 en coordonnÃ©es tournables}
+		{P5: plan de face passant par le centre de la sphÃ¨re, formant avec P1 et P2
+		un repÃ¨re orthonormÃ©}
+		tP5:real;{Ã©quation de P5 en coordonnÃ©es tournables (autres coef: Xdebout, etc...)k; }
+		n1P5,nVP5:real;{niveau d'un point / P5 en coordonnÃ©es tournables}
 
 
 		function cachePoint(X,Y,Z:real):boolean;
@@ -445,11 +445,11 @@ type
 		end;
 
 	TfaceDePatron=object NbCotes:byte;
-		angRot:real;{angle dont cette face doit tourner autour de sa charnière}
-		Alendroit:boolean;{pour déduire si une autre face peut la cacher}
+		angRot:real;{angle dont cette face doit tourner autour de sa charniÃ¨re}
+		Alendroit:boolean;{pour dÃ©duire si une autre face peut la cacher}
 		numSom:array[1..NbCotesMax+1] of byte;
-		a,b,c:real;{vecteur normal unitaire dirigé vers l'extérieur}
-		d:real;{pour l'équation aX+bY+cZ+d=0 de la face en coordonnées réelles}
+		a,b,c:real;{vecteur normal unitaire dirigÃ© vers l'extÃ©rieur}
+		d:real;{pour l'Ã©quation aX+bY+cZ+d=0 de la face en coordonnÃ©es rÃ©elles}
 		faceMere:byte;{pour patron, vaut 0 pour la face 1}
 		numeroCharniere:byte;{pour patron, vaut 0 pour la face 1}
 		CRot:array[1..12] of real;{coefficients de la rotation subie par la face}
@@ -463,12 +463,12 @@ type
 		sommet:array[1..NbSommetsMaxPatron] of Tsommet;
 		arete:array[1..NbAretesMax] of Tarete;
 		face:array[1..NbFacesMax] of TfaceDePatron;
-		{pour la gestion des parties cachées}
+		{pour la gestion des parties cachÃ©es}
 		NbPlansCachants:word;
 		planCachant:array[1..2*NbFacesMax+NbAretesMax] of TplanCachant;
 		xG,yG,zG:real;
 		coefDouverture:real;
-		CrBis:array[1..12] of real;{utilisés à la construction comme variables locales}
+		CrBis:array[1..12] of real;{utilisÃ©s Ã  la construction comme variables locales}
 		Aplat,ferme:boolean;
 
 		procedure prepareCalculPartiesCachees(fig:PfigureGeospace);
@@ -496,9 +496,9 @@ var sto:byte;
 begin if n2>n1 then begin sto:=n1;n1:=n2;n2:=sto;end;end;
 {-----------------------------------------------------------------}
 
-			 {Méthodes de TligneAemietter}
+			 {MÃ©thodes de TligneAemietter}
 procedure TligneAemietter.interClasse;
-{le bout caché t1,t2 est ajouté dans le tableau des cf}
+{le bout cachÃ© t1,t2 est ajoutÃ© dans le tableau des cf}
 var i,numInf,numSup:byte;
 begin if t1>1E-3 then t1:=t1-1E-3;if t2<1-1E-3 then t2:=t2+1E-3;
 {if t1>5E-4 then t1:=t1-5E-4;if t2<1-5E-4 then t2:=t2+5E-4;}
@@ -526,8 +526,8 @@ begin
 debuCache:=false;NbBout:=1;cf[0]:=0;cf[1]:=1;horsEcran:=false;
 with P1 do begin X1:=X;Y1:=Y;Z1:=Z;end;
 with P2 do begin XV:=X-X1;YV:=Y-Y1;ZV:=Z-Z1;end;
-{il faut recouper avec les bords de l'écran pour éviter les ennuis
-avec les cartes graphiques très fines comme celle de Colette}
+{il faut recouper avec les bords de l'Ã©cran pour Ã©viter les ennuis
+avec les cartes graphiques trÃ¨s fines comme celle de Colette}
 with fig^ do begin
 ps:=coefHx*XV+coefHy*YV+coefHz*ZV;{abscisse-Ecran de P1P2}
 psBis:=coefVx*XV+coefVy*YV+coefVz*ZV;{ordonnee-Ecran de P1P2}
@@ -535,22 +535,22 @@ if (abs(ps)<largCadre)and(abs(psbis)<hautCadre) then exit;
 plutotVerticale:=abs(ps)/largCadre<abs(psbis)/hautCadre;
 t1:=0;t2:=1;
 if plutotVerticale then begin
-	nu:=coefVx*X1+coefVy*Y1+coefVz*Z1+YorigEcr;{ordonnee écran de P1}
+	nu:=coefVx*X1+coefVy*Y1+coefVz*Z1+YorigEcr;{ordonnee Ã©cran de P1}
 	horsEcran:=((psbis>0)and((nu>hautCadre-1)or(nu+psbis<1)))
 		or((psbis<0)and((nu<1)or(nu+psbis>hautCadre-1)));
 	if horsEcran then exit;
-	m:=-nu/psbis;{paramètre de l'intersection avec le haut de l'écran}
+	m:=-nu/psbis;{paramÃ¨tre de l'intersection avec le haut de l'Ã©cran}
 	if psbis>0 then begin if m>0 then t1:=m;end else if m<1 then t2:=m;
-	m:=(hautcadre-nu)/psbis;{paramètre de l'intersection avec le bas de l'écran}
+	m:=(hautcadre-nu)/psbis;{paramÃ¨tre de l'intersection avec le bas de l'Ã©cran}
 	if psbis>0 then begin if m<1 then t2:=m;end else if m>0 then t1:=m;
 end else begin
 	nu:=coefHx*X1+coefHy*Y1+coefHz*Z1+XorigEcr;
 	horsEcran:=((ps>0)and((nu>largCadre-1)or(nu+ps<1)))
 		or((ps<0)and((nu<1)or(nu+ps>largCadre-1)));
 	if horsEcran then exit;
-	m:=-nu/ps;{paramètre de l'intersection avec la gauche de l'écran}
+	m:=-nu/ps;{paramÃ¨tre de l'intersection avec la gauche de l'Ã©cran}
 	if ps>0 then begin if m>0 then t1:=m;end else if m<1 then t2:=m;
-	m:=(largCadre-nu)/ps;{paramètre de l'intersection avec la droite de l'écran}
+	m:=(largCadre-nu)/ps;{paramÃ¨tre de l'intersection avec la droite de l'Ã©cran}
 	if ps>0 then begin if m<1 then t2:=m;end else if m>0 then t1:=m;
 end;
 if (t1=0)and(t2=1) then exit;
@@ -570,7 +570,7 @@ for i:=0 to NbBouts do begin X:=round(X1+cf[i]*XV);Y:=round(Y1+cf[i]*YV);
 end;end;
 {-----------------------------------------------------------------}
 
-			{Méthodes de Tface}
+			{MÃ©thodes de Tface}
 function Tface.sommetDeFace(numS:byte):boolean;
 var i:byte;
 begin sommetDeFace:=false;
@@ -579,7 +579,7 @@ for i:=1 to NbCotes do if numS=numSom[i] then begin sommetDeFace:=true;
 {-----------------------------------------------------------------}
 
 
-			{Méthodes de TpolyedreConvexe}
+			{MÃ©thodes de TpolyedreConvexe}
 procedure TpolyedreConvexe.completeArete(n1,n2,numF:byte);
 var numArete:byte;
 begin ordonne(n1,n2);numArete:=0;
@@ -605,14 +605,14 @@ for i:=1 to NbFaces do with face[i] do begin
 		with planCachant[NbPlansCachants] do begin u:=a;v:=b;w:=c;t:=d;end;
 		end;
 	end;
-{recherche des arêtes visibles et sur le contour apparent}
+{recherche des arÃªtes visibles et sur le contour apparent}
 for i:=1 to NbAretes do with arete[i] do begin
 	autoVisible:=face[F1].cachante or face[F2].cachante or casPolygone;
-	if face[F1].cachante Xor face[F2].cachante then begin {arête du contour}
+	if face[F1].cachante Xor face[F2].cachante then begin {arÃªte du contour}
 		inc(NbPlansCachants);
 		with planCachant[NbPlansCachants] do begin
-		{calculer l'équation du plan frontal contenant l'arête}
-    {en projection centrale, on prendra l'équation du plan contenant l'arête et l'oeil}
+		{calculer l'Ã©quation du plan frontal contenant l'arÃªte}
+    {en projection centrale, on prendra l'Ã©quation du plan contenant l'arÃªte et l'oeil}
 		produitVectoriel(sommet[P1].X-sommet[P2].X,sommet[P1].Y-sommet[P2].Y,
 			sommet[P1].Z-sommet[P2].Z,Xdebout,Ydebout,Zdebout,u,v,w);
 			unitarise3D(u,v,w);
@@ -621,7 +621,7 @@ for i:=1 to NbAretes do with arete[i] do begin
 			end;
 		end;
 	end;
-	{passage aux coordonnées tournables}
+	{passage aux coordonnÃ©es tournables}
 for i:=1 to NbPlansCachants do with planCachant[i] do t:=t*coefReelsEntiers+1;
 end;end;
 {-----------------------------------------------------------------}
@@ -646,8 +646,8 @@ for i:=1 to NbF do with face[i] do
 pointDedansOuDessus:=true;end;
 {-----------------------------------------------------------------}
 procedure TpolyedreConvexe.cacheSegment(ligneAemietter:PligneAemietter);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 var i:byte;
 begin if NbPlansCachants=0 then exit;with ligneAemietter^ do begin t1:=0;t2:=1;
 for i:=1 to NbPlanscachants do with planCachant[i] do begin
@@ -662,8 +662,8 @@ interclasse;end;end;
 procedure TpolyedreConvexe.limiteSegment(fig:PfigureGeospace;
 	var X1,Y1,Z1,X2,Y2,Z2:real;var segmentHS:boolean);
 var NbF:byte;
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 var ps,nu,m,t1,t2,XV,YV,ZV:real;i:byte;
 begin with fig^ do begin
 NbF:=NbFaces;
@@ -683,25 +683,25 @@ X2:=X1+t2*XV;Y2:=Y1+t2*YV;Z2:=Z1+t2*ZV;X1:=X1+t1*XV;Y1:=Y1+t1*YV;Z1:=Z1+t1*ZV;
 end;end;
 {-----------------------------------------------------------------}
 procedure TpolyedreConvexe.ordonneFace(numFace:byte;var HS:boolean;var numCauseHS:word);
-{A l'appel de cette méthode, la face doit avoir son équation (a,b,c,d) calculée. Les
-numéros des sommets de la première arête doivent être rangés dans numSom[1],numSom[2].
-ensSommetsDansFace doit être rempli}
-var u,v,w,t,{équation du plan orthogonal à la face contenant l'arête recherchée}
-		XV1,YV1,ZV1,{coordonnées du vecteur de l'arête connue dont on veut la suivante}
-		XV2,YV2,ZV2,{coordonnées du vecteur de la peut-être arête suivante}
-		X0,Y0,Z0,{coordonnées du sommet charnière}
-		niv:real;{position d'un autre sommet par rapport à l'arête potentielle}
+{A l'appel de cette mÃ©thode, la face doit avoir son Ã©quation (a,b,c,d) calculÃ©e. Les
+numÃ©ros des sommets de la premiÃ¨re arÃªte doivent Ãªtre rangÃ©s dans numSom[1],numSom[2].
+ensSommetsDansFace doit Ãªtre rempli}
+var u,v,w,t,{Ã©quation du plan orthogonal Ã  la face contenant l'arÃªte recherchÃ©e}
+		XV1,YV1,ZV1,{coordonnÃ©es du vecteur de l'arÃªte connue dont on veut la suivante}
+		XV2,YV2,ZV2,{coordonnÃ©es du vecteur de la peut-Ãªtre arÃªte suivante}
+		X0,Y0,Z0,{coordonnÃ©es du sommet charniÃ¨re}
+		niv:real;{position d'un autre sommet par rapport Ã  l'arÃªte potentielle}
 		i,j,n1,n2,n3,n4:byte;
 		possible:boolean;
 		ensLocal:byteSet;
 begin with face[numFace] do begin n1:=numSom[1];n2:=numSom[2];NbCotes:=1;n3:=0;
 if NbAretes=NbAretesMax then begin HS:=true;numCauseHS:=er_tropDaretes;exit;end;
 if numFace=1 then ajouteArete(n1,n2,1) else completeArete(n1,n2,numFace);
-repeat {recherche de l'arête suivante}
-	exclude(ensSommetsDansFace,n2);{n2 a déjà été utilisé comme extrémité d'arête}
+repeat {recherche de l'arÃªte suivante}
+	exclude(ensSommetsDansFace,n2);{n2 a dÃ©jÃ  Ã©tÃ© utilisÃ© comme extrÃ©mitÃ© d'arÃªte}
 	ensLocal:=ensSommetsDansFace-[n1];
-	if ensLocal*ensSommetsReliesA[n2]<>[] then begin {l'arête a déjà été
-		trouvée à partir d'une autre face}
+	if ensLocal*ensSommetsReliesA[n2]<>[] then begin {l'arÃªte a dÃ©jÃ  Ã©tÃ©
+		trouvÃ©e Ã  partir d'une autre face}
 		n3:=0;ensLocal:=ensLocal*ensSommetsReliesA[n2];
 		repeat inc(n3)until n3 in ensLocal;
 		inc(NbCotes);
@@ -715,10 +715,10 @@ repeat {recherche de l'arête suivante}
 	XV1:=X0-sommet[n1].X;YV1:=Y0-sommet[n1].Y;ZV1:=Z0-sommet[n1].Z;
 	n3:=1;
 	while not(n3 in ensLocal)	do inc(n3);
-	repeat {recherche de l'extrémité de l'arête suivante}
+	repeat {recherche de l'extrÃ©mitÃ© de l'arÃªte suivante}
 		XV2:=sommet[n3].X-X0;YV2:=sommet[n3].Y-Y0;ZV2:=sommet[n3].Z-Z0;
 		produitVectoriel(XV2,YV2,ZV2,a,b,c,u,v,w);
-		{u,v,w vecteur orthogonal à V2, dans le plan de la face, vers l'extérieur}
+		{u,v,w vecteur orthogonal Ã  V2, dans le plan de la face, vers l'extÃ©rieur}
 		unitarise3D(u,v,w);t:=-(u*X0+v*Y0+w*Z0);
 		ensSommetsSurSegment:=[];
 		n4:=n3+1;
@@ -726,10 +726,10 @@ repeat {recherche de l'arête suivante}
 		possible:=true;
 		while n4<=NbSommets do begin
 			with sommet[n4] do niv:=u*X+v*Y+w*Z+t;
-			if niv<-1E-6 then begin inc(n4);{sommet derrière arête}
+			if niv<-1E-6 then begin inc(n4);{sommet derriÃ¨re arÃªte}
 				while (n4<=NbSommets)and not(n4 in ensLocal) do inc(n4);
 			end else if niv>1E-6 then begin {sommet devant}possible:=false;n3:=n4;break;
-			end else begin{sommet sur arête, éliminer celui entre les deux autres}
+			end else begin{sommet sur arÃªte, Ã©liminer celui entre les deux autres}
 			if norme3D(sommet[n4].X-X0,sommet[n4].Y-Y0,sommet[n4].Z-Z0)>norme3D(XV2,YV2,ZV2)
 				then begin include(ensSommetsSurSegment,n3);n3:=n4;n4:=n3+1;
 				while (n4<=NbSommets)and not(n4 in ensLocal) do inc(n4);
@@ -740,14 +740,14 @@ repeat {recherche de l'arête suivante}
 				end;
 			end;
 	until possible;
-	{enregistrement de la nouvelle arête}
+	{enregistrement de la nouvelle arÃªte}
 	inc(NbCotes);
 	if NbCotes>NbCotesMax then begin HS:=true;numCauseHS:=er_tropDeCotes;exit;end;
 	numSom[NbCotes+1]:=n3;
 	if NbAretes=NbAretesMax then begin HS:=true;numCauseHS:=er_tropDaretes;exit;end;
 	ajouteArete(n2,n3,numFace);
 	n1:=n2;n2:=n3;
-	{abandon d'éventuels sommets situés sur cette nouvelle arête}
+	{abandon d'Ã©ventuels sommets situÃ©s sur cette nouvelle arÃªte}
 	if ensSommetsSurSegment<>[] then for n4:=1 to NbSommets do if n4 in ensSommetsSurSegment
 		then begin
 		if casAvecsommets and not casPolygone then begin
@@ -755,10 +755,10 @@ repeat {recherche de l'arête suivante}
 			numSconteste2:=n1;numSconteste3:=n2;
 			exit;end;
 		include(ensSommetsAbandonnes,n4);exclude(ensSommetsDansFace,n4);end;
-until n3=numSom[1];{la boucle est bouclée}
-{élimination de certaines possibilités d'arêtes}
+until n3=numSom[1];{la boucle est bouclÃ©e}
+{Ã©limination de certaines possibilitÃ©s d'arÃªtes}
 for i:=1 to NbCotes do include(ensSommetsInterditsPour[numSom[i]],numSom[i+1]);
-if NbCotes>3 then begin {on élimine les segments qui coupent la face en diagonale}
+if NbCotes>3 then begin {on Ã©limine les segments qui coupent la face en diagonale}
 	for j:=3 to NbCotes-1 do begin
 	include(ensSommetsInterditsPour[numSom[1]],numSom[j]);
 	include(ensSommetsInterditsPour[numSom[j]],numSom[1]);end;
@@ -766,7 +766,7 @@ if NbCotes>3 then begin {on élimine les segments qui coupent la face en diagonal
 		include(ensSommetsInterditsPour[numSom[i]],numSom[j]);
 		include(ensSommetsInterditsPour[numSom[j]],numSom[i]);end;
 	end;
-{recherche et abandon de sommets à l'intérieur de la face}
+{recherche et abandon de sommets Ã  l'intÃ©rieur de la face}
 exclude(ensSommetsDansFace,numSom[1]);
 if ensSommetsDansFace<>[] then begin HS:=casAvecSommets;
 	for n4:=1 to NbSommets do if n4 in ensSommetsDansFace then begin
@@ -803,8 +803,8 @@ for n1:=1 to NbSommets-2 do if not(n1 in ensSommetsAbandonnes) then begin
 		for n3:=n2+1 to NbSommets do if not(n3 in ensSommetsAbandonnes) then begin
 			with sommet[n3] do produitVectoriel(XV1,YV1,ZV1,X-X0,Y-Y0,Z-Z0,a,b,c);
 			d:=norme3D(a,b,c);
-			if d<1E-6 then continue;{sommets alignés}
-			a:=a/d;b:=b/d;c:=c/d;d:=-(a*X0+b*Y0+c*Z0);{équation du plan}
+			if d<1E-6 then continue;{sommets alignÃ©s}
+			a:=a/d;b:=b/d;c:=c/d;d:=-(a*X0+b*Y0+c*Z0);{Ã©quation du plan}
 			pointsDevant:=false;pointsDerriere:=false;
 			ensSommetsDansFace:=[n1,n2,n3];
 			ensSommetsInterdits:=ensSommetsAbandonnes+ensSommetsDansFace;
@@ -828,8 +828,8 @@ for n1:=1 to NbSommets-2 do if not(n1 in ensSommetsAbandonnes) then begin
 	end;{sortie de la boucle n1}
 HS:=not faceTrouvee;
 if HS then begin numCauseHS:=er_sommetsalignes;exit;end;
-if pointsDevant then begin a:=-a;b:=-b;c:=-c;d:=-d;end;{a,b,c vers l'extérieur}
-{recherche de la première arête}
+if pointsDevant then begin a:=-a;b:=-b;c:=-c;d:=-d;end;{a,b,c vers l'extÃ©rieur}
+{recherche de la premiÃ¨re arÃªte}
 for n1:=1 to NbSommets-1 do if n1 in ensSommetsDansFace then begin
 	with sommet[n1] do begin X0:=X;Y0:=Y;Z0:=Z;end;
 	for n2:=n1+1 to NbSommets do if n2 in ensSommetsDansFace then begin
@@ -840,7 +840,7 @@ for n1:=1 to NbSommets-1 do if n1 in ensSommetsDansFace then begin
 				numCauseHS:=er_sommetsConfondus;exit;end;
 			include(ensSommetsAbandonnes,n2);exclude(ensSommetsDansFace,n2);continue;end;
 		produitVectoriel(XV1,YV1,ZV1,a,b,c,u,v,w);
-		{u,v,w vecteur orthogonal à V, dans le plan de la face}
+		{u,v,w vecteur orthogonal Ã  V, dans le plan de la face}
 		unitarise3D(u,v,w);t:=-(u*X0+v*Y0+w*Z0);
 		ensSommetsSurSegment:=[];pointsDevant:=false;pointsDerriere:=false;
 		for n3:=1 to NbSommets do if (n3 in ensSommetsDansFace)and(n3<>n1)and(n3<>n2)
@@ -854,7 +854,7 @@ for n1:=1 to NbSommets-1 do if n1 in ensSommetsDansFace then begin
 		end;
 	if not pointsDevant or not pointsDerriere then break;
 	end;
-{élimination des sommets intermédiaires superflus sur cette arête}
+{Ã©limination des sommets intermÃ©diaires superflus sur cette arÃªte}
 if ensSommetsSurSegment<>[] then for n3:=1 to NbSommets do
 	if n3 in ensSommetsSursegment then with sommet[n3] do begin
 	if produitScalaire3D(XV1,YV1,ZV1,X-X0,Y-Y0,Z-Z0)<0 then begin {n1 entre n2 et n3}
@@ -877,11 +877,11 @@ if ensSommetsSurSegment<>[] then for n3:=1 to NbSommets do
 			numCauseHS:=er_sommetSurArete;exit;end;
 		exclude(ensSommetsDansFace,n3);end;
 	end;
-if pointsDevant then begin n3:=n1;n1:=n2;n2:=n3;end;{on ordonne l'arête}
+if pointsDevant then begin n3:=n1;n1:=n2;n2:=n3;end;{on ordonne l'arÃªte}
 numSom[1]:=n1;numSom[2]:=n2;
-{recherche des autres arêtes}
+{recherche des autres arÃªtes}
 ordonneFace(1,HS,numCauseHS);
-{suppression sans attendre des sommets abandonnés pour un polygone}
+{suppression sans attendre des sommets abandonnÃ©s pour un polygone}
 if not HS and casPolygone and(ensSommetsAbandonnes<>[]) then
 	for n1:=NbSommets downto 1 do if n1 in ensSommetsAbandonnes then begin
 	for n2:=n1 to NbSommets-1 do sommet[n2]:=sommet[n2+1];
@@ -898,7 +898,7 @@ var i,j,num,derniereFaceEncerclee:byte;
 		X0,Y0,Z0,XV1,YV1,ZV1:real;
 
 	function tenteFace(n1,n2,n3,faceMere,numeroCharniere:byte):byte;
-	{renvoie 0 si c'est la bonne, sinon le numéro d'un point qui est devant}
+	{renvoie 0 si c'est la bonne, sinon le numÃ©ro d'un point qui est devant}
 	var n4:byte;niv:real;
 	begin with face[NbFaces]do begin
 	with sommet[n3] do produitVectoriel(XV1,YV1,ZV1,X-X0,Y-Y0,Z-Z0,a,b,c);
@@ -942,8 +942,8 @@ repeat inc(derniereFaceEncerclee);
 	creeFacesAdjacentes(derniereFaceEncerclee);
 	if HS then exit;
 until derniereFaceEncerclee=NbFaces;
-{récupération de faces éventuellement oubliées à cause des contraintes
-utilisées en prévision des patrons de prismes et de cylindres}
+{rÃ©cupÃ©ration de faces Ã©ventuellement oubliÃ©es Ã  cause des contraintes
+utilisÃ©es en prÃ©vision des patrons de prismes et de cylindres}
 derniereFaceEncerclee:=1;
 repeat inc(derniereFaceEncerclee);
 	if face[derniereFaceEncerclee].faceSautee then begin
@@ -951,7 +951,7 @@ repeat inc(derniereFaceEncerclee);
 		if HS then exit;
 		end;
 until derniereFaceEncerclee=NbFaces;
-{contrôle si sommets tous pris}
+{contrÃ´le si sommets tous pris}
 for i:=1 to NbSommets do if not(i in ensSommetsAbandonnes)and(ensSommetsReliesA[i]=[])
 	then begin HS:=casAvecSommets;
 	if HS then begin numCauseHS:=er_sommetInterieurPolyedre;numSconteste:=i;exit;end;
@@ -976,8 +976,8 @@ NbFaces:=2;face[2]:=face[1];
 with face[2] do begin u:=a;v:=b;w:=c;a:=-a;b:=-b;c:=-c;d:=-d;
 	for i:=1 to NbCotes+1 do numSom[i]:=face[1].numSom[NbCotes+2-i];end;
 for i:=1 to NbAretes do with arete[i] do begin F2:=2;autovisible:=true;end;
-{rajouter dans les faces suivantes les équations des plans
-contenant les arêtes et orthogonaux au plan du polygone}
+{rajouter dans les faces suivantes les Ã©quations des plans
+contenant les arÃªtes et orthogonaux au plan du polygone}
 for i:=1 to NbAretes do with arete[i],face[i+2] do begin
 	numPtDep:=face[1].numSom[i];numPtSuiv:=face[1].numSom[i+1];
 	a:=sommet[numPtSuiv].X-sommet[numPtDep].X;
@@ -1018,13 +1018,13 @@ for i:=1 to NbCotes do with sommet[numSom[i+1]] do begin
 perimetre:=total;end;end;
 {-----------------------------------------------------------------}
 
-						{méthodes de TcercleConvexe}
+						{mÃ©thodes de TcercleConvexe}
 
 function TcercleConvexe.cachePoint(X,Y,Z:real):boolean;
-var m:real;{m distance du point au plan en unités entières}
+var m:real;{m distance du point au plan en unitÃ©s entiÃ¨res}
 begin if not cachant then begin cachePoint:=false;exit;end;
 {en projection centrale, il faudra utiliser l'intersection
-de la ligne du point à l'oeil avec le plan du cercle}
+de la ligne du point Ã  l'oeil avec le plan du cercle}
 m:=cer_u*X+cer_v*Y+cer_w*Z+cer_t;
 if m>-1 then begin cachePoint:=false;exit;end;
 m:=-m;
@@ -1034,14 +1034,14 @@ end;
 procedure TcercleConvexe.cacheSegment(ligneAemietter:PligneAemietter);
 begin with ligneAemietter^ do begin if not cachant then exit;t1:=0;t2:=1;
 ps:=cer_u*XV+cer_v*YV+cer_w*ZV;nu:=cer_u*X1+cer_v*Y1+cer_w*Z1+cer_t;{positions par rapport au plan du cercle}
-{on cherche la partie du segment qui est derrière le plan du cercle}
+{on cherche la partie du segment qui est derriÃ¨re le plan du cercle}
 if abs(ps)<1 then begin if nu>=-1 then exit;end
 else begin m:=-nu/ps;
 	if ps>0 then begin if m<t1 then exit else if m<t2 then t2:=m;end
 	else if m>t1 then if m>t2 then exit else t1:=m;end;
-{on projette sur le plan du cercle, parallèlement au vecteur normal de l'écran}
+{on projette sur le plan du cercle, parallÃ¨lement au vecteur normal de l'Ã©cran}
 {en projection centrale, il faudra calculer les points d'intersection des lignes reliant
-les extrémités du segment à l'oeil}
+les extrÃ©mitÃ©s du segment Ã  l'oeil}
 XAB:=XV-ps*XTR;YAB:=YV-ps*YTR;ZAB:=ZV-ps*ZTR;
 XCA:=X1-nu*XTR-XCT;YCA:=Y1-nu*YTR-YCT;ZCA:=Z1-nu*ZTR-ZCT;
 {on calcule l'intersection avec le cercle}
@@ -1058,8 +1058,8 @@ begin pointDedansOuDessus:=(abs(cer_a*X+cer_b*Y+cer_c*Z+cer_d)<1E-6)
 {-----------------------------------------------------------------}
 procedure TcercleConvexe.limiteSegment(fig:PfigureGeospace;
 	var X1,Y1,Z1,X2,Y2,Z2:real;var segmentHS:boolean);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with fig^ do begin
 segmentHS:=(abs(cer_a*X1+cer_b*Y1+cer_c*Z1+cer_d)>1E-6)or(abs(cer_a*X2+cer_b*Y2+cer_c*Z2+cer_d)>1E-6);
 if segmentHS then exit;
@@ -1083,7 +1083,7 @@ cosi:=produitScalaire3D(cer_a,cer_b,cer_c,Xdebout,Ydebout,Zdebout);
 cachant:=abs(cosi)>1E-4;if not cachant then exit;
 if cosi>0 then begin cer_u:=cer_a;cer_v:=cer_b;cer_w:=cer_c;cer_t:=cer_d;end
 	else begin cer_u:=-cer_a;cer_v:=-cer_b;cer_w:=-cer_c;cer_t:=-cer_d;cosi:=-cosi;end;
-{en projection centrale, il faudra définir et utiliser d'autres coefficients}  
+{en projection centrale, il faudra dÃ©finir et utiliser d'autres coefficients}  
 XTR:=Xdebout/cosi;
 YTR:=Ydebout/cosi;
 ZTR:=Zdebout/cosi;
@@ -1098,7 +1098,7 @@ function TcercleConvexe.aire:real;
 begin aire:=pi*sqr(rayon);end;
 {-----------------------------------------------------------------}
 
-						{méthodes de TsphereConvexe}
+						{mÃ©thodes de TsphereConvexe}
 
 function TsphereConvexe.cachePoint(X,Y,Z:real):boolean;
 begin cachePoint:=false;
@@ -1111,10 +1111,10 @@ cachePoint:=(n1P3<-1)or(n1P1+sqr(n1P3)<R2Tmin);
 end;
 {-----------------------------------------------------------------}
 procedure TsphereConvexe.cacheSegment(ligneAemietter:PligneAemietter);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with ligneAemietter^ do begin t1:=0;t2:=1;
-{on calcule l'intersection du segment projeté et du cercle de contour}
+{on calcule l'intersection du segment projetÃ© et du cercle de contour}
 {il faudra revoir le calcul du cercle de contour en projection centrale}
 ps:=sph_u*XV+sph_v*YV+sph_w*ZV;ps2:=sqr(ps);
 AB2:=sqr(XV)+sqr(YV)+sqr(ZV);
@@ -1132,7 +1132,7 @@ k2:=(-CEEF+delta)/EF2;if k2<=0 then exit;
 k1devant:=nu+k1*ps>1;k2devant:=nu+k2*ps>1;
 if not k1devant and not k2devant then begin
 	if k1>0 then t1:=k1;if k2<1 then t2:=k2;interclasse;exit;end;
-{on calcule l'intersection réelle avec la sphère}
+{on calcule l'intersection rÃ©elle avec la sphÃ¨re}
 delta:=sqr(CAAB)-AB2*CA2;if delta<1 then exit;
 delta:=sqrt(delta);
 if k1devant then t1:=(-CAAB-delta)/AB2 else t1:=k1;
@@ -1145,8 +1145,8 @@ begin pointDedansOuDessus:=norme3D(X-sph_XC,Y-sph_YC,Z-sph_ZC)<rayon+1E-6;end;
 {-----------------------------------------------------------------}
 procedure TsphereConvexe.limiteSegment(fig:PfigureGeospace;
 	var X1,Y1,Z1,X2,Y2,Z2:real;var segmentHS:boolean);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with fig^ do begin
 XCA:=X1-sph_XC;YCA:=Y1-sph_YC;ZCA:=Z1-sph_ZC;
 XAB:=X2-X1;YAB:=Y2-Y1;ZAB:=Z2-Z1;
@@ -1178,7 +1178,7 @@ R2Tmin:=sqr(RTmin);
 vecteurOrthogonalUnitaire(Xdebout,Ydebout,Zdebout,uP1,vP1,wP1);
 produitVectoriel(Xdebout,Ydebout,Zdebout,uP1,vP1,wP1,uP2,vP2,wP2);
 tP1:=-(uP1*XCT+vP1*YCT+wP1*ZCT);tP2:=-(uP2*XCT+vP2*YCT+wP2*ZCT);
-{calculs à revoir avec de nouveaux coefficients en projection centrale}
+{calculs Ã  revoir avec de nouveaux coefficients en projection centrale}
 end;end;
 {-----------------------------------------------------------------}
 function TsphereConvexe.aire:real;
@@ -1188,7 +1188,7 @@ function TsphereConvexe.volume:real;
 begin volume:=4*pi*sqr(rayon)*rayon/3;end;
 {-----------------------------------------------------------------}
 
-{méthodes de TcalotteConvexe}
+{mÃ©thodes de TcalotteConvexe}
 
 function TcalotteConvexe.cachePoint(X,Y,Z:real):boolean;
 begin cachePoint:=false;
@@ -1206,11 +1206,11 @@ cachePoint:=sqr(X+m*XTR-XCT)+sqr(Y+m*YTR-YCT)+sqr(Z+m*ZTR-ZCT)<R2T;}
 end;
 {-----------------------------------------------------------------}
 procedure TcalotteConvexe.cacheSegment(ligneAemietter:PligneAemietter);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with ligneAemietter^ do begin t1:=0;t2:=1;
 
-{on calcule l'intersection du segment projeté et du cercle de contour}
+{on calcule l'intersection du segment projetÃ© et du cercle de contour}
 {ps:=u*XV+v*YV+w*ZV;ps2:=sqr(ps);}
 AB2:=sqr(XV)+sqr(YV)+sqr(ZV);
 EF2:=AB2-ps2;
@@ -1227,7 +1227,7 @@ k2:=(-CEEF+delta)/EF2;if k2<=0 then exit;
 k1devant:=nu+k1*ps>1;k2devant:=nu+k2*ps>1;
 if not k1devant and not k2devant then begin
 	if k1>0 then t1:=k1;if k2<1 then t2:=k2;interclasse;exit;end;
-{on calcule l'intersection réelle avec la sphère}
+{on calcule l'intersection rÃ©elle avec la sphÃ¨re}
 delta:=sqr(CAAB)-AB2*CA2;if delta<1 then exit;
 delta:=sqrt(delta);
 if k1devant then t1:=(-CAAB-delta)/AB2 else t1:=k1;
@@ -1241,8 +1241,8 @@ and(casSphere or(a*X+b*Y+c*Z+d+1E-6>0));end;
 {-----------------------------------------------------------------}
 procedure TcalotteConvexe.limiteSegment(fig:PfigureGeospace;
 	var X1,Y1,Z1,X2,Y2,Z2:real;var segmentHS:boolean);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with fig^ do begin t1:=0;t2:=1;
 XAB:=X2-X1;YAB:=Y2-Y1;ZAB:=Z2-Z1;
 ps:=a*XAB+b*YAB+c*ZAB;nu:=a*X1+b*Y1+c*Z1+d;
@@ -1289,7 +1289,7 @@ function TcalotteConvexe.volume:real;
 begin volume:=4*pi*sqr(rayonS)*rayonS/3;end;
 {-----------------------------------------------------------------}
 
-{méthodes de TpatronPolyedreConvexe}
+{mÃ©thodes de TpatronPolyedreConvexe}
 
 function TpatronPolyedreConvexe.cachePoint(X,Y,Z:real):boolean;
 var cach:boolean;i:byte;j:word;
@@ -1307,8 +1307,8 @@ for i:=1 to NbFaces do with face[i] do if not surLaTranche then begin
 cachePoint:=false;end;
 {-----------------------------------------------------------------}
 procedure TpatronPolyedreConvexe.cacheSegment(ligneAemietter:PligneAemietter);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 var cach:boolean;i:byte;j:word;
 begin if NbPlansCachants=0 then exit;
 with ligneAemietter^ do begin t1:=0;t2:=1;
@@ -1321,7 +1321,7 @@ if ferme then begin
 			else if m<t1 then continue else if m>t2 then exit else t1:=m;end;
 		end;
 	interclasse;exit;end;
-{cas général}
+{cas gÃ©nÃ©ral}
 for i:=1 to NbFaces do with face[i] do if not surLaTranche then begin
 	t1:=0;t2:=1;cach:=true;
 	for j:=numPremierPlanCachant to numPremierPlanCachant+NbCotes do
@@ -1344,13 +1344,13 @@ begin with fig^ do begin
 NbPlansCachants:=0;
 {recherche des faces cachantes}
 for i:=1 to NbFaces do with face[i] do begin
-  {en projection centrale, on prendra la distance orientée de l'oeil au plan de la face}
+  {en projection centrale, on prendra la distance orientÃ©e de l'oeil au plan de la face}
 
 	CRbis[1]:=produitScalaire3D(a,b,c,Xdebout,Ydebout,Zdebout);
   Alendroit:=CRbis[1]>1E-4;
 	surLaTranche:=abs(CRbis[1])<=1E-4;
 	end;
-{recherche des arêtes autovisibles}
+{recherche des arÃªtes autovisibles}
 for i:=1 to NbAretes do with arete[i] do
 		autoVisible:=face[F1].Alendroit or face[F2].Alendroit;
 if ferme then begin
@@ -1359,14 +1359,14 @@ if ferme then begin
 			with planCachant[NbPlansCachants] do begin u:=a;v:=b;w:=c;t:=d;end;
 			end;
 		end;
-	{recherche des arêtes visibles et sur le contour apparent}
+	{recherche des arÃªtes visibles et sur le contour apparent}
 	for i:=1 to NbAretes do with arete[i] do begin
-		if face[F1].Alendroit Xor face[F2].Alendroit then begin {arête du contour}
+		if face[F1].Alendroit Xor face[F2].Alendroit then begin {arÃªte du contour}
 			inc(NbPlansCachants);
 			with planCachant[NbPlansCachants] do begin
-      {en projection centrale, il s'agira du plan contenant l'arête et l'oeil}
+      {en projection centrale, il s'agira du plan contenant l'arÃªte et l'oeil}
 
-			{calculer l'équation du plan frontal contenant l'arête}
+			{calculer l'Ã©quation du plan frontal contenant l'arÃªte}
 			produitVectoriel(sommet[P1].X-sommet[P2].X,sommet[P1].Y-sommet[P2].Y,
 				sommet[P1].Z-sommet[P2].Z,Xdebout,Ydebout,Zdebout,u,v,w);
 				unitarise3D(u,v,w);
@@ -1375,10 +1375,10 @@ if ferme then begin
 				end;
 			end;
 		end;
-		{passage aux coordonnées tournables}
+		{passage aux coordonnÃ©es tournables}
 	for i:=1 to NbPlansCachants do with planCachant[i] do t:=t*coefReelsEntiers;
-	exit;end;{cas fermé}
-{cas non fermé}
+	exit;end;{cas fermÃ©}
+{cas non fermÃ©}
 NbPlansCachants:=0;
 if Aplat and face[1].surLaTranche then exit;
 for i:=1 to NbFaces do with face[i] do begin
@@ -1390,9 +1390,9 @@ for i:=1 to NbFaces do with face[i] do begin
 	for j:=1 to NbCotes do begin
 		inc(NbPlansCachants);
 		with planCachant[NbPlansCachants] do begin
-      {en projection centrale, il s'agira du plan contenant l'arête et l'oeil}
+      {en projection centrale, il s'agira du plan contenant l'arÃªte et l'oeil}
 
-			{calculer l'équation du plan frontal contenant l'arête}
+			{calculer l'Ã©quation du plan frontal contenant l'arÃªte}
 			produitVectoriel(sommet[numSom[j+1]].X-sommet[numsom[j]].X,
 				sommet[numSom[j+1]].Y-sommet[numSom[j]].Y,
 				sommet[numSom[j+1]].Z-sommet[numsom[j]].Z,Xdebout,Ydebout,Zdebout,u,v,w);
@@ -1403,13 +1403,13 @@ for i:=1 to NbFaces do with face[i] do begin
 			end;
 		end;
 	end;
-{passage aux coordonnées tournables}
+{passage aux coordonnÃ©es tournables}
 	for i:=1 to NbPlansCachants do with planCachant[i] do t:=t*coefReelsEntiers;
 end;end;
 {-----------------------------------------------------------------}
 
 
-						{méthodes de TblocConvexe}
+						{mÃ©thodes de TblocConvexe}
 function TblocConvexe.numeroLibre:byte;
 var numConvexe:byte;
 begin numConvexe:=0;

@@ -1,4 +1,4 @@
-Journal de création des options complexes dans GP32
+Journal de crÃ©ation des options complexes dans GP32
 
 Dans GCconst
 cm_pointRepereAffixe=183;{GP}
@@ -12,7 +12,7 @@ maxMenuModifiableGP=baseSousMenu+31;
 BaseCmObjetsDonnes=226;
 cm_complexeDonne=BaseCmObjetsDonnes+26;
 cm_fonctionDeCdansCDonnee=BaseCmObjetsDonnes+27;
-cm_fonctionDeCdansCParPrototype=BaseCmObjetsDonnes+28;{pour l'objet résultat}
+cm_fonctionDeCdansCParPrototype=BaseCmObjetsDonnes+28;{pour l'objet rÃ©sultat}
 cm_variableComplexeMuette=BaseCmObjetsDonnes+29;
 
 phrInvAffixe=PhrInvCommunesMin+100; 
@@ -45,11 +45,11 @@ dans les GPchaines : phrases en fin de unit
 
 dans GPnumero 10 cm_xxx et 9 phrRapxxx  et 2 numeroMotGenre
 
-dans GPensCm modifs nombreuses et subtiles (menu hétéroclite)
-avec conséquences dans GPmenu (points et vecteurs)
+dans GPensCm modifs nombreuses et subtiles (menu hÃ©tÃ©roclite)
+avec consÃ©quences dans GPmenu (points et vecteurs)
 
 dans gpctexpr
-voir antiproblèmes pour forcer le genre complexe
+voir antiproblÃ¨mes pour forcer le genre complexe
 chercheSelongenre(ge_fonctionDeCdandsC);
 
 dans GPdesfig correction pour cm_F9scalaireDejaDefini
@@ -59,13 +59,13 @@ remplacement de ct_scalaire par ct_reelOuComplexe (pour affichage) ++
 modif dans controleNomObjet
 modif dans controleDonneeElementaire
 nombreuses modifs dans controleEnsembleDeDonnees
-modifs dans le contrôle des objets donnés
+modifs dans le contrÃ´le des objets donnÃ©s
 
 dans GPconstr
 correction dans valeurExpression
 paragraphe {dans le plan complexe} de construitNonLieu
 modifs dans construitObjet pour les prototypes
-correction sur l'appel à construitpoint (pb de menu)
+correction sur l'appel Ã  construitpoint (pb de menu)
 correction dans construitExpression (4 corrections)
 
 dans GPfonction
@@ -88,8 +88,8 @@ cm_dansPlanComplexe dans la procedure ensembleOptionsDeCM
 function nomRationnel     + 2 paragraphes
 
 dans GPbascal
-correction sur puissance réelle d'un complexe
-création de remplaceConjBar et utilisation dans GPctrl
+correction sur puissance rÃ©elle d'un complexe
+crÃ©ation de remplaceConjBar et utilisation dans GPctrl
 
 dans GPmodele
 divers ajouts
@@ -102,4 +102,4 @@ rejout de ge_fonctionDeCdansC en recherchant ge_fonctionA3variables
 dans GPctexpr
 rajout d'un nouveau opertyp pour les fonctions de C dans C 
 
-dans GPedit, mise à jour des phrases
+dans GPedit, mise Ã  jour des phrases

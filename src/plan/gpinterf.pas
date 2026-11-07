@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 04-04-2004}
 unit GPinterf;
@@ -114,7 +114,7 @@ procedure PrepareDonneesParametresPilotage(figure:PfigureGeoplan);
 var Texte:string;
 {...............}
 function TextRep:mot;
-{on regarde si on affiche l'ancienne expression du pas : c-a-d dans le cas où
+{on regarde si on affiche l'ancienne expression du pas : c-a-d dans le cas oÃ¹
 la valeur actuelle du pas est encore la valeur de l'expression, sinon on prend
  comme nouvelle expression la chaine de la valeur du pas}
 var text:mot;coderr:word;valText,pasActuel:real;
@@ -161,13 +161,13 @@ begin
 			end;
 		end;{demiDroite}
 		cm_PointMobileSurDroite:begin
-			if An2(nLibreActif)<>0 then begin {droite définie par deux points}
+			if An2(nLibreActif)<>0 then begin {droite dÃ©finie par deux points}
 				txt:=phraseDeNumero(phrLongueurSegment);
 				i:=pos('#',txt);delete(txt,i,2);
 				txt:=copy(txt,1,i-1)+'['+nomOC(AN1(nLibreActif))
 						 +nomOC(AN2(nLibreActif))+']'+copy(txt,i,length(txt)-i);
 			end else if OC[An1(nlibreActif)].code=cm_DroiteAvecRepere then begin
-				{droite repérée}
+				{droite repÃ©rÃ©e}
 				txt:=phraseDeNumero(phrUniteRepereDroite);
 				i:=pos('#',txt);delete(txt,i,2);
 				txt:=copy(txt,1,i-1)+nomOC(AN1(nLibreActif))+copy(txt,i,length(txt)-i);
@@ -184,7 +184,7 @@ begin	with figure^ do with LeDialogue^ do begin
 	case OC[NlibreActif].code of
 		cm_VariableReelleLibre,cm_VariableEntierelibre,
 		cm_PointACoordonneesEntieres,cm_PointaAbscisseEntiere:exit;
-		cm_VariableReelle,cm_VariableEntiere:begin {bouclé ou non}
+		cm_VariableReelle,cm_VariableEntiere:begin {bouclÃ© ou non}
 			DlgUL:=true;ULaDemander:=true;
 			with lDlg[nbLignes+1] do begin
 				invite:=phrInvChoixParametrePilotage;LongRep:=10;
@@ -248,7 +248,7 @@ cm_PointaAbscisseEntiere:begin
 	AjLdlg(phrInvNomDeLaDroiteAvecRepere,8,Sel_PointOuDroiteAvecRepere);
 	AjLdlg(phrInvNomDuPoint,4,Sel_Tout);
 	end;
-	{points repérés}
+	{points repÃ©rÃ©s}
 cm_PointReperedansPlan:begin
 	AjLdlg(phrInvAbscisse,80,Sel_Expression);
 	AjLdlg(phrInvOrdonnee,80,Sel_Expression);
@@ -814,7 +814,7 @@ cm_suiteRecurrenteDordre2:begin
 	AjLdlg(phrInvDefinitionDuTermeDindiceN,80,Sel_Expression);dessous;
 	AjLdlg(phrInvNomDeLaSuite,1,Sel_Tout);
 	end;
-	{calculs géométriques}
+	{calculs gÃ©omÃ©triques}
 cm_CalLongueurSegment:begin
 	AjLdlg(phrInvNomDuSegment,8,Sel_PointSegment);
 	AjLdlg(phrInvNomDeLaLongueur,4,Sel_Tout);
@@ -871,7 +871,7 @@ cm_CalOrdonneeVecteur:begin
 	AjLdlg(phrInvVecteur,80,Sel_Expression);
 	AjLdlg(phrInvNomDeLordonnee,4,Sel_Tout);
 	end;
-	{*** REPËRE, UNITE DE LONGUEUR, CADRE ***}
+	{*** REPÃ‹RE, UNITE DE LONGUEUR, CADRE ***}
 cm_Repere:begin
 	AjLdlg(phrInvOrigine,4,Sel_Point);
 	AjLdlg(phrInvPremierVecteur,80,Sel_Expression);
@@ -958,7 +958,7 @@ cm_Imprimer:begin
   DlgAvec:=Dlg_AveclargeurImage;
   with lDlg[1] do if copieImpressionMMdefaut<>0 then Reponse:=chaine(copieImpressionMMdefaut);
 	if CadreImpressionCopieAffiche then commentaire:=phrComImageLimitee
-	{code pour limitation à cadre utilisateur} {else begin
+	{code pour limitation Ã  cadre utilisateur} {else begin
 		AjLdlg(phrInvImageLimiteeAuCadre,6,Sel_cadre);
 		with ldlg[2] do if copieImpressionCadreDefaut=0 then Reponse:=phraseDeNumero(phrAucun)
 			else reponse:=nomOC(copieImpressionCadreDefaut);
@@ -1007,14 +1007,14 @@ cm_creerPrototype:begin
 	AjLdlg(phrInvObjetResultant,9,sel_tout);
 	AjLdlg(phrInvPhraseModele,120,sel_tout);dessous;
 	end;
-	{menu éditer}
+	{menu Ã©diter}
 cm_CopierAjuster:begin
   DlgAvec:=Dlg_AvecTypeCopie;
 	AjLdlg(phrInvNombreDeMillimetresUniteDeReference,4,Sel_Rien);
 	ComboBoxSurDeuxLignes:=true;
   with lDlg[1] do if copieImpressionMMdefaut<>0 then Reponse:=chaine(copieImpressionMMdefaut);
 	if CadreImpressionCopieAffiche then commentaire:=phrComImageLimitee
-	{code pour limitation à un cadre défini par l'utilisateur}{else begin
+	{code pour limitation Ã  un cadre dÃ©fini par l'utilisateur}{else begin
 		AjLdlg(phrInvImageLimiteeAuCadre,6,Sel_cadre);
 		with lDlg[2] do if copieImpressionCadreDefaut=0 then Reponse:=phraseDeNumero(phrAucun)
 				else reponse:=nomOC(copieImpressionCadreDefaut);
@@ -1030,35 +1030,35 @@ begin with figure^ do begin
 if (commandePrecedente=cm_modifierDupliquer)and leDialogue^.boitePerso then exit;
 if commandePrecedente<>cm_ModifierDupliquer then begin
 	{Dans le cas ou CommandePrecedente est cm_ModifierDuppliquer,
-	 leDialogue est déjà rempli dans prepareDonnees...}
+	 leDialogue est dÃ©jÃ  rempli dans prepareDonnees...}
 	LibereDialogueFigure(figure);
 	LeDialogue:=New(PStructureDialogue);
 	end;
 with LeDialogue^ do begin
 boitePerso:=(CommandeEnCours>cm_DebutPrototype) and (CommandeEnCours<cm_DebutPrototype+51);
-titre:=0;{numéro de la phrase de titre du dialogue}
-commentaire:=0;{numéro de la phrase de titre de commentaire s'il y a lieu}
+titre:=0;{numÃ©ro de la phrase de titre du dialogue}
+commentaire:=0;{numÃ©ro de la phrase de titre de commentaire s'il y a lieu}
 PartieDuCommentaire:='';{pour partie commentaire variable}
-DlgAvec:=Dlg_AvecRien;{à changer dans les cas où on demande repère ou
-										unité de longueur ou d'angle ou variable}
-DlgUL:=false;ULaDemander:=false;{pour les unités de longueur
-	supplémentaire dans les expressions}
+DlgAvec:=Dlg_AvecRien;{Ã  changer dans les cas oÃ¹ on demande repÃ¨re ou
+										unitÃ© de longueur ou d'angle ou variable}
+DlgUL:=false;ULaDemander:=false;{pour les unitÃ©s de longueur
+	supplÃ©mentaire dans les expressions}
 ComboBoxSurDeuxLignes:=false;
-numeroAsterisque:=0;{numéro d'une phrase de remarque}
-NumLigne:=1;{numéro d'attente de la première réponse}
-PosDebut:=0;PosFin:=0;{position début et fin de sélection dans la
-	réponse courante}
+numeroAsterisque:=0;{numÃ©ro d'une phrase de remarque}
+NumLigne:=1;{numÃ©ro d'attente de la premiÃ¨re rÃ©ponse}
+PosDebut:=0;PosFin:=0;{position dÃ©but et fin de sÃ©lection dans la
+	rÃ©ponse courante}
 NbLignes:=0;{nombre de lignes de dialogue sans la ligne 0}
 if boitePerso then NumAide:=cm_Prototype else NumAide:=commandeEnCours;
 Expression:='';
 for i:=0 to 11 do with lDlg[i] do begin
-	invite:=0;{numéro de la phrase d'invite, la phrase sera lue
-	dans une table de chaînes}
+	invite:=0;{numÃ©ro de la phrase d'invite, la phrase sera lue
+	dans une table de chaÃ®nes}
 	if CommandePrecedente<>cm_ModifierDupliquer then begin
-		longRep:=0;{longueur de la réponse attendue}
-		reponse:='';{réponse par défaut}
+		longRep:=0;{longueur de la rÃ©ponse attendue}
+		reponse:='';{rÃ©ponse par dÃ©faut}
 		end;
-		aCote:=true;{si true :la réponse est attendue à côté,
+		aCote:=true;{si true :la rÃ©ponse est attendue Ã  cÃ´tÃ©,
 		 sinon elle est attendue en dessous}
 		reponseVideAutorisee:=false;
 		typeRep:=0;
@@ -1080,11 +1080,11 @@ if (commandeEnCours<256)and(commandeEnCours in ensCmMenuCreer) then begin
 	else initialisationsAutresCreations(figure)
 end else initialisationsAutresMenusEtPrototypes(figure);
 {PREPARATION DES COMBO-BOX}
-{lorsqu'il faut demander un repère ou une unité de longueur ou une unité
+{lorsqu'il faut demander un repÃ¨re ou une unitÃ© de longueur ou une unitÃ©
 d'angle, il faut changer la variable DlgAvec, remplir la ligne 0 du dialogue
-en mettant dans reponse en premier le repere (ou l'unité concernée) actif,
-suivi de la liste des autres éléments du genre séparés par des points virgules
-évidemment remplir l'invite avec par exemple: 'unité de longueur :' }
+en mettant dans reponse en premier le repere (ou l'unitÃ© concernÃ©e) actif,
+suivi de la liste des autres Ã©lÃ©ments du genre sÃ©parÃ©s par des points virgules
+Ã©videmment remplir l'invite avec par exemple: 'unitÃ© de longueur :' }
 case DlgAvec of
 	Dlg_AvecRepere:If not RepereUnique then	with lDlg[0] do begin
 		invite:=phrInvChoixDuRepere;
@@ -1297,8 +1297,8 @@ with LeDialogue^ do begin
 		boitePerso:=false;
 			with LDlg[0] do begin reponse:='';LongRep:=0;end;
 			if code in ensCmAvecRepere then begin
-				{on rétablit comme premier élément de la liste des repères,
-				 le repère de l'objet et on efface son nom dans la chaine donnees}
+				{on rÃ©tablit comme premier Ã©lÃ©ment de la liste des repÃ¨res,
+				 le repÃ¨re de l'objet et on efface son nom dans la chaine donnees}
 				i:=pos(';',donnees);
 				if i>0 then begin st1:=copy(donnees,1,i-1);delete(donnees,1,i);end;
 				if not RepereUnique then begin
@@ -1307,7 +1307,7 @@ with LeDialogue^ do begin
 						reponse:=st1+';'+copy(st2,1,i-1);delete(st2,1,i+length(st1)-1);
 						reponse:=reponse+';'+st2;
 						while pos(';;',reponse)>0 do delete(reponse,pos(';;',reponse),1);
-						{dans le cas où deux ';;' dans reponse}
+						{dans le cas oÃ¹ deux ';;' dans reponse}
 					end;
 				end;
 			end;
@@ -1328,7 +1328,7 @@ with LeDialogue^ do begin
 				LDlg[0].reponse:=st1+';'+st2;
 			end;
 			if code in ensCmAvecUniteDeLongueur then begin
-				{on rétablit comme premier élément de la liste des UL,
+				{on rÃ©tablit comme premier Ã©lÃ©ment de la liste des UL,
 				 l'UL de l'objet et on efface son nom dans la chaine donnees}
 				i:=pos(';',donnees);
 				if i>0 then begin st1:=copy(donnees,1,i-1);delete(donnees,1,i);end;
@@ -1338,11 +1338,11 @@ with LeDialogue^ do begin
 						reponse:=st1+';'+copy(st2,1,i-1);delete(st2,1,i+length(st1)-1);
 						reponse:=reponse+';'+st2;
 						while pos(';;',reponse)>0 do delete(reponse,pos(';;',reponse),1);
-						{dans le cas où deux ';;' dans reponse}
+						{dans le cas oÃ¹ deux ';;' dans reponse}
 					end;
 				end;
 			end;
-			{on place les autres données dans les bonnes lignes de dialogue}
+			{on place les autres donnÃ©es dans les bonnes lignes de dialogue}
 			numLigne:=1;
 			while pos(';',donnees)>0 do begin
 				i:=pos(';',donnees);lDlg[numLigne].reponse:=copy(donnees,1,i-1);

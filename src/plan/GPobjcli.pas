@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {Version delphi du 26-03-2000}
 unit GPobjCli;
@@ -90,9 +90,9 @@ var XV,YV:real;
 begin {cas A et B confondus}
 if (XA=XB)and(YA=YB) then begin distSourisSegAB:=distanceEcran(XS,YS,XA,YA);exit;end;
 XV:=XB-XA; YV:=YB-YA;
-{cas A forcément le plus près de S}
+{cas A forcÃ©ment le plus prÃ¨s de S}
 if XV*(XS-XA)+YV*(YS-YA)<0 then distSourisSegAB:=distanceEcran(XS,YS,XA,YA)
-{cas B forcément le plus près de S}
+{cas B forcÃ©ment le plus prÃ¨s de S}
 else if XV*(XS-XB)+YV*(YS-YB)>0 then distSourisSegAB:=distanceEcran(XS,YS,XB,YB)
 else begin unitarise(XV,YV);distSourisSegAB:=distPtDrPV(XS,YS,XA,YA,XV,YV);end;
 end;
@@ -231,7 +231,7 @@ var i:byte;dist:real;
 	d:= finesse+10;
 	for k:=1 to NbPt-1 do	begin
 		XA:=Pt[k].x;YA:=Pt[k].y;XB:=Pt[k+1].x;YB:=Pt[k+1].y;
-		{coordonnées de deux sommets consécutifs}
+		{coordonnÃ©es de deux sommets consÃ©cutifs}
 		if d > distSourisSegAB(Xsouris,Ysouris,XA,YA,XB,YB)then
 			d:=distSourisSegAB(Xsouris,Ysouris,XA,YA,XB,YB);
 		end;
@@ -249,7 +249,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure rechercheCourbe(Fig:Pfiguregeoplan;Xsouris,Ysouris:integer;
 	var numero:byte;var distMin:real);
-{numero=0 si aucune courbe trouvée}
+{numero=0 si aucune courbe trouvÃ©e}
 var i:byte;dist:real;
 	function CourbeProche(Fig:Pfiguregeoplan;num:byte):boolean;
 	var k:integer;
@@ -267,7 +267,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure rechercheRepere(Fig:Pfiguregeoplan;Xsouris,Ysouris:integer;
 	var numero:byte;var distMin:real);
-{numero=0 si aucun repère trouve}
+{numero=0 si aucun repÃ¨re trouve}
 var i:byte;Xpt,Ypt:integer;dist:real;
 	function distanceSourisRepere(Fig:Pfiguregeoplan;num:byte):real;
 	var XO,YO,Xi,Yi,Xj,Yj,XS,YS : real;
@@ -310,7 +310,7 @@ if fenetreAnnexeOuverte and(handleFenetreFigure=fenetreCourrier)then case codeFe
 	cf_gpStyle:ConstruitSelection(fig,codeSelectionSelonStyle(fig^.styleSelectionne),true,selection);
 	else ConstruitSelection(fig,Sel_Dessinable,true,Selection);
 	end else ConstruitSelection(fig,Sel_Dessinable,true,selection);
-{on élimine les objets non dessinés ou limités à un cadre dans lequel la souris
+{on Ã©limine les objets non dessinÃ©s ou limitÃ©s Ã  un cadre dans lequel la souris
 ne serait pas}
 for num:=1 to 3 do if (num in selection)and(EL[4]=nil)
 	or not dansCadre(fig,Xsouris,Ysouris,OC[4].nuCdr) then
@@ -324,10 +324,10 @@ if (Ycloison>0) and (Ysouris<Ycloison) then begin
 {recherche dans la zone de la figure}
 recherchePoint(fig,Xsouris,Ysouris,num,dist);
 if (num>0) then begin distMin:=0.4*dist;numero:=num;
-{le coefficient 0.4 set à assurer que par exemple un point ne soit pas détroné
-trop facilement par la ligne à laquelle il appartient. Il faudra pour cela
-que la souris soit au moins 2 fois et demi plus près de la ligne que du point}
-	if assezPres(dist){prime pour les points plus durs à viser} then exit;end;
+{le coefficient 0.4 set Ã  assurer que par exemple un point ne soit pas dÃ©tronÃ©
+trop facilement par la ligne Ã  laquelle il appartient. Il faudra pour cela
+que la souris soit au moins 2 fois et demi plus prÃ¨s de la ligne que du point}
+	if assezPres(dist){prime pour les points plus durs Ã  viser} then exit;end;
 rechercheSegment (fig,Xsouris,Ysouris,num,dist);
 if (num>0) then begin if dist<0.95*distMin then begin numero:=num;distMin:=dist;end;
 	if tresPres(dist) then exit;end;
@@ -361,7 +361,7 @@ rechercheDemiPlan(fig,Xsouris,Ysouris,numero);
 end;end;
 {-----------------------------------------------------------------}
 begin GetClientRect(GetDeskTopWindow,rect);finesse:= round(rect.right*0.03);
-{24 pixels en 800x600 environ 8mm sur un écran 14 pouces}end.
+{24 pixels en 800x600 environ 8mm sur un Ã©cran 14 pouces}end.
 
 
 

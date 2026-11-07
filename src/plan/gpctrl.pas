@@ -1,47 +1,47 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 04-04-2004}
 unit GPctrl;
 interface
 uses windows,math,GCconst,GPconst,baseType,baseProc,GPbasCal,GPatome,GPfonction,
 		 GPensCm,GPnumero,GPtype,GPconstr,GPctExpr,GPmodele;
-{constantes de code de contrôle pour les donnees partielles, ces constantes
-sont utilisées par la procédure contrôle donnee partielle.}
+{constantes de code de contrÃ´le pour les donnees partielles, ces constantes
+sont utilisÃ©es par la procÃ©dure contrÃ´le donnee partielle.}
 const ct_point=51;
   ct_2pts=52;
-  ct_2ptsDiff=53;{AA refusé}
-  ct_2ptsDist=54;{AA refusé et A,B confondus signalé ("erreur" tolérée)}
-  ct_droite=55;{AB ou D1, AA refusé, A,B confondus est signalé}
+  ct_2ptsDiff=53;{AA refusÃ©}
+  ct_2ptsDist=54;{AA refusÃ© et A,B confondus signalÃ© ("erreur" tolÃ©rÃ©e)}
+  ct_droite=55;{AB ou D1, AA refusÃ©, A,B confondus est signalÃ©}
   ct_3pts=56;
 	ct_3ptsDiff=57;
 	ct_angle3pts=58;
@@ -57,9 +57,9 @@ const ct_point=51;
 	ct_courbe=69;
 	ct_cadre=70;
 	ct_reelOuComplexe=71;
-	ct_demiDroite=72;{ox ou oy ou demi-droite nommée ou 2pts non confondus}
-	ct_pilote=73;{ptSurSegment ou ptSurCercle ou variable réelle bornée}
-	ct_constante=74;{pour stocker un paramètre initial de variable réelle}
+	ct_demiDroite=72;{ox ou oy ou demi-droite nommÃ©e ou 2pts non confondus}
+	ct_pilote=73;{ptSurSegment ou ptSurCercle ou variable rÃ©elle bornÃ©e}
+	ct_constante=74;{pour stocker un paramÃ¨tre initial de variable rÃ©elle}
 	ct_droiteRepere=75;{ox ou oy ou droiteAvecRepere ou 2 pts}
 	ct_exprVect=76;
 	ct_muette=77;
@@ -120,38 +120,38 @@ procedure controleLibre(fig:PfigureGeoplan;nomObj:chaine10;niveauControle:byte;
 					var numObj:byte;var codeErreur:word);
 procedure controleEtOrdonneListe(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleListe(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleListeLibres(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
 	var nbObj:byte;var codeErreur:word);
 procedure controleListeNonProteges(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleListeDessinablesNonProteges(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleListeRenommables(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleListeReels(fig:PfigureGeoplan;ch:string;
 	niveauControle:byte;var coef:array40real;
-	var nbRe:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbRe:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleListeCommandes(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 procedure controleEnsemble(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var ens:byteSet;var codeErreur:word);
-	{séparateur ESPACE ou virgule accepté, .. accepté à faire}
+	{sÃ©parateur ESPACE ou virgule acceptÃ©, .. acceptÃ© Ã  faire}
 procedure controlePointExistant(fig:PfigureGeoplan;nom:chaine10;
 	niveauControle:byte;var numero:byte;var codeErreur:word);
 procedure controleNouveauNom(fig:PfigureGeoplan;genre:byte;
 	nom:chaine10;var codeErreur:word);
 procedure controleDroitePossible(fig:PfigureGeoplan;nomDr:mot;
 	niveauControle:byte;var n1,n2:byte;var codeErreur:word);
-{si n2=0,c'est la droite nommée n1, sinon, c'est la droite (n1n2)}
+{si n2=0,c'est la droite nommÃ©e n1, sinon, c'est la droite (n1n2)}
 procedure controleDemiDroite(fig:PfigureGeoplan;
 	nomDdr:mot;niveauControle:byte;var n1,n2:byte;var codeErreur:word);
 procedure controleDeuxPointsDifferents(fig:PfigureGeoplan;
@@ -165,39 +165,39 @@ procedure controleListePoints(fig:PfigureGeoplan;donnee:shortString;
 procedure controleEnsembleDeDonnees(fig:PfigureGeoplan;blocDonnees:PblocAnalyse);
 procedure controleAffectation(fig:PfigureGeoplan;numLibre:byte;X,Y:real;
 	var param1,param2:real;var codeErreur:word);
-	{si numLibre est un scalaire,X est la valeur et param1 le paramètre
+	{si numLibre est un scalaire,X est la valeur et param1 le paramÃ¨tre
 	si numLibre est un point, X,Y sont les coordonnees dans Roxy voulues
-	param1 est le paramètre pour un point sur ligne
-	param1 et param2 sont les paramètres dans les autres cas
-	les paramètres ne sont pas affectés à l'objet numLib}
+	param1 est le paramÃ¨tre pour un point sur ligne
+	param1 et param2 sont les paramÃ¨tres dans les autres cas
+	les paramÃ¨tres ne sont pas affectÃ©s Ã  l'objet numLib}
 { niveauControle:
- 0:Creation par programmeur ancien modèle:
-						- données annexes fournies
+ 0:Creation par programmeur ancien modÃ¨le:
+						- donnÃ©es annexes fournies
 						- non respect des interdictions
 						- pas de message sauf erreur majeure
- 1:Création par programmeur par texte:
-						- données annexes non fournies (traitées plus tard)
+ 1:CrÃ©ation par programmeur par texte:
+						- donnÃ©es annexes non fournies (traitÃ©es plus tard)
 						- non respect des interdictions
 						- pas de message sauf erreur majeure
- 2:Création en direct par collage à partir de l'éditeur du presse-papiers
-						- données annexes non fournies (traitées plus tard)
+ 2:CrÃ©ation en direct par collage Ã  partir de l'Ã©diteur du presse-papiers
+						- donnÃ©es annexes non fournies (traitÃ©es plus tard)
 						- Respect des interdictions
-						- signalement final des redéfinitions et objets invalides
+						- signalement final des redÃ©finitions et objets invalides
 							et demande de confirmation.
-							si non confirmation, renvoi dans l'éditeur du presse-papiers
- 3:Création en direct par collage immédiat
-            - données annexes non fournies (traitées plus tard)
+							si non confirmation, renvoi dans l'Ã©diteur du presse-papiers
+ 3:CrÃ©ation en direct par collage immÃ©diat
+            - donnÃ©es annexes non fournies (traitÃ©es plus tard)
             - Respect des interdictions
-						- signalement final des redéfinitions et objets invalides
+						- signalement final des redÃ©finitions et objets invalides
               et demande de confirmation.
-							si non confirmation, renvoi dans l'éditeur du presse-papiers
- 4:Création en direct par boite de dialogue
-						- données annexes non fournies
+							si non confirmation, renvoi dans l'Ã©diteur du presse-papiers
+ 4:CrÃ©ation en direct par boite de dialogue
+						- donnÃ©es annexes non fournies
 						- Respect des interdictions
-            - signalement des redéfinitions
-						- signalement des créations invalides}
+            - signalement des redÃ©finitions
+						- signalement des crÃ©ations invalides}
 procedure changeExpression(fig:PfigureGeoplan;numeroExpression:word;
-	blocDonnees:PblocAnalyse);{pour les modifications de paramètre de pilotage}
+	blocDonnees:PblocAnalyse);{pour les modifications de paramÃ¨tre de pilotage}
 procedure prepareDessinListeMixte(fig:PfigureGeoplan;var donnee:shortString;
 	var codeErreur:word);
 procedure prepareDessinListePointsPonderes(fig:PfigureGeoplan;
@@ -213,10 +213,10 @@ procedure controleEnsembleExistantsOuNon(fig:PfigureGeoplan;noms:string;
 function genreDonnee(fig:PfigureGeoplan;donnee:mot):byte;
 {cette fonction teste et accepte:
 - un objet existant
-- une droite, demi-droite ou segment défini par 2 points
-- une expression numérique ou vectorielle ou conditionnelle
-- renvoie 0 en cas d'échec
-Elle utilise un niveau de contrôle minimum (1)}
+- une droite, demi-droite ou segment dÃ©fini par 2 points
+- une expression numÃ©rique ou vectorielle ou conditionnelle
+- renvoie 0 en cas d'Ã©chec
+Elle utilise un niveau de contrÃ´le minimum (1)}
 procedure controleObjetNouveauOuAredefinir(fig:PfigureGeoplan;genre:byte;
 	nom:chaine10;niveauControle:byte;var num:byte;var codeErreur:word);
 {-----------------------------------------------------------------}
@@ -288,16 +288,16 @@ delete(CHEX,nu,nb);
 procedure retireElementsExpression(fig:PfigureGeoplan;numeroExpression:word);
 var i,j,nu:word;nb:byte;
 begin with fig^ do begin
-{1/ retrait des coefficients constants appartenant à l'expression}
+{1/ retrait des coefficients constants appartenant Ã  l'expression}
 with EX[numeroExpression] do begin nb:=ExNoCT;nu:=EXNuCT;EXnoCT:=0;end;
 if nb>0 then begin {corriger les numeros dans les autres expressions}
 	for i:=1 to NbEX do with EX[i] do
 		if (EXNoCT>0)and(EXnuCT>nu) then dec(EXNuCT,nb);
 	dec(NbCTEX,nb);for i:=nu to NbCTEX do CTEX[i]:=CTEX[i+nb];
 	end;
-{2/ retrait des caractères appartenant à l'expression}
+{2/ retrait des caractÃ¨res appartenant Ã  l'expression}
 retireCaracteresExpression(fig,numeroExpression);
-{3/ retrait des byte-Calcul appartenant à l'expression}
+{3/ retrait des byte-Calcul appartenant Ã  l'expression}
 with EX[numeroExpression] do begin nb:=ExNoBC;nu:=EXNuBC;EXnoBC:=0;end;
 if nb>0 then begin {corriger les numeros dans les autres expressions}
 	for i:=1 to NbEX do with EX[i] do
@@ -307,7 +307,7 @@ if nb>0 then begin {corriger les numeros dans les autres expressions}
 end;end;
 {-----------------------------------------------------------------}
 procedure changeExpression(fig:PfigureGeoplan;numeroExpression:word;
-	blocDonnees:PblocAnalyse);{pour les modifications de paramètre de pilotage}
+	blocDonnees:PblocAnalyse);{pour les modifications de paramÃ¨tre de pilotage}
 var k:byte;
 begin with fig^,blocDonnees^,EX[numeroExpression],expr[1] do begin
 retireElementsExpression(fig,numeroExpression);
@@ -331,29 +331,29 @@ end;end;
 procedure retireElementsObjet(fig:PfigureGeoplan;numeroObjet:byte);
 var j,nu2,nuw:word;i,nu:byte;
 begin with fig^,blocPC^ do begin
-{1/retrait des coefficients réels appartenant à l'objet}
+{1/retrait des coefficients rÃ©els appartenant Ã  l'objet}
 with OC[numeroObjet] do begin nu:=NoCR;nu2:=NuCr;end;
-if nu>0 then begin{correction des numéros chez les objets}
+if nu>0 then begin{correction des numÃ©ros chez les objets}
 	for i:=premOC to NbOC do with OC[i] do if (NoCR>0)and(nuCR>nu2) then dec(nuCR,nu);
 	dec(NbCR,nu);for j:=nu2 to NbCR do CR[j]:=CR[j+nu];end;
-{2/retrait des expressions appartenant à l'objet}
+{2/retrait des expressions appartenant Ã  l'objet}
 with OC[numeroObjet] do begin nu:=NoEX;nu2:=NuEX;end;
-if nu>0 then begin {correction des numéros chez les objets}
+if nu>0 then begin {correction des numÃ©ros chez les objets}
 	for j:=nu2 to nu2+nu-1 do retireElementsExpression(fig,j);
 	for i:=premOC to NbOC do with OC[i] do if (NoEX>0)and(nuEX>nu2) then dec(nuEX,nu);
 	dec(NbEX,nu);for j:=nu2 to NbEX do EX[j]:=EX[j+nu];end;
-{3/retrait des numéros d'antécédents appartenant à l'objet}
+{3/retrait des numÃ©ros d'antÃ©cÃ©dents appartenant Ã  l'objet}
 with OC[numeroObjet] do begin nu:=NoAN;nu2:=NuAN;end;
-if nu>0 then begin {correction des numéros chez les objets}
+if nu>0 then begin {correction des numÃ©ros chez les objets}
 	for i:=premOC to NbOC do with OC[i] do if (NoAN>0)and(nuAN>nu2) then dec(nuAN,nu);
 	dec(NbAN,nu);for j:=nu2 to NbAN do AN[j]:=AN[j+nu];end;
-{4/retrait du texte appartenant à l'objet}
+{4/retrait du texte appartenant Ã  l'objet}
 with OC[numeroObjet] do begin nu:=NoTX;nu2:=NuTX;end;
 if nu>0 then begin
 	for i:=premOC to NbOC do with OC[i] do if (NoTX>0)and(nuTX>nu2) then dec(nuTX,nu);
   delete(TX,nu2,nu);
 	{dec(NbTX,nu);for j:=nu2 to NbTX do TX[j]:=TX[j+nu];}end;
-{5/retrait des PointsDeCourbe appartenant à l'objet}
+{5/retrait des PointsDeCourbe appartenant Ã  l'objet}
 with OC[numeroObjet] do begin nuw:=NoPC;nu2:=NuPC;end;
 if nuw>0 then begin
 	for i:=premOC to NbOC do with OC[i] do if (NoPC>0)and(nuPC>nu2) then dec(nuPC,nuw);
@@ -381,8 +381,8 @@ for i:=premOC to NbOC do with OC[i] do begin rec(nuCdr);rec(nuUL);rec(numeroAima
   rec(GD.numRouge);rec(GD.numVert);rec(GD.numBleu);
 	if noAN>0 then for j:=nuAN to nuAN+noAN-1 do rec(AN[j]);end;
 for j:=1 to NbEX do with EX[j] do if (EXnoBC>0)and(BC[EXnuBC+1]>0) then
-	{BC[EXnuBC+1] est le nombre des antécédents de l'expression et les
-	numéros de ces antécédents sont rangés à partir de EXnuBC+3 dans le
+	{BC[EXnuBC+1] est le nombre des antÃ©cÃ©dents de l'expression et les
+	numÃ©ros de ces antÃ©cÃ©dents sont rangÃ©s Ã  partir de EXnuBC+3 dans le
 	tableau des BC}
 	for k:=EXnuBC+3 to EXnuBC+2+BC[EXnuBC+1] do rec(BC[k]);
 stock:=OC[ancN];
@@ -393,7 +393,7 @@ OC[nouvN]:=stock;end;end;
 function reclassementPossible(fig:PfigureGeoplan;ancN,nouvN:byte):boolean;
 var possible:boolean;i:byte;ensAnte:byteSet;
 begin if nouvN<ancN then begin ensembleAntecedents(fig,ancN,ensAnte);
-	{tous les antécédents doivent avoir un numéro inférieur à nouvN}
+	{tous les antÃ©cÃ©dents doivent avoir un numÃ©ro infÃ©rieur Ã  nouvN}
 	reclassementPossible:=ensAnte*[nouvN..ancN]=[];end
 else begin {nouvN>ancN}possible:=true;i:=ancN-1;
 	while possible and(i<nouvN) do begin inc(i);
@@ -605,12 +605,12 @@ donnee:=isoleDonnee(donnees);
 while (donnee<>'')and(codeErreur<er_lim) do begin
 	while (donnee<>'')and(donnee[1] in [' ',',']) do delete(donnee,1,1);
 	if donnee='' then break;
-	po:=posCoupe;{on recherche la fin de parenthèse}
+	po:=posCoupe;{on recherche la fin de parenthÃ¨se}
 	if po=0 then begin codeErreur:=er_syntaxeIncorrecte;break;end;
 	pointPondere:=copy(donnee,1,po-1);
 	delete(donnee,1,po-1);
 	if pointPondere[1]<>'(' then begin codeErreur:=er_syntaxeIncorrecte;break;end;
-	{on retire les parenthèses}
+	{on retire les parenthÃ¨ses}
 	delete(pointPondere,1,1);delete(PointPondere,length(pointPondere),1);
 	if pointPondere='' then begin codeErreur:=er_donneeManquante;break;end;
 	{on recherche la virgule entre point et coefficient}
@@ -625,7 +625,7 @@ while (donnee<>'')and(codeErreur<er_lim) do begin
 	controlePointExistant
 		(fig,copy(pointpondere,1,po-1),niveauControle,ante[NbAnte],codeErreur);
 	if codeErreur>er_lim then break;
-	{contrôle expression}inc(NbFormules);
+	{contrÃ´le expression}inc(NbFormules);
 	if NbFormules>10 then begin codeErreur:=er_tropDexpressions;break;end;
 	expr[NbFormules].texteFormule:=
 		copy(pointPondere,po+1,length(pointPondere)-po);
@@ -663,12 +663,12 @@ if donnee='' then begin codeErreur:=er_donneeManquante;exit;end;
 while (donnee<>'')and(codeErreur<er_lim) do begin
 	while (donnee<>'')and(donnee[1] in [' ',',']) do delete(donnee,1,1);
 	if donnee='' then break;
-	po:=posCoupe;{on recherche la fin de parenthèse}
+	po:=posCoupe;{on recherche la fin de parenthÃ¨se}
 	if po=0 then begin codeErreur:=er_syntaxeIncorrecte;exit;end;
 	pointPondere:=copy(donnee,1,po-1);
 	delete(donnee,1,po-1);
 	if pointPondere[1]<>'(' then begin codeErreur:=er_syntaxeIncorrecte;exit;end;
-	{on retire les parenthèses}
+	{on retire les parenthÃ¨ses}
 	delete(pointPondere,1,1);delete(PointPondere,length(pointPondere),1);
 	if pointPondere='' then begin codeErreur:=er_donneeManquante;exit;end;
 	{on recherche la virgule entre point et coefficient}
@@ -683,7 +683,7 @@ while (donnee<>'')and(codeErreur<er_lim) do begin
 	controlePointExistant(fig,bout,1,numPoint,codeErreur);
 	if codeErreur>er_lim then exit;
 	donneePreparee:=donneePreparee+' (\'+bout+';s:'+bout+'\,';
-	{contrôle expression}
+	{contrÃ´le expression}
 	bout:=copy(pointPondere,po+1,length(pointPondere)-po);
 	prepareDessinExpression(fig,bout,codeErreur);
 	if codeErreur>er_lim then exit;
@@ -710,15 +710,15 @@ donnee:=isoleDonnee(donnees);
 while (donnee<>'')and(codeErreur<er_lim) do begin
 	while (donnee<>'')and(donnee[1] in [' ',',']) do delete(donnee,1,1);
 	if donnee='' then break;
-	po:=posCoupe;{on recherche la fin de parenthèse}
+	po:=posCoupe;{on recherche la fin de parenthÃ¨se}
 	if po=0 then begin codeErreur:=er_syntaxeIncorrecte;break;end;
 	pointPondere:=copy(donnee,1,po-1);
 	delete(donnee,1,po-1);
 	if pointPondere[1]<>'(' then begin codeErreur:=er_syntaxeIncorrecte;break;end;
-	{on retire les parenthèses}
+	{on retire les parenthÃ¨ses}
 	delete(pointPondere,1,1);delete(PointPondere,length(pointPondere),1);
 	if pointPondere='' then begin codeErreur:=er_donneeManquante;break;end;
-	{on recherche la virgule entre valeur et décimale}
+	{on recherche la virgule entre valeur et dÃ©cimale}
 	po:=0;profPar:=0;
 	for i:=1 to length(pointPondere) do case pointPondere[i] of
 	'(':inc(profPar);
@@ -731,7 +731,7 @@ while (donnee<>'')and(codeErreur<er_lim) do begin
 		(fig,ge_scalaire,copy(pointpondere,1,po-1),niveauControle,ante[NbAnte],codeErreur);
   if (NbAnte=1)and(codeErreur<er_lim)and not OC[ante[NbAnte]].libre then codeErreur:=er_premierPilote;
 	if codeErreur>er_lim then break;
-	{contrôle expression}inc(NbFormules);
+	{contrÃ´le expression}inc(NbFormules);
 	if NbFormules>10 then begin codeErreur:=er_tropDexpressions;break;end;
 	expr[NbFormules].texteFormule:=
 		copy(pointPondere,po+1,length(pointPondere)-po);
@@ -768,12 +768,12 @@ if donnee='' then begin codeErreur:=er_donneeManquante;exit;end;
 while (donnee<>'')and(codeErreur<er_lim) do begin
 	while (donnee<>'')and(donnee[1] in [' ',',']) do delete(donnee,1,1);
 	if donnee='' then break;
-	po:=posCoupe;{on recherche la fin de parenthèse}
+	po:=posCoupe;{on recherche la fin de parenthÃ¨se}
 	if po=0 then begin codeErreur:=er_syntaxeIncorrecte;exit;end;
 	pointPondere:=copy(donnee,1,po-1);
 	delete(donnee,1,po-1);
 	if pointPondere[1]<>'(' then begin codeErreur:=er_syntaxeIncorrecte;exit;end;
-	{on retire les parenthèses}
+	{on retire les parenthÃ¨ses}
 	delete(pointPondere,1,1);delete(PointPondere,length(pointPondere),1);
 	if pointPondere='' then begin codeErreur:=er_donneeManquante;exit;end;
 	{on recherche la virgule entre point et coefficient}
@@ -788,7 +788,7 @@ while (donnee<>'')and(codeErreur<er_lim) do begin
 	controleObjetExistant(fig,ge_scalaire,bout,1,numPoint,codeErreur);
 	if codeErreur>er_lim then exit;
 	donneePreparee:=donneePreparee+' (\'+bout+';s:'+bout+'\,';
-	{contrôle expression}
+	{contrÃ´le expression}
 	bout:=copy(pointPondere,po+1,length(pointPondere)-po);
 	prepareDessinExpression(fig,bout,codeErreur);
 	if codeErreur>er_lim then exit;
@@ -799,7 +799,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinListeMixte(fig:PfigureGeoplan;var donnee:shortString;
 	var codeErreur:word);
-{pour commandes d'affectation, séparateur ESPACE utilisé}
+{pour commandes d'affectation, sÃ©parateur ESPACE utilisÃ©}
 var i,numPoint,po:byte;profPar:integer;
 	bout,donneePreparee:shortString;
 
@@ -807,7 +807,7 @@ begin with fig^ do begin donneePreparee:='';
 profPar:=0;
 for i:=1 to length(donnee) do case donnee[i] of
 	'(':inc(profPar);
-	',':if profPar=0 then donnee[i]:=' ';{espace à la place de virgule}
+	',':if profPar=0 then donnee[i]:=' ';{espace Ã  la place de virgule}
 	')':dec(profPar);
 	end;
 while pos('  ',donnee)>0 do delete(donnee,pos('  ',donnee),1);
@@ -828,7 +828,7 @@ while (codeErreur<er_lim)and(donnee<>'') do begin
 end;donnee:=donneePreparee;end;
 {-----------------------------------------------------------------}
 procedure controleListeMixte(fig:PfigureGeoplan;blocDonnees:PblocAnalyse);
-{pour commandes d'affectation, séparateur ESPACE utilisé}
+{pour commandes d'affectation, sÃ©parateur ESPACE utilisÃ©}
 var i,po,nu,NbObj:byte;donnee:string;profPar:integer;
 begin with fig^,blocDonnees^ do begin NbObj:=NbAnte;Nbformules:=0;
 donnee:=isoleDonnee(donnees);
@@ -836,7 +836,7 @@ if donnee='' then begin codeErreur:=er_donneeManquante;exit;end;
 profPar:=0;
 for i:=1 to length(donnee) do case donnee[i] of
 	'(':inc(profPar);
-	',':if profPar=0 then donnee[i]:=' ';{espace à la place de virgule}
+	',':if profPar=0 then donnee[i]:=' ';{espace Ã  la place de virgule}
 	')':dec(profPar);
 	end;
 while pos('  ',donnee)>0 do delete(donnee,pos('  ',donnee),1);
@@ -848,7 +848,7 @@ for i:=1 to NbObj do if codeErreur<er_lim then begin
 	po:=pos(' ',donnee);
 	if OC[ante[i]].genre=ge_point then begin inc(NbAnte);
 		controlePointExistant(fig,copy(donnee,1,po-1),niveauControle,ante[NbAnte],codeErreur);
-		end else begin {contrôle expression}inc(NbFormules);
+		end else begin {contrÃ´le expression}inc(NbFormules);
 		if NbFormules>10 then begin codeErreur:=er_tropDexpressions;break;end;
 		expr[NbFormules].texteFormule:=copy(donnee,1,po-1);
 		controleExpression(fig,blocdonnees,ct_expr,NbFormules);
@@ -862,7 +862,7 @@ if LeDialogue<>nil then with leDialogue^ do if codeErreur>er_lim then
 end;end;
 {-----------------------------------------------------------------}
 procedure controleListePremiersTermes(fig:PfigureGeoplan;blocDonnees:PblocAnalyse);
-{pour premiers termes d'une suite récurrente d'ordre 2, 3 ou 4, séparateur ESPACE utilisé}
+{pour premiers termes d'une suite rÃ©currente d'ordre 2, 3 ou 4, sÃ©parateur ESPACE utilisÃ©}
 var i,po,nu,NbObj:byte;donnee:string;profPar:integer;
 begin with fig^,blocDonnees^ do begin NbObj:=NbAnte;Nbformules:=0;
 donnee:=isoleDonnee(donnees);
@@ -870,7 +870,7 @@ if donnee='' then begin codeErreur:=er_donneeManquante;exit;end;
 profPar:=0;
 for i:=1 to length(donnee) do case donnee[i] of
 	'(':inc(profPar);
-	',':if profPar=0 then donnee[i]:=' ';{espace à la place de virgule}
+	',':if profPar=0 then donnee[i]:=' ';{espace Ã  la place de virgule}
 	')':dec(profPar);
 	end;
 while pos('  ',donnee)>0 do delete(donnee,pos('  ',donnee),1);
@@ -880,7 +880,7 @@ if donnee[length(donnee)]<>' ' then donnee:=donnee+' ';
 for i:=1 to NbObj do if codeErreur<er_lim then begin
 	if donnee='' then begin codeErreur:=er_donneeManquante;break;end;
 	po:=pos(' ',donnee);
-	{contrôle expression}inc(NbFormules);
+	{contrÃ´le expression}inc(NbFormules);
 	if NbFormules>5 then begin codeErreur:=er_tropDexpressions;break;end;
 	expr[NbFormules].texteFormule:=copy(donnee,1,po-1);
 	controleExpression(fig,blocdonnees,ct_expr,NbFormules);
@@ -901,7 +901,7 @@ begin with fig^ do begin donneePreparee:='';
 profPar:=0;
 for i:=1 to length(donnee) do case donnee[i] of
 	'(':inc(profPar);
-	',':if profPar=0 then donnee[i]:=' ';{espace à la place de virgule}
+	',':if profPar=0 then donnee[i]:=' ';{espace Ã  la place de virgule}
 	')':dec(profPar);
 	end;
 while pos('  ',donnee)>0 do delete(donnee,pos('  ',donnee),1);
@@ -920,14 +920,14 @@ end;donnee:=donneePreparee;end;
 {-----------------------------------------------------------------}
 procedure controleBornes(fig:PfigureGeoplan;blocDonnees:PblocAnalyse;
 	donnee:string;n1,n2:byte);
-{n1 numéro relatif de l'expression de la premiere borne
-n2 numéro relatif du coefficient réel correspondant}
+{n1 numÃ©ro relatif de l'expression de la premiere borne
+n2 numÃ©ro relatif du coefficient rÃ©el correspondant}
 var i,po,nu,NbObj:byte;profPar:integer;
 begin with fig^,blocDonnees^ do begin
 profPar:=0;
 for i:=1 to length(donnee) do case donnee[i] of
 	'(':inc(profPar);
-	',':if profPar=0 then donnee[i]:=' ';{espace à la place de virgule}
+	',':if profPar=0 then donnee[i]:=' ';{espace Ã  la place de virgule}
 	')':dec(profPar);
 	end;
 while pos('  ',donnee)>0 do delete(donnee,pos('  ',donnee),1);
@@ -947,7 +947,7 @@ if (codeErreur<er_lim)and expr[n1].expressionConstante
 	and expr[n1+1].expressionConstante then begin
 	{if coef[n2]=coef[n2+1] then codeErreur:=er_bornesConfondues
 	else}
-	if coef[n2]>coef[n2+1] then begin {échange des expressions}
+	if coef[n2]>coef[n2+1] then begin {Ã©change des expressions}
 		expr[10]:=expr[n1];expr[n1]:=expr[n1+1];expr[n1+1]:=expr[10];
 		coef[40]:=coef[n2];coef[n2]:=coef[n2+1];coef[n2+1]:=coef[40];
 		end;
@@ -956,11 +956,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleListe(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var po,nu,i,j:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 nbobj:=0;if noms='' then exit;
-while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace à la place de virgule}
+while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace Ã  la place de virgule}
 while pos('  ',noms)>0 do delete(noms,pos('  ',noms),1);
 if noms[length(noms)]<>' ' then noms:=noms+' ';
 if noms[1]=' ' then delete(noms,1,1);
@@ -979,7 +979,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleListeLibres(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 controleListe(fig,noms,niveauControle,liste,NbObj,codeErreur);
@@ -991,7 +991,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleListeCommandes(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 controleListe(fig,noms,niveauControle,liste,NbObj,codeErreur);
@@ -1005,7 +1005,7 @@ end;end;
 
 procedure controleListePossiblesPourTraces(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 controleListe(fig,noms,niveauControle,liste,NbObj,codeErreur);
@@ -1018,11 +1018,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleListeNonProteges(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var po,nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 nbobj:=0;if noms='' then exit;
-while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace à la place de virgule}
+while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace Ã  la place de virgule}
 while pos('  ',noms)>0 do delete(noms,pos('  ',noms),1);
 if noms[length(noms)]<>' ' then noms:=noms+' ';
 if noms[1]=' ' then delete(noms,1,1);
@@ -1042,7 +1042,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleListeDessinablesNonProteges(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 controleListeNonProteges(fig,noms,niveauControle,liste,NbObj,codeErreur);
@@ -1054,7 +1054,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleListeRenommables(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 controleListeNonProteges(fig,noms,niveauControle,liste,NbObj,codeErreur);
@@ -1066,11 +1066,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleEnsembleExistantsOuNon(fig:PfigureGeoplan;noms:string;
 	var ens:byteSet);
-	{séparateur ESPACE ou virgule accepté, .. accepté à faire}
+	{sÃ©parateur ESPACE ou virgule acceptÃ©, .. acceptÃ© Ã  faire}
 var po,nu:byte;
 begin with fig^ do begin 
 ens:=[];if noms='' then exit;
-while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace à la place de virgule}
+while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace Ã  la place de virgule}
 while pos('  ',noms)>0 do delete(noms,pos('  ',noms),1);
 if noms[length(noms)]<>' ' then noms:=noms+' ';
 if noms[1]=' ' then delete(noms,1,1);
@@ -1082,11 +1082,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleEnsemble(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var ens:byteSet;var codeErreur:word);
-	{séparateur ESPACE ou virgule accepté, .. accepté à faire}
+	{sÃ©parateur ESPACE ou virgule acceptÃ©, .. acceptÃ© Ã  faire}
 var po,nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 ens:=[];if noms='' then exit;
-while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace à la place de virgule}
+while pos(',',noms)>0 do noms[pos(',',noms)]:=' ';{espace Ã  la place de virgule}
 while pos('  ',noms)>0 do delete(noms,pos('  ',noms),1);
 if noms[length(noms)]<>' ' then noms:=noms+' ';
 if noms[1]=' ' then delete(noms,1,1);
@@ -1098,7 +1098,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleEtOrdonneListe(fig:PfigureGeoplan;noms:string;
 	niveauControle:byte;var liste:array250byte;
-	var nbObj:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbObj:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var i,j:byte;ens:byteSet;
 begin controleListe(fig,noms,niveaucontrole,liste,nbObj,codeErreur);
 if (codeErreur>er_lim)or(nbObj<2) then exit;
@@ -1108,11 +1108,11 @@ nbobj:=0;for i:=1 to fig^.NbOC do if i in ens then begin
 {-----------------------------------------------------------------}
 procedure controleListeReels(fig:PfigureGeoplan;ch:string;
 	niveauControle:byte;var coef:array40real;
-	var nbRe:byte;var codeErreur:word);{séparateur ESPACE utilisé}
+	var nbRe:byte;var codeErreur:word);{sÃ©parateur ESPACE utilisÃ©}
 var po,nu:byte;
 begin with fig^ do begin if codeErreur>er_lim then exit;
 nbRe:=0;if ch='' then exit;
-while pos(',',ch)>0 do ch[pos(',',ch)]:=' ';{espace à la place de virgule}
+while pos(',',ch)>0 do ch[pos(',',ch)]:=' ';{espace Ã  la place de virgule}
 while pos('  ',ch)>0 do delete(ch,pos('  ',ch),1);
 if ch[length(ch)]<>' ' then ch:=ch+' ';
 if ch[1]=' ' then delete(ch,1,1);
@@ -1203,7 +1203,7 @@ if (codeErreur=0)and(niveauControle>1) and PointsConfondus(fig,n1,n2) then
 {-----------------------------------------------------------------}
 procedure controleSegmentPossible(fig:PfigureGeoplan;nomSg:mot;
 	niveauControle:byte;differentsExiges:boolean;var n1,n2:byte;var codeErreur:word);
-{si n2=0,c'est le segment nommé n1, sinon, c'est le segment [n1n2]}
+{si n2=0,c'est le segment nommÃ© n1, sinon, c'est le segment [n1n2]}
 var trouve:boolean;
 begin with fig^ do begin if codeErreur>er_lim then exit;n1:=0;n2:=0;
 if (nomSg[1]='[') then begin delete(nomSg,1,1);
@@ -1243,7 +1243,7 @@ end;end;end;
 {-----------------------------------------------------------------}
 procedure controleDroitePossible(fig:PfigureGeoplan;nomDr:mot;
 	niveauControle:byte;var n1,n2:byte;var codeErreur:word);
-{si n2=0,c'est la droite nommée n1, sinon, c'est la droite (n1n2)}
+{si n2=0,c'est la droite nommÃ©e n1, sinon, c'est la droite (n1n2)}
 var trouve:boolean;
 begin with fig^ do begin if codeErreur>er_lim then exit;n1:=0;n2:=0;
 if (nomDr[1]='(') then begin delete(nomDr,1,1);
@@ -1325,8 +1325,8 @@ nomSuite:=donnees[length(donnees)];
 if not(nomSuite in ensLettres-['n'])or(donnees[length(donnees)-1]<>';')
 	then codeErreur:=er_nomDuneSuiteIncorrect;
 donnee:=isoleDonnee(donnees);retireBlanc(donnee);
-if (codeErreur<er_lim)and creationParTexte then begin {contrôler la cohérence
- avec U(n)= en tête de chaine et le retirer}
+if (codeErreur<er_lim)and creationParTexte then begin {contrÃ´ler la cohÃ©rence
+ avec U(n)= en tÃªte de chaine et le retirer}
 	if (donnee[1]<>nomSuite)or(pos('(n)=',donnee)<>2) then begin
 		nomConteste:=nomsuite;codeErreur:=er_definitionDuTermedindiceN;end;
 	if codeErreur<er_lim then delete(donnee,1,5);{reste le membre de droite}
@@ -1348,10 +1348,10 @@ if (codeErreur<er_lim)and(codeOption=cm_suiteRecurrenteDordre2) then
 	while po>0 do begin delete(donnee,po,6);insert(sp_Unmoins2,donnee,po);
 		po:=pos(bout,donnee);end;
 	end;
-{on peut maintenant contrôler l'expression}
+{on peut maintenant contrÃ´ler l'expression}
 if codeerreur<er_lim then with expr[2] do begin
 	texteFormule:=donnee;
-	if codeOption<>cm_suiteNonRecurrente then begin {prévenir GPctexpr}
+	if codeOption<>cm_suiteNonRecurrente then begin {prÃ©venir GPctexpr}
 		codeSuiteCtExpr:=codeOption;nomSuiteCtExpr:=nomsuite;end;
 	AnalyseExpression(fig,@expr[2],false,codeErreur);
 	codeSuiteCtExpr:=0;
@@ -1367,9 +1367,9 @@ if LeDialogue<>nil then with leDialogue^ do if codeErreur>er_lim then
 procedure controleDonneeElementaire(fig:PfigureGeoplan;
 	blocDonnees:PblocAnalyse;
 	typeControle:byte;donnee:shortString;n1,n2,n3:byte);
-{n1,n2,n3 sont des numéros d'ordre dans la table d'antécédents ou dans la
-table d'expressions ou dans la table de coefficients où devront être placés
-les résultats de l'analyse}
+{n1,n2,n3 sont des numÃ©ros d'ordre dans la table d'antÃ©cÃ©dents ou dans la
+table d'expressions ou dans la table de coefficients oÃ¹ devront Ãªtre placÃ©s
+les rÃ©sultats de l'analyse}
 var i,NbAnteLocal:byte;anteLocal:array250byte;codeTouche:char;
 	procedure Existant(genre:byte);
 	begin with blocDonnees^ do
@@ -1574,8 +1574,8 @@ end;end;
 procedure controleEnsembleDeDonnees(fig:PfigureGeoplan;blocdonnees:PblocAnalyse);
 var X1,Y1,X2,Y2:real;nul:boolean;
 		i,nb1,nb2:byte;ensListe,ensAnte:byteSet;
-			{utilisés pour les commandes de création itérative}
-		nuXmin:word;{utilisé pour l'initialisation d'un point à coordonnees	entières}
+			{utilisÃ©s pour les commandes de crÃ©ation itÃ©rative}
+		nuXmin:word;{utilisÃ© pour l'initialisation d'un point Ã  coordonnees	entiÃ¨res}
 	donnee:shortString;
 
 	procedure controleDonneePartielle(typeControle:byte;n1,n2,n3:byte);
@@ -1594,8 +1594,8 @@ var X1,Y1,X2,Y2:real;nul:boolean;
 	begin controleDonneePartielle(typeControle,num,0,0);end;
 	procedure ct2(typeControle:byte;num1,num2:byte);
   begin	controleDonneePartielle(typeControle,num1,num2,0);end;
-	{pour une expression, le premier numéro est celui (relatif)de l'expression,
-	 le second est le numéro (relatif aussi) du réel où sera stocké la valeur}
+	{pour une expression, le premier numÃ©ro est celui (relatif)de l'expression,
+	 le second est le numÃ©ro (relatif aussi) du rÃ©el oÃ¹ sera stockÃ© la valeur}
 	procedure ct3(typeControle:byte;num1,num2,num3:byte);
 	begin controleDonneePartielle(typeControle,num1,num2,num3);end;
 	procedure ctUL;
@@ -1648,13 +1648,13 @@ if obj.numodele<>0 then with obj,
     ge_fonctionA2variables:begin inc(noAN);numRel[i]:=noAN;ct1(ct_fonctionA2variables,noAN)end;
     ge_fonctionA3variables:begin inc(noAN);numRel[i]:=noAN;ct1(ct_fonctionA3variables,noAN)end;
 		end;
-	controleDonneePartielle(genre,0,0,0);{contrôle du nom  de l'objet créé}
+	controleDonneePartielle(genre,0,0,0);{contrÃ´le du nom  de l'objet crÃ©Ã©}
 	exit;end;
 case codeOption of
-{contrôle des points}
+{contrÃ´le des points}
 	cm_PointLibre:begin {init pas clavier}
 		donnees:='0.01;'+donnees;ct2(ct_expr,1,3);decLigneEtudiee;end;
-		{choix des coordonnées après connaissance du nom du point}
+		{choix des coordonnÃ©es aprÃ¨s connaissance du nom du point}
 	cm_PointMobileSurSegment:begin ct2(ct_Segment2ptsDiff,1,2);coef[3]:=paramob1;
 		if codeErreur<er_lim then begin decLigneEtudiee;{init pas clavier}
 		donnees:='0.01;'+donnees;ct2(ct_expr,1,4);end;end;
@@ -1685,10 +1685,10 @@ case codeOption of
 			donnees:='1;'+donnees;ct2(ct_expr,1,5);end;
 		if niveauControle in [2,3] then begin coef[3]:=0;coef[4]:=0;end;
 		if (niveauControle=4)then if codeErreur=0 then begin
-			{création par dialogue, repère valide}
+			{crÃ©ation par dialogue, repÃ¨re valide}
 			nuXmin:=OC[ante[1]].nuCR+6;{nuXmin est l'abscisse minimale d'un point
-	dans le repère proposé (7° CR du repère ante[1]),pour qu'il ait des
-		chances d'apparaître sur l'écran.
+	dans le repÃ¨re proposÃ© (7Â° CR du repÃ¨re ante[1]),pour qu'il ait des
+		chances d'apparaÃ®tre sur l'Ã©cran.
 		on aurait nuXmax=nuXmin+1, nuYmin=nuXmin+2,nuYmax:=nuXmin+3}
 			X1:=CR[nuXmin]{Xmin};X2:=CR[nuXmin+1]{Xmax};
 			Y1:=CR[nuXmin+2]{Ymin};Y2:=CR[nuXmin+3]{Ymax};
@@ -1698,7 +1698,7 @@ case codeOption of
 	cm_PointRepereSurCercle:begin ctUA;ct1(ct_cercle,1);ct2(ct_expr,1,3);end;
 	cm_PointReperesurDroite:begin ct2(ct_droiteRepere,1,2);ct2(ct_expr,1,3);end;
 	cm_PointRepereDansPlan:begin ct1(ct_repere,1);ct2(ct_expr,1,3){abscisse};
-		ct2(ct_expr,2,4){ordonnée};end;
+		ct2(ct_expr,2,4){ordonnÃ©e};end;
   cm_PointRepereAffixe:ct2(ct_exprComplexe,1,1){affixe};
 	cm_Milieu:ct2(ct_segmentPourMilieu,1,2);
 	cm_barycentre:controlePointsPonderes(fig,blocDonnees);
@@ -1741,19 +1741,19 @@ case codeOption of
 	 cm_Orthocentre:ct3(ct_triangle,1,2,3);
  cm_CentreCerclePredefini:ct1(ct_cercle,1);
 
-{contrôle point transformé}
- cm_ParPredefinie:begin ct1(ct_transformation,2);ct1(ct_point,1){antécédent};end;
- cm_ParTranslation:begin ct2(ct_exprVect,1,3);ct1(ct_point,1){antécédent};end;
+{contrÃ´le point transformÃ©}
+ cm_ParPredefinie:begin ct1(ct_transformation,2);ct1(ct_point,1){antÃ©cÃ©dent};end;
+ cm_ParTranslation:begin ct2(ct_exprVect,1,3);ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParTranslationPointImage:begin ct1(ct_point,2){point};
-	 ct1(ct_point,3){son image};ct1(ct_point,1){antécédent};end;
+	 ct1(ct_point,3){son image};ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParSymetrieCentrale:begin ct1(ct_point,2){centre};
-	 ct1(ct_point,1){antécédent};end;
+	 ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParSymetrieAxiale,cm_ParProjection:begin ct2(ct_droite,2,3);
-	 ct1(ct_point,1){antécédent};end;
+	 ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParHomRapport:begin ct1(ct_point,2);ct2(ct_expr,1,3){rapport};
 	 if (codeErreur<er_lim)and expr[1].expressionConstante and(coef[3]=0)
 		 then ligErr(er_rapportHomothetieNonValable,2);
-	 ct1(ct_point,1){antécédent};end;
+	 ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParHomImage:begin ct1(ct_point,2);ct1(ct_point,3);ct1(ct_point,4);
 	 if ante[2]=ante[3] then ligErr(er_antecedentDifferentDuCentre,2);
 		if ante[2]=ante[4] then ligErr(er_rapportHomothetieNonValable,3);
@@ -1762,27 +1762,27 @@ case codeOption of
 			 codeErreur:=er_actRapportNonValable;
 	if (codeErreur=0)and not pointsAlignes(fig,ante[2],ante[3],ante[4]) then
 		codeErreur:=er_pointsNonAlignes;}
-	ct1(ct_point,1){antécédent};end;
+	ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParRotAngleNum:begin ctUA;ct1(ct_point,2);ct2(ct_expr,1,3);
-		ct1(ct_point,1){antécédent};end;
+		ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParRotAngle3pt:begin ct1(ct_point,2);
 		ct3(ct_angle3pts,4,3,5){sommet en 3};
-		ct1(ct_point,1){antécédent};end;
+		ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParSimilitudeCentreAngleRapport:begin ctUA;ct1(ct_point,2);{centre}
 		ct2(ct_expr,1,3);{angle}ct2(ct_expr,2,4);{rapport}
 		if (codeErreur<er_lim)and expr[2].expressionConstante and(coef[4]=0)then
 			ligErr(er_rapportSimilitudeNonValable,3);
-		ct1(ct_point,1){antécédent};end;
+		ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParSimilitudeCentrePointImage:begin ct1(ct_point,2);{centre}
-		ct1(ct_point,3);{antecedent modèle};ct1(ct_point,4);{image modèle};
+		ct1(ct_point,3);{antecedent modÃ¨le};ct1(ct_point,4);{image modÃ¨le};
 		if (ante[2]=ante[3])or(ante[2]=ante[4]) then
 			ligErr(er_RapportSimilitudeNonValable,1);
-		ct1(ct_point,1){antécédent};end;
+		ct1(ct_point,1){antÃ©cÃ©dent};end;
  cm_ParProjectionSurDroiteParallelementADroite:begin ct2(ct_droite,2,3);ct2(ct_droite,4,5);
-    ct1(ct_point,1){antécédent};end;
+    ct1(ct_point,1){antÃ©cÃ©dent};end;
 
 
-{contrôle des cercles}
+{contrÃ´le des cercles}
 	cm_CerCentrePoint:begin ct1(ct_point,1){centre};
 		ct1(ct_point,2){point du cercle};end;
 	cm_CerCirconscrit,cm_CerInscrit:ct3(ct_triangle,1,2,3);
@@ -1793,23 +1793,23 @@ case codeOption of
 		ct2(ct_distance,1,4){rayon};end;
 	cm_CerImage:begin ct1(ct_cercle,1);ct1(ct_transformation,2);end;
 
-{contrôle des arcs}
-	cm_DemiCercle:begin ct1(ct_point,1){origine};ct1(ct_point,2){extrémité};end;
+{contrÃ´le des arcs}
+	cm_DemiCercle:begin ct1(ct_point,1){origine};ct1(ct_point,2){extrÃ©mitÃ©};end;
 	cm_ArcDefiniParCercle:begin ct1(ct_cercle,3);
-		ct1(ct_point,1){origine};ct1(ct_point,2){extrémité};
+		ct1(ct_point,1){origine};ct1(ct_point,2){extrÃ©mitÃ©};
 		{if (codeErreur=0)and not arcValide(fig,obj.code,ante[1],ante[2],ante[3])
 			then codeErreur:=er_pointNonSurCercle;}
 		end;
 	cm_ArcDefiniParCentre:begin ct1(ct_point,3){centre};
-		ct1(ct_point,1){origine};ct1(ct_point,2){extrémité};
+		ct1(ct_point,1){origine};ct1(ct_point,2){extrÃ©mitÃ©};
 		{if (niveauControle>1)and(codeErreur=0)and not
 			arcValide(fig,obj.code,ante[1],ante[2],ante[3])then
 	codeErreur:=er_distanceAuCentre;}
 		end;
 
-{contrôle des courbes}
+{contrÃ´le des courbes}
 	cm_CourbeLieu:begin ct1(ct_pilote,2);
-		ct1(ct_point,1){point piloté};ct2(ct_expr,1,1){NbPt max};
+		ct1(ct_point,1){point pilotÃ©};ct2(ct_expr,1,1){NbPt max};
 		if (codeErreur<er_lim)and expr[1].expressionConstante and
 			((coef[1]>NbPCmaxPC)or(coef[1]<20)or(coef[1]<>round(coef[1])))
 			then ligErr(er_decoupageIncorrect,3);
@@ -1827,8 +1827,8 @@ case codeOption of
 			obj.noPC:=round(coef[1]) else obj.noPC:=NbPCmaxPC;
 		end;
 	cm_CourbeParametree:begin ct1(ct_repere,1);
-		ct2(ct_muette,4,5);{paramètre pour les expressions 4 et 5}
-		ct2(ct_exprFonc,4,5){abscisse};ct2(ct_exprFonc,5,6){ordonnée};
+		ct2(ct_muette,4,5);{paramÃ¨tre pour les expressions 4 et 5}
+		ct2(ct_exprFonc,4,5){abscisse};ct2(ct_exprFonc,5,6){ordonnÃ©e};
 		ct2(ct_bornes,1,3){bornes};ct2(ct_expr,3,1){NbPt max};
 		if (codeErreur<er_lim)and expr[3].expressionConstante and
 		 ((coef[1]>NbPCmaxPC)or(coef[1]<20)or(coef[1]<>round(coef[1])))
@@ -1855,10 +1855,10 @@ case codeOption of
 			obj.noPC:=round(coef[1]) else obj.noPC:=NbPCmaxPC;
 		end;
 	cm_GrapheSuite:begin ct1(ct_repere,1);ct1(ct_suite,2);
-		ct2(ct_bornes,1,3){bornes};coef[1]:=0;{inutilisé}
+		ct2(ct_bornes,1,3){bornes};coef[1]:=0;{inutilisÃ©}
 		obj.noPC:=NbPCmaxPC;end;
 
-{contrôle des polygones}
+{contrÃ´le des polygones}
 	cm_PolygoneParSommets:begin controleSommetsPolygone(fig,
 		isoleDonnee(donnees),niveauControle,NbAnte,ante,codeErreur);
 		if codeErreur<er_lim then obj.noPC:=NbAnte;
@@ -1886,7 +1886,7 @@ case codeOption of
 			ligErr(er_AetBtousDeuxNuls,1);
 		end;
 
-{contrôle des segments, demi-droites et droites}
+{contrÃ´le des segments, demi-droites et droites}
 	cm_Segments,cm_DemiDroites,cm_Droites2pts:controleLignes2pts
 		(fig,obj.code,donnees,niveauControle,NbAnte,ante,codeErreur);
   cm_demiDroiteNommee:begin ct1(ct_point,1);ct1(ct_point,2);end;
@@ -1906,7 +1906,7 @@ case codeOption of
 		ct1(ct_exprVect,1);{vecteur unitaire}
 		ct2(ct_expr,2,7);{pas de graduation}end;
   cm_DroiteNommeeDeuxPoints:ct2(ct_droite,1,2);
-{contrôle des cadres, rectangles, repères, vecteurs, unités de longueur}
+{contrÃ´le des cadres, rectangles, repÃ¨res, vecteurs, unitÃ©s de longueur}
 	cm_Cadre,cm_RectDiagonale:ct2(ct_Segment2ptsDiff,1,2);
 	cm_RectNumerique:begin ct1(ct_repere,1);{controler si orthogonal}
 		ct2(ct_expr,1,5){Xgauche};ct2(ct_expr,2,6){Ybas};
@@ -1924,13 +1924,13 @@ case codeOption of
 	cm_VecteurRepere:begin ct1(ct_repere,1);ct2(ct_expr,1,3);ct2(ct_expr,2,4);end;
   cm_vecteurRepereAffixe:ct2(ct_exprComplexe,1,1);{affixe}
 
-{contrôle des scalaires}
+{contrÃ´le des scalaires}
 	cm_CalculAlgebrique:ct2(ct_expr,1,1);
   cm_indicePremierNul:ct1(ct_suite,1);
 	cm_VariableEntiere:begin ct2(ct_bornes,1,2){bornes};
 		if codeErreur<er_lim then begin decLigneEtudiee;{init pas clavier}
 			donnees:='1;'+donnees;ct2(ct_expr,3,5);end;
-			coef[1]:=0;{pour le cas où l'objet serait HS}
+			coef[1]:=0;{pour le cas oÃ¹ l'objet serait HS}
 		if niveauControle=0 then coef[4]:=paramob1 else Coef[4]:=random;end;
 	cm_variableEntiereLibre:begin {init pas clavier}
 		donnees:='1;'+donnees;ct2(ct_expr,1,2);decLigneEtudiee;
@@ -1964,7 +1964,7 @@ case codeOption of
   cm_FonctionExpression3var:begin ct1(ct_muette,1);ct1(ct_muette2,1);
   	ct1(ct_muette3,1);ct2(ct_exprFonc3,1,1);end;
   cm_fonctionDefinieParValeurs:controleDonneePartielle(ct_avecSans,0,0,0);
-  {contrôles numériques dans C}
+  {contrÃ´les numÃ©riques dans C}
   cm_affixePoint:ct1(ct_point,1);
   cm_affixeVecteur:ct1(ct_exprVect,1);
   cm_expressionComplexe:ct2(ct_exprComplexe,1,1);
@@ -1978,10 +1978,10 @@ case codeOption of
 		if codeOption<>cm_suiteNonRecurrente then
 			ct2(ct_expr,3,6);{E3/CR6 premier terme}
 		if codeOption=cm_suiteRecurrenteDordre2 then
-			ct2(ct_expr,4,7);{E4/CR7 deuxième terme}
+			ct2(ct_expr,4,7);{E4/CR7 deuxiÃ¨me terme}
 		controleDefinitiondeLaSuite(fig,blocdonnees);{U(n)=...}
 		end;
-{contrôle des transformations}
+{contrÃ´le des transformations}
 	cm_Translation:begin ct1(ct_exprVect,1);
 		coef[1]:=1;coef[2]:=0;coef[4]:=0;coef[5]:=1;end;
 	cm_TranslationPointImage:begin ct1(ct_point,1);ct1(ct_point,2);
@@ -1996,7 +1996,7 @@ case codeOption of
 		 then ligErr(er_rapportHomothetieNonValable,2);
 		end;
 	cm_HomothetieDefinieParImage:begin ct1(ct_point,1){centre};
-		ct1(ct_point,2){antécédent particulier};
+		ct1(ct_point,2){antÃ©cÃ©dent particulier};
 		ct1(ct_point,3);coef[2]:=0;coef[4]:=0;
 		if ante[1]=ante[2] then ligErr(er_antecedentDifferentDuCentre,2);
 		if ante[1]=ante[3] then ligErr(er_rapportHomothetieNonValable,3);
@@ -2013,7 +2013,7 @@ case codeOption of
 		if (codeErreur<er_lim)and expr[2].expressionConstante and(coef[8]=0)then
 			ligErr(er_rapportSimilitudeNonValable,3);end;
 	cm_SimilitudeCentrePointImage:begin ct1(ct_point,1){centre};
-		ct1(ct_point,2){antécédent};ct1(ct_point,3);{image}
+		ct1(ct_point,2){antÃ©cÃ©dent};ct1(ct_point,3);{image}
 		if (ante[1]=ante[2])or(ante[1]=ante[3]) then
 			ligErr(er_pointsDifferentsExiges,1);end;
 
@@ -2091,22 +2091,22 @@ case codeOption of
 	cm_ComTrace,cm_comTraceAlaDemande:begin controleDonneePartielle(ct_listeTracables,0,0,0);
 		ctTouche;end;
 	cm_ComCreationIterative:begin controleDonneePartielle(ct_liste,0,0,0);
-		{L1 liste des objets à reproduire de 1 à obj.nuPC}
+		{L1 liste des objets Ã  reproduire de 1 Ã  obj.nuPC}
 		if codeErreur>er_lim then exit;
 		for i:=1 to NbAnte do if OC[ante[i]].genre in [ge_affichage,ge_commande]
 			then begin codeErreur:=er_objetNonReproductible;exit;end;
-		obj.nuPC:=NbAnte;{obj.nuPC nombre des objets à reproduire}
+		obj.nuPC:=NbAnte;{obj.nuPC nombre des objets Ã  reproduire}
 		controleDonneePartielle(ct_ajouteListe,0,0,0);
-		{L2 liste des antécédents à remplacer de obj.nuPC+1 à obj.nuPC+nb1}
+		{L2 liste des antÃ©cÃ©dents Ã  remplacer de obj.nuPC+1 Ã  obj.nuPC+nb1}
 		if codeErreur>er_lim then exit;
-		nb1:=NbAnte-obj.nuPC;{nb1 nombre des antécédents à remplacer}
-		{contrôle L1 et L2 disjointes}
+		nb1:=NbAnte-obj.nuPC;{nb1 nombre des antÃ©cÃ©dents Ã  remplacer}
+		{contrÃ´le L1 et L2 disjointes}
 		ensListe:=[];for i:=1 to obj.nuPC do include(ensListe,ante[i]);{L1}
 		for i:=obj.nuPC+1 to obj.nuPC+nb1 do if ante[i] in ensListe then begin
 			nomConteste:=nomOCavecVecEtCrochets(ante[i]);
 			codeerreur:=er_listesNonDisjointesDansCommandeIterative;
 			exit;end;
-		{contrôle des liens entre L1 et L2}
+		{contrÃ´le des liens entre L1 et L2}
 		for i:=obj.nuPC+1 to obj.nuPC+nb1 do include(ensListe,ante[i]);{L1+L2}
 		for i:=1 to obj.nuPC do begin ensembleAntecedents(fig,ante[i],ensAnte);
 			if ensAnte*ensListe=[] then begin
@@ -2115,11 +2115,11 @@ case codeOption of
 			end;
 		ensListe:=[];
 		for i:=1 to obj.nuPC do begin ensembleAntecedents(fig,ante[i],ensAnte);
-			ensListe:=ensListe+ensAnte;end;{ensemble des antécédents de L1}
+			ensListe:=ensListe+ensAnte;end;{ensemble des antÃ©cÃ©dents de L1}
 		for i:=obj.nuPC+1 to obj.nuPC+nb1 do if not(ante[i] in ensListe) then
 			begin nomConteste:=nomOCavecVecEtCrochets(ante[i]);
 				codeErreur:=er_dependanceDirecteBisDansCommandeIterative;exit;end;
-		controleDonneePartielle(ct_ajouteListe,0,0,0);{remplaçants}
+		controleDonneePartielle(ct_ajouteListe,0,0,0);{remplaÃ§ants}
 		if codeErreur>er_lim then exit;nb2:=NbAnte-nb1-obj.nuPC;
 		if (nb1=0)or(nb2=0)or(nb1<>nb2) then begin
 			codeErreur:=er_listesIncompatibles;exit;end;
@@ -2138,21 +2138,21 @@ case codeOption of
 		ctTouche;end;
 	cm_comSelection:begin ct1(ct_libre,1);ctTouche;end;
 	cm_comRepetition:begin controleDonneePartielle(ct_listeCommandes,0,0,0);
-		ct2(ct_expr,1,1){nombre de répétitions};
+		ct2(ct_expr,1,1){nombre de rÃ©pÃ©titions};
 		if (codeErreur<er_lim)and(expr[1].expressionConstante)
 			and((coef[1]<1)or(coef[1]>1E8)or(coef[1]<>round(coef[1])))
 				 then ligErr(er_ValeurIncorrecte,2);
-		ct2(ct_expr,2,2){période minimum};
+		ct2(ct_expr,2,2){pÃ©riode minimum};
 		if (codeErreur<er_lim)and(expr[2].expressionConstante)
 			and((coef[2]<20)or(coef[2]>60000)or(coef[2]<>round(coef[2])))
 				 then ligErr(er_ValeurIncorrecte,3);
 		ctTouche;end;
 	cm_comNettoyageTraces:ctTouche;
-  cm_comTableauDeValeurs:begin controleVariablesEtDecimales(fig,blocDonnees){variables et décimales};
+  cm_comTableauDeValeurs:begin controleVariablesEtDecimales(fig,blocDonnees){variables et dÃ©cimales};
     ct2(ct_expr,1,1){valeur initiale};ct2(ct_expr,2,2){pas de variation};
     ct2(ct_expr,3,3){nombre de lignes};ctTouche;
     end;
-	{contrôle de la chaine de modification des paramètres de pilotage}
+	{contrÃ´le de la chaine de modification des paramÃ¨tres de pilotage}
 	cm_ModifierParametresPilotage:begin ct2(ct_expr,1,1);
 		if (codeErreur<er_lim) and expr[1].expressionConstante and(coef[1]<=0) then
 			ligErr(er_pasDePilotagePositif,1);
@@ -2161,7 +2161,7 @@ case codeOption of
 			and expr[1].expressionConstante and(coef[1]<>round(coef[1])) then
 			ligErr(er_pasDePilotageEntier,1);
 		end;
-	{contrôle des objets donnés}
+	{contrÃ´le des objets donnÃ©s}
 	cm_pointDonne,cm_droiteDonnee,cm_cercleDonne,cm_reelDonne,cm_vecteurDonne,
 	cm_repereDonne,cm_uniteDeLongueurDonnee,cm_transformationDonnee,cm_arcDonne,
   cm_fonctionDonnee,cm_suiteDonnee,cm_fonction2variablesDonnee,cm_fonction3variablesDonnee,
@@ -2173,12 +2173,12 @@ case codeOption of
 
 with obj do if not(codeOption in [cm_Segments,cm_DemiDroites,cm_Droites2pts,
 	cm_ModifierParametresPilotage]) then
-	controleDonneePartielle(genre,0,0,0);{contrôle du nom  de l'objet créé}
-{contrôle d'une UL éventuelle en rab}
+	controleDonneePartielle(genre,0,0,0);{contrÃ´le du nom  de l'objet crÃ©Ã©}
+{contrÃ´le d'une UL Ã©ventuelle en rab}
 if (codeErreur<er_lim)and ULnecessaire and not ULdejaFournie then
 	if UniteLongueurUnique then obj.nuUL:=7
 	else begin CtUL;if (codeErreur>er_lim) then codeErreur:=er_ULaPreciser;end;
-{contrôles spéciaux}
+{contrÃ´les spÃ©ciaux}
 if (codeErreur<er_lim)and(obj.genre=ge_commande)
 	and  toucheDejaUtilisee(fig,obj.Touche,numObj) and(niveauControle=4)
 	and not confirmeGroupementDecommandes
@@ -2207,7 +2207,7 @@ procedure controleAffectation(fig:PfigureGeoplan;numLibre:byte;X,Y:real;
 	var param1,param2:real;var codeErreur:word);
 var i,n1,n2:byte;
 		X1,Y1,X2,Y2,Nmin,ZZ:real;coe:real;valable:boolean;
-		function cardinalDintervalle:real;{pour variable entière sur intervalle}
+		function cardinalDintervalle:real;{pour variable entiÃ¨re sur intervalle}
 	var Xmax,Xmin,Nmax:real;
 	begin with fig^ do begin Xmin:=CR2(NumLibre);Xmax:=CR3(numLibre);
 		if Xmin>Xmax then begin Nmin:=Xmin;Xmin:=Xmax;Xmax:=Nmin;end;
@@ -2289,11 +2289,11 @@ case code of
 			codeErreur:=er_affectationImpossible;exit;end
 		else begin{on sort, mais le pilotage est en boucle, il faut rentrer
 		en respectant le modulo}
-			Y2:=cardinalDintervalle;{nombre d'éléments de l'intervalle}
+			Y2:=cardinalDintervalle;{nombre d'Ã©lÃ©ments de l'intervalle}
 			if Y2=0 then begin codeErreur:=er_affectationImpossible;exit;end;
-			X2:=X2-Nmin;{écart par rapport au minimum}
+			X2:=X2-Nmin;{Ã©cart par rapport au minimum}
 			Y1:=X2/Y2;{nombre de fois qu'il faut retirer le cardinal}
-			{troncage adéquat de la valeur obtenue}
+			{troncage adÃ©quat de la valeur obtenue}
 			if (Y1>0) then Y1:=trunc(Y1) else begin ZZ:=trunc(Y1);
 				if ZZ>Y1 then ZZ:=ZZ-1;Y1:=ZZ;end;
 			X2:=X2+Nmin-Y1*Y2;
@@ -2305,19 +2305,19 @@ case code of
 end;end;
 {-----------------------------------------------------------------}
 function texteExpression(fig:PfigureGeoplan;numEx:word;pourDessin:boolean):string;
-{numEx: n° de l'expr à écrire}
+{numEx: nÂ° de l'expr Ã  Ã©crire}
 var i,po,num:byte;texte1,texte2,ls,lf:shortString;
 		c,ci,cj:char;ch:chaine10;j:word;
 begin texte1:='';texte2:='';
 with fig^,Ex[NumEx] do begin
 	if EXnoCH>0 then for j:=ExNuCh to ExNuCh+ExNoCh-1 do	texte1:=texte1+CHEX[j];
-	{texte1 est le texte de l'expression où les var sont codées}
+	{texte1 est le texte de l'expression oÃ¹ les var sont codÃ©es}
   lf:='';ls:='';if pos(sp_i,texte1)>0 then ls:='i,';
   remplaceSp_i(texte1);
   if pourDessin then remplaceConjBar(texte1);
 	if pourDessin then remplacePetit2(texte1);
 	if ExnoBC=0 then texte2:=texte1 {expr constante ex 3+sqrt(2)}
-	else  {il y a au moins un antécédent}  begin
+	else  {il y a au moins un antÃ©cÃ©dent}  begin
 		if pourDessin then begin {rajouteDist}
 			po:=1;
 			while po<length(texte1) do begin
@@ -2330,25 +2330,25 @@ with fig^,Ex[NumEx] do begin
 			inc(po);end;
 		end;
 		if pourDessin then for i:=1 to BC[EXnuBC+1] do begin
-		 {récolte des noms des antécédents pour le dessin}
+		 {rÃ©colte des noms des antÃ©cÃ©dents pour le dessin}
 			num:=BC[EXnuBC+2+i];case OC[num].genre of
 				ge_fonction,ge_fonctionA2variables,ge_fonctionA3variables,
           ge_fonctionDeCdansC:lf:=lf+nomOc(num)+',';
 				ge_scalaire,ge_suite,ge_complexe:ls:=ls+nomOc(num)+',';end;end;
 		for i:=1 to length(texte1) do begin c:=texte1[i];
 			if (c in ['A'..'Z']) then begin num:=BC[ExnuBC+3+ord(c)-65];
-					{numéro de l'antécédent correspondant à la lettre}
-				texte2:=texte2+nomOc(num);{remplacer la lettre par le nom de l'antécédent}
+					{numÃ©ro de l'antÃ©cÃ©dent correspondant Ã  la lettre}
+				texte2:=texte2+nomOc(num);{remplacer la lettre par le nom de l'antÃ©cÃ©dent}
 				if pourDessin and (OC[num].genre=ge_suite) then
 						texte2:=texte2+sp_indice;
 				end else texte2:=texte2+c;
 			end;{for}
-		end;{cas général}
+		end;{cas gÃ©nÃ©ral}
 	end;
 if pourDessin then begin
 	parentheseTermeSuite(texte2);
-  if ls<>'' then Delete(ls,length(ls),1); {retirer la virgule à la fin}
-  if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule à la fin}
+  if ls<>'' then Delete(ls,length(ls),1); {retirer la virgule Ã  la fin}
+  if lf<>'' then Delete(lf,length(lf),1); {retirer la virgule Ã  la fin}
   if ls<>'' then begin texte2:=texte2+#255+'s:'+ls; {#255 remplace provisoirement ;}
 		if lf<>'' then texte2:=texte2+#255+'f:'+lf;
 		end else if lf<>'' then texte2:=texte2+#255+'f:'+lf;
@@ -2363,19 +2363,19 @@ begin codeErreur:=0;
 {1/ on teste si c'est un objet existant de la figure}
 controleObjetExistantSansGenre(fig,donnee,nivControle,n1,codeErreur);
 if codeErreur<er_lim then begin result:=fig^.OC[n1].genre;exit;end;
-{2/ on teste si c'est une droite définie par 2 points}
+{2/ on teste si c'est une droite dÃ©finie par 2 points}
 codeErreur:=0;
 if (donnee[1]='(')and(donnee[length(donnee)]=')') then begin
 	controleDroitePossible(fig,donnee,nivControle,n1,n2,codeErreur);
 	if codeErreur<er_lim then begin result:=ge_droite;exit;end;
 	end;
-{3/ On teste si c'est un segment défini par 2 points}
+{3/ On teste si c'est un segment dÃ©fini par 2 points}
 codeErreur:=0;
 if (donnee[1]='[')and(donnee[length(donnee)]=']') then begin
 	controleSegmentPossible(fig,donnee,nivControle,true,n1,n2,codeErreur);
 	if codeErreur<er_lim then begin result:=ge_segment;exit;end;
 	end;
-{4/ On teste si c'est une demi-droite définie par 2 points}
+{4/ On teste si c'est une demi-droite dÃ©finie par 2 points}
 codeErreur:=0;
 if (donnee[1]='[')and(donnee[length(donnee)]=')') then begin
 	controleDemiDroite(fig,donnee,nivControle,n1,n2,codeErreur);
@@ -2386,7 +2386,7 @@ if (donnee[1]='[')and(donnee[length(donnee)]=')') then begin
 new(expr);
 with expr^ do begin niveauControleExp:=nivControle;NbVarMu:=0;
   texteformule:=donnee;
-	{5/a/numérique}{genreResultat:=ge_scalaire;
+	{5/a/numÃ©rique}{genreResultat:=ge_scalaire;
 	analyseExpression(fig,expr,false,codeErreur);
 	if codeErreur<er_lim then begin result:=ge_scalaire;
 		dispose(expr);exit;end;
@@ -2400,7 +2400,7 @@ with expr^ do begin niveauControleExp:=nivControle;NbVarMu:=0;
 		dispose(expr);exit;end;
 	end;{with expr^}
 {dispose(expr);
-{6/ on teste si ce pourrait être un nom d'objet inexistant}
+{6/ on teste si ce pourrait Ãªtre un nom d'objet inexistant}
 result:=0;
 end;
 {-----------------------------------------------------------------}

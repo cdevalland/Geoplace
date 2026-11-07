@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 13-10-2002}
 unit GEDesFig;
@@ -38,7 +38,7 @@ uses Windows,math,SysUtils,Messages,clipbrd,GCconst,GEconst,baseType,baseProc,
 	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEImpor,gectexpr;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
-type {** types pour le dessin définitif **}
+type {** types pour le dessin dÃ©finitif **}
 	arrayPtAretes=array[1..NbAretesMax] of Tpoint;
 
 	PpointAdessiner=^TpointAdessiner;
@@ -75,7 +75,7 @@ type {** types pour le dessin définitif **}
 				placeMarque:Tpoint;
 				directionAxe:byte;
 	{1 vertical 2 horizontal 3 fortement montant 4 fortement descendant
-	 5 faiblement montant 6 faiblement descendant 0 de bout:ne pas écrire}
+	 5 faiblement montant 6 faiblement descendant 0 de bout:ne pas Ã©crire}
 			end;{19 octets}
 
 	 PdroitegradueeAdessiner=^TdroiteGradueeAdessiner;
@@ -86,11 +86,11 @@ type {** types pour le dessin définitif **}
 		 Pn:Tpoint;{position de x,y ou z, s'il y a lieu}
 		 nomVisible:boolean;
 		 nom:char;
-		 {directionAxe:byte;{code de 1 à 6}
+		 {directionAxe:byte;{code de 1 Ã  6}
 		 Ptd:array[1..50] of Tpoint;{graduations ordinaires}
-		 grcache:array[1..50] of boolean;{indique si ces graduations sont cachées}
+		 grcache:array[1..50] of boolean;{indique si ces graduations sont cachÃ©es}
 		 NbGrD:byte;{nombre de graduations ordinaires}
-		 {NbChif:byte;{nombre de graduations chiffrées}
+		 {NbChif:byte;{nombre de graduations chiffrÃ©es}
 		 {placeMarque:array[1..5] of Tpoint;
 		 texte:array[1..5] of chaine10;
 		 chifCache:array[1..5] of boolean;}
@@ -100,7 +100,7 @@ type {** types pour le dessin définitif **}
 		 TaffichageAdessiner=record
 			 EGD:TgroupeDessin;
 			 typ:byte;
-			 xG,yH:integer;{coordonnées écran du coin haut-gauche de l'affichage}
+			 xG,yH:integer;{coordonnÃ©es Ã©cran du coin haut-gauche de l'affichage}
 			 largeurAffichage,hauteurAffichage,yHautAffichage:integer;
 			 texteAafficher:mot;
 			end;
@@ -124,13 +124,13 @@ type {** types pour le dessin définitif **}
 
 
 var deplacementAffichageEnCours:boolean;numeroAffichageAdeplacer:byte;
-		{variables utilisées par GPsouris}
+		{variables utilisÃ©es par GPsouris}
 		dessinPartiel:boolean;
 		decalageHorizontal,decalageVertical:integer;{si dessin partiel}
-		{utilisés pour du simple dessin dans un DC
-		par la procédure dessineFigureDapresTexte de GPcharge}
+		{utilisÃ©s pour du simple dessin dans un DC
+		par la procÃ©dure dessineFigureDapresTexte de GPcharge}
 		echelleSpecialeEnCours:boolean;echelleAappliquer:real;
-			{pour un changement d'échelle dans une copie ou une impression}
+			{pour un changement d'Ã©chelle dans une copie ou une impression}
 		largCadreImpressionCopie,hautCadreImpressionCopie:integer;
 
 
@@ -185,24 +185,24 @@ function PbAvecAffichages(aDC:hDC;fig:PfigureGeospace):byte;export;
 procedure appliqueOrientation(fig:PfigureGeospace;angV,angH,angF:real); export;
 procedure transmetOrientation(fig:PfigureGeospace);
 procedure initialisationCoefficientsPourDessin(fig:PfigureGeospace);
-{à faire à l'initialisation
-	ou après exécution d'une phrase concernant le repère
-	ou en cas de changement de dimension de fenêtre
+{Ã  faire Ã  l'initialisation
+	ou aprÃ¨s exÃ©cution d'une phrase concernant le repÃ¨re
+	ou en cas de changement de dimension de fenÃªtre
 	ou en cas de zoom
-	ou en cas de rotation du repère}
+	ou en cas de rotation du repÃ¨re}
 procedure enregistreVue(fig:PfigureGeospace);
 procedure appliqueOrientationEtEnregistre(fig:PfigureGeospace;angV,angH,angF:real);
 procedure prepareTourneFigure(fig:PfigureGeospace;xn,yn,zn,ang:real);
 function tourneFigure(fig:PfigureGeospace;xn,yn,zn,ang:real):boolean;
-{vecteur unitaire, coordonnées absolues, angle en radians}
+{vecteur unitaire, coordonnÃ©es absolues, angle en radians}
 function tourneFigureEtEnregistre(fig:PfigureGeospace;xn,yn,zn,ang:real):boolean;
-{vecteur unitaire, coordonnées absolues, angle en radians}
+{vecteur unitaire, coordonnÃ©es absolues, angle en radians}
 procedure tourneFigureRelatif(fig:PfigureGeospace;xn,yn,zn,ang:real);
-{vecteur unitaire, coordonnées relatives à Rxyz, angle en radians}
+{vecteur unitaire, coordonnÃ©es relatives Ã  Rxyz, angle en radians}
 procedure metVecteurDeBout(fig:PfigureGeospace;xn,yn,zn:real);
-{vecteur unitaire, coordonnées relatives à Rxyz}
+{vecteur unitaire, coordonnÃ©es relatives Ã  Rxyz}
 procedure metVecteurDeBoutParEtapes(fig:PfigureGeospace;xn,yn,zn:real;NbFois:byte);
-{vecteur unitaire, coordonnées relatives à Rxyz}
+{vecteur unitaire, coordonnÃ©es relatives Ã  Rxyz}
 procedure metPlanDeFaceParEtapes(fig:PfigureGeospace;xn,yn,zn:real;NbFois:byte);
 function glisseFigure(fig:PfigureGeospace;dx,dy:real):boolean;
 function vuePrecedente(fig:PfigureGeospace):boolean;
@@ -254,8 +254,8 @@ with OC[i] do	if (genre=ge_affichage)and GD.Adessiner then begin
 IlyaUnAffichageAdessiner:=false;end;
 
               {**********  COULEUR *********}
-{procedure concernant la couleur qui tient compte du fond, à partir du byte de
- couleur de chaque objet, on associe un TcolorRef par l'intermédiaire de la
+{procedure concernant la couleur qui tient compte du fond, Ã  partir du byte de
+ couleur de chaque objet, on associe un TcolorRef par l'intermÃ©diaire de la
  function COUL de baseProc}
 function AdapteCouleurRVB(color:integer):longInt;
 begin if not GPtableDesVariablesPartagees^.fondNoirDansGeoplace then result:=color
@@ -267,7 +267,7 @@ end;end;
 {-----------------------------------------------------------------}
 
 
-	 {******  PROCEDURES DE TRACE  (indépendantes de la figure) }
+	 {******  PROCEDURES DE TRACE  (indÃ©pendantes de la figure) }
 
 procedure line(DC:HDC;X1,Y1,X2,Y2:integer);
 begin moveTo(DC,X1,Y1);lineTo(DC,X2,Y2);end;
@@ -286,7 +286,7 @@ if ((lr=2)and not(nom[2] in ['''','"']))or(lr>2) then inc(hauteur,haut div 2);
 end;
 {-----------------------------------------------------------------}
 procedure marqueNom(DC:HDC;Xnom,Ynom:integer;nom:mot;alias,enGros:boolean);
-var posi,dcai:byte;{dernier caractère avant indice}
+var posi,dcai:byte;{dernier caractÃ¨re avant indice}
 begin 
 if alias then begin
 	if passageEnGrosCaracteres then begin
@@ -333,10 +333,10 @@ for i:=premOC to NbOC do if (EL[i]<>nil)and(OC[i].genre=ge_point) then
 	dimNomEcran(nomD,largeurNom,hauteurNom);place:=Pn;
 	if not placeLibre then begin {on essaie plus haut ou plus bas}
 		if pn.y<Pt.y then place.y:=Pt.y+2 else place.y:=Pt.y-hauteurNom-2;
-		if not placeLibre then begin {on essaie plus à droite ou à gauche}
-			place.y:=Pn.y;{on remet en état sur haut/bas}
+		if not placeLibre then begin {on essaie plus Ã  droite ou Ã  gauche}
+			place.y:=Pn.y;{on remet en Ã©tat sur haut/bas}
 			if pn.x<pt.x then place.x:=Pt.x+2 else place.x:=Pt.x-largeurNom-3;
-				if not placeLibre then begin {on prend le quatrième coin}
+				if not placeLibre then begin {on prend le quatriÃ¨me coin}
 					if pn.y<Pt.y then place.y:=Pt.y+2 else place.y:=Pt.y-hauteurNom-2;
 					Pn:=place;enregistre;continue;
 				end else begin Pn:=place;continue;end;
@@ -600,10 +600,10 @@ if g<0 then g:=0;if h<0 then h:=0;if d>largCadre then d:=largCadre;
 if b>hautCadre then b:=hautCadre;
 coinGaucheImpressioncopie:=g;coinHautImpressionCopie:=h;
 largCadreImpressionCopie:=d-g+1;hautCadreImpressionCopie:=b-h+1;
-gaucheAimprimerCopier:=g;{en pixel écran}
-HautAimprimerCopier:=h; {en pixel écran}
-LargeurAimprimerCopier:=d-g+1; {en pixel écran}
-HauteurAimprimerCopier:=b-h+1; {en pixel écran}
+gaucheAimprimerCopier:=g;{en pixel Ã©cran}
+HautAimprimerCopier:=h; {en pixel Ã©cran}
+LargeurAimprimerCopier:=d-g+1; {en pixel Ã©cran}
+HauteurAimprimerCopier:=b-h+1; {en pixel Ã©cran}
 end;end;
 {-----------------------------------------------------------------}
 procedure calculeCadresEcran(fig:PfigureGeospace);
@@ -645,7 +645,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure placeChiffres(DC:HDC;texte:chaine10;directionAxe:byte;
 												var placeTexte:Tpoint);
-{à l'entrée, placeTexte doit correspondre au point sur l'axe}
+{Ã  l'entrÃ©e, placeTexte doit correspondre au point sur l'axe}
 var largeur,hauteur:word;
 begin {dimTex:=getTextExtent(DC,@texte[1],length(texte));}
 largeur:=larg*length(texte);hauteur:=haut;
@@ -660,7 +660,7 @@ with placeTexte do case directionAxe of
 end;
 {-----------------------------------------------------------------}
 function codeDirectionAxe(XV,YV:integer):byte;
-{XV,YV vecteur de même longueur que l'axe en coordonnées écran}
+{XV,YV vecteur de mÃªme longueur que l'axe en coordonnÃ©es Ã©cran}
 begin if (abs(XV)<20)and(abs(YV)<20) then codeDirectionAxe:=0
 	{de bout: ne pas graduer, ni chiffrer, ni nommer}else
 if XV=0 then codeDirectionAxe:=1 {vertical} else
@@ -690,8 +690,8 @@ begin with fig^ do begin
 end;end;
 {-----------------------------------------------------------------}
 function PbAvecAffichages(aDC:hDC;fig:PfigureGeospace):byte;
-{valeurs: 0 si pas de pb, 1 si affichages trop serrés et 2 si la cloison est trop haute,}
-{fonction utilisée pour l'impression ou la copie}
+{valeurs: 0 si pas de pb, 1 si affichages trop serrÃ©s et 2 si la cloison est trop haute,}
+{fonction utilisÃ©e pour l'impression ou la copie}
 var i,j,NbAff:byte;
 		Aff:array[1..50] of byte;
 		RectI,RectJ,RectInter:TRect;
@@ -730,7 +730,7 @@ begin with fig^,PBlocDessin(blocADessiner)^ do begin
 end;end;
 {-----------------------------------------------------------------}
 
-{**** Procédures de dessin corrigées par un éventuel changement d'échelle}
+{**** ProcÃ©dures de dessin corrigÃ©es par un Ã©ventuel changement d'Ã©chelle}
 function pointDehors(X,Y:integer):boolean;
 begin with cadreEnCours do
 pointDehors:=(X<left)or(X>right)or(Y<top)or(Y>bottom);end;
@@ -748,12 +748,12 @@ begin appliqueEchellePC(pc1,X1,Y1);appliqueEchellePC(pc2,X2,Y2);
 lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
 procedure lineCorrigeSpecial(DC:HDC;X1,Y1,X2,Y2:integer);
-{Pour une cloison à ne pas déplacer verticalement malgré l'échelle spéciale}
+{Pour une cloison Ã  ne pas dÃ©placer verticalement malgrÃ© l'Ã©chelle spÃ©ciale}
 begin if echelleSpecialeEnCours then begin appliqueEchelleX(X1);
 appliqueEchelleX(X2);end;lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
 procedure lineCorrigeImpression(DC:HDC;X,Y,dX,dY:integer);
-{Pour les traits de graduation : on ne fait pas l'homothétie sur le dX et dY}
+{Pour les traits de graduation : on ne fait pas l'homothÃ©tie sur le dX et dY}
 begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);
  lineSi(DC,X,Y,X+dX,Y+dY);end;
 {-----------------------------------------------------------------}
@@ -856,18 +856,18 @@ begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);if pointDehors(X,Y) 
 marqueNom(DC,X,Y,nom,alias,enGros);end;
 {-----------------------------------------------------------------}
 procedure marqueNomPointImpression(DC:HDC;Pt,Pn:TPoint;nom:mot;alias,enGros:boolean);
-{on fait le changement avec EchelleAAppliquer sur Pt, mais de la même façon sur Pn}
-var xP,yP,dx,dy:integer;{coordonnées du point et du coin haut gauche du nom,
-écarts entre les deux}
+{on fait le changement avec EchelleAAppliquer sur Pt, mais de la mÃªme faÃ§on sur Pn}
+var xP,yP,dx,dy:integer;{coordonnÃ©es du point et du coin haut gauche du nom,
+Ã©carts entre les deux}
 begin xP:=Pt.X;yP:=Pt.Y;dx:=Pn.X-xP;dy:=Pn.Y-yP;
 if echelleSpecialeEnCours then appliqueEchelleXY(xP,yP);
 if pointDehors(xP,yP) then exit;
 marqueNom(DC,xP+dx,yP+dy,nom,alias,enGros);end;
 {-----------------------------------------------------------------}
 procedure marqueGraduationImpression(DC:HDC;Pt,Pn:TPoint;nom:chaine10);
-{on fait le changement avec EchelleAAppliquer sur Pt, mais de la même façon sur Pn}
-var xP,yP,dx,dy:integer;{coordonnées du point et du coin haut gauche du nom,
-écarts entre les deux}
+{on fait le changement avec EchelleAAppliquer sur Pt, mais de la mÃªme faÃ§on sur Pn}
+var xP,yP,dx,dy:integer;{coordonnÃ©es du point et du coin haut gauche du nom,
+Ã©carts entre les deux}
 begin xP:=Pt.X;yP:=Pt.Y;dx:=Pn.X-xP;dy:=Pn.Y-yP;
 if echelleSpecialeEnCours then appliqueEchelleXY(xP,yP);
 if pointDehors(xP,yP) then exit;ecritTexteXY(DC,nom,xP+dx,yP+dy);end;
@@ -912,7 +912,7 @@ begin with fig^,PblocDessin(blocAdessiner)^,PpointAdessiner(P)^,EGD
 do begin yHaut:=0;
 if not avecAlias then dimNomEcran(nomD,largeur,hauteur)
 	else begin encombrementExpG(nomD,Yhaut,hauteur,largeur,OkSyntax);
-		if AvoirDeLoin then if Achiffrer{taille géante} then begin largeur:=round(largeur*26/8);
+		if AvoirDeLoin then if Achiffrer{taille gÃ©ante} then begin largeur:=round(largeur*26/8);
 			hauteur:=round(hauteur*45/15);Yhaut:=round(Yhaut*45/15);end
 			else begin {taille grande} largeur:=round(largeur*14/8);
 			hauteur:=round(hauteur*18/15);Yhaut:=round(Yhaut*18/15);end;
@@ -935,7 +935,7 @@ end else begin
 end;end;
 {-----------------------------------------------------------------}
 procedure dessineAffichage(fig:PfigureGeospace;num:byte;col:longInt);
-var xG2:integer;{début de l'écriture de l'affichage}
+var xG2:integer;{dÃ©but de l'Ã©criture de l'affichage}
 		EchelleSpecialeEnCoursMemo:boolean;
 begin with fig^,PblocDessin(blocAdessiner)^,PaffichageAdessiner(El[num])^ do begin
 setTextColor(DC,col);rendCrayon(fig);
@@ -943,7 +943,7 @@ if yH-yHautAffichage+hauteurAffichage>Ycloison then exit;
 {if avecClippingAlaMain and (yH-yHautAffichage+hauteurAffichage>Ycloison) then exit;}
 xG2:=xG;if EchelleSpecialeEnCours then AppliqueEchelleX(xG2);
 EchelleSpecialeEnCoursMemo:=EchelleSpecialeEnCours;
-EchelleSpecialeEnCours:=false; {pour qu'il n'y ait plus de changement d'échelle}
+EchelleSpecialeEnCours:=false; {pour qu'il n'y ait plus de changement d'Ã©chelle}
 marqueNomCorrige(DC,xG2,yH-yHautAffichage,texteAafficher,true,true);
 EchelleSpecialeEnCours:=EchelleSpecialeEnCoursMemo;
 end;end;
@@ -960,23 +960,23 @@ if filDeFer or(NbObjetsCachants=0) then begin
 	if EGD.pointsNonLies then begin
 			prendCrayonPourPoint(fig,EGD.epaisseurCrayon+1,col);
 			for jj:=1 to NbPt do with pcd[jj] do setPixelCorrige(DC,Xec,Yec{,col})
-	end else for jj:=2 to NbPt do with pcd[jj] do {points liés}
+	end else for jj:=2 to NbPt do with pcd[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd[jj-1],pcd[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcd[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcd[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DC,pcd[jj-1],col);
 			 if jj=NbPt then setPointIsoleSurCourbeCorrige(DC,pcd[jj],col);
 			 {pour le dernier}
 	end;
-end else begin {il faut tenir compte en plus des parties cachées}
+end else begin {il faut tenir compte en plus des parties cachÃ©es}
 	if EGD.pointsNonLies then begin
 			prendCrayonPourPoint(fig,EGD.epaisseurCrayon+1,col);
 			for jj:=1 to NbPt do with pcd[jj] do if not cache or partiesCacheesEnPointille
 				then setPixelCorrige(DC,Xec,Yec{,col})
-	end else for jj:=2 to NbPt do with pcd[jj] do {points liés}
+	end else for jj:=2 to NbPt do with pcd[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd[jj-1],pcd[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcd[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcd[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcd[jj-1],col);
 			 if jj=NbPt then if not pcd[jj].cache or partiesCacheesEnPointille
@@ -1007,14 +1007,14 @@ if EGD.pointsNonLies then begin prendCrayonPourPoint(fig,EGD.epaisseurCrayon+1,c
   else for jj:=1 to NbValXD*NbValYD do with NMD[jj] do
     if not cache then setPixelCorrige(DC,Xec,Yec);
 	exit;end;
-{à partir d'ici les points sont liés si possible}
+{Ã  partir d'ici les points sont liÃ©s si possible}
 if tousValidesD and(filDeFer or(NbObjetsCachants=0)){on relie tout} then begin
   if not boucle2Seule then for ii:=1 to NbValXD do for jj:=2 to NbValYD do
   	lineCorrigePC(DC,NMD[(ii-1)*NbValYD+jj-1],NMD[(ii-1)*NbValYD+jj]);
   if not boucle1Seule then for ii:=1 to NbValYD do for jj:=2 to NbValXD do
   	lineCorrigePC(DC,NMD[(jj-2)*NbValYD+ii],NMD[(jj-1)*NbValYD+ii]);
 	exit;end;
-{à partir d'ici, on fait du point par point pour prendre les décisions}
+{Ã  partir d'ici, on fait du point par point pour prendre les dÃ©cisions}
 
 {balayage 1} if not boucle2Seule then
 for ii:=1 to NbValXD do begin precedentLiable:=false;{debut de ligne}
@@ -1059,7 +1059,7 @@ if pointsNonLies then begin
     if couleurChangeante and not optionCopieNB then
       PrendCrayonPourPoint(fig,epaisseurCrayon+1,couleurTrace);
 		for jj:=1 to NbValXD*NbValYD do with NMD[jj] do setPixelCorrige(DC,Xec,Yec);end;
-	end else begin {ne pas marquer les points cachés}
+	end else begin {ne pas marquer les points cachÃ©s}
 		for i:=1 to NbTracesT do with maillageTD[i]^,maillageD do begin
       if couleurChangeante and not optionCopieNB then
       	PrendCrayonPourPoint(fig,epaisseurCrayon+1,couleurTrace);
@@ -1067,7 +1067,7 @@ if pointsNonLies then begin
     		if not cache then setPixelCorrige(DC,Xec,Yec);end;
 		end;
   exit;end;
-{points liés à partir d'ici}
+{points liÃ©s Ã  partir d'ici}
 toutesTracesValides:=true;
 for i:=1 to NbTracesT do with maillageTD[i]^,maillageD do
   if not tousValidesD then begin toutesTracesValides:=false;end;
@@ -1117,19 +1117,19 @@ var jj:word;
 begin with fig^,PblocDessin(blocAdessiner)^,PsphereAdessiner(El[num])^ do begin
 epaisseurPoint:=EGD.epaisseurCrayon+1;
 if filDeFer or(NbObjetsCachants=0) then begin
-	for jj:=2 to NbPtS do with pcdS[jj] do {points liés}
+	for jj:=2 to NbPtS do with pcdS[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcdS[jj-1],pcdS[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcdS[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcdS[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DC,pcdS[jj-1],col);
 			 if jj=NbPtS then setPointIsoleSurCourbeCorrige(DC,pcdS[jj],col);
 			 {pour le dernier}
 	end;
-end else begin {il faut tenir compte en plus des parties cachées}
-	for jj:=2 to NbPtS do with pcdS[jj] do {points liés}
+end else begin {il faut tenir compte en plus des parties cachÃ©es}
+	for jj:=2 to NbPtS do with pcdS[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcdS[jj-1],pcdS[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcdS[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcdS[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcdS[jj-1],col);
 			 if jj=NbPtS then if not pcdS[jj].cache or partiesCacheesEnPointille
@@ -1138,10 +1138,10 @@ end else begin {il faut tenir compte en plus des parties cachées}
 	end;
 end;
 if not filDeFer and(sphereHachureeD<>nil) then with sphereHachureeD^ do begin
-	 for jj:=2 to NbPtD do with pcd[jj] do {points liés}
+	 for jj:=2 to NbPtD do with pcd[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd[jj-1],pcd[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcd[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcd[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcd[jj-1],col);
 			 if jj=NbPtD then if not pcd[jj].cache or partiesCacheesEnPointille
@@ -1157,37 +1157,37 @@ var jj:word;
 begin with fig^,PblocDessin(blocAdessiner)^,PcalotteAdessiner(El[num])^ do begin
 epaisseurPoint:=EGD.epaisseurCrayon+1;
 if filDeFer or(NbObjetsCachants=0) then begin
-	for jj:=2 to NbPtDS do with pcdDS[jj] do {points liés}
+	for jj:=2 to NbPtDS do with pcdDS[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcdDS[jj-1],pcdDS[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcdDS[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcdDS[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DC,pcdDS[jj-1],col);
 			 if jj=NbPtDS then setPointIsoleSurCourbeCorrige(DC,pcdDS[jj],col);
 			 {pour le dernier}
 	end;
-	for jj:=2 to NbPtDC do with pcdDC[jj] do {points liés}
+	for jj:=2 to NbPtDC do with pcdDC[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcdDC[jj-1],pcdDC[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcdDC[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcdDC[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DC,pcdDC[jj-1],col);
 			 if jj=NbPtDC then setPointIsoleSurCourbeCorrige(DC,pcdDC[jj],col);
 			 {pour le dernier}
 	end;
-end else begin {il faut tenir compte en plus des parties cachées}
-	for jj:=2 to NbPtDS do with pcdDS[jj] do {points liés}
+end else begin {il faut tenir compte en plus des parties cachÃ©es}
+	for jj:=2 to NbPtDS do with pcdDS[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcdDS[jj-1],pcdDS[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcdDS[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcdDS[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcdDS[jj-1],col);
 			 if jj=NbPtDS then if not pcdDS[jj].cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcdDS[jj],col);
 			 {pour le dernier}
 	end;
-	for jj:=2 to NbPtDC do with pcdDC[jj] do {points liés}
+	for jj:=2 to NbPtDC do with pcdDC[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcdDC[jj-1],pcdDS[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcdDC[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcdDC[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcdDC[jj-1],col);
 			 if jj=NbPtDC then if not pcdDC[jj].cache or partiesCacheesEnPointille
@@ -1196,10 +1196,10 @@ end else begin {il faut tenir compte en plus des parties cachées}
 	end;
 end;
 if not filDeFer and(calotteHachureeD<>nil) then with calotteHachureeD^ do begin
-	 for jj:=2 to NbPtD do with pcd[jj] do {points liés}
+	 for jj:=2 to NbPtD do with pcd[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd[jj-1],pcd[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcd[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcd[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcd[jj-1],col);
 			 if jj=NbPtD then if not pcd[jj].cache or partiesCacheesEnPointille
@@ -1216,29 +1216,29 @@ begin with fig^,PblocDessin(blocAdessiner)^,PtroncDeConeAdessiner(El[num])^ do b
 epaisseurPoint:=EGD.epaisseurCrayon+1;
 if filDeFer or(NbObjetsCachants=0) then begin
 	{face 1}
-	for jj:=2 to NbPt1 do with pcd1[jj] do {points liés}
+	for jj:=2 to NbPt1 do with pcd1[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd1[jj-1],pcd1[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcd1[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcd1[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DC,pcd1[jj-1],col);
 			 if jj=NbPt1 then setPointIsoleSurCourbeCorrige(DC,pcd1[jj],col);
 			 {pour le dernier}
 	end;
 	{face 2}
-	for jj:=2 to NbPt2 do with pcd2[jj] do {points liés}
+	for jj:=2 to NbPt2 do with pcd2[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd2[jj-1],pcd2[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 if pcd2[jj-1].debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 if pcd2[jj-1].debut then {le prÃ©cÃ©dent non plus}
 				 setPointIsoleSurCourbeCorrige(DC,pcd2[jj-1],col);
 			 if jj=NbPt2 then setPointIsoleSurCourbeCorrige(DC,pcd2[jj],col);
 			 {pour le dernier}
 	end;
-end else begin {il faut tenir compte en plus des parties cachées}
+end else begin {il faut tenir compte en plus des parties cachÃ©es}
 	{face 1}
-	for jj:=2 to NbPt1 do with pcd1[jj] do {points liés}
+	for jj:=2 to NbPt1 do with pcd1[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd1[jj-1],pcd1[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcd1[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcd1[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcd1[jj-1],col);
 			 if jj=NbPt1 then if not pcd1[jj].cache or partiesCacheesEnPointille
@@ -1246,10 +1246,10 @@ end else begin {il faut tenir compte en plus des parties cachées}
 			 {pour le dernier}
 	end;
 	{face 2}
-	for jj:=2 to NbPt2 do with pcd2[jj] do {points liés}
+	for jj:=2 to NbPt2 do with pcd2[jj] do {points liÃ©s}
 		 if not debut then lineCorrigePC(DC,pcd2[jj-1],pcd2[jj])
-		 else begin {le point n'est pas lié au précédent}
-			 with pcd2[jj-1] do if debut then {le précédent non plus}
+		 else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+			 with pcd2[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 				 if not cache or partiesCacheesEnPointille
 				then setPointIsoleSurCourbeCorrige(DC,pcd2[jj-1],col);
 			 if jj=NbPt2 then if not pcd2[jj].cache or partiesCacheesEnPointille
@@ -1257,7 +1257,7 @@ end else begin {il faut tenir compte en plus des parties cachées}
 			 {pour le dernier}
 	end;
 end;
-{dessin des génératrices de contour et des hachures}
+{dessin des gÃ©nÃ©ratrices de contour et des hachures}
 for j:=1 to 2 do if not GHS[j] then dessinePartiesVisiblesDeLigneEmiettee
 	(DC,@bordEmiette[j]);
 for i:=1 to 3 do if faceD[i]<>nil then with faceD[i]^ do
@@ -1297,7 +1297,7 @@ case typ of
 	typ_point:with PpointAdessiner(EL[num])^ do begin
 		if EGD.Amarquer then DessinePoint(fig,DC,Pt.x,Pt.y,EGD.epaisseurMarque,coulD);
 		if EGD.Anommer and OkLettres then begin  rendCrayon(fig);
-    	setTextColor(DC,coulD);{D2}{j'ai des doutes sur l'opportunité de cette instruction}
+    	setTextColor(DC,coulD);{D2}{j'ai des doutes sur l'opportunitÃ© de cette instruction}
       if impressionEncours or copieEnCours then
 				MarqueNomPointImpression(DC,Pt,Pn,nomD,avecAlias,EGD.Achiffrer)
 				else marqueNomCorrige(DC,Pn.x{left},Pn.y{top},nomD,avecAlias,EGD.Achiffrer);
@@ -1324,7 +1324,7 @@ var i,j:word;
 begin with fig^,PblocDessin(blocAdessiner)^,PtracesTournables(tracesTournables)^,
 	OC[num],GD,PtracesTournablesDunePolyLigne(TT[num])^ do begin
 	if optionCopieNB or not couleurChangeante then prendCrayon(fig,GD,col);
-	{parties cachées}
+	{parties cachÃ©es}
 if partiesCacheesEnPointille and not filDeFer and(NbObjetsCachants>0)
 	then begin
   if optionCopieNB or not couleurChangeante then
@@ -1357,34 +1357,34 @@ if pointsNonLies then begin
       if couleurChangeante and not optionCopieNB then
         PrendCrayonPourPoint(fig,epaisseurCrayon+1,couleurTrace);
       for jj:=1 to NbPt do with pcd[jj] do setPixelCorrige(DC,Xec,Yec);end;
-	end else begin {ne pas marquer les points cachés}
+	end else begin {ne pas marquer les points cachÃ©s}
 		for i:=1 to NbTracesT do with courbeTD[i]^,courbeD do begin
       if couleurChangeante and not optionCopieNB then
       	PrendCrayonPourPoint(fig,epaisseurCrayon+1,couleurTrace);
 			for jj:=1 to NbPt do with pcd[jj] do if not cache then setPixelCorrige(DC,Xec,Yec);end;
 	end;
-end else begin {points liés}
+end else begin {points liÃ©s}
 	if filDeFer or(NbObjetsCachants=0) then begin
 		for i:=1 to NbTracesT do with courbeTD[i]^,courbeD do begin
       if couleurChangeante and not optionCopieNB then
       	begin PrendCrayon(fig,GD,couleurTrace);col:=couleurTrace;end;
-			for jj:=2 to NbPt do with pcd[jj] do {points liés}
+			for jj:=2 to NbPt do with pcd[jj] do {points liÃ©s}
 				if not debut then lineCorrigePC(DC,pcd[jj-1],pcd[jj])
-				else begin {le point n'est pas lié au précédent}
-					if pcd[jj-1].debut then {le précédent non plus}
+				else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+					if pcd[jj-1].debut then {le prÃ©cÃ©dent non plus}
 						setPointIsoleSurCourbeCorrige(DC,pcd[jj-1],col);
 					if jj=NbPt then setPointIsoleSurCourbeCorrige(DC,pcd[jj],col);
 					{pour le dernier}
 				end;
       end;{for i:=}
-	end else begin {il faut tenir compte en plus des parties cachées}
+	end else begin {il faut tenir compte en plus des parties cachÃ©es}
 		for i:=1 to NbTracesT do with courbeTD[i]^,courbeD do begin
       if couleurChangeante and not optionCopieNB then
       	begin PrendCrayon(fig,GD,couleurTrace);col:=couleurTrace;end;
-			for jj:=2 to NbPt do with pcd[jj] do {points liés}
+			for jj:=2 to NbPt do with pcd[jj] do {points liÃ©s}
 				if not debut then lineCorrigePC(DC,pcd[jj-1],pcd[jj])
-				else begin {le point n'est pas lié au précédent}
-					with pcd[jj-1] do if debut then {le précédent non plus}
+				else begin {le point n'est pas liÃ© au prÃ©cÃ©dent}
+					with pcd[jj-1] do if debut then {le prÃ©cÃ©dent non plus}
 						if not cache or partiesCacheesEnPointille
 						then setPointIsoleSurCourbeCorrige(DC,pcd[jj-1],col);
 						if jj=NbPt then if not pcd[jj].cache or partiesCacheesEnPointille
@@ -1393,7 +1393,7 @@ end else begin {points liés}
 				end;
       end;{for i:=}
 	end;
-end;{points liés}
+end;{points liÃ©s}
 end;end;
 {-----------------------------------------------------------------}
 procedure rafraichitTraces(fig:PfigureGeospace);
@@ -1421,7 +1421,7 @@ for j:=premOC to NbOC do if TT[j]<>nil then with OC[j],GD do begin
               PrendCrayonPourPoint(fig,epaisseurMarque,couleurTrace);
         	lineCorrige(DC,Xec,Yec,Xec,Yec);end;
 				;
-			end else{dessiner seulement les points non cachés}
+			end else{dessiner seulement les points non cachÃ©s}
 				 for i:=1 to NbTracesT do with trace[i] do
 					if not cache then begin
             if couleurChangeante and not optionCopieNB then
@@ -1476,8 +1476,8 @@ largPagEnMillimetres:=getDeviceCaps(DC,HorzSize);
 largPagEnPixels:=getDeviceCaps(DC,HorzRes);
 {hautPagEnMillimetres:=getDeviceCaps(DC,VertSize);}
 hautPagEnPixels:=getDeviceCaps(DC,VertRes);
-{on divise par 3 l'échelle avec laquelle va calculer le logiciel pour que windows
-fasse une multiplication par 3 (le 3 est a été déterminé expérimentalement !)
+{on divise par 3 l'Ã©chelle avec laquelle va calculer le logiciel pour que windows
+fasse une multiplication par 3 (le 3 est a Ã©tÃ© dÃ©terminÃ© expÃ©rimentalement !)
  pour que les traits ne soient pas trop petits}
 calculeCadreTotal(fig);
 if not copieImpressionLargeurImageDefaut then begin
@@ -1543,7 +1543,7 @@ if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
 	 then dessineObjet(fig,i);
   rendCrayon(fig);
   {dessin du rectangle couleur du fond sous la zone des affichages pour gommer
-  d'éventuels débordements de texte}
+  d'Ã©ventuels dÃ©bordements de texte}
 	OldBkMode:=setbkMode(DC,Opaque);
 	OldBkColor:=SetBkColor(DC,couleurFond);
 	TheLogBrush.lbstyle:=bs_Solid;
@@ -1560,7 +1560,7 @@ if impressionEnCours then begin
 	if (yCloison>0) and (yCloison<5) then	yCloison:=0;
 	EchelleSpecialeEnCours:=true;
 	cadreDessinAimprimer(fig);
-	calculeCadresEcran(fig);{pour faire le changement d'échelle sur le cadre de clipping à la main}
+	calculeCadresEcran(fig);{pour faire le changement d'Ã©chelle sur le cadre de clipping Ã  la main}
 	optionCopieNB:=copieImpressionNBDefaut;
 end;
 SetFontTailleEtType(tailleNormale,normal);
@@ -1624,7 +1624,7 @@ if historiqueEnCours then begin
 	selectObject(DC,GetStockObject(black_Pen));
 	setbkMode(DC,oldBkMode);
 	DeleteObject(SelectObject(DC,OldBrush));
-  {ligne de séparation}
+  {ligne de sÃ©paration}
   if GPtableDesVariablesPartagees^.fondNoirDansGeoplace then
     	selectObject(DC,GetStockObject(white_Pen));
 	lineCorrige(DC,0,ligneHistorique,largCadre,ligneHistorique);
@@ -1710,7 +1710,7 @@ for i:=0 to NbS do begin
 		x:=XT(xH);y:=XT(yH);z:=XT(zH);end;
 	precedentInvalide:=false;
 	end;
-	{calcul contour à dessiner}
+	{calcul contour Ã  dessiner}
 cachPrecedent:=true;
 if filDeFer or (NbObjetsCachants=0) then for i:=1 to NbPtS do
 	with PtT[i],pcdS[i] do	setPC(Xecra(pt),Yecra(pt),debutT)
@@ -1718,7 +1718,7 @@ else for i:=1 to NbPtS do with PtT[i],pcdS[i] do begin
 	cach:=calculPointCache(fig,Pt);
 	setPC(Xecra(pt),Yecra(pt),debutT or cach or cachPrecedent);
 	setCache(cach);cachPrecedent:=cach;end;
-{calcul des hechures à dessiner}
+{calcul des hechures Ã  dessiner}
 if hachure and not filDeFer  then
 	if (NbObjetsCachants=1)and(numConvexeCachant[1]=nuCvx) then begin
 		new(sphereHachureeD);
@@ -1787,18 +1787,18 @@ begin with fig^,PdessinTournable(dessinTournable)^,OC[num],
 	PtroncDeConeTournable(ELT[num])^,GD,PtroncDeConeAdessiner(P)^,
 	PblocConvexe(blocConvexe)^,PtroncDeConeConvexe(convexe[nuCvx])^ do begin
 EGD:=GD;typ:=typ_troncDeCone;NbPt1:=0;NbPt2:=0;
-{calcul des génératrices de contour en coordonnées tournables, qui est
-fait dans la procédure prepareCalculPartiesCachees. En principe, elle a été
-exécutée avant, sauf si l'objet était transparent ou le mode fil de fer}
+{calcul des gÃ©nÃ©ratrices de contour en coordonnÃ©es tournables, qui est
+fait dans la procÃ©dure prepareCalculPartiesCachees. En principe, elle a Ã©tÃ©
+exÃ©cutÃ©e avant, sauf si l'objet Ã©tait transparent ou le mode fil de fer}
 if not opaque or filDeFer then prepareCalculPartiesCachees(fig);
-{limitation éventuelle sur les génératrices de contour}
-{cette limitation n'a pas pu être faite dans GEpredes car les génératrices
-de contour n'étaient pas encore connues à ce moment là}
+{limitation Ã©ventuelle sur les gÃ©nÃ©ratrices de contour}
+{cette limitation n'a pas pu Ãªtre faite dans GEpredes car les gÃ©nÃ©ratrices
+de contour n'Ã©taient pas encore connues Ã  ce moment lÃ }
 GHS[1]:=true;GHS[2]:=true;
 if not vuePlanIsole and not sommetDansContourBase then for j:=1 to 2 do
 	partieVisibleSegment
 		(fig,X1G[j],Y1G[j],Z1G[j],X2G[j],Y2G[j],Z2G[j],nuCdr,P1T[j],P2T[j],GHS[j]);
-{procédure à exécuter dans tous les cas}
+{procÃ©dure Ã  exÃ©cuter dans tous les cas}
 calcultroncDeConeCache(fig,num,PtroncDeConeAdessiner(P));end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinCourbe(fig:PfigureGeospace;num:byte;P:pointer;
@@ -1824,7 +1824,7 @@ begin with fig^,OC[num],PdessinTournable(dessinTournable)^,
 EGD:=GD;typ:=typ_maillage;tousValidesD:=tousValidesT;
 pilotesInversesD:=pilotesInversesT;
 monoligneD:=monoligneT;NbValD:=NbValT;NbValXD:=NbValXT;NbValYD:=NbValYT;
-{on calcule les coordonnées écran des points valides}
+{on calcule les coordonnÃ©es Ã©cran des points valides}
 for i:=1 to NbValXT*NbValYT do with NMT[i],NMD[i] do begin
   if NMTinvalide then setNM(0,0,true) else setNM(Xecra(NMTpt),Yecra(NMTpt),false);
 	end;
@@ -1838,7 +1838,7 @@ var i:word;
 begin with fig^,OC[num],P^,maillageT,maillageD do begin
 EGD:=GD;typ:=typ_maillage;tousValidesD:=tousValidesT;
 monoligneD:=monoligneT;NbValD:=NbValT;NbValXD:=NbValXT;NbValYD:=NbValYT;
-{on calcule les coordonnées écran des points valides}
+{on calcule les coordonnÃ©es Ã©cran des points valides}
 for i:=1 to NbValXT*NbValYT do with NMT[i],NMD[i] do begin
   if NMTinvalide then setNM(0,0,true) else setNM(Xecra(NMTpt),Yecra(NMTpt),false);
 	end;
@@ -1927,7 +1927,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinAffichage(fig:PfigureGeospace;num:byte;P:pointer;var dessinHS:boolean);
 var NbDec:integer;partieVariable:mot;OkSyntax:boolean;
-  function noS(n:byte):mot; {cas d'un identificateur à écrire seul}
+  function noS(n:byte):mot; {cas d'un identificateur Ã  Ã©crire seul}
 	begin with fig^ do if (OC[n].genre=ge_vecteur)or(n in [2,3]) then
   	noS:='\'+nomOCavecVec(n)+'\' else noS:='\'+nomOCavecVec(n)+';s:'+nomOCavecVec(n)+'\';end;
 begin with fig^ do with OC[num] do with PaffichageAdessiner(P)^ do begin
@@ -1953,7 +1953,7 @@ case code of
 if (code=cm_affichageTexte) then remplacePartiesVariables(fig,texteAafficher,dessinHS)
 	else texteAafficher:=texteAafficher+':'+partieVariable;
 encombrementExpG(texteAafficher,YhautAffichage,hauteurAffichage,largeurAffichage,OkSyntax);
-if AvoirDeLoin then {taille géante} begin largeurAffichage:=round(largeurAffichage*26/8);
+if AvoirDeLoin then {taille gÃ©ante} begin largeurAffichage:=round(largeurAffichage*26/8);
 	hauteurAffichage:=round(hauteurAffichage*45/15);
 	YhautAffichage:=round(YhautAffichage*45/15);
 	end;
@@ -2175,23 +2175,23 @@ end else begin
 end;end;
 {-----------------------------------------------------------------}
 procedure initialisationCoefficientsPourDessin(fig:PfigureGeospace);
-{à faire à l'initialisation
-	ou après exécution d'une phrase concernant le repère
-	ou en cas de changement de dimension de fenêtre
+{Ã  faire Ã  l'initialisation
+	ou aprÃ¨s exÃ©cution d'une phrase concernant le repÃ¨re
+	ou en cas de changement de dimension de fenÃªtre
 	ou en cas de zoom
-	ou en cas de rotation du repère}
+	ou en cas de rotation du repÃ¨re}
 var U3D:real;{pour passer des entiers 3D aux pixels}
 		xI,yI,zI,xJ,yJ,zJ,xK,yK,zK:real;
 begin with fig^ do begin
 coordMax:=coefDeVisibilite/2/UxyzParRapportAfenetre;coordMin:=-coordMax;
 coefReelsEntiers:=512000/coordMax;
-{les coordonnées entières varient de -512000 à 512000}
+{les coordonnÃ©es entiÃ¨res varient de -512000 Ã  512000}
 espacementStandard:=0.035/UxyzParRapportAfenetre;
 XorigEcr:=largCadre*XorigRel;YorigEcr:=hautCadre*YorigRel;
 if largCadre>hautCadre then coefReelsPixels:=hautCadre*UxyzParRapportAFenetre
 	else coefReelsPixels:=largCadre*UxyzParRapportAFenetre;
 U3D:=coefReelsPixels/coefReelsEntiers;
-	{on calcule les coordonnées des vecteurs i, j, k après rotations}
+	{on calcule les coordonnÃ©es des vecteurs i, j, k aprÃ¨s rotations}
 matriceDapresAngles(rotVerticale,rotHorizontale,rotFrontale,
 	xI,yI,zI,xJ,yJ,zJ,xK,yK,zK);
 produitVectoriel(yI,yJ,yK,zI,zJ,zK,XperpDeFace,YperpDeFace,ZperpDeFace);
@@ -2294,7 +2294,7 @@ var ps,ang:real;i:byte;temps,precedent:real;
 	procedure temporise;
 	begin repeat  {D2}
 			temps:=TempsEnSecondes;      {D2}
-	until (temps>precedent+fig^.delaiTemps/1000)or(temps<precedent);{sécurité de minuit}
+	until (temps>precedent+fig^.delaiTemps/1000)or(temps<precedent);{sÃ©curitÃ© de minuit}
 	precedent:=temps;end;
 begin with fig^ do begin ps:=produitScalaire3D(xn,yn,zn,Xdebout,Ydebout,Zdebout);
 if abs(ps)>1-1E-6 then exit;
@@ -2311,12 +2311,12 @@ var ps,ang:real;i:byte;temps,precedent:real;
 	procedure temporise;
 	begin repeat   {D2}
 			temps:=TempsEnSecondes;
-	until (temps>precedent+fig^.delaiTemps/1000)or(temps<precedent);{sécurité de minuit}
+	until (temps>precedent+fig^.delaiTemps/1000)or(temps<precedent);{sÃ©curitÃ© de minuit}
 	precedent:=temps;end;
 begin with fig^ do begin
 ps:=produitScalaire3D(xn,yn,zn,XperpDeFace,YperpDeFace,ZperpDeFace);
 if ps<0 then begin xn:=-xn;yn:=-yn;zn:=-zn;ps:=-ps;end;
-if ps>1-1E-6 then begin TourneFigureRelatif(fig,1,0,0,0);{force la mise à jour}exit;end;
+if ps>1-1E-6 then begin TourneFigureRelatif(fig,1,0,0,0);{force la mise Ã  jour}exit;end;
 produitVectoriel(xn,yn,zn,XperpDeFace,YperpDeFace,ZperpDeFace,xn,yn,zn);
 unitarise3D(xn,yn,zn);ang:=arcCos(ps)/NbFois;
 for i:=1 to NbFois do begin TourneFigureRelatif(fig,xn,yn,zn,ang);temporise;end;
@@ -2345,7 +2345,7 @@ ConstruitObjetsLiesAuZoom(fig);
 redessineBrutal(fig);end;end;
 {-----------------------------------------------------------------}
 function CalculeAvecNouveauCadre(fig:PfigureGeospace):boolean;
-{c'est le début de ce que faisait appliqueNouveauCadre mais
+{c'est le dÃ©but de ce que faisait appliqueNouveauCadre mais
  sans le redessineBrutal}
 var l,h:integer;i:byte;
 begin with fig^ do begin if fenetre=0 then exit;
@@ -2456,42 +2456,42 @@ begin with fig^,PblocDessin(blocAdessiner)^,GPtableDesVariablesPartagees^ do beg
 	clipboard.SetAsHandle(MyFormat,Adata);
 	metafileAcopier.free;
   exit;end;}
-{essai à vide pour récupérer des données indispensables au calcul
-de l'échelle et que je ne sais pas récupérer autrement}
-	{création et dimensionnement du metafile}
+{essai Ã  vide pour rÃ©cupÃ©rer des donnÃ©es indispensables au calcul
+de l'Ã©chelle et que je ne sais pas rÃ©cupÃ©rer autrement}
+	{crÃ©ation et dimensionnement du metafile}
 metaFileAcopier:=Tmetafile.create;
 metafileAcopier.MMwidth:=round(largeurImageVoulueEnMM*100);
 metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
-  {création et dessin dans le metafileCanvas}
+  {crÃ©ation et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
 DC:=metafileCanvasAcopier.Handle;copieEnCours:=true;
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
 DC:=0;copieEnCours:=false;
-	{transfert, calcul de l'échelle et libérations}
+	{transfert, calcul de l'Ã©chelle et libÃ©rations}
 metafileCanvasAcopier.free;
 GetEnhMetaFileHeader(metaFileAcopier.handle, Sizeof(EMFHeader), @EMFHeader);
 EchelleAappliquer:=LargeurImageVoulueEnMM/largeurAimprimerCopier
 	*EMFHeader.szlDevice.cx/EMFHeader.szlMillimeters.cx;
 metafileAcopier.free;
-{maintenant qu'on a l'échelle, on recommence pour de vrai}
-{création et dimensionnement du metafile}
+{maintenant qu'on a l'Ã©chelle, on recommence pour de vrai}
+{crÃ©ation et dimensionnement du metafile}
 metaFileAcopier:=Tmetafile.create;
 metafileAcopier.MMwidth:=round(largeurImageVoulueEnMM*100);
 metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
-  {création et dessin dans le metafileCanvas}
+  {crÃ©ation et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
 DC:=metafileCanvasAcopier.Handle;
 copieEnCours:=true;EchelleSpecialeEnCours:=true;
 optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
-calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
+calculeCadresEcran(fig);{pour faire le changement d'Ã©chelle sur les cadres de clipping}
 SetWindowOrgEx(DC,cadreTotal.left,cadreTotal.top,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
 DC:=0;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
-calculeCadresEcran(fig);{remise en état des cadres de clipping}
-{transfert, copie et libérations}
-metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
+calculeCadresEcran(fig);{remise en Ã©tat des cadres de clipping}
+{transfert, copie et libÃ©rations}
+metafileCanvasAcopier.free;{cette libÃ©ration transfÃ¨re le dessin dans metafileAcopier}
 metafileAcopier.SaveToClipboardFormat(MyFormat,Adata,Apalette);
 clipboard.SetAsHandle(MyFormat,Adata);
 metafileAcopier.free;
@@ -2530,7 +2530,7 @@ begin with fig^ do begin
 if not (modeTrace or modeTraceAlaDemande)then exit;
 modeTrace:=false;modeTraceAlaDemande:=false;
 for i:=premOC to NbOC do with OC[i].GD do
-	donneesGroupees:=donneesGroupees and $EFFF;{bit 13 à 0}
+	donneesGroupees:=donneesGroupees and $EFFF;{bit 13 Ã  0}
 disposeTracesTournables(tracesTournables);
 miseAjourFenetre(fig);end;end;
 {-----------------------------------------------------------------}
@@ -2543,7 +2543,7 @@ procedure prepareObjetsALaisser(fig:PfigureGeospace);
 var i:byte;
 begin with fig^ do begin if EnsSelectionTrace=[] then exit;
 for i:=1 to NbOC do if (i in EnsSelectionTrace) then
-	with OC[i],GD do donneesGroupees:=donneesGroupees or $1000;{bit 13 à 1}
+	with OC[i],GD do donneesGroupees:=donneesGroupees or $1000;{bit 13 Ã  1}
 end;end;
 {-----------------------------------------------------------------}
 procedure prepareTraces(fig:PfigureGeospace);
@@ -2572,7 +2572,7 @@ for i:=premOC to NbOC do if not(i in ens)and(OC[i].genre in[ge_affichage])
 	and(pos('val(',alias(i))>0)and(OC[i].GD.Adessiner) then include(ens,i);
 for i:=premOC to NbOC do if i in ens then begin construitObjet(fig,i);
 	if OC[i].genre=ge_affichage then include(ensAffichages,i);end;
-{s'occuper ici de recoller si possible les points collés}
+{s'occuper ici de recoller si possible les points collÃ©s}
 for j:=premOC to NbOC do with OC[j] do if (code=cm_pointLibre)and(numeroAimant<>0)
 	and(numeroAimant in ens)and not OC[numeroAimant].HS
 	and not pointsConfondus(fig,j,numeroAimant) then begin
@@ -2587,7 +2587,7 @@ for j:=premOC to NbOC do with OC[j] do if (code=cm_pointLibre)and(numeroAimant<>
 		for i:=premOC to NbOC do if i in ens2 then construitObjet(fig,i);
 		end;
 	end;
-{fin du traitement des points collés}
+{fin du traitement des points collÃ©s}
 {for i:=premOC to NbOC do with OC[i] do
 	if (genre=ge_courbe)and(nuCdr in ens)and GD.Adessiner and not(i in ens) then
 		construitObjet(fig,i);}
@@ -2674,25 +2674,25 @@ begin with fig^ do AvoirDeLoin:=not AvoirDeLoin;redessineBrutal(fig);end;
 function enregistreImageVectorisee(fig:PfigureGeospace;NomFichImage:Pchar):boolean;
 var ADC:HDC;metafileAcopier:Tmetafile;metafileCanvasAcopier:TmetafileCanvas;
 begin with fig^,PblocDessin(blocAdessiner)^,GPtableDesVariablesPartagees^ do begin
-{création et dimensionnement du metafile}
+{crÃ©ation et dimensionnement du metafile}
 metaFileAcopier:=Tmetafile.create;
 metafileAcopier.width:=LargeurAimprimerCopier;
 metafileAcopier.height:=HauteurAimprimerCopier;
-{création du metafileCanvas}
+{crÃ©ation du metafileCanvas}
 ADC:=GetDC(fenetre);
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,ADC);
 ReleaseDC(0,ADC);
 {dessin dans le metafileCanvas}
 DC:=metafileCanvasAcopier.Handle;
 copieEnCours:=true;
-calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
+calculeCadresEcran(fig);{pour faire le changement d'Ã©chelle sur les cadres de clipping}
 SetWindowOrgEx(DC,gaucheAimprimerCopier,
 	hautAimprimerCopier,nil);{translation de l'origine}
 SetSaveDCautorise(false);dessineFigure(fig);SetSaveDCautorise(true);
 DC:=0;copieEnCours:=false;
-calculeCadresEcran(fig);{remise en état des cadres de clipping}
-{transfert, copie et libérations}
-metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
+calculeCadresEcran(fig);{remise en Ã©tat des cadres de clipping}
+{transfert, copie et libÃ©rations}
+metafileCanvasAcopier.free;{cette libÃ©ration transfÃ¨re le dessin dans metafileAcopier}
 result:=true;
 try metafileAcopier.SaveToFile(NomFichImage); except result:=false;end;
 metafileAcopier.free;

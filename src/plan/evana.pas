@@ -1,43 +1,43 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
-Unit EVANA;  {6 Fév 92}{SH 15 Fév 95}{SH 17 Fév 95}{1° avril 95}
+Unit EVANA;  {6 FÃ©v 92}{SH 15 FÃ©v 95}{SH 17 FÃ©v 95}{1Â° avril 95}
 {evaluation de chaines et arbres; variables en tableau: Valeurde[NumeroVar(<Nom>)]
 correction 5-12-5 OKsyntax dans evaluate}
 {PS 19-10-2002 pour conseils Delphi}
 Interface
 Uses BaseType,BaseProc,Arbana;
 
-var  varder:char; {variable de dérivation}
+var  varder:char; {variable de dÃ©rivation}
      OverFlow:integer;
      ValeurDe:array['A'..'z']of real;
  {Valeurs des var}
@@ -45,14 +45,14 @@ const
       MinReal      = 1e-37;
       MaxReal      = 1e37;
   Procedure ArbreDeriveeExt(F:PArbreExt;var D:ParbreExt;variable:Chaine10);
-{calcule l'arbre de la d‚riv‚e de F par rapport … variable}
+{calcule l'arbre de la dÃ©rivÃ©e de F par rapport Ã  variable}
 
 procedure AffecteVariable(F:PArbreExt;variable:chaine10;Valeur:real);
-{affecte à valeur la variable de F nommée "variable". L'affectation se
-fait en donnant la valeur à l'élément idoine de F^.ValeursDesVariables}
+{affecte Ã  valeur la variable de F nommÃ©e "variable". L'affectation se
+fait en donnant la valeur Ã  l'Ã©lÃ©ment idoine de F^.ValeursDesVariables}
 
 function ValeurVariable(F:PArbreExt;variable:chaine10):real;
-{récupère, dans F^.ValeurdesVariables la valeur de la variable de nom "variable"}
+{rÃ©cupÃ¨re, dans F^.ValeurdesVariables la valeur de la variable de nom "variable"}
 
 procedure EvalueArbreExt(F:PArbreExt;var resul:real;var Okcalcul:boolean);
 {calcule la valeur de l'arbre F; les valeurs des variables
@@ -60,7 +60,7 @@ sont dans le tableau F^.ValeursDesVariables. On peut les changer avec la
 procedure AffecteVariable}
 
 procedure evaluate(Formule:string;var resul:real;var Oksyntax,Okcalcul:boolean);export;
-{evalue la chaîne Formule; ici les valeurs des variables sont prises dans le
+{evalue la chaÃ®ne Formule; ici les valeurs des variables sont prises dans le
 tableau ValeurDe}
 
 
@@ -71,13 +71,13 @@ FUNCTION DivReal(X,Y:REAL):REAL;
 FUNCTION RAC(X:REAL):REAL;
 FUNCTION PuissReal(X,Y:REAL):REAL;{x puissance y}
 Function INTREAL(x:real):real;
-{opérations reprogrammées avec la var OverFlow}
+{opÃ©rations reprogrammÃ©es avec la var OverFlow}
 
 implementation
 
 function CodeVar(P:PArbreExt;NomVariable:Chaine10):Char;
-{renvoie le n° de la variable dont le nom est NomVariable; ce n° est
-celui de la chaîne NomVariable dans le tableau des variables (char à partir de #0}
+{renvoie le nÂ° de la variable dont le nom est NomVariable; ce nÂ° est
+celui de la chaÃ®ne NomVariable dans le tableau des variables (char Ã  partir de #0}
  var i:byte;
  begin result:=' ';
   i:=0;
@@ -156,13 +156,13 @@ begin
 end;
 
 function AD(F:arbre):Arbre;
-{fabrique l'arbre dérivée AD de l'arbre de calcul F; variable varder}
+{fabrique l'arbre dÃ©rivÃ©e AD de l'arbre de calcul F; variable varder}
  begin
   AD:=NIL;
   case F^.Opertyp of
     0:case F^.signe of
         '+','-': AD:=G0(F^.signe,AD(F^.operg),AD(F^.operd));
-        '*','ù': AD:=G0('+',G0('*',AD(F^.operg),F^.operd)
+        '*','Ã¹': AD:=G0('+',G0('*',AD(F^.operg),F^.operd)
                       ,G0('*',F^.operg,AD(F^.operd)));
          '/': AD:=G0('/'
               ,G0('-',G0('*',AD(F^.operg),F^.operd)
@@ -227,13 +227,13 @@ function AD(F:arbre):Arbre;
        6:case F^.Fcode2 of
             CodeRacn:AD:=G0('*',G0('/',G3('1'),F^.Operand1)
                         ,G0('/',G0('*',AD(F^.Operand2),F),F^.Operand2));
-            {l'exposant est supposé constant...}
+            {l'exposant est supposÃ© constant...}
             CodeMax:AD:=G0('+',
-                            G0('*',AD(F^.Operand1),G1(CodeMu,G0('ò',F^.Operand1,F^.Operand2)))
+                            G0('*',AD(F^.Operand1),G1(CodeMu,G0('Ã²',F^.Operand1,F^.Operand2)))
                             ,G0('*',AD(F^.Operand2),G1(CodeMu,G0('>',F^.Operand2,F^.Operand1))));
-            {Max(u,v)=u*µ(u>=v)+v*µ(v>u), d'où la dérivée puisque µ'=0}
+            {Max(u,v)=u*Âµ(u>=v)+v*Âµ(v>u), d'oÃ¹ la dÃ©rivÃ©e puisque Âµ'=0}
             CodeMin:AD:=G0('+',
-                            G0('*',AD(F^.Operand1),G1(CodeMu,G0('ó',F^.Operand1,F^.Operand2)))
+                            G0('*',AD(F^.Operand1),G1(CodeMu,G0('Ã³',F^.Operand1,F^.Operand2)))
                             ,G0('*',AD(F^.Operand2),G1(CodeMu,G0('<',F^.Operand2,F^.Operand1))));
             end;
        END;
@@ -475,7 +475,7 @@ FUNCTION RACINEN(NIEME,X:REAL):REAL;
    end;
  BEGIN result:=0;
   if overflow<>0 then exit;
-  IF (NIEME=INT(NIEME)) AND (NIEME>0)  THEN  {si nième entier>0}
+  IF (NIEME=INT(NIEME)) AND (NIEME>0)  THEN  {si niÃ¨me entier>0}
       IF X>=0 THEN RACINEN:=PUISSREAL(X,1/NIEME)
       ELSE IF IMPAIRE(NIEME) THEN
               RACINEN:=-PUISSREAL(-X,1/NIEME)
@@ -484,7 +484,7 @@ FUNCTION RACINEN(NIEME,X:REAL):REAL;
 
 
 Function INTREAL(x:real):real;
-{la fonction INT de Pascal n'est pas la vraie partie entière}
+{la fonction INT de Pascal n'est pas la vraie partie entiÃ¨re}
 begin result:=0;
  if overflow<>0 then exit;
  if x>=0 then INTREAL:=INT(x)
@@ -503,7 +503,7 @@ Function Factorielle(n:integer):real;
        else Factorielle:=MultReal(n,Factorielle(n-1));
  end;
 
-(*FIN DU MODULE de reprogrammation des opérations et fonctions*)
+(*FIN DU MODULE de reprogrammation des opÃ©rations et fonctions*)
 
 procedure EvalueArbreExt(F:PArbreExt;var resul:real;var Okcalcul:boolean);
   Function ValRel(Rar:arbre):boolean;forward;
@@ -519,7 +519,7 @@ procedure EvalueArbreExt(F:PArbreExt;var resul:real;var Okcalcul:boolean);
                                       ValExpr(OPERD));
              '-': ValExpr:=SubReal(ValExpr(OPERG),
                                       ValExpr(OPERD));
-             '*','ù': ValExpr:=MultReal(ValExpr(OPERG),
+             '*','Ã¹': ValExpr:=MultReal(ValExpr(OPERG),
                                        ValExpr(OPERD));
              '/': ValExpr:=DivReal(ValExpr(OPERG),
                                       ValExpr(OPERD));
@@ -616,10 +616,10 @@ procedure EvalueArbreExt(F:PArbreExt;var resul:real;var Okcalcul:boolean);
                Code_SupEgal:Valrel:=(Valexpr(Operg^.Operd) >= Valexpr(Operd)) and Valrel(Operg);
                '=':Valrel:=(Valexpr(Operg^.Operd) = Valexpr(Operd)) and Valrel(Operg);
              end {case Operg^.signe}
-          else                         {cas de AóB}
+          else                         {cas de AÃ³B}
                Valrel:=(Valexpr(Operg) <= Valexpr(Operd));
       Code_SupEgal:if (Operg^.Opertyp=0) and  (Operg^.signe in ['<','>',Code_InfEgal,Code_SupEgal,'=']) then
-           {cas de  A>BòC par ex}
+           {cas de  A>BÃ²C par ex}
             case Operg^.signe of
                '<':Valrel:=(Valexpr(Operg^.Operd) < Valexpr(Operd)) and Valrel(Operg);
                '>':Valrel:=(Valexpr(Operg^.Operd) > Valexpr(Operd)) and Valrel(Operg);
@@ -627,7 +627,7 @@ procedure EvalueArbreExt(F:PArbreExt;var resul:real;var Okcalcul:boolean);
                Code_SupEgal:Valrel:=(Valexpr(Operg^.Operd) >= Valexpr(Operd)) and Valrel(Operg);
                '=':Valrel:=(Valexpr(Operg^.Operd) = Valexpr(Operd)) and Valrel(Operg);
              end {case Operg^.signe}
-          else                         {cas de AòB}
+          else                         {cas de AÃ²B}
                Valrel:=(Valexpr(Operg) >= Valexpr(Operd));
       '=':if (Operg^.Opertyp=0) and  (Operg^.signe in ['<','>',Code_InfEgal,Code_SupEgal,'=']) then
            {cas de  A<B=C par ex}
@@ -661,7 +661,7 @@ begin
 end;
 
 procedure evaluate(Formule:string;var resul:real;var Oksyntax,Okcalcul:boolean);
-{évalue une chaîne ne contenant que des variables à une lettre dont les valeurs
+{Ã©value une chaÃ®ne ne contenant que des variables Ã  une lettre dont les valeurs
 sont dans le tableau ValeurDe}
  var F:PArbreExt;i:byte;S:String[10];
   begin
@@ -675,7 +675,7 @@ sont dans le tableau ValeurDe}
        begin
         S:=F^.TableNomsVar[i];
         F^.ValeursDesVariables[i]:=ValeurDe[S[1]];
-        {affecte les variables à partir de 1 avec ValeurDe}
+        {affecte les variables Ã  partir de 1 avec ValeurDe}
         inc(i);
        end;
       EvalueArbreExt(F,resul,Okcalcul);

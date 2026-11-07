@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe SÈrËs 
+contributeur : Philippe S√©r√®s 
 http://www.aid-creem.org
 
-Ce logiciel, appelÈ Geoplan/Geospace, est un programme informatique servant ‡ la gÈomÈtrie interactive.
+Ce logiciel, appel√© Geoplan/Geospace, est un programme informatique servant √† la g√©om√©trie interactive.
 
-Ce logiciel est rÈgi par la licence CeCILL soumise au droit franÁais et
+Ce logiciel est r√©gi par la licence CeCILL soumise au droit fran√ßais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusÈe par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffus√©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilitÈ au code source et des droits de copie,
-de modification et de redistribution accordÈs par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitÈe.  Pour les mÍmes raisons,
-seule une responsabilitÈ restreinte pËse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concÈdants successifs.
+En contrepartie de l'accessibilit√© au code source et des droits de copie,
+de modification et de redistribution accord√©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limit√©e.  Pour les m√™mes raisons,
+seule une responsabilit√© restreinte p√®se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les conc√©dants successifs.
 
-A cet Ègard  l'attention de l'utilisateur est attirÈe sur les risques
-associÈs au chargement,  ‡ l'utilisation,  ‡ la modification et/ou au
-dÈveloppement et ‡ la reproduction du logiciel par l'utilisateur Ètant 
-donnÈ sa spÈcificitÈ de logiciel libre, qui peut le rendre complexe ‡ 
-manipuler et qui le rÈserve donc ‡ des dÈveloppeurs et des professionnels
-avertis possÈdant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invitÈs ‡ charger  et  tester  l'adÈquation  du
-logiciel ‡ leurs besoins dans des conditions permettant d'assurer la
-sÈcuritÈ de leurs systËmes et ou de leurs donnÈes et, plus gÈnÈralement, 
-‡ l'utiliser et l'exploiter dans les mÍmes conditions de sÈcuritÈ. 
+A cet √©gard  l'attention de l'utilisateur est attir√©e sur les risques
+associ√©s au chargement,  √† l'utilisation,  √† la modification et/ou au
+d√©veloppement et √† la reproduction du logiciel par l'utilisateur √©tant 
+donn√© sa sp√©cificit√© de logiciel libre, qui peut le rendre complexe √† 
+manipuler et qui le r√©serve donc √† des d√©veloppeurs et des professionnels
+avertis poss√©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invit√©s √† charger  et  tester  l'ad√©quation  du
+logiciel √† leurs besoins dans des conditions permettant d'assurer la
+s√©curit√© de leurs syst√®mes et ou de leurs donn√©es et, plus g√©n√©ralement, 
+√† l'utiliser et l'exploiter dans les m√™mes conditions de s√©curit√©. 
 
-Le fait que vous puissiez accÈder ‡ cet en-tÍte signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez acceptÈ les
+Le fait que vous puissiez acc√©der √† cet en-t√™te signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez accept√© les
 termes.}
 {version du 16-11-2002 MLH}
 Unit GEchainesItalien;
@@ -42,7 +42,7 @@ var P:string;
 BEGIN
 Case NumeroPhrase of
 	{Une phrase par langue pour Figure Geospace}
-	phrFigureGeospaceFrancais:P:='Figure GÈospace';
+	phrFigureGeospaceFrancais:P:='Figure G√©ospace';
   phrFigureGeospaceAnglais:P:='Geospace figura (English)';
   phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
   phrFigureGeospaceItalien:P:='Figura Geospace (Italiano)';
@@ -62,13 +62,13 @@ Case NumeroPhrase of
 	phrRapPointLibreDansPolygone:P:='#2 punto libero nel poligono #1';
 	phrRapPointLibreSurSphere:P:='#2 punto libero sulla sfera #1';
 
-	phrRapPointRepereDroiteUL:P:='#3 punto di ascissa #2 nel sistema di coordinate #1 (unit‡ di lunghezza #4)';
+	phrRapPointRepereDroiteUL:P:='#3 punto di ascissa #2 nel sistema di coordinate #1 (unit√† di lunghezza #4)';
 	phrRapPointRepereDroite:P:='#3 punto di ascissa #2 nel sistema di coordinate #1';
-	phrRapPointReperePlanUL:P:='#4 punto di coordinate (#2,#3) nel sistema di coordinate #1 (unit‡ di lunghezza #5)';
+	phrRapPointReperePlanUL:P:='#4 punto di coordinate (#2,#3) nel sistema di coordinate #1 (unit√† di lunghezza #5)';
 	phrRapPointReperePlan:P:='#4 punto di coordinate (#2,#3) nel sistema di coordinate #1';
-	phrRapPointRepereEspaceUL:P:='#5 punto di coordinate (#2,#3,#4) nel sistema di coordinate #1 (unit‡ di lunghezza #6)';
+	phrRapPointRepereEspaceUL:P:='#5 punto di coordinate (#2,#3,#4) nel sistema di coordinate #1 (unit√† di lunghezza #6)';
 	phrRapPointRepereEspace:P:='#5 punto di coordinate (#2,#3,#4) nel sistema di coordinate #1';
-	phrRapPointSurDemiDroite:P:='#4 punto sulla semiretta #2, distanza all''origine #3 (unit‡ di lunghezza #1)';
+	phrRapPointSurDemiDroite:P:='#4 punto sulla semiretta #2, distanza all''origine #3 (unit√† di lunghezza #1)';
 	phrRapMilieu:P:='#2 punto mezzo del segmento #1';
 
 	phrRapInterDroitePlan:P:='#3 punto di intersezione della retta #1 e del piano #2';
@@ -80,24 +80,24 @@ Case NumeroPhrase of
 	phrRapInterDroiteSphere2pts:P:='#4 punto di intersezione #1 della retta #2 e della sfera #3';
 	phrRapInterDroiteSphere1pt:P:='#4 punto di intersezione della retta #1 e della sfera #2 diverso da #3';
 
-	phrRapCentreDeGravite:P:='#2 centro di gravit‡ del triangolo #1';
+	phrRapCentreDeGravite:P:='#2 centro di gravit√† del triangolo #1';
 	phrRapCentreDuCercleCirconscrit:P:='#2 centro del cerchio circoscritto al triangolo #1';
 	phrRapCentreDuCercleInscrit:P:='#2 centro del cerchio iscritto nel triangolo #1';
 	phrRapOrthocentre:P:='#2 ortocentro del triangolo #1';
 	phrRapCentreCercle:P:='#2 centro del cerchio #1';
-	phrRapBarycentreUL:P:='#2 baricentro di #1 (unit‡ di lunghezza #3)';
+	phrRapBarycentreUL:P:='#2 baricentro di #1 (unit√† di lunghezza #3)';
 	phrRapBarycentre:P:='#2 baricentro di #1';
 
 	phrRapPointImageParTransformationPredefinie:P:='#3 immagine del punto #2 per la trasformazione #1';
-	phrRapPointImageParTranslationUL:P:='#3 immagine di #2 per la traslazione di vettore #1 (unit‡ di lunghezza #4)';
+	phrRapPointImageParTranslationUL:P:='#3 immagine di #2 per la traslazione di vettore #1 (unit√† di lunghezza #4)';
 	phrRapPointImageParTranslation:P:='#3 immagine di #2 per la traslazione di vettore #1';
 	phrRapPointImageParSymetrieCentrale:P:='#3 immagine di #2 per la simmetria di centro #1';
 	phrRapPointImageParSymetrieAxiale:P:='#3 immagine di #2 per la simmetria di asse #1';
 	phrRapPointImageParProjectionOrthogonaleSurDroite:P:='#3 proiezione ortogonale di #2 sulla retta #1';
-	phrRapPointImageParHomothetieDeRapportDonneUL:P:='#4 immagine di #3 per l''omotezia di centro #1 e di rapporto #2 (unit‡ di lunghezza #5)';
+	phrRapPointImageParHomothetieDeRapportDonneUL:P:='#4 immagine di #3 per l''omotezia di centro #1 e di rapporto #2 (unit√† di lunghezza #5)';
 	phrRapPointImageParHomothetieDeRapportDonne:P:='#4 immagine di #3 per l''omotezia di centro #1 e di rapporto #2';
 	phrRapPointImageParHomothetieDonneePar2Points:P:='#5 immagine di #4 per l''omotezia di centro #1 transformando #2 in  #3';
-	phrRapPointImageParRotationAxeAngleUL:P:='#5 immagine di #4 per la rotazione di asse #2 e di angolo #3 (#1) (unit‡ di lunghezza #6)';
+	phrRapPointImageParRotationAxeAngleUL:P:='#5 immagine di #4 per la rotazione di asse #2 e di angolo #3 (#1) (unit√† di lunghezza #6)';
 	phrRapPointImageParRotationAxeAngle:P:='#5 immagine di #4 per la rotazione di asse #2 e di angolo #3 (#1)';
 	phrRapPointImageParSymetriePlane:P:='#3 immagine di #2 nella simmetria rispetto al piano #1';
 	phrRapPointImageParProjectionOrthogonaleSurPlan:P:='#3 proiezione ortogonale di #2 sul piano #1';
@@ -111,11 +111,11 @@ Case NumeroPhrase of
 	phrRapDroitePerpendiculaireAplan:P:='#3 retta perpendicolare al piano #2 passando per #1';
 	phrRapDroitePerpendiculaire:P:='#3 retta perpendicolare alla retta #2 passando per #1';
 	phrRapDroiteInterPlans:P:='#3 retta di intersezione dei piani #1 e #2';
-	phrRapDroitevecteurDirecteurUL:P:='#3 retta passando per #1 e di vettore direttore #2 (unit‡ di lunghezza #4)';
+	phrRapDroitevecteurDirecteurUL:P:='#3 retta passando per #1 e di vettore direttore #2 (unit√† di lunghezza #4)';
 	phrRapDroiteVecteurDirecteur:P:='#3 retta passando per #1 e di vettore direttore #2';
 	phrRapBissectrice:P:='#2 bisettrice del angolo #1';
 	phrRapDroiteImage:P:='#3 immagine della retta #1 per la trasformazione #2';
-	phrRapDroiteAvecRepereUL:P:='#5 retta con sistema di coordinate (#1,#2) graduazione #3 su [#4] (unit‡ di lunghezza #6)';
+	phrRapDroiteAvecRepereUL:P:='#5 retta con sistema di coordinate (#1,#2) graduazione #3 su [#4] (unit√† di lunghezza #6)';
 	phrRapDroiteAvecRepere:P:='#5 retta con sistema di coordinate (#1,#2) graduazione #3 su [#4]';
   phrRapDroiteNommeeDeuxPoints:P:='#2 retta (#1)';
   phrRapDemiDroiteNommee:P:='#3 semiretta di origine #1 passando per #2';
@@ -125,46 +125,46 @@ Case NumeroPhrase of
 	phrRapCercleAxePoint:P:='#3 cerchio di asse #1 passando per #2';
 	phrRapCercleCirconscrit:P:='#2 cerchio circoscritto al triangolo #1';
 	phrRapCercleInscrit:P:='#2 cerchio iscritto nel triangolo #1';
-	phrRapCerclePlanCentreRayon:P:='#5 cerchio di centro #3 e di raggio #4 nel piano #2 (unit‡ #1)';
+	phrRapCerclePlanCentreRayon:P:='#5 cerchio di centro #3 e di raggio #4 nel piano #2 (unit√† #1)';
 	phrRapInterPlanSphere:P:='#3 sezione della sfera #1 col piano #2';
 	phrRapCercleInterSpheres:P:='#3 cerchio di intersezione delle sfere #1 e #2';
 
-	phrRapArcAxeOrigineExtremite:P:='#4 arco di cerchio di asse #1, di origine #2 e di estremit‡ #3';
+	phrRapArcAxeOrigineExtremite:P:='#4 arco di cerchio di asse #1, di origine #2 e di estremit√† #3';
 
 	phrRapPlanParallele:P:='#3 piano passando per #1 e parallelo al piano #2';
 	phrRapPlanPerpendiculaire:P:='#3 piano passando per #1 e perpendicolare alla retta #2';
-	phrRapPlanEquationUL:P:='#3 piano di equazione #2 nel sistema di coordinate #1 (unit‡ di lunghezza #4)';
+	phrRapPlanEquationUL:P:='#3 piano di equazione #2 nel sistema di coordinate #1 (unit√† di lunghezza #4)';
 	phrRapPlanEquation:P:='#3 piano di equazione #2 nel sistema di coordinate #1';
 	phrRapPlanMediateur:P:='#2 piano mediatore del segmento #1';
-	phrRapPlanRepereUL:P:='#4 piano con sistema di coordinate (#1,#2,#3) (unit‡ di lunghezza #5)';
+	phrRapPlanRepereUL:P:='#4 piano con sistema di coordinate (#1,#2,#3) (unit√† di lunghezza #5)';
 	phrRapPlanRepere:P:='#4 piano con sistema di coordinate (#1,#2,#3)';
 	phrRapPlanParalleleA2droites:P:='#4 piano passando per #1 e parallelo alle rette #2 et #3';
 	phrRapPlanNommeTroisPoints:P:='#2 piano (#1)';
 	phrRapPlanPointDroite:P:='#3 piano definito dal punto #1 e la retta #2';
 	phrRapPlanDeuxDroites:P:='#3 piano definito dalle rette #1 e #2';
 
-	phrRapLieuUL:P:='#4 luogo del punto #2, guida #1 (#3 punti) (unit‡ di lunghezza #5)';
+	phrRapLieuUL:P:='#4 luogo del punto #2, guida #1 (#3 punti) (unit√† di lunghezza #5)';
 	phrRapLieu:P:='#4 luogo del punto #2, guida #1 (#3 punti)';
-	phrRapCourbeParametreeUL:P:='#8 curva parametrizzata da X=#3, Y=#4, Z=#5, #2 descrivendo [#6] (#7 punti, sistema di coordinate #1) (unit‡ di lunghezza #9)';
+	phrRapCourbeParametreeUL:P:='#8 curva parametrizzata da X=#3, Y=#4, Z=#5, #2 descrivendo [#6] (#7 punti, sistema di coordinate #1) (unit√† di lunghezza #9)';
 	phrRapCourbeParametree:P:='#8 curva parametrizzata da X=#3, Y=#4, Z=#5, #2 descrivendo [#6] (#7 punti, sistema di coordinate #1)';
-	phrRapGrapheFonctionUL:P:='#5 curva definita da Y=#2, X descrivendo [#3] (#4 punti, sistema di coordinate #1) (unit‡ di lunghezza #6)';
+	phrRapGrapheFonctionUL:P:='#5 curva definita da Y=#2, X descrivendo [#3] (#4 punti, sistema di coordinate #1) (unit√† di lunghezza #6)';
 	phrRapGrapheFonction:P:='#5 curva definita da Y=#2, X descrivendo [#3] (#4 punti, sistema di coordinate #1)';
 
-  phrRapGrapheFonctionA2variablesUL:P:='#7 grafico di #2 su [#3] x [#5] (#4 x #6 punti, sistema di coordinate #1) (unit‡ di lunghezza #8)';
+  phrRapGrapheFonctionA2variablesUL:P:='#7 grafico di #2 su [#3] x [#5] (#4 x #6 punti, sistema di coordinate #1) (unit√† di lunghezza #8)';
   phrRapGrapheFonctionA2variables:P:='#7 grafico di #2 su [#3] x [#5] (#4 x #6 punti, sistema di coordinate #1)';
-  phrRapLieuA2pilotesUL:P:='#6 luogo del punto #5, guide #1 e #3 (#2 x #4 punti) (unit‡ di lunghezza #7)';
+  phrRapLieuA2pilotesUL:P:='#6 luogo del punto #5, guide #1 e #3 (#2 x #4 punti) (unit√† di lunghezza #7)';
   phrRapLieuA2pilotes:P:='#6 luogo del punto #5, guide #1 e #3 (#2 x #4 punti)';
 
-	phrRapTranslationUL:P:='#2 traslazione di vettore #1 (unit‡ di lunghezza #3)';
+	phrRapTranslationUL:P:='#2 traslazione di vettore #1 (unit√† di lunghezza #3)';
 	phrRapTranslation:P:='#2 traslazione di vettore #1';
 	phrRapComposee:P:='#3 composizione #1 seguita da #2';
 	phrRapSymetrieCentrale:P:='#2 simmetria di centro #1';
 	phrRapSymetrieAxiale:P:='#2 simmetria di asse #1';
 	phrRapSymetriePlane:P:='#2 simmetria rispetto al piano #1';
-	phrRapHomothetieDefinieParRapportUL:P:='#3 omotezia di centro #1 e di rapporto #2 (unit‡ di lunghezza #4)';
+	phrRapHomothetieDefinieParRapportUL:P:='#3 omotezia di centro #1 e di rapporto #2 (unit√† di lunghezza #4)';
 	phrRapHomothetieDefinieParRapport:P:='#3 omotezia di centro #1 e di rapporto #2';
 	phrRapHomothetieDefinieParImage:P:='#4 omotezia di centro #1 trasformando #2 en #3';
-	phrRapRotAngleNumUL:P:='#4 rotazione di asse #2 e di angolo #3 (#1) (unit‡ di lunghezza #5)';
+	phrRapRotAngleNumUL:P:='#4 rotazione di asse #2 e di angolo #3 (#1) (unit√† di lunghezza #5)';
 	phrRapRotAngleNum:P:='#4 rotazione di asse #2 e di angolo #3 (#1)';
 	phrRapRotAxePointImage:P:='#4 rotazione di asse #1 e i punti #2 et #3';
 	phrRapTranslationPointImage:P:='#3 traslazione trasformando #1 en #2';
@@ -175,56 +175,56 @@ Case NumeroPhrase of
 	phrRapComPosition:P:='#3 (tasto #2) posizione memorizzata di #1';
 	phrRapComVueMemorisee:P:='#2 (tasto #1) vista memorizzata';
 	phrRapComPlanDeFace:P:='#4 (tasto #3) vista frontale del piano #1 in #2 tappa(e)';
-	phrRapComRotationRelativeUL:P:='#5 (tasto #4) rotazione relativa di angolo #3 (#1) diretta da #2 (unit‡ di lunghezza #6)';
+	phrRapComRotationRelativeUL:P:='#5 (tasto #4) rotazione relativa di angolo #3 (#1) diretta da #2 (unit√† di lunghezza #6)';
 	phrRapComRotationRelative:P:='#5 (tasto #4) rotazione relativa di angolo #3 (#1) diretta da #2';
-	phrRapComRotationAbsolueUL:P:='#7 (tasto #6) rotazione assoluta di angolo #5 (#1) diretta da (#2,#3,#4) (unit‡ di lunghezza #8)';
+	phrRapComRotationAbsolueUL:P:='#7 (tasto #6) rotazione assoluta di angolo #5 (#1) diretta da (#2,#3,#4) (unit√† di lunghezza #8)';
 	phrRapComRotationAbsolue:P:='#7 (tasto #6) rotazione assoluta di angolo #5 (#1) diretta da (#2,#3,#4)';
 	phrRapComTrace:P:='#3 (tasto #2) tenere traccia di #1';
 	phrRapComTraceALaDemande:P:='#3 (tasto #2) tenere traccia a richiesta di #1';
 	phrRapComSelection:P:='#3 (tasto #2) selezione di #1 per guida alla tastiera';
 	phrRapComAffectation:P:='#4 (tasto #3) valore(i) di #2 assegnato(i) a #1';
-	phrRapComRepetitionUL:P:='#5 (tasto #4) ripetere #2 volte: #1 (intervallo #3 ms) (unit‡ di lunghezza #6)';
+	phrRapComRepetitionUL:P:='#5 (tasto #4) ripetere #2 volte: #1 (intervallo #3 ms) (unit√† di lunghezza #6)';
 	phrRapComRepetition:P:='#5 (tasto #4) ripetere #2 volte: #1 (intervallo #3 ms)';
 	phrRapComNettoyageTraces:P:='#2 (tasto #1) lasciare il modo traccia';
 	phrRapComCreationIterative:P:='#5 (tasto #4) iterazione: #1 cambiando #2 rispettivamente con #3';
 	phrRapComProjectionOblique:P:='#4 (tasto #3) proiezione obliqua di parametri #1, #2';
-	phrRapComProjectionObliqueUL:P:='#4 (tasto #3) proiezione obliqua di parametri #1, #2 (unit‡ di lunghezza #5)';
+	phrRapComProjectionObliqueUL:P:='#4 (tasto #3) proiezione obliqua di parametri #1, #2 (unit√† di lunghezza #5)';
   phrRapComTableauDeValeurs:P:='#6 (tasto #5) tabella dei valori di #1 in funzione di #2 (passo #3) (#4 righe)';
 
-	phrRapCalDistancePointPlan:P:='#4 distanza del punto #2 al piano #3 (unit‡ di lunghezza #1)';
-	phrRapCalDistancePointDroite:P:='#4 distanza del punto #2 alla retta #3 (unit‡ di lunghezza #1)';
-	phrRapCalRayonCercle:P:='#3 raggio di #2 (unit‡ di lunghezza #1)';
-	phrrapCalVolumeSolide:P:='#3 volume del solido #2 (unit‡ di lunghezza #1)';
+	phrRapCalDistancePointPlan:P:='#4 distanza del punto #2 al piano #3 (unit√† di lunghezza #1)';
+	phrRapCalDistancePointDroite:P:='#4 distanza del punto #2 alla retta #3 (unit√† di lunghezza #1)';
+	phrRapCalRayonCercle:P:='#3 raggio di #2 (unit√† di lunghezza #1)';
+	phrrapCalVolumeSolide:P:='#3 volume del solido #2 (unit√† di lunghezza #1)';
 	phrRapCalAngleGeometrique:P:='#3 misura del angolo geometrico #2 in #1';
-	phrRapCalAireConvexe:P:='#3 area del convesso #2 (unit‡ di lunghezza #1)';
-	phrRapCalAireTriangle:P:='#3 area del triangolo #2 (unit‡ di lunghezza #1)';
+	phrRapCalAireConvexe:P:='#3 area del convesso #2 (unit√† di lunghezza #1)';
+	phrRapCalAireTriangle:P:='#3 area del triangolo #2 (unit√† di lunghezza #1)';
 	phrRapCalAbscissePointSurDroite:P:='#3 ascissa di #1 nel sistema di coordinate #2';
 	phrRapCalAbscissePoint:P:='#3 ascissa del punto #2 (sistema di coordinate #1)';
 	phrRapCalOrdonneePoint:P:='#3 ordinata del punto #2 (sistema di coordinate #1)';
 	phrRapCalCotePoint:P:='#3 quota del punto #2 (sistema di coordinate #1)';
-	phrRapCalAbscisseVecteurUL:P:='#3 ascissa del vettore #2 (sistema di coordinate #1) (unit‡ di lunghezza #4)';
+	phrRapCalAbscisseVecteurUL:P:='#3 ascissa del vettore #2 (sistema di coordinate #1) (unit√† di lunghezza #4)';
 	phrRapCalAbscisseVecteur:P:='#3 ascissa del vettore #2 (sistema di coordinate #1)';
-	phrRapCalOrdonneeVecteurUL:P:='#3 ordinata del vettore #2 (sistema di coordinate #1) (unit‡ di lunghezza #4)';
+	phrRapCalOrdonneeVecteurUL:P:='#3 ordinata del vettore #2 (sistema di coordinate #1) (unit√† di lunghezza #4)';
 	phrRapCalOrdonneeVecteur:P:='#3 ordinata del vettore #2 (sistema di coordinate #1)';
-	phrRapCalCoteVecteurUL:P:='#3 quota del vettore #2 (sistema di coordinate #1) (unit‡ di lunghezza #4)';
+	phrRapCalCoteVecteurUL:P:='#3 quota del vettore #2 (sistema di coordinate #1) (unit√† di lunghezza #4)';
 	phrRapCalCoteVecteur:P:='#3 quota del vettore #2 (sistema di coordinate #1)';
-	phrRapPerimetrePolygone:P:='#3 perimetro del poligono #2 (unit‡ di lunghezza #1)';
+	phrRapPerimetrePolygone:P:='#3 perimetro del poligono #2 (unit√† di lunghezza #1)';
 
-	phrRapRepereUL:P:='#5 sistema di coordinate (#1,#2,#3,#4) (unit‡ di lunghezza #6)';
+	phrRapRepereUL:P:='#5 sistema di coordinate (#1,#2,#3,#4) (unit√† di lunghezza #6)';
 	phrRapRepere:P:='#5 sistema di coordinate (#1,#2,#3,#4)';
-	phrRapUniteDeLongueurUL:P:='#2 unit‡ di lunghezza (vettore unitario #1) (unit‡ di lunghezzar #3)';
-	phrRapUniteDeLongueur:P:='#2 unit‡ di lunghezza (vettore unitario #1)';
+	phrRapUniteDeLongueurUL:P:='#2 unit√† di lunghezza (vettore unitario #1) (unit√† di lunghezzar #3)';
+	phrRapUniteDeLongueur:P:='#2 unit√† di lunghezza (vettore unitario #1)';
 	phrRapVecteurRepere:P:='#5 (#2,#3,#4) (sistema di coordinate #1)';
-  phrRapFonction3varUL:P:='#5 funzione:(#1,#2,#3)|->#4 (unit‡ di lunghezza #6)';
+  phrRapFonction3varUL:P:='#5 funzione:(#1,#2,#3)|->#4 (unit√† di lunghezza #6)';
 	phrRapFonction3var:P:='#5 funzione: (#1,#2,#3)|->#4';
-  phrRapFonction2varUL:P:='#4 funzione:(#1,#2)|->#3 (unit‡ di lunghezza #5)';
+  phrRapFonction2varUL:P:='#4 funzione:(#1,#2)|->#3 (unit√† di lunghezza #5)';
 	phrRapFonction2var:P:='#4 funzione: (#1,#2)|->#3';
-	phrRapFonctionUL:P:='#3 funzione:#1|->#2 (unit‡ di lunghezza #4)';
+	phrRapFonctionUL:P:='#3 funzione:#1|->#2 (unit√† di lunghezza #4)';
 	phrRapFonction:P:='#3 funzione: #1|->#2';
   phrRapFonctionDefinieParValeurs:P:='#2 funzione definita per valori (#1 interpolazione)';
 	phrRapPolygoneConvexeDefiniParSommets:P:='#2 poligono convesso di vertici #1';
 	phrRapPolygoneImage:P:='#3 immagine del poligono #1 per la trasformazione #2';
-	phrRapPolygoneRegulierUL:P:='#4 poligono regolare di asse #1, di vertice #2, con #3 lati (unit‡ di lunghezza #5)';
+	phrRapPolygoneRegulierUL:P:='#4 poligono regolare di asse #1, di vertice #2, con #3 lati (unit√† di lunghezza #5)';
 	phrRapPolygoneRegulier:P:='#4 poligono regolare di asse #1, di vertice #2, con #3 lati';
 	phrRapPolygoneEnveloppe:P:='#2 poligono involucro convesso di #1';
 	phrRapPolyedreConvexe:P:='#2 poliedro convesso di vertici #1';
@@ -232,40 +232,40 @@ Case NumeroPhrase of
 	phrRapInterPolyedres:P:='#3 intersezione dei poliedri #1 e #2';
 	phrRapPolyedreImage:P:='#3 immagine del poliedro #1 per la trasformazione #2';
 	phrRapSectionPlanPolyedre:P:='#3 sezione del poliedro #1 per il piano #2';
-	phrRapPrismeRegulier:P:='#6 prisma regolare di asse #2, altezza #3, base di vertici #4 con #5 lati (unit‡ di lunghezza #1)';
-	phrRapPyramideReguliere:P:='#6 piramide regolare di asse #2, altezza #3, base di vertici #4 con #5 lati (unit‡ di lunghezza #1)';
+	phrRapPrismeRegulier:P:='#6 prisma regolare di asse #2, altezza #3, base di vertici #4 con #5 lati (unit√† di lunghezza #1)';
+	phrRapPyramideReguliere:P:='#6 piramide regolare di asse #2, altezza #3, base di vertici #4 con #5 lati (unit√† di lunghezza #1)';
 	phrRapPolyedreEnveloppe:P:='#2 poliedro involucro convesso di #1';
-	phrRapSphereCentreRayon:P:='#4 sfera di centro #2 e di raggio #3 (unit‡ di lunghezza #1)';
-	phrRapPatronPolyedreUL:P:='#3 sagoma del poliedro #1, coefficiento di apertura #2 (unit‡ di lunghezza #4)';
+	phrRapSphereCentreRayon:P:='#4 sfera di centro #2 e di raggio #3 (unit√† di lunghezza #1)';
+	phrRapPatronPolyedreUL:P:='#3 sagoma del poliedro #1, coefficiento di apertura #2 (unit√† di lunghezza #4)';
 	phrRapPatronPolyedre:P:='#3 sagoma del poliedro #1, coefficiento di apertura #2';
-	phrRapCylindreAxeRayon:P:='#4 cilindre di raggio #3 e di asse le segmento #2 (unit‡ di lunghezza #1)';
-	phrRapCone:P:='#5 cono di vertice #2 e di base di centro #3 e di raggio #4 (unit‡ di lunghezza #1)';
-	phrRapTroncDeCone:P:='#6 cono troncato di basi (#2, #3) e (#4, #5) (unit‡ di lunghezza #1)';
+	phrRapCylindreAxeRayon:P:='#4 cilindre di raggio #3 e di asse le segmento #2 (unit√† di lunghezza #1)';
+	phrRapCone:P:='#5 cono di vertice #2 e di base di centro #3 e di raggio #4 (unit√† di lunghezza #1)';
+	phrRapTroncDeCone:P:='#6 cono troncato di basi (#2, #3) e (#4, #5) (unit√† di lunghezza #1)';
 	phrRapCalotteSpherique:P:='#4 intersezione della sfera #3 e del semispazio (#1,#2)';
 
-	phrRapVariableEntiereUL:P:='#2 intero libero di [#1] (unit‡ di lunghezza #3)';
+	phrRapVariableEntiereUL:P:='#2 intero libero di [#1] (unit√† di lunghezza #3)';
 	phrRapVariableEntiere:P:='#2 intero libero di [#1]';
-	phrRapVariableReelleUL:P:='#2 reale libero di [#1] (unit‡ di lunghezza #3)';
+	phrRapVariableReelleUL:P:='#2 reale libero di [#1] (unit√† di lunghezza #3)';
 	phrRapVariableReelle:P:='#2 reale libero di [#1]';
 	phrRapVariableEntiereLibre:P:='#1 intero libero';
 	phrRapVariableReelleLibre:P:='#1 reale libero';
 
-	phrRapSuiteRecurrenteDordre2UL:P:='#5 successione  definita a partire di #1 per #4 e i primi termini #2 et #3 (unit‡ di lunghezza #6)';
+	phrRapSuiteRecurrenteDordre2UL:P:='#5 successione  definita a partire di #1 per #4 e i primi termini #2 et #3 (unit√† di lunghezza #6)';
 	phrRapSuiteRecurrenteDordre2:P:='#5 successione  definita a partire di #1 per #4 e i primi termini #2 et #3';
-	phrRapSuiteRecurrenteDordre1UL:P:='#4 successione  definita a partire di #1 per #3 e il primo termine #2 (unit‡ di lunghezza #5)';
+	phrRapSuiteRecurrenteDordre1UL:P:='#4 successione  definita a partire di #1 per #3 e il primo termine #2 (unit√† di lunghezza #5)';
 	phrRapSuiteRecurrenteDordre1:P:='#4 successione  definita a partire di #1 per #3 e il primo termine #2';
-	phrRapSuiteNonRecurrenteUL:P:='#3 successione  definita a partire di #1 per #2 (unit‡ di lunghezza #4)';
+	phrRapSuiteNonRecurrenteUL:P:='#3 successione  definita a partire di #1 per #2 (unit√† di lunghezza #4)';
 	phrRapSuiteNonRecurrente:P:='#3 successione  definita a partire di #1 per #2';
   phrRapIndicePremierNul:P:='#2 indice del primo termine nullo della successione  #1';
 
 	phrRapAffichageScalaireDejaDefini:P:='#3 visualizzazione del scalare #1 (#2 decimali)';
-	phrRapAffichageLongueurSegment:P:='#4 visualizzazione della lunghezza del segmento #2 (unit‡ #1) (#3 decimali)';
+	phrRapAffichageLongueurSegment:P:='#4 visualizzazione della lunghezza del segmento #2 (unit√† #1) (#3 decimali)';
 	phrRapAffichageCoordonneesPoint:P:='#4 visualizzazione delle coordinate del punto #2 (sistema di coordinate #1) (#3 decimali)';
 	phrRapAffichageEquationPlan:P:='#4 visualizzazione di un equazione del piano #2 (sistema di coordinate #1) (#3 decimali)';
   phrRapAffichageTexte:P:='#2 visualizzazione del testo: #1';
 
-	phrRapVecteurRepereUL:P:='#5 (#2,#3,#4) (sistema di coordinate #1) (unit‡ di lunghezza #6)';
-	phrRapCalculAlgebriqueUL:P:='#2 = #1 (unit‡ di lunghezza #3)';
+	phrRapVecteurRepereUL:P:='#5 (#2,#3,#4) (sistema di coordinate #1) (unit√† di lunghezza #6)';
+	phrRapCalculAlgebriqueUL:P:='#2 = #1 (unit√† di lunghezza #3)';
 	phrRapCalculAlgebrique:P:='#2 = #1';
 
 	phrRapPointo:P:='#1 origine del sistema di coordinate #2';
@@ -276,7 +276,7 @@ Case NumeroPhrase of
 	phrRapVecteuri:P:='#1 primo vettore della base di #2';
 	phrRapVecteurj:P:='#1 secondo vettore della base di #2';
 	phrRapVecteurk:P:='#1 terzo vettore della base di #2';
-	phrRapUnite:P:='#1 unit‡ di lunghezza legata al sistema di coordinate #2';
+	phrRapUnite:P:='#1 unit√† di lunghezza legata al sistema di coordinate #2';
 	phrRapTime:P:='#1 rappresenta l''ora (in secondi)';
 	phrRapIndisponible:P:='(*) guida vietata';
 	phrRapNonValide:P:='xx oggetto attualmente non valido';
@@ -290,8 +290,8 @@ Case NumeroPhrase of
 	phrRapReelDonne:P:='#1 reale dato';
 	phrRapVecteurDonne:P:='#1 vettore dato';
 	phrRapRepereDonne:P:='#1 sistema di coordinate dato';
-	phrRapUniteDeLongueurDonnee:P:='#1 unit‡ di lunghezza data';
-  phrRapBisUniteDeLongueurDonnee:P:='#1 unit‡ di lunghezza data';
+	phrRapUniteDeLongueurDonnee:P:='#1 unit√† di lunghezza data';
+  phrRapBisUniteDeLongueurDonnee:P:='#1 unit√† di lunghezza data';
 	phrRapTransformationDonnee:P:='#1 trasformazione data';
   phrRapFonctionDonnee :P:='#1 funzione data';
   phrRapSuiteDonnee :P:='#1 successione  data';
@@ -312,7 +312,7 @@ Case NumeroPhrase of
 	phrObjetLibre3param:P:='Oggetto libero #1, parametri: #2, #3, #4';
 	phrObjetLibrevaleur:P:='Oggetto libero #1, valore: #2';
 	phrObjetDessinable:P:='Disegno di #1: #2';
-	phrUxyzParRapportAFenetre:P:='Uxyz rispetto alla pi˘ piccola dimensione della finestra: #1';
+	phrUxyzParRapportAFenetre:P:='Uxyz rispetto alla pi√π piccola dimensione della finestra: #1';
 	phrOrientationRxyz:P:='Rotazione di Rxyz: verticale: #1 orizzontale: #2 frontale: #3';
 	phrPositionRxyz:P:='Parametri di posizione di Rxyz: #1, #2';
 	phrNumeroVersion:P:='Numero di versione: #1';
@@ -333,7 +333,7 @@ Case NumeroPhrase of
 	phrPasDePilotage:P:='Passo di guida alla tastiera di #1: #2 (#3)';
 	phrDelaiDeMiseAlheure:P:='Ora aggiornata ogni #1 ms';
 	phrRepereParDefaut:P:='Sistema di coordinate predefinito: #1';
-	phrUniteDeLongueurParDefaut:P:='Unit‡ di lunghezza predefinita: #1';
+	phrUniteDeLongueurParDefaut:P:='Unit√† di lunghezza predefinita: #1';
 	phrAnglesEnDegresParDefaut:P:='Misura degli angoli in gradi predefinita';
 	phrChangementDeCadrageInterdit:P:='Cambio di quadri vietato';
 	phrFilDeFer:P:='Figura in filo di ferro';
@@ -355,15 +355,15 @@ Case NumeroPhrase of
   phrSuiteSelectionTrace:P:='Selezione per traccia (continua): #1';
   phrValeursPour:P:='Valori per #1: #2';
   phrPrefCopieImpression:P:='Preferenze per la stampa o la copia aggiustata :';
-	phrLargeurParDefaut:P:='Unit‡ di referenza : #1 uguale a #2 mm';
+	phrLargeurParDefaut:P:='Unit√† di referenza : #1 uguale a #2 mm';
 	phrTypeDeCopieParDefaut:P:='Tipo di copia : #1';
 
-{#pragma Phrases liÈes aux prototypes}
+{#pragma Phrases li√©es aux prototypes}
 	phrDebutDe:P:='Inizio di #1';
 	phrFinDe:P:='Fine di #1';
 	phrDescriptionInterface:P:='Descrizione dell''interfaccia';
 
-{phrases programmeur devant Ítre Ècrites initialement dans le texte}
+{phrases programmeur devant √™tre √©crites initialement dans le texte}
   phrProtegerSaufRedefinition:P:='Proteggere #1 eccetto una ri-definizione';
   phrObjetsARappelLimite:P:='Oggetti protetti con riassunto limitato: #1';
   phrExportationInterdite:P:='Esportazione vietata';
@@ -380,7 +380,7 @@ Case NumeroPhrase of
 	phrDemarrerEnAffichantLeCommentaire:P:='Avviare con i commenti visibili';
   phrPrototypePriveDeMenu:P:='Prototipo non accessibile via il menu';
 
-{phrases utiles seulement en programmation extÈrieure}
+{phrases utiles seulement en programmation ext√©rieure}
 	phrSupprimer:P:='Sopprimere #1';
 	phrAutoriserAcces:P:='Autorizzare accesso a #1';
 	phrDeproteger:P:='Togliere la protezione a #1';
@@ -405,12 +405,12 @@ Case NumeroPhrase of
 	phrGommer:P:='Cancellare #1';
 	phrAutoriserOptions:P:='Autorizzare le opzioni : #1';
 	phrMettrePlanDeFace:P:='Vista frontale del piano #1 in  #2 tappe';
-	phrNePlusIsolerUnPlan:P:='Non isolare pi˘ un piano';
+	phrNePlusIsolerUnPlan:P:='Non isolare pi√π un piano';
 	phrProjectionOrthogonale:P:='Proiezione ortogonale';
 	phrModeOpaque:P:='Modo opaco';
-	phrRepereRxyzNonAffiche:P:='Sistema di coordinate Rxyz non affichÈ';
+	phrRepereRxyzNonAffiche:P:='Sistema di coordinate Rxyz non affich√©';
 	phrPasDeRotationClavier:P:='Passo della rotazione alla tastiera in gradi: #1';
-	phrPlanDeFaceNonMaintenuDeFace:P:='Piano frontale non pi˘ tenuto frontalmente';
+	phrPlanDeFaceNonMaintenuDeFace:P:='Piano frontale non pi√π tenuto frontalmente';
 	phrModeOpaqueAvecPointille:P:='Modo trattegiato';
 	phrNomDesPointsAffiches:P:='Nome dei punti visibili';
 	phrExportationAutorisee:P:='Esportazione autorizzata';
@@ -427,12 +427,12 @@ Case NumeroPhrase of
 {#pragma phrases pour fourniture de texte}
   phrTexteFigure:P:='Testo della figura';
   phrLigneCreation:P:='Frase di creazione di #1';
-  phrLigneCreationAuDelaDe:P:='Frasi di creazione al di l‡ di #1';
+  phrLigneCreationAuDelaDe:P:='Frasi di creazione al di l√† di #1';
   phrDernierLibreBouge:P:='Nome del ultimo oggetto libero spostato';
 	phrNomPilotableAuClavier:P:='Nome del oggetto guidabile alla tastiera';
 
-  phrBisObjetDessinable:P:='Oggetto disegnabile #1, particolarit‡: #2';
-	phrBisSphere:P:='#4 sfera di centro #2 e di raggio #3 (unit‡ #1)';
+  phrBisObjetDessinable:P:='Oggetto disegnabile #1, particolarit√†: #2';
+	phrBisSphere:P:='#4 sfera di centro #2 e di raggio #3 (unit√† #1)';
 
 	MotBlanc:P:='bianco';
 	MotNoir:P:='nero';
@@ -489,7 +489,7 @@ Case NumeroPhrase of
 	motNomAdroite:P:='Nome a destra';
 	motNomAgauche:P:='Nome a sinistra';
 	motLargeurImage:P:='larghezza del immagine';
-	motUniteUxyz:P:='unit‡ di lunghezza Uxyz';
+	motUniteUxyz:P:='unit√† di lunghezza Uxyz';
 	MotNoirEtBlanc:P:='nero e bianco';
 	MotCouleur:P:='colore';
 	MotPoint:P:='punto';
@@ -516,12 +516,12 @@ Case NumeroPhrase of
   MotPolyedreConvexe:P:='poliedro convesso';
   MotSuite:P:='successione';
   MotMain:P:='mano';
-  MotUniteDeLongueur:P:='unit‡ di lunghezza';
+  MotUniteDeLongueur:P:='unit√† di lunghezza';
   MotCommande:P:='comando';
   MotFonctionA2Variables:P:='funzione di 2 variabili';
   MotFonctionA3Variables:P:='funzione di 3 variabili';
   MotPatronPolyedre:P:='sagoma di poliedro';
-  MotCalotteSpherique:P:='calotta sferica';{PS actuellement inutilisÈ}
+  MotCalotteSpherique:P:='calotta sferica';{PS actuellement inutilis√©}
   MotVectoriseCouleur:P:='vettorizzata a colore';{type de copie :}
   MotVectoriseNoirEtBlanc:P:='vettorizzata in bianco e nero';{type de copie :}
   MotPointParPointCouleur:P:='punto per punto a coloro';{type de copie :}
@@ -562,7 +562,7 @@ Case NumeroPhrase of
 			cm_Centre:P:='&Centro (varii)';{sous-menu dans les GPchaines}
 			cm_Barycentre:P:='&Baricentro';
 			cm_Transformes:P:='P&unto immagine per';
-				cm_ParPredefinie:P:='&Trasformazione gi‡ creata';
+				cm_ParPredefinie:P:='&Trasformazione gi√† creata';
 				cm_ParSymetrieAxiale:P:='Simmetria rispetto ad un &asse';
 				cm_ParSymetrieCentrale:P:='Simmetria &centrale';
 				cm_ParTranslation:P:='Traslazione (&vettore)';
@@ -664,7 +664,7 @@ Case NumeroPhrase of
       cm_indicePremierNul:P:='&Indice del primo termine nullo di una successione';
 {#pragma -----------------------------------------------------------}
 		cm_Repere:P:='&Sistema di coordinate';
-		cm_UniteDeLongueur:P:='&Unit‡  di lunghezza';
+		cm_UniteDeLongueur:P:='&Unit√†  di lunghezza';
 		cm_Vecteur:P:='&Vettore';
 			cm_Calculvectoriel:P:='&Espressione vettoriale';
 			cm_VecteurRepere:P:='Dato da le sue &coordinate';
@@ -802,13 +802,13 @@ Case NumeroPhrase of
 	phrInvOrdonneeVersLaDroite:P:='Ordinata (+ a destra):';
 	phrInvCoteVersLeHaut:P:='quota (+ verso l''alto):';
 	phrInvNombreDetapes:P:='Numero di tappe (1 a 50):';
-	phrInvCoefficientDouverture:P:='Coefficiente di apertura (0 ‡ 1):';
+	phrInvCoefficientDouverture:P:='Coefficiente di apertura (0 √† 1):';
 	phrInvNomDuPatron:P:='Nome della sagoma:';
 	phrInvSegmentAxial:P:='Asse (segmento):';
 	phrInvNomDuCylindre:P:='Nome del cilindro:';
   phrInvPlanTroisPoints:P:='Piano (3 punti):';
-	phrInvAbscisseDuProjete:P:='Ascissa del proietato (-2 ‡ 2):';
-	phrInvOrdonneeDuProjete:P:='Ordinata del proietato (-2 ‡ 2):';
+	phrInvAbscisseDuProjete:P:='Ascissa del proietato (-2 √† 2):';
+	phrInvOrdonneeDuProjete:P:='Ordinata del proietato (-2 √† 2):';
 	phrInvSommetDuCone:P:='Vertice del cono:';
 	phrInvCentreDeLaBase:P:='Centro della base:';
 	phrInvRayonDeLaBase:P:='Raggio della base:';
@@ -829,7 +829,7 @@ Case NumeroPhrase of
 	phrInvNomDuPremierPilote :P:='Nome della prima guida:';
 	phrInvNomDuSecondPilote:P:='Nome della seconda guida:';
   phrInvNomDuLieu:P:='Nome del lugo:';
-  phrUniteUxyz:P:='unit‡ di lunghezza Uxyz';
+  phrUniteUxyz:P:='unit√† di lunghezza Uxyz';
 
 {TABLE DE CHAINES POUR LES TITRES ET COMMENTAIRES}
 
@@ -934,79 +934,79 @@ Case NumeroPhrase of
 {FIN DES PHRASES A TRADUIRE^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^}
 {PHRASES DE TEST}
  phrTestExistenceDeGenre:P:='Teste existence di un oggetto #1 di genre #2';
-	phrTestExistenceAvecAntecedents:P:='Teste existence di un oggetto #1 ayant #2 permi ses antÈcÈdents';
-  phrTestExistenceValeurEgaleA:P:='Teste existence di un oggetto di valore Ègale ‡ la valeur de #1';
-  phrTestExistenceValeurEgaleAPrecision:P:='Teste existence di un oggetto di valore Ègale ‡ la valeur de #1 (tolÈrance: #2)';
-  phrTestExistenceEgaleA:P:='Teste existence di un oggetto Ègal ‡ #1';
-  phrTestExistenceEgaleAPrecision:P:='Teste existence di un oggetto Ègal ‡ #1 (tolÈrance: #2)';
+	phrTestExistenceAvecAntecedents:P:='Teste existence di un oggetto #1 ayant #2 permi ses ant√©c√©dents';
+  phrTestExistenceValeurEgaleA:P:='Teste existence di un oggetto di valore √©gale √† la valeur de #1';
+  phrTestExistenceValeurEgaleAPrecision:P:='Teste existence di un oggetto di valore √©gale √† la valeur de #1 (tol√©rance: #2)';
+  phrTestExistenceEgaleA:P:='Teste existence di un oggetto √©gal √† #1';
+  phrTestExistenceEgaleAPrecision:P:='Teste existence di un oggetto √©gal √† #1 (tol√©rance: #2)';
 	phrTestExistenceAvecCode:P:='Teste existence di un oggetto #1, #2';
 	phrTestExistence:P:='Teste existence di un oggetto #1';
-  phrTestMemesAntecedentsDirects:P:='Teste #1 e #2 ont les mÍmes antÈcÈdents direttos';
-  phrTestEgaliteDesValeursDesFonctions:P:='Teste ÈgalitÈ des valori des funziones #1 e #2 su #3,#4';
-	phrTestEgaliteDesValeursDesFonctionsPrecision:P:='Teste ÈgalitÈ des valori des funziones #1 e #2 su #3,#4 (tolÈrance: #5)';
-	phrTestEgaliteDesFonctions:P:='Teste ÈgalitÈ des funziones #1 e #2 su #3,#4';
-	phrTestEgaliteDesFonctionsPrecision:P:='Teste ÈgalitÈ des funziones #1 e #2 su #3,#4 (tolÈrance: #5)';
-  phrTestEgaliteDesValeursDesSuitesPrecision:P:='Teste ÈgalitÈ des valori des successione s #1 e #2 su #3,#4 (tolÈrance: #5)';
-  phrTestEgaliteDesValeursDesSuites:P:='Teste ÈgalitÈ des valori des successione s #1 e #2 su #3,#4';
-  phrTestEgaliteDesSuitesPrecision:P:='Teste ÈgalitÈ des successione s #1 e #2 su #3,#4 (tolÈrance: #5)';
-  phrTestEgaliteDesSuites:P:='Teste ÈgalitÈ des successione s #1 e #2 su #3,#4';
-	phrTestEgaliteDesValeursPrecision:P:='Teste ÈgalitÈ des valori di #1 e #2 (tolÈrance: #3)';
-	phrTestEgaliteDesValeurs:P:='Teste ÈgalitÈ des valori di #1 e #2';
-	phrTestEgaliteDesObjetsPrecision:P:='Teste ÈgalitÈ di #1 e #2 (tolÈrance: #3)';
-	phrTestEgaliteDesObjets:P:='Teste ÈgalitÈ di #1 e #2';
-  phrTestOrdreCroissantDesValeursDesNombres:P:='Teste valore di #1 infÈrieure ‡ valeur de #2';
-  phrTestOrdreCroissantDesNombres:P:='Teste #1 infÈrieur ‡ #2';
+  phrTestMemesAntecedentsDirects:P:='Teste #1 e #2 ont les m√™mes ant√©c√©dents direttos';
+  phrTestEgaliteDesValeursDesFonctions:P:='Teste √©galit√© des valori des funziones #1 e #2 su #3,#4';
+	phrTestEgaliteDesValeursDesFonctionsPrecision:P:='Teste √©galit√© des valori des funziones #1 e #2 su #3,#4 (tol√©rance: #5)';
+	phrTestEgaliteDesFonctions:P:='Teste √©galit√© des funziones #1 e #2 su #3,#4';
+	phrTestEgaliteDesFonctionsPrecision:P:='Teste √©galit√© des funziones #1 e #2 su #3,#4 (tol√©rance: #5)';
+  phrTestEgaliteDesValeursDesSuitesPrecision:P:='Teste √©galit√© des valori des successione s #1 e #2 su #3,#4 (tol√©rance: #5)';
+  phrTestEgaliteDesValeursDesSuites:P:='Teste √©galit√© des valori des successione s #1 e #2 su #3,#4';
+  phrTestEgaliteDesSuitesPrecision:P:='Teste √©galit√© des successione s #1 e #2 su #3,#4 (tol√©rance: #5)';
+  phrTestEgaliteDesSuites:P:='Teste √©galit√© des successione s #1 e #2 su #3,#4';
+	phrTestEgaliteDesValeursPrecision:P:='Teste √©galit√© des valori di #1 e #2 (tol√©rance: #3)';
+	phrTestEgaliteDesValeurs:P:='Teste √©galit√© des valori di #1 e #2';
+	phrTestEgaliteDesObjetsPrecision:P:='Teste √©galit√© di #1 e #2 (tol√©rance: #3)';
+	phrTestEgaliteDesObjets:P:='Teste √©galit√© di #1 e #2';
+  phrTestOrdreCroissantDesValeursDesNombres:P:='Teste valore di #1 inf√©rieure √† valeur de #2';
+  phrTestOrdreCroissantDesNombres:P:='Teste #1 inf√©rieur √† #2';
 	phrTestValeurDuPointSurValeurDe:P:='Teste valore del punto #1 su valeur di #2';
-	phrTestValeurDuPointSurValeurDePrecision:P:='Teste valore del punto #1 su valeur di #2 (tolÈrance: #3)';
+	phrTestValeurDuPointSurValeurDePrecision:P:='Teste valore del punto #1 su valeur di #2 (tol√©rance: #3)';
 	phrTestPointSur:P:='Teste punto #1 su #2';
-	phrTestPointSurPrecision:P:='Teste punto #1 su #2 (tolÈrance: #3)';
-	phrTestParallelismeDesValeursDesDroites:P:='Teste perallÈlisme des valori delle rette #1 e #2';
-	phrTestParallelismeDesValeursDesDroitesPrecision:P:='Teste perallÈlisme des valori delle rette #1 e #2 (tolÈrance: #3)';
-	phrTestParallelismeDesDroites:P:='Teste perallÈlisme delle rette #1 e #2';
-	phrTestParallelismeDesDroitesPrecision:P:='Teste perallÈlisme delle rette #1 e #2 (tolÈrance: #3)';
-	phrTestOrthogonaliteDesValeursDesDroites:P:='Teste orthogonalitÈ des valori delle rette #1 e #2';
-	phrTestOrthogonaliteDesValeursDesDroitesPrecision:P:='Teste orthogonalitÈ des valori delle rette #1 e #2 (tolÈrance: #3)';
-	phrTestOrthogonaliteDesDroites:P:='Teste orthogonalitÈ delle rette #1 e #2';
-	phrTestOrthogonaliteDesDroitesPrecision:P:='Teste orthogonalitÈ delle rette #1 e #2 (tolÈrance: #3)';
-	phrTestCoplanariteDesValeursDesDroitesPrecision:P:='Teste coplanaritÈ des valori delle rette #1 e #2 (tolÈrance: #3)';
-	phrTestCoplanariteDesValeursDesDroites:P:='Teste coplanaritÈ des valori delle rette #1 e #2';
-	phrTestCoplanariteDesDroitesPrecision:P:='Teste coplanaritÈ delle rette #1 e #2 (tolÈrance: #3)';
-	phrTestCoplanariteDesDroites:P:='Teste coplanaritÈ delle rette #1 e #2';
-  phrTestValeursDesDroitesSecantesPrecision:P:='Teste valori delle rette #1 e #2 sÈcantes (tolÈrance: #3)';
-  phrTestValeursDesDroitesSecantes:P:='Teste valori delle rette #1 e #2 sÈcantes';
-  phrTestDroitesSecantesPrecision:P:='Teste rette #1 e #2 sÈcantes (tolÈrance: #3)';
-  phrTestDroitesSecantes:P:='Teste rette #1 e #2 sÈcantes';
+	phrTestPointSurPrecision:P:='Teste punto #1 su #2 (tol√©rance: #3)';
+	phrTestParallelismeDesValeursDesDroites:P:='Teste perall√©lisme des valori delle rette #1 e #2';
+	phrTestParallelismeDesValeursDesDroitesPrecision:P:='Teste perall√©lisme des valori delle rette #1 e #2 (tol√©rance: #3)';
+	phrTestParallelismeDesDroites:P:='Teste perall√©lisme delle rette #1 e #2';
+	phrTestParallelismeDesDroitesPrecision:P:='Teste perall√©lisme delle rette #1 e #2 (tol√©rance: #3)';
+	phrTestOrthogonaliteDesValeursDesDroites:P:='Teste orthogonalit√© des valori delle rette #1 e #2';
+	phrTestOrthogonaliteDesValeursDesDroitesPrecision:P:='Teste orthogonalit√© des valori delle rette #1 e #2 (tol√©rance: #3)';
+	phrTestOrthogonaliteDesDroites:P:='Teste orthogonalit√© delle rette #1 e #2';
+	phrTestOrthogonaliteDesDroitesPrecision:P:='Teste orthogonalit√© delle rette #1 e #2 (tol√©rance: #3)';
+	phrTestCoplanariteDesValeursDesDroitesPrecision:P:='Teste coplanarit√© des valori delle rette #1 e #2 (tol√©rance: #3)';
+	phrTestCoplanariteDesValeursDesDroites:P:='Teste coplanarit√© des valori delle rette #1 e #2';
+	phrTestCoplanariteDesDroitesPrecision:P:='Teste coplanarit√© delle rette #1 e #2 (tol√©rance: #3)';
+	phrTestCoplanariteDesDroites:P:='Teste coplanarit√© delle rette #1 e #2';
+  phrTestValeursDesDroitesSecantesPrecision:P:='Teste valori delle rette #1 e #2 s√©cantes (tol√©rance: #3)';
+  phrTestValeursDesDroitesSecantes:P:='Teste valori delle rette #1 e #2 s√©cantes';
+  phrTestDroitesSecantesPrecision:P:='Teste rette #1 e #2 s√©cantes (tol√©rance: #3)';
+  phrTestDroitesSecantes:P:='Teste rette #1 e #2 s√©cantes';
   phrTestValeurDeDroiteDansValeurDePlan:P:='Teste valore della retta #1 dans valeur del piano #2';
-  phrTestValeurDeDroiteDansValeurDePlanPrecision:P:='Teste valore della retta #1 dans valeur del piano #2 (tolÈrance: #3)';
+  phrTestValeurDeDroiteDansValeurDePlanPrecision:P:='Teste valore della retta #1 dans valeur del piano #2 (tol√©rance: #3)';
   phrTestDroiteDansPlan:P:='Teste retta #1 dans piano #2';
-  phrTestDroiteDansPlanPrecision:P:='Teste retta #1 dans piano #2 (tolÈrance: #3)';
-  phrTestValeurDeDroiteParalleleAValeurDePlan:P:='Teste valore della retta #1 parallelo ‡ valeur del piano #2';
-  phrTestValeurDeDroiteParalleleAValeurDePlanPrecision:P:='Teste valore della retta #1 parallelo ‡ valeur del piano #2 (tolÈrance: #3)';
-  phrTestDroiteParalleleAPlanPrecision:P:='Teste retta #1 parallelo ‡ piano #2 (tolÈrance: #3)';
-  phrTestDroiteParalleleAPlan:P:='Teste retta #1 parallelo ‡ piano #2';
-  phrTestValeurDeDroitePerpendiculaireAValeurDePlan:P:='Teste valore della retta #1 perpendicolare ‡ valeur del piano #2';
-  phrTestValeurDeDroitePerpendiculaireAValeurDePlanPrecision:P:='Teste valore della retta #1 perpendicolare ‡ valeur del piano #2 (tolÈrance: #3)';
-  phrTestDroitePerpendiculaireAPlan:P:='Teste retta #1 perpendicolare ‡ piano #2';
-  phrTestDroitePerpendiculaireAPlanPrecision:P:='Teste retta #1 perpendicolare ‡ piano #2 (tolÈrance: #3)';
-  phrTestParallelismeDesValeursDesPlans:P:='Teste perallÈlisme des valori dei piani #1 e #2';
-  phrTestParallelismeDesValeursDesPlansPrecision:P:='Teste perallÈlisme des valori dei piani #1 e #2 (tolÈrance: #3)';
-  phrTestParallelismeDesPlans:P:='Teste perallÈlisme dei piani #1 e #2';
-  phrTestParallelismeDesPlansPrecision:P:='Teste perallÈlisme dei piani #1 e #2 (tolÈrance: #3)';
-  phrTestObjetAAntecedentsVariables:P:='Teste #1 a des antÈcÈdents variabili';
+  phrTestDroiteDansPlanPrecision:P:='Teste retta #1 dans piano #2 (tol√©rance: #3)';
+  phrTestValeurDeDroiteParalleleAValeurDePlan:P:='Teste valore della retta #1 parallelo √† valeur del piano #2';
+  phrTestValeurDeDroiteParalleleAValeurDePlanPrecision:P:='Teste valore della retta #1 parallelo √† valeur del piano #2 (tol√©rance: #3)';
+  phrTestDroiteParalleleAPlanPrecision:P:='Teste retta #1 parallelo √† piano #2 (tol√©rance: #3)';
+  phrTestDroiteParalleleAPlan:P:='Teste retta #1 parallelo √† piano #2';
+  phrTestValeurDeDroitePerpendiculaireAValeurDePlan:P:='Teste valore della retta #1 perpendicolare √† valeur del piano #2';
+  phrTestValeurDeDroitePerpendiculaireAValeurDePlanPrecision:P:='Teste valore della retta #1 perpendicolare √† valeur del piano #2 (tol√©rance: #3)';
+  phrTestDroitePerpendiculaireAPlan:P:='Teste retta #1 perpendicolare √† piano #2';
+  phrTestDroitePerpendiculaireAPlanPrecision:P:='Teste retta #1 perpendicolare √† piano #2 (tol√©rance: #3)';
+  phrTestParallelismeDesValeursDesPlans:P:='Teste perall√©lisme des valori dei piani #1 e #2';
+  phrTestParallelismeDesValeursDesPlansPrecision:P:='Teste perall√©lisme des valori dei piani #1 e #2 (tol√©rance: #3)';
+  phrTestParallelismeDesPlans:P:='Teste perall√©lisme dei piani #1 e #2';
+  phrTestParallelismeDesPlansPrecision:P:='Teste perall√©lisme dei piani #1 e #2 (tol√©rance: #3)';
+  phrTestObjetAAntecedentsVariables:P:='Teste #1 a des ant√©c√©dents variabili';
   phrTestObjetVariable:P:='Teste #1 variabile';
-  phrTestValeurDuCercleDansValeurDuPlanPrecision:P:='Teste valore del cerchio #1 dans valeur del piano #2 (tolÈrance: #3)';
+  phrTestValeurDuCercleDansValeurDuPlanPrecision:P:='Teste valore del cerchio #1 dans valeur del piano #2 (tol√©rance: #3)';
   phrTestValeurDuCercleDansValeurDuPlan:P:='Teste valore del cerchio #1 dans valeur del piano #2';
-  phrTestCercleDansPlanPrecision:P:='Teste cerchio #1 dans piano #2 (tolÈrance: #3)';
+  phrTestCercleDansPlanPrecision:P:='Teste cerchio #1 dans piano #2 (tol√©rance: #3)';
   phrTestCercleDansPlan:P:='Teste cerchio #1 dans piano #2';
-  phrTestValeurDuCercleSurValeurDeSpherePrecision:P:='Teste valore del cerchio #1 su valeur della sfera #2 (tolÈrance: #3)';
+  phrTestValeurDuCercleSurValeurDeSpherePrecision:P:='Teste valore del cerchio #1 su valeur della sfera #2 (tol√©rance: #3)';
   phrTestValeurDuCercleSurValeurDeSphere:P:='Teste valore del cerchio #1 su valeur della sfera #2';
-  phrTestCercleSurSpherePrecision:P:='Teste cerchio #1 su sfera #2 (tolÈrance: #3)';
+  phrTestCercleSurSpherePrecision:P:='Teste cerchio #1 su sfera #2 (tol√©rance: #3)';
   phrTestCercleSurSphere:P:='Teste cerchio #1 su sfera #2';
-  phrTestValeurDuPolygoneInclusDansValeurDuPolygonePrecision:P:='Teste valore del poligono #1 inclus dans valeur du poligono #2 (tolÈrance: #3)';
+  phrTestValeurDuPolygoneInclusDansValeurDuPolygonePrecision:P:='Teste valore del poligono #1 inclus dans valeur du poligono #2 (tol√©rance: #3)';
   phrTestValeurDuPolygoneInclusDansValeurDuPolygone:P:='Teste valore del poligono #1 inclus dans valeur du poligono #2';
-  phrTestPolygoneInclusDansPolygonePrecision:P:='Teste poligono #1 inclus dans poligono #2 (tolÈrance: #3)';
+  phrTestPolygoneInclusDansPolygonePrecision:P:='Teste poligono #1 inclus dans poligono #2 (tol√©rance: #3)';
   phrTestPolygoneInclusDansPolygone:P:='Teste poligono #1 inclus dans poligono #2';
-  phrTestExpressionAlgebrique:P:='Teste #1 est une espressione algÈbrique';
+  phrTestExpressionAlgebrique:P:='Teste #1 est une espressione alg√©brique';
   phrTestExpressionVectorielle:P:='Teste #1 est une espressione vettoriale';
 
 {PHRASES CODES POUR LES POINTS}
@@ -1018,15 +1018,15 @@ Case NumeroPhrase of
 	BasePhrCode+cm_PointReperedansPlan:P:='punto con coordinate dans un piano';
 	BasePhrCode+cm_InterDroitePlan:P:='intersezione d''une retta e di un piano';
 	BasePhrCode+cm_InterDroiteSphere2pts:P:='intersezione retta-sfera (2 punti)';
-	BasePhrCode+cm_InterDroiteSphere1pt:P:='intersezione retta-sfera (2∞ punto)';
+	BasePhrCode+cm_InterDroiteSphere1pt:P:='intersezione retta-sfera (2¬∞ punto)';
 	BasePhrCode+cm_ParSymetrieAxiale:P:='immagine per simmetria axiale';
 	BasePhrCode+cm_ParSymetrieCentrale:P:='immagine per simmetria centrale';
-	BasePhrCode+cm_ParSymetriePlane:P:='immagine per simmetria rispetto ‡ un piano';
+	BasePhrCode+cm_ParSymetriePlane:P:='immagine per simmetria rispetto √† un piano';
 	BasePhrCode+cm_ParRotationAxeAngle:P:='immagine per rotazione axe-angle';
 	BasePhrCode+cm_ParProjectionOrthogonaleSurPlan:P:='immagine per proiezione ortogonale su piano';
-	BasePhrCode+cm_ParProjectionSurPlanParallelementADroite:P:='immagine per proiezione su piano parallelamente ‡ droite';
+	BasePhrCode+cm_ParProjectionSurPlanParallelementADroite:P:='immagine per proiezione su piano parallelamente √† droite';
 {PHRASES CODES POUR LES LIGNES}
-	BasePhrCode+cm_Parallele:P:='retta parallelo ‡ une retta';
+	BasePhrCode+cm_Parallele:P:='retta parallelo √† une retta';
 	BasePhrCode+cm_DroitePerpendiculaireAdroite:P:='retta perpendicolare ad une retta';
 	BasePhrCode+cm_DroitePerpendiculaireAplan:P:='retta perpendicolare ad un piano';
 	BasePhrCode+cm_DroiteInterPlans:P:='retta intersezione di 2 piani';
@@ -1047,17 +1047,17 @@ Case NumeroPhrase of
 	BasePhrCode+cm_PlanPerpendiculaire:P:='piano perpendicolare';
 	BasePhrCode+cm_PlanEquation:P:='piano definito da une equazione';
 	BasePhrCode+cm_PlanRepere:P:='piano muni di un sistema di coordinate';
-	BasePhrCode+cm_PlanMediateur:P:='piano mÈdiateur';
-	BasePhrCode+cm_PlanParalleleA2droites:P:='piano parallelo ‡ 2 rette';
-	BasePhrCode+cm_PlanNommeTroisPoints:P:='piano nommÈ definito da 3 punti';
+	BasePhrCode+cm_PlanMediateur:P:='piano m√©diateur';
+	BasePhrCode+cm_PlanParalleleA2droites:P:='piano parallelo √† 2 rette';
+	BasePhrCode+cm_PlanNommeTroisPoints:P:='piano nomm√© definito da 3 punti';
 	BasePhrCode+cm_PlanPointDroite:P:='piano definito da un punto e une retta';
 	BasePhrCode+cm_PlanDeuxDroites:P:='piano definito da due rette';
 {PHRASES CODES POUR LES TRANSFORMATIONS}
-	BasePhrCode+cm_SymetriePlane:P:='simmetria rispetto ‡ un piano';
+	BasePhrCode+cm_SymetriePlane:P:='simmetria rispetto √† un piano';
 	BasePhrCode+cm_RotAngleNum:P:='rotazione (asse-angolo)';
 	BasePhrCode+cm_RotAxePointImage:P:='rotazione (asse e 2 punti)';
 {PHRASES CODES POUR LE NUMERIQUE}
-	BasePhrCode+cm_CalDistancePointPlan:P:='distanza di un punto ‡ un piano';
+	BasePhrCode+cm_CalDistancePointPlan:P:='distanza di un punto √† un piano';
 	BasePhrCode+cm_CalVolumeSolide:P:='volume di un solido';
 	BasePhrCode+cm_CalAireConvexe:P:='area di un convesso';
 	BasePhrCode+cm_CalAbscissePointEspace:P:='ascissa di un punto nello spazio';
@@ -1087,32 +1087,32 @@ Case NumeroPhrase of
 	BasePhrCode+cm_ComRotationRelative:P:='comando di rotazione (relative) del dessin';
 	BasePhrCode+cm_ComRotationAbsolue:P:='comando di rotazione (absolue) del dessin';
 	BasePhrCode+cm_ComProjectionOblique:P:='comando di proiezione obliqua';
-{Phrases utilisÈes pour compatibilitÈ par d'anciens documents en franÁais : Ne pas traduire}
-  {#pragma anciennes phrases de test pour compatibilitÈ}
+{Phrases utilis√©es pour compatibilit√© par d'anciens documents en fran√ßais : Ne pas traduire}
+  {#pragma anciennes phrases de test pour compatibilit√©}
 	phrExistenceDeGenre:P:='Existence d''un objet #1 de genre #2';
-	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses antÈcÈdents';
+	phrExistenceAvecAntecedents:P:='Existence d''un objet #1 ayant #2 parmi ses ant√©c√©dents';
 	phrExistenceAvecCode:P:='Existence d''un objet #1, #2';
 	phrExistence:P:='Existence d''un objet #1';
-	phrEgaliteDesValeursPrecision:P:='EgalitÈ des valeurs de #1 et #2 (tolÈrance: #3)';
-	phrEgaliteDesValeurs:P:='EgalitÈ des valeurs de #1 et #2';
-	phrEgaliteDesObjetsPrecision:P:='EgalitÈ de #1 et #2 (tolÈrance: #3)';
-	phrEgaliteDesObjets:P:='EgalitÈ de #1 et #2';
+	phrEgaliteDesValeursPrecision:P:='Egalit√© des valeurs de #1 et #2 (tol√©rance: #3)';
+	phrEgaliteDesValeurs:P:='Egalit√© des valeurs de #1 et #2';
+	phrEgaliteDesObjetsPrecision:P:='Egalit√© de #1 et #2 (tol√©rance: #3)';
+	phrEgaliteDesObjets:P:='Egalit√© de #1 et #2';
 	phrValeurDuPointSurValeurDe:P:='Valeur du point #1 sur valeur de #2';
-	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tolÈrance: #3)';
+	phrValeurDuPointSurValeurDePrecision:P:='Valeur du point #1 sur valeur de #2 (tol√©rance: #3)';
 	phrPointSur:P:='Point #1 sur #2';
-	phrPointSurPrecision:P:='Point #1 sur #2 (tolÈrance: #3)';
-	phrParallelismeDesValeursDesDroites:P:='ParallÈlisme des valeurs des droites #1 et #2';
-	phrParallelismeDesValeursDesDroitesPrecision:P:='ParallÈlisme des valeurs des droites #1 et #2 (tolÈrance: #3)';
-	phrParallelismeDesDroites:P:='ParallÈlisme des droites #1 et #2';
-	phrParallelismeDesDroitesPrecision:P:='ParallÈlisme des droites #1 et #2 (tolÈrance: #3)';
-	phrOrthogonaliteDesValeursDesDroites:P:='OrthogonalitÈ des valeurs des droites #1 et #2';
-	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='OrthogonalitÈ des valeurs des droites #1 et #2 (tolÈrance: #3)';
-	phrOrthogonaliteDesDroites:P:='OrthogonalitÈ des droites #1 et #2';
-	phrOrthogonaliteDesDroitesPrecision:P:='OrthogonalitÈ des droites #1 et #2 (tolÈrance: #3)';
-	phrCoplanariteDesValeursDesDroitesPrecision:P:='CoplanaritÈ des valeurs des droites #1 et #2 (tolÈrance: #3)';
-	phrCoplanariteDesValeursDesDroites:P:='CoplanaritÈ des valeurs des droites #1 et #2';
-	phrCoplanariteDesDroitesPrecision:P:='CoplanaritÈ des droites #1 et #2 (tolÈrance: #3)';
-	phrCoplanariteDesDroites:P:='CoplanaritÈ des droites #1 et #2';
+	phrPointSurPrecision:P:='Point #1 sur #2 (tol√©rance: #3)';
+	phrParallelismeDesValeursDesDroites:P:='Parall√©lisme des valeurs des droites #1 et #2';
+	phrParallelismeDesValeursDesDroitesPrecision:P:='Parall√©lisme des valeurs des droites #1 et #2 (tol√©rance: #3)';
+	phrParallelismeDesDroites:P:='Parall√©lisme des droites #1 et #2';
+	phrParallelismeDesDroitesPrecision:P:='Parall√©lisme des droites #1 et #2 (tol√©rance: #3)';
+	phrOrthogonaliteDesValeursDesDroites:P:='Orthogonalit√© des valeurs des droites #1 et #2';
+	phrOrthogonaliteDesValeursDesDroitesPrecision:P:='Orthogonalit√© des valeurs des droites #1 et #2 (tol√©rance: #3)';
+	phrOrthogonaliteDesDroites:P:='Orthogonalit√© des droites #1 et #2';
+	phrOrthogonaliteDesDroitesPrecision:P:='Orthogonalit√© des droites #1 et #2 (tol√©rance: #3)';
+	phrCoplanariteDesValeursDesDroitesPrecision:P:='Coplanarit√© des valeurs des droites #1 et #2 (tol√©rance: #3)';
+	phrCoplanariteDesValeursDesDroites:P:='Coplanarit√© des valeurs des droites #1 et #2';
+	phrCoplanariteDesDroitesPrecision:P:='Coplanarit√© des droites #1 et #2 (tol√©rance: #3)';
+	phrCoplanariteDesDroites:P:='Coplanarit√© des droites #1 et #2';
 {fin des anciennes phrases de test}
   else P:=GPphraseDeNumero(numeroPhrase);
  END {du case NumeroPhrase of};

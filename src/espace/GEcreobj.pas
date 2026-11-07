@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 27-09-2002}
 unit GEcreObj;
@@ -154,7 +154,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure controleAnteIm(var ligneErreur:byte;var codeErreur:word;
 	var anteIm:string);
-{reçoit par exemple ABC;A1B1C1 et renvoie A;A1,B;B1,C;C1, }
+{reÃ§oit par exemple ABC;A1B1C1 et renvoie A;A1,B;B1,C;C1, }
 var ante,Im:mot;i:byte;bou1,bou2:chaine10;
 begin i:=pos(';',anteIm);ante:=copy(anteIm,1,i-1);
 Im:=copy(anteIm,i+1,length(anteIm)-i);
@@ -212,7 +212,7 @@ for j:=premOC to NbOC do with OC[j] do case code of
 			end;
 		ensListe:=[];
 		for i:=nuAN to nuAN-1+nuPC do begin ensembleAntecedents(fig,AN[i],ensAnte);
-			ensListe:=ensListe+ensAnte;end;{ensemble des antécédents de L1}
+			ensListe:=ensListe+ensAnte;end;{ensemble des antÃ©cÃ©dents de L1}
 		for i:=nuAN+nuPC to nuAN-1+nuPC+nb1 do if not(AN[i] in ensListe) then
 			begin nomConteste:=nomOC(j);
 				codeErreur:=er_redefinitionIncompatibleAvecUneCommande;exit;end;
@@ -223,8 +223,8 @@ procedure controleDroiteGraduee(fig:PfigureGeospace;numObj,codObj:byte;var codeE
 var j,i:byte;
 begin with fig^ do for j:=numObj+1 to NbOC do with OC[j] do
   if numodele<>0 then with PblocModeles(figureMere^.blocModeles)^,modele[numodele]^
-  	do if ensDonnesAreperer<>[] then {il faut vérifier que le prototype
-  	ne nécessite pas que l'objet numObj soit une droite graduee}
+  	do if ensDonnesAreperer<>[] then {il faut vÃ©rifier que le prototype
+  	ne nÃ©cessite pas que l'objet numObj soit une droite graduee}
     for i:=1 to NbPseudosAntecedents do if (genreAntecedent[i]=ge_droite)
      and((NbOCpredef+i)in ensDonnesAreperer)and(AN[nuAN+numRel[i]-1]=numObj) then begin
            nomConteste:=nomOC(numObj);nomConteste2:=nomOC(j);
@@ -242,8 +242,8 @@ procedure controlePlanRepere(fig:PfigureGeospace;numObj,codObj:byte;var codeErre
 var j,i:byte;
 begin with fig^ do for j:=numObj+1 to NbOC do with OC[j] do
    if numodele<>0 then with PblocModeles(figureMere^.blocModeles)^,modele[numodele]^
-  	do if ensDonnesAreperer<>[] then {il faut vérifier que le prototype
-  	ne nécessite pas que l'objet numObj soit une plan repéré}
+  	do if ensDonnesAreperer<>[] then {il faut vÃ©rifier que le prototype
+  	ne nÃ©cessite pas que l'objet numObj soit une plan repÃ©rÃ©}
     for i:=1 to NbPseudosAntecedents do if (genreAntecedent[i]=ge_plan)
      and((NbOCpredef+i)in ensDonnesAreperer)and(AN[nuAN+numRel[i]-1]=numObj) then begin
            nomConteste:=nomOC(numObj);nomConteste2:=nomOC(j);
@@ -272,13 +272,13 @@ if dessinable then with GD do begin
 		end;
 end;
 if col<15 then GD.recoitCouleurStandard(col);
-{HS calculé au moment de la construction de l'objet}
+{HS calculÃ© au moment de la construction de l'objet}
 end;end;
 {-----------------------------------------------------------------}
 procedure creeObjet(fig:PfigureGeospace;blocDonnees:PblocAnalyse);
 var i:byte;
 begin with fig^ do with blocDonnees^ do begin frigoAlias:='';
-{le code est supposé déjà attribué et obj initialisé}
+{le code est supposÃ© dÃ©jÃ  attribuÃ© et obj initialisÃ©}
 with obj do if code in [cm_Segments,cm_Droites2pts,cm_DemiDroites] then begin
 	texteObj:='';
 	for i:=1 to NbAnte do begin installeElementsExternes(fig,blocDonnees);
@@ -290,11 +290,11 @@ with obj do if code in [cm_Segments,cm_Droites2pts,cm_DemiDroites] then begin
 			nomConteste:=nomOCavecVecEtCrochets(NbOC);
 			codeerreur:=er_ligneDejaCreee;exit;end;
 		end;exit;end;
-if numObj<=NbOC then with OC[numObj] do begin {il s'agit d'une redéfinition}
+if numObj<=NbOC then with OC[numObj] do begin {il s'agit d'une redÃ©finition}
 	if (code=obj.code)and libre then begin {simple modif d'un objet libre}
 		if enBoucle then obj.recoitBooleen(rb_enBoucle,true);
 		if bloque then obj.recoitBooleen(rb_bloque,true);
-		{@@@ récupérer les caractéristiques de pilotage ?}
+		{@@@ rÃ©cupÃ©rer les caractÃ©ristiques de pilotage ?}
 	end;
   if OC[numObj].genre=ge_point then frigoAlias:=alias(numObj);
 	retireElementsObjet(fig,numObj);
@@ -334,7 +334,7 @@ if not nouveau and(codeErreur<er_lim)	and (OC[numObj].genre=ge_plan)
 	and(obj.code<>cm_planRepere) then
 	controlePlanRepere(fig,numObj,obj.code,codeErreur);
 if (codeErreur<er_lim)and (not nouveau) and classementIrreparable(fig,codeErreur) then;
-if codeErreur<er_lim then numObj:=numOCSelonGenre(texteObj,genre);{peut avoir changé}
+if codeErreur<er_lim then numObj:=numOCSelonGenre(texteObj,genre);{peut avoir changÃ©}
 if (codeErreur<er_lim)
 	and(OC[numObj].code in [cm_InterDC2pts,cm_InterCC2pts,cm_interDroiteSphere2pts])
 	and premierPoint then OC[numObj].recoitBooleen(rb_sensPositif,true);
@@ -350,8 +350,8 @@ if (codeErreur>0)and(codeErreur<er_lim)and(niveauControle>1) then
 	petitProblemeHS:=true;
 if codeErreur<er_lim then codeErreur:=0;
 {if codeErreur<er_lim then reclasseCommandesEtAffichages(fig);
-ça fout la merde dans les tests, ça n'est pas fait dans le plan
-présumons qu'on peut s'en passer}
+Ã§a fout la merde dans les tests, Ã§a n'est pas fait dans le plan
+prÃ©sumons qu'on peut s'en passer}
 end;end;
 {-----------------------------------------------------------------}
 procedure creeTransformesSipossible(fig:PfigureGeospace;
@@ -428,8 +428,8 @@ if pos(';',donnees)>0 then begin
 	delete(donnees,pos(';',donnees),2);
 	end else choixNonParDefaut:=false;
 if code in [cm_VariableReelle,cm_VariableEntiere] then numeroExpression:=3
-	else numeroExpression:=1;{numéro relatif}
-numeroExpression:=nuEx+numeroExpression-1;{numéro absolu}
+	else numeroExpression:=1;{numÃ©ro relatif}
+numeroExpression:=nuEx+numeroExpression-1;{numÃ©ro absolu}
 texte:='';
 with EX[numeroExpression] do for i:=1 to EXnoCH do texte:=texte+CHEX[EXnuCH+i-1];
 texte:=donnees;
@@ -438,12 +438,12 @@ if (codeErreur<er_lim)and not choixNonModifiable and not expr[1].expressionConst
 	then codeErreur:=er_choixPas;
 if (codeErreur<er_lim) then begin
 	changeExpression(fig,numeroExpression,blocDonnees);
-	CR[nuCR+noCR-1]:=coef[1];{dernier coefficient réel de l'objet}
+	CR[nuCR+noCR-1]:=coef[1];{dernier coefficient rÃ©el de l'objet}
 	{if not code in ensCmPilotablesEnBoucles then}
 		recoitBooleen(rb_pilotageNonParDefaut,choixNonParDefaut);
 	recoitBooleen(rb_pasNonModifiable,choixNonModifiable);
 	end;
-end;{with OC[NlibreActif] qui peut être modifié par le reclassement}
+end;{with OC[NlibreActif] qui peut Ãªtre modifiÃ© par le reclassement}
 texteObj:=nomOC(numObj);
 if (codeErreur<er_lim)and classementIrreparable(fig,codeErreur) then;
 if codeErreur<er_lim then construitObjet(fig,numOCSelonNomAvecVec(texteObj))
@@ -480,8 +480,8 @@ if blocMaillages<>nil then disposeBlocMaillages(blocMaillages);
 dispose(frigoProvisoire[profondeurFrigo]);dec(profondeurFrigo);end;end;
 {-----------------------------------------------------------------}
 procedure frigoFigure(fig:PfigureGeospace);
-{attention: le blocModele n'est pas dédoublé. seul le pointeur est copié.
-il faut donc que à cette occasion le pointeur soit mis à nil dans la figure
+{attention: le blocModele n'est pas dÃ©doublÃ©. seul le pointeur est copiÃ©.
+il faut donc que Ã  cette occasion le pointeur soit mis Ã  nil dans la figure
 fig dans le cas de la procedure recreeFigureDapresTexte de GPEdit}
 begin if profondeurFrigo=profondeurFrigoMax then detruitfrigo;
 disposeBlocImport(fig);{sabordage provisoire de l'importation}
@@ -690,7 +690,7 @@ begin with fig^ do begin codeErreur:=0;po:=pos(';',donnees);
 controleListeRenommables(fig,copy(donnees,1,po-1),niveauControle,liste,nbObj,codeErreur);
 if codeErreur<>0 then begin afficheMessageErreurN(codeErreur);
 	if LeDialogue<>nil then leDialogue^.ligneErronee:=1;renomme:=codeErreur;exit;end;
-{récolte des nouveaux Noms}
+{rÃ©colte des nouveaux Noms}
 delete(donnees,1,po);i:=0;
 while pos('  ',donnees)>0 do delete(donnees,pos('  ',donnees),1);
 if donnees[length(donnees)]<>' ' then donnees:=donnees+' ';
@@ -920,12 +920,12 @@ if largeurImageVoulueEnMM*hautCadreImpressionCopie/largCadreImpressionCopie>
 				 ,phraseDeNumero(er_Impression));
 	exit;end;
 result:=true;
-gaucheAimprimerCopier:=coinGaucheImpressionCopie;{en pixel écran}
-HautAimprimerCopier:=coinHautImpressionCopie; {en pixel écran}
-LargeurAimprimerCopier:=largCadreImpressionCopie; {en pixel écran}
-HauteurAimprimerCopier:=hautCadreImpressionCopie; {en pixel écran}
+gaucheAimprimerCopier:=coinGaucheImpressionCopie;{en pixel Ã©cran}
+HautAimprimerCopier:=coinHautImpressionCopie; {en pixel Ã©cran}
+LargeurAimprimerCopier:=largCadreImpressionCopie; {en pixel Ã©cran}
+HauteurAimprimerCopier:=hautCadreImpressionCopie; {en pixel Ã©cran}
 PixelsPerInchAimprimer:=round(largeurAimprimerCopier/(largeurImageVoulueEnMM/25.4));
-{pixels écrans par pouces papier}
+{pixels Ã©crans par pouces papier}
 end;end;
 {-----------------------------------------------------------------}
 function traiteDialogue(fig:PfigureGeospace):boolean;
@@ -941,19 +941,19 @@ if (DlgAvec<>Dlg_AvecRien) and (LDlg[0].reponse='') then
 	case DlgAvec of Dlg_AvecRepere:donnees:='Rxyz;';
 		Dlg_AvecUniteLongueur:donnees:='Uxyz;';
 		{Dlg_AvecUniteAngle:donnees:=phraseDeNumero(motDegre);}
-		Dlg_AvecVariable:donnees:='1;';{1 signifie que c'est modifiable par ±}
+		Dlg_AvecVariable:donnees:='1;';{1 signifie que c'est modifiable par Â±}
 	end;
 if (DlgAvec=Dlg_AvecVariable) then begin
 	if LDlg[0].reponse=phraseDeNumero(phrOUI) then donnees:='1;' else donnees:='0;';
 	LDlg[0].LongRep:=0;
 	end;
-{regroupement de toutes les réponses fournies dans les
-lignes de dialogue de la fenêtre de saisie dans donnees}
+{regroupement de toutes les rÃ©ponses fournies dans les
+lignes de dialogue de la fenÃªtre de saisie dans donnees}
 for i:=0 to Nblignes do if LDlg[i].LongRep>0 then	begin
 	bout:=LDlg[i].reponse;metDieze255PourPointVirgule(bout);
 	donnees:=donnees+bout+';';
 end;
-{prise en compte éventuelle du deuxième ComboBox}
+{prise en compte Ã©ventuelle du deuxiÃ¨me ComboBox}
 if DlgUL and ULaDemander then if (DlgAvec=Dlg_AvecVariable) and (LDlg[NbLignes+1].LongRep>0) then begin
 	if (LDlg[NbLignes+1].reponse=phraseDeNumero(phrUniteUxyz))
 		or (LDlg[NbLignes+1].reponse=phrasedeNumero(phrPilotageNonBoucle))
@@ -1045,13 +1045,13 @@ case commandeEnCours of
         typeDeCopieParDefaut:=typCopie_VectoriseeNoirEtBlanc
       else typeDeCopieParDefaut:=typCopie_BitmapCouleurAjustee;
       FigureModifiee:=figureModifiee or (exTypeCopie<>typeDeCopieParDefaut);
-      {largeur image ou repère}
+      {largeur image ou repÃ¨re}
       exCopieImpressionLargeurImageDefaut:=copieImpressionLargeurImageDefaut;
 			copieImpressionLargeurImageDefaut:=
        	(LDlg[NbLignes+1].reponse=phraseDeNumero(phrLargeurFenetre));
       FigureModifiee:=figureModifiee or
       	(exCopieImpressionLargeurImageDefaut<>copieImpressionLargeurImageDefaut);
-      {la valeur numérique}
+      {la valeur numÃ©rique}
       exCopieImpressionMMdefaut:=copieImpressionMMdefaut;
 			copieImpressionMMdefaut:=round(xx);
       FigureModifiee:=figureModifiee or(exCopieImpressionMMdefaut<>copieImpressionMMdefaut);
@@ -1081,7 +1081,7 @@ case commandeEnCours of
 end;{case CommandeEnCours}
 if reussi and (commandeEnCours<255)and(commandeEnCours<>cm_copierAjuster) then
  metAuFrigo(fig,frigoProvisoire[profondeurFrigo]);
-{mise au congélateur pour annulation ultérieure}
+{mise au congÃ©lateur pour annulation ultÃ©rieure}
 if reussi then begin Detruitfrigo;
 	if fig^.import then newBlocImport(fig);
 	end else recuperefrigoLocal(fig);

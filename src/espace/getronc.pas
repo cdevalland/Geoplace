@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 27-03-2001}
 unit GEtronc;
@@ -41,79 +41,79 @@ type
 	PtroncDeConeConvexe=^TtroncDeConeConvexe;
 	TtroncDeConeConvexe=object typeConvexe:byte;
 		casCone,CasCylindre:boolean;
-		XC1,YC1,ZC1,XC2,YC2,ZC2,{coordonnées des centres des cercles de base}
-		XS,YS,ZS,{coordonnées du sommet}
+		XC1,YC1,ZC1,XC2,YC2,ZC2,{coordonnÃ©es des centres des cercles de base}
+		XS,YS,ZS,{coordonnÃ©es du sommet}
 		cosCone,{cosinus du demi angle au sommet}
-		cosCone2,{carré du précédent}
+		cosCone2,{carrÃ© du prÃ©cÃ©dent}
 		XC2C1,YC2C1,ZC2C1, {vecteur de C2 vers C1}
 		hauteurCone,hauteurTronc,hauteurCoupee,hauteurTroncT,hauteurConeT,
 		rayon1,rayon1Carre,rayon2,rayon2Carre:real;
-		ab,bb,cb,db:real;{plan de la base 1, vecteur normal vers l'extérieur}
-		a3,b3,c3,d3,a4,b4,c4,d4:real;{équations de plans diamétraux orthogonaux}
-		{coordonnées de points des cercles de base}
+		ab,bb,cb,db:real;{plan de la base 1, vecteur normal vers l'extÃ©rieur}
+		a3,b3,c3,d3,a4,b4,c4,d4:real;{Ã©quations de plans diamÃ©traux orthogonaux}
+		{coordonnÃ©es de points des cercles de base}
 		XP1C1,YP1C1,ZP1C1,XP2C1,YP2C1,ZP2C1,XP1C2,YP1C2,ZP1C2,XP2C2,YP2C2,ZP2C2,
-		{vecteurs correspondants à 2 rayons orthogonaux de la base}
+		{vecteurs correspondants Ã  2 rayons orthogonaux de la base}
 		XR1C1,YR1C1,ZR1C1,XR2C1,YR2C1,ZR2C1,XR1C2,YR1C2,ZR1C2,XR2C2,YR2C2,ZR2C2:real;
 
-		{champs destinés à la gestion des parties cachées}
+		{champs destinÃ©s Ã  la gestion des parties cachÃ©es}
 		cosAxeDeBout,sinAxeDeBout:real;{angle entre l'axe et le vecteur de bout}
 		base1Visible,sommetDansContourBase,basesDeFace,basesSurLaTranche:boolean;
-		Xaxe,Yaxe,Zaxe:real;{unitaire et dirigé vers l'avant}
-		{extremites des génératrices du contour apparent}
+		Xaxe,Yaxe,Zaxe:real;{unitaire et dirigÃ© vers l'avant}
+		{extremites des gÃ©nÃ©ratrices du contour apparent}
 		X1G,Y1G,Z1G,X2G,Y2G,Z2G:array[1..2] of real;
-		Xmil,Ymil,Zmil,{milieu des points précédents}
+		Xmil,Ymil,Zmil,{milieu des points prÃ©cÃ©dents}
 		demiCord,{demi distance entre ces points}
-		distCmil,{distance du centre du cercle à cette corde}
+		distCmil,{distance du centre du cercle Ã  cette corde}
 
 		{P1: plan sur la tranche contenant l'axe}
-		uP1,vP1,wP1,tP1:real;{équation de P1 en coordonnées tournables}
-		n1P1,nVP1:real;{niveau d'un point /P1 en coordonnées tournables}
-		uP7,vP7,wP7,{vecteur normal au précédent dans le plan de base
-		et dirigé du centre du cercle vers le projeté apparent du sommet vers la base}
-		XSP,YSP,ZSP,{projeté apparent du sommet sur la base 1}
-		distCSP,{distance du centre du cercle au projeté précédent}
+		uP1,vP1,wP1,tP1:real;{Ã©quation de P1 en coordonnÃ©es tournables}
+		n1P1,nVP1:real;{niveau d'un point /P1 en coordonnÃ©es tournables}
+		uP7,vP7,wP7,{vecteur normal au prÃ©cÃ©dent dans le plan de base
+		et dirigÃ© du centre du cercle vers le projetÃ© apparent du sommet vers la base}
+		XSP,YSP,ZSP,{projetÃ© apparent du sommet sur la base 1}
+		distCSP,{distance du centre du cercle au projetÃ© prÃ©cÃ©dent}
 
-		{P2: plan formé par les génératrices du contour apparent, avec un vecteur
-		normal dirigé vers l'avant. Ce plan n'est pas défini si le sommet est vu
+		{P2: plan formÃ© par les gÃ©nÃ©ratrices du contour apparent, avec un vecteur
+		normal dirigÃ© vers l'avant. Ce plan n'est pas dÃ©fini si le sommet est vu
 		dans le contour de la base (sommetDansContourBase=true)}
-		uP2,vP2,wP2,tP2:real;{équation de P2 en coordonnées tournables}
-		n1P2,nVP2:real;{niveau d'un point / P2 en coordonnées tournables}
+		uP2,vP2,wP2,tP2:real;{Ã©quation de P2 en coordonnÃ©es tournables}
+		n1P2,nVP2:real;{niveau d'un point / P2 en coordonnÃ©es tournables}
 
-		{P3: plan de la base 1 avec un vecteur normal dirigé vers l'extérieur}
-		uP3,vP3,wP3,tP3:real;{équation de P3 en coordonnées tournables}
-		n1P3,nVP3:real;{niveau d'un point / P3 en coordonnées tournables}
+		{P3: plan de la base 1 avec un vecteur normal dirigÃ© vers l'extÃ©rieur}
+		uP3,vP3,wP3,tP3:real;{Ã©quation de P3 en coordonnÃ©es tournables}
+		n1P3,nVP3:real;{niveau d'un point / P3 en coordonnÃ©es tournables}
 
-		{P4: plan sur la tranche, orthogonal à P1, passant par le centre de la base 1,
-			avec un vecteur normal du côté opposé au sommet}
-		uP4,vP4,wP4,tP4,{équation de P4 en coordonnées tournables}
-		niveauMinP4,niveauMaxP4,{niveau des plans tangents parallèles à P4}
-		niveauC2P4,{niveau de C2 par rapport à P4}
-		niv1GP4,niv2GP4:real;{niveaux des extrémités des génératrices du contour apparent}
-		n1P4,nVP4:real;{position d'un point ou ligne / P4 en coordonnées tournables}
+		{P4: plan sur la tranche, orthogonal Ã  P1, passant par le centre de la base 1,
+			avec un vecteur normal du cÃ´tÃ© opposÃ© au sommet}
+		uP4,vP4,wP4,tP4,{Ã©quation de P4 en coordonnÃ©es tournables}
+		niveauMinP4,niveauMaxP4,{niveau des plans tangents parallÃ¨les Ã  P4}
+		niveauC2P4,{niveau de C2 par rapport Ã  P4}
+		niv1GP4,niv2GP4:real;{niveaux des extrÃ©mitÃ©s des gÃ©nÃ©ratrices du contour apparent}
+		n1P4,nVP4:real;{position d'un point ou ligne / P4 en coordonnÃ©es tournables}
 
-		{P5,P6: plans sur la tranche contenant les génératrices du contour apparent}
-		uP5,vP5,wP5,tP5:real;{équation de P5 en coordonnées tournables}
-		uP6,vP6,wP6,tP6:real;{équation de P6 en coordonnées tournables}
+		{P5,P6: plans sur la tranche contenant les gÃ©nÃ©ratrices du contour apparent}
+		uP5,vP5,wP5,tP5:real;{Ã©quation de P5 en coordonnÃ©es tournables}
+		uP6,vP6,wP6,tP6:real;{Ã©quation de P6 en coordonnÃ©es tournables}
 
-		{P8: plan orthogonal à P1 et P3 contenant l'axe et formant avec eux
-		un repère orthonormé}
-		uP8,vP8,wP8,tP8:real;{équation de P8 en coordonnées tournables}
-		n1P8,nVP8:real;{niveau d'un point / P8 en coordonnées tournables}
+		{P8: plan orthogonal Ã  P1 et P3 contenant l'axe et formant avec eux
+		un repÃ¨re orthonormÃ©}
+		uP8,vP8,wP8,tP8:real;{Ã©quation de P8 en coordonnÃ©es tournables}
+		n1P8,nVP8:real;{niveau d'un point / P8 en coordonnÃ©es tournables}
 
 		XTR,YTR,ZTR:real;{pour translater les points dans le plan du cercle,
-		parallèlement au vecteur normal de l'écran}
-		R1Tmin:real;{rayon de la base 1 légèrement minoré en coordonnées tournables}
-		R1TminCarre:real;{carré du précédent}
-		R2Tmin:real;{rayon de la base 2 légèrement minoré en coordonnées tournables}
-		R2TminCarre:real;{carré du précédent}
-		{hauteurs légèrement minorée en coordonnées tournables}
+		parallÃ¨lement au vecteur normal de l'Ã©cran}
+		R1Tmin:real;{rayon de la base 1 lÃ©gÃ¨rement minorÃ© en coordonnÃ©es tournables}
+		R1TminCarre:real;{carrÃ© du prÃ©cÃ©dent}
+		R2Tmin:real;{rayon de la base 2 lÃ©gÃ¨rement minorÃ© en coordonnÃ©es tournables}
+		R2TminCarre:real;{carrÃ© du prÃ©cÃ©dent}
+		{hauteurs lÃ©gÃ¨rement minorÃ©e en coordonnÃ©es tournables}
 		HauteurConeTmin,hauteurTroncTmin:real;
-		R1CarreT:real;{carré du rayon de la base 1 en coordonnées tournables}
-		R2CarreT:real;{carré du rayon de la base 2 en coordonnées tournables}
-		XC1T,YC1T,ZC1T,XC2T,YC2T,ZC2T,{centre des bases	en coordonnées tournables}
+		R1CarreT:real;{carrÃ© du rayon de la base 1 en coordonnÃ©es tournables}
+		R2CarreT:real;{carrÃ© du rayon de la base 2 en coordonnÃ©es tournables}
+		XC1T,YC1T,ZC1T,XC2T,YC2T,ZC2T,{centre des bases	en coordonnÃ©es tournables}
 		coPP3:real;{coefficient de projection sur P3 selon le vecteurDeBout}
-		n1PP2,nVPP2:real;{niveau d'un point projeté sur P3, / P2}
-		paralleleAP4:boolean;{indique un segment parallèle à P4}
+		n1PP2,nVPP2:real;{niveau d'un point projetÃ© sur P3, / P2}
+		paralleleAP4:boolean;{indique un segment parallÃ¨le Ã  P4}
 		EF2,CEEF,AB2,delta,k1,k2:real;
 		XAB,YAB,ZAB,XCA,YCA,ZCA,CAAB:real;
 		Arecouper:boolean;
@@ -134,78 +134,78 @@ implementation
 function TtroncDeConeConvexe.cachePoint(X,Y,Z:real):boolean;
 begin cachePoint:=false;
 {P1 plan sur la tranche contenant l'axe}
-{position/P1 et limitation par les plans  tangents parallèles à P1}
+{position/P1 et limitation par les plans  tangents parallÃ¨les Ã  P1}
 n1P1:=abs(uP1*X+vP1*Y+wP1*Z+tP1);if n1P1>R1Tmin then exit;
-{P4 plan sur la tranche orthogonal à P1 et passant par le centre de la base 1}
-{position/P4 et limitation par les plan tangents parallèles à P4}
+{P4 plan sur la tranche orthogonal Ã  P1 et passant par le centre de la base 1}
+{position/P4 et limitation par les plan tangents parallÃ¨les Ã  P4}
 n1P4:=uP4*X+vP4*Y+wP4*Z+tP4;
 if (n1P4>niveauMaxP4-1)or(n1P4<niveauMinP4+1) then exit;
-{P5 et P6 plans sur la tranche tangents aux génératrices du contour apparent}
+{P5 et P6 plans sur la tranche tangents aux gÃ©nÃ©ratrices du contour apparent}
 {limitation par les plans P5 et P6}
 if not casCylindre and not sommetDansContourBase
 	and((uP5*X+vP5*Y+wP5*Z+tP5>-1)or(uP6*X+vP6*Y+wP6*Z+tP6>-1)) then exit;
-{P3: plan de la base 1 avec un vecteur normal dirigé vers l'extérieur}
+{P3: plan de la base 1 avec un vecteur normal dirigÃ© vers l'extÃ©rieur}
 {position/P3 et limitation par le plan de la face visible}
 n1P3:=uP3*X+vP3*Y+wP3*Z+tP3;
 if (base1Visible and(n1P3>-1))or(not base1visible and(n1P3<-hauteurTroncT+1)) then exit;
-{P8: plan orthogonal à P1 et P3 contenant l'axe et formant avec eux
-		un repère orthonormé}
+{P8: plan orthogonal Ã  P1 et P3 contenant l'axe et formant avec eux
+		un repÃ¨re orthonormÃ©}
 {position/P8}
 n1P8:=uP8*X+vP8*Y+wP8*Z+tP8;
 if basesDeFace then begin
 	if base1Visible or(n1P3>-1) or casCylindre then begin
 		cachePoint:=sqr(n1P1)+sqr(n1P8)<R1TminCarre;exit;end
-	else begin n1P8:=hypot(n1P1,n1P8);{distance à l'axe}
+	else begin n1P8:=hypot(n1P1,n1P8);{distance Ã  l'axe}
 		if n1P8>R1Tmin then exit;
 		cachePoint:=n1P8/R1Tmin-n1P3/HauteurConeTmin<0.9999;exit;end;
 	end;
 if basesSurLaTranche then begin
 	if uP2*X+vP2*Y+wP2*Z+tP2<0 then begin cachePoint:=true;exit;end;
-	n1P8:=hypot(n1P1,n1P8);{distance à l'axe}
+	n1P8:=hypot(n1P1,n1P8);{distance Ã  l'axe}
 	if casCylindre then cachePoint:=n1P8/R1Tmin<0.9999
 	else cachePoint:=n1P8/R1Tmin-n1P3/HauteurConeTmin<0.9999;exit;end;
 if sommetDansContourBase then begin
-	if base1Visible or(n1P3>-1) then begin {derriere ou à côté}
+	if base1Visible or(n1P3>-1) then begin {derriere ou Ã  cÃ´tÃ©}
 		cachePoint:=sqr(X-n1P3*XTR-XC1T)+sqr(Y-n1P3*YTR-YC1T)+sqr(Z-n1P3*ZTR-ZC1T)<R1TMinCarre;
 		exit;end
-	else begin {dedans ou non caché}
-		n1P8:=hypot(n1P1,n1P8);{distance à l'axe}
+	else begin {dedans ou non cachÃ©}
+		n1P8:=hypot(n1P1,n1P8);{distance Ã  l'axe}
 		cachePoint:=n1P8/R1Tmin-n1P3/HauteurConeTmin<0.9999;exit;end;
 	end;
-{cas où le sommet déborde de la base}
-if n1P4>niv1GP4{point hors du trapèze des génératrices vers la base 1}then
+{cas oÃ¹ le sommet dÃ©borde de la base}
+if n1P4>niv1GP4{point hors du trapÃ¨ze des gÃ©nÃ©ratrices vers la base 1}then
 	begin
-	if base1Visible or(n1P3>-1) then begin {derriere ou à côté}
+	if base1Visible or(n1P3>-1) then begin {derriere ou Ã  cÃ´tÃ©}
 		cachePoint:=sqr(X-n1P3*XTR-XC1T)+sqr(Y-n1P3*YTR-YC1T)+sqr(Z-n1P3*ZTR-ZC1T)<R1TMinCarre;
 		exit;end
-		else begin {dedans ou non caché}
-		n1P8:=hypot(n1P1,n1P8);{distance à l'axe}
+		else begin {dedans ou non cachÃ©}
+		n1P8:=hypot(n1P1,n1P8);{distance Ã  l'axe}
 		if casCylindre then cachePoint:=n1P8/R1Tmin<0.9999
 		else cachePoint:=n1P8/R1Tmin-n1P3/HauteurConeTmin<0.9999;exit;end;
 end else if not casCone and(n1P4<niv2GP4) then begin
-	{point hors du trapèze des génératrices vers la base 2}
-	if not base1Visible or(n1P3<-hauteurTroncTmin) then begin {derriere ou à côté}
+	{point hors du trapÃ¨ze des gÃ©nÃ©ratrices vers la base 2}
+	if not base1Visible or(n1P3<-hauteurTroncTmin) then begin {derriere ou Ã  cÃ´tÃ©}
 		n1P3:=n1P3+hauteurTroncT;
 		cachePoint:=sqr(X-n1P3*XTR-XC2T)+sqr(Y-n1P3*YTR-YC2T)+sqr(Z-n1P3*ZTR-ZC2T)<R2TMinCarre;
 		exit;end
-		else begin {dedans ou non caché}
-		n1P8:=hypot(n1P1,n1P8);{distance à l'axe}
+		else begin {dedans ou non cachÃ©}
+		n1P8:=hypot(n1P1,n1P8);{distance Ã  l'axe}
 		if casCylindre then cachePoint:=n1P8/R1Tmin<0.9999
 		else cachePoint:=n1P8/R1Tmin-n1P3/HauteurConeTmin<0.9999;exit;end;
-end else begin{point dans le trapèze des génératrices}
+end else begin{point dans le trapÃ¨ze des gÃ©nÃ©ratrices}
 	if uP2*X+vP2*Y+wP2*Z+tP2<0 then begin cachePoint:=true;exit;end;
-	n1P8:=hypot(n1P1,n1P8);{distance à l'axe}
+	n1P8:=hypot(n1P1,n1P8);{distance Ã  l'axe}
 	if casCylindre then cachePoint:=n1P8/R1Tmin<0.9999
 	else cachePoint:=n1P8/R1Tmin-n1P3/HauteurConeTmin<0.9999;exit;
 	end;
 end;
 {-----------------------------------------------------------------}
 procedure TtroncDeConeConvexe.cacheSegment(ligneAemietter:PligneAemietter);
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with ligneAemietter^ do begin t1:=0;t2:=1;
 {P1 plan sur la tranche contenant l'axe}
-{position/P1 et limitation par les plans tangents parallèles à P1}
+{position/P1 et limitation par les plans tangents parallÃ¨les Ã  P1}
 n1P1:=uP1*X1+vP1*Y1+wP1*Z1+tP1;nVP1:=uP1*XV+vP1*YV+wP1*ZV;
 if abs(nVP1)<2 then begin if (n1P1>R1Tmin)or(n1P1<-R1Tmin) then exit;end
 else begin m:=-(n1P1-R1Tmin)/nVP1;
@@ -215,8 +215,8 @@ else begin m:=-(n1P1-R1Tmin)/nVP1;
 	if nVP1>0 then begin if m>t2 then exit else if m>t1 then t1:=m;end
 	else begin if m<t1 then exit else if m<t2 then t2:=m;end;
 	end;
-{P4 plan sur la tranche orthogonal à P1 et passant par le centre de la base 1}
-{position/P4 et limitation par les plan tangents parallèles à P4}
+{P4 plan sur la tranche orthogonal Ã  P1 et passant par le centre de la base 1}
+{position/P4 et limitation par les plan tangents parallÃ¨les Ã  P4}
 n1P4:=uP4*X1+vP4*Y1+wP4*Z1+tP4;nVP4:=uP4*XV+vP4*YV+wP4*ZV;
 paralleleAP4:=abs(nVP4)<2;
 if paralleleAP4 then begin
@@ -229,7 +229,7 @@ else begin m:=-(n1P4-niveauMaxP4)/nVP4;
 	if nVP4>0 then begin if m>t2 then exit else if m>t1 then t1:=m;end
 	else begin if m<t1 then exit else if m<t2 then t2:=m;end;
 	end;
-{P5 et P6 plans sur la tranche tangents aux génératrices du contour apparent}
+{P5 et P6 plans sur la tranche tangents aux gÃ©nÃ©ratrices du contour apparent}
 {limitation par les plans P5 et P6}
 if not casCylindre and not sommetDansContourBase then begin
 	{recoupe par P5}
@@ -247,7 +247,7 @@ if not casCylindre and not sommetDansContourBase then begin
 		else begin if m>t2 then exit else if m>t1 then t1:=m;end;
 		end;
 	end;
-{P3: plan de la base 1 avec un vecteur normal dirigé vers l'extérieur}
+{P3: plan de la base 1 avec un vecteur normal dirigÃ© vers l'extÃ©rieur}
 {niveau/P3 et limitation par le plan de la base visible}
 if basesSurLaTranche then begin n1P3:=n1P4;nVP3:=nVP4;end
 else begin
@@ -268,18 +268,18 @@ else begin
 			end;
 		end;
 	end;
-{position par rapport à P8}
-{limitation par un plan tangent au-dessus parallèle à P8}
+{position par rapport Ã  P8}
+{limitation par un plan tangent au-dessus parallÃ¨le Ã  P8}
 n1P8:=uP8*X1+vP8*Y1+wP8*Z1+tP8;nVP8:=uP8*XV+vP8*YV+wP8*ZV;
 if abs(nVP8)<2 then begin if n1P8>R1Tmin then exit;end
 else begin m:=-(n1P8-R1Tmin)/nVP8;
 	if nVP8>0 then begin if m<t1 then exit else if m<t2 then t2:=m;end
 	else begin if m>t2 then exit else if m>t1 then t1:=m;end;
 	end;
-{position éventuelle par rapport à P2}
+{position Ã©ventuelle par rapport Ã  P2}
 if not sommetDansContourBase then begin
 	n1P2:=uP2*X1+vP2*Y1+wP2*Z1+tP2;nVP2:=uP2*XV+vP2*YV+wP2*ZV;end;
-{recoupe éventuelle par la partie visible de la base 1}
+{recoupe Ã©ventuelle par la partie visible de la base 1}
 if not basesSurLaTranche then begin
 	if sommetDansContourBase then Arecouper:=true
 	else if paralleleAP4 then Arecouper:=n1P4>niv1GP4
@@ -302,7 +302,7 @@ if not basesSurLaTranche then begin
 			end;
 		end;
 end;
-{recoupe éventuelle par la partie visible de la base 2}
+{recoupe Ã©ventuelle par la partie visible de la base 2}
 if not basesSurLaTranche and not casCone then begin
 	if sommetDansContourBase then Arecouper:=false
 	else if paralleleAP4 then Arecouper:=n1P4<niv2GP4
@@ -326,10 +326,10 @@ if not basesSurLaTranche and not casCone then begin
 			end;
 		end;
 end;
-{recoupe éventuelle par le corps du tronc de cône}
+{recoupe Ã©ventuelle par le corps du tronc de cÃ´ne}
 if casCylindre then begin
 	if sommetDansContourBase then begin interclasse;exit;end;
-	{recoupe éventuelle par le corps du cylindre}
+	{recoupe Ã©ventuelle par le corps du cylindre}
 	if abs(nVP2)<2 then Arecouper:=n1P2>-1
 	else begin m:=-(n1P2)/nVP2;if nVP2>0 then Arecouper:=m<t2 else Arecouper:=m>t1;end;
 	if Arecouper then begin EF2:=sqr(nVP1)+sqr(nVP2);
@@ -361,16 +361,16 @@ if not base1Visible or not sommetDansContourBase then begin
 		info(chaine(m),'m');
 		info(chaine(t1),'t1');
 		info(chaine(t2),'t2');}
-	if Arecouper then begin {début de l'atroce calcul}
-		{dans le repère lié au cône, on a A(n1P1,n1P8,n1P3) AB(nVP1,nVP8,nVP3),
-		S(0,0,-hauteurT) et pour l'axe du cône le vecteur unitaire du sommet
+	if Arecouper then begin {dÃ©but de l'atroce calcul}
+		{dans le repÃ¨re liÃ© au cÃ´ne, on a A(n1P1,n1P8,n1P3) AB(nVP1,nVP8,nVP3),
+		S(0,0,-hauteurT) et pour l'axe du cÃ´ne le vecteur unitaire du sommet
 		vers la base V(0,0,1)
-		On cherche k paramètre de M sur AB tel que cos(SM,V)=cos(V,génératrice)
-		On aboutit à un équation en général du second degré de la forme
-		coefA*k²+2*coefB*k+coefC=0 avec
-		coefA:=cosCone²-ps(AB,V)²/AB²
-		coefB:=cosCone²*ps(SA,AB)/AB-ps(SA,V)*ps(AB,V)/AB²
-		coefC:=(cosCone²*SA²-ps(SA,V)²)/AB²}
+		On cherche k paramÃ¨tre de M sur AB tel que cos(SM,V)=cos(V,gÃ©nÃ©ratrice)
+		On aboutit Ã  un Ã©quation en gÃ©nÃ©ral du second degrÃ© de la forme
+		coefA*kÂ²+2*coefB*k+coefC=0 avec
+		coefA:=cosConeÂ²-ps(AB,V)Â²/ABÂ²
+		coefB:=cosConeÂ²*ps(SA,AB)/AB-ps(SA,V)*ps(AB,V)/ABÂ²
+		coefC:=(cosConeÂ²*SAÂ²-ps(SA,V)Â²)/ABÂ²}
 		AB2:=sqr(nVP1)+sqr(nVP8)+sqr(nVP3);
 		distAB:=sqrt(AB2);
 		psSAV:=n1P3+HauteurConeT;psSAV2:=sqr(psSAV);
@@ -385,11 +385,11 @@ if not base1Visible or not sommetDansContourBase then begin
 		if coefA<-1E-3 {droite incluse} then interclasse;exit;end;
 		coefB:=(cosCone2*psSAAB-psSAV*psABV)/AB2;
 		coefC:=(cosCone2*SA2-psSAV2)/AB2;
-		{cas premier degré}
-		if abs(coefA)<1E-3 then {droite parallèle à une génératrice: premier degré}
+		{cas premier degrÃ©}
+		if abs(coefA)<1E-3 then {droite parallÃ¨le Ã  une gÃ©nÃ©ratrice: premier degrÃ©}
 			begin if abs(coefB)<1E-3 then exit;
 			k1:=-coefC/(2*coefB);
-			if nVP3>0 then begin{AB dirigé plutôt du sommet vers la base}
+			if nVP3>0 then begin{AB dirigÃ© plutÃ´t du sommet vers la base}
 				{if k1<t1 then exit;{intersection dans l'autre nappe}
 				if sommetDansContourBase then begin
 					if (k1>m)or(k1>t2) then exit else if k1>t1 then t1:=k1;
@@ -397,7 +397,7 @@ if not base1Visible or not sommetDansContourBase then begin
 					if (abs(nVP2)<2)or((nVP2>0)and(k1>m))or((nVP2<0)and(k1<m)) then
 						if k1>t2 then exit else if k1>t1 then t1:=k1;
 				end;
-			end else begin {AB dirigé plutôt de la base vers le sommet}
+			end else begin {AB dirigÃ© plutÃ´t de la base vers le sommet}
 				{if k1>t2 then exit;{intersection dans l'autre nappe}
 				if sommetDansContourBase then begin
 					if (k1<m)or(k1<t1) then exit else if k1<t2 then t2:=k1;
@@ -406,17 +406,17 @@ if not base1Visible or not sommetDansContourBase then begin
 						if k1<t1 then exit else if k1<t2 then t2:=k1;
 				end;
 			end;
-			interclasse;exit;end;{fin du cas équation du premier degré}
-		{cas général}
+			interclasse;exit;end;{fin du cas Ã©quation du premier degrÃ©}
+		{cas gÃ©nÃ©ral}
 		delta:=sqr(coefB)-coefA*coefC;
 		if delta<1E-8 then exit;{droite passant devant}
 		delta:=sqrt(delta);
-		{Si coefA>0 alors la droite fait avec le cône un angle supérieur à celui des
-		génératrices et les deux points d'intersection sont dans la même nappe
-		sinon, un seul est à prendre en compte}
+		{Si coefA>0 alors la droite fait avec le cÃ´ne un angle supÃ©rieur Ã  celui des
+		gÃ©nÃ©ratrices et les deux points d'intersection sont dans la mÃªme nappe
+		sinon, un seul est Ã  prendre en compte}
 		k1:=(-coefB-delta)/coefA;
 		k2:=(-coefB+delta)/coefA;
-		if coefA>0 then begin {deux points dans la même nappe}
+		if coefA>0 then begin {deux points dans la mÃªme nappe}
 			if sommetDansContourBase then begin
 				if (abs(nVP3)<2)or((nVP3>0)and(k1<m))or((nVP3<0)and(k1>m)) then
 					if k1>t2 then exit else if k1>t1 then t1:=k1;
@@ -428,17 +428,17 @@ if not base1Visible or not sommetDansContourBase then begin
 				if (abs(nVP2)<2)or((nVP2>0)and(k2>m))or((nVP2<0)and(k2<m)) then
 					if k2<t1 then exit else if k2<t2 then t2:=k2;
 			end;
-			interclasse;exit;end;{fin du cas deux points dans la même nappe}
+			interclasse;exit;end;{fin du cas deux points dans la mÃªme nappe}
 		{cas un point dans chaque nappe on retient le bon}
-		{k1 est au départ le plus grand puisque coefA<0}
-		if nVP3>0 then begin{AB dirigé plutôt du sommet vers la base}
+		{k1 est au dÃ©part le plus grand puisque coefA<0}
+		if nVP3>0 then begin{AB dirigÃ© plutÃ´t du sommet vers la base}
 			if sommetDansContourBase then begin
 					if (k1>m)or(k1>t2) then exit else if k1>t1 then t1:=k1;
 			end else begin
 				if (abs(nVP2)<2)or((nVP2>0)and(k1>m))or((nVP2<0)and(k1<m)) then
 					if k1>t2 then exit else if k1>t1 then t1:=k1;
 			end;
-		end else begin {AB dirigé plutôt de la base vers le sommet}
+		end else begin {AB dirigÃ© plutÃ´t de la base vers le sommet}
 			if sommetDansContourBase then begin
 					if (k2<m)or(k2<t1) then exit else if k2<t2 then t2:=k2;
 			end else begin
@@ -463,13 +463,13 @@ end;
 procedure TtroncDeConeConvexe.limiteSegment(fig:PfigureGeospace;
 	var X1,Y1,Z1,X2,Y2,Z2:real;var segmentHS:boolean);
 var m,t1,t2,XV,YV,ZV:real;
-{t1 et t2 sont les paramètres sur [0,1] de début et de fin de partie cachée dans le
-	repère d'origine P1 et de point unité P2}
+{t1 et t2 sont les paramÃ¨tres sur [0,1] de dÃ©but et de fin de partie cachÃ©e dans le
+	repÃ¨re d'origine P1 et de point unitÃ© P2}
 begin with fig^ do begin
 t1:=0;t2:=1;segmentHS:=true;XV:=X2-X1;YV:=Y2-Y1;ZV:=Z2-Z1;
 {position par rapport au plan de base}
 n1P3:=ab*X1+bb*Y1+cb*Z1+db;nVP3:=ab*XV+bb*YV+cb*ZV;
-if abs(nVP3)<1E-6 {segment parallèle à la base} then begin
+if abs(nVP3)<1E-6 {segment parallÃ¨le Ã  la base} then begin
 	if (n1P3>1E-6)or(n1P3<-HauteurTronc-1E-6) then exit;
 		XCA:=X1-XC1-n1P3*ab;
 		YCA:=Y1-YC1-n1P3*bb;
@@ -487,21 +487,21 @@ if abs(nVP3)<1E-6 {segment parallèle à la base} then begin
 	if k1<0 then k1:=0;if k2>1 then k2:=1;
 	if k2<1 then begin X2:=X1+k2*XV;Y2:=Y1+k2*YV;Z2:=Z1+k2*ZV;end;
 	if k1>0 then begin X1:=X1+k1*XV;Y1:=Y1+k1*YV;Z1:=Z1+k1*ZV;end;
-	exit;end;{fin du cas segment parallele à la base}
-{recoupe par le plan de base et son parallèle passant par l'autre base}
+	exit;end;{fin du cas segment parallele Ã  la base}
+{recoupe par le plan de base et son parallÃ¨le passant par l'autre base}
 m:=-n1P3/nVP3;
 if nVP3>0 then begin if m<t1 then exit else if m<t2 then t2:=m;end
 	else if m>t2 then exit else if m>t1 then t1:=m;
 m:=-(n1P3+HauteurTronc)/nVP3;
 if nVP3<0 then begin if m<t1 then exit else if m<t2 then t2:=m;end
 	else if m>t2 then exit else if m>t1 then t1:=m;
-{recoupe par le cône: on se repère sur la base}
+{recoupe par le cÃ´ne: on se repÃ¨re sur la base}
 n1P1:=a3*X1+b3*Y1+c3*Z1+d3;nVP1:=a3*XV+b3*YV+c3*ZV;
 n1P8:=a4*X1+b4*Y1+c4*Z1+d4;nVP8:=a4*XV+b4*YV+c4*ZV;
 {casCylindre}
 if casCylindre then begin
 	EF2:=sqr(nVP1)+sqr(nVP8);
-	if EF2<1E-10 {segment parallèle à l'axe} then begin
+	if EF2<1E-10 {segment parallÃ¨le Ã  l'axe} then begin
 		if sqr(n1P1)+sqr(n1P8)>sqr(rayon1+1E-6) then exit;
 		segmentHS:=false;
 		X2:=X1+t2*XV;Y2:=Y1+t2*YV;Z2:=Z1+t2*ZV;X1:=X1+t1*XV;Y1:=Y1+t1*YV;Z1:=Z1+t1*ZV;
@@ -531,35 +531,35 @@ if (distSA<1E-6)or(1-abs(psSAAB)/(distSA*distAB)<1E-8) then begin
 	exit;end;
 coefB:=(cosCone2*psSAAB-psSAV*psABV)/AB2;
 coefC:=(cosCone2*SA2-psSAV2)/AB2;
-{cas premier degré}
-if abs(coefA)<1E-5 then {droite parallèle à une génératrice: premier degré}
+{cas premier degrÃ©}
+if abs(coefA)<1E-5 then {droite parallÃ¨le Ã  une gÃ©nÃ©ratrice: premier degrÃ©}
 	begin k1:=-coefC/(2*coefB);
-	if nVP3>0 then begin{AB dirigé plutôt du sommet vers la base}
+	if nVP3>0 then begin{AB dirigÃ© plutÃ´t du sommet vers la base}
 		if k1>t2 then exit else if k1>t1 then t1:=k1;
-	end else begin {AB dirigé plutôt de la base vers le sommet}
+	end else begin {AB dirigÃ© plutÃ´t de la base vers le sommet}
 		if k1<t1 then exit else if k1<t2 then t2:=k1;end;
 	segmentHS:=false;
 	X2:=X1+t2*XV;Y2:=Y1+t2*YV;Z2:=Z1+t2*ZV;X1:=X1+t1*XV;Y1:=Y1+t1*YV;Z1:=Z1+t1*ZV;
-	exit;end;{fin du cas équation du premier degré}
+	exit;end;{fin du cas Ã©quation du premier degrÃ©}
 delta:=sqr(coefB)-coefA*coefC;
-if delta<1E-8 then exit;{droite passant à côté}
+if delta<1E-8 then exit;{droite passant Ã  cÃ´tÃ©}
 delta:=sqrt(delta);
-{Si coefA>0 alors la droite fait avec le cône un angle supérieur à celui des
-génératrices et les deux points d'intersection sont dans la même nappe
-sinon, un seul est à prendre en compte}
+{Si coefA>0 alors la droite fait avec le cÃ´ne un angle supÃ©rieur Ã  celui des
+gÃ©nÃ©ratrices et les deux points d'intersection sont dans la mÃªme nappe
+sinon, un seul est Ã  prendre en compte}
 k1:=(-coefB-delta)/coefA;
 k2:=(-coefB+delta)/coefA;
-if coefA>0 then begin {deux points dans la même nappe}
+if coefA>0 then begin {deux points dans la mÃªme nappe}
 	if k1>t2 then exit else if k1>t1 then t1:=k1;
 	if k2<t1 then exit else if k2<t2 then t2:=k2;
 	segmentHS:=false;
 	X2:=X1+t2*XV;Y2:=Y1+t2*YV;Z2:=Z1+t2*ZV;X1:=X1+t1*XV;Y1:=Y1+t1*YV;Z1:=Z1+t1*ZV;
-	exit;end;{fin du cas deux points dans la même nappe}
+	exit;end;{fin du cas deux points dans la mÃªme nappe}
 {cas un point dans chaque nappe on retient le bon}
-{k1 est au départ le plus grand puisque coefA<0}
-if nVP3>0 then begin{AB dirigé plutôt du sommet vers la base}
+{k1 est au dÃ©part le plus grand puisque coefA<0}
+if nVP3>0 then begin{AB dirigÃ© plutÃ´t du sommet vers la base}
 			if k1>t2 then exit else if k1>t1 then t1:=k1;
-end else begin {AB dirigé plutôt de la base vers le sommet}
+end else begin {AB dirigÃ© plutÃ´t de la base vers le sommet}
 			if k2<t1 then exit else if k2<t2 then t2:=k2;
 	end;
 segmentHS:=false;
@@ -596,16 +596,16 @@ if basesDeFace then vecteurOrthogonalUnitaire(Xaxe,Yaxe,Zaxe,uP1,vP1,wP1)
 else begin produitVectoriel(Xaxe,Yaxe,Zaxe,Xdebout,Ydebout,Zdebout,uP1,vP1,wP1);
 	unitarise3D(uP1,vP1,wP1);end;
 tP1:=-(uP1*XC1+vP1*YC1+wP1*ZC1)*coefReelsEntiers;
-{P4 plan sur la tranche, orthogonal à P1, passant par le centre de la base
-avec un vecteur normal dirigé du côté opposé au sommet}
+{P4 plan sur la tranche, orthogonal Ã  P1, passant par le centre de la base
+avec un vecteur normal dirigÃ© du cÃ´tÃ© opposÃ© au sommet}
 produitVectoriel(uP1,vP1,wP1,Xdebout,Ydebout,Zdebout,uP4,vP4,wP4);
 tP4:=-(uP4*XC1+vP4*YC1+wP4*ZC1);
 if uP4*XS+vP4*YS+wP4*ZS+tP4>0 then begin uP4:=-uP4;vP4:=-vP4;wP4:=-wP4;tP4:=-tP4;end;
 tP4:=tP4*coefReelsEntiers;
 niveauMaxP4:=rayon1*cosAxeDeBout*coefReelsEntiers;
 niveauC2P4:=(uP4*XC2+vP4*YC2+wP4*ZC2)*coefReelsEntiers+tP4;
-{calcul du contour apparent et de l'équation de
-P2, plan contenant les génératrices, vecteur normal vers l'avant}
+{calcul du contour apparent et de l'Ã©quation de
+P2, plan contenant les gÃ©nÃ©ratrices, vecteur normal vers l'avant}
 if basesDeFace then sommetDansContourBase:=true
 else if basesSurLaTranche or casCylindre then begin sommetDansContourBase:=false;
 	if basesSurLaTranche then begin uP2:=Xdebout;vP2:=Ydebout;wP2:=Zdebout;end
@@ -617,7 +617,7 @@ else if basesSurLaTranche or casCylindre then begin sommetDansContourBase:=false
 	X2G[2]:=XC2-uP1*rayon2;Y2G[2]:=YC2-vP1*rayon2;Z2G[2]:=ZC2-wP1*rayon2;
 	niv1GP4:=(uP4*X1G[1]+vP4*Y1G[1]+wP4*Z1G[1])*coefReelsEntiers+tP4;
 	niv2GP4:=(uP4*X2G[1]+vP4*Y2G[1]+wP4*Z2G[1])*coefReelsEntiers+tP4;
-end else begin {cas général}
+end else begin {cas gÃ©nÃ©ral}
 	distCSP:=abs(HauteurCone*sqrt(1-sqr(cosAxeDeBout))/cosAxeDeBout);
 	sommetDansContourBase:=distCSP<rayon1+1E-6;
 	if not sommetDansContourBase then begin
@@ -644,15 +644,15 @@ end else begin {cas général}
 		niv1GP4:=(uP4*X1G[1]+vP4*Y1G[1]+wP4*Z1G[1])*coefReelsEntiers+tP4;
 		niv2GP4:=(uP4*X2G[1]+vP4*Y2G[1]+wP4*Z2G[1])*coefReelsEntiers+tP4;
 		end;
-	end;{fin du cas général du calcul du contour apparent}
+	end;{fin du cas gÃ©nÃ©ral du calcul du contour apparent}
 
 if sommetDansContourBase then niveauMinP4:=-niveauMaxP4
 else niveauMinP4:=(-hauteurTronc*sinAxeDeBout-rayon2*cosAxeDeBout)*coefReelsEntiers;
 
-{P3 plan de base vers l'extérieur}
+{P3 plan de base vers l'extÃ©rieur}
 uP3:=ab;vP3:=bb;wP3:=cb;tP3:=db*coefReelsEntiers;
 
-{P5,P6: plans sur la tranche contenant les génératrices de contour apparent}
+{P5,P6: plans sur la tranche contenant les gÃ©nÃ©ratrices de contour apparent}
 if not sommetDansContourBase then begin
 	produitVectoriel
 		(X1G[1]-X2G[1],Y1G[1]-Y2G[1],Z1G[1]-Z2G[1],Xdebout,Ydebout,Zdebout,uP5,vP5,wP5);
@@ -664,7 +664,7 @@ if not sommetDansContourBase then begin
 	unitarise3D(uP6,vP6,wP6);tP6:=-(uP6*XS+vP6*YS+wP6*ZS)*coefReelsEntiers;
 	end;
 
-{P8 plan orthogonal à P1 et P3 pour avoir un repère orthonormé lié au cône
+{P8 plan orthogonal Ã  P1 et P3 pour avoir un repÃ¨re orthonormÃ© liÃ© au cÃ´ne
 d'origine le centre de la base}
 produitVectoriel(uP1,vP1,wP1,uP3,vP3,wP3,uP8,vP8,wP8);
 if produitScalaire3D(uP8,vP8,wP8,Xdebout,Ydebout,Zdebout)<0 then begin

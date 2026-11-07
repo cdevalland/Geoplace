@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 09-01-2002}
 unit GPpreMob;
@@ -48,17 +48,17 @@ function modifiePas(fig:PfigureGeoplan;coef:real):boolean;
 procedure importeMouvement(fig:PfigureGeoplan);
 procedure GPimporteMouvement(numFig:integer);export;
 procedure recolleCollesSaufLibreActif(fig:PfigureGeoplan;var ens:byteSet);
-{cette procedure n'est appelée que si le libre actif a été bougé par souris ou clavier
-et qu'il était aimanté, et que son déplacement a été accepté, pour le cas ou d'autres
-points seraient aussi aimantés}
+{cette procedure n'est appelÃ©e que si le libre actif a Ã©tÃ© bougÃ© par souris ou clavier
+et qu'il Ã©tait aimantÃ©, et que son dÃ©placement a Ã©tÃ© acceptÃ©, pour le cas ou d'autres
+points seraient aussi aimantÃ©s}
 
 implementation
 
 procedure recolleCollesSaufLibreActif(fig:PfigureGeoplan;var ens:byteSet);
 var i,j:byte;ens2:byteSet;Xprec,Yprec:real;
-{cette procedure n'est appelée que si le libre actif a été bougé par souris ou clavier
-et qu'il était aimanté, et que son déplacement a été accepté, pour le cas ou d'autres
-points seraient aussi aimantés}
+{cette procedure n'est appelÃ©e que si le libre actif a Ã©tÃ© bougÃ© par souris ou clavier
+et qu'il Ã©tait aimantÃ©, et que son dÃ©placement a Ã©tÃ© acceptÃ©, pour le cas ou d'autres
+points seraient aussi aimantÃ©s}
 begin with fig^ do begin ens:=[NlibreActif];
 completeAvecDescendants(fig,ens);
 for j:=premOC to NbOC do with OC[j] do if (j<>NlibreActif)and(code=cm_pointLibre)
@@ -97,23 +97,23 @@ function calculePasEffectif(fig:PfigureGeoplan):real;
 var largeur,pas:real;
 begin with fig^,OC[NLibreActif] do begin pas:=1;result:=1;if HS then exit;
  case code of
-	cm_PointLibre:begin pas:=CR3(NlibreActif);{par rapport à Roxy}
-		if not pilotageNonParDefaut then {par rapport à la largeur de la fenetre}
+	cm_PointLibre:begin pas:=CR3(NlibreActif);{par rapport Ã  Roxy}
+		if not pilotageNonParDefaut then {par rapport Ã  la largeur de la fenetre}
 			pas:=pas*(CR[8]-CR[7]);end;
 	cm_PointMobileSurSegment:if pilotageNonParDefaut{pas/largeur de la fenetre}then
 		pas:=CR4(NlibreActif)*(CR[8]-CR[7])/normeN(AN1(NLibreActif),AN2(NLibreActif))
 		else {pas/longueur du segment}pas:=CR4(NlibreActif);
 	cm_pointMobileSurDroite,cm_PointMobileSurdemiDroite:
 		if pilotageNonParDefaut{pas/Droite}then pas:=CR4(NlibreActif)
-		else {par rapport à la largeur de la fenetre}
+		else {par rapport Ã  la largeur de la fenetre}
 			pas:=CR4(NlibreActif)*(CR[8]-CR[7])/normeN(AN1(NLibreActif),AN2(NLibreActif));
-	cm_pointDansCadre:begin pas:=CR5(NlibreActif);{par rapport à Roxy}
-		if not pilotageNonParDefaut then {par rapport à la largeur de la fenetre}
-			pas:=pas*(CR[8]-CR[7]);end;{ajustement ultérieur par rapport au cadre}
-	cm_PointMobileSurCercle:begin pas:=CR4(NlibreActif);{à ramener aux radians}
-		if pilotageNonParDefaut then {par rapport à la largeur de la fenetre}
+	cm_pointDansCadre:begin pas:=CR5(NlibreActif);{par rapport Ã  Roxy}
+		if not pilotageNonParDefaut then {par rapport Ã  la largeur de la fenetre}
+			pas:=pas*(CR[8]-CR[7]);end;{ajustement ultÃ©rieur par rapport au cadre}
+	cm_PointMobileSurCercle:begin pas:=CR4(NlibreActif);{Ã  ramener aux radians}
+		if pilotageNonParDefaut then {par rapport Ã  la largeur de la fenetre}
 			pas:=pas*(CR[8]-CR[7])/CR3(AN1(NlibreActif))
-		else {par rapport à un tour}pas:=pas*2*Pi;end;
+		else {par rapport Ã  un tour}pas:=pas*2*Pi;end;
 	cm_PointACoordonneesEntieres:begin pas:=roundSecurite(CR5(NlibreActif));
 		if pas<1 then pas:=1;end;
 	cm_PointAabscisseEntiere:begin pas:=roundSecurite(CR4(NlibreActif));
@@ -127,7 +127,7 @@ begin with fig^,OC[NLibreActif] do begin pas:=1;result:=1;if HS then exit;
 	cm_VariableReelleLibre:pas:=CR2(NlibreActif);
 	cm_VariableEntiereLibre:pas:=round(CR2(NlibreActif));
 	cm_PointMobileSurArc:if pilotageNonParDefaut {pas/largeur de la fenetre}
-		then begin largeur:=CR5(AN1(NlibreActif))-CR4(AN1(NlibreActif));{arc en degrés}
+		then begin largeur:=CR5(AN1(NlibreActif))-CR4(AN1(NlibreActif));{arc en degrÃ©s}
 			if largeur<0 then largeur:=largeur+360;
 			largeur:=largeur*pi/180;{arc en radians}
 			largeur:=largeur*2*CR3(AN1(NlibreActif));{arc en Uoxy}
@@ -156,7 +156,7 @@ begin with fig^ do with OC[NLibreActif] do if not HS then
 		cm_PointMobileSurArc,cm_pointAabscisseEntiere:begin
 		if code=cm_PointMobileSurArc then vecteurN(AN1(AN1(NLibreActif)),AN2(AN1(NLibreActif)),X,Y)
 		else vecteurN(AN1(NLibreActif),AN2(NLibreActif),X,Y);
-		{on adapte les actions des flèches au vecteur directeur de la tangente ou de la droite}
+		{on adapte les actions des flÃ¨ches au vecteur directeur de la tangente ou de la droite}
 		if X>0 then begin adapt[to_droite]:=to_haut;adapt[to_gauche]:=to_bas;end
 		else begin adapt[to_droite]:=to_bas;adapt[to_gauche]:=to_haut;end;
 		if Y>0 then begin adapt[to_haut]:=to_haut;adapt[to_bas]:=to_bas;end
@@ -192,11 +192,11 @@ fig^.NLibreActif:=num;reCalculeMobilite(fig);ergonomieMobilite(fig);end;
 {-----------------------------------------------------------------}
 procedure executeCommandeImport(fig,FigExport:PFigureGeoplan);
 {les variables libres de fig prennent les valeurs des variables
-	(libres ou liées) de même nom de FigExport}
+	(libres ou liÃ©es) de mÃªme nom de FigExport}
 var i,numImport,numExport:byte;ExisteVarMemeNom:boolean;coef,X1:real;
 		ens:byteSet;
-	function NumVarExport:byte;{rend le n° de la variable de figExport
-		qui porte le même nom que l'objet n°NumImport de fig}
+	function NumVarExport:byte;{rend le nÂ° de la variable de figExport
+		qui porte le mÃªme nom que l'objet nÂ°NumImport de fig}
 	var i:byte;
 	begin with figExport^ do begin result:=0;
 	i:=numOCselonGenre(fig^.nomOC(numImport),ge_scalaire);
@@ -231,15 +231,15 @@ if variableModifiee then previentFiguresImportatricesSaufMoi(fenetre);
 end;end;
 {------------------------------------------------------------------}
 procedure ExporteMouvement(fig:PfigureGeoplan;Action:byte);
-{chaque figure (autre que fig) de la table des fig qui a son booléen Import à true reçoit
+{chaque figure (autre que fig) de la table des fig qui a son boolÃ©en Import Ã  true reÃ§oit
 le mouvement}
 begin with fig^ do if not figureDeGeoplace then
 	SendMessage(fenetreControle,WM_KEYUP,BasePourKeyUp+8+Action,NlibreActif);
- {0 pour mouvement à la souris
+ {0 pour mouvement Ã  la souris
 	1 pour mouvement au clavier
 	2 pour mouvement par commande d'affectation
 	3 pour mouvement par commande de position
-	4 pour mouvement par commande d'affectation aléatoire
+	4 pour mouvement par commande d'affectation alÃ©atoire
 	5 pour mouvement par le temps (time)
   16 pour un simple click sur un point libre}
 if Action<>16 then exportePosition(fig);end;
@@ -266,7 +266,7 @@ importeMouvement(TableDesFigures[numFig]);end;
 function bougePartieMobile(fig:PfigureGeoplan;c:char):boolean;
 var XX,YY,largInt,pasEffectif,Nmin,Nmax:real;n1:byte;
 var X0,Y0:real;colleAvant:boolean;ens:byteSet;
-	function cardinalDintervalle:real;{pour variable entière sur intervalle}
+	function cardinalDintervalle:real;{pour variable entiÃ¨re sur intervalle}
 	var Xmax,Xmin,Nmax:real;
 	begin with fig^ do begin Xmin:=CR2(NLibreActif);Xmax:=CR3(NLibreActif);
 		if Xmin>Xmax then begin Nmin:=Xmin;Xmin:=Xmax;Xmax:=Nmin;end;
@@ -276,16 +276,16 @@ var X0,Y0:real;colleAvant:boolean;ens:byteSet;
 		Xmax:=Nmax-Nmin+1;if Xmax<0 then Xmax:=0;
 		cardinalDintervalle:=Xmax;
 	end;end;
-	procedure moduloReal;{pour variable entière sur intervalle}
+	procedure moduloReal;{pour variable entiÃ¨re sur intervalle}
 	var NInt,ZZ:real;
 	begin with fig^ do begin YY:=CR1(NLibreActif);{ancienne}
 	YY:=YY+pasEffectif;{nouvelle}
-	YY:=YY-Nmin;{écart par rapport au minimum de l'intervalle}
+	YY:=YY-Nmin;{Ã©cart par rapport au minimum de l'intervalle}
 	Nint:=YY/XX;{nombre de fois qu'il faut retirer le cardinal}
 	if (Nint>0) then Nint:=trunc(Nint) else begin ZZ:=trunc(Nint);
 		if ZZ>Nint then ZZ:=ZZ-1;Nint:=ZZ;end;
 	YY:=Nmin+YY-Nint*XX;{on revient dans l'intervalle};
-	CR[OC[NlibreActif].nuCR+3]:=(YY-Nmin)/largInt;{on se ramène sur [0,1]}
+	CR[OC[NlibreActif].nuCR+3]:=(YY-Nmin)/largInt;{on se ramÃ¨ne sur [0,1]}
 	end;end;
 begin with fig^ do begin bougePartieMobile:=true;X0:=0;Y0:=0;colleAvant:=false;
 if (NLibreActif=0)or(OC[NlibreActif].HS) then begin
@@ -340,7 +340,7 @@ with OC[NLibreActif] do case code of
 	cm_VariableReelleLibre,cm_variableEntiereLibre:
 		if c=to_haut then {augmenter}CR[nuCR]:=CR[nuCR]+pasEffectif
 		else {diminuer}CR[nuCR]:=CR[nuCR]-pasEffectif;
-	cm_VariableEntiere:begin {le pas reçu est absolu et non relatif à l'intervalle}
+	cm_VariableEntiere:begin {le pas reÃ§u est absolu et non relatif Ã  l'intervalle}
 		if abs(pasEffectif)>1E8 then begin bougePartieMobile:=false;exit;end;
 		largint:=abs(CR3(NLibreActif)-CR2(NLibreActif));
 		if largint=0 then begin bougePartieMobile:=false;exit;end;
@@ -351,8 +351,8 @@ with OC[NLibreActif] do case code of
 			if CR[nuCR+3]>1 then if not enBoucle then CR[nuCR+3]:=1
 			else{on sort alors que le pilotage est en boucle}begin
 				XX:=cardinalDintervalle;
-				if XX<2 then begin {moins de 2 valeurs: on renonce à bouger}
-					CR[nuCR+3]:=CR[nuCR+3]-pasEffectif/largint;{on revient en arrière}
+				if XX<2 then begin {moins de 2 valeurs: on renonce Ã  bouger}
+					CR[nuCR+3]:=CR[nuCR+3]-pasEffectif/largint;{on revient en arriÃ¨re}
 					bougePartieMobile:=false;exit;end;
 				moduloReal;{recalcul commun aux augmentations, diminutions}
 			end;
@@ -364,8 +364,8 @@ with OC[NLibreActif] do case code of
 			if CR[nuCR+3]<0 then if not enBoucle then CR[nuCR+3]:=0
 			else{on sort alors que le pilotage est en boucle}begin
 				XX:=cardinalDintervalle;
-				if XX<2 then begin {moins de 2 valeurs: on renonce à bouger}
-					CR[nuCR+3]:=CR[nuCR+3]-pasEffectif/largint;{on revient en arrière}
+				if XX<2 then begin {moins de 2 valeurs: on renonce Ã  bouger}
+					CR[nuCR+3]:=CR[nuCR+3]-pasEffectif/largint;{on revient en arriÃ¨re}
 					bougePartieMobile:=false;exit;end;
 				moduloReal;{recalcul commun aux augmentations, diminutions}
 			end;
@@ -376,7 +376,7 @@ with OC[NLibreActif] do case code of
 			begin
 			 if (code<>cm_PointMobileSurDemiDroite)and(CR[nuCR+2]=1) then
 				begin bougePartieMobile:=false;exit;end;
-			 CR[nuCR+2]:=CR[nuCR+2]+pasEffectif; {pt/demi-dr non limité en plus}
+			 CR[nuCR+2]:=CR[nuCR+2]+pasEffectif; {pt/demi-dr non limitÃ© en plus}
 			 if (code<>cm_PointMobileSurDemiDroite)and(CR[nuCR+2]>1) then CR[nuCR+2]:=1;
 			end
 			else
@@ -387,17 +387,17 @@ with OC[NLibreActif] do case code of
 			 end;
 	end; {case code of}
 with OC[NlibreActif] do if numeroAimant<>0 then begin reconstruitPartieMobile(fig);
-	if OC[numeroAimant].HS then if not colleAvant then begin {on renonce à coller}
+	if OC[numeroAimant].HS then if not colleAvant then begin {on renonce Ã  coller}
 			reDessinePartieMobile(fig);ExporteMouvement(fig,1);exit;end
-		else begin {on renonce à bouger}
+		else begin {on renonce Ã  bouger}
 			CR[nuCR]:=X0;CR[nuCR+1]:=Y0;reconstruitPartieMobile(fig);
 			exit;end;
-	{à partir d'ici, l'aimant n'est pas HS}
-	X0:=CR[nuCR];Y0:=CR[nuCR+1];{coordonnées proposées par le clavier}
+	{Ã  partir d'ici, l'aimant n'est pas HS}
+	X0:=CR[nuCR];Y0:=CR[nuCR+1];{coordonnÃ©es proposÃ©es par le clavier}
 	CR[nuCR]:=CR1(numeroAimant);CR[nuCR+1]:=CR2(numeroAimant);
 	reconstruitPartieMobile(fig);
 	if OC[numeroAimant].HS or not pointsConfondus(fig,NlibreActif,numeroAimant) then begin
-		 {on renonce à coller}
+		 {on renonce Ã  coller}
 		 CR[nuCR]:=X0;CR[nuCR]:=Y0;reconstruitPartieMobile(fig);
 		 reDessinePartieMobile(fig);ExporteMouvement(fig,1);
 		 exit;end

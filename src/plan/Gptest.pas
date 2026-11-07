@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 unit GPTest;{Version delphi du 12/12/2001}
 Interface
@@ -158,7 +158,7 @@ begin
 				 disposeResultat(Resultatref);dispose(VarLoc);exit;
 				end;
 			end else
-			begin{deuxième coup au moins}
+			begin{deuxiÃ¨me coup au moins}
 			 ResultatRef^.TestReussi:=TestReussi;
 			 ResultatRef^.ObjetsCoherents:=ObjetsCoherents;
 			 ResultatRef^.positionparticuliere.EnsNumeros:=positionparticuliere.EnsNumeros;
@@ -354,7 +354,7 @@ Case ConstanteDeChoix of
 			trianglesIsometriquesQ(fig,MesDonnees,NombreDeDonnees,TestReussi,ObjetsHS);
 		end;
 
-{quadrilatères}
+{quadrilatÃ¨res}
 	Carr_e:
 		begin
 			CarreQ(fig,MesDonnees,NombreDeDonnees,TestReussi,ObjetsHS);
@@ -427,7 +427,7 @@ Case ConstanteDeChoix of
 			end;
 
 
-{numérique}
+{numÃ©rique}
  Egal_A:
 	begin
 		NombresEgauxQ(fig,MesDonnees,NombresATester,NombreDeDonnees,TestReussi,ObjetsHS,UnHS,PlaceDuHS);
@@ -449,7 +449,7 @@ Case ConstanteDeChoix of
 
 		DoubleInegaliteQ(fig,MesDonnees,NombresATester,NombreDeDonnees,TestReussi,ObjetsHS);
 	end;
-  {unités de longueur}
+  {unitÃ©s de longueur}
   UnitesDeLongueur_Egales:
  begin
 		UnitesDeLongueurEgalesQ(fig,MesDonnees,NombreDeDonnees,TestReussi,ObjetsHS,UnHS,PlaceDuHS);
@@ -470,7 +470,7 @@ Case ConstanteDeChoix of
 	 begin
 		 SuitesEgalesQ(fig,MesDonnees,NombresATester,NombreDeDonnees,TestReussi,ObjetsHS,UnHS,PlaceDuHS);
 	 end;
-{repères}
+{repÃ¨res}
  	Reperes_Egaux:
 			begin
 				ReperesEgauxQ(fig,MesDonnees,NombreDeDonnees,TestReussi,ObjetsHS,UnHS,PlaceDuHS);
@@ -496,7 +496,7 @@ var VarLoc:PVarLoc;
 begin
 New(VarLoc);
 With VarLoc^ do begin
-{isolation des données sous forme de chaines}
+{isolation des donnÃ©es sous forme de chaines}
 NiveauControle:=1;
 i:=0;codeErreur:=0;NombreDedonnees:=0;
 repeat UneDonnee:=IsoleDonnee(Donne);
@@ -516,8 +516,8 @@ end else begin donne:='';i:=ND+1;end;
 until donne='';
 NombreDeDonnees:=i;
 if nombrededonnees>ND then begin ObjetsCohe:=false;dispose(VarLoc);exit;end;
-{vérification de la cohérence de ces données et construction du tableau
-des numéros d'objets construits de données de ce type (2 numéros pour une droite selon l'usage}
+{vÃ©rification de la cohÃ©rence de ces donnÃ©es et construction du tableau
+des numÃ©ros d'objets construits de donnÃ©es de ce type (2 numÃ©ros pour une droite selon l'usage}
 for i:=1 to (DoubleND) do mesdonnees[i]:=EstUnNombre;
 for i:=1 to 3 do begin NombresATester[i]:=PasVide;end;
 i:=1;j:=1;
@@ -879,7 +879,7 @@ Case Constante of
 			 until (i>(NombreDedonnees));
 			 end;
 
-{unités de longueur}
+{unitÃ©s de longueur}
 UnitesDeLongueur_Egales:
          begin
                 if (NombreDeDonnees<>2) then begin ObjetsCohe:=false;
@@ -893,7 +893,7 @@ UnitesDeLongueur_Egales:
 					end;
 			 until (i>(NombreDedonnees));
 			 end;
-{Numérique}
+{NumÃ©rique}
 		 Egal_A,Inferieur_A,Superieur_A,Double_Inegalite:
 			begin
 			if ((Constante=Egal_A)
@@ -976,7 +976,7 @@ Suites_EgalesSur:
 			until (i>(NombreDedonnees));
 
 			end;
-{Repères}
+{RepÃ¨res}
 		 Reperes_Egaux:
 			begin
 				repeat ControleObjetExistant(figu,ge_repere,DonneesChaines[i],NiveauControle,numero,CodeErreur);
@@ -1013,8 +1013,8 @@ DonneesNumeros(fig,ConstantedeChoix,donnees,MesDonnees,NombresATester,NombreDeDo
 if  ObjetsCoherents then
 EffectueLeTest(fig,ConstanteDeChoix,MesDonnees,NombresATester,NombreDeDonnees,TestReussi,ObjetsHS,UnHS,PlaceDuHS);
 
- {testReussi reste à false si au moins un test raté ou s'il y a des objets
- incohérents ou s'il y a des objets HS}
+ {testReussi reste Ã  false si au moins un test ratÃ© ou s'il y a des objets
+ incohÃ©rents ou s'il y a des objets HS}
 end;{with ATester}
 end;{with resultat}
 end;{with varLoc}
@@ -1039,7 +1039,7 @@ begin
 New(VarLoc);
 With VarLoc^do begin
 with resultat^ do begin
-ObjetsCoherents:=true;TestReussi:=true;{vicieux car différent des autres procédures A modifier}
+ObjetsCoherents:=true;TestReussi:=true;{vicieux car diffÃ©rent des autres procÃ©dures A modifier}
 ObjetsHS:=false;;UnHS:=false;placeduHS:=0;
 With ATesterPlus^ do begin
 {ecart:=tolerance;}affecteEcart(tolerance);
@@ -1068,7 +1068,7 @@ if (TconstanteDeChoix[0]=1) then
 	if (not UnTest)and(not ObjetsHS)and(ET)then
 	 begin TestReussi:=false;dispose(VarLoc);exit;end;
 	 end;
-	{affectation de TestReussi dans le cas 'NOT ET' c'est-à-dire 'OU'}
+	{affectation de TestReussi dans le cas 'NOT ET' c'est-Ã -dire 'OU'}
 	if (not ET) then
 	begin TestReussi:=false;
    i:=1;
@@ -1112,7 +1112,7 @@ Type PVarLoc=^TVarLoc;
 		RebondRef:TAlea;
         NbHSDonnee:	TNDConstChoix;{aucun rapport avec les constantes de choix
 		mais le type convient pour stocker les places du HS afin de renvoyer la
-  plus fréquente}
+  plus frÃ©quente}
 		end;
 Var VarLoc:PVarLoc;
 		i:byte;
@@ -1148,10 +1148,10 @@ Var VarLoc:PVarLoc;
   decalage:=ObjetsAgites[i].TableauCR[j];
   reel:=random;
 	case ObjetsAgites[i].TailleAFF[j] of
- 1:begin newval:=100*reel-50;end;  {réel entre -50 et 50}
- 2:newval:=reel;{réel entre 0 et 1}
+ 1:begin newval:=100*reel-50;end;  {rÃ©el entre -50 et 50}
+ 2:newval:=reel;{rÃ©el entre 0 et 1}
  3:newval:=2*pi*reel-pi;
- 5:begin newval:=50*reel;end;{réel positif entre 0 et 50}
+ 5:begin newval:=50*reel;end;{rÃ©el positif entre 0 et 50}
  4:begin  wo:=random(100);newval:=wo-50;end;
 	{entier entre -50 et 50}
  end;{of case}
@@ -1165,7 +1165,7 @@ New(VarLoc);
 With VarLoc^ do begin
 reussi:=true;k:=0;Ens:=[];{randomize;}debut:=true;AuMoinsDeuxieme:=false;
 ReBondRef:=Rebond;hs:=false;CompteurDeHS:=0;objetsHS:=false;;UNHS:=false;HSDys:=false;
-{repérage des agités}
+{repÃ©rage des agitÃ©s}
 if not Prox then
 begin
 CasContinu.Continu:=false;
@@ -1193,7 +1193,7 @@ if (Prox)then
 						signe:=random(2);
 						if signe=0 then signe:=-1;
      repeat a:=random(10)until a<>0;
-    {réfléchir à comment tirer une pente}
+    {rÃ©flÃ©chir Ã  comment tirer une pente}
 
 											repeat b:=random until b<>0;
 											c:=random(2);
@@ -1201,7 +1201,7 @@ if (Prox)then
       pente[i]:=signe*a;
 				 END;
 	end;
-{analyse des agités, comment les faire bouger et combien de fois}
+{analyse des agitÃ©s, comment les faire bouger et combien de fois}
 
 				 repeat
 				 if  (not Prox)and(ens<>[])and (not debut)then
@@ -1239,7 +1239,7 @@ if (Tconst[0]=1) then
 	EffectueLeTest(fig,TConst[1],TMesDonnees[1],TNombresATester[1],TNombreDeDonnees[1],UnTest,ObjetsHS,UnHS,PlaceDuHS);
     if (placeduhs<>0) and (placeDuHS<>255) then
 	 begin
-		 HSdys:=true;{infonubox(2,'assymétrie des HS');}NbHSDonnee[PlaceDuHS]:=NbHSDonnee[PlaceduHS]+1;
+		 HSdys:=true;{infonubox(2,'assymÃ©trie des HS');}NbHSDonnee[PlaceDuHS]:=NbHSDonnee[PlaceduHS]+1;
 		end;
 	if objetsHS then begin HS:=true;CompteurDeHS:=CompteurDeHS+1;end;
 	if (Not UnTest)or (PlaceduHS=255) then
@@ -1259,7 +1259,7 @@ if (Tconst[0]=1) then
 		EffectueLeTest(fig,TConst[i],TMesDonnees[i],TNombresATester[i],TNombreDeDonnees[i],UnTest,ObjetsHS,UnHS,PlaceDuHS);
      if (placeduhs<>0) and (placeDuhs<>255) then
 	 begin
-		 HSdys:=true;{infonubox(2,'assymétrie des HS');}NbHSDonnee[PlaceDuHS]:=NbHSDonnee[PlaceduHS]+1;
+		 HSdys:=true;{infonubox(2,'assymÃ©trie des HS');}NbHSDonnee[PlaceDuHS]:=NbHSDonnee[PlaceduHS]+1;
 		end;
 		TTestReussi[i]:=UnTest;
 		if objetsHS then begin hs:=true;CompteurDeHS:=CompteurDeHS+1;end;
@@ -1270,7 +1270,7 @@ if (Tconst[0]=1) then
 {if (CompteurDeHS/NbAffect>2/100)then
 	begin Reussi:=false;ObjetsHS:=true;dispose(VarLoc);exit;end;}
 	 end;
-  {affectation de TestReussi dans le cas 'NOT ET' c'est-à-dire 'OU'}
+  {affectation de TestReussi dans le cas 'NOT ET' c'est-Ã -dire 'OU'}
 	if (not ETBool) then
 	begin
 	 i:=1;reussi:=false;
@@ -1478,10 +1478,10 @@ var VarLoc:PvarLoc;
   decalage:=ObjetsAgites[i].TableauCR[j];
 	reel:=random;
 	case ObjetsAgites[i].TailleAFF[j] of
- 1:begin newval:=100*reel-50;end;  {réel entre -50 et 50}
- 2:newval:=reel;{réel entre 0 et 1}
+ 1:begin newval:=100*reel-50;end;  {rÃ©el entre -50 et 50}
+ 2:newval:=reel;{rÃ©el entre 0 et 1}
  3:newval:=2*pi*reel-pi;
- 5:begin newval:=50*reel;end;{réel positif entre 0 et 50}
+ 5:begin newval:=50*reel;end;{rÃ©el positif entre 0 et 50}
  4:begin  wo:=random(100);newval:=wo-50;end;{entier entre -50 et 50}
  end;{of case}
     with fig^ do cr[OC[num].NuCR+decalage]:=newVal;
@@ -1553,7 +1553,7 @@ begin
 								exit;end else MesCr1:=MesCr2;
 							 until compteur>NbaffectDeRef;
 							 RecupereFrigoLocal(fig);preparedessin(fig);
-        {remise en état de parametres}
+        {remise en Ã©tat de parametres}
        NbAffectation:=NbaffectDeRef;vitesse:=vitesseref;
 					end;{Parametres}end;{fig}
 		end;{VarLoc}dispose(VarLoc);
@@ -1601,7 +1601,7 @@ begin
 						begin
 							ListeAntecedents(fig,ListeNumeros[i],NbAnte,ListeAnte);
 						end;
-					{précaution pour voir si 40 byte ne suffisent pas}
+					{prÃ©caution pour voir si 40 byte ne suffisent pas}
 					For j:=somme+1 to somme+NbAnte do
 					ListeProvisoire[j]:=ListeAnte[j-somme];Somme:=Somme+NbAnte;
 				end;{***}
@@ -1621,13 +1621,13 @@ with Parametres^do
 		Alea[1]:=true;Rebond[1]:=true;
 		Amplitude[1]:=1;
 		NbAffectation:=50;IntervalleDeTemps:=0;Vitesse:=0;{la vitesse ne peut
-		être utilisée que s'il y a un seul agité qui n'est pas une variable numérique
-		ni un point à coordonnées entières
+		Ãªtre utilisÃ©e que s'il y a un seul agitÃ© qui n'est pas une variable numÃ©rique
+		ni un point Ã  coordonnÃ©es entiÃ¨res
 		 et exclusivement dans AnimFigJQ ou dans AtteintPosition;
 		si c'est un point sur cercle ce sera des radians par seconde;
 		si la trajectoire est rectiligne (y compris cas des points libres)
-		ce sera des points-écrans par seconde
-		Penser à remettre la vitesse à 0 quand on ne veut pas s'en servir}
+		ce sera des points-Ã©crans par seconde
+		Penser Ã  remettre la vitesse Ã  0 quand on ne veut pas s'en servir}
 	end;
 end;
 {-------------------------------------------------------------------------}
@@ -1715,7 +1715,7 @@ NewTest(fig,ATester,Parametres,Resultat);
 with Atester^ do begin
 	donnees:=donneesRecues;
 	tolerance:=toleranceRecue;
-    NombreDePointsDeFonction:='100';{on teste sur 100 points équirépartis dans l'intervalle}
+    NombreDePointsDeFonction:='100';{on teste sur 100 points Ã©quirÃ©partis dans l'intervalle}
 	case genreRecu of
 	ge_point:constanteDeChoix:=points_Confondus;
 	ge_cercle:constanteDeChoix:=cercles_Confondus;
@@ -1820,7 +1820,7 @@ end;
 {____________________________________________________________________________}
 function EstVariable(fig:PfigureGeoplan;donneesRecues:mot;
 	typeVar:byte):integer;
-    {renvoie 0 si Ok, 2 si HS au départ, 1 dans les autres cas}
+    {renvoie 0 si Ok, 2 si HS au dÃ©part, 1 dans les autres cas}
 var Atester:Ptest;Parametres:Pagit;Resultat:PboolRes;
 
 begin ATester:=nil;Parametres:=nil;Resultat:=nil;

@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 06-01-2002}
 unit GPexeTex;
@@ -41,7 +41,7 @@ procedure test(fig:PfigureGeoplan);
 procedure AjouteLigneCommentaire(fig:PfigureGeoplan;Ligne:string);export;
 function executeLigneFigure(fig:PfigureGeoplan;ligne:string;
 	niveauControle:byte):word;export;
-	{renvoie 0 si réussi, sinon un code d'erreur}
+	{renvoie 0 si rÃ©ussi, sinon un code d'erreur}
 	{niveauControle 1: non respect des interdictions et protections
 				2: respect des interdictions et protections}
 function executeLigneFigureEtRedessine(fig:PfigureGeoplan;ligne:string;
@@ -51,7 +51,7 @@ function executeTexteFigure(fig:PfigureGeoplan;texteFigure:Pchar;
 function executeLigneTexteFigure(fig:PfigureGeoplan;ligne:shortString;
 	Aredessiner:boolean;niveauControle:byte):word;{renvoie la ligne fausse}
 function GPtexteExecutable(texte:Pchar):integer;
-{renvoie la ligne fausse sans toucher à la figure}
+{renvoie la ligne fausse sans toucher Ã  la figure}
 function GPInstalleTexteFigureNouvelle(nomComplet:string):boolean;export;
 procedure GPInstalleTexteFigureNouvelleEspace(texte:Pchar);export;
 procedure executeParagrapheAexecutionDifferee(numFig:integer);export;
@@ -59,20 +59,20 @@ const er_Commentaire=99;
 			er_phraseDifferee=98;
 			er_debutDe=97;
 var executerPhrasesDifferees:boolean;DemandeExecutionDifferee:PfigureGeoplan;
-    dernierObjetAvecLigneDessin:boolean;{ce booléen, habituellement à false,
-    est mis à false à chaque ligne d'exécution d'une phrase de construction
-    et à true à chaque ligne de dessin d'un objet.
-    A la fin de l'exécution du texte de la figure, il est donc à true si le
-    dernier objet créé est accompagné d'une ligne de dessin. GPmodele utilise
-    cette valeur pour mémoriser ce fait, dont la conséquence est que les objets
-    créés selon ce prototype hériteront à la création, des caractéristiques de
-    dessin, et à l'exécution, des couleurs RVB si elles sont variables.}
+    dernierObjetAvecLigneDessin:boolean;{ce boolÃ©en, habituellement Ã  false,
+    est mis Ã  false Ã  chaque ligne d'exÃ©cution d'une phrase de construction
+    et Ã  true Ã  chaque ligne de dessin d'un objet.
+    A la fin de l'exÃ©cution du texte de la figure, il est donc Ã  true si le
+    dernier objet crÃ©Ã© est accompagnÃ© d'une ligne de dessin. GPmodele utilise
+    cette valeur pour mÃ©moriser ce fait, dont la consÃ©quence est que les objets
+    crÃ©Ã©s selon ce prototype hÃ©riteront Ã  la crÃ©ation, des caractÃ©ristiques de
+    dessin, et Ã  l'exÃ©cution, des couleurs RVB si elles sont variables.}
 {-----------------------------------------------------------------}
 implementation
 uses GPexetes,GPcharge,GPclose;
 var phraseDiffereeCompactee:string;
-  nombreDeCoefDejaDonnes:integer;{sert à mémoriser les distributions de coefs
-   aux commandes de position où Vue mémorisée. Initialisé à 0}
+  nombreDeCoefDejaDonnes:integer;{sert Ã  mÃ©moriser les distributions de coefs
+   aux commandes de position oÃ¹ Vue mÃ©morisÃ©e. InitialisÃ© Ã  0}
 
 procedure AjouteLigneCommentaire(fig:PfigureGeoplan;Ligne:string);
 var P,Q:Pchar;Comment:array[0..255]of char;
@@ -97,14 +97,14 @@ controlePointExistant(fig,donneesEnOrdre[1],niveauControleLigne,n1,codeErreurLig
 if (codeErreurLigne=0)and(n1<premOC) then codeErreurLigne:=er_nomIncorrect;
 if codeErreurLigne>0 then begin nomConteste:=donneesEnOrdre[1];
 	 afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
-{on remet la chaine d'origine endommagée par la procédure d'épluchage}
+{on remet la chaine d'origine endommagÃ©e par la procÃ©dure d'Ã©pluchage}
 donneesEnOrdre[2]:=copy(ligneComplete,pos(':',ligneComplete)+2,
 	length(ligneComplete)-pos(':',ligneComplete)-1);
 {if NbTX+length(donneesEnOrdre[2])+1>NbTXMax then begin codeErreurLigne:=er_structureSaturee;
 	nomConteste:=donneesEnOrdre[2];afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;}
 bout:=nomOC(n1);
 if bout<>donneesEnOrdre[2] then bout:=bout+' '+donneesEnOrdre[2];
-{retrait du texte appartenant à l'objet}
+{retrait du texte appartenant Ã  l'objet}
 with OC[n1] do begin nu:=NoTX;nu2:=NuTX;end;
 if nu>0 then begin
 	for i:=premOC to NbOC do with OC[i] do if (NoTX>0)and(nuTX>nu2) then dec(nuTX,nu);
@@ -170,7 +170,7 @@ var numObj:byte;coef:array40real;affImpossible:boolean;
 begin with fig^,ligneEpluchee^ do begin nomObj:=donneesEnOrdre[1];
 controleLibre(fig,nomObj,niveauControleLigne,numObj,codeErreurLigne);
 if codeErreurLigne>er_lim then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
-include(ensLibresParametresDansPrototype,numObj);{pour écriture dans prototype}
+include(ensLibresParametresDansPrototype,numObj);{pour Ã©criture dans prototype}
 with OC[numObj] do begin
 	calculValeurDonnee(fig,donneesEnOrdre[2],niveauControleLigne,coef[1],codeErreurLigne);
 	if codeErreurLigne>er_lim then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
@@ -285,7 +285,7 @@ var i,po,po2:byte;nomObj:chaine10;numMot:word;bout,motLu:mot;
 	xx:real;correct:boolean;netaitPasDessine:boolean;
 begin with fig^,ligneEpluchee^,OC[numObj],GD do begin nomObj:=nomOC(numObj);
 if numObj=NbOC then dernierObjetAvecLigneDessin:=true;
-netaitpasdessine:=not adessiner; {pour actualiser si courbe pas dessinée auparavant}
+netaitpasdessine:=not adessiner; {pour actualiser si courbe pas dessinÃ©e auparavant}
 if Ainitialiser then begin 	donneesGroupees:=0;RVBrouge:=0;RVBbleu:=0;RVBvert:=0;
   recoitStyle(0);
 	typeCourbe:=genre=ge_courbe;
@@ -417,7 +417,7 @@ if pos(PhraseDeNumero(MotSuppCouleurRVB),donneesEnOrdre[2])>0 then begin
 	until donneesEnOrdre[2]='';
 	if typecourbe then if (netaitpasdessine and adessiner)
   	or ((code=cm_courbeLieu)and not pointsNonLies) then construitobjet(fig,numobj);
-	{les courbes ne sont actualisées que quand on les dessine}
+	{les courbes ne sont actualisÃ©es que quand on les dessine}
 end;end;
 {-----------------------------------------------------------------}
 procedure executeLigneDessin(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee;Ainitialiser:boolean);
@@ -447,12 +447,12 @@ procedure executeLigneCreation(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee);
 var bool:boolean;
 begin with fig^,ligneEpluchee^ do begin
 if (numeroPhrase=phrRapCourbeGrapheSansDecoupage)or(numeroPhrase=phrRapCourbeGrapheULSansDecoupage) then
-	begin {on rajoute les 300 points par défaut en donnée numéro 4 et on corrige le numéro de phrase}
+	begin {on rajoute les 300 points par dÃ©faut en donnÃ©e numÃ©ro 4 et on corrige le numÃ©ro de phrase}
   dec(numeroPhrase,2);donneesEnOrdre[6]:=donneesEnOrdre[5];donneesEnOrdre[5]:=donneesEnOrdre[4];
   donneesEnOrdre[4]:='300';inc(NbDonnees);regroupeDonnees;end;
 codeDeLoption:=codeObjetDePhrRap(numeroPhrase);
 if codeDeLoption=cm_affichageTexte then begin
-	{on remet la chaine d'origine endommagée par la procédure d'épluchage}
+	{on remet la chaine d'origine endommagÃ©e par la procÃ©dure d'Ã©pluchage}
 	donneesEnOrdre[1]:=copy(ligneComplete,pos(':',ligneComplete)+2,
 	length(ligneComplete)-pos(':',ligneComplete)-1);
   regroupeDonnees;end;
@@ -545,14 +545,14 @@ repeat isoleMot(donneesEnOrdre[3],motLu,numMot);
 		motModifiable:donneesRegroupees:='1;'+donneesRegroupees;
 		motNonModifiable:donneesRegroupees:='0;'+donneesRegroupees;
 		motRelatifArc,motRelatifCercle,motRelatifSegment:
-			donneesRegroupees:=donneesRegroupees+'0';{par défaut}
+			donneesRegroupees:=donneesRegroupees+'0';{par dÃ©faut}
 		motRelatifRepereDemiDroite,motRelatifRepereDroite,motEnBoucle,motRelatifRoxy:
-			donneesRegroupees:=donneesRegroupees+'0';{non par défaut}
+			donneesRegroupees:=donneesRegroupees+'0';{non par dÃ©faut}
 		motRelatifFenetre:if code in [cm_pointLibre,cm_pointDansCadre,
 			cm_PointMobileSurDroite,cm_PointMobileSurDemiDroite] then
-			donneesRegroupees:=donneesRegroupees+'1'{par défaut}
+			donneesRegroupees:=donneesRegroupees+'1'{par dÃ©faut}
 			else if code in [cm_PointMobileSurSegment,cm_pointMobileSurCercle,
-				cm_PointMobileSurArc] then donneesRegroupees:=donneesRegroupees+'1';{non par défaut}
+				cm_PointMobileSurArc] then donneesRegroupees:=donneesRegroupees+'1';{non par dÃ©faut}
 		end;
 	until donneesEnOrdre[3]='';
 if donneesRegroupees[length(donneesRegroupees)]=';' then
@@ -581,7 +581,7 @@ for i:=1 to 4 do begin
 	calculValeurDonnee(fig,donneesEnOrdre[i],niveauControleLigne,V[i],codeErreurLigne);
 	if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
 	if V[i]<0.01 then V[i]:=0.01;if V[i]>0.99 then V[i]:=0.99;
-	V[i]:=round(1000*V[i])/1000;{on ne garde que trois décimales}
+	V[i]:=round(1000*V[i])/1000;{on ne garde que trois dÃ©cimales}
 end;
 if (abs(V[3]-V[1])*largCadre<5) or (abs(V[4]-V[2])*hautCadre<5) then begin
 	codeErreurLigne:=er_valeurIncorrecte;
@@ -658,7 +658,7 @@ end;end;
 procedure executeLigneLargeurParDefaut(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee);
 var xx:real;
 begin with fig^,ligneEpluchee^ do begin
-{on contrôle la valeur de l'unité de référence}
+{on contrÃ´le la valeur de l'unitÃ© de rÃ©fÃ©rence}
 calculValeurDonnee(fig,donneesEnOrdre[2],niveauControleLigne,xx,codeErreurLigne);
 if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
 if (xx<1)or(xx>900)or(xx<>round(xx)) then codeErreurLigne:=er_valeurIncorrecte;
@@ -670,7 +670,7 @@ end;end;
 procedure executeLigneCadreParDefaut(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee);
 var num:byte;
 begin with fig^,ligneEpluchee^ do begin
-{code pour limitation à un cadre défini par l'utilisateur}exit;
+{code pour limitation Ã  un cadre dÃ©fini par l'utilisateur}exit;
 controleObjetExistant(fig,ge_cadre,donneesEnOrdre[1],niveauControleLigne,num,codeErreurLigne);
 if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
 copieImpressionCadreDefaut:=num;
@@ -688,12 +688,12 @@ end;end;
 procedure executeLigneCopieAjustee(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee);
 var xx:real;num:byte;
 begin with fig^,ligneEpluchee^ do begin
-if donneesEnOrdre[4]<>phrasedeNumero(MotFenetre) then begin{limitée à un cadre}
+if donneesEnOrdre[4]<>phrasedeNumero(MotFenetre) then begin{limitÃ©e Ã  un cadre}
 	controleObjetExistant(fig,ge_cadre,donneesEnOrdre[4],niveauControleLigne,
 		num,codeErreurLigne);
 	if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
 end else num:=0;
-{on contrôle la valeur de l'unité de référence}
+{on contrÃ´le la valeur de l'unitÃ© de rÃ©fÃ©rence}
 calculValeurDonnee(fig,donneesEnOrdre[3],niveauControleLigne,xx,codeErreurLigne);
 if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
 if (xx<1)or(xx>500)or(xx<>round(xx)) then codeErreurLigne:=er_valeurIncorrecte;
@@ -706,7 +706,7 @@ end;end;
 procedure executeLigneParametresLimiteImage(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee);
 var xx:real;num:byte;
 begin with fig^,ligneEpluchee^ do begin
-{on contrôle la valeur de l'unité de référence}
+{on contrÃ´le la valeur de l'unitÃ© de rÃ©fÃ©rence}
 calculValeurDonnee(fig,donneesEnOrdre[3],niveauControleLigne,xx,codeErreurLigne);
 if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
 if (xx<1)or(xx>500)or(xx<>round(xx)) then codeErreurLigne:=er_valeurIncorrecte;
@@ -954,7 +954,7 @@ end;end;
 procedure test(fig:PfigureGeoplan);
 begin with fig^ do begin getMem(PcharPourFournitureDeTexte,tailleMaxTexteFigure);
 StrCopy(PcharPourFournitureDeTexte,'');fournitureDeTexteEnCours:=true;
-executeLigneFigure(fig,'Ecriture simplifiée de l''ensemble ]-inf,7[inter{6,11,13}',1);
+executeLigneFigure(fig,'Ecriture simplifiÃ©e de l''ensemble ]-inf,7[inter{6,11,13}',1);
 freeMem(PcharPourFournitureDeTexte,tailleMaxTexteFigure);
 fournitureDeTexteEnCours:=false;
 end;end;
@@ -971,7 +971,7 @@ if ligne[1] in['''','"'] then begin delete(ligne,1,1);
 	if ligne[length(ligne)] in ['''','"'] then delete(ligne,length(ligne),1);end;
 remplace(ligne,'''''','"');
 ligneComplete:=ligne;prepareEplucheLigne;
-if figureMere^.blocModeles<>nil then {la phrase est peut-être celle d'une macro}
+if figureMere^.blocModeles<>nil then {la phrase est peut-Ãªtre celle d'une macro}
   begin
   if phraseTrouveeDansModele(fig,ligneEpluchee) then begin
 		result:=codeErreurLigne;dispose(ligneEpluchee);exit;end;
@@ -1035,9 +1035,9 @@ case numeroPhrase of
 	phrImportationActive:begin if import then begin dispose(ligneEpluchee);exit;end;
 		import:=true;newBlocImport(fig);actualiseMenuFigure(fig);end;
   phrDelaiDeMiseAlheure:executeLigneDelaiDeMiseAlheure(fig,ligneEpluchee);
-  phrParametresImpression:;{abandonnée et non exécutée}
-  phrParametresLimiteImage:executeLigneParametresLimiteImage(fig,ligneEpluchee);{abandonnée}
-	phrParametresCopieAjustee:executeLigneCopieAjustee(fig,ligneEpluchee);{abandonnée}
+  phrParametresImpression:;{abandonnÃ©e et non exÃ©cutÃ©e}
+  phrParametresLimiteImage:executeLigneParametresLimiteImage(fig,ligneEpluchee);{abandonnÃ©e}
+	phrParametresCopieAjustee:executeLigneCopieAjustee(fig,ligneEpluchee);{abandonnÃ©e}
 	phrLimiteImage:executeLigneLimiteImage(fig,ligneEpluchee);
   phrPrefCopieImpression:;{non reconnue par GeoplanW, avec les 3 suivantes}
   phrLargeurParDefaut:executeLigneLargeurParDefaut(fig,ligneepluchee);
@@ -1045,7 +1045,7 @@ case numeroPhrase of
   phrTypeDeCopieParDefaut:executeLigneTypeDeCopieParDefaut(fig,ligneepluchee);
   phrSelectionTrace:executeLigneSelectionTrace(fig,ligneEpluchee);
 	phrSuiteSelectionTrace:executeLigneSuiteSelectionTrace(fig,ligneEpluchee);
-  {phrases programmeur réalisées dans GeoplanW}
+  {phrases programmeur rÃ©alisÃ©es dans GeoplanW}
   phrObjetsArappelLimite:executeLigneRappelsLimites(fig,ligneEpluchee);
   phrProtegerSaufRedefinition:executeLigneProtegerSaufRedefinition(fig,ligneEpluchee);
 	phrInterdireCreationDesHS:begin creerHS:=false;creationObjetsHSHorsCFG:=true;end;
@@ -1068,7 +1068,7 @@ case numeroPhrase of
 		else if not tempsActif and (fenetre<>0) then begin
 		SetTimer(fenetreCourrier, Timer_Id,delaiTemps,nil);tempsActif:=true;
     actualiseMenuFigure(fig);end;
-	phrDemarrerenAffichantLeCommentaire:{à revoir pour delphi}
+	phrDemarrerenAffichantLeCommentaire:{Ã  revoir pour delphi}
 		if not executerPhrasesDifferees then codeErreurLigne:=er_phraseDifferee
 		else GPafficheCommentaire(numeroFigure);
 	phrDemarrerExecuterCommande:executeLigneDemarrerExecuterCommande(fig,ligneEpluchee);
@@ -1144,8 +1144,8 @@ var posPrecedent,posDansTexte:Pchar;codeErreur:word;ligne:string;
 	begin ligne:=#13#10+ligne;strPcopy(boutPchar,ligne);strcat(PAED,boutPchar);PAEDVide:=false;end;
 
 	function isoleLigne(var posDansTexte:Pchar):string;
-	{à la sortie, posDansTexte pointe sur la fin de la ligne
-		et non le début de la ligne suivante}
+	{Ã  la sortie, posDansTexte pointe sur la fin de la ligne
+		et non le dÃ©but de la ligne suivante}
 	var finLigne:pchar;c:char;ligne:string;
 	begin repeat
 		while posDansTexte^ in [#13,#10,#9,#0,' '] do begin
@@ -1166,7 +1166,7 @@ begin with fig^ do begin cfintexte:=' ';
 executionDiffereeEnAttente:=false;
 getmem(PAED,20000);PAEDVide:=true;strCopy(PAED,'');
 posDansTexte:=texteFigure;codeErreur:=0;numeroLigne:=1;
-{s'inquiéter ici de la langue}
+{s'inquiÃ©ter ici de la langue}
 if fig=figureMere then installeLangueProvisoire(GPlangueTexteFigure(texteFigure));
 phrFin:=phraseDeNumero(phrFinDeLaFigure)+#0;
 finTexte:=strPos(posDansTexte,@phrFin[1]);
@@ -1177,9 +1177,9 @@ if finTexte<>nil then begin
 	 {on cherche "Commentaire" suivi de rien}
 	 phrFin:=phraseDeNumero(phrCommentaire)+#0;
 	 posPrecedent:=strpos(posDansTexte,@phrFin[1]);
-	 if posPrecedent<>nil then begin {"Commentaire" est présent}
-		inc(posPrecedent,length(phrFin)-1);{on pointe juste après le mot Commentaire}
-		if posPrecedent=finTexte then begin{il n'y a rien derrière}
+	 if posPrecedent<>nil then begin {"Commentaire" est prÃ©sent}
+		inc(posPrecedent,length(phrFin)-1);{on pointe juste aprÃ¨s le mot Commentaire}
+		if posPrecedent=finTexte then begin{il n'y a rien derriÃ¨re}
 			finTexte:=strpos(posDansTexte,@phrFin[1]);{on revient au "C" de Commentaire}
 			dec(finTexte);
 			while finTexte^ in [#13,#10,' '] do dec(finTexte);
@@ -1206,20 +1206,20 @@ repeat
 	posPrecedent:=posDansTexte;
 	ligne:=isoleLigne(posDansTexte);
 	if ligne<>'' then codeErreur:=executeLigneTexteFigure(fig,ligne,false,niveauControle);
-	if codeErreur=er_debutDe then {texte de modèle}begin
+	if codeErreur=er_debutDe then {texte de modÃ¨le}begin
 		nouveau:=blocModeles=nil;
 		if nouveau then newBlocModeles(fig);
 		with PblocModeles(blocModeles)^ do begin
 			posDansTexte:=posPrecedent;
 			if installeModelePartexte(fig,posDansTexte,numeroLigne)=0 then begin
-				{il y a une erreur et numeroLigne contient le numéro de la ligne d'erreur}
+				{il y a une erreur et numeroLigne contient le numÃ©ro de la ligne d'erreur}
 				codeErreur:=er_syntaxeIncorrecte;{voir ce qu'il faut mettre ici}
 				if nouveau then disposeBlocModeles(fig);
 			end else codeErreur:=0;
 		end;
 	end{if codeErreur=er_debut}
 	else if (codeErreur=er_Commentaire) or (codeErreur=er_DescriptionInterface) then begin
-																								{fin du programme, début du commentaire}
+																								{fin du programme, dÃ©but du commentaire}
 		{while posDansTexte^ in [#13,#10] do inc(PosDansTexte);{sauter la fin de ligne}
 		{PS 31-05-99}inc(posDansTexte);if posDansTexte^=#10 then inc(posDansTexte); 
 		Commentaire:=StrNew(PosdansTexte);
@@ -1241,15 +1241,15 @@ if (codeErreur=0)and not PAEDVide then begin ParagrapheAexecutionDifferee:=strNe
   end;
 freeMem(PAED,20000);
 if figureMere=fig then desinstalleLangueProvisoire;
-{les figures de prototype ne doivent toucher à rien}
+{les figures de prototype ne doivent toucher Ã  rien}
 end;end;
 {-----------------------------------------------------------------}
 procedure executeParagrapheAexecutionDifferee(numFig:integer);
 var posPrecedent,posDansTexte:Pchar;codeErreur:word;ligne:string;
 		nouveau:boolean;NumeroLigne:integer;
 	function isoleLigne(var posDansTexte:Pchar):string;
-	{à la sortie, posDansTexte pointe sur la fin de la ligne
-		et non le début de la ligne suivante}
+	{Ã  la sortie, posDansTexte pointe sur la fin de la ligne
+		et non le dÃ©but de la ligne suivante}
 	var finLigne:pchar;c:char;ligne:shortString;
 	begin repeat
 		while posDansTexte^ in [#13,#10,#9,#0,' '] do begin

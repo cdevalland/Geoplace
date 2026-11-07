@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 05-06-2002}
 unit GEtriMen;
@@ -64,7 +64,7 @@ type
       Y: Integer);
     procedure BoutonAideClick(Sender: TObject);
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
     ensembleOptionsLocal,ens,ensTotal:byteSet;
     NbCmInterdits,NbCmAutorises,NbCmTous:word;
     listeCmInterdits,listeCmAutorises,listeCmTous:array350Word;
@@ -75,12 +75,12 @@ type
     procedure prepareOuverture;
     procedure prepareFermeture;
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   end;
 
 
-procedure fermeBoiteFiltreMenu;{seule la fenêtre mère de la DLL est autorisée
-à appeler cette procedure}
+procedure fermeBoiteFiltreMenu;{seule la fenÃªtre mÃ¨re de la DLL est autorisÃ©e
+Ã  appeler cette procedure}
 procedure afficheBoiteFiltreMenu(numeroFigure:word);
 procedure focusBoiteFiltreMenu;
 
@@ -134,7 +134,7 @@ for i:=1 to NbCmTous do begin
 ensembleOptionsLocal:=
 	TableDesFigures[NumeroFigureBoiteFiltreMenu]^.ensembleOptions;
 getClientRectSelonFig(numeroFigureBoiteFiltreMenu,rectMax);
-{la fenêtre}
+{la fenÃªtre}
 height:=rectMax.Bottom-1;width:=672;
 {les listBox}
 boiteListeAutorises.top:=58;boiteListeInterdits.top:=boiteListeAutorises.top;
@@ -154,7 +154,7 @@ boutonOk.left:=64;boutonAnnuler.left:=286;boutonAide.left:=498;
 boutonAnnuler.top:=boutonOk.top;boutonAide.top:=boutonOk.top;
 boutonAnnuler.height:=boutonOk.height;boutonAide.height:=boutonOk.height;
 boutonAnnuler.width:=boutonOk.width;boutonAide.width:=boutonOk.width;
-{les boutons d'échange}
+{les boutons d'Ã©change}
 boutonInterdit.font.height:=boutonOk.font.height;boutonPermis.font.height:=boutonOk.font.height;
 boutonInterdit.top:=96;boutonPermis.top:=256;
 boutonInterdit.height:=96;boutonPermis.height:=boutonInterdit.height;

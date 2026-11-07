@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 05-01-2003}
 unit fenExpr;
@@ -46,45 +46,45 @@ type
     procedure BoutonOkClick(Sender: TObject);
 
   private
-    { Déclarations privées}
+    { DÃ©clarations privÃ©es}
   fenAppelante:hWnd;
   expressionAdessiner:string;
   xdessin,ydessin:integer;
   AuDessusG,AuDessousG,longG,longTitre:integer;
   OkSyntax:boolean;
   public
-    { Déclarations publiques}
+    { DÃ©clarations publiques}
   end;
 
 var tableDesVariablesPartagees:PtableDesVariablesPartagees;
-	versionComprise:integer;{variable initialisée à 1 qui permettra à GG d'indiquer aux DLL
-  quelle version il comprend, de façon à permettre la coexistence de GG initial
-  avec des DLL plus récentes, pour permettre une compatibilité entre un GG plus ancien
-  et une DLL plus récente, ceci pour faciliter la maintenance}
+	versionComprise:integer;{variable initialisÃ©e Ã  1 qui permettra Ã  GG d'indiquer aux DLL
+  quelle version il comprend, de faÃ§on Ã  permettre la coexistence de GG initial
+  avec des DLL plus rÃ©centes, pour permettre une compatibilitÃ© entre un GG plus ancien
+  et une DLL plus rÃ©cente, ceci pour faciliter la maintenance}
 
 procedure fermeFenetreExpression;export;
 procedure montreExpression(fenetreAppelante:hwnd;expression:string;xg,yh:integer);export;
 function expressionSecondaireActive:boolean;export;
 procedure remplitBitmapImpressionCopie(bitmapRecu:graphics.Tbitmap);export;
-{pour que ces procedures fonctionnent, il faut que les variables partagées
+{pour que ces procedures fonctionnent, il faut que les variables partagÃ©es
 gaucheAimprimerCopier,hautAimprimerCopier,LargeurAimprimerCopier,HauteurAimprimerCopier
-aient été calculées au préalable. Le bitmap reçu est supposé contenir
-la totalité de l'image de la figure}
+aient Ã©tÃ© calculÃ©es au prÃ©alable. Le bitmap reÃ§u est supposÃ© contenir
+la totalitÃ© de l'image de la figure}
 function enregistreImageJpegFigureGeoplace(nomDuFichier:Pchar):boolean;export;
 procedure copieBitmapFigureGeoplace;export;
 procedure copieAjusteeBitmapFigureGeoplace;export;
 procedure imprimeFigureGeoplace;export;
 procedure GPmetAjourPrinter;export;
 function impressionPossible:boolean;export;
-procedure setVersionComprise(numero:integer);export;{fonction destinée à de futures
+procedure setVersionComprise(numero:integer);export;{fonction destinÃ©e Ã  de futures
 	versions de GG pour indiquer leur connaissance ou non des
   nouveaux menus disponibles dans les dll
-  GG 2003 ignore cette fonction et laisse donc versionComprise à 1
-  GP0 et GE0 pourront utiliser aussi cette fonctionnalité}
-function getVersionComprise:integer;export;{fonction utilisée par GE32
-	pour connaître les compétences du GG qui l'utilise}
-procedure setVersionCompriseGP0GE0Defaut;export;{destiné aux créations de figures
-par GP0 ou GE0 de 2003 ou ultérieurs n'ayant pas la connaissance de versionComprise}
+  GG 2003 ignore cette fonction et laisse donc versionComprise Ã  1
+  GP0 et GE0 pourront utiliser aussi cette fonctionnalitÃ©}
+function getVersionComprise:integer;export;{fonction utilisÃ©e par GE32
+	pour connaÃ®tre les compÃ©tences du GG qui l'utilise}
+procedure setVersionCompriseGP0GE0Defaut;export;{destinÃ© aux crÃ©ations de figures
+par GP0 ou GE0 de 2003 ou ultÃ©rieurs n'ayant pas la connaissance de versionComprise}
   
 implementation
 
@@ -188,7 +188,7 @@ bitmapLocal.saveToClipBoardFormat(MyFormat,Adata,Apalette);
 clipboard.SetAsHandle(MyFormat,Adata);
 bitmapLocal.free;
 bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;
-{bitmapAimprimerCopier doit être détruit dans le module (GP32 ou GE32) où il a été créé.}
+{bitmapAimprimerCopier doit Ãªtre dÃ©truit dans le module (GP32 ou GE32) oÃ¹ il a Ã©tÃ© crÃ©Ã©.}
 end;end;
 {-----------------------------------------------------------------}
 procedure copieBitmapFigureGeoplace;
@@ -200,7 +200,7 @@ clipboard.SetAsHandle(MyFormat,Adata);
 bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;end;end;
 {-----------------------------------------------------------------}
 procedure imprimeFigureGeoplace;
-{toutes les données sont supposées se trouver dans la table des variables partagées}
+{toutes les donnÃ©es sont supposÃ©es se trouver dans la table des variables partagÃ©es}
 var {rectLocal,}rectLocal2:Trect;largeurRect,hauteurRect:integer;{bitmapLocal:Tbitmap;}
 	MyFormat:word;Adata:Thandle;Apalette:Hpalette;pcharLocal:array[0..201]of char;
 begin with tableDesVariablesPartagees^,printer do begin

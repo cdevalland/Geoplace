@@ -79,8 +79,8 @@ var htxt:LongInt;
  exports
 					GPRepeintFigure,GPMouseDown,
           GPCreeFigEtRenvoieNumero,GPCreeFig,GPSize,
-					GPDetruitFigure,{pour figure avec fenêtre interne,
-						détruit en fait l'ensemble figure et fenêtre
+					GPDetruitFigure,{pour figure avec fenÃªtre interne,
+						dÃ©truit en fait l'ensemble figure et fenÃªtre
 						en appelant d'abord GPdetruitFigureMeme}
 					{pour Geoplace}
           GPenregistreImageFigure,
@@ -89,8 +89,8 @@ var htxt:LongInt;
           GPconfigureImprimante,
           GPmetAjourPrinter,
 					creeFigureGPPourFenetreExterne,
-					GPdetruitFigureMeme,{pour figure avec fenêtre externe,
-						détruit seulement la figure, mais aussi son menu
+					GPdetruitFigureMeme,{pour figure avec fenÃªtre externe,
+						dÃ©truit seulement la figure, mais aussi son menu
 						et les boites de dialogues la concernant}
 					repeintFigureGPparNumero,
 					traiteMessageGPParNumero,

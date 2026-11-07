@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 11-10-2002}
 unit BaseType;
@@ -44,13 +44,13 @@ const
 	EnsLettresChiffres=EnsLettres+EnsChiffres;
 	EnsLettresPrimeChiffres=EnsLettres+EnsPrimeChiffres;
   EnsLettresPrimeChiffresLettresAccentuees=EnsLettresPrimeChiffres
-  	+['é','è','ê','à','ù','ô'];
+  	+['Ã©','Ã¨','Ãª','Ã ','Ã¹','Ã´'];
 	EnsLettresPrimeIndice=EnsLettres+EnsPrimeIndice;
-	sp_Indice='_';{pour écrire des indices: variables de l'expression à une lettre seulement}
+	sp_Indice='_';{pour Ã©crire des indices: variables de l'expression Ã  une lettre seulement}
 	NumeroFigMax=64;
 	TailleMaxTexteFigure=65536;
 	SymboleDebutChaine=#171;SymboleFinChaine=#187;
-  {constantes pour la gestion commune des fenêtres annexes de GP32 et GE32}
+  {constantes pour la gestion commune des fenÃªtres annexes de GP32 et GE32}
   cf_gpdialog=1;{boite de dialogue de GP32}
   cf_gedialog=cf_gpdialog+128;{boite de dialogue de GE32}
   cf_gprapour=2;{boite liste rappel pour de GP32}
@@ -63,30 +63,30 @@ const
   cf_geTriMen=cf_gpTrimen+128;{boite pour le choix des menus de GE32}
   cf_gpedit=6;{Editeur du texte de la figure de GP32}
   cf_geEdit=cf_gpEdit+128;{Editeur du texte de la figure de GE32}
-  cf_gpExecLig=7;{boite pour l'exécution d'une ligne de GP32}
-  cf_geExecLig=cf_gpExecLig+128;{boite pour l'exécution d'une ligne de GE32}
+  cf_gpExecLig=7;{boite pour l'exÃ©cution d'une ligne de GP32}
+  cf_geExecLig=cf_gpExecLig+128;{boite pour l'exÃ©cution d'une ligne de GE32}
   cf_gpAffCom=8;{boite pour l'affichage des commentaires de GP32}
   cf_geAffCom=cf_gpAffCom+128;{boite pour l'affichage des commentaires de GE32}
   cf_gpTabVal=9;{boite pour l'affichage des tableaux de valeurs de GP32}
   cf_geTabVal=cf_gpTabVal+128;{boite pour l'affichage des tableaux de valeurs de GE32}
-  cf_gpvalFon=10;{boite de dialogue pour les fonctions définies par valeur de GP32}
-  cf_gevalFon=cf_gpvalFon+128;{boite de dialogue pour les fonctions définies par valeur de GE32}
-  cf_gpEditCom=11;{boite pour l'édition des commentaires de la figure de GP32}
-  cf_geEditCom=cf_gpEditCom+128;{boite pour l'édition des commentaires de la figure de GE32}
+  cf_gpvalFon=10;{boite de dialogue pour les fonctions dÃ©finies par valeur de GP32}
+  cf_gevalFon=cf_gpvalFon+128;{boite de dialogue pour les fonctions dÃ©finies par valeur de GE32}
+  cf_gpEditCom=11;{boite pour l'Ã©dition des commentaires de la figure de GP32}
+  cf_geEditCom=cf_gpEditCom+128;{boite pour l'Ã©dition des commentaires de la figure de GE32}
   {constantes de message pour GP32 et GE32}
-  wm_importationAintegrer=1050;{pour les fenêtres courrier, c'est-à-dire la fenêtre de la figure
-  	dans Geoplace et la fenêtre delpdhi interne dans le cas d'un contrôle ActiveX}
-	wm_demandeDeValeurs=1051;{pour la fenêtre mère de GE32}
-  wm_montreFenetreAnnexe=1052;{pour la fenêtre mère de GP32 ou GE32}
-  wm_fermeFenetreAnnexe=1053;{pour la fenêtre mère de GP32 ou GE32}
-  wm_cacheFenetreAnnexe=1054;{pour la fenêtre mère de GP32 ou GE32}
-  wm_fenetreDLL=1055;{pour la fenêtre mère de GP32 ou GE32 va sans doute être supprimé}
-  wm_fermeFenetreExpression=1056;{pour la fenetre mère de GP32 envoyé par la fenêtre expression
-  	elle-même}
-  wm_ActiverLaFigure=1057;{pour les fenêtre figure delphi}
-  wm_appliqueLangue=1058;{pour la fenêtre mère de GE32}
-  wm_desactivee=1059;{pour les fenêtres figure delphi}
-  wm_fermeFenetrePreference=1060;{pour la fenêtre principale de Geoplace}
+  wm_importationAintegrer=1050;{pour les fenÃªtres courrier, c'est-Ã -dire la fenÃªtre de la figure
+  	dans Geoplace et la fenÃªtre delpdhi interne dans le cas d'un contrÃ´le ActiveX}
+	wm_demandeDeValeurs=1051;{pour la fenÃªtre mÃ¨re de GE32}
+  wm_montreFenetreAnnexe=1052;{pour la fenÃªtre mÃ¨re de GP32 ou GE32}
+  wm_fermeFenetreAnnexe=1053;{pour la fenÃªtre mÃ¨re de GP32 ou GE32}
+  wm_cacheFenetreAnnexe=1054;{pour la fenÃªtre mÃ¨re de GP32 ou GE32}
+  wm_fenetreDLL=1055;{pour la fenÃªtre mÃ¨re de GP32 ou GE32 va sans doute Ãªtre supprimÃ©}
+  wm_fermeFenetreExpression=1056;{pour la fenetre mÃ¨re de GP32 envoyÃ© par la fenÃªtre expression
+  	elle-mÃªme}
+  wm_ActiverLaFigure=1057;{pour les fenÃªtre figure delphi}
+  wm_appliqueLangue=1058;{pour la fenÃªtre mÃ¨re de GE32}
+  wm_desactivee=1059;{pour les fenÃªtres figure delphi}
+  wm_fermeFenetrePreference=1060;{pour la fenÃªtre principale de Geoplace}
   wparamDemandeParFenetreAnnexe=1;
 
 type
@@ -105,7 +105,7 @@ type
 	array40Pt=array[1..40] of Tpoint;
 	array80Pt=array[1..80] of Tpoint;
 {***************************************************}
-{pour l'écriture}
+{pour l'Ã©criture}
 {***************************************************}
 const
   NbCouleurStandard=16;
@@ -151,10 +151,10 @@ type
 	FontTaille=(TailleNormale,TaillePetite,TailleHaute,TailleGrande,tailleGeante,Taille12);
 	FontType=(Normal,Italique,Gras,ItaliqueGras,Souligne,
 								ItaliqueSouligne,GrasSouligne,Biffe,Symbol);
-		{abrégé respectivement en N,i,g,J,S,I,G,B dans EmessStyle
-		 Symbol est traité à part : quand on rencontre ~ dans la chaine on
-		 met le caractère suivant en Symbol , est-ce à conserver comme cela ?}
-		{les couleurs sont représentées par
+		{abrÃ©gÃ© respectivement en N,i,g,J,S,I,G,B dans EmessStyle
+		 Symbol est traitÃ© Ã  part : quand on rencontre ~ dans la chaine on
+		 met le caractÃ¨re suivant en Symbol , est-ce Ã  conserver comme cela ?}
+		{les couleurs sont reprÃ©sentÃ©es par
 			n noir,r rouge,k bleu,y jaune, v vert,p rose,c ciel,q gris
 			R rougeFonce,K bleuFonce .....}
 {***************************************************}
@@ -174,24 +174,24 @@ type
 	 FacteurGauche:boolean;
 	 Bool:boolean;
 		 case Opertyp:-6..9 of
-			{les OperTyp négatifs pour les expressions vectorielles}
-		 -6:(NumVect,DenomScal:arbre);{expression vectorielle divisée par un scalaire}
-		 -5:(BlocV:Arbre); {expr vectorielle entre parenthèses}
+			{les OperTyp nÃ©gatifs pour les expressions vectorielles}
+		 -6:(NumVect,DenomScal:arbre);{expression vectorielle divisÃ©e par un scalaire}
+		 -5:(BlocV:Arbre); {expr vectorielle entre parenthÃ¨ses}
 		 -4:(OperScal,OperVect:arbre); {scalaire par expression vectorielle}
 		 -3:(nom:Chaine10); {vecteur "pur": variable vectorielle}
 		 -2:(Signe1:char;OperG1,OperD1:Arbre); {somme ou dif d'expressions vectorielles}
 		 -1:(Sigun1:char;OperUn1:Arbre); {+ ou - une expression vectorielle}
 			{les OperTyp positifs ou nuls pour les scalaires}
-		 0:(Signe:char;OperG,OperD:Arbre);{opération binaire entre expressions scalaires}
+		 0:(Signe:char;OperG,OperD:Arbre);{opÃ©ration binaire entre expressions scalaires}
 		 1:(Fcode:char;Operand:Arbre);{fonction scalaire}
 		 2:(CodeVariable:char);{variable scalaire}
-		 3:(ChaineNb:Chaine10);{constante numérique}
-		 4:(Sigun:char;OperUn:Arbre);{opération unaire scalaire}
-		 5:(Bloc:Arbre);{expression scalaire entre parenthèses}
-		 6:(Fcode2:char;Operand1,Operand2:Arbre);{fonc. scal à 2 arguments}
-		 7:(Fcode3:char;Arg1,Arg2,Arg3:Arbre);{fonc. scal à 3 arguments: sigma, pi, limite}
-		 8:(Fcode4:char;BorneInf,BorneSup,Integrande,VarDinteg:Arbre);{intégrale définie}
-		 9:(NomDeBipoints:Chaine10);{distance de 2 points: deux noms de points séparés par ,}
+		 3:(ChaineNb:Chaine10);{constante numÃ©rique}
+		 4:(Sigun:char;OperUn:Arbre);{opÃ©ration unaire scalaire}
+		 5:(Bloc:Arbre);{expression scalaire entre parenthÃ¨ses}
+		 6:(Fcode2:char;Operand1,Operand2:Arbre);{fonc. scal Ã  2 arguments}
+		 7:(Fcode3:char;Arg1,Arg2,Arg3:Arbre);{fonc. scal Ã  3 arguments: sigma, pi, limite}
+		 8:(Fcode4:char;BorneInf,BorneSup,Integrande,VarDinteg:Arbre);{intÃ©grale dÃ©finie}
+		 9:(NomDeBipoints:Chaine10);{distance de 2 points: deux noms de points sÃ©parÃ©s par ,}
  end;
 
 {}PArbreExt=^ArbreExt;
@@ -209,65 +209,65 @@ const NbVarImportFigMax=50;{pour une seule figure}
 			NbMaxFigImport=100;{nombre de figures importatrices}
 			NbMaxVarImport=250;{pour l'ensemble des figures importatrices}
 				{une figure peut importer les valeurs de, au maximum, 50 variables,
-qui doivent avoir été crées comme variables réelles libres}
+qui doivent avoir Ã©tÃ© crÃ©es comme variables rÃ©elles libres}
 type
 	PblocImport=^TblocImport;
 	TblocImport=record
 		varFig_nom:array [1..NbVarImportFigMax] of string[4];
-		{champ initialisé par la figure et utilisé par la DLL GP32,
-		il s'agit du nom des variables réelles libres}
+		{champ initialisÃ© par la figure et utilisÃ© par la DLL GP32,
+		il s'agit du nom des variables rÃ©elles libres}
 		varFig_num:array [1..NbVarImportFigMax] of byte;
-		{champ initialisé par la figure et utilisé par la DLL GP32
-		pour calculer l'ensemble des variables modifiées.
-		Il s'agit du numéro dans la figure de ces variables}
+		{champ initialisÃ© par la figure et utilisÃ© par la DLL GP32
+		pour calculer l'ensemble des variables modifiÃ©es.
+		Il s'agit du numÃ©ro dans la figure de ces variables}
 		varFig_numDansTable:array [1..NbVarImportFigMax] of byte;
-		{champ calculé par la DLL GP32 et utilisé par elle seule
-		il s'agit du numéro de la variable dans la table des variables importees
-		ce numéro est calculé par la procedure calculeTableDesVariablesImportees.
-		Ce numéro peut changer à chaque création suppression ou modification
+		{champ calculÃ© par la DLL GP32 et utilisÃ© par elle seule
+		il s'agit du numÃ©ro de la variable dans la table des variables importees
+		ce numÃ©ro est calculÃ© par la procedure calculeTableDesVariablesImportees.
+		Ce numÃ©ro peut changer Ã  chaque crÃ©ation suppression ou modification
 		d'une figure importatrice}
 		varFig_valeur:array [1..NbVarImportFigMax] of real;
 		varFig_HS:array [1..NbVarImportFigMax] of boolean;
-		{champ initialisés par la figure et modifiés par la DLL GPEimport}
+		{champ initialisÃ©s par la figure et modifiÃ©s par la DLL GPEimport}
 		ensembleDesVariablesModifiees:byteSet;
-		{champ initialisé à vide par la figure et calculé par la DLL GP32
-		s'il est non vide, la DLL envoie un message à la figure.
-		Lorsque la figure reçoit le message, elle en tient compte
-		puis elle remet l'ensemble à vide}
+		{champ initialisÃ© Ã  vide par la figure et calculÃ© par la DLL GP32
+		s'il est non vide, la DLL envoie un message Ã  la figure.
+		Lorsque la figure reÃ§oit le message, elle en tient compte
+		puis elle remet l'ensemble Ã  vide}
 		fenetreAprevenir:hwnd;
-		{champ initialisé par la figure et utilisé par la DLL GP32
-		pour envoyer sa demande de mise à jour}
+		{champ initialisÃ© par la figure et utilisÃ© par la DLL GP32
+		pour envoyer sa demande de mise Ã  jour}
 		varFig_NbImportees:byte;
-		{champ initialisé par la figure et utilisé par la DLL GP32}
+		{champ initialisÃ© par la figure et utilisÃ© par la DLL GP32}
 		numeroDinscription:byte;
-		{champ initialisé à 0 par la figure et affecté par la DLL GP32
+		{champ initialisÃ© Ã  0 par la figure et affectÃ© par la DLL GP32
 		au moment de l'inscription. La figure l'utilise seulement au moment
-		de la désinscription}
+		de la dÃ©sinscription}
 		end;
-{le blocImport est toujours créé ou détruit par sa figure,
+{le blocImport est toujours crÃ©Ã© ou dÃ©truit par sa figure,
  dont il est un champ.
- La DLL GP32 ne fait que le consulter et modifier éventuellement
- les valeurs des variables ou la correspondance avec ses propres numéros
+ La DLL GP32 ne fait que le consulter et modifier Ã©ventuellement
+ les valeurs des variables ou la correspondance avec ses propres numÃ©ros
  de variable.
  Si une figure a besoin de modifier son blocImport,
  soit parce qu'elle n'est plus importatrice, soit parce que
- la liste de ses variables libres a été modifiée,
- elle doit d'abord se désinscrire,détruire son blocImport,
+ la liste de ses variables libres a Ã©tÃ© modifiÃ©e,
+ elle doit d'abord se dÃ©sinscrire,dÃ©truire son blocImport,
  et ensuite, si elle est toujours importatrice,
- recréer son nouveau blocImport et se réinscrire.
- Elle le fait par l'intermédiaire des procedures
+ recrÃ©er son nouveau blocImport et se rÃ©inscrire.
+ Elle le fait par l'intermÃ©diaire des procedures
  disposeBlocImport et newBlocImport de GP(GE)ctexpr
  }
 	 PtableDesVariablesPartagees=^TtableDesVariablesPartagees;
 	 TtableDesVariablesPartagees=object {partagees par GP32 et GE32}
-   {ici on ne déclare que le type. La variable elle-même est créée à l'initialisation
-   de GP32 dans la unit FenExpr et est accessible dans GE32 par l'intermédiaire d'une fonction
-   	déclarée dans GPGEImpor}
-      {**** champs consacrés à l'import export ****}
+   {ici on ne dÃ©clare que le type. La variable elle-mÃªme est crÃ©Ã©e Ã  l'initialisation
+   de GP32 dans la unit FenExpr et est accessible dans GE32 par l'intermÃ©diaire d'une fonction
+   	dÃ©clarÃ©e dans GPGEImpor}
+      {**** champs consacrÃ©s Ã  l'import export ****}
 			varImport_nom:array[1..NbMaxVarImport] of chaine10;
 			{noms des variables importees par l'ensemble des
 			figures importatrices (si 2 figures importatrices importent
-			une variable de même nom, ce nom ne figure qu'une fois dans la table}
+			une variable de mÃªme nom, ce nom ne figure qu'une fois dans la table}
 			varImport_valeur:array[1..NbMaxVarImport] of real;
 			{valeurs des variables importees par l'ensemble des
 			figures importatrices}
@@ -279,47 +279,47 @@ type
       	entre les 2 dll}
 			{Si FenetreMereDeGE32=0 cela signifie que GE32 n'est pas en service}
 			UnNumeroDinscription:integer;
-			{ce champ est habituellement à 0.
+			{ce champ est habituellement Ã  0.
 			Sinon il indique qu'une figure importatrice vient de s'inscrire
 			et qu'elle a mis dans la table des variables des noms qui n'y
-			étaient pas jusqu'à présent. Et que si des figures importatrices
-			présentes dans l'une des 2 dll disposaient de valeurs
+			Ã©taient pas jusqu'Ã  prÃ©sent. Et que si des figures importatrices
+			prÃ©sentes dans l'une des 2 dll disposaient de valeurs
 			pour ces variables elles veuillent bien les donner}
 			tableModifiee:boolean;
-			{utilisé par les 2 dll dans le cas où une figure importatrice
-			nouvelle veut récupérer des valeurs}
+			{utilisÃ© par les 2 dll dans le cas oÃ¹ une figure importatrice
+			nouvelle veut rÃ©cupÃ©rer des valeurs}
       blocImport:array[1..NbMaxFigImport] of PblocImport;
-      {**** champs consacrés à la gestion des fenêtres annexes ****}
-      {utilisé par les deux DLL pour ne pas ouvrir plusieurs fenêtres annexes à la fois. Initialisé à false}
-      handleFenetreAnnexe:Hwnd;{permet d'envoyer un message à la fenêtre annexe pour lui dire de se montrer}
+      {**** champs consacrÃ©s Ã  la gestion des fenÃªtres annexes ****}
+      {utilisÃ© par les deux DLL pour ne pas ouvrir plusieurs fenÃªtres annexes Ã  la fois. InitialisÃ© Ã  false}
+      handleFenetreAnnexe:Hwnd;{permet d'envoyer un message Ã  la fenÃªtre annexe pour lui dire de se montrer}
       codeFenetreAnnexe:byte;{code permettent de savoir si une fenetre annexe est ouverte, si elle
-      	appartient à GP32 ou GE32 et qui elle est exactement}
+      	appartient Ã  GP32 ou GE32 et qui elle est exactement}
 
-      handleFenetreFigure:Hwnd;{Il s'agit du handle de la fenêtre responsable de la fenêtre annexe.
-      	Dans le cas d'un contrôle ActiveX, il s'agit de le fenêtre interne delphi (initialisé à 0)
-      Utilisé par les deux DLL pour rendre le focus à la
-      fenetre delphi ayant demandé l'ouverture de la fenêtre annexe,
-      après la fermeture de celle-ci.
-      Utilisé également par la fenêtre Delphi pour décider de ne pas se cacher
-      Utilisé aussi en cas de click sur une fenêtre}
+      handleFenetreFigure:Hwnd;{Il s'agit du handle de la fenÃªtre responsable de la fenÃªtre annexe.
+      	Dans le cas d'un contrÃ´le ActiveX, il s'agit de le fenÃªtre interne delphi (initialisÃ© Ã  0)
+      UtilisÃ© par les deux DLL pour rendre le focus Ã  la
+      fenetre delphi ayant demandÃ© l'ouverture de la fenÃªtre annexe,
+      aprÃ¨s la fermeture de celle-ci.
+      UtilisÃ© Ã©galement par la fenÃªtre Delphi pour dÃ©cider de ne pas se cacher
+      UtilisÃ© aussi en cas de click sur une fenÃªtre}
       boiteSecondaireOuverte,
       fenExpressionOuverte:boolean;
-      fermetureParFenetreMere:boolean;{permet à la fenêtre annexe de savoir si elle accepte
-      la fermeture. Seule la fenêtre mère est habilitée à la fermer proprement. Elle même,
+      fermetureParFenetreMere:boolean;{permet Ã  la fenÃªtre annexe de savoir si elle accepte
+      la fermeture. Seule la fenÃªtre mÃ¨re est habilitÃ©e Ã  la fermer proprement. Elle mÃªme,
       elle ne le fait pas.}
-      InfoObjEnCours:boolean;{mis à true ou false par la unit infobj, il est utilisé
-      par les fenêtres figures internes pour savoir que malgré leur désactivation
+      InfoObjEnCours:boolean;{mis Ã  true ou false par la unit infobj, il est utilisÃ©
+      par les fenÃªtres figures internes pour savoir que malgrÃ© leur dÃ©sactivation
       toute provisoire, elles ne doivent pas se cacher}
       langueEnCours:word;
-      languePermanente:word;{pour la remettre après passage d'une langue provisoire}
+      languePermanente:word;{pour la remettre aprÃ¨s passage d'une langue provisoire}
       numFigProprietaireDialogue:integer;
       fenetreAccueilGeoplace:Hwnd;
       ficheGeoplace:Tform;
       fondNoirDansGeoplace:boolean;
       dernierRepertoireUtilise:string;
-      GrosAffichageDansGeoplace:boolean;{les figures pouvant être dans un état différent
-      les unes des autres, ce booleen mémorise seulement la dernière volonté de l'utilisateur
-      et l'applique aux ouvertures de figures ultérieures}
+      GrosAffichageDansGeoplace:boolean;{les figures pouvant Ãªtre dans un Ã©tat diffÃ©rent
+      les unes des autres, ce booleen mÃ©morise seulement la derniÃ¨re volontÃ© de l'utilisateur
+      et l'applique aux ouvertures de figures ultÃ©rieures}
       pref_ensembleOptionsAretirer:byteSet;
       pref_autresChoix:byteSet;
       pref_dossierDeTravail:string;
@@ -337,25 +337,25 @@ type
       largeurPapierMaxEnMM,hauteurPapierMaxEnMM:integer;
       largeurImageVoulueEnMM:real;
       PixelsPerInchAimprimer:integer;
-      bitMapAimprimerCopier:graphics.Tbitmap;{partie sélectionnée de la figure}
-      {méthodes consacrées à la gestion des fenêtres annexes}
+      bitMapAimprimerCopier:graphics.Tbitmap;{partie sÃ©lectionnÃ©e de la figure}
+      {mÃ©thodes consacrÃ©es Ã  la gestion des fenÃªtres annexes}
       function fenetreAnnexeOuverte:boolean;
       procedure demandeFermetureFenetreAnnexe(fenetreDemandeuse:hwnd);
-      {cette demande peut être le fait soit d'une fenetre annexe dont l'utilisateur
-      	a déclenché la fermeture, soit le fait d'une figure sur le point d'être détruite.
-      Dans ce dernier cas, la demande n'est acceptée que si la fenêtre annexe est effectivement sous sa
-         responsabilité.
-      La fermeture est réalisée par la fenêtre mère de l'une des deux DLL à qui on envoie un message
+      {cette demande peut Ãªtre le fait soit d'une fenetre annexe dont l'utilisateur
+      	a dÃ©clenchÃ© la fermeture, soit le fait d'une figure sur le point d'Ãªtre dÃ©truite.
+      Dans ce dernier cas, la demande n'est acceptÃ©e que si la fenÃªtre annexe est effectivement sous sa
+         responsabilitÃ©.
+      La fermeture est rÃ©alisÃ©e par la fenÃªtre mÃ¨re de l'une des deux DLL Ã  qui on envoie un message
          dans ce sens}
       procedure montreFenetreAnnexe(fenetreDemandeuse:hwnd);
       {procedure cacheFenetreAnnexe(fenetreDemandeuse:hwnd);}
       function autoriseOuvertureFenetreAnnexe(fenetreDemandeuse:Hwnd;numFig:integer):boolean;
-      {méthodes consacrées à la gestion de l'import-export}
+      {mÃ©thodes consacrÃ©es Ã  la gestion de l'import-export}
       function ilyaDesFiguresImportatrices:boolean;
       procedure previentFiguresImportatricesSaufMoi(maFenetre:Hwnd);
       procedure remplaceFenetreDelphiVisible(nouvelle:Hwnd);
       end;
-{constantes et types destinées à la gestion des menus et boutons de Geoplace}
+{constantes et types destinÃ©es Ã  la gestion des menus et boutons de Geoplace}
 const btn_sauver=1;btn_rappels=2;btn_style=3;btn_inferieur=4;btn_superieur=5;
 	btn_loupe=6;btn_repere=7;btn_limiteImage=8;btn_bis=9;btn_modifierDupliquer=10;
   btn_trace=11;btn_traceAlaDemande=12;btn_filDeFer=13;btn_pointilles=14;
@@ -389,14 +389,14 @@ procedure TtableDesVariablesPartagees.demandeFermetureFenetreAnnexe(fenetreDeman
 begin if (fenetreDemandeuse<>handleFenetreAnnexe)and(fenetreDemandeuse<>handleFenetreFigure) then exit;
 if fenetreDemandeuse=handleFenetreFigure then begin {figure en cours de destruction}
 	if codeFenetreAnnexe<128 then sendMessage(fenetreMereDeGP32,wm_user+wm_fermeFenetreAnnexe,0,0)
-		else sendMessage(fenetreMereDeGE32,wm_user+wm_fermeFenetreAnnexe,0,0);{exécution immédiate}
-end else begin {fermeture à la demande de la fenêtre annexe qui a donc le focus}
+		else sendMessage(fenetreMereDeGE32,wm_user+wm_fermeFenetreAnnexe,0,0);{exÃ©cution immÃ©diate}
+end else begin {fermeture Ã  la demande de la fenÃªtre annexe qui a donc le focus}
 	if codeFenetreAnnexe<128 then
   postMessage(fenetreMereDeGP32,wm_user+wm_fermeFenetreAnnexe,wparamDemandeParFenetreAnnexe,0)
   else postMessage(fenetreMereDeGE32,wm_user+wm_fermeFenetreAnnexe,wparamDemandeParFenetreAnnexe,0);
-  {postMessage: exécution différée
-si c'est la fenêtre annexe qui demande elle-même sa fermeture, on exécute un postMessage
- et non un sendMessage pour la laisser terminer sa méthode avant de se faire détruire}
+  {postMessage: exÃ©cution diffÃ©rÃ©e
+si c'est la fenÃªtre annexe qui demande elle-mÃªme sa fermeture, on exÃ©cute un postMessage
+ et non un sendMessage pour la laisser terminer sa mÃ©thode avant de se faire dÃ©truire}
   end;
 end;
 {-----------------------------------------------------------------}
@@ -406,7 +406,7 @@ if fenetreAnnexeOuverte and(fenetreDemandeuse=handleFenetreFigure) then begin
   montreFenetreAnnexe(fenetreDemandeuse);exit;end;
 if fenetreAnnexeOuverte then
   if codeFenetreAnnexe<128 then sendMessage(fenetreMereDeGP32,wm_user+wm_fermeFenetreAnnexe,0,0)
-		else sendMessage(fenetreMereDeGE32,wm_user+wm_fermeFenetreAnnexe,0,0);{exécution immédiate}
+		else sendMessage(fenetreMereDeGE32,wm_user+wm_fermeFenetreAnnexe,0,0);{exÃ©cution immÃ©diate}
 handleFenetreFigure:=fenetreDemandeuse;
 numFigProprietaireDialogue:=numFig;
 result:=true;end;
@@ -414,7 +414,7 @@ result:=true;end;
 procedure TtableDesVariablesPartagees.montreFenetreAnnexe(fenetreDemandeuse:hWnd);
 begin if not fenetreAnnexeOuverte or(fenetreDemandeuse<>handleFenetreFigure) then exit;
 if codeFenetreAnnexe<128 then sendMessage(fenetreMereDeGP32,wm_user+wm_montreFenetreAnnexe,0,0)
-		else sendMessage(fenetreMereDeGE32,wm_user+wm_montreFenetreAnnexe,0,0);{exécution immédiate}
+		else sendMessage(fenetreMereDeGE32,wm_user+wm_montreFenetreAnnexe,0,0);{exÃ©cution immÃ©diate}
 end;
 {-----------------------------------------------------------------}
 procedure TtableDesVariablesPartagees.previentFiguresImportatricesSaufMoi(maFenetre:Hwnd);
@@ -431,8 +431,8 @@ for i:=1 to NbMaxFigImport do if blocImport[i]<>nil then
 			include(ensembleDesVariablesModifiees,varFig_num[j]);end;
 	if ensembleDesVariablesModifiees<>[] then
 		PostMessage(fenetreAprevenir,Wm_user+wm_importationAintegrer,0,0);
-{Les messages wm_importationAintegrer sont réceptionnés dans GP(GE)FenFig, ou dans
-la fenetre figure de Geoplace et aussitôt exécutés par la procedure importeMouvementde GP(GE)premob}
+{Les messages wm_importationAintegrer sont rÃ©ceptionnÃ©s dans GP(GE)FenFig, ou dans
+la fenetre figure de Geoplace et aussitÃ´t exÃ©cutÃ©s par la procedure importeMouvementde GP(GE)premob}
 end;end;
 {-----------------------------------------------------------------}
 function TtableDesVariablesPartagees.ilyaDesFiguresImportatrices:boolean;

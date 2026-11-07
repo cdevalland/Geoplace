@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 02-01-2003}
 unit GPsouris;
@@ -48,7 +48,7 @@ procedure SourisDeplacee(fig:Pfiguregeoplan;var msg:Tmessage);
 procedure detruitCurseurs;
 
 var AltAppuye,MAJappuye,CTRLappuye:boolean;
-	stockNLibreActif:byte;{pour le remettre après la souris à celui
+	stockNLibreActif:byte;{pour le remettre aprÃ¨s la souris Ã  celui
 									du clavier}
 
 implementation
@@ -65,9 +65,9 @@ sera calculee avec l'ordonnee}
 		XV1,YV1,XV2,YV2,{pour reperes 3pt}
 		XXprecedent,YYprecedent:real;{pour ne pas redessiner si non bouge}
 		deplacementCloisonEnCours,deplacementCadreImpressionCopieEnCours:boolean;
-		NumCote:byte;{le numero du coté du cadreImpressioCopie à déplacer}
-		dxAff,dyAff:integer;{décalage entre la position de la souris
-			et l'angle supérieur gauche de l'affichage}
+		NumCote:byte;{le numero du cotÃ© du cadreImpressioCopie Ã  dÃ©placer}
+		dxAff,dyAff:integer;{dÃ©calage entre la position de la souris
+			et l'angle supÃ©rieur gauche de l'affichage}
 		mainEnCours,MainPinceeEnCours:boolean;
 		HcurseurMain,HcurseurMainPincee:Hcursor;
 
@@ -165,7 +165,7 @@ setCursor(HCurseurMainPincee);MainPinceeEnCours:=true;
 boutonGaucheEnService:=true;setCapture(fenetre);
 dernierLibreBouge:=numOb;
 ExporteMouvement(fig,16);
-{le contrôle doit réagir en simulant l'événement mobileSaisi}
+{le contrÃ´le doit rÃ©agir en simulant l'Ã©vÃ©nement mobileSaisi}
 with PsourisInitial do begin X:=Xecra(CR1(numob));Y:=Yecra(CR2(numob));end;
 PsourisApplique:=PsourisInitial;
 stockNlibreActif:=NlibreActif;
@@ -285,19 +285,19 @@ case code of
 if numeroAimant<>0 then begin reconstruitPartieMobile(fig);
   if (OC[numeroAimant].HS)or(Xecra(CR1(numeroAimant))<2)or(Xecra(CR1(numeroAimant))>largCadre-2)
   	or(Yecra(CR2(numeroAimant))>hautCadre-2)or(Yecra(CR2(numeroAimant))<Ycloison+2)
-  then if not colleAvant then begin {on renonce à coller}
+  then if not colleAvant then begin {on renonce Ã  coller}
       reDessinePartieMobile(fig);noteParametresPrecedents(fig);
       ExporteMouvement(fig,0);exit;end
-    else begin {on renonce à bouger}
+    else begin {on renonce Ã  bouger}
       CR[nuCR]:=X0;CR[nuCR+1]:=Y0;reconstruitPartieMobile(fig);
       {setCursorPos(Xecra(X0),Yecra(Y0));}
       exit;end;
-	{à partir d'ici, l'aimant n'est pas HS}
-  X0:=CR[nuCR];Y0:=CR[nuCR+1];{coordonnées de la souris}
+	{Ã  partir d'ici, l'aimant n'est pas HS}
+  X0:=CR[nuCR];Y0:=CR[nuCR+1];{coordonnÃ©es de la souris}
 	CR[nuCR]:=CR1(numeroAimant);CR[nuCR+1]:=CR2(numeroAimant);
 	reconstruitPartieMobile(fig);
   if OC[numeroAimant].HS or not pointsConfondus(fig,NlibreActif,numeroAimant) then begin
-     {on renonce à coller}
+     {on renonce Ã  coller}
      CR[nuCR]:=X0;CR[nuCR]:=Y0;reconstruitPartieMobile(fig);
      reDessinePartieMobile(fig);noteParametresPrecedents(fig);ExporteMouvement(fig,0);
      exit;end

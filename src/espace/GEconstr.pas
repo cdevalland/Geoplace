@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 01-01-2003}
 unit Geconstr;
@@ -46,10 +46,10 @@ var pointsLieuNonLiesAlexterieur:boolean;
 procedure ConstruitPoint(fig:PfigureGeospace;num:byte);
 var X0,Y0,Z0,X1,Y1,Z1,X2,Y2,Z2,u,v,w,t,det,R:real;
 		i,n1,n2,n3,n4,n5,n6:byte;j:word;
-{pour tous les points CR1,CR2,CR3 sont les coordonnées /oxyz}
-	function scal(nu,k:byte):real;{scal(1,3): valeur de EX1 affectée dans CR3
+{pour tous les points CR1,CR2,CR3 sont les coordonnÃ©es /oxyz}
+	function scal(nu,k:byte):real;{scal(1,3): valeur de EX1 affectÃ©e dans CR3
 	si c'est un scalaire et CR3,CR4,CR5 si c'est un vecteur, et dans ce cas,
-	scal ne renvoie que la première coordonnée}
+	scal ne renvoie que la premiÃ¨re coordonnÃ©e}
 		begin scal:=valeurExpression(fig,num,nu,k);end;
 	procedure aff(X,Y,Z:real);{affecte X en CR1,Y en CR2, Z en CR3}
 		begin with fig^ do with OC[num] do begin
@@ -62,33 +62,33 @@ case code of
 {points mobiles}
 	cm_pointLibre:;
 	cm_pointMobileDansPlan:coordonneesPlanVersEspace(fig,n1,n2,n3,num);
-	cm_PointACoordonneesEntieres{repère n1; coord/n1 en CR4,CR5,CR6}:begin
+	cm_PointACoordonneesEntieres{repÃ¨re n1; coord/n1 en CR4,CR5,CR6}:begin
 		coordonneesPdansRxyz(fig,n1,CR4(num),CR5(num),CR6(num),u,v,w);aff(u,v,w);end;
-	cm_PointMobileSurSegment:{paramètre en CR4}
+	cm_PointMobileSurSegment:{paramÃ¨tre en CR4}
 		begin t:=CR4(num);extremitesN(n1,n2,X1,Y1,Z1,X2,Y2,Z2);
     aff(X1+t*(X2-X1),Y1+t*(Y2-Y1),Z1+t*(Z2-Z1));end;
 	cm_PointMobileSurDroite,cm_PointMobileSurdemiDroite,
-		cm_PointaAbscisseEntiere:{paramètre en CR4}begin
+		cm_PointaAbscisseEntiere:{paramÃ¨tre en CR4}begin
 		vecteurN(n1,n2,X1,Y1,Z1);HS:=norme3D(X1,Y1,Z1)<1E-10;
 		if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		t:=CR4(num);aff(CR1(n1)+t*X1,CR2(n1)+t*Y1,CR3(n1)+t*Z1);end;
-	cm_PointMobileSurCercle:{cercle n1, paramètre CR4 radians}
+	cm_PointMobileSurCercle:{cercle n1, paramÃ¨tre CR4 radians}
 		with PblocConvexe(blocConvexe)^,PcercleConvexe(convexe[OC[n1].nuCvx])^ do begin
 		det:=CR4(num);X0:=cos(det);Y0:=sin(det);
 		aff(cer_XC+X0*XCP+Y0*XCQ,cer_YC+X0*YCP+Y0*YCQ,cer_ZC+X0*ZCP+Y0*ZCQ);end;
-	cm_pointLibreSurSphere:{sphere n1;longitude CR4 degrés;latitude CR5 degrés}
+	cm_pointLibreSurSphere:{sphere n1;longitude CR4 degrÃ©s;latitude CR5 degrÃ©s}
     with PblocConvexe(blocConvexe)^,PsphereConvexe(convexe[OC[n1].nuCvx])^ do begin
-		{det longitude en radian, t latitude en radians, R rayon du parallèle}
+		{det longitude en radian, t latitude en radians, R rayon du parallÃ¨le}
 		det:=CR4(num)*pi/180;t:=CR5(num)*pi/180;R:=rayon*cos(t);
 		aff(sph_XC+R*cos(det),sph_YC+R*sin(det),sph_ZC+rayon*sin(t));end;
-	cm_PointMobileSurArc:{pt/arc n1 paramètre en CR4}begin
+	cm_PointMobileSurArc:{pt/arc n1 paramÃ¨tre en CR4}begin
 		X0:=CR1(n1);Y0:=CR2(n1);Z0:=CR3(n1);
 		X1:=CR8(n1)-X0;Y1:=CR9(n1)-Y0;Z1:=CR10(n1)-Z0;
 		produitVectoriel(CR4(n1),CR5(n1),CR6(n1),X1,Y1,Z1,X2,Y2,Z2);
 		t:=CR4(num)*CR11(n1);;u:=cos(t);v:=sin(t);
 		aff(X0+u*X1+v*X2,Y0+u*Y1+v*Y2,Z0+u*Z1+v*Z2);end;
 	cm_pointLibreDansPolygone:begin construitLibreDansPolygone(fig,num);end;
-{points repérés}
+{points repÃ©rÃ©s}
  {	cm_PointRepereSurCercle:{cerc n1, angle E1,CR3/ox}{begin
 		R:=CR3(n1);t:=scal(1,3);if HS then exit;
 		if enDegres then t:=t*pi/180;{conversion en radians}
@@ -98,11 +98,11 @@ case code of
 		vecteurN(n1,n2,X1,Y1,Z1);HS:=norme3D(X1,Y1,Z1)<1E-10;
 		if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		aff(CR1(n1)+t*X1,CR2(n1)+t*Y1,CR3(n1)+t*Z1);end;
-	cm_PointRepereEspace{coord(E1/CR4;E2/CR5;E3/CR6) repère n1}:begin
+	cm_PointRepereEspace{coord(E1/CR4;E2/CR5;E3/CR6) repÃ¨re n1}:begin
 		u:=scal(1,4);if HS then exit;v:=scal(2,5);if HS then exit;
 		w:=scal(3,6);if HS then exit;
 		coordonneesPdansRxyz(fig,n1,u,v,w,u,v,w);aff(u,v,w);end;
-	cm_PointRepereDansPlan{coord(E1/CR4;E2/CR5) plan repéré n1n2n3}:begin
+	cm_PointRepereDansPlan{coord(E1/CR4;E2/CR5) plan repÃ©rÃ© n1n2n3}:begin
 		scal(1,4);if HS then exit;scal(2,5);if HS then exit;
 		coordonneesPlanVersEspace(fig,n1,n2,n3,num);end;
 {intersections}
@@ -138,8 +138,8 @@ case code of
 			n1:=AN[nuAN+i-1];X1:=X1+u*CR1(n1);Y1:=Y1+u*CR2(n1);Z1:=Z1+u*CR3(n1);end;
 		HS:=abs(t)<1E-10;if HS then begin NumCauseHS:=er_BarycentreInexistant;exit;end;
 		aff(X1/t,Y1/t,Z1/t);end;
-{point placé par distance sur demi-droite}
-	cm_PointRepereSurDemiDroite:{sur [n1n2) ou ox ou oy, à E1/CR4 de n1} begin
+{point placÃ© par distance sur demi-droite}
+	cm_PointRepereSurDemiDroite:{sur [n1n2) ou ox ou oy, Ã  E1/CR4 de n1} begin
 		t:=scal(1,4);if HS then exit;HS:=t<0;
 		if HS then begin NumCauseHS:=er_ActDistanceNegative;exit;end;
 		vecteurU(n1,n2,X1,Y1,Z1,HS);if HS then begin NumCauseHS:=er_DemiDroiteInvalide;exit;end;
@@ -156,7 +156,7 @@ case code of
 	cm_CentreCerclePredefini:with PblocConvexe(blocConvexe)^,PcercleConvexe(convexe[OC[n1].nuCvx])^ do
   	aff(cer_XC,cer_YC,cer_ZC);
 
-{images: n1 est toujours le numéro de l'antécédent}
+{images: n1 est toujours le numÃ©ro de l'antÃ©cÃ©dent}
 	cm_ParPredefinie:{n2}transformePoint
 		(fig,n2,CR1(n1),CR2(n1),CR3(n1),CR[nuCR],CR[nuCR+1],CR[nuCR+2]);
 	cm_ParTranslation:{vecteur en E1/CR4CR5CR6}begin scal(1,4);if HS then exit;
@@ -174,9 +174,9 @@ case code of
 	cm_parRotationAxeAngle:{axe n2n3, angle E1/CR4}begin t:=scal(1,4);if HS then exit;
 		vecteurU(n2,n3,u,v,w,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		X0:=CR1(n2);Y0:=CR2(n2);Z0:=CR3(n2);{point de l'axe}
-		X1:=CR1(n1);Y1:=CR2(n1);Z1:=CR3(n1);{antécédent}
-		det:=u*(X1-X0)+v*(Y1-Y0)+w*(Z1-Z0);{paramètre du projeté sur l'axe}
-		X0:=X0+det*u;Y0:=Y0+det*v;Z0:=Z0+det*w;{coordonnées du projeté}
+		X1:=CR1(n1);Y1:=CR2(n1);Z1:=CR3(n1);{antÃ©cÃ©dent}
+		det:=u*(X1-X0)+v*(Y1-Y0)+w*(Z1-Z0);{paramÃ¨tre du projetÃ© sur l'axe}
+		X0:=X0+det*u;Y0:=Y0+det*v;Z0:=Z0+det*w;{coordonnÃ©es du projetÃ©}
 		X1:=X1-X0;Y1:=Y1-Y0;Z1:=Z1-Z0;
 		produitVectoriel(u,v,w,X1,Y1,Z1,X2,Y2,Z2);
 		if enDegres then t:=t*pi/180;det:=cos(t);R:=sin(t);
@@ -215,16 +215,16 @@ case code of
 	else HS:=true;{provisoire}
 end;{of case}
 if libre then scal(NoEX,NoCR);
-	{mise à jour du pas: dernière EX dans dernier CR}
+	{mise Ã  jour du pas: derniÃ¨re EX dans dernier CR}
 end;end;
 {-----------------------------------------------------------------}
 procedure ConstruitLigne(fig:PfigureGeospace;num:byte);
 var X1,Y1,Z1,X2,Y2,Z2,u,v,w,t,t2,det:real;
 		i,n1,n2,n3,n4,n5,n6:byte;j:word;
     S1,S2:PsphereConvexe;
-	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectée dans CR3
+	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectÃ©e dans CR3
 	si c'est un scalaire et CR3,CR4,CR5 si c'est un vecteur, et dans ce cas,
-	scal ne renvoie que la première coordonnée}
+	scal ne renvoie que la premiÃ¨re coordonnÃ©e}
 		begin scal:=valeurExpression(fig,num,nu,k);end;
 	procedure aff(k:byte;X:real);            {affecte X en CRk}
 		begin with fig^ do CR[OC[num].nuCR+k-1]:=X;end;
@@ -244,11 +244,11 @@ case code of
 			exit;
 		end;
 		aff(4,X1);aff(5,Y1);aff(6,Z1);end;
-	cm_Parallele:{parallele à n1n2 passant par n3}
+	cm_Parallele:{parallele Ã  n1n2 passant par n3}
 		 begin aff(1,CR1(n3));aff(2,CR2(n3));aff(3,CR3(n3));
 		 vecteurU(n1,n2,X1,Y1,Z1,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		 aff(4,X1);aff(5,Y1);aff(6,Z1);end;
-	cm_droitePerpendiculaireAdroite:{perpendiculaire à n1n2 passant par n3}
+	cm_droitePerpendiculaireAdroite:{perpendiculaire Ã  n1n2 passant par n3}
 		begin vecteurU(n1,n2,u,v,w,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		t2:=-(u*CR1(n3)+v*CR2(n3)+w*CR3(n3));
 		t:=-(u*CR1(n1)+v*CR2(n1)+w*CR3(n1)+t2);
@@ -257,7 +257,7 @@ case code of
 		HS:=not unitariseSiPossible3D(X1,Y1,Z1);
 		if HS then begin NumCauseHS:=er_PointActuellementSurDroite;exit;end;
 		aff(1,CR1(n3));aff(2,CR2(n3));aff(3,CR3(n3));aff(4,X1);aff(5,Y1);aff(6,Z1);end;
-	cm_droitePerpendiculaireAplan:{perpendiculaire à n1n2n3 passant par n4}
+	cm_droitePerpendiculaireAplan:{perpendiculaire Ã  n1n2n3 passant par n4}
 		begin vecteurNU(n1,n2,n3,u,v,w,HS);if HS then begin NumCauseHS:=er_PlanInvalide;exit;end;
 		aff(1,CR1(n4));aff(2,CR2(n4));aff(3,CR3(n4));aff(4,u);aff(5,v);aff(6,w);end;
 	cm_droiteInterPlans:{plan 1 en n1n2n3, plan 2 en n4n5n6}begin
@@ -289,7 +289,7 @@ case code of
 		vecteurU(n1,n2,X1,Y1,Z1,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		transformeVecteur(fig,n3,X1,Y1,Z1,X1,Y1,Z1);
 		HS:=not unitariseSiPossible3D(X1,Y1,Z1);if HS then exit;
-		{je laisse motif indéterminé car en principe cela ne doit pas se produire}
+		{je laisse motif indÃ©terminÃ© car en principe cela ne doit pas se produire}
 		aff(4,X1);aff(5,Y1);aff(6,Z1);
 		transformePoint(fig,n3,CR1(n1),CR2(n1),CR3(n1),X1,Y1,Z1);
 		aff(1,X1);aff(2,Y1);aff(3,Z1);end;
@@ -300,7 +300,7 @@ case code of
 		aff(4,X1);aff(5,Y1);aff(6,Z1);end;
 	cm_DroiteAvecRepere:begin
 		aff(1,CR1(n1));aff(2,CR2(n1));aff(3,CR3(n1));{origine n1}
-		scal(1,7);{vecteur unité en E1/ CR7,CR8,CR9}if HS then exit;
+		scal(1,7);{vecteur unitÃ© en E1/ CR7,CR8,CR9}if HS then exit;
 		X1:=CR7(num);Y1:=CR8(num);Z1:=CR9(num);
 		t:=norme3D(X1,Y1,Z1);HS:=t<1E-10;
 		if HS then begin NumCauseHS:=er_VecteurDuRepereNul;exit;end;
@@ -308,7 +308,7 @@ case code of
 		scal(2,10){pas de graduation en E2/ CR10};if HS then exit;
 		scal(3,11){Xmin};if HS then exit;scal(4,12){Xmax};if HS then exit;end;
 
-{courbes NbPtMax en E3/CR1, NbPt effectif en CR2, repère n1,(+n2n3 pour graphe)
+{courbes NbPtMax en E3/CR1, NbPt effectif en CR2, repÃ¨re n1,(+n2n3 pour graphe)
 	bornes en E1/CR3, E2,CR4, calculs en E4/CR5, E5/CR6, E6/CR7}
 	cm_CourbeParametree,cm_grapheFonction:begin if not GD.Adessiner then exit;
 		scal(1,3);if HS then exit;scal(2,4);if HS then exit;scal(3,1);if HS then exit;
@@ -316,16 +316,16 @@ case code of
 
 {arc centre en CR1,CR2,CR3,	vecteur normal unitaire en CR4,CR5,CR6,
 	 rayon en CR7, origine en CR8,CR9,CR10, angle en radians en CR11}
-	cm_ArcAxeOrigineExtremite:{axe n1n2, origine n3, extrémité n4}construitArc(fig,num);
+	cm_ArcAxeOrigineExtremite:{axe n1n2, origine n3, extrÃ©mitÃ© n4}construitArc(fig,num);
 
 {cercle centre en CR1,CR2,CR3,	vecteur normal unitaire en CR4,CR5,CR6,
 	 rayon en CR7, point du cercle en CR8,CR9,CR10
-   Ces 10 nombres sont présents pour des cercles issus de prototypes.
-   Ils sont aussi dans l'objet convexe associé qui contient les mêmes données:
+   Ces 10 nombres sont prÃ©sents pour des cercles issus de prototypes.
+   Ils sont aussi dans l'objet convexe associÃ© qui contient les mÃªmes donnÃ©es:
    cer_XC,cer_YC,cer_ZC,cer_a,cer_b,cer_c,rayon,cer_XP,cer_YP,cer_ZP.
-   Pour les cercles définis ci-dessous, le transfert des 10 nombres aux champs
-   de l'objet convexe est assuré par la procédure calculeCercleConvexe de GEcovex2
-   appelée à la fin de cette procédure construitLigne}
+   Pour les cercles dÃ©finis ci-dessous, le transfert des 10 nombres aux champs
+   de l'objet convexe est assurÃ© par la procÃ©dure calculeCercleConvexe de GEcovex2
+   appelÃ©e Ã  la fin de cette procÃ©dure construitLigne}
 	cm_CerPlanCentreRayon:{plan n1n2n3, centre n4, rayon E1/CR11} begin
 		equaPlanN(n1,n2,n3,u,v,w,t,HS);if HS then begin NumCauseHS:=er_PlanInvalide;exit;end;
 		X1:=CR1(n4);Y1:=CR2(n4);Z1:=CR3(n4);
@@ -351,8 +351,8 @@ case code of
 		aff(4,u);aff(5,v);aff(6,w);{vecteur normal unitaire}
 		X2:=CR1(n3);Y2:=CR2(n3);Z2:=CR3(n3);
 		aff(8,X2);aff(9,Y2);aff(10,Z2);{point du cercle}
-		t:=-(u*X2+v*Y2+w*Z2);{4° coef de l'équation du plan}
-		t2:=-(u*CR1(n1)+v*CR2(n1)+w*CR3(n1)+t);{paramètre du centre sur l'axe}
+		t:=-(u*X2+v*Y2+w*Z2);{4Â° coef de l'Ã©quation du plan}
+		t2:=-(u*CR1(n1)+v*CR2(n1)+w*CR3(n1)+t);{paramÃ¨tre du centre sur l'axe}
 		X1:=CR1(n1)+t2*u;Y1:=CR2(n1)+t2*v;Z1:=CR3(n1)+t2*w;{coord. centre}
 		aff(1,X1);aff(2,Y1);aff(3,Z1);
 		det:=norme3D(X2-X1,Y2-Y1,Z2-Z1);HS:=det=0;{rayon}
@@ -373,15 +373,15 @@ case code of
 		vecteurOrthogonalUnitaire(u,v,w,X2,Y2,Z2);
 		aff(8,X1+det*X2);aff(9,Y1+det*Y2);aff(10,Z1+det*Z2);{point du cercle}
 		end;
-	cm_cercleInterSpheres:	with PblocConvexe(blocConvexe)^ do begin {sphères n1 et n2}
+	cm_cercleInterSpheres:	with PblocConvexe(blocConvexe)^ do begin {sphÃ¨res n1 et n2}
     S1:=PsphereConvexe(convexe[OC[n1].nuCvx]);S2:=PsphereConvexe(convexe[OC[n2].nuCvx]);
     X1:=S2.sph_XC-S1.sph_XC;Y1:=S2.sph_YC-S1.sph_YC;Z1:=S2.sph_ZC-S1.sph_ZC;{Vecteur O1O2}
-		det:=norme3D(X1,Y1,Z1);HS:=det<1E-6;{det=O1O2 sphères concentriques}
+		det:=norme3D(X1,Y1,Z1);HS:=det<1E-6;{det=O1O2 sphÃ¨res concentriques}
 		if HS then begin numCauseHS:=er_spheresNonSecantes;exit;end;
 		t2:=(sqr(S1.rayon)-sqr(S2.rayon)+sqr(det))/(2*det);{mes alg de O1H}
 		u:=X1/det;v:=Y1/det;w:=z1/det;{vecteur normal du cercle}
 		X1:=CR1(n1)+u*t2;Y1:=CR2(n1)+v*t2;Z1:=CR3(n1)+w*t2;{centre du cercle}
-		det:=sqr(S1.rayon)-sqr(t2);{carré du rayon}
+		det:=sqr(S1.rayon)-sqr(t2);{carrÃ© du rayon}
 		HS:=det<=0;if HS then begin NumCauseHS:=er_spheresNonSecantes;exit;end;
 		det:=sqrt(det);
 		aff(1,X1);aff(2,Y1);aff(3,Z1);{centre}
@@ -389,7 +389,7 @@ case code of
 		vecteurOrthogonalUnitaire(u,v,w,X2,Y2,Z2);
 		aff(8,X1+det*X2);aff(9,Y1+det*Y2);aff(10,Z1+det*Z2);{point du cercle}
 		end;
-	cm_polygoneRegulier:{axe n1n2, base de sommet n3, nombre de côtés E1/CR1}
+	cm_polygoneRegulier:{axe n1n2, base de sommet n3, nombre de cÃ´tÃ©s E1/CR1}
 		 begin t:=scal(1,1);if HS then exit;calculePolyedreConvexe(fig,num);end;
 	cm_polygoneConvexeParSommets,cm_sectionPlanPolyedre,cm_polygoneImage,
 		cm_polygoneEnveloppe:calculePolyedreConvexe(fig,num);
@@ -407,8 +407,8 @@ begin with fig^ do with OC[num] do begin HS:=false;
 if code in enscmObjetsDonnes then begin HS:=true;exit;end;
 ListeAntecedents(fig,num,NbAnte,listeAnte);
 {cas particulier: commande de tableau de valeurs:
-les variables à afficher peuvent être HS pour la valeur actuelle du pilote,
-mais ne le seront peut-être pas pour toutes les valeurs du tableau}
+les variables Ã  afficher peuvent Ãªtre HS pour la valeur actuelle du pilote,
+mais ne le seront peut-Ãªtre pas pour toutes les valeurs du tableau}
 if code=cm_comTableauDeValeurs then begin ensAnteHorsExpression:=[];
   for i:=1 to NbAnte do include(ensAnteHorsExpression,AN[nuAN+i-1]);
 	for i:=1 to NbAnte do HS:=HS or (not (listeAnte[i] in ensAnteHorsExpression) and OC[listeAnte[i]].HS);
@@ -422,9 +422,9 @@ end;end;
 procedure ConstruitNonLieu(fig:PfigureGeospace;num:byte);
 var X1,Y1,Z1,X2,Y2,Z2,u,v,w,t:real;npremier:integer;
 		i,n1,n2,n3,n4,n5{,n6}:byte;j,n:word;
-	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectée dans CR3
+	function scal(nu,k:byte):real;{scal(1,3): valeur de E1 affectÃ©e dans CR3
 	si c'est un scalaire et CR3,CR4,CR5 si c'est un vecteur, et dans ce cas,
-	scal ne renvoie que la première coordonnée}
+	scal ne renvoie que la premiÃ¨re coordonnÃ©e}
 		begin scal:=valeurExpression(fig,num,nu,k);end;
 	procedure aff(k:byte;X:real);            {affecte X en CRk}
 		begin with fig^ do CR[OC[num].nuCR+k-1]:=X;end;
@@ -439,19 +439,19 @@ j:=nuAN;i:=noAN;if i>0 then n1:=AN[j];if i>1 then n2:=AN[j+1];
 if i>2 then n3:=AN[j+2];if i>3 then n4:=AN[j+3];if i>4 then n5:=AN[j+4];
 {if i>5 then n6:=AN[j+5];}
 case code of
-{repère: origine en (CR1,CR2,CR3), premier vecteur de base en (CR4,CR5,CR6),
-	deuxième vecteur de base en (CR7,CR8,CR9),
-	troisième vecteur de base en (CR10,CR11,CR12)}
+{repÃ¨re: origine en (CR1,CR2,CR3), premier vecteur de base en (CR4,CR5,CR6),
+	deuxiÃ¨me vecteur de base en (CR7,CR8,CR9),
+	troisiÃ¨me vecteur de base en (CR10,CR11,CR12)}
  cm_Repere:{origine n1, vecteur 1 en E1/CR4,CR5,CR6, vecteur 2 en E2/CR7,CR8,CR9
 		vecteur 3 en E3/CR10,CR11,CR12}begin
 		scal(1,4);if HS then exit;scal(2,7);if HS then exit;scal(3,10);if HS then exit;
 		HS:=abs(determinant(CR4(num),CR5(num),CR6(num),CR7(num),CR8(num),CR9(num),
 			CR10(num),CR11(num),CR12(num)))<1E-6;
 		if HS then begin NumCauseHS:=er_VecteursCoplanaires;exit;end;
-		aff(1,CR1(n1));aff(2,CR2(n1));aff(3,CR3(n1));{coordonnées de l'origine n1}
+		aff(1,CR1(n1));aff(2,CR2(n1));aff(3,CR3(n1));{coordonnÃ©es de l'origine n1}
 	end;
 	{plans: vecteur normal unitaire en CR1,CR2,CR3
-	et en CR4, dernier coefficient de l'équation sous la forme aX+bY+cZ+d=0]}
+	et en CR4, dernier coefficient de l'Ã©quation sous la forme aX+bY+cZ+d=0]}
 	cm_planParallele:{point n1, plan en n2,n3,n4}begin
 		vecteurNU(n2,n3,n4,X1,Y1,Z1,HS);if HS then begin NumCauseHS:=er_PlanInvalide;exit;end;
 		aff(1,X1);aff(2,Y1);aff(3,Z1);aff(4,-(X1*CR1(n1)+Y1*CR2(n1)+Z1*CR3(n1)));end;
@@ -462,11 +462,11 @@ case code of
 		if HS then begin NumCauseHS:=er_PointsConfondus;exit;end;
 		aff(1,u);aff(2,v);aff(3,w);milieu(fig,n1,n2,X1,Y1,Z1);
 		aff(4,-(u*X1+v*Y1+w*Z1));end;
-	cm_planEquation:begin{repere n1, équation complète en E1,
+	cm_planEquation:begin{repere n1, Ã©quation complÃ¨te en E1,
 		A+D en E2/CR5, B+D en E3/CR6, C+D en E4/CR7, D en E5/CR8}
 		u:=scal(2,5);if HS then exit;v:=scal(3,6);if HS then exit;
 		w:=scal(4,7);if HS then exit;t:=scal(5,8);if HS then exit;
-		u:=u-t;v:=v-t;w:=w-t;{on se ramène à uX+vY+wZ+t=0}
+		u:=u-t;v:=v-t;w:=w-t;{on se ramÃ¨ne Ã  uX+vY+wZ+t=0}
 		X1:=norme3D(u,v,w);HS:=X1<1E-10;if HS then begin NumCauseHS:=er_ActABCtousTroisNuls;exit;end;
 		u:=u/X1;v:=v/X1;w:=w/X1;t:=t/X1;
 		if n1<>numRxyz then begin
@@ -509,21 +509,21 @@ case code of
 		vecteurU(n3,n4,X2,Y2,Z2,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		produitVectoriel(X1,Y1,Z1,X2,Y2,Z2,u,v,w);
 		X2:=CR1(n3)-CR1(n1);Y2:=CR2(n3)-CR2(n1);Z2:=CR3(n3)-CR3(n1);
-		HS:=not unitariseSiPossible3D(u,v,w);{pas encore HS en fait droites parallèles}
-		if HS then begin{droites parallèles}
+		HS:=not unitariseSiPossible3D(u,v,w);{pas encore HS en fait droites parallÃ¨les}
+		if HS then begin{droites parallÃ¨les}
 			produitVectoriel(X1,Y1,Z1,X2,Y2,Z2,u,v,w);
-			HS:=not unitariseSiPossible3D(u,v,w);{ce coup-ci, c'est sûr: droites confondues}
+			HS:=not unitariseSiPossible3D(u,v,w);{ce coup-ci, c'est sÃ»r: droites confondues}
 			if HS then begin numCauseHS:=er_droitesConfondues;exit;end;
-		end else begin{droites non parallèles}
+		end else begin{droites non parallÃ¨les}
 			HS:=abs(produitScalaire3D(X2,Y2,Z2,u,v,w))>1E-8;
 		if HS then begin NumCauseHS:=er_DroitesNonCoplanaires;exit;end;
 			end;
 		aff(1,u);aff(2,v);aff(3,w);aff(4,-(u*CR1(n1)+v*CR2(n1)+w*CR3(n1)));
 		end;
 
-	{vecteurs: coordonnées/Roxyz en CR1,CR2,CR3}
+	{vecteurs: coordonnÃ©es/Roxyz en CR1,CR2,CR3}
 	cm_CalculVectoriel:scal(1,1);{vecteur E1 en CR1,CR2,CR3}
-	cm_VecteurRepere:{repère n1 coordonnees en E1/CR4, E2/CR5, E3,CR6}begin
+	cm_VecteurRepere:{repÃ¨re n1 coordonnees en E1/CR4, E2/CR5, E3,CR6}begin
 		X1:=scal(1,4);if HS then exit;Y1:=scal(2,5);if HS then exit;
 		Z1:=scal(3,6);if HS then exit;
 		coordonneesVdansRxyz(fig,n1,X1,Y1,Z1,X1,Y1,Z1);
@@ -538,8 +538,8 @@ case code of
 	cm_VariableEntiere:{abscisse CR4 sur [E1/CR2,E2/CR3]}
 		begin X1:=scal(1,2);if HS then exit;X2:=scal(2,3);if HS then exit;
 		 Y1:=X1;Y2:=X2;if X1>X2 then begin Y1:=X2;Y2:=X1;end;{Y1: min Y2: max}
-		 {La nécessité d'arrondir le résultat peut provoquer la sortie de
-		 l'intervalle, il faut donc une étude minutieuse du problème}
+		 {La nÃ©cessitÃ© d'arrondir le rÃ©sultat peut provoquer la sortie de
+		 l'intervalle, il faut donc une Ã©tude minutieuse du problÃ¨me}
 		 HS:=(Y1<-1E9)or(Y2>1E9);if HS then begin NumCauseHS:=er_BornesIncorrectes;exit;end;
 		 u:=X2-X1;v:=X1+CR4(num)*u;
 		 HS:=(abs(v)>3E4);if HS then begin NumCauseHS:=er_ValeurHorsLimites;exit;end;
@@ -564,16 +564,16 @@ case code of
  cm_fonctionNumerique,cm_fonctionExpression2var,cm_fonctionExpression3var:
 	construitFonctionParExpression(fig,num);
 {suites premier indice en E1,CR1, expression/valeur de Un en E2,CR2;
-	 (E2 fait l'objet d'une analyse très particulière au terme de laquelle
-	 U(n)=3n+2U(n-1)-U(n-2) devient 3A+2B-C et réciproquement)
-	 Pour les suites récurrentes:
-	 CR3 contient l'indice du premier terme calculé HS (0 si aucun)
-	 CR4 contient l'indice du dernier terme calculé (0 si aucun)
-	 CR5 contient la valeur du dernier terme calculé
+	 (E2 fait l'objet d'une analyse trÃ¨s particuliÃ¨re au terme de laquelle
+	 U(n)=3n+2U(n-1)-U(n-2) devient 3A+2B-C et rÃ©ciproquement)
+	 Pour les suites rÃ©currentes:
+	 CR3 contient l'indice du premier terme calculÃ© HS (0 si aucun)
+	 CR4 contient l'indice du dernier terme calculÃ© (0 si aucun)
+	 CR5 contient la valeur du dernier terme calculÃ©
 	 E3,CR6 sont l'expression/la valeur du premier terme
-	 Pour une récurrence d'ordre 2:
-	 E4/CR7 sont l'expression/la valeur du deuxième terme
-	 CR8 contient la valeur de l'avant dernier terme calculé}
+	 Pour une rÃ©currence d'ordre 2:
+	 E4/CR7 sont l'expression/la valeur du deuxiÃ¨me terme
+	 CR8 contient la valeur de l'avant dernier terme calculÃ©}
 	cm_suitenonRecurrente:begin X1:=scal(1,1);if HS then exit;
 		HS:=(X1<0)or(X1>30000)or(X1<>round(X1));
     if HS then begin NumCauseHS:=er_IndicePremierTermeIncorrect;exit;end;
@@ -582,18 +582,18 @@ case code of
 	cm_suiteRecurrenteDordre1:begin X1:=scal(1,1);if HS then exit;
 		HS:=(X1<0)or(X1>30000)or(X1<>round(X1));if HS then begin NumCauseHS:=er_IndicePremierTermeIncorrect;exit;end;
 		scal(3,6);{premier terme}if HS then exit;
-		CR[nuCR+3]:=CR[nuCR];{CR4 indice du dernier calculé := indice initial}
-		CR[nuCR+4]:=CR[nuCR+5];{CR5 dernier calculé := CR6 premier terme}
+		CR[nuCR+3]:=CR[nuCR];{CR4 indice du dernier calculÃ© := indice initial}
+		CR[nuCR+4]:=CR[nuCR+5];{CR5 dernier calculÃ© := CR6 premier terme}
 		CR[nuCR+2]:=0;{CR3=0 car pas de terme HS}
     construitFonctionSuiteRecurrente(fig,num);
 		end;
 	cm_suiteRecurrenteDordre2:begin X1:=scal(1,1);if HS then exit;
 		HS:=(X1<0)or(X1>30000)or(X1<>round(X1));if HS then begin NumCauseHS:=er_IndicePremierTermeIncorrect;exit;end;
-		scal(3,6);{premier terme}if HS then exit;scal(4,7);{deuxième  terme}if HS then exit;
-		CR[nuCR+3]:=CR[nuCR]+1;{CR4 indice du dernier calculé:=indice initial+1}
-		CR[nuCR+4]:=CR[nuCR+6];{CR5 dernier calculé := CR7 deuxième terme}
+		scal(3,6);{premier terme}if HS then exit;scal(4,7);{deuxiÃ¨me  terme}if HS then exit;
+		CR[nuCR+3]:=CR[nuCR]+1;{CR4 indice du dernier calculÃ©:=indice initial+1}
+		CR[nuCR+4]:=CR[nuCR+6];{CR5 dernier calculÃ© := CR7 deuxiÃ¨me terme}
 		CR[nuCR+2]:=0;{CR3=0 car pas de terme HS}
-		CR[nuCR+7]:=CR[nuCR+5];{CR8 avant-dernier calculé := CR6 premier terme}
+		CR[nuCR+7]:=CR[nuCR+5];{CR8 avant-dernier calculÃ© := CR6 premier terme}
     construitFonctionSuiteRecurrente(fig,num);
 		end;
 {transformations:
@@ -601,7 +601,7 @@ case code of
 	Y'= CR5+CR6*X +CR7*Y +CR8*Z
 	Y'= CR9+CR10*X +CR11*Y +CR12*Z}
 	cm_Translation:{vecteur E1/CR1,CR5,CR9}begin scal(1,1);if HS then exit;
-	{scal envoie les 2°3° coordonnée en CR2,CR3 au lieu de CR5,CR9, il faut corriger}
+	{scal envoie les 2Â°3Â° coordonnÃ©e en CR2,CR3 au lieu de CR5,CR9, il faut corriger}
 	 aff(5,CR[nuCR+1]);aff(9,CR[nuCR+2]);aff(2,1);aff(3,0);end;
 	cm_translationPointImage:begin vecteurN(n1,n2,X1,Y1,Z1);
 		aff(1,X1);aff(5,Y1);aff(9,Z1);end;
@@ -656,7 +656,7 @@ case code of
 	cm_RotAngleNum:{axe n1n2, angle en E1/CR13}begin
 		vecteurU(n1,n2,X1,Y1,Z1,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		t:=scal(1,13);if HS then exit;defAnalRotAngle(fig,num,t,X1,Y1,Z1);end;
-	cm_RotAxePointImage:{axe n1n2, points du dièdre n3 et n4}begin
+	cm_RotAxePointImage:{axe n1n2, points du diÃ¨dre n3 et n4}begin
 		vecteurU(n1,n2,u,v,w,HS);if HS then begin NumCauseHS:=er_DroiteInvalide;exit;end;
 		vecteurN(n1,n3,X1,Y1,Z1);produitVectoriel(X1,Y1,Z1,u,v,w,X1,Y1,Z1);
 		HS:=not unitariseSiPossible3D(X1,Y1,Z1);
@@ -667,7 +667,7 @@ case code of
 		t:=arcCos(X1*X2+Y1*Y2+Z1*Z2);
 		if determinant(X1,Y1,Z1,X2,Y2,Z2,u,v,w)<0 then t:=-t;
 		defAnalRotAngle(fig,num,t,u,v,w);end;
-	{affichages: coordonnées écran en CR1,CR2; Nb décimales en E1/CR3}
+	{affichages: coordonnÃ©es Ã©cran en CR1,CR2; Nb dÃ©cimales en E1/CR3}
 	cm_F9ScalaireDejaDefini:{scalaire n1}begin t:=scal(1,3);if HS then exit;
 		if t<0 then t:=0;if t>6 then t:=6;t:=round(t);aff(3,t);end;
 	cm_affichageLongueurSegment:{segment n1n2, longueur en CR4}begin
@@ -717,7 +717,7 @@ case code of
 	cm_polyedreConvexe,cm_InterPolyedreDemiEspace,cm_InterPolyedres,cm_polyedreImage,
 		cm_polyedreEnveloppe:calculePolyedreConvexe(fig,num);
 	cm_prismeRegulier,cm_pyramideReguliere:{axe n1n2, hauteur E1/CR1 puis CR3 en tenant
-		 compte de l'unité de longueur, base de sommet n3, nombre de côtés E2/CR2}
+		 compte de l'unitÃ© de longueur, base de sommet n3, nombre de cÃ´tÃ©s E2/CR2}
 		 begin t:=scal(1,1);if HS then exit;scal(2,2);if HS then exit;
 		 HS:=t<1E-6;if HS then begin NumCauseHS:=er_HauteurPositive;exit;end;
 		 aff(3,t*uniteDeLongueur(num));{hauteur}
@@ -732,7 +732,7 @@ case code of
 	cm_troncDeCone:{centres n1,n2;rayons E1/CR1 E2/CR2}begin
 		scal(1,1);if HS then exit;scal(2,2);if HS then exit;
 		calculeTroncDeCone(fig,num);end;
-	{Sphères: centre en CR1,CR2,CR3, rayon en CR4}
+	{SphÃ¨res: centre en CR1,CR2,CR3, rayon en CR4}
 	cm_sphereCentreRayon:{centre n1 rayon E1,CR5}begin
 		t:=scal(1,5);if HS then exit;
 		HS:=t<1E-10;if HS then begin NumCauseHS:=er_RayonPositifouNul;exit;end;
@@ -743,18 +743,18 @@ case code of
 		calculeCalotteConvexe(fig,num);
 end; {case code of}
 if libre then scal(NoEX,NoCR);
-	{mise à jour du pas: dernière EX dans dernier CR}
+	{mise Ã  jour du pas: derniÃ¨re EX dans dernier CR}
 end;end;
 {-----------------------------------------------------------------}
 procedure rechercheIntermediaires(fig:PfigureGeospace;num1,num2:byte;
 	var independants:boolean;var NbInt:byte;var numInt:array250byte);
-{EnsAsc contient les ascendants(antécédents des suivants) de num2 à num1+1
-EnsDes contient les descendants(ceux qui ont un antécédent dans ce qui
-précède) de num1 à num2
-Les intermédiaires doivent être dans les deux ensembles car
-si dans ensAsc mais pas dans ensDes, c'est un ascendant indépendant de num1
+{EnsAsc contient les ascendants(antÃ©cÃ©dents des suivants) de num2 Ã  num1+1
+EnsDes contient les descendants(ceux qui ont un antÃ©cÃ©dent dans ce qui
+prÃ©cÃ¨de) de num1 Ã  num2
+Les intermÃ©diaires doivent Ãªtre dans les deux ensembles car
+si dans ensAsc mais pas dans ensDes, c'est un ascendant indÃ©pendant de num1
 si dans ensDes mais pas dans EnsAsc, c'est un descendant de num1 qui ne sert
-à rien pour num2}
+Ã  rien pour num2}
 var ensDes,ensAsc,ensAnte:byteSet;i:byte;
 begin NbInt:=0;ensAsc:=[num2];ensDes:=[num1];
 for i:=num2 downto num1+1 do if i in ensAsc then begin
@@ -769,16 +769,16 @@ end;
 {----------------------------------------------------------------}
 procedure construitLieu(fig:PfigureGeospace;num:byte);
 {le nombre maximum de points Nmax puis NbPtMax est lu en E1/CR1
- le nombre effectif après calculs NbPt est stocké en CR2
- numDecrivant=AN1(num) est le numéro de l'objet qui décrit le lieu
- numPilote=AN2(num) est le numéro de l'objet qui pilote le lieu
- etat devient 0 si le point est HS (le point suivant ne sera pas à l'état 2)
-   1 si le point ne doit pas être lié au point précédent
-   2 si le point doit être lié au point précédent
- nuCRparam est le numéro dans le tableau des CR où doit être envoyé
-		la valeur du paramètre	(ce CR appartient au pilote)
- nuPCaRemplir est le numéro dans le tableau des PC où sera stocké le
-		prochain point enregistré}
+ le nombre effectif aprÃ¨s calculs NbPt est stockÃ© en CR2
+ numDecrivant=AN1(num) est le numÃ©ro de l'objet qui dÃ©crit le lieu
+ numPilote=AN2(num) est le numÃ©ro de l'objet qui pilote le lieu
+ etat devient 0 si le point est HS (le point suivant ne sera pas Ã  l'Ã©tat 2)
+   1 si le point ne doit pas Ãªtre liÃ© au point prÃ©cÃ©dent
+   2 si le point doit Ãªtre liÃ© au point prÃ©cÃ©dent
+ nuCRparam est le numÃ©ro dans le tableau des CR oÃ¹ doit Ãªtre envoyÃ©
+		la valeur du paramÃ¨tre	(ce CR appartient au pilote)
+ nuPCaRemplir est le numÃ©ro dans le tableau des PC oÃ¹ sera stockÃ© le
+		prochain point enregistrÃ©}
 var numPilote,numDecrivant,etat:byte;NbPt,NbPtMax:word;
 	 k,nuCRparam,nuPCaRemplir,nuXdecrivant,nuYdecrivant,nuZdecrivant:word;
 	 Nmax,pasParam,param,Xdir,Ydir,Zdir,Xprec,Yprec,Zprec,
@@ -832,7 +832,7 @@ var numPilote,numDecrivant,etat:byte;NbPt,NbPtMax:word;
 begin with fig^ do begin
 with OC[num] do begin if not GD.Adessiner then exit;
 	numPilote:=AN2(num);numDecrivant:=AN1(num);
-	nuPCaRemplir:=nuPC;{incrémenté après chaque création}
+	nuPCaRemplir:=nuPC;{incrÃ©mentÃ© aprÃ¨s chaque crÃ©ation}
 	rechercheIntermediaires(fig,numPilote,numDecrivant,indep,NbInt,numInt);
 	HS:=OC[numPilote].HS;if HS then begin NumCauseHS:=er_piloteInvalide;exit;end;
 	HS:=indep;if HS then begin NumCauseHS:=er_piloteIndependant;exit;end;
@@ -863,7 +863,7 @@ procedure construitLieuA2pilotes(fig:PfigureGeospace;num:byte);
 var i:byte;	kX,kY:integer;
 begin with fig^,PblocMaillages(blocMaillages)^,
 	PmaillageLieuA2pilotes(objetMaillage[OC[num].nuCvx])^ do begin
-with OC[num] do begin {récoltes préliminaires} pilotesInverses:=false;
+with OC[num] do begin {rÃ©coltes prÃ©liminaires} pilotesInverses:=false;
 	numPilote1:=AN1(num);numPilote2:=AN2(num);
 	HS:=OC[numPilote1].HS or OC[numPilote2].HS;
 	if HS then begin NumCauseHS:=er_piloteInvalide;exit;end;
@@ -875,7 +875,7 @@ with OC[num] do begin {récoltes préliminaires} pilotesInverses:=false;
   HS:=HS or(pasParam1<1)or(pasParam1>NbPtMaxParMaillage)or(abs(pasParam1-round(PasParam1))>1E-6);
 	if HS then begin NumCauseHS:=er_ActdecoupageIncorrect;exit;end;
   NbValY:=round(pasParam1);
-  if numPilote1>numPilote2 then begin {échange de pilotes}
+  if numPilote1>numPilote2 then begin {Ã©change de pilotes}
     numDecrivant:=numPilote1;numPilote1:=numPilote2;numPilote2:=numDecrivant;
     pilotesInverses:=true;
     NbVal:=NbValX;NbValX:=NbValY;NbValY:=NbVal;
@@ -884,8 +884,8 @@ with OC[num] do begin {récoltes préliminaires} pilotesInverses:=false;
 	if HS then begin NumCauseHS:=er_ActDecoupageIncorrect;exit;end;
 	monoLigne:=(NbValX=1)or(NbValY=1);
   numDecrivant:=AN3(num);
-  {recherche des intermédiaires entre les pilotes et le point décrivant le lieu}
-  {1/ recherche des antécédents du point décrivant le lieu jusqu'au pilote 2}
+  {recherche des intermÃ©diaires entre les pilotes et le point dÃ©crivant le lieu}
+  {1/ recherche des antÃ©cÃ©dents du point dÃ©crivant le lieu jusqu'au pilote 2}
   ensAnteDecrivant:=[numDecrivant];
   for i:=numDecrivant downto numPilote2+1 do if i in ensAnteDecrivant then begin
 	ensembleAntecedents(fig,i,ensAnte);ensAnteDecrivant:=ensAnteDecrivant+ensAnte;end;
@@ -895,9 +895,9 @@ with OC[num] do begin {récoltes préliminaires} pilotesInverses:=false;
   ensDescPilote:=[numPilote2];
   for i:=numPilote2+1 to numDecrivant do begin ensembleAntecedents(fig,i,ensAnte);
 	if ensDescPilote*ensAnte<>[] then include(ensDescPilote,i);end;
-  {3/ recherche des intermédiaires entre le pilote 2 et le décrivant}
+  {3/ recherche des intermÃ©diaires entre le pilote 2 et le dÃ©crivant}
   ensInterPilote2:=ensDescPilote*ensAnteDecrivant;
-  {4/ poursuite de la recherche des antécédents du décrivant jusqu'au pilote 1}
+  {4/ poursuite de la recherche des antÃ©cÃ©dents du dÃ©crivant jusqu'au pilote 1}
   for i:=numPilote2 downto numPilote1+1 do if i in ensAnteDecrivant then begin
 	ensembleAntecedents(fig,i,ensAnte);ensAnteDecrivant:=ensAnteDecrivant+ensAnte;end;
   HS:=not(numPilote1 in ensAnteDecrivant);
@@ -906,12 +906,12 @@ with OC[num] do begin {récoltes préliminaires} pilotesInverses:=false;
   ensDescPilote:=[numPilote1];
   for i:=numPilote1+1 to numDecrivant do begin ensembleAntecedents(fig,i,ensAnte);
 	if ensDescPilote*ensAnte<>[] then include(ensDescPilote,i);end;
-  {6/ recherche des intermédiaires entre le pilote 1 et le décrivant}
+  {6/ recherche des intermÃ©diaires entre le pilote 1 et le dÃ©crivant}
   ensInterPilote1:=ensDescPilote*ensAnteDecrivant;
-  {7/ recherche des objets à reconstruire dans les différentes boucles}
+  {7/ recherche des objets Ã  reconstruire dans les diffÃ©rentes boucles}
   ensInterPilote1:=ensInterPilote1-ensInterPilote2;{on disjoint les ensembles,
-  ensInterPilote1 n'étant à reconstruire que dans la boucle extérieure, donc moins souvent}
-  {8/ mise en liste pour la boucle extérieure et la boucle intérieure}
+  ensInterPilote1 n'Ã©tant Ã  reconstruire que dans la boucle extÃ©rieure, donc moins souvent}
+  {8/ mise en liste pour la boucle extÃ©rieure et la boucle intÃ©rieure}
   NbLisExter:=0;
   for i:=numPilote1 to numDecrivant do if i in ensInterPilote1 then begin inc(NbLisExter);
 	listeExterieure[NbLisExter]:=i;end;
@@ -924,19 +924,19 @@ if NbValX=1 then pasParam1:=1 else pasParam1:=1/(NbValX-1);
 if NbValY=1 then pasParam2:=1 else pasParam2:=1/(NbValY-1);
 with OC[numPilote1] do if code=cm_PointMobileSurCercle then pasParam1:=2*pi*pasParam1;
 with OC[numPilote2] do if code=cm_PointMobileSurCercle then pasParam2:=2*pi*pasParam2;
-  {recherche des numéros de réels pour les paramètres des pilotes}
+  {recherche des numÃ©ros de rÃ©els pour les paramÃ¨tres des pilotes}
 nuCRparam1:=OC[numPilote1].nuCR+3;nuCRparam2:=OC[numPilote2].nuCR+3;
 paramPrecedent1:=CR[nuCRparam1];paramPrecedent2:=CR[nuCRParam2];
-  {recherche des numéros de réels pour les coordonnées du décrivant}
+  {recherche des numÃ©ros de rÃ©els pour les coordonnÃ©es du dÃ©crivant}
 nuXdecrivant:=OC[numDecrivant].nuCR;nuYdecrivant:=nuXdecrivant+1;nuZdecrivant:=nuXdecrivant+2;
   {initialisations}
 numAremplir:=1;
   {boucles de construction}
 constructionLieuEnCours:=true;
-for kX:=0 to NbValX-1 do begin {boucle extérieure}
+for kX:=0 to NbValX-1 do begin {boucle extÃ©rieure}
   CR[nuCRparam1]:=kX*pasParam1;
   for i:=1 to NbLisExter do construitObjet(fig,listeExterieure[i]);
-  for kY:=0 to NbValY-1 do begin {boucle intérieure}
+  for kY:=0 to NbValY-1 do begin {boucle intÃ©rieure}
     CR[nuCRparam2]:=kY*pasParam2;
     for i:=1 to NbLisInter do construitObjet(fig,listeInterieure[i]);
     HSnoeud[numAremplir]:=OC[numDecrivant].HS;
@@ -946,7 +946,7 @@ for kX:=0 to NbValX-1 do begin {boucle extérieure}
     inc(numAremplir);
     end;
   end;
-  {remise en état}
+  {remise en Ã©tat}
 CR[nuCRParam1]:=paramPrecedent1;
 for i:=1 to NbLisExter do construitObjet(fig,listeExterieure[i]);
 CR[nuCRParam2]:=paramPrecedent2;
@@ -1067,7 +1067,7 @@ if numodele<>0 then with PblocModeles(figureMere^.blocModeles)^,modele[numodele]
     		figureDuModele^.OC[figureDuModele^.NbOC].GD.RVBvert,
         figureDuModele^.OC[figureDuModele^.NbOC].GD.RVBbleu,0,0,0);
   		end;
-    if protoNbVariablesMuettes>0 then {le prototype définit une fonction}
+    if protoNbVariablesMuettes>0 then {le prototype dÃ©finit une fonction}
       with PobjetFonctionDefinieParPrototype(PBlocFonction(blocFonctions)^.objetFonction[nuFonction])^
       do begin foncNbVariablesMuettes:=protoNbVariablesMuettes;
       for i:=1 to protoNbVariablesMuettes do foncNumCR1VarMu[i]:=protoNumCR1VarMu[i];

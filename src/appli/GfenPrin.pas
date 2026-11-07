@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version du 30-06-2002}
 unit GfenPrin;
@@ -151,7 +151,7 @@ type
     sansFichierRecent,avecMessage:boolean;
     largeurMessage,hauteurMessage:integer;
     fichierRecent,futurFichierRecent:array[1..NbFichiersRecentMax]of string;
-    fichierParametreBis:string;{si explorateur avec Geoplace déjà ouvert}
+    fichierParametreBis:string;{si explorateur avec Geoplace dÃ©jÃ  ouvert}
     geoplace_fermetureEnCours:boolean;
     procedure CreateMDIChild(const Name: string);
     procedure WMagitSurMenuPrincipal(var message: Tmessage);
@@ -347,7 +347,7 @@ filleActive.ImprimerLaFigure;end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.configImprClick(Sender: TObject);
 begin GPconfigureImprimante;{les instructions d'impression et les instructions
- de configuration doivent se trouver dans le même module}end;
+ de configuration doivent se trouver dans le mÃªme module}end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.Barredoutils1Click(Sender: TObject);
 begin with sender as TmenuItem do checked:=not checked;
@@ -396,8 +396,8 @@ if not boutonTraceAlaDemande.visible then begin
   boutonHavance.visible:=true;boutonHrecule.visible:=true;
   end;
 if not figureDuPlan and not boutonFilDeFer.visible then montreBoutonsEspace;
-{on met en état les boutons}
-boutonSauver.enabled:=true;{à revoir avec le fichier de configuration}
+{on met en Ã©tat les boutons}
+boutonSauver.enabled:=true;{Ã  revoir avec le fichier de configuration}
 if figureDuPlan then GPmiseAjourBoutons(numero,blocBoutons)
 	else GEmiseAjourBoutons(numero,blocBoutons);
 boutonRappels.enabled:=boutonRappels.Tag in ensBoutonsEnabled;
@@ -471,56 +471,56 @@ var nomFic:string;suff,valProp:string;po:byte;langueLue,i:integer;
 begin boutonsAactualiser:=false;
 BoutonPointilles.tag:=cm_partiesCacheesEnPointille;
 monoFenetre:=false;
-{message pour le cd-rom du ministère}
+{message pour le cd-rom du ministÃ¨re}
 {with richEditMessage do begin avecMessage:=true;width:=280;height:=201;
   text:=#13#10+'      Cette version est une version provisoire'
   	   +#13#10+'   du logiciel Geoplan-Geospace, datant de'
-       +#13#10+'   mai 2002 pour un CD-Rom édité par le'
-       +#13#10+'   ministère de l''éducation Nationale'
-       +#13#10+'   à destination des enseignants.';
-  text:=text+#13#10+'      Cette version est bridée :'
+       +#13#10+'   mai 2002 pour un CD-Rom Ã©ditÃ© par le'
+       +#13#10+'   ministÃ¨re de l''Ã©ducation Nationale'
+       +#13#10+'   Ã  destination des enseignants.';
+  text:=text+#13#10+'      Cette version est bridÃ©e :'
   	   +#13#10+'   Elle ne permet pas d''enregistrer,'
        +#13#10+'   copier ou imprimer.'
-       +#13#10+'      Une version complète du logiciel'
-       +#13#10+'   sera diffusée fin 2002.';
+       +#13#10+'      Une version complÃ¨te du logiciel'
+       +#13#10+'   sera diffusÃ©e fin 2002.';
 	end;{}
 {message pour la version Philippe Paclet}
 {with richEditMessage do begin avecMessage:=true;width:=280;height:=140;
   text:=#13#10+'      Cette version est une version quadrilingue'
   	   +#13#10+'   provisoire du logiciel Geoplan-Geospace.'
-       +#13#10+'   Datée de décembre 2003, elle est fournie'
+       +#13#10+'   DatÃ©e de dÃ©cembre 2003, elle est fournie'
        +#13#10+'   en remerciement du travail de traduction'
-       +#13#10+'   de Philippe Paclet et mise à disposition'
-       +#13#10+'   du Lycée Français de Rome.';
+       +#13#10+'   de Philippe Paclet et mise Ã  disposition'
+       +#13#10+'   du LycÃ©e FranÃ§ais de Rome.';
 	end;{}
-{pour une version bridée activer la ligne ci-dessous}
+{pour une version bridÃ©e activer la ligne ci-dessous}
 {GPtableDesVariablesPartagees^.versionBridee:=true;{}
-{message pour version bridée}
+{message pour version bridÃ©e}
 if GPtableDesVariablesPartagees^.versionBridee then with richEditMessage do begin
 	avecMessage:=true;width:=462;height:=138;
-  text:=#13#10+'      Cette version de démonstraton de Geoplan-Geospace est bridée : elle ne';
-  text:=text+#13#10+'   permet ni sauvegarde, ni copie, ni impression.  La version complète est';
-  text:=text+#13#10+'   distribuée sous une licence établissement étendue qui autorise sa libre';
-	text:=text+#13#10+'   utilisation pour tous les enseignants et tous les élèves de l''établissement';
-  text:=text+#13#10+'   acquéreur. Pour plus de détails, se reporter au site de l''éditeur, le CRDP';
+  text:=#13#10+'      Cette version de dÃ©monstraton de Geoplan-Geospace est bridÃ©e : elle ne';
+  text:=text+#13#10+'   permet ni sauvegarde, ni copie, ni impression.  La version complÃ¨te est';
+  text:=text+#13#10+'   distribuÃ©e sous une licence Ã©tablissement Ã©tendue qui autorise sa libre';
+	text:=text+#13#10+'   utilisation pour tous les enseignants et tous les Ã©lÃ¨ves de l''Ã©tablissement';
+  text:=text+#13#10+'   acquÃ©reur. Pour plus de dÃ©tails, se reporter au site de l''Ã©diteur, le CRDP';
   text:=text+#13#10+'   de Champagne-Ardenne : http://crdp.ac-reims.fr/logiciels/ .';
   text:=text+#13#10+'';
 	end;{}
-{"Cette version démonstration de Geoplan-Geospace est bridée : elle ne permet ni sauvegarde, ni copie, ni impression.
-La version complète est distribuée sous une licence établissement étendue qui autorise sa libre utilisation pour tous les enseignants et tous les élèves de l'établissement acquéreur.
-Pour plus de détails, se reporter au site de l'éditeur, le CRDP de Champagne-Ardenne :
+{"Cette version dÃ©monstration de Geoplan-Geospace est bridÃ©e : elle ne permet ni sauvegarde, ni copie, ni impression.
+La version complÃ¨te est distribuÃ©e sous une licence Ã©tablissement Ã©tendue qui autorise sa libre utilisation pour tous les enseignants et tous les Ã©lÃ¨ves de l'Ã©tablissement acquÃ©reur.
+Pour plus de dÃ©tails, se reporter au site de l'Ã©diteur, le CRDP de Champagne-Ardenne :
 http://crdp.ac-reims.fr/logiciels/.
 "
 }
- {message pour l'Université de BUTE}
+ {message pour l'UniversitÃ© de BUTE}
 {with richEditMessage do begin avecMessage:=true;width:=350;height:=171;
-  text:=#13#10+'   Ezt a programot nem kereskedelmi forgalmazàsra,'
-  		 +#13#10+'   hanem kizàrolag a BUTE egyetem szàmàra készitettük.'
-       +#13#10#13#10+'   érdeklödés esetén lehetöség van a program';
-  text:=text+#13#10+'   magyar nyelvü vàltorzatànak elkészitésére.'
-       +#13#10+'   Ha kivànnak együttmüködni velünk, forduljanak'
+  text:=#13#10+'   Ezt a programot nem kereskedelmi forgalmazÃ sra,'
+  		 +#13#10+'   hanem kizÃ rolag a BUTE egyetem szÃ mÃ ra kÃ©szitettÃ¼k.'
+       +#13#10#13#10+'   Ã©rdeklÃ¶dÃ©s esetÃ©n lehetÃ¶sÃ©g van a program';
+  text:=text+#13#10+'   magyar nyelvÃ¼ vÃ ltorzatÃ nak elkÃ©szitÃ©sÃ©re.'
+       +#13#10+'   Ha kivÃ nnak egyÃ¼ttmÃ¼kÃ¶dni velÃ¼nk, forduljanak'
        +#13#10+'   az Association pour l''Innovation Didactique-hoz,'
-  		 +#13#10+'   a következö cimen : creem@cnam.fr';
+  		 +#13#10+'   a kÃ¶vetkezÃ¶ cimen : creem@cnam.fr';
 	end; }
 
 
@@ -555,7 +555,7 @@ menuItalien.tag:=Italien;
 enregistreProprieteGeoplace('MultiLancement','Oui');
 if suff=majuscule(suffpref) then with GPtableDesVariablesPartagees^ do begin
 	appliqueFichierPreferences(nomFic);
-	{tenir compte des données du fichier de préférences}
+	{tenir compte des donnÃ©es du fichier de prÃ©fÃ©rences}
   nouvelleFigureDuPlan.visible:=not(op_nouvelleFigureDuPlan in pref_ensembleOptionsAretirer);
   nouvelleFigureDeLespace.visible:=not(op_nouvelleFigureDeLespace in pref_ensembleOptionsAretirer);
   ouvrirPlan.visible:=not(op_ouvrirFigureDuPlan in pref_ensembleOptionsAretirer);
@@ -644,7 +644,7 @@ with GPtableDesVariablesPartagees^ do if fenetreannexeOuverte or fenetrePreferen
   	GPphraseDeNumero(MotGoDlgsErreur));exit;end;
 with sender as TmenuItem do GEappliqueLangue(tag);
 ActualiseChainesSelonLangue;
-{pour obliger le menuFenêtre à se remettre à jour}
+{pour obliger le menuFenÃªtre Ã  se remettre Ã  jour}
 filleActive:=TfenetreFigureGeoplace(activeMDIchild);
 if filleActive<>nil then begin
 	NouvelleFigureDuPlanClick(nil);

@@ -1,34 +1,34 @@
 {Copyright Association pour l'Innovation Didactique
-contributeur : Philippe Sérès 
+contributeur : Philippe SÃ©rÃ¨s 
 http://www.aid-creem.org
 
-Ce logiciel, appelé Geoplan/Geospace, est un programme informatique servant à la géométrie interactive.
+Ce logiciel, appelÃ© Geoplan/Geospace, est un programme informatique servant Ã  la gÃ©omÃ©trie interactive.
 
-Ce logiciel est régi par la licence CeCILL soumise au droit français et
+Ce logiciel est rÃ©gi par la licence CeCILL soumise au droit franÃ§ais et
 respectant les principes de diffusion des logiciels libres. Vous pouvez
 utiliser, modifier et/ou redistribuer ce programme sous les conditions
-de la licence CeCILL telle que diffusée par le CEA, le CNRS et l'INRIA 
+de la licence CeCILL telle que diffusÃ©e par le CEA, le CNRS et l'INRIA 
 sur le site "http://www.cecill.info".
 
-En contrepartie de l'accessibilité au code source et des droits de copie,
-de modification et de redistribution accordés par cette licence, il n'est
-offert aux utilisateurs qu'une garantie limitée.  Pour les mêmes raisons,
-seule une responsabilité restreinte pèse sur l'auteur du programme,  le
-titulaire des droits patrimoniaux et les concédants successifs.
+En contrepartie de l'accessibilitÃ© au code source et des droits de copie,
+de modification et de redistribution accordÃ©s par cette licence, il n'est
+offert aux utilisateurs qu'une garantie limitÃ©e.  Pour les mÃªmes raisons,
+seule une responsabilitÃ© restreinte pÃ¨se sur l'auteur du programme,  le
+titulaire des droits patrimoniaux et les concÃ©dants successifs.
 
-A cet égard  l'attention de l'utilisateur est attirée sur les risques
-associés au chargement,  à l'utilisation,  à la modification et/ou au
-développement et à la reproduction du logiciel par l'utilisateur étant 
-donné sa spécificité de logiciel libre, qui peut le rendre complexe à 
-manipuler et qui le réserve donc à des développeurs et des professionnels
-avertis possédant  des  connaissances  informatiques approfondies.  Les
-utilisateurs sont donc invités à charger  et  tester  l'adéquation  du
-logiciel à leurs besoins dans des conditions permettant d'assurer la
-sécurité de leurs systèmes et ou de leurs données et, plus généralement, 
-à l'utiliser et l'exploiter dans les mêmes conditions de sécurité. 
+A cet Ã©gard  l'attention de l'utilisateur est attirÃ©e sur les risques
+associÃ©s au chargement,  Ã  l'utilisation,  Ã  la modification et/ou au
+dÃ©veloppement et Ã  la reproduction du logiciel par l'utilisateur Ã©tant 
+donnÃ© sa spÃ©cificitÃ© de logiciel libre, qui peut le rendre complexe Ã  
+manipuler et qui le rÃ©serve donc Ã  des dÃ©veloppeurs et des professionnels
+avertis possÃ©dant  des  connaissances  informatiques approfondies.  Les
+utilisateurs sont donc invitÃ©s Ã  charger  et  tester  l'adÃ©quation  du
+logiciel Ã  leurs besoins dans des conditions permettant d'assurer la
+sÃ©curitÃ© de leurs systÃ¨mes et ou de leurs donnÃ©es et, plus gÃ©nÃ©ralement, 
+Ã  l'utiliser et l'exploiter dans les mÃªmes conditions de sÃ©curitÃ©. 
 
-Le fait que vous puissiez accéder à cet en-tête signifie que vous avez 
-pris connaissance de la licence CeCILL, et que vous en avez accepté les
+Le fait que vous puissiez accÃ©der Ã  cet en-tÃªte signifie que vous avez 
+pris connaissance de la licence CeCILL, et que vous en avez acceptÃ© les
 termes.}
 {version delphi du 04-10-2002}
 unit GEtype;
@@ -52,26 +52,26 @@ const
 	NbFacesMax=80;
 	NbCotesMax=40;{pour une face}
 	NbConvexesMax=100;
-	NbSommetsMax=40;{pour polygone ou polyèdre défini par ses sommets}
-	NbSommetsMaxPolyedre=160;{pour polyèdre calculé comme intersection}
+	NbSommetsMax=40;{pour polygone ou polyÃ¨dre dÃ©fini par ses sommets}
+	NbSommetsMaxPolyedre=160;{pour polyÃ¨dre calculÃ© comme intersection}
 	NbSommetsMaxPatron=160;
 	NbVuesMax=1000;
 	NbOCmax=250;{nombre maximum d'objets}
-	NbCRmax=2000;{8 réels en moyenne par objet}
+	NbCRmax=2000;{8 rÃ©els en moyenne par objet}
 	NbPCmax=9000;{nombre maximum de points pour courbes}
 	NbPtCercleMax=250;{nombre maximum de points par cercle ou arc}
 	NbPCmaxPC=1000;{nombre maximum de points pour une seule courbe}
-	NbEXmax=500;{nombre maximum d'expressions stockées}
-	NbANmax=2000;{nombre maximum de numéros d'antécédents stockés}
+	NbEXmax=500;{nombre maximum d'expressions stockÃ©es}
+	NbANmax=2000;{nombre maximum de numÃ©ros d'antÃ©cÃ©dents stockÃ©s}
 	NbBCmax=8*NbEXmax;{8 byte-calcul en moyenne par expression}
 	NbCTmax=2*NbEXmax;{2 constantes en moyenne par expression}
 	NbIntMaxPourTraces=10000;
 	numRxyz=1;numUxyz=2;numTime=3;numVeci=4;numvecj=5;numveck=6;
-	numo=7;numox=8;numoy=9;numoz=10;numoxy=11;numoyz=12;numozx=13;{prédéfinis}
-	NbOCPredef=13;{Nbre d'objets prédéfinis :
+	numo=7;numox=8;numoy=9;numoz=10;numoxy=11;numoyz=12;numozx=13;{prÃ©dÃ©finis}
+	NbOCPredef=13;{Nbre d'objets prÃ©dÃ©finis :
 		Rxyz, Uxyz, time, vec(i), vec(j), vec(k), o, ox, oy, oz, oxy, oyz, ozx}
-	CoefDeVisibiliteParDefaut=10;{rapport du côté du cube visible par rapport
-			à la plus petite dimension de la fenêtre}
+	CoefDeVisibiliteParDefaut=10;{rapport du cÃ´tÃ© du cube visible par rapport
+			Ã  la plus petite dimension de la fenÃªtre}
 	premOC=NbOCpreDef+1;
 	premDessinable=numo;
 	delaiTempsMin=50;{millisecondes}
@@ -84,9 +84,9 @@ const
 	EnsLettresPrimeChiffres=EnsLettres+EnsPrimeChiffres;
 
 {***************************************************}
-{pour la boîte de style}
+{pour la boÃ®te de style}
 {***************************************************}
-{Les couleurs correspondent aux styles de 0 à 15 -voir dans basetype-}
+{Les couleurs correspondent aux styles de 0 Ã  15 -voir dans basetype-}
 {Les points}
 	Sty_Lettre=16;Sty_MarqueEtLettre=17;Sty_MarqueEpaisseEtLettre=18;
 	Sty_MarqueFine=19;Sty_Marque=20;Sty_MarqueEpaisse=21;
@@ -98,14 +98,14 @@ const
   sty_maillageLieFin=27;sty_maillagenonLieFin=28;sty_maillageliePilote1Fin=29;
   sty_maillageliePilote2Fin=30;sty_maillageLieEpais=31;sty_maillageNonLieEpais=32;
   sty_maillageliePilote1Epais=33;sty_maillageliePilote2Epais=34;
-{les repères}
+{les repÃ¨res}
 	Sty_NonGradue=35;Sty_Gradue=36;Sty_Chiffre=37;Sty_Quadrille=38;
 {les objets opacifiables}
 	Sty_FilDeFer=39;Sty_Opaque=40;
 	Sty_hHorizontal=41;
 	Sty_hVertical=42;Sty_hDiagonal=43;
 	Sty_hDiagonalInverse=44;
-{les états}
+{les Ã©tats}
 	Sty_NonDessine=45;Sty_Dessine=46;
 
 {codage des touches du clavier}
@@ -123,62 +123,62 @@ to_pgUp=#6;         to_pgDn=#7;
 to_majHaut=#211;		to_majBas=#212;			to_majGauche=#213;	to_majDroite=#214;
 to_F1=#215;					to_F2=#216;					to_F3=#217;					to_F4=#218;
 to_F5=#219;					to_F6=#220;					to_F7=#221;					to_F8=#222;
-to_F9=#223;					{to_F10=#224 non reçue;}	to_F11=#225;				to_F12=#226;
+to_F9=#223;					{to_F10=#224 non reÃ§ue;}	to_F11=#225;				to_F12=#226;
 to_main=#227;       to_majPgUp=#228;    to_majPgDn=#229;
 to_CTRLHaut=#230;		to_CTRLBas=#231;			to_CTRLGauche=#232;	to_CTRLDroite=#233;
-to_CTRLF1=#234; to_CTRLF2=#235; to_CTRLF3=#236; {to_CTRLF4=#237 ferme fenêtre;}
-to_CTRLF5=#238; {to_CTRLF6=#239 non reçue;} to_CTRLF7=#240; to_CTRLF8=#241;
-to_CTRLF9=#242; {to_CTRLF10=#243 non reçue;} to_CTRLF11=#244; to_CTRLF12=#245;
+to_CTRLF1=#234; to_CTRLF2=#235; to_CTRLF3=#236; {to_CTRLF4=#237 ferme fenÃªtre;}
+to_CTRLF5=#238; {to_CTRLF6=#239 non reÃ§ue;} to_CTRLF7=#240; to_CTRLF8=#241;
+to_CTRLF9=#242; {to_CTRLF10=#243 non reÃ§ue;} to_CTRLF11=#244; to_CTRLF12=#245;
 to_CTRLPlus=#246; to_CTRLMoins=#247; to_aucune=#255;
 {***************************************************}
-{pour les boîtes de saisie}
+{pour les boÃ®tes de saisie}
 {***************************************************}
 const
 	MaxInvites=10;{nombre maximum de lignes boite de saisie}
 type
 	LigneDialogue=record
-		Invite:word;{numero d'une phrase à chercher dans une table si non nul,
+		Invite:word;{numero d'une phrase Ã  chercher dans une table si non nul,
 									si c'est nul, il n'y a pas d'invite}
-		Reponse:mot;{au départ la réponse par defaut}
+		Reponse:mot;{au dÃ©part la rÃ©ponse par defaut}
     phraseDinvitePerso:mot;{pour boite perso}
-		LongRep:byte;{longueur de la réponse attendue}
-		ACote:boolean;{si false la réponse est attendue en dessous de l'invite}
+		LongRep:byte;{longueur de la rÃ©ponse attendue}
+		ACote:boolean;{si false la rÃ©ponse est attendue en dessous de l'invite}
     reponseVideAutorisee:boolean;
-		TypeRep:word;{pour déterminer le type de sélection correspondante}
-		ExprPermise:boolean;{pour savoir si le bouton E de la boîte de saisie est actif}
+		TypeRep:word;{pour dÃ©terminer le type de sÃ©lection correspondante}
+		ExprPermise:boolean;{pour savoir si le bouton E de la boÃ®te de saisie est actif}
 		{92 octets}
 	end;
 	PStructureDialogue=^StructureDialogue;
 	StructureDialogue=object
-		Titre,Commentaire:word;{numero de phrases à prendre dans une table
+		Titre,Commentaire:word;{numero de phrases Ã  prendre dans une table
 														,0 si n'existe pas }
     boitePerso:boolean;	numeroPerso:byte;
     phraseDeTitrePerso,texteDeLaidePerso:pchar;{pour boite perso}
-		PartieDuCommentaire:mot;{Dans le cas où le commentaire
-			 a une partie qui dépend de la commande en cours - comme dans la modification
-			 des paramètres de pilotage d'une variable libre}
+		PartieDuCommentaire:mot;{Dans le cas oÃ¹ le commentaire
+			 a une partie qui dÃ©pend de la commande en cours - comme dans la modification
+			 des paramÃ¨tres de pilotage d'une variable libre}
 		DlgAvec:byte;{qui peut prendre les valeurs Dlg_avecRien, Dlg_avecUniteAngle,
 							 Dlg_avecUniteLongueur,Dlg_avecRepere,Dlg_avecVariable,Dlg_ouvertFerme}
 		DlgUL:boolean;{true si on rajoute un ComboBox pour le choix des
-		 unités de longueur pour les expressions, utilisé aussi pour les paramètres
-		 de pilotage pour le choix variable bouclée ou non ou choix relatif absolu}
-		ULaDemander:boolean;{la demande d'unité de longueur n'apparaît
-			que si les expressions proposées nécessitent une unité de longueur
-			dans le cas paramètres de pilotage est mis à true lorsque DlgUL est à true}
-		ComboBoxSurDeuxLignes:boolean;{la modification des paramètres
+		 unitÃ©s de longueur pour les expressions, utilisÃ© aussi pour les paramÃ¨tres
+		 de pilotage pour le choix variable bouclÃ©e ou non ou choix relatif absolu}
+		ULaDemander:boolean;{la demande d'unitÃ© de longueur n'apparaÃ®t
+			que si les expressions proposÃ©es nÃ©cessitent une unitÃ© de longueur
+			dans le cas paramÃ¨tres de pilotage est mis Ã  true lorsque DlgUL est Ã  true}
+		ComboBoxSurDeuxLignes:boolean;{la modification des paramÃ¨tres
 			de pilotage prend trop de place}
 		NbLignes:byte;{nombre de lignes sans l'eventuel commentaire}
 		LDlg:array[0..MaxInvites+1] of LigneDialogue;
-				{la ligne 0 ne sert que si on demande unité angle ou unité de
-				 longueur ou repère, la dernière ligne est réservée au demande de
-				 uniteLongueur supplémentaire}
+				{la ligne 0 ne sert que si on demande unitÃ© angle ou unitÃ© de
+				 longueur ou repÃ¨re, la derniÃ¨re ligne est rÃ©servÃ©e au demande de
+				 uniteLongueur supplÃ©mentaire}
 		NumAide:word;{0 si pas d'aide}
 		NumLigne:byte;{numero de la reponse courante}
 		PosDebut,PosFin:integer;{positions du curseur dans la ligne courante,
-			tous les caractères entre Posdebut et PosFin sont sélectionnés}
-		Expression:shortString;{pour stocker une expression prête à être dessinée}
+			tous les caractÃ¨res entre Posdebut et PosFin sont sÃ©lectionnÃ©s}
+		Expression:shortString;{pour stocker une expression prÃªte Ã  Ãªtre dessinÃ©e}
 		AvecBarreOutilsExpression:boolean;{true si on souhaite qu'une barre
-		d'outils soit ajoutée à la fenêtre dans le cas où des expressions
+		d'outils soit ajoutÃ©e Ã  la fenÃªtre dans le cas oÃ¹ des expressions
 		sont attendues}
 		{PS}numeroPremiereLigne,ligneEtudiee,ligneErronee:byte;
 		procedure ajLdlg(numeroInvite:word;longueurReponse:byte;codeSelection:word);
@@ -190,24 +190,24 @@ type
 {***************************************************}
 {*}const{*}
 {*********}
-{constantes pour la méthode recoitBooleen de TobjetConstruit}
+{constantes pour la mÃ©thode recoitBooleen de TobjetConstruit}
 	rb_enDegres=$0001;
 	rb_protege=$0002;
 	rb_accesInterdit=$0004;
 	rb_bloque=$0008;
-  rb_sansInterpolation=$0008;{pour les fonctions définies par valeurs}
+  rb_sansInterpolation=$0008;{pour les fonctions dÃ©finies par valeurs}
 	rb_sensPositif=$0010;{pour les intersections doubles
-												ou les demi-plans définis par une inéquation}
-	rb_EnBoucle=$0010;{pour le pilotage au clavier des réels}
+												ou les demi-plans dÃ©finis par une inÃ©quation}
+	rb_EnBoucle=$0010;{pour le pilotage au clavier des rÃ©els}
 	rb_pilotageNonParDefaut=$0010;{pour le pilotage au clavier des points}
 	rb_pasNonModifiable=$0020;
 	rb_protegeSaufRedefinition=$0040;
 	rb_rappelLimite=$0080;
-{booléens calculés à ne pas modifier de l'extérieur}
+{boolÃ©ens calculÃ©s Ã  ne pas modifier de l'extÃ©rieur}
 	rb_lieAuLibreActif=$0200;
 	rb_utiliseRepereCree=$0400;
 
-{constantes pour préciser le dessin dans création d'objet par programmeur}
+{constantes pour prÃ©ciser le dessin dans crÃ©ation d'objet par programmeur}
 	cd_nonDessine=$4000;{1 en bit 15}
 	cd_Aquadriller=$0C00;{1 en bit 12 et en bit 11}
 	cd_Achiffrer=$2000;{1 en bit 14}
@@ -227,46 +227,46 @@ type
 	cd_hCroise=$2020;{1 en bit 14 et 2 comme brosse}
 	cd_hCroiseDiagonal=$2030;{1 en bit 14 et 3 comme brosse}
 	cd_filDeFer=$0400;{1 en bit 11}
-  cd_couleurHS=$0001;{1 en bit 1}{les bits 1 à 4 ne sont plus utilisés pour le stockage de la couleur}
+  cd_couleurHS=$0001;{1 en bit 1}{les bits 1 Ã  4 ne sont plus utilisÃ©s pour le stockage de la couleur}
 
 {********}
 {*}type{*}
 {********}
 	PbyteSet=^byteSet;
 
-	TpointDeCourbe=object {utilisé aussi pour les maillages}
+	TpointDeCourbe=object {utilisÃ© aussi pour les maillages}
     private
-		bloc:byte;{détails ur le dessin}
-    {bit 1 : pour une courbe : indique si le point est à relier au précédent
-     bit 2 : indique si le point ou noeud est caché
-     Les bits suivants ne sont utilisés que pour un maillage
+		bloc:byte;{dÃ©tails ur le dessin}
+    {bit 1 : pour une courbe : indique si le point est Ã  relier au prÃ©cÃ©dent
+     bit 2 : indique si le point ou noeud est cachÃ©
+     Les bits suivants ne sont utilisÃ©s que pour un maillage
      bit 3 : indique si le noeud est valide
-     bit 3 : indique si le noeud est isolé
-     Les bits suivants ne sont utilisés qu'en mode points liés et pour des points non cachés
-     bit 4 : indique qu'il faut faire un lineTo à partir du précédent en X
-     bit 5 : indique qu'il faut faire un moveTo en prévision du suivant en X
-     bit 6 : indique qu'il faut faire un lineTo à partir du précédent en Y
-     bit 7 : indique qu'il faut faire un moveTo en prévision du suivant en Y
+     bit 3 : indique si le noeud est isolÃ©
+     Les bits suivants ne sont utilisÃ©s qu'en mode points liÃ©s et pour des points non cachÃ©s
+     bit 4 : indique qu'il faut faire un lineTo Ã  partir du prÃ©cÃ©dent en X
+     bit 5 : indique qu'il faut faire un moveTo en prÃ©vision du suivant en X
+     bit 6 : indique qu'il faut faire un lineTo Ã  partir du prÃ©cÃ©dent en Y
+     bit 7 : indique qu'il faut faire un moveTo en prÃ©vision du suivant en Y
      bit 8 : indique si le noeud est valide
     }
-		XecCache,YecCache:integer;{coordonnees écran du point * 32}
+		XecCache,YecCache:integer;{coordonnees Ã©cran du point * 32}
     public
-		function debut:boolean; {bit 1 du bloc indique si le point est à relier au précédent}
+		function debut:boolean; {bit 1 du bloc indique si le point est Ã  relier au prÃ©cÃ©dent}
 		function cache:boolean;{bit 2 du bloc}
     function noeudValide:boolean;{bit 8 du bloc}
 		procedure setCache(cacheRecu:boolean);
-    function Xec:integer;{coordonnées écran}
+    function Xec:integer;{coordonnÃ©es Ã©cran}
 		function Yec:integer;
-		function XecR:real;{coordonnées écran 32 fois plus précis avant changement d'échelle}
+		function XecR:real;{coordonnÃ©es Ã©cran 32 fois plus prÃ©cis avant changement d'Ã©chelle}
 		function YecR:real;
   	procedure setPC(X,Y:real;debutRecu:boolean);{pour les points de courbe}
-		{dans cette procédure X,Y sont déjà des coordonnées écran non encore arrondies}
+		{dans cette procÃ©dure X,Y sont dÃ©jÃ  des coordonnÃ©es Ã©cran non encore arrondies}
     procedure setNM(X,Y:real;invalide:boolean);
 	end;{5 octets}
 
 	Tpoint3D=record x,y,z:integer;end;
 	TpointDeCourbeTournable=record
-		debutT:boolean; {indique si le point est à relier au point précédent}
+		debutT:boolean; {indique si le point est Ã  relier au point prÃ©cÃ©dent}
 		pt:Tpoint3D;
 	end;{7 octets}
 
@@ -286,50 +286,50 @@ type
 
 	type PblocSouris=^TblocSouris;
 	TblocSouris=record
-		PsourisApplique,{position occuppée par le point mobile et donc la
-	 souris lors de la dernière reconstruction}
-		PsourisPrepare:BaseType.TpointInteger;{position occupée par la souris lors de la     D2
-	 derniere préparation, le dessin ne sera effectué que si la souris
-	 n'a pas trop bougé depuis et n'a pas été lachée}
-	 PsourisInitial:Tpoint; {stocké à l'appui d'un bouton de la souris}
+		PsourisApplique,{position occuppÃ©e par le point mobile et donc la
+	 souris lors de la derniÃ¨re reconstruction}
+		PsourisPrepare:BaseType.TpointInteger;{position occupÃ©e par la souris lors de la     D2
+	 derniere prÃ©paration, le dessin ne sera effectuÃ© que si la souris
+	 n'a pas trop bougÃ© depuis et n'a pas Ã©tÃ© lachÃ©e}
+	 PsourisInitial:Tpoint; {stockÃ© Ã  l'appui d'un bouton de la souris}
 	 boutonDroitEnService,BoutonGaucheEnService:boolean;{pour interdire la
-	 gestion	simultanée des 2 boutons}
-	 Xsouris,Ysouris:integer;{coordonnees écran de la souris}
-	 n1,n2:byte;{antécédents du libre actif}
-	 XS,YS,ZS,{coordonnées souris dans l'espace}
-	 param1,param2,param3,{paramètres déduits de la position de la souris}
+	 gestion	simultanÃ©e des 2 boutons}
+	 Xsouris,Ysouris:integer;{coordonnees Ã©cran de la souris}
+	 n1,n2:byte;{antÃ©cÃ©dents du libre actif}
+	 XS,YS,ZS,{coordonnÃ©es souris dans l'espace}
+	 param1,param2,param3,{paramÃ¨tres dÃ©duits de la position de la souris}
 	 psX,psY,psZ,X0,Y0,Z0,X1,Y1,Z1,X2,Y2,Z2,X3,Y3,Z3,rayon,
 	 angleArc,tmin,tmax,
-	 unite,unite2,XminVis,XmaxVis:real;{variables utilisées dans divers calculs}
-	 possible,{indique la possibilité de déduire un paramètre de la position
+	 unite,unite2,XminVis,XmaxVis:real;{variables utilisÃ©es dans divers calculs}
+	 possible,{indique la possibilitÃ© de dÃ©duire un paramÃ¨tre de la position
 											 de la souris}
 	 plutotH:boolean;
-	 Aplan,Bplan,Cplan,Dplan:real;{équation du plan dans lequel on déplace le point
-		sous la forme AX+BY+CZ+D=0 par rapport à Rxyz}
+	 Aplan,Bplan,Cplan,Dplan:real;{Ã©quation du plan dans lequel on dÃ©place le point
+		sous la forme AX+BY+CZ+D=0 par rapport Ã  Rxyz}
 	XXprecedent,YYprecedent,ZZprecedent:real;{pour ne pas redessiner si non bouge}
 	deplacementCloisonEnCours,deplacementCadreImpressionCopieEnCours:boolean;
-	NumCote:byte;{le numero du coté du cadreImpressioCopie à déplacer}
-	dxAff,dyAff:integer;{décalage entre la position de la souris
-		et l'angle supérieur gauche de l'affichage}
+	NumCote:byte;{le numero du cotÃ© du cadreImpressioCopie Ã  dÃ©placer}
+	dxAff,dyAff:integer;{dÃ©calage entre la position de la souris
+		et l'angle supÃ©rieur gauche de l'affichage}
 	mainTournanteEnCours,mainGlissanteEnCours,MainPinceeEnCours:boolean;
 	HcurseurMainTournante,HcurseurMainGlissante,HcurseurMainPincee,
 	HcurseurMainPlateTournante:Hcursor;
 	codeErreurSouris:word;
 	planSurLaTranche:boolean;{si point libre dans plan qui est sur la tranche}
 	XPtranche,YPtranche,ZPtranche,XVtranche,YVtranche,ZVtranche:real;
-	{paramètres de la droite sur laquelle se déplace le point dans ce cas}
+	{paramÃ¨tres de la droite sur laquelle se dÃ©place le point dans ce cas}
  versLavant:boolean;{pour le pilotage des points sur sphere}
 	 end;
 
 	Texpression=record
-		ExNoCT:byte; {nombre de constantes appartenant à l'expression}
-		ExNuCT:word; {numéro de la première dans le tableau des CT.}
+		ExNoCT:byte; {nombre de constantes appartenant Ã  l'expression}
+		ExNuCT:word; {numÃ©ro de la premiÃ¨re dans le tableau des CT.}
 		ExNoCh:byte; {nombre de caracteres de l'expression (longueur)}
-		ExNuCh:word; {numéro du premier d'entre eux dans le tableau des Ch}
-		ExNoBC:byte; {nombre de "byte-calcul" appartenant à l'expression}
-		ExNuBC:word; {numéro du premier d'entre eux dans le tableau des BC}
-			{Les "byte-calculs" sont expliqués et calculés dans GPctrExp}
-		constante:boolean;{si oui, sa valeur est stockée par l'objet}
+		ExNuCh:word; {numÃ©ro du premier d'entre eux dans le tableau des Ch}
+		ExNoBC:byte; {nombre de "byte-calcul" appartenant Ã  l'expression}
+		ExNuBC:word; {numÃ©ro du premier d'entre eux dans le tableau des BC}
+			{Les "byte-calculs" sont expliquÃ©s et calculÃ©s dans GPctrExp}
+		constante:boolean;{si oui, sa valeur est stockÃ©e par l'objet}
 	end;{10 octets}
 
 	TgroupeDessin=object
@@ -374,31 +374,31 @@ type
 
 	TobjetConstruit=object
 		genre:byte;
-		NoTX:byte; {nombre de caractères appartenant à l'objet (nom)}
-		NuTX:word; {numéro du premier d'entre eux dans le tableau des TX}
-		NoCR:byte; {nombre de réels appartenant à l'objet}
-		NuCR:word; {numéro du premier d'entre eux dans le tableau des CR}
-		NoAn:byte; {nombre d'objets-antécédents de l'objet}
-		NuAn:word; {numéro du premier d'entre eux dans le tableau des AN}
-		NoEx:byte; {nombre d'expressions appartenant à l'objet}
-		NuEx:word; {numéro de la première d'entre elles dans le tableau des EX}
-		NoPC:word; {nombre de points de courbe appartenant à l'objet}
-		NuPC:word; {numéro du premier d'entre eux dans le tableau des PC}
-		code:byte; {voir détail ailleurs}
-		nuUL:byte;{numéro de l'unité de longueur utilisée, 0 si inutile}
+		NoTX:byte; {nombre de caractÃ¨res appartenant Ã  l'objet (nom)}
+		NuTX:word; {numÃ©ro du premier d'entre eux dans le tableau des TX}
+		NoCR:byte; {nombre de rÃ©els appartenant Ã  l'objet}
+		NuCR:word; {numÃ©ro du premier d'entre eux dans le tableau des CR}
+		NoAn:byte; {nombre d'objets-antÃ©cÃ©dents de l'objet}
+		NuAn:word; {numÃ©ro du premier d'entre eux dans le tableau des AN}
+		NoEx:byte; {nombre d'expressions appartenant Ã  l'objet}
+		NuEx:word; {numÃ©ro de la premiÃ¨re d'entre elles dans le tableau des EX}
+		NoPC:word; {nombre de points de courbe appartenant Ã  l'objet}
+		NuPC:word; {numÃ©ro du premier d'entre eux dans le tableau des PC}
+		code:byte; {voir dÃ©tail ailleurs}
+		nuUL:byte;{numÃ©ro de l'unitÃ© de longueur utilisÃ©e, 0 si inutile}
 		booleensGroupes:word;
 		GD:TgroupeDessin;
 		HS:boolean;
 		NumCauseHS:word;
 		nuCdr:byte;
-    nuModele:byte;{0 si l'objet n'a pas été construit à l'aide d'un modèle}
+    nuModele:byte;{0 si l'objet n'a pas Ã©tÃ© construit Ã  l'aide d'un modÃ¨le}
     nuFonction:byte;{numero de l'objetFonction dans la table des objetFonction
     	de blocFonction}
-		nuCvx:byte;{numéro du convexe dans la table des convexes de blocConvexes}
-     numeroAimant:byte;{numéro du point auquel un point libre devrait resté accroché}
+		nuCvx:byte;{numÃ©ro du convexe dans la table des convexes de blocConvexes}
+     numeroAimant:byte;{numÃ©ro du point auquel un point libre devrait restÃ© accrochÃ©}
 		{26 octets}
 		function lieAuLibreActif:boolean;
-		function libre:boolean;{pouvant être libre actif si non bloqué}
+		function libre:boolean;{pouvant Ãªtre libre actif si non bloquÃ©}
 		function protege:boolean;
 		function protegeSaufRedefinition:boolean;
 		function accesInterdit:boolean;
@@ -406,10 +406,10 @@ type
 		function bloque:boolean;
     function sansInterpolation:boolean;
 		function rappelLimite:boolean;
-		function enDegres:boolean; {créé avec unité en degré utile}
+		function enDegres:boolean; {crÃ©Ã© avec unitÃ© en degrÃ© utile}
 		function sensPositif:boolean;{pour les intersections doubles}
 		function enBoucle:boolean;{pour le pilotage des reels au clavier}
-		function utiliseRepereCree:boolean;{numéro du repère: AN1(numObjet)}
+		function utiliseRepereCree:boolean;{numÃ©ro du repÃ¨re: AN1(numObjet)}
 		function touche:char;
 		function nomDeTouche:chaine10;
 		function pasNonModifiable:boolean;{pilotage au clavier}
@@ -439,43 +439,43 @@ type
 		NbOC:byte;
 		NbCR,NbPC,NbAn,NbEX,NbCTEX,NbBC:word;
 
-		{-----les champs suivants doivent être initialisés avant la construction des	courbes}
-		coefDeVisibilite:real;{rapport du côté du cube visible par rapport
-			à la plus petite dimension de la fenêtre, au départ égal à 2,
+		{-----les champs suivants doivent Ãªtre initialisÃ©s avant la construction des	courbes}
+		coefDeVisibilite:real;{rapport du cÃ´tÃ© du cube visible par rapport
+			Ã  la plus petite dimension de la fenÃªtre, au dÃ©part Ã©gal Ã  2,
 			pour le moment c'est en fait une constante}
-		UxyzParRapportAfenetre,{c'est Uxyz par rapport à la plus petite dimension de
+		UxyzParRapportAfenetre,{c'est Uxyz par rapport Ã  la plus petite dimension de
 			la vue}
-			{0.1 au départ, soit de - 5 à 5 sur la plus petite dimension de la e
-			modifié en cas de zoom}
-		coordMin,CoordMax:real;{modifié en cas de zoom, domaine de visibilité en coordonnées réelles,
-			pas de coordonnées entières 3D, donc pas de dessin au-delà}
-		coefReelsEntiers:real;{coef de passage des coordonnées réelles aux coordonnées entieres 3D
-		utilisé dans la méthode XT ci-dessous}
+			{0.1 au dÃ©part, soit de - 5 Ã  5 sur la plus petite dimension de la e
+			modifiÃ© en cas de zoom}
+		coordMin,CoordMax:real;{modifiÃ© en cas de zoom, domaine de visibilitÃ© en coordonnÃ©es rÃ©elles,
+			pas de coordonnÃ©es entiÃ¨res 3D, donc pas de dessin au-delÃ }
+		coefReelsEntiers:real;{coef de passage des coordonnÃ©es rÃ©elles aux coordonnÃ©es entieres 3D
+		utilisÃ© dans la mÃ©thode XT ci-dessous}
 		espacementStandard:real;{pour les hachures}
 
-		{-----les champs suivants concernent la dernière étape du dessin}
+		{-----les champs suivants concernent la derniÃ¨re Ã©tape du dessin}
 		rotVerticale, rotHorizontale, rotFrontale:real;
-			{orientation du repère Rxyz mémorisée en radians, sauvée en degrés}
-			{initialisés à -10, -5, 0  et recalculés en cas de rotation}
+			{orientation du repÃ¨re Rxyz mÃ©morisÃ©e en radians, sauvÃ©e en degrÃ©s}
+			{initialisÃ©s Ã  -10, -5, 0  et recalculÃ©s en cas de rotation}
 
-					{pour convertir les coordonnées entières 3D en coordonnées écran
-		en tenant compte de l'orientation du repère}
-		XorigEcr,YorigEcr,{origine du repère en coordonnées écran}
-		XorigRel,YorigRel,{origine du repère sur [0.1]x[0,1]}
+					{pour convertir les coordonnÃ©es entiÃ¨res 3D en coordonnÃ©es Ã©cran
+		en tenant compte de l'orientation du repÃ¨re}
+		XorigEcr,YorigEcr,{origine du repÃ¨re en coordonnÃ©es Ã©cran}
+		XorigRel,YorigRel,{origine du repÃ¨re sur [0.1]x[0,1]}
 		coefHx,coefHy,coefHz,coefVx,coefVy,coefVz,
-		{ces coefficients de passage des coordonnées entières 3D aux coordonnées écran sont
-		initialisés dans GEDesFig par la procédure calculeCoefsDePassageEntiersTournablesEcran
-		et utilisés ci-dessous par les méthodes Xecra et Yecra}
+		{ces coefficients de passage des coordonnÃ©es entiÃ¨res 3D aux coordonnÃ©es Ã©cran sont
+		initialisÃ©s dans GEDesFig par la procÃ©dure calculeCoefsDePassageEntiersTournablesEcran
+		et utilisÃ©s ci-dessous par les mÃ©thodes Xecra et Yecra}
 		Xdebout,Ydebout,Zdebout,
-		{coordonnées dans Rxyz d'un vecteur unitaire vu de bout dirigé vers l'avant}
+		{coordonnÃ©es dans Rxyz d'un vecteur unitaire vu de bout dirigÃ© vers l'avant}
 		XperpDeFace,YperpDeFace,ZperpDeFace,
-		{le même que le précédent si on est en projection orthogonale, mais en projection
+		{le mÃªme que le prÃ©cÃ©dent si on est en projection orthogonale, mais en projection
 		oblique, il reste perpendiculaire au plan de face et donc n'est pas vu de bout}
-		coefReelsPixels,{nombre de pixels par unité de Rxyz utile pour copie ou impression
-			basée sur l'unité du repère de Rxyz}
+		coefReelsPixels,{nombre de pixels par unitÃ© de Rxyz utile pour copie ou impression
+			basÃ©e sur l'unitÃ© du repÃ¨re de Rxyz}
 		rotVerticaleInit, rotHorizontaleInit, rotFrontaleInit:real;
-		{stockés au chargement, rendus par ALT-F1}
-		pasRotClavier:real;{stocké en degrés}
+		{stockÃ©s au chargement, rendus par ALT-F1}
+		pasRotClavier:real;{stockÃ© en degrÃ©s}
 		projectionOblique:boolean;
 		abscisseProjete,ordonneeProjete:real;
 		numeroVersion:byte;
@@ -494,62 +494,62 @@ type
 		CHEX:ANSIstring;
 		EX:array[1..NbEXmax] of Texpression;              {10x500=5000 octets}
 		OC:array[0..255] of TobjetConstruit;              {24x256=6144 octets}
-		ensembleOptions,EnsembleGrises,{ensemble des options menus grisées en mode trace}
+		ensembleOptions,EnsembleGrises,{ensemble des options menus grisÃ©es en mode trace}
 		EnsSelectionTrace:byteSet;
 		modeTrace,{signale de ne pas enregistrer d'ordre de cadrage}
 		modeTraceAlaDemande,{si on est dans le mode correspondant}
-		modeRepetition,{signale qu'au moins une commande de répétition est active}
+		modeRepetition,{signale qu'au moins une commande de rÃ©pÃ©tition est active}
 		LettresPlacees,figureModifiee:boolean;
-		blocLibre:pointer;{toujours transtypé et défini dans GElibre}
-{*utilisés dans GEpreDes ou GEDesFig}
-		blocConvexe:Pointer;{toujours transtypé, sert à stocker un pointeur
-			du type TblocConvexe défini dans GEconvex}
-    blocMaillages:Pointer;{toujours transtypé, sert à stocker un pointeur
-			du type TblocMaillages défini dans GEmaillage}
-		dessinTournable,blocADessiner:Pointer;{toujours transtypés,
-		 servent à stocker un pointeur de type PDessinTournable (GEpreDes)
+		blocLibre:pointer;{toujours transtypÃ© et dÃ©fini dans GElibre}
+{*utilisÃ©s dans GEpreDes ou GEDesFig}
+		blocConvexe:Pointer;{toujours transtypÃ©, sert Ã  stocker un pointeur
+			du type TblocConvexe dÃ©fini dans GEconvex}
+    blocMaillages:Pointer;{toujours transtypÃ©, sert Ã  stocker un pointeur
+			du type TblocMaillages dÃ©fini dans GEmaillage}
+		dessinTournable,blocADessiner:Pointer;{toujours transtypÃ©s,
+		 servent Ã  stocker un pointeur de type PDessinTournable (GEpreDes)
 		 et un pointeur de type PblocDessin (GEDesFig)}
-		tracesTournables:Pointer;{toujours transtypé,
-		 sert à stocker un pointeur de type PtracesTournables (GEpreDes)}
-		cadrePrincipal:Trect;{dans lequel est dessinée la figure}
-		LargCadre,HautCadre:integer;{dimensions de la figure en points écrans}
-		Araffiner:boolean;{signale à dessineFigure d'avoir à améliorer
+		tracesTournables:Pointer;{toujours transtypÃ©,
+		 sert Ã  stocker un pointeur de type PtracesTournables (GEpreDes)}
+		cadrePrincipal:Trect;{dans lequel est dessinÃ©e la figure}
+		LargCadre,HautCadre:integer;{dimensions de la figure en points Ã©crans}
+		Araffiner:boolean;{signale Ã  dessineFigure d'avoir Ã  amÃ©liorer
 	 l'affichage des lettres}
 		DC:HDC;DCenService,
 		crayonCree:boolean;
-		fenetre:Hwnd;{Handle de la fenêtre propriétaire de la figure}
+		fenetre:Hwnd;{Handle de la fenÃªtre propriÃ©taire de la figure}
 		optionCopieNB:boolean;{pour copie de la figure dans le presse papier}
 		filDeFer:boolean;
 		creerHS:boolean;
-		NbObjetsCachants:byte;{mis à jour par prepareObjetsCachants}
+		NbObjetsCachants:byte;{mis Ã  jour par prepareObjetsCachants}
 		partiesCacheesEnPointille:boolean;
 		partiesCachantesModifiees,planIsoleModifie:boolean;
 {*fin de GPDesFig}
-		blocSouris:PblocSouris;{utilisé dans GEsouris}
-		NLibreActif:byte;   {numéro du libre actif par clavier ou souris}
-		DernierLibreBouge:byte;   {numéro du dernier objet libre déplacé}
-		adapt:array[#2..#7] of char;{pour l'ergonomie de la mobilité}
+		blocSouris:PblocSouris;{utilisÃ© dans GEsouris}
+		NLibreActif:byte;   {numÃ©ro du libre actif par clavier ou souris}
+		DernierLibreBouge:byte;   {numÃ©ro du dernier objet libre dÃ©placÃ©}
+		adapt:array[#2..#7] of char;{pour l'ergonomie de la mobilitÃ©}
 		commandeEnCours,CommandePrecedente:word;
 	 {CommandePrecedente est utilisee lorsque deux boites de saisie
-		doivent être ouverte à la suite- c'est le cas pour la
+		doivent Ãªtre ouverte Ã  la suite- c'est le cas pour la
 		commande Modifier/Duppliquer}
 		NumObjetAModifier:byte;{lors de la commande Modifier/Dupliquer
-	 la figure mémorise l'objet demandé entre les deux boîtes de saisie}
-{*pour les boites de création et de style dialogues}
-    CouleurParDefautNonRVB:byte;{couleur courante de dessin, peut être changée
-	 par la boîte de style}
-		StyleSelectionne:byte;{changé par la boîte de style}
-		LeDialogue:Pstructuredialogue;{utilisé par toutes les boîtes de dialogue
-	 de création, le pointeur est à nil lorsqu'aucune boîte n'est ouverte}
-		{si l'un est vrai le clavier ne répond plus pour la figure
+	 la figure mÃ©morise l'objet demandÃ© entre les deux boÃ®tes de saisie}
+{*pour les boites de crÃ©ation et de style dialogues}
+    CouleurParDefautNonRVB:byte;{couleur courante de dessin, peut Ãªtre changÃ©e
+	 par la boÃ®te de style}
+		StyleSelectionne:byte;{changÃ© par la boÃ®te de style}
+		LeDialogue:Pstructuredialogue;{utilisÃ© par toutes les boÃ®tes de dialogue
+	 de crÃ©ation, le pointeur est Ã  nil lorsqu'aucune boÃ®te n'est ouverte}
+		{si l'un est vrai le clavier ne rÃ©pond plus pour la figure
 		et les points mobiles ne le sont plus}
-		typeSelection:byte;{pour indiquer à quelle fenêtre s'intéresse la sélection
-		1:saisie,2:style,3:InfoObjet lorsque dialogueOuvert est à true}
+		typeSelection:byte;{pour indiquer Ã  quelle fenÃªtre s'intÃ©resse la sÃ©lection
+		1:saisie,2:style,3:InfoObjet lorsque dialogueOuvert est Ã  true}
 {*fin}
 		UniteDeLongueurEnCours:byte;
 		RepereEnCours:byte;
 		DegresEnCours:boolean;{sinon radians}
-{pour la copie spéciale ou l'impression}
+{pour la copie spÃ©ciale ou l'impression}
   ImpressionEnCours:boolean;
   copieImpressionMMdefaut:integer;
   copieImpressionNBdefaut:boolean;
@@ -559,15 +559,15 @@ type
 	cadreImpressionCopieAffiche:boolean;{pas de limitation si false}
   typeDeCopieParDefaut:byte;
  {fin}
-		yCloison:integer;{dessus: zone numérique dessous: zone graphique
-	 est mis à 0 s'il n'y a aucun affichage créé,
+		yCloison:integer;{dessus: zone numÃ©rique dessous: zone graphique
+	 est mis Ã  0 s'il n'y a aucun affichage crÃ©Ã©,
 	 sinon minimum 4 maximum hautCadre-4 pour pouvoir saisir la cloison}
 		Pselection:PbyteSet;
 		ensembleSelectionne:byteSet;
 		figureReclassee:boolean;{pour Serge}
 		AvoirDeLoin:boolean;{si vrai affichage grossi,faux au chargement}
 		Commentaire:PChar;{le commentaire de la figure:
-		texte situé après la ligne composée du mot-clef "Commentaire"}
+		texte situÃ© aprÃ¨s la ligne composÃ©e du mot-clef "Commentaire"}
     ParagrapheAexecutionDifferee:Pchar;
 		Import:boolean;{autorisent l'import ou l'import du mouvement}
 		blocImportFig:PblocImport;
@@ -582,18 +582,18 @@ type
 		ChangementDeCadrageInterdit:boolean;
 		tableDesVues:PtableDesVues;
 		controleClavier:boolean;{false par defaut. Si true, l'appui d'une touche au clavier
-		provoque l'envoi sans exécution d'un message wm_toucheAppuyee
+		provoque l'envoi sans exÃ©cution d'un message wm_toucheAppuyee
 		avec le code de la touche dans wParam.
-		 Si la fenêtre propriétaire est d'accord, elle exécute la
+		 Si la fenÃªtre propriÃ©taire est d'accord, elle exÃ©cute la
 		fonction executeTouche(fig,char(wParam));}
-		{champs concernant le plan à mettre de face et le plan isolé}
-		n1PF,n2PF,n3PF:byte;{numéros du plan de face}
+		{champs concernant le plan Ã  mettre de face et le plan isolÃ©}
+		n1PF,n2PF,n3PF:byte;{numÃ©ros du plan de face}
 		aPF,bPF,cPF:real;{vecteur normal du plan de face}
-		netaPF:byte;{nombre d'étapes pour mettre le plan de face}
-		n1PI,n2PI,n3PI:byte;{numéros du plan isolé}
-		netaPI:byte;{nombre d'étapes pour extraire le plan}
-		aPI,bPI,cPI,dPI,{équation du plan isolé /Rxyz}
-		dPIT:real;{4° coefficient de l'équation en coordonnées tournables 3D}
+		netaPF:byte;{nombre d'Ã©tapes pour mettre le plan de face}
+		n1PI,n2PI,n3PI:byte;{numÃ©ros du plan isolÃ©}
+		netaPI:byte;{nombre d'Ã©tapes pour extraire le plan}
+		aPI,bPI,cPI,dPI,{Ã©quation du plan isolÃ© /Rxyz}
+		dPIT:real;{4Â° coefficient de l'Ã©quation en coordonnÃ©es tournables 3D}
 		VuePlanIsole,planIsoleHS,planDeFaceMaintenu,planIsoleDeFaceParDefaut:boolean;
 		affectationAleatoireEnCours:boolean;
 		ensAffecteAleatoirement:byteSet;
@@ -604,8 +604,8 @@ type
 		ChangementDeVueAutorise:boolean;
     CouleurFond,couleurFondParTexte:integer;
     chaineCouleurFond:mot;
-    ExporterRotations,ImporterRotations:boolean;{SH 11 déc 98, pour lier les rot des 2 fig}
-		NumeroFigure:integer;{SH 11 déc 98: le n° dans la TableDesFigures}
+    ExporterRotations,ImporterRotations:boolean;{SH 11 dÃ©c 98, pour lier les rot des 2 fig}
+		NumeroFigure:integer;{SH 11 dÃ©c 98: le nÂ° dans la TableDesFigures}
 		menuFigure:hmenu;
 		nomFigure:mot;
     casControlPlusMoins:boolean;
@@ -619,41 +619,41 @@ type
     FenetreControle,fenetreInterne,fenetrePageHTML:hwnd;
     executionDiffereeEnAttente:boolean;
     largPagPix:word;{pour l'impression}
-    cadreTotal,cadreTotalAvecBordure:Trect;{pour fenêtre delphi activée}
+    cadreTotal,cadreTotalAvecBordure:Trect;{pour fenÃªtre delphi activÃ©e}
     BlocModeles:pointer;
     BlocFonctions:pointer;
     fonctionParValeursAmodifier:byte;{toujours nulle sauf si modifier/dupliquer
-    concerne une fonction définie par valeurs}
-    executionDeParagrapheProgrammeurEnCours:boolean;{si ce boolean est à true, la façon dont s'exécute
-    la ligne "valeurs pour #1: #2 est modifiée, de plus les fonctions définies par valeur
-    qui ont été modifiées sont recensées dans le bitset ci-dessous pour une mise à jour avec
-    descendants en fin d'exécution du paragraphe. La phrase Antécédents supprimés pour #1: #2
-    provoque également ce recensement}
+    concerne une fonction dÃ©finie par valeurs}
+    executionDeParagrapheProgrammeurEnCours:boolean;{si ce boolean est Ã  true, la faÃ§on dont s'exÃ©cute
+    la ligne "valeurs pour #1: #2 est modifiÃ©e, de plus les fonctions dÃ©finies par valeur
+    qui ont Ã©tÃ© modifiÃ©es sont recensÃ©es dans le bitset ci-dessous pour une mise Ã  jour avec
+    descendants en fin d'exÃ©cution du paragraphe. La phrase AntÃ©cÃ©dents supprimÃ©s pour #1: #2
+    provoque Ã©galement ce recensement}
     ensFonctionsDefiniesParValeurModifiees:byteSet;
-    PcharPourFournitureDeTexte:Pchar;{ne pas toucher à la création ni à la suppression
+    PcharPourFournitureDeTexte:Pchar;{ne pas toucher Ã  la crÃ©ation ni Ã  la suppression
     	de la figure}
-    fournitureDeTexteEnCours:boolean;{initialisé dans GEbase}
+    fournitureDeTexteEnCours:boolean;{initialisÃ© dans GEbase}
     figurePrototypeInterditAuMenu:boolean;
-    ensDonnesReperes:byteSet;{initialisé à vide, il contient, dans le cas d'une figure de
-    prototype, l'ensemble des objets donnés qui doivent être munis d'un repère, compte-tenu
+    ensDonnesReperes:byteSet;{initialisÃ© Ã  vide, il contient, dans le cas d'une figure de
+    prototype, l'ensemble des objets donnÃ©s qui doivent Ãªtre munis d'un repÃ¨re, compte-tenu
     de l'utilisation qui en est faite}
     dernierMessage:Tmessage;
-    ensLibresParametresDansPrototype:byteSet;{cet ensemble n'est utilisé que dans une figure
-    contenue dans un prototype pour mémoriser la présence en lecture de la ligne
-    indiquant le(s) paramètre(s) de l'objet libre, dans ce cas seulement, la phrase est
-    mise aussi en écriture}
-    {paramètres pour une projection centrale}
-    pc_dVitreRepere:real;{distance de la vitre à o dans l'unité "largeur de l'écran"}
-    {cette distance doit être prise en compte pour le domaine de visibilité ?}
-    pc_dVitreOeil:real;{distance de l'oeil à o idem ci-dessus}
-    pc_xOeil,pc_yOeil,pc_zOeil:real;{coordonnées de l'oeil / Roxy}
-    pc_doeilVitre:real;{dans l'unité Uoxy}
+    ensLibresParametresDansPrototype:byteSet;{cet ensemble n'est utilisÃ© que dans une figure
+    contenue dans un prototype pour mÃ©moriser la prÃ©sence en lecture de la ligne
+    indiquant le(s) paramÃ¨tre(s) de l'objet libre, dans ce cas seulement, la phrase est
+    mise aussi en Ã©criture}
+    {paramÃ¨tres pour une projection centrale}
+    pc_dVitreRepere:real;{distance de la vitre Ã  o dans l'unitÃ© "largeur de l'Ã©cran"}
+    {cette distance doit Ãªtre prise en compte pour le domaine de visibilitÃ© ?}
+    pc_dVitreOeil:real;{distance de l'oeil Ã  o idem ci-dessus}
+    pc_xOeil,pc_yOeil,pc_zOeil:real;{coordonnÃ©es de l'oeil / Roxy}
+    pc_doeilVitre:real;{dans l'unitÃ© Uoxy}
     pc_uVitre,pc_vVitre,pc_wVitre,pc_tVitre:real;
-    {coefficients unitaires de l'équation sous la forme ux+vy+xz+t=0 de la vitre  / Roxy}
+    {coefficients unitaires de l'Ã©quation sous la forme ux+vy+xz+t=0 de la vitre  / Roxy}
 
  {total:60 ko environ}
 
-		function CR1(numeroObjet:byte):real;{premier réel appartenant à l'objet}
+		function CR1(numeroObjet:byte):real;{premier rÃ©el appartenant Ã  l'objet}
 		function CR2(numeroObjet:byte):real;
 		function CR3(numeroObjet:byte):real;
 		function CR4(numeroObjet:byte):real;
@@ -665,14 +665,14 @@ type
 		function CR10(numeroObjet:byte):real;
 		function CR11(numeroObjet:byte):real;
 		function CR12(numeroObjet:byte):real;
-		function AN1(numeroObjet:byte):byte;{numéro du premier antécédent}
+		function AN1(numeroObjet:byte):byte;{numÃ©ro du premier antÃ©cÃ©dent}
 		function AN2(numeroObjet:byte):byte;
 		function AN3(numeroObjet:byte):byte;
 		function AN4(numeroObjet:byte):byte;
 		function AN5(numeroObjet:byte):byte;
 		function AN6(numeroObjet:byte):byte;
 		function AN7(numeroObjet:byte):byte;
-		function EX1(numeroObjet:byte):word;{numéro de la première expression}
+		function EX1(numeroObjet:byte):word;{numÃ©ro de la premiÃ¨re expression}
 		function EX2(numeroObjet:byte):word;
 		function EX3(numeroObjet:byte):word;
 		function EX4(numeroObjet:byte):word;
@@ -692,7 +692,7 @@ type
 		function nomOC(num:byte):mot;
 		function nomOCavecVec(num:byte):mot;
 		function nomOCavecVecEtCrochets(num:byte):mot;
-    function alias(num:byte):mot;{nom affiché à la place de celui du point}
+    function alias(num:byte):mot;{nom affichÃ© Ã  la place de celui du point}
 		function numOCselonGenre(nomRecu:chaine10;genreRecu:byte):byte;
 		function numOCselonNomAvecVec(nomRecu:chaine10):byte;
 		 {renvoie 0 si l'objet n'existe pas}
@@ -729,7 +729,7 @@ procedure actualiserTexteSelonFig(numFig:integer;important:boolean);
 const
 	NbOSmax=20;
 	ND=10; {nombre de donnees}
-	NA=20;{nombre d'agités}
+	NA=20;{nombre d'agitÃ©s}
 
 type
 	TNDChaines=array[1..ND] of string;
@@ -737,14 +737,14 @@ type
 	TAlea=array[1..NA] of boolean;
 	TNALong=array[1..NA] of longint;
 
-	OS=record {OS pour Objet Selectionné}
+	OS=record {OS pour Objet SelectionnÃ©}
 		NumOC,Genre,code:byte;
 		Nom:chaine10;
 		HS:boolean;
 	end;
 	DesOS=array[1..NbOSmax] of OS;
 
-				 {rajouté le 22/9/95 pour GPExist-AV}
+				 {rajoutÃ© le 22/9/95 pour GPExist-AV}
     PCherche=^TCherche;
 		TCherche=record
 			fig:PfigureGeospace;
@@ -811,7 +811,7 @@ var	TableDesFigures:array[0..64]of PfigureGeospace;
 
 implementation
 uses GEfenfig;
-{********  Méthodes de StructureDialogue  ***************}
+{********  MÃ©thodes de StructureDialogue  ***************}
 procedure StructureDialogue.ajLdlg(numeroInvite:word;longueurReponse:byte;codeSelection:word);
 begin inc(NbLignes);with Ldlg[nbLignes] do begin invite:=numeroInvite;
 longRep:=longueurReponse;typeRep:=codeSelection;
@@ -819,7 +819,7 @@ if typeRep=sel_expression then exprPermise:=true;end;end;
 
 procedure StructureDialogue.dessous;
 begin Ldlg[NbLignes].Acote:=false;end;
-{********  Méthodes de TpointDeCourbe  ******************}
+{********  MÃ©thodes de TpointDeCourbe  ******************}
 
 function TpointDeCourbe.debut:boolean;{bit 1}
 begin debut:=boolean(bloc and 1);end;
@@ -850,21 +850,21 @@ begin XecCache:=roundSecurite(32*X);YecCache:=roundSecurite(32*Y);
 bloc:=0;if debutRecu then inc(bloc);{debut au bit 1}end;
 
 procedure Tpointdecourbe.setNM(X,Y:real;invalide:boolean);
-begin bloc:=0;if invalide then exit;bloc:=128;{bit 8 mis à 1}
+begin bloc:=0;if invalide then exit;bloc:=128;{bit 8 mis Ã  1}
 XecCache:=roundSecurite(32*X);YecCache:=roundSecurite(32*Y);end;
 
-{********  Méthodes de Tgroupedessin  ******************}
+{********  MÃ©thodes de Tgroupedessin  ******************}
 
-(*function Tgroupedessin.coul:byte; {bits 1 à 4}
+(*function Tgroupedessin.coul:byte; {bits 1 Ã  4}
 begin coul:=byte(donneesGroupees and $000F);end;*)
 
-function Tgroupedessin.opaque:boolean;           {>0 en 5 à 7}
+function Tgroupedessin.opaque:boolean;           {>0 en 5 Ã  7}
 begin opaque:=(donneesGroupees and $0070) div $10>0;end;
 
-function Tgroupedessin.hachure:boolean;           {>1 en 5 à 7}
+function Tgroupedessin.hachure:boolean;           {>1 en 5 Ã  7}
 begin hachure:=(donneesGroupees and $0070) div $10>1;end;
 
-function Tgroupedessin.styleObjetOpacifiable:byte;         {bits 5 à 7}
+function Tgroupedessin.styleObjetOpacifiable:byte;         {bits 5 Ã  7}
 begin case (donneesGroupees and $0070) div $10 of
 	0:result:=sty_filDeFer;
 	1:result:=sty_opaque;
@@ -886,11 +886,11 @@ begin if ((donneesGroupees and $0100)=0)or typeCourbe then
 
 function Tgroupedessin.epaisseurCrayon:integer;       {bit 10}
 begin if ((donneesGroupees and $0200)=0)or
-	(typeCourbe and((donneesGroupees and $0100)<>0)){points liés}
+	(typeCourbe and((donneesGroupees and $0100)<>0)){points liÃ©s}
 	then epaisseurcrayon:=1 else epaisseurCrayon:=2;end;
 
 function TGroupeDessin.EpaisseurMarque:integer;{sur les bits 10 et 11}
-{00:epaisseur 0 (cad sans marque),01 épaisseur 1,10 épaisseur 2,11 épaisseur3}
+{00:epaisseur 0 (cad sans marque),01 Ã©paisseur 1,10 Ã©paisseur 2,11 Ã©paisseur3}
 begin epaisseurMarque:=SmallInt((hi(donneesGroupees) and 6) div 2);end;     {D2}
 
 function Tgroupedessin.pointsFins:boolean;             {0 en bit 10}
@@ -915,17 +915,17 @@ function Tgroupedessin.Aquadriller:boolean;           {1 en bit 12}
 begin Aquadriller:=boolean(hi(donneesGroupees) and 8);end;
 
 function Tgroupedessin.Anommer:boolean;               {0 en bit 12}
-begin Anommer:=not ((hi(donneesGroupees) and 8)<>0);end;{A nommer quand le bit 12 est à 0}  {D2}
+begin Anommer:=not ((hi(donneesGroupees) and 8)<>0);end;{A nommer quand le bit 12 est Ã  0}  {D2}
 
 function Tgroupedessin.pointsNonLies:boolean;            {0 en bit 12}
 begin pointsNonLies:=not((hi(donneesGroupees) and 8)<>0);end;   {D2}
- {points non liés quand le bit est à 0}
+ {points non liÃ©s quand le bit est Ã  0}
 
 function Tgroupedessin.Alaisser:boolean;              {1 en bit 13}
 begin Alaisser:=boolean(hi(donneesGroupees) and 16);end;
 
 function Tgroupedessin.Adessiner:boolean;             {bit 15}
-begin Adessiner:=not ((hi(donneesGroupees) and 64)<>0);end;{A dessiner quand le bit est à 0}{D2}
+begin Adessiner:=not ((hi(donneesGroupees) and 64)<>0);end;{A dessiner quand le bit est Ã  0}{D2}
 
 function Tgroupedessin.nomAuDessus:boolean;             {1 en bit 5}
 begin nomAuDessus:=boolean(lo(donneesGroupees) and 16);end;
@@ -983,7 +983,7 @@ case col of
   sty_RVBmin..sty_RVBMax:RVBC(coulRVBdeNonRVB(col));
   exBlanc:RVB(255,255,255);
   {15couleur de fond:setAdessinerEnCouleurDeFond(true);
-    la couleur de fond effective sera installée plus tard}
+    la couleur de fond effective sera installÃ©e plus tard}
   end;
 end;
 
@@ -993,7 +993,7 @@ numRouge:=nuR;numVert:=nuV;numBleu:=nuB;end;
 
 procedure Tgroupedessin.recoitStyle(numero:word);
 begin case numero of
-	{les couleurs (0 à 14) standard pour une prise en compte par la boite de style
+	{les couleurs (0 Ã  14) standard pour une prise en compte par la boite de style
   15:couleur de fond}
   0..15,sty_RVBmin..sty_RVBmax:recoitCouleurStandard(numero);
 	{0..15:donneesGroupees:=(donneesGroupees and $FFF0)+numero;}
@@ -1005,24 +1005,24 @@ begin case numero of
 	Sty_Marque:DonneesGroupees:=(DonneesGroupees and $F1FF) or $0C00;{1 en 12, 1 en 11 et 0 en 10}
 	Sty_MarqueEpaisse:DonneesGroupees:=(DonneesGroupees and $F1FF) or $0E00;{1 en 12, 1 en 11 et 1 en 10}
 	sty_DeplacerNom:if nomAuDessus then begin
-			if nomAgauche then {on annulle le bit 7 (à gauche) on va au centre}
+			if nomAgauche then {on annulle le bit 7 (Ã  gauche) on va au centre}
 				DonneesGroupees:=DonneesGroupees and $FFBF {0 en 7}
 			else if nomAdroite then {on annulle le bit 5 (au dessus) (on descend)}
 				DonneesGroupees:=DonneesGroupees and $FFEF {0 en 5}
-			else {on passe du centre à droite: bit 8 mis à 1}
+			else {on passe du centre Ã  droite: bit 8 mis Ã  1}
 				DonneesGroupees:=DonneesGroupees or $0080; {1 en 8}
 		end else if nomAuDessous then begin
 			if nomAgauche then {on annulle le bit 6 (au dessous) (on monte)}
 				DonneesGroupees:=DonneesGroupees and $FFDF {0 en 6}
-			else if nomAdroite then {on annulle le bit 8 (à droite) on va au centre}
+			else if nomAdroite then {on annulle le bit 8 (Ã  droite) on va au centre}
 				DonneesGroupees:=DonneesGroupees and $FF7F {0 en 8}
-			else {on passe du centre à gauche: bit 7 mis à 1}
+			else {on passe du centre Ã  gauche: bit 7 mis Ã  1}
 				DonneesGroupees:=DonneesGroupees or $0040; {1 en 7}
-		end else if nomAgauche then {on monte au-dessus: bit 5 à 1}
+		end else if nomAgauche then {on monte au-dessus: bit 5 Ã  1}
 			DonneesGroupees:=DonneesGroupees or $0010 {1 en 5}
-		else if nomAdroite then {on descend au-dessous: bit 6 à 1}
+		else if nomAdroite then {on descend au-dessous: bit 6 Ã  1}
 			DonneesGroupees:=DonneesGroupees or $0020 {1 en 6}
-		else {nom libre passe à gauche}
+		else {nom libre passe Ã  gauche}
 			DonneesGroupees:=DonneesGroupees or $0040; {1 en 7}
 (*	Sty_MarqueEtLettre:donneesGroupees:=(donneesGroupees and $F7FF) or $0400;{1 en 11 et 0 en 12}
 	Sty_Marque:donneesGroupees:=donneesGroupees or $0C00;{1 en 11 et 12}
@@ -1038,7 +1038,7 @@ begin case numero of
 		if typeCourbe then donneesGroupees:=donneesGroupees or $0800;{1 en 12}
 		end;
 	Sty_TireteFin:if typeCourbe then
-		donneesGroupees:=donneesGroupees and $F4FF{0 en bit 9 et 10, 0 en 12 (points non liés)}
+		donneesGroupees:=donneesGroupees and $F4FF{0 en bit 9 et 10, 0 en 12 (points non liÃ©s)}
 		else donneesGroupees:=(donneesGroupees and $FDFF) or $0100;{1 en 9 et 0 en 10}
 	Sty_TireteEpais:if typeCourbe then
 		donneesGroupees:=(donneesGroupees and $F6FF) or $0200{0 en 9 et 12,1 en 10}
@@ -1052,30 +1052,30 @@ begin case numero of
   sty_maillagenonLieEpais:donneesGroupees:=(donneesGroupees and $F4CF)or $0200;{1 en 10}
   sty_maillageliePilote1Epais:donneesGroupees:=(donneesGroupees and $F4CF)or $0A10;{1 en 5,10,12}
   sty_maillageliePilote2Epais:donneesGroupees:=(donneesGroupees and $F4CF)or $0A20;{1 en 6,10,12}
-  	{les repères}
+  	{les repÃ¨res}
 	Sty_Gradue:donneesGroupees:=donneesGroupees and $D3FF;{0 en 11 et 12 et 14}
 	Sty_NonGradue:donneesGroupees:=(donneesGroupees and $D7FF) or $0400;{1 en 11 et 0 en 12 et 0 en 14}
 	Sty_Chiffre:begin
 		donneesGroupees:=(donneesGroupees or $2000);{1 en bit 14}
 		if not Aquadriller then donneesGroupees:=donneesGroupees and $FBFF;
-		{Si le repère n'est pas quadrillé on met 0 en 11 pour rajouter les graduations}
+		{Si le repÃ¨re n'est pas quadrillÃ© on met 0 en 11 pour rajouter les graduations}
 		end;
 	Sty_Quadrille:donneesGroupees:=donneesGroupees or $0C00;{1 en 11 et 12
 	et on ne touche pas aux chiffres}
 	{les objets opacifiables}
-	Sty_FilDeFer:donneesGroupees:=donneesGroupees and $FF8F;{0 en 5 à 7}
-	Sty_Opaque:donneesGroupees:=(donneesGroupees and $FF8F) or $0010;{1 en 5 à 7}
-	Sty_hHorizontal:donneesGroupees:=(donneesGroupees and $FF8F) or $0040;{4 en 5 à 7}
-	Sty_hVertical:donneesGroupees:=(donneesGroupees and $FF8F) or $0050;{5 en 5 à 7}
-	Sty_hDiagonalInverse:donneesGroupees:=(donneesGroupees and $FF8F) or $0030;{3 en 5 à 7}
-	Sty_hDiagonal:donneesGroupees:=(donneesGroupees and $FF0F) or $0020;{2 en 5 à 7}
-	{les états}
+	Sty_FilDeFer:donneesGroupees:=donneesGroupees and $FF8F;{0 en 5 Ã  7}
+	Sty_Opaque:donneesGroupees:=(donneesGroupees and $FF8F) or $0010;{1 en 5 Ã  7}
+	Sty_hHorizontal:donneesGroupees:=(donneesGroupees and $FF8F) or $0040;{4 en 5 Ã  7}
+	Sty_hVertical:donneesGroupees:=(donneesGroupees and $FF8F) or $0050;{5 en 5 Ã  7}
+	Sty_hDiagonalInverse:donneesGroupees:=(donneesGroupees and $FF8F) or $0030;{3 en 5 Ã  7}
+	Sty_hDiagonal:donneesGroupees:=(donneesGroupees and $FF0F) or $0020;{2 en 5 Ã  7}
+	{les Ã©tats}
 	Sty_Dessine:donneesGroupees:=donneesGroupees and $BFFF;{0 en bit 15}
 	Sty_NonDessine:donneesGroupees:=donneesGroupees or $4000;{1 en 15}
 	end;
 end;
  {----------------------------------------------------------------}
-{**********  méthodes de Tobjetconstruit  *************}
+{**********  mÃ©thodes de Tobjetconstruit  *************}
 const ensCmPilotablesEnBoucle=[cm_VariableReelle,cm_variableEntiere];
 
 function TobjetConstruit.enDegres:boolean;
@@ -1334,7 +1334,7 @@ procedure TfigureGeospace.abandonneSelection;
 begin if Pselection=nil then exit;dispose(Pselection);Pselection:=nil;end;
 {-----------------------------------------------------------------}
 function TfigureGeospace.XT(X:real):integer;
-{à n'utiliser que si X est compris entre coordMin et coordMax, sinon plantage}
+{Ã  n'utiliser que si X est compris entre coordMin et coordMax, sinon plantage}
 begin XT:=round(coefReelsEntiers*X);end;
 {-----------------------------------------------------------------}
 function TfigureGeospace.dehors(X:real):boolean;
@@ -1373,7 +1373,7 @@ begin with fig^ do with OC[numeroObjet] do begin ensAnte:=[];
 if nuUL<>0 then include(ensAnte,nuUL);
 if noAN>0 then for i:=nuAN to nuAN+noAN-1 do include(ensAnte,AN[i]);
 if noEX>0 then for i:=nuEX to nuEX+noEX-1 do with EX[i] do if ExnoBC>0
-	then for j:=1 to BC[EXnuBC+1] do {nombre d'antécédents de l'expression}
+	then for j:=1 to BC[EXnuBC+1] do {nombre d'antÃ©cÃ©dents de l'expression}
 		include(ensAnte,BC[EXnuBC+2+j]);
 ensAnte:=ensAnte-[0];
 end;end;
