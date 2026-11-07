@@ -118,9 +118,34 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
   - les `.dfm`, qui sont toujours en binaire et en CP1252 : phase 4.
 
 ### Phase 4 : fiches `.dfm` → `.lfm` (1 jour)
-1. Passer les DFM binaires en texte : menu Lazarus *Outils › Convertir un DFM binaire en texte*, ou petit programme FPC appelant `ObjectResourceToText`. Commit séparé.
-2. **Créer un projet Lazarus unique** (voir 3.1) à partir de `GeoplanGeospace.dpr`, puis utiliser *Outils › Conversion Delphi › Convertir un projet Delphi en projet Lazarus* (ou *Convertir une unité Delphi* unité par unité) : `.dfm`→`.lfm`, `{$R *.dfm}`→`{$R *.lfm}`, remplacement des propriétés inconnues, unités `Windows`→`LCLIntf, LCLType`.
-3. Relire les `.lfm` : polices `MS Sans Serif`, `Ctl3D`, `OldCreateOrder`, `PixelsPerInch`, actions MDI.
+**✅ Faite le 07/11/2026** (commits `d479f30` à `c3cbfd1`).
+
+1. **DFM binaires → DFM texte** (`d479f30`) : `outils/dfm_binaire_vers_texte.pas` (`ObjectResourceToText`). Contrôle : texte → binaire → texte identique pour les 35 fiches.
+2. **Projet Delphi unique** `src/GeoplanGeospace.dpr` (`3909950`) : union des 128 unités des trois projets, `.dof` repris de `plan`.
+3. **Préparations** rendues nécessaires par l'outil de Lazarus 4.8 (`f2d7f51`, `caa91c0`, `bcebaad`) :
+   - `basetype.pas` : type nommé `TOperTyp=-6..9`, car le CodeTools lève une exception sur `case Opertyp:-6..9 of` ;
+   - `TRichEdit` → `TMemo` : toutes les instances étaient en `PlainText = True` ;
+   - actions MDI standard → `TAction` ; `WindowMenu` retiré ;
+   - propriétés Delphi inconnues de la LCL retirées des `.dfm`, l'outil bouclant jusqu'au plantage sur certaines. Ce sont `OnSelectionChange` (×6), `OnCanResize` (×2), `IsControl`, `*ScrollBar.Size/ButtonSize`, inventoriées par `outils/verifier_proprietes_fiches.pas`.
+4. **Outil de conversion Delphi de Lazarus** (`75e1d65`, sortie brute ; journaux dans `doc/conversion-lazarus/`) :
+   - `.lpr` et `.lpi` produits ;
+   - 32 `.dfm` → `.lfm` ;
+   - modifications des unités : `{$MODE Delphi}`, `Windows` → `LCLIntf, LCLType, LMessages`, `jpeg` retiré, `PrintersDlgs` ajouté, `teCanvas` mis en commentaire.
+   - L'IDE a été piloté sous Xvfb + metacity avec `xdotool`.
+5. **Options du projet** (`c3cbfd1`) :
+   - ShortString (`{$H-}`), contrôles `{$R+}{$Q+}`, Qt6 ;
+   - sortie dans `bin/` et `lib/` ;
+   - définitions `-dDelphi7…` retirées.
+
+**À reprendre en phase 6** :
+- **gestionnaires à rebrancher** : `memoSelectionChange`/`MemoSelectionChange`/`Memo1SelectionChange` (GPEdit, geedit, gpeditcom, GEEditCom) et `FormCanResize` (gpeditcom, GEEditCom). La TMemo n'a pas d'`OnSelectionChange` : il faudra passer par `OnClick`/`OnKeyUp` ou un `TTimer` ;
+- **actions MDI** (Cascade, Mosaïques, Fermer) à refaire avec les onglets ;
+- à **vérifier à l'exécution** : lecture par la LCL des données Delphi `Bitmap` des `TImageList` (GfenPrin, Gfenetre) et `Items.Data` des `TTreeView` (GPEdit, geedit) ;
+- unité `Messages` encore citée dans les `uses` : elle n'existe pas hors Windows, à remplacer par `LMessages` ;
+- **fiches orphelines**, laissées en `.dfm` :
+  - `appli/about.dfm` : unité `About` absente des projets d'origine ;
+  - `espace/geExeclig.dfm` : classe `TExecuterLigne` absente du code ;
+  - `plan/fenEditCom.dfm` : ancienne copie de `TFenEditTexMath`.
 
 ### Phase 5 : inventaire précis des points bloquants (1 jour, en parallèle de la phase 4)
 Lancer une compilation `lazbuild` en mode `{$mode delphi}{$H-}` (pour garder la sémantique ShortString d'origine) et classer les erreurs. Liste attendue :

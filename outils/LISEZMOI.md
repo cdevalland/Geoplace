@@ -1,0 +1,29 @@
+# Outils du portage
+
+| Fichier | Rôle | Phase |
+|---|---|---|
+| `convertir_utf8.py` | Conversion des sources Delphi CP1252/CP850 en UTF-8 | 3 |
+| `dfm_binaire_vers_texte.pas` | Conversion d'une fiche `.dfm` binaire en `.dfm` texte | 4 |
+| `verifier_proprietes_fiches.pas` | Liste, par la RTTI de la LCL, les propriétés et les classes d'une fiche inconnues de la LCL | 4 |
+
+## Compilation des outils Pascal
+
+Les fichiers compilés vont dans un dossier hors du dépôt (ici `/tmp/outils`) :
+
+```bash
+L=/usr/share/lazarus/4.8.0
+fpc -FU/tmp/outils -FE/tmp/outils outils/dfm_binaire_vers_texte.pas
+fpc -Mobjfpc -Fu$L/lcl/units/x86_64-linux -Fu$L/lcl/units/x86_64-linux/nogui \
+    -Fu$L/components/lazutils/lib/x86_64-linux -FU/tmp/outils -FE/tmp/outils \
+    outils/verifier_proprietes_fiches.pas
+```
+
+## Usage
+
+```bash
+python3 outils/convertir_utf8.py [--verifier] fichier.pas ...
+/tmp/outils/dfm_binaire_vers_texte entree.dfm sortie.dfm
+/tmp/outils/verifier_proprietes_fiches src/*/*.lfm
+```
+
+`verifier_proprietes_fiches` signale aussi des propriétés « définies » que la RTTI ne voit pas, et qui sont normales : `Lines.Strings`, `Items.Strings`, `Glyph.Data`, `Bitmap` des `TImageList`, `Data`/`Items.Data` des `TTreeView`, et `Left`/`Top` des composants non visuels.
