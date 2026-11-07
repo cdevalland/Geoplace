@@ -39,7 +39,7 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr, Types, WinCompat;
+  StdCtrls,BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr, Types, WinCompat, SurfaceDessin;
 
 type
   TNotreMsgBox = class(TForm)
@@ -168,9 +168,9 @@ begin case num of
   5:result:=Bouton5;     else result:=nil;  end;end;
 {-----------------------------------------------------------------}
 procedure TNotreMsgBox.FormPaint(Sender: TObject);
-begin SetTexteCoul(Canvas.handle,noirFR);
-SelectFontTailleEtType(Canvas.handle,tailleNormale,normal);
-expformTexteColExpColTxtTypExpTypTxtTaille(Canvas.handle,PosDansTexte,ht,vt,noirFR,noirFR,gras,normal,TailleNormale);end;
+begin SetTexteCoul(SurfaceDe(Canvas.handle),noirFR);
+SelectFontTailleEtType(SurfaceDe(Canvas.handle),tailleNormale,normal);
+expformTexteColExpColTxtTypExpTypTxtTaille(SurfaceDe(Canvas.handle),PosDansTexte,ht,vt,noirFR,noirFR,gras,normal,TailleNormale);end;
 //ExpFormTexte(Canvas.handle,PosDansTexte,ht,vt);end;
 {-----------------------------------------------------------------}
 procedure TNotreMsgBox.Bouton1Click(Sender: TObject);

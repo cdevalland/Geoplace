@@ -44,7 +44,7 @@ unit Destext;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,baseType,BaseProc, Types, WinCompat;
+uses LCLIntf, LCLType, LMessages,SysUtils,baseType,BaseProc, Types, WinCompat, SurfaceDessin;
 
 {variables à utiliser uniquement dans les autres unit de la dll}
 var  largL,hautL,OldLargL,OldHautL:byte;
@@ -59,9 +59,9 @@ function larg:byte;export;
 function haut:byte;export;
 
 function CouleurTexte:integer;export;
-function GetTexteCoul(DC:hDC):integer;export; {renvoie le byte associé au
+function GetTexteCoul(DC:TSurfaceDessin):integer;export; {renvoie le byte associé au
 			TColorRef du texte}
-procedure SetTexteCoul(DC:hDC;col:integer);export;{stocke la couleur dans
+procedure SetTexteCoul(DC:TSurfaceDessin;col:integer);export;{stocke la couleur dans
 CouleurTexteL et fait le setTextColor idoine}
 
 procedure SauveFont;export;{pour mettre de côté les caractéristiques
@@ -70,13 +70,13 @@ procedure RecupereFont;export;
 
 {pour sélectionner le TheLogFont avec une taille et ou un type donné
  indispensable avant TextOut, inutile avant Emess ou Expform}
-procedure SelectFontTailleEtType(aDC:hDC;Taille:FontTaille;
+procedure SelectFontTailleEtType(aDC:TSurfaceDessin;Taille:FontTaille;
 		aFontType:FontType);export;
 	{pour sélectionner TheLogFont dans le style aFontType, avec la taille
 	 Taille !}
-procedure SelectFontType(aDC:hDC;aFontType:FontType);export;
+procedure SelectFontType(aDC:TSurfaceDessin;aFontType:FontType);export;
 	{pour sélectionner TheLogFont dans le style aFontType}
-procedure SelectFontTaille(aDC:hDC;Taille:FontTaille);export;
+procedure SelectFontTaille(aDC:TSurfaceDessin;Taille:FontTaille);export;
 
 {Pour mettre à jour la taille et le style du TheLogFont, suffisant devant
 	Emess ou expForm qui se charge de faire la sélection et le delete nécessaire}
@@ -90,28 +90,28 @@ procedure SetFontTaille(Taille:FontTaille);export;
 function GetFontTaille:FontTaille;export;{pour récupérer la taille}
 function GetFontType:FontType;export;{récupère le style de TheLogFont}
 
-procedure EmessG(DC:HDC;m:string;x,y:real);export;{pour écrire en coordonnées
+procedure EmessG(DC:TSurfaceDessin;m:string;x,y:real);export;{pour écrire en coordonnées
 	graphiques... dans la couleur et avec le style du LogFont courant}
-procedure emessGStyle(DC:HDC;m:string;x,y:real;var col:integer;var aFontType:FontType);
+procedure emessGStyle(DC:TSurfaceDessin;m:string;x,y:real;var col:integer;var aFontType:FontType);
 	{idem pour graphiques... mais avec changements de styles et de couleurs}
-procedure Emess(DC:HDC;m:string;ht,vt:real);export;{même chose en coord Texte...}
-procedure EmessStyle(DC:HDC;m:string;ht,vt:real;var col:integer;var aFontType:FontType);export;
+procedure Emess(DC:TSurfaceDessin;m:string;ht,vt:real);export;{même chose en coord Texte...}
+procedure EmessStyle(DC:TSurfaceDessin;m:string;ht,vt:real;var col:integer;var aFontType:FontType);export;
 
 
 {pour dessiner sans sélectionner et "deleter" les objets}
-procedure DessineRoundRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
-procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
-procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
-procedure DessinePave(DC:HDC;X1,Y1,X2,Y2:real;col:integer);export;
-procedure DessineRoundPave(DC:HDC;X1,Y1,X2,Y2:real;col:integer);export;
-procedure EncadreChaine(DC:hDC;m:string;ht,vt:real;col:integer);export;
-procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
+procedure DessineRoundRectangle(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
+procedure DessineRectangle(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
+procedure DessineSegment(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);export;
+procedure DessinePave(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;col:integer);export;
+procedure DessineRoundPave(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;col:integer);export;
+procedure EncadreChaine(DC:TSurfaceDessin;m:string;ht,vt:real;col:integer);export;
+procedure EmessStylePave(Dc:TSurfaceDessin;m:string;X1,Y1,X2,Y2:real;
 	 colTexte,colFond:integer;aFontType:FontType);export;
 {ces 3 procs sont à vérifier pour les ressources (select etc..)}
 
-procedure accolade(DC:hDC;ht,vt,taille:real;col:integer);export;
-procedure CrochetOuvrant(DC:hDC;ht,vt,taille:real;col:integer);
-procedure CrochetFermant(DC:hDC;ht,vt,taille:real;col:integer);
+procedure accolade(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);export;
+procedure CrochetOuvrant(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
+procedure CrochetFermant(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
 
 implementation
 
@@ -120,10 +120,10 @@ function larg:Byte; begin larg:=LargL;end;
 function haut:Byte; begin haut:=hautL;end;
 function CouleurTexte; begin result:=CouleurTexteLRVB;end;
 
-function GetTexteCoul(DC:hDC):integer;
+function GetTexteCoul(DC:TSurfaceDessin):integer;
 begin result:=CouleurTexteLRVB;end;
 {-----------------------------------------------------------------}
-procedure SetTexteCoul(Dc:hDC;col:integer);
+procedure SetTexteCoul(Dc:TSurfaceDessin;col:integer);
 begin	CouleurTexteLRVB:=col;setTextColor(DC,col);end;
 {-----------------------------------------------------------------}
 procedure InitLogTools;
@@ -239,7 +239,7 @@ begin with TheLogFont do case lfHeight of
       else result:=tailleNormale;
 end;end;
 {-----------------------------------------------------------------}
-Procedure SelectFontTailleEtType(aDC:hDC;Taille:FontTaille;aFontType:FontType);
+Procedure SelectFontTailleEtType(aDC:TSurfaceDessin;Taille:FontTaille;aFontType:FontType);
 begin
 	SetFontTailleEtType(Taille,aFontType);
 	DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
@@ -248,12 +248,12 @@ begin
 	 n'agit pas de façon néfaste !!}
  end;
 {-----------------------------------------------------------------}
-Procedure SelectFontTaille(aDC:hDC;Taille:FontTaille);
+Procedure SelectFontTaille(aDC:TSurfaceDessin;Taille:FontTaille);
 begin
 	SelectFontTailleEtType(aDC,Taille,GetFontType);
 end;
 {-----------------------------------------------------------------}
-Procedure SelectFontType(aDC:hDC;aFontType:FontType);
+Procedure SelectFontType(aDC:TSurfaceDessin;aFontType:FontType);
 begin
 	SelectFontTailleEtType(aDC,GetFontTaille,aFontType);
 end;
@@ -270,7 +270,7 @@ begin	with TheLogFont do begin
 	else GetFontType:=Normal;
 end;end;
 {-----------------------------------------------------------------}
-procedure emessG(DC:HDC;m:string;x,y:real);
+procedure emessG(DC:TSurfaceDessin;m:string;x,y:real);
 var c:char;i:byte;IndicSymb:boolean;
 {		FaceNameMemo:String[Lf_FACESIZE];} {inutile si on ne prend
 	que les polices Courier et Symbol ?}
@@ -296,10 +296,10 @@ begin
  DeleteObject(SelectObject(DC,GetStockObject(SYSTEM_FONT)));
 end;
 {-----------------------------------------------------------------}
-procedure emess(DC:HDC;m:string;ht,vt:real);
+procedure emess(DC:TSurfaceDessin;m:string;ht,vt:real);
 begin	EmessG(DC,m,ht*largL,vt*hautL);end;
 {-----------------------------------------------------------------}
-procedure emessGStyle(DC:HDC;m:string;x,y:real;var col:integer;var aFontType:FontType);
+procedure emessGStyle(DC:TSurfaceDessin;m:string;x,y:real;var col:integer;var aFontType:FontType);
 var c:char;i,j:byte;
 		OldFontType:FontType;
 		OldFontTaille:FontTaille;
@@ -367,10 +367,10 @@ SetFontTailleEtType(OldFontTaille,OldFontType);
 DeleteObject(SelectObject(DC,GetStockObject(SYSTEM_FONT)));
 end;
 {-----------------------------------------------------------------}
-procedure emessStyle(DC:HDC;m:string;ht,vt:real;var col:integer;var aFontType:FontType);
+procedure emessStyle(DC:TSurfaceDessin;m:string;ht,vt:real;var col:integer;var aFontType:FontType);
 begin	EmessGStyle(DC,m,ht*largL,vt*hautL,col,aFontType);end;
 {-----------------------------------------------------------------}
-procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+procedure DessineRectangle(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
 var oldBkMode:integer;
 begin
 	OldBkMode:=setbkMode(DC,transparent);
@@ -381,14 +381,14 @@ begin
 	setbkMode(DC,oldBkMode);
 end;
 {-----------------------------------------------------------------}
-procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+procedure DessineSegment(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
 begin
 	SelectObject(DC,createPen(ps_solid,epaisseur,col));
 	MoveTo(DC,round(X1),round(Y1));LineTo(DC,round(X2),round(Y2));
 	deleteObject(selectObject(DC,GetStockObject(black_Pen)));
 end;
 {-----------------------------------------------------------------}
-procedure DessineRoundRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+procedure DessineRoundRectangle(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
 var oldBkMode:integer;
 begin
 	OldBkMode:=setbkMode(DC,transparent);
@@ -420,7 +420,7 @@ begin
 	hgT:=ht;
 end;
 {-----------------------------------------------------------------}
-procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
+procedure EmessStylePave(Dc:TSurfaceDessin;m:string;X1,Y1,X2,Y2:real;
 											colTexte,colFond:integer;aFontType:FontType);
 var oldBkMode:integer;OldBkColor:integer;OldBrush:Thandle;
 		lgT,hgT:integer;
@@ -446,7 +446,7 @@ begin
 	DeleteObject(SelectObject(DC,OldBrush));
 end;
 {-----------------------------------------------------------------}
-procedure DessinePave(DC:HDC;X1,Y1,X2,Y2:real;col:integer);
+procedure DessinePave(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;col:integer);
 var oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
 begin
 	OldBkMode:=setbkMode(DC,Opaque);
@@ -462,7 +462,7 @@ begin
 	DeleteObject(SelectObject(DC,OldBrush));
 end;
 {-----------------------------------------------------------------}
-procedure DessineRoundPave(DC:HDC;X1,Y1,X2,Y2:real;col:integer);
+procedure DessineRoundPave(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;col:integer);
 var oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
 begin
 	OldBkMode:=setbkMode(DC,Opaque);
@@ -478,13 +478,13 @@ begin
   DeleteObject(SelectObject(DC,OldBrush));
 end;
 {-----------------------------------------------------------------}
-procedure EncadreChaine(DC:hDC;m:string;ht,vt:real;col:integer);
+procedure EncadreChaine(DC:TSurfaceDessin;m:string;ht,vt:real;col:integer);
  const  eps=2;
 begin  Emess(DC,m,ht,vt);
 DessineRectangle(DC,larg*(ht-0.5),haut*(vt-0.5),larg*(ht+length(m)+0.5),haut*(vt+1.5),1,col);
 end;
 {----------------------------------------------------------------}
-procedure accolade(DC:hDC;ht,vt,taille:real;col:integer);
+procedure accolade(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
 {accolade ouvrante en ht,vt}
 var sommets:array [0..11] of TPoint;
     x,y,a:real;
@@ -510,7 +510,7 @@ begin
 end;
 {---------------}
 {----------------------------------------------------------------}
-procedure CrochetOuvrant(DC:hDC;ht,vt,taille:real;col:integer);
+procedure CrochetOuvrant(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
 {accolade ouvrante en ht,vt}
 var sommets:array [0..11] of TPoint;
     x,y,a:real;
@@ -528,7 +528,7 @@ begin
 	setbkMode(DC,oldBkMode);
 end;
 {---------------}
-procedure CrochetFermant(DC:hDC;ht,vt,taille:real;col:integer);
+procedure CrochetFermant(DC:TSurfaceDessin;ht,vt,taille:real;col:integer);
 {accolade ouvrante en ht,vt}
 var sommets:array [0..4] of TPoint;
     x,y,a:real;

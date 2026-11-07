@@ -39,7 +39,7 @@ interface
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,gcconst,Geconst,basetype,BaseProc,
-  GEatome,GPGEimpor, ExtCtrls,GEtype, ComCtrls, Menus, Types, WinCompat;
+  GEatome,GPGEimpor, ExtCtrls,GEtype, ComCtrls, Menus, Types, WinCompat, SurfaceDessin;
 
 Const NbBnOutil=11;
 type
@@ -220,7 +220,7 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(clientWidth-1,yligne+1);
 	brush.style:=bsSolid;
 	brush.color:=clwhite;
 	SetFontTailleEtType(TaillePetite,Normal);
-	setTexteCoul(handle,BleuFR);ColExp:=bleuFR;TypExp:=Normal;
+	setTexteCoul(SurfaceDe(handle),BleuFR);ColExp:=bleuFR;TypExp:=Normal;
 	vy:=haut div 2+2;
 	for i:=1 to NbBnOutil do begin
 		rectangle(xgBnOutil[i],yhBnOutil,xdBnOutil[i],ybBnOutil);
@@ -228,7 +228,7 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(clientWidth-1,yligne+1);
     if i<NbBnOutil then bou:='\'+bou+'\';{pas pour les guillemets français}
 		EncombrementExpG(bou,AudessusG,AudessousG,LongG,OkSyntax);
 		hx:=(lBnOutil-longG) div 2-1;
-		GEExpFormTailleTypCol(handle,bou,(xgBnOutil[i]+hx)/larg,
+		GEExpFormTailleTypCol(SurfaceDe(handle),bou,(xgBnOutil[i]+hx)/larg,
 			(yhBnOutil+vy)/haut,TaillePetite,TypExp,ColExp);
 		end;
 	brush.style:=bsclear;
@@ -316,8 +316,8 @@ begin memo1.selectAll;end;
 {-----------------------------------------------------------------}
 procedure TGEFenEditCom.PaintBox1Paint(Sender: TObject);
 begin with paintBox1.canvas do begin
-setTexteCoul(handle,NoirFR);SetFontTailleEtType(TailleNormale,Normal);
-if OKsyntax then expformTexteColExpColTxtTypExpTypTxtTaille(handle,
+setTexteCoul(SurfaceDe(handle),NoirFR);SetFontTailleEtType(TailleNormale,Normal);
+if OKsyntax then expformTexteColExpColTxtTypExpTypTxtTaille(SurfaceDe(handle),
 	copieTexte,0,(5-yHaut)/haut,noirFR,noirFR,normal,normal,TailleNormale);
 end;end;
 {-----------------------------------------------------------------}

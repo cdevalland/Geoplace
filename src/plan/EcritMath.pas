@@ -40,10 +40,10 @@ unit EcritMath;
 
 interface
 uses LCLIntf, LCLType, LMessages,SysUtils,
-  baseType,BaseProc,Destext,Arbana,Desexp, Types, WinCompat;
+  baseType,BaseProc,Destext,Arbana,Desexp, Types, WinCompat, SurfaceDessin;
 
-Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
-Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
+Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:TSurfaceDessin;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
+Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:TSurfaceDessin;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
 Function HauteurExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;
 Function AudessusExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;
 Function AudessousExpression(Expression:Pchar;IndicTaille:byte):longint;stdcall;
@@ -188,13 +188,13 @@ end;
 
 {--------------------------------------------------------------------------------------------------}
 
-Procedure EcritMatrice(hFenetre:hwnd;DC:hDC;Expression:Pchar;ht,vt:real;CouleurRVB:integer;Taille:FontTaille);
+Procedure EcritMatrice(hFenetre:hwnd;DC:TSurfaceDessin;Expression:Pchar;ht,vt:real;CouleurRVB:integer;Taille:FontTaille);
 var NumeroLigne,NumeroColonne,FinColonne,NbColonnes,NbLignes,HauteurFenetre,HauteurMatrice:integer;
     E,E1,Exposant:string;MatriceChaines:Array[1..NbMaxLig,1..NbMaxCol]of string;
     LargeursColonnes,HauteursLignes,AudessusCommun:Array[1..NbMaxLig]of integer;
     Erreur:Boolean;X,Y,CorrectionHauteur:real;R:TRect;Fermant:Char;audessus,audessous,longueur:integer;OKsyntax:boolean;
 
-procedure BarreVerticale(DC:hDC;x,y,Taille:real;col:integer);
+procedure BarreVerticale(DC:TSurfaceDessin;x,y,Taille:real;col:integer);
 {pour déterminants en ht,vt}
 var oldBkMode:integer;
 begin
@@ -402,7 +402,7 @@ Function LargeurExpression(Expression:Pchar;IndicTaille:byte):integer;stdcall;
   If result<0 then Result:=0;
  end;
 {--------------------------------------------------------------------------------------------------}
-Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
+Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:TSurfaceDessin;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
 var  R:TRect;CorrigeHaut,Position:real;Taille:FontTaille;audessus,audessous,longueur:integer;
 OKsyntax:boolean;TypExp,TypTexte:FontType;couleurRVB:integer;
  begin couleurRVB:=coulRVBdeNonRVB(couleur); TypTexte:=normal;
@@ -460,7 +460,7 @@ OKsyntax:boolean;TypExp,TypTexte:FontType;couleurRVB:integer;
    end;
   end;
 {--------------------------------------------------------------------------------------------------}
-Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
+Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:TSurfaceDessin;Expression:Pchar;Couleur,IndicTaille:byte);stdcall;
 var  R:TRect;CorrigePourWord,Position:real;Taille:FontTaille;audessus,audessous,longueur:integer;
 OKsyntax:boolean;E:string;TypExp:FontType;couleurRVB:integer;
  begin couleurRVB:=coulRVBdeNonRVB(couleur);

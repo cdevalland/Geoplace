@@ -38,7 +38,7 @@ unit GEfenRap;
 interface
 uses
 	LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
-	BaseProc,basetype,gcconst,Geconst,GPGEimpor,GEatome,GEtype,GEanobj,GESelect,GEnumero, Types, WinCompat;
+	BaseProc,basetype,gcconst,Geconst,GPGEimpor,GEatome,GEtype,GEanobj,GESelect,GEnumero, Types, WinCompat, SurfaceDessin;
 
 const NbItemMax=NbOCmax+5;{marge pour les sous-titres}
 type
@@ -95,7 +95,7 @@ procedure TGERappels.ListBox1DrawItem(Control: TWinControl;
 begin with listBox1.canvas,ItemChaineMath[Index]^ do begin
 pen.color:=clWhite;brush.color:=clWhite;brush.style:=bsSolid;
 with rect do rectangle(left,top,right,bottom);
-Dessine(ListBox1.Canvas.Handle,Rect.left+10,Rect.top-AudessusG,bleuCR,bleuCR);end;end;
+Dessine(SurfaceDe(ListBox1.Canvas.Handle),Rect.left+10,Rect.top-AudessusG,bleuCR,bleuCR);end;end;
 {-----------------------------------------------------------------}
 procedure TGErappels.FormResize(Sender: TObject);
 begin ListBox1.Width:=Width-8;ListBox1.height:=height-24;end;

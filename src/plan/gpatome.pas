@@ -38,7 +38,7 @@ unit GPatome;
 interface
 uses LCLIntf, LCLType, LMessages,SysUtils,Dialogs,Forms,GCconst,GPconst,BaseType,BaseProc,fenExpr,
 	GPchainesFrancais,GPChainesAnglais,GPchainesAllemand,GPchainesEspagnol,GPchainesItalien,
-  Destext,Desexp,Arbana,graphics,clipbrd, Types, WinCompat;
+  Destext,Desexp,Arbana,graphics,clipbrd, Types, WinCompat, SurfaceDessin;
 
 type
 	PphraseEclatee=^TphraseEclatee;
@@ -888,7 +888,7 @@ result:=true;
 DC:=createMetafile(nil);SetMapMode(DC,MM_ANISOTROPIC);
 SetWindowOrg(DC,0,0);SetWindowExt(DC,xL,yB-yH);
 setSaveDCautorise(false);
-expformTexte(DC,texte,0,-yH/haut);
+expformTexte(SurfaceDe(DC),texte,0,-yH/haut);
 setSaveDCautorise(true);
 memo:=globalAlloc(Gmem_discardable or Gmem_Moveable,16);meta:=globalLock(memo);
 with meta^ do begin mm:=mm_AnIsotropic;xExt:=27*xL;yExt:=27*(yB-yH);
@@ -907,7 +907,7 @@ if yB-yH>900 then begin
 result:=true;
 bitmapAcopier:=Tbitmap.create;
 bitmapAcopier.width:=xL;bitmapAcopier.Height:=yB-yH;
-expformTexte(bitmapAcopier.canvas.handle,texte,0,-yH/haut);
+expformTexte(SurfaceDe(bitmapAcopier.canvas.handle),texte,0,-yH/haut);
 bitmapAcopier.saveToClipBoardFormat(MyFormat,Adata,Apalette);
 clipboard.SetAsHandle(MyFormat,Adata);
 bitmapAcopier.free;

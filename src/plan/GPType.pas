@@ -37,7 +37,7 @@ unit GPType;
 
 interface
 uses LCLIntf, LCLType, LMessages,math,classes,graphics,GCConst,GPconst,baseType,BaseProc,
-	GPatome,Destext,GPbasCal,Gpenscm,GPnumero,fenExpr, Types, WinCompat;
+	GPatome,Destext,GPbasCal,Gpenscm,GPnumero,fenExpr, Types, WinCompat, SurfaceDessin;
 
 
 type
@@ -390,7 +390,7 @@ type
 		Araffiner:boolean;{signale à dessineFigure d'avoir à améliorer
 												l'affichage des lettres}
 		CadreDessin:HRgn;
-		DCdeLaFigure:HDC;DCenService,
+		DCdeLaFigure:TSurfaceDessin;DCenService,
 		crayonCree,PinceauCree:boolean;
 		fenetre,FenetreControle,fenetreInterne,fenetrePageHTML:hwnd;
     {Il s'agit des handle fournis par Windows et non pas des objets delphi.

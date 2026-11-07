@@ -37,7 +37,7 @@ unit GPEimpor;
 
 {unite d'importation pour Geoplan-Geospace}
 interface
-uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, WinCompat;
+uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, WinCompat, SurfaceDessin;
 
 const {dllPlan='GP32.DLL';dllEspace='GE32.DLL';{}
       dllPlan='Geoplan.dll';dllEspace='Geospace.dll';{}
@@ -207,7 +207,7 @@ function GEInstalleTexteFigureNouvelle(nomComplet:string):boolean;
 begin result:=GEexeTex.GEInstalleTexteFigureNouvelle(nomComplet);end;
 
 procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
-begin Desexp.expformTexte(DC,texte,ht,vt);end;
+begin Desexp.expformTexte(SurfaceDe(DC),texte,ht,vt);end;
 
 procedure imprimeFigureGeoplace;
 begin fenExpr.imprimeFigureGeoplace;end;

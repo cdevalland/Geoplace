@@ -38,7 +38,7 @@ unit GPDesFig;
 interface
 uses LCLIntf, LCLType, LMessages,math,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,
 clipbrd,{provisoire}
-	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,fenExpr, Types, WinCompat;
+	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,fenExpr, Types, WinCompat, SurfaceDessin;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;var pourFigurePassive:boolean;
 
@@ -558,7 +558,7 @@ if (tracesArafraichir<>nil)and(El[num]<>nil)and Alaisser and not
  with PtracesArafraichir(tracesArafraichir)^ do begin
   DCdeLaFigure:=tracesDC;enregistrementTraceEnCours:=true;
   dessineObjet(fig,num);
-  enregistrementTraceEnCours:=false;DCdeLaFigure:=0;
+  enregistrementTraceEnCours:=false;DCdeLaFigure:=nil;
 	if nombreDeTraces<60000 then inc(nombreDeTraces);
 	if ElAraf[num]=nil then newElementArafraichir(fig,num,ElAraf[num]);
 	if ElAraf[num]<>nil then case genre of
@@ -644,9 +644,7 @@ if tracesArafraichir<>nil then begin
 	with PtracesArafraichir(tracesArafraichir)^ do begin
   	for i:=premOC to NbOC do
 			if ElAraf[i]<>nil then	disposeElementArafraichir(fig,i,ElAraf[i]);
-    SelectObject(TracesDC,OldTracesBitmap);
-		DeleteDC(TracesDC);
-		DeleteObject(TracesBitmap);
+    TracesDC.Free;{portage : surface image au lieu d'un DC mémoire et de son bitmap}
     end;
 	dispose(PtracesArafraichir(tracesArafraichir));
 	tracesArafraichir:=nil;end;
@@ -661,12 +659,8 @@ prepareDessin(fig);
 with PtracesArafraichir(tracesArafraichir)^ do begin
 	for i:=premOC to 255 do ElAraf[i]:=nil;NombreDeTraces:=0;
   largTraces:=largCadre;hautTraces:=hautCadre;
-  TracesDC:=GetDC(0);
-	TracesBitMap:=createCompatibleBitMap(TracesDC,largTraces,hautTraces);
-  releaseDC(0,TracesDC);
-  TracesDC:=createCompatibleDC(0);
-  oldTracesBitMap:=SelectObject(TracesDC,TracesBitMap);
-	DCdeLaFigure:=tracesDC;dessineFondFigure(fig);DCdeLaFigure:=0;
+  TracesDC:=CreeSurfaceImage(largTraces,hautTraces);
+	DCdeLaFigure:=tracesDC;dessineFondFigure(fig);DCdeLaFigure:=nil;
   correctionEnCours:=false;
 end;end;end;
 {-----------------------------------------------------------------}
@@ -799,14 +793,14 @@ procedure DisposeBlocdessin(var P:pointer);
 var i:byte;
 begin if P=nil then exit;with PblocDessin(P)^ do begin for i:=4 to 255 do
 	disposeElementAdessiner(EL[i]);
-  if bitmapAdessiner<>nil then bitmapAdessiner.free;end;
+  if bitmapAdessiner<>nil then bitmapAdessiner.free;surfaceAdessiner.free;end;
 dispose(PblocDessin(P));P:=nil;end;
 {-----------------------------------------------------------------}
 procedure NewBlocDessin(var P:pointer);
 var i:byte;
 begin if P<>nil then disposeBlocDessin(P);
 P:=New(PblocDessin);with PblocDessin(P)^ do begin
-for i:=4 to 255 do EL[i]:=nil;bitmapAdessiner:=nil;
+for i:=4 to 255 do EL[i]:=nil;bitmapAdessiner:=nil;surfaceAdessiner:=nil;
 for i:=premOC to 255 do cadre[i].cadreHS:=true;end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessin(fig:PfigureGeoplan);
@@ -833,10 +827,15 @@ procedure dessineFigureDansBitmapAdessiner(fig:PfigureGeoplan);
 begin with fig^,PblocDessin(blocAdessiner)^ do begin
 if bitmapAdessiner=nil then bitmapAdessiner:=Tbitmap.create;
 if (bitmapAdessiner.width<>largCadre)or(bitmapAdessiner.height<>hautCadre) then begin
-  bitmapAdessiner.width:=largCadre;bitmapAdessiner.height:=hautCadre;end;
-DCdeLaFigure:=bitmapAdessiner.canvas.handle;
+  bitmapAdessiner.width:=largCadre;bitmapAdessiner.height:=hautCadre;
+  FreeAndNil(surfaceAdessiner);end;
+{portage : dessin dans la surface, puis recopie dans le TBitmap utilisé par le reste du programme}
+if surfaceAdessiner=nil then surfaceAdessiner:=CreeSurfaceImage(largCadre,hautCadre);
+DCdeLaFigure:=surfaceAdessiner;
 setSaveDCAutorise(false);dessineFigure(fig);setSaveDCAutorise(true);
-DCdeLafigure:=0;end;end;
+DCdeLaFigure:=nil;
+BitBlt(bitmapAdessiner.canvas.handle,0,0,largCadre,hautCadre,surfaceAdessiner,0,0,SRCCOPY);
+end;end;
 {-----------------------------------------------------------------}
 procedure metAjourFenetre(fig:PfigureGeoplan);
 begin with fig^ do begin dessineFigureDansBitMapAdessiner(fig);
@@ -952,15 +951,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure corrigeBitMapTraces(fig:PfigureGeoplan);
 begin with fig^,PtracesArafraichir(tracesArafraichir)^ do begin
-SelectObject(TracesDC,OldTracesBitmap);DeleteDC(TracesDC);DeleteObject(TracesBitmap);
+TracesDC.Free;
 largTraces:=largCadre;hautTraces:=hautCadre;
-TracesDC:=GetDC(0);
-TracesBitMap:=createCompatibleBitMap(TracesDC,largTraces,hautTraces);
-releaseDC(0,TracesDC);
-TracesDC:=createCompatibleDC(0);
-oldTracesBitMap:=SelectObject(TracesDC,TracesBitMap);
+TracesDC:=CreeSurfaceImage(largTraces,hautTraces);
 DCdeLaFigure:=tracesDC;calculeCadresEcran(fig);dessineFondFigure(fig);
-correctionEnCours:=true;rafraichitTraces(fig);DCdeLaFigure:=0;
+correctionEnCours:=true;rafraichitTraces(fig);DCdeLaFigure:=nil;
 end;end;
 {-----------------------------------------------------------------}
 procedure AppliqueNouveauCadre(fig:PfigureGeoplan);
@@ -1052,9 +1047,9 @@ if pourFigurePassive then begin
   metaFileAcopier:=Tmetafile.create;
 	metafileAcopier.width:=largCadre;metafileAcopier.height:=hautCadre;
   metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-	DCdeLaFigure:=metafileCanvasAcopier.Handle;copieEnCours:=true;
+	DCdeLaFigure:=SurfaceDe(metafileCanvasAcopier.Handle);copieEnCours:=true;
   setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-	DCdeLaFigure:=0;copieEnCours:=false;
+	DCdeLaFigure:=nil;copieEnCours:=false;
   metafileCanvasAcopier.free;
   metafileAcopier.SaveToClipboardFormat(MyFormat,Adata,Apalette);
 	clipboard.SetAsHandle(MyFormat,Adata);
@@ -1071,9 +1066,9 @@ metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
   {création et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-DCdeLaFigure:=metafileCanvasAcopier.Handle;copieEnCours:=true;
+DCdeLaFigure:=SurfaceDe(metafileCanvasAcopier.Handle);copieEnCours:=true;
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DCdeLaFigure:=0;copieEnCours:=false;
+DCdeLaFigure:=nil;copieEnCours:=false;
 	{transfert, calcul de l'échelle et libérations}
 metafileCanvasAcopier.free;
 GetEnhMetaFileHeader(metaFileAcopier.handle, Sizeof(EMFHeader), @EMFHeader);
@@ -1088,13 +1083,13 @@ metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
   {création et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-DCdeLaFigure:=metafileCanvasAcopier.Handle;
+DCdeLaFigure:=SurfaceDe(metafileCanvasAcopier.Handle);
 copieEnCours:=true;EchelleSpecialeEnCours:=true;
 optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
 calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
 SetWindowOrgEx(DCdeLaFigure,cadreTotal.left,cadreTotal.top,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DCdeLaFigure:=0;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
+DCdeLaFigure:=nil;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
 calculeCadresEcran(fig);{remise en état des cadres de clipping}
 {transfert, copie et libérations}
 metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
@@ -1135,13 +1130,13 @@ ADC:=GetDC(fenetre);
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,ADC);
 ReleaseDC(0,ADC);
 {dessin dans le metafileCanvas}
-DCdeLaFigure:=metafileCanvasAcopier.Handle;
+DCdeLaFigure:=SurfaceDe(metafileCanvasAcopier.Handle);
 copieEnCours:=true;
 calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
 SetWindowOrgEx(DCdeLaFigure,gaucheAimprimerCopier,
 	hautAimprimerCopier,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DCdeLaFigure:=0;copieEnCours:=false;
+DCdeLaFigure:=nil;copieEnCours:=false;
 calculeCadresEcran(fig);{remise en état des cadres de clipping}
 {transfert, copie et libérations}
 metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}

@@ -39,7 +39,7 @@ interface
 uses LCLIntf, LCLType, LMessages,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,
 		 GPbasCal,GPType,GPconstr,GPpredes,GPDesFig,GPpremob,
 		 gpctexpr,gpCtrl,gpAtome,gPcreObj,gpExeTex,GPclose,GPfrigo,GPmodele,
-		 gpmenu,GPfenCom,GPfenRap, Types, WinCompat;
+		 gpmenu,GPfenCom,GPfenRap, Types, WinCompat, SurfaceDessin;
 
 var fenetreGeoplanw:Hwnd;{<>O si geoplanw est déjà ouvert}
 		parametresGeoplanw:string;{pour geoplanw de la part de geoplanw-bis}
@@ -185,7 +185,7 @@ begin new(fig);with fig^ do begin largCadre:=largeur;hautCadre:=hauteur;
 couleurFond:=blancCR;
 initFigureSansBlocDessin(fig);newBlocDessin(blocAdessiner);
 if executeTexteFigure(fig,texte,1)<>0 then begin detruitfigure(fig);exit;end;
-DCdeLaFigure:=DCfourni;
+DCdeLaFigure:=SurfaceDe(DCfourni);
 dessinPartiel:=true;
 decalageHorizontal:=Xgauche;decalageVertical:=Yhaut;
 prepareDessin(fig);
@@ -193,7 +193,7 @@ OffSetWindowOrg(DCdeLaFigure,-decalageHorizontal,-decalageVertical);
 dessineFigure(fig);
 dessinPartiel:=false;
 OffSetWindowOrg(DCdeLaFigure,decalageHorizontal,decalageVertical);
-DCdeLaFigure:=0;
+DCdeLaFigure:=nil;
 detruitfigure(fig);
 end;end;
 {-----------------------------------------------------------------}
@@ -204,7 +204,7 @@ initFigureSansBlocDessin(fig);newBlocDessin(blocAdessiner);
 largCadre:=largeur;hautCadre:=hauteur;
 if executeTexteFigure(fig,texte,1)<>0 then begin detruitfigure(fig);exit;end;
 prepareDessin(fig);
-{DCdeLaFigure:=DCfourni;dessineFigure(fig);DCdeLaFigure:=0;}
+{DCdeLaFigure:=DCfourni;dessineFigure(fig);DCdeLaFigure:=nil;}
 dessineFigureDansBitmapAdessiner(fig);
 bitBlt(DCfourni,Xgauche,Yhaut,largeur,hauteur,
 	PblocDessin(blocAdessiner)^.bitmapAdessiner.canvas.handle,0,0,SRCcopy);

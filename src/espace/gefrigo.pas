@@ -38,7 +38,7 @@ unit GEfrigo;
 interface
 uses LCLIntf, LCLType, LMessages,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,
 	GEctexpr,GEpreDes,GEDesFig,GEatome,GEtexFig,GEexetex,GElibre,GEcovex2
-	,GEmenu,GEfonction,GEmodele,GPGEimpor,GEmaillage, Types, WinCompat;
+	,GEmenu,GEfonction,GEmodele,GPGEimpor,GEmaillage, Types, WinCompat, SurfaceDessin;
 
 const numCRTime=13;
 
@@ -115,7 +115,7 @@ planIsoleHS:=false;VuePlanIsole:=false;
 planDeFaceMaintenu:=false;
 XorigRel:=0.5;YorigRel:=0.5;
 initialisationCoefficientsPourDessin(fig);
-DC:=0;
+DC:=nil;
 UniteDeLongueurEnCours:=numUxyz;RepereEnCours:=numRxyz;DegresEnCours:=false;
 commandeEnCours:=0;CommandePrecedente:=0;
 numObjetAModifier:=0;

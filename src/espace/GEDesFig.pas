@@ -38,7 +38,7 @@ unit GEDesFig;
 interface
 uses LCLIntf, LCLType, LMessages,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat;
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceDessin;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}
@@ -121,7 +121,8 @@ type {** types pour le dessin définitif **}
        hauteurHistorique,ligneHistorique,hautHistorique,basHistorique:integer;
        OkSyntaxHistorique:boolean;
 			 EL:array[premDessinable..255] of  Pointer;{4x252=1004 octets}
-       bitmapAdessiner:Tbitmap; 
+       bitmapAdessiner:Tbitmap;
+       surfaceAdessiner:TSurfaceDessin;{portage : image où la figure est dessinée, recopiée ensuite dans bitmapAdessiner} 
 			 end;
 					{14x200+4x400=5200 octets}
 
@@ -184,7 +185,7 @@ procedure sablier(fenetre:Hwnd); export;
 procedure finSablier(fenetre:Hwnd); export;
 function LeSablierEstEnCours:boolean; export;
 function raffineAffichageDesNoms(fig:PfigureGeospace):boolean;
-function PbAvecAffichages(aDC:hDC;fig:PfigureGeospace):byte;export;
+function PbAvecAffichages(aDC:TSurfaceDessin;fig:PfigureGeospace):byte;export;
 procedure appliqueOrientation(fig:PfigureGeospace;angV,angH,angF:real); export;
 procedure transmetOrientation(fig:PfigureGeospace);
 procedure initialisationCoefficientsPourDessin(fig:PfigureGeospace);
@@ -272,7 +273,7 @@ end;end;
 
 	 {******  PROCEDURES DE TRACE  (indépendantes de la figure) }
 
-procedure line(DC:HDC;X1,Y1,X2,Y2:integer);
+procedure line(DC:TSurfaceDessin;X1,Y1,X2,Y2:integer);
 begin moveTo(DC,X1,Y1);lineTo(DC,X2,Y2);end;
 {-----------------------------------------------------------------}
 function longueurNom(nom:chaine10):byte;
@@ -288,7 +289,7 @@ if (lr>2)and(nom[2] in ['''','"']) then dec(largeur,larg);
 if ((lr=2)and not(nom[2] in ['''','"']))or(lr>2) then inc(hauteur,haut div 2);
 end;
 {-----------------------------------------------------------------}
-procedure marqueNom(DC:HDC;Xnom,Ynom:integer;nom:mot;alias,enGros:boolean);
+procedure marqueNom(DC:TSurfaceDessin;Xnom,Ynom:integer;nom:mot;alias,enGros:boolean);
 var posi,dcai:byte;{dernier caractère avant indice}
 begin 
 if alias then begin
@@ -528,14 +529,14 @@ var i:byte;
 begin if P=nil then exit;
 with PblocDessin(P)^ do begin for i:=premDessinable to 255 do
 	disposeElementAdessiner(EL[i]);
-  if bitmapAdessiner<>nil then bitmapAdessiner.free;end;
+  if bitmapAdessiner<>nil then bitmapAdessiner.free;surfaceAdessiner.free;end;
   dispose(PblocDessin(P));P:=nil;end;
 {-----------------------------------------------------------------}
 procedure NewBlocDessin(var P:pointer);
 var i:byte;
 begin if P<>nil then disposeBlocDessin(P);
 P:=New(PblocDessin);with PblocDessin(P)^ do begin
-enregistrementEnCours:=false;bitmapAdessiner:=nil;
+enregistrementEnCours:=false;bitmapAdessiner:=nil;surfaceAdessiner:=nil;
 for i:=premDessinable to 255 do EL[i]:=nil;
 end;end;
 {-----------------------------------------------------------------}
@@ -646,7 +647,7 @@ if EchelleSpecialeEnCours then corrigeSpecialH(cadreGraphique) else corrige(cadr
 corrige(cadreTotal);
 end;end;
 {-----------------------------------------------------------------}
-procedure placeChiffres(DC:HDC;texte:chaine10;directionAxe:byte;
+procedure placeChiffres(DC:TSurfaceDessin;texte:chaine10;directionAxe:byte;
 												var placeTexte:Tpoint);
 {à l'entrée, placeTexte doit correspondre au point sur l'axe}
 var largeur,hauteur:word;
@@ -673,14 +674,14 @@ if XV*YV>0{montant} then codeDirectionAxe:=3 else codeDirectionAxe:=4;
 end else {faible pente}
 if XV*YV>0{montant} then codeDirectionAxe:=5 else codeDirectionAxe:=6;end;
 {-----------------------------------------------------------------}
-procedure ecritTexteXY(DC:HDC;texte:mot;X,Y:integer);
+procedure ecritTexteXY(DC:TSurfaceDessin;texte:mot;X,Y:integer);
 begin emessG(DC,texte,X,Y);
 {textOut(DC,x,y,@texte[1],length(texte));}end;
 {-----------------------------------------------------------------}
-procedure ecritTexte(DC:HDC;texte:mot;place:Tpoint);
+procedure ecritTexte(DC:TSurfaceDessin;texte:mot;place:Tpoint);
 begin with place do ecritTexteXY(DC,texte,x,y);end;
 {-----------------------------------------------------------------}
-procedure CalculeEchelleAAppliquerImpression(aDC:hDC;fig:PFigureGeospace);
+procedure CalculeEchelleAAppliquerImpression(aDC:TSurfaceDessin;fig:PFigureGeospace);
 var largPagMm,largPagPix:word;{attention DC est le nom du DC de fig}
 begin with fig^ do begin
 	{on recherche la largeur de la feuille}
@@ -692,7 +693,7 @@ begin with fig^ do begin
 	else echelleAAppliquer:=(copieImpressionMMdefaut/largCadre)*(largPagPix/largPagMm)/3;
 end;end;
 {-----------------------------------------------------------------}
-function PbAvecAffichages(aDC:hDC;fig:PfigureGeospace):byte;
+function PbAvecAffichages(aDC:TSurfaceDessin;fig:PfigureGeospace):byte;
 {valeurs: 0 si pas de pb, 1 si affichages trop serrés et 2 si la cloison est trop haute,}
 {fonction utilisée pour l'impression ou la copie}
 var i,j,NbAff:byte;
@@ -738,36 +739,36 @@ function pointDehors(X,Y:integer):boolean;
 begin with cadreEnCours do
 pointDehors:=(X<left)or(X>right)or(Y<top)or(Y>bottom);end;
 {-----------------------------------------------------------------}
-procedure lineSi(DC:HDC;X1,Y1,X2,Y2:integer);
+procedure lineSi(DC:TSurfaceDessin;X1,Y1,X2,Y2:integer);
 begin if interLigneRectangle(X1,Y1,X2,Y2,cadreEnCours)>0 then line(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
-procedure lineCorrige(DC:HDC;X1,Y1,X2,Y2:integer);
+procedure lineCorrige(DC:TSurfaceDessin;X1,Y1,X2,Y2:integer);
 begin if echelleSpecialeEnCours then begin appliqueEchelleXY(X1,Y1);
 appliqueEchelleXY(X2,Y2);end;lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
-procedure lineCorrigePC(DC:HDC;pc1,pc2:TpointDeCourbe);
+procedure lineCorrigePC(DC:TSurfaceDessin;pc1,pc2:TpointDeCourbe);
 var X1,Y1,X2,Y2:integer;
 begin appliqueEchellePC(pc1,X1,Y1);appliqueEchellePC(pc2,X2,Y2);
 lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
-procedure lineCorrigeSpecial(DC:HDC;X1,Y1,X2,Y2:integer);
+procedure lineCorrigeSpecial(DC:TSurfaceDessin;X1,Y1,X2,Y2:integer);
 {Pour une cloison à ne pas déplacer verticalement malgré l'échelle spéciale}
 begin if echelleSpecialeEnCours then begin appliqueEchelleX(X1);
 appliqueEchelleX(X2);end;lineSi(DC,X1,Y1,X2,Y2);end;
 {-----------------------------------------------------------------}
-procedure lineCorrigeImpression(DC:HDC;X,Y,dX,dY:integer);
+procedure lineCorrigeImpression(DC:TSurfaceDessin;X,Y,dX,dY:integer);
 {Pour les traits de graduation : on ne fait pas l'homothétie sur le dX et dY}
 begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);
  lineSi(DC,X,Y,X+dX,Y+dY);end;
 {-----------------------------------------------------------------}
-procedure dessinePartiesVisiblesDeLigneEmiettee(DC:HDC;ligneEmiettee:PligneEmiettee);
+procedure dessinePartiesVisiblesDeLigneEmiettee(DC:TSurfaceDessin;ligneEmiettee:PligneEmiettee);
 var i:byte;
 begin with ligneEmiettee^ do begin i:=1;if debutCache then inc(i);
 while i<=NbBouts do begin
 lineCorrige(DC,Xec[i-1],Yec[i-1],Xec[i],Yec[i]);inc(i,2);end;
 end;end;
 {-----------------------------------------------------------------}
-procedure linePointilleAlaMain(DC:HDC;X1,Y1,X2,Y2:integer);
+procedure linePointilleAlaMain(DC:TSurfaceDessin;X1,Y1,X2,Y2:integer);
 var no:real;i,NbBouts:word;xbout,ybout,xx1,yy1:real;
 begin appliqueEchelleXY(X1,Y1);appliqueEchelleXY(X2,Y2);
 if interLigneRectangle(X1,Y1,X2,Y2,cadreEnCours)=0 then exit;
@@ -780,7 +781,7 @@ for i:=1 to NbBouts do begin xx1:=X1+xbout*(2*i-1);yy1:=Y1+yBout*(2*i-1);
 		round(xx1+0.8*xbout),round(yy1+0.8*ybout));end;
 end;
 {-----------------------------------------------------------------}
-procedure dessinePartiesCacheesDeLigneEmiettee(DC:HDC;ligneEmiettee:PligneEmiettee);
+procedure dessinePartiesCacheesDeLigneEmiettee(DC:TSurfaceDessin;ligneEmiettee:PligneEmiettee);
 var i:byte;
 begin with ligneEmiettee^ do begin i:=2;if debutCache then dec(i);
 while i<=NbBouts do begin if echelleSpecialeEnCours then
@@ -788,7 +789,7 @@ while i<=NbBouts do begin if echelleSpecialeEnCours then
 	else lineCorrige(DC,Xec[i-1],Yec[i-1],Xec[i],Yec[i]);inc(i,2);end;
 end;end;
 {-----------------------------------------------------------------}
-procedure dessineLigneEmiettee(fig:PfigureGeospace;DC:HDC;epaisseur:integer;
+procedure dessineLigneEmiettee(fig:PfigureGeospace;DC:TSurfaceDessin;epaisseur:integer;
 	col:longint;ligneEmiettee:PligneEmiettee);
 begin with fig^,ligneEmiettee^ do begin
 dessinePartiesVisiblesDeLigneEmiettee(DC,ligneEmiettee);
@@ -797,16 +798,16 @@ if partiesCacheesEnPointille then begin
 	dessinePartiesCacheesDeLigneEmiettee(DC,ligneEmiettee);end;
 end;end;
 {-----------------------------------------------------------------}
-procedure ecritTexteXYCorrige(DC:HDC;texte:mot;X,Y:integer);
+procedure ecritTexteXYCorrige(DC:TSurfaceDessin;texte:mot;X,Y:integer);
 begin if pointDehors(X,Y) then exit;if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);
 ecritTexteXY(DC,texte,X,Y);end;
 {-----------------------------------------------------------------}
-procedure ecritTexteCorrige(DC:HDC;texte:mot;place:Tpoint);
+procedure ecritTexteCorrige(DC:TSurfaceDessin;texte:mot;place:Tpoint);
 begin if echelleSpecialeEnCours then with place do appliqueEchelleXY(X,Y);
 ecritTexte(DC,texte,place);end;
 {-----------------------------------------------------------------}
 {-----------------------------------------------------------------}
-procedure rectangleCorrige(DC:HDC;X1,Y1,X2,Y2:integer;Aremplir:boolean);
+procedure rectangleCorrige(DC:TSurfaceDessin;X1,Y1,X2,Y2:integer;Aremplir:boolean);
 var rect1,rect2:Trect;
 begin if echelleSpecialeEnCours then begin appliqueEchelleXY(X1,Y1);
 	appliqueEchelleXY(X2,Y2);end;
@@ -825,7 +826,7 @@ if intersectRect(rect2,rect1,cadreEnCours) then begin  {D2}
 	end;
 end;
 {-----------------------------------------------------------------}
-procedure polyedrCorrige(DC:Hdc;P:PpolyedreAdessiner;fig:PfigureGeospace;
+procedure polyedrCorrige(DC:TSurfaceDessin;P:PpolyedreAdessiner;fig:PfigureGeospace;
 	epaisseur:integer;col:longint);
 var i,j:byte;
 begin with fig^,P^ do begin
@@ -841,7 +842,7 @@ if partiesCacheesEnPointille and not filDeFer and(NbObjetsCachants>0)
 	end;
 end;end;
 {-----------------------------------------------------------------}
-{procedure polyLigneCorrige(DC:Hdc;P:PpolyLigneAdessiner;fig:PfigureGeospace;
+{procedure polyLigneCorrige(DC:TSurfaceDessin;P:PpolyLigneAdessiner;fig:PfigureGeospace;
 	epaisseur:integer;col:longint);
 var i,j:byte;
 begin with fig^,P^ do begin
@@ -854,11 +855,11 @@ if partiesCacheesEnPointille and not filDeFer and(NbObjetsCachants>0)
 	end;
 end;end;
 {-----------------------------------------------------------------}
-procedure marqueNomCorrige(DC:HDC;X,Y:integer;nom:mot;alias,enGros:boolean);
+procedure marqueNomCorrige(DC:TSurfaceDessin;X,Y:integer;nom:mot;alias,enGros:boolean);
 begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);if pointDehors(X,Y) then exit;
 marqueNom(DC,X,Y,nom,alias,enGros);end;
 {-----------------------------------------------------------------}
-procedure marqueNomPointImpression(DC:HDC;Pt,Pn:TPoint;nom:mot;alias,enGros:boolean);
+procedure marqueNomPointImpression(DC:TSurfaceDessin;Pt,Pn:TPoint;nom:mot;alias,enGros:boolean);
 {on fait le changement avec EchelleAAppliquer sur Pt, mais de la même façon sur Pn}
 var xP,yP,dx,dy:integer;{coordonnées du point et du coin haut gauche du nom,
 écarts entre les deux}
@@ -867,7 +868,7 @@ if echelleSpecialeEnCours then appliqueEchelleXY(xP,yP);
 if pointDehors(xP,yP) then exit;
 marqueNom(DC,xP+dx,yP+dy,nom,alias,enGros);end;
 {-----------------------------------------------------------------}
-procedure marqueGraduationImpression(DC:HDC;Pt,Pn:TPoint;nom:chaine10);
+procedure marqueGraduationImpression(DC:TSurfaceDessin;Pt,Pn:TPoint;nom:chaine10);
 {on fait le changement avec EchelleAAppliquer sur Pt, mais de la même façon sur Pn}
 var xP,yP,dx,dy:integer;{coordonnées du point et du coin haut gauche du nom,
 écarts entre les deux}
@@ -875,14 +876,14 @@ begin xP:=Pt.X;yP:=Pt.Y;dx:=Pn.X-xP;dy:=Pn.Y-yP;
 if echelleSpecialeEnCours then appliqueEchelleXY(xP,yP);
 if pointDehors(xP,yP) then exit;ecritTexteXY(DC,nom,xP+dx,yP+dy);end;
 {-----------------------------------------------------------------}
-procedure setPixelCorrige(DC:HDC;X,Y:integer{;color:TcolorRef});
+procedure setPixelCorrige(DC:TSurfaceDessin;X,Y:integer{;color:TcolorRef});
 begin if echelleSpecialeEnCours then appliqueEchelleXY(X,Y);
 if pointDehors(X,Y) then exit;
  {if epaisseurPoint=1 then setPixel(DC,X,Y,color)
  else }line(DC,X,Y,X,Y);
 end;
 {-----------------------------------------------------------------}
-procedure setPointIsoleSurCourbeCorrige(DC:HDC;pc:TpointDeCourbe;color:TcolorRef);
+procedure setPointIsoleSurCourbeCorrige(DC:TSurfaceDessin;pc:TpointDeCourbe;color:TcolorRef);
 var X,Y:integer;
 begin with pc do begin appliqueEchellePC(pc,X,Y);if pointDehors(X,Y) then exit;
  setPixel(DC,X,Y,color);if not cache then rectangle(DC,X-1,Y-1,X+1,Y+1)
@@ -951,7 +952,7 @@ marqueNomCorrige(DC,xG2,yH-yHautAffichage,texteAafficher,true,true);
 EchelleSpecialeEnCours:=EchelleSpecialeEnCoursMemo;
 end;end;
 {-----------------------------------------------------------------}
-procedure DessinePoint(fig:PFigureGeospace;DC:hDC;X,Y,epaisseur:integer;col:longint);
+procedure DessinePoint(fig:PFigureGeospace;DC:TSurfaceDessin;X,Y,epaisseur:integer;col:longint);
 begin PrendCrayonPourPoint(fig,epaisseur,col);
 setPixelCorrige(DC,X,Y{,col});rendCrayon(fig);end;
 {-----------------------------------------------------------------}
@@ -1276,7 +1277,7 @@ end;end;
 procedure DessineObjet(fig:PfigureGeospace;num:byte);
 var coulD:longInt;coulLoc:integer;epaisseur:integer;
 begin with fig^,PblocDessin(blocAdessiner)^,PsegmentAdessiner(El[num])^
-	do if DC<>0 then begin setBkMode(DC,transparent);
+	do if DC<>nil then begin setBkMode(DC,transparent);
 coulLoc:=EGD.couleurRVB;if optionCopieNB then coulLoc:=noirFR;
 if GPtableDesVariablesPartagees^.fondNoirDansGeoplace and(coulLoc=noirFR) then coulLoc:=blancCR;
 setTexteCoul(DC,coulLoc);
@@ -1509,7 +1510,7 @@ var i:byte;rh,rv:integer;dernierAdessiner:byte;
 	FondNoirMemo:boolean;
 	couleurFondMemo:TcolorRef;oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
   theLogBrush:TlogBrush;ColTexte:integer;TypTexte,typExp:FontType;
-begin with fig^,PblocDessin(blocAdessiner)^ do if DC<>0 then begin cadreEnCours:=cadreTotal;
+begin with fig^,PblocDessin(blocAdessiner)^ do if DC<>nil then begin cadreEnCours:=cadreTotal;
 if copieEnCours then setSaveDCautorise(false);
 FondNoirMemo:=GPtableDesVariablesPartagees^.fondNoirDansGeoplace;
 couleurFondMemo:=couleurFond;
@@ -2088,10 +2089,15 @@ procedure dessineFigureDansBitmapAdessiner(fig:PfigureGeospace);
 begin with fig^,PblocDessin(blocAdessiner)^ do begin
 if bitmapAdessiner=nil then bitmapAdessiner:=Tbitmap.create;
 if (bitmapAdessiner.width<>largCadre)or(bitmapAdessiner.height<>hautCadre) then begin
-  bitmapAdessiner.width:=largCadre;bitmapAdessiner.height:=hautCadre;end;
-DC:=bitmapAdessiner.canvas.handle;
+  bitmapAdessiner.width:=largCadre;bitmapAdessiner.height:=hautCadre;
+  FreeAndNil(surfaceAdessiner);end;
+{portage : dessin dans la surface, puis recopie dans le TBitmap utilisé par le reste du programme}
+if surfaceAdessiner=nil then surfaceAdessiner:=CreeSurfaceImage(largCadre,hautCadre);
+DC:=surfaceAdessiner;
 SetSaveDCautorise(false);dessineFigure(fig);SetSaveDCautorise(true);
-DC:=0;end;end;
+DC:=nil;
+BitBlt(bitmapAdessiner.canvas.handle,0,0,largCadre,hautCadre,surfaceAdessiner,0,0,SRCCOPY);
+end;end;
 {-----------------------------------------------------------------}
 procedure miseAjourFenetre(fig:PfigureGeospace);
 begin with fig^ do begin dessineFigureDansBitMapAdessiner(fig);
@@ -2451,9 +2457,9 @@ begin with fig^,PblocDessin(blocAdessiner)^,GPtableDesVariablesPartagees^ do beg
   metaFileAcopier:=Tmetafile.create;
 	metafileAcopier.width:=largCadre;metafileAcopier.height:=hautCadre;
   metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-	DCdeLaFigure:=metafileCanvasAcopier.Handle;copieEnCours:=true;
+	DCdeLaFigure:=SurfaceDe(metafileCanvasAcopier.Handle);copieEnCours:=true;
   setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-	DCdeLaFigure:=0;copieEnCours:=false;
+	DCdeLaFigure:=nil;copieEnCours:=false;
   metafileCanvasAcopier.free;
   metafileAcopier.SaveToClipboardFormat(MyFormat,Adata,Apalette);
 	clipboard.SetAsHandle(MyFormat,Adata);
@@ -2468,9 +2474,9 @@ metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
   {création et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-DC:=metafileCanvasAcopier.Handle;copieEnCours:=true;
+DC:=SurfaceDe(metafileCanvasAcopier.Handle);copieEnCours:=true;
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DC:=0;copieEnCours:=false;
+DC:=nil;copieEnCours:=false;
 	{transfert, calcul de l'échelle et libérations}
 metafileCanvasAcopier.free;
 GetEnhMetaFileHeader(metaFileAcopier.handle, Sizeof(EMFHeader), @EMFHeader);
@@ -2485,13 +2491,13 @@ metafileAcopier.MMheight:=round(HauteurAimprimerCopier
   /LargeurAimprimerCopier*metafileAcopier.MMwidth);
   {création et dessin dans le metafileCanvas}
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,0);
-DC:=metafileCanvasAcopier.Handle;
+DC:=SurfaceDe(metafileCanvasAcopier.Handle);
 copieEnCours:=true;EchelleSpecialeEnCours:=true;
 optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
 calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
 SetWindowOrgEx(DC,cadreTotal.left,cadreTotal.top,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
-DC:=0;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
+DC:=nil;EchelleSpecialeEnCours:=false;copieEnCours:=false;optionCopieNB:=false;
 calculeCadresEcran(fig);{remise en état des cadres de clipping}
 {transfert, copie et libérations}
 metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}
@@ -2686,13 +2692,13 @@ ADC:=GetDC(fenetre);
 metafileCanvasAcopier:=TmetafileCanvas.create(metafileAcopier,ADC);
 ReleaseDC(0,ADC);
 {dessin dans le metafileCanvas}
-DC:=metafileCanvasAcopier.Handle;
+DC:=SurfaceDe(metafileCanvasAcopier.Handle);
 copieEnCours:=true;
 calculeCadresEcran(fig);{pour faire le changement d'échelle sur les cadres de clipping}
 SetWindowOrgEx(DC,gaucheAimprimerCopier,
 	hautAimprimerCopier,nil);{translation de l'origine}
 SetSaveDCautorise(false);dessineFigure(fig);SetSaveDCautorise(true);
-DC:=0;copieEnCours:=false;
+DC:=nil;copieEnCours:=false;
 calculeCadresEcran(fig);{remise en état des cadres de clipping}
 {transfert, copie et libérations}
 metafileCanvasAcopier.free;{cette libération transfère le dessin dans metafileAcopier}

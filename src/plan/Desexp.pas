@@ -53,19 +53,19 @@ Unit Desexp;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
- Uses Arbana,Partiesr,LCLIntf, LCLType, LMessages,Destext,BaseType,BaseProc,SysUtils, Types, WinCompat;
+ Uses Arbana,Partiesr,LCLIntf, LCLType, LMessages,Destext,BaseType,BaseProc,SysUtils, Types, WinCompat, SurfaceDessin;
 
-procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);export;
-{procedure ExpForm(DC:HDC;m:string;ht,vt:real);export;}
-procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;var
+procedure expformTexte(DC:TSurfaceDessin;texte:Pchar;ht,vt:real);export;
+{procedure ExpForm(DC:TSurfaceDessin;m:string;ht,vt:real);export;}
+procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;m:string;ht,vt:real;var
 					ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);export;
-procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+procedure GEexpformTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;colExp:integer);
-{procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+{procedure ExpFormTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					var TypExp:FontType;var colExp:integer);export;}
-procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
+procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;texte:Pchar;ht,vt:real;
 ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);export;
-{procedure ExpFormExterne(DC:HDC;m:string;ht,vt:real);
+{procedure ExpFormExterne(DC:TSurfaceDessin;m:string;ht,vt:real);
 cette procédure est destinée à la DLL Jeriko mais peut-être que...
 elle permet d'envoyer une chaine avec changement de type G pour gras S pour souligne
 et d pour les deux}
@@ -80,7 +80,7 @@ type PItemChaineMath=^TItemChaineMath;
 		LaChaine:ANSIstring;
 		{le texte proprement dit}
 		constructor init(m:ANSIstring);
-		Procedure Dessine(DC:HDC;x,y:real;ColExp,ColTexte:integer);
+		Procedure Dessine(DC:TSurfaceDessin;x,y:real;ColExp,ColTexte:integer);
 		end;
 
 Implementation
@@ -88,7 +88,7 @@ Implementation
 uses GCconst;
 var saveDCautorise:boolean;
 
- Procedure EcritArbre(DC:HDC;F:ParbreExt;Decalage,LaLigne:real);
+ Procedure EcritArbre(DC:TSurfaceDessin;F:ParbreExt;Decalage,LaLigne:real);
 
 	procedure Ecrit(P:Arbre;Decalage:real);
 	{dessine la formule de l'arbre P en P^.Colonne+Decalage, P^.Ligne
@@ -649,7 +649,7 @@ var saveDCautorise:boolean;
 	Ecrit(F^.Arb,Decalage);
  end;
 
-procedure OldExpFormTailleTypCol(DC:HDC;m:string;ht,vt:real;Taille:FontTaille;
+procedure OldExpFormTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
  var	TypExp:FontType;var colExp:integer);
 {la taille est fournie; les parties expressions, cad les parties entre \, sont dessinées dans le
 FontType TypExp et dans la couleur ColExp. Les autres sont écrites avec les
@@ -724,7 +724,7 @@ var F:PArbreExt;ii:byte;h:real;m1:string;	OldLogFont:TLogFont;ColTxt:integer;
 	ColExp:=GetTexteCoul(DC);
 end;
 
-procedure ExpFormTailleTypCol(DC:HDC;m:string;ht,vt:real;Taille:FontTaille;var TypExp:FontType;var colExp:integer);
+procedure ExpFormTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;var TypExp:FontType;var colExp:integer);
 {les parties expressions, cad les parties entre \, sont dessinées dans le
 FontType TypExp et dans la couleur ColExp. Les autres sont écrites avec les
 outils déterminés par le programme appelant; RETOURS-CHARIOT autorisés}
@@ -763,13 +763,13 @@ var	ii:byte;
  end;
 
 
-procedure ExpForm(DC:HDC;m:string;ht,vt:real);//TailleNormale, FonType: normal, couleur: celle du DC
+procedure ExpForm(DC:TSurfaceDessin;m:string;ht,vt:real);//TailleNormale, FonType: normal, couleur: celle du DC
 var TypExp:FontType;ColExp:integer;
  begin TypExp:=Normal;ColExp:=GetTexteCoul(DC);
 	ExpFormTailleTypCol(DC,m,ht,vt,TailleNormale,TypExp,ColExp);
  end;
 
-procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;var
+procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;m:string;ht,vt:real;var
 					ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);
 {ColExp, TypExp: couleur et FontType pour les expressions.
  ColTxt et TypTxt pour les parties en texte}
@@ -785,7 +785,7 @@ procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;var
 	if saveDCautorise then RestoreDC(DC,-1);
  end;
 
-procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);//TailleNormale, FonType: normal, couleur: celle du DC
+procedure expformTexte(DC:TSurfaceDessin;texte:Pchar;ht,vt:real);//TailleNormale, FonType: normal, couleur: celle du DC
 {pour un Pchar et non une String; utilise Expform}
 var ligne:string;audessus,audessous,longueur,BordHaut:real;
 OkSyntax,entreeTrouvee,CommenceParAccolade:boolean; copie:Pchar;
@@ -816,7 +816,7 @@ strdispose(copie);
 if saveDCautorise then RestoreDC(DC,-1);
 end;
 
-procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
+procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;texte:Pchar;ht,vt:real;
 ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);
 //Utilisé par EcritMath quand Expression a plusieurs lignes
 {mettre l'accolade comme dans ExpformTexte}
@@ -838,11 +838,11 @@ repeat entreeTrouvee:=false;
 until false;
 end;
 
-(*procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);//TailleNormale, normal, noir
+(*procedure expformTexte(DC:TSurfaceDessin;texte:Pchar;ht,vt:real);//TailleNormale, normal, noir
 begin ExpFormTexteColExpColTxtTypExpTypTxtTaille(DC,texte,ht,vt,
 	noirFR,noirFR,normal,normal,tailleNormale);end;*)
 
-procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+procedure GEexpformTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;colExp:integer);
 begin ExpFormColExpColTxtTypExpTypTxtTaille(DC,m,ht,vt,ColExp,ColExp,
 	TypExp,TypExp,Taille);end;
@@ -854,7 +854,7 @@ Constructor TItemChaineMath.Init(m:ANSIstring);
 	EncombrementTexteG(@LaChaine[1],AudessusG,AudessousG,LongG);
  end;
 {-----------------------------------------------------------------}
-Procedure TItemChaineMath.Dessine(DC:HDC;x,y:real;ColExp,ColTexte:integer);
+Procedure TItemChaineMath.Dessine(DC:TSurfaceDessin;x,y:real;ColExp,ColTexte:integer);
 var TypExp,TypTexte:FontType;
  begin TypExp:=Gras;TypTexte:=Normal;ExpFormTexteColExpColTxtTypExpTypTxtTaille
  (DC,@LaChaine[1],x/larg,y/haut,ColExp,ColTexte,TypExp,TypTexte,TailleNormale); end;

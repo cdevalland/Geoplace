@@ -37,7 +37,7 @@ unit GPfrigo;
 
 interface
 uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,baseType,BaseProc,GPnumero,GPType,GPconstr,
-	GPDesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenExpr, Types, WinCompat;
+	GPDesFig,GPatome,GPctExpr,GPtexFig,GPexetex,GPmodele,GPmenu,GPfonction,fenExpr, Types, WinCompat, SurfaceDessin;
 
 procedure reInitFigure(fig:PfigureGeoplan);
 procedure initFigureSansBlocDessin(fig:PfigureGeoplan);{pour une figure de prototype}
@@ -96,7 +96,7 @@ Xorig:=0;Yorig:=0;uX:=20;
 {provisoire en attendant de savoir où on met cette
  initialisation} ratX:=hautCadre/200;
 if largCadre>hautCadre then ratX:=hautCadre/200 else ratX:=largCadre/200;
-DCdeLaFigure:=0;cadreDessin:=0;
+DCdeLaFigure:=nil;cadreDessin:=0;
 UniteDeLongueurEnCours:=7;RepereEnCours:=4;DegresEnCours:=false;
 commandeEnCours:=0;CommandePrecedente:=0;
 numObjetAModifier:=0;

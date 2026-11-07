@@ -40,7 +40,7 @@ interface
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,GCConst,GPconst,BaseProc,baseType,Desexp,GPType,GPselect,GPAnobj,Gpenscm,
-  GPatome,GPposte,GPinterF,fenExpr, Types, WinCompat;
+  GPatome,GPposte,GPinterF,fenExpr, Types, WinCompat, SurfaceDessin;
 
 type
   TFenRaPour = class(TForm)
@@ -129,7 +129,7 @@ if odSelected in state then begin
 pen.color:=colfond;brush.color:=colfond;brush.style:=bsSolid;
 with rect do rectangle(left,top,right,bottom);
 with ItemChaineMath[Index]^ do
-Dessine(ListeRappels.Canvas.Handle,Rect.left+10,Rect.top-AudessusG,colText,colText);
+Dessine(SurfaceDe(ListeRappels.Canvas.Handle),Rect.left+10,Rect.top-AudessusG,colText,colText);
 end;end;
 {-----------------------------------------------------------------}
 function TFenRaPour.copieRappelsSelectionnes:boolean;

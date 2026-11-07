@@ -40,7 +40,7 @@ interface
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,StdCtrls,
   gcconst,Geconst,BaseProc,basetype,GEatome,GPGEimpor,GEtype,GESelect,GEanobj,GEensCm,
-  GEposte,GEinterF, Types, WinCompat;
+  GEposte,GEinterF, Types, WinCompat, SurfaceDessin;
 
 type
   TGEFenRaPour = class(TForm)
@@ -124,7 +124,7 @@ if odSelected in state then begin
 pen.color:=colfond;brush.color:=colfond;brush.style:=bsSolid;
 with rect do rectangle(left,top,right,bottom);
 with ItemChaineMath[Index]^ do
-Dessine(ListeRappels.Canvas.Handle,Rect.left+10,Rect.top-AudessusG,colText,colText);
+Dessine(SurfaceDe(ListeRappels.Canvas.Handle),Rect.left+10,Rect.top-AudessusG,colText,colText);
 end;end;
 {-----------------------------------------------------------------}
 procedure TGEFenRaPour.FormResize(Sender: TObject);

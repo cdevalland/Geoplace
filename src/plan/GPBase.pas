@@ -40,7 +40,7 @@ Uses LCLIntf, LCLType, LMessages,SysUtils,Forms,Controls,StdCtrls,GcConst,GPcons
 	BaseProc,Basetype,fenExpr,GPatome,GPType,GPnumero,GPDesFig,GPClose,GPstyle,GPsouris,
 	GPCharge,GPPoste,GPExeTex,GPtexFig,GPexeCom,GPMenu,Destext,Arbana,
 	Desexp,GPdialog,GPctExpr,Graphics,GPEdit,GPFenFig,GPPreDes,
-  GPraPour,GPexeclig,GPFenCom,GPfenRap,GPValFon,GPAnobj, Types, WinCompat;
+  GPraPour,GPexeclig,GPFenCom,GPfenRap,GPValFon,GPAnobj, Types, WinCompat, SurfaceDessin;
 
 	type PtrDouble = ^double;
 
@@ -291,7 +291,7 @@ globalUnlock(htxt);{l'utilisateur doit libérer hval par un globalfree}
 result:=htxt;end;
 {-----------------------------------------------------------------}
 procedure EcritExpr(DC:HDC;P:Pchar;x,y:word);stdcall;
-begin GEExpFormTailleTypCol(DC,StrPas(P),x/larg,y/haut,tailleNormale,normal,noirFR);end;
+begin GEExpFormTailleTypCol(SurfaceDe(DC),StrPas(P),x/larg,y/haut,tailleNormale,normal,noirFR);end;
 {-----------------------------------------------------------------}
 function ParamEncombr(Expr:Pchar):LongInt;stdcall;
 {renvoie un handle sur un Pchar décrivant audessus,audessous,longueur,OkSyntax}

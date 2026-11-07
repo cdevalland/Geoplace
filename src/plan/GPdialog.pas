@@ -39,7 +39,7 @@ interface
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,baseType,GCconst,GPconst,GPatome,GPType,MsgBx,
-  GPraPour,Gpenscm,ExtCtrls,GPstyle,fenExpr,Printers,infObj, Types, WinCompat;
+  GPraPour,Gpenscm,ExtCtrls,GPstyle,fenExpr,Printers,infObj, Types, WinCompat, SurfaceDessin;
 
 Const NbBnOutil=8;
 type
@@ -547,14 +547,14 @@ var AuDessusG,AudessousG,longG:integer;
   begin style:=gras;
   {SetFontTailleEtType(TailleNormale,gras);
   SetTexteCoul(canvas.handle,noirFR);ExpForm(canvas.handle,ch,ht,vt);}
-  ExpFormColExpColTxtTypExpTypTxtTaille(canvas.handle,ch,ht,vt,coul,coul,
+  ExpFormColExpColTxtTypExpTypTxtTaille(SurfaceDe(canvas.handle),ch,ht,vt,coul,coul,
   	style,style,tailleNormale);end;
   procedure expformNP(ch:string;ht,vt:real;coul:integer);
   var style:fontType;
   begin style:=normal;
   {SetFontTailleEtType(TaillePetite,Normal);
   SetTexteCoul(canvas.handle,noirFR);ExpForm(canvas.handle,ch,ht,vt);}
-  ExpFormColExpColTxtTypExpTypTxtTaille(canvas.handle,ch,ht,vt,coul,coul,
+  ExpFormColExpColTxtTypExpTypTxtTaille(SurfaceDe(canvas.handle),ch,ht,vt,coul,coul,
   	style,style,taillePetite);end;
 
 begin with copieDuDialogue,canvas do begin

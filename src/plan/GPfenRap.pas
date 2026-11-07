@@ -39,7 +39,7 @@ interface
 uses
 	LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls,BaseProc,baseType,GCconst,GPconst,Arbana,Destext,Desexp,fenExpr,
-  GPatome,GPType,GPAnobj,GPselect, Types, WinCompat;
+  GPatome,GPType,GPAnobj,GPselect, Types, WinCompat, SurfaceDessin;
   
 const NbItemMax=NbOCmax+5;{marge pour les sous-titres}  
 type
@@ -96,7 +96,7 @@ procedure TGPRappels.ListBox1DrawItem(Control: TWinControl;
 begin with listBox1.canvas,ItemChaineMath[Index]^ do begin
 pen.color:=clWhite;brush.color:=clWhite;brush.style:=bsSolid;
 with rect do rectangle(left,top,right,bottom);
-Dessine(ListBox1.Canvas.Handle,Rect.left+10,Rect.top-AudessusG,bleuCR,bleuCR);end;end;
+Dessine(SurfaceDe(ListBox1.Canvas.Handle),Rect.left+10,Rect.top-AudessusG,bleuCR,bleuCR);end;end;
 {-----------------------------------------------------------------}
 procedure TGPrappels.FormResize(Sender: TObject);
 begin ListBox1.Width:=Width-8;ListBox1.height:=height-24;end;

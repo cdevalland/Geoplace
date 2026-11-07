@@ -38,7 +38,7 @@ unit fenEditExpr;
 interface
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,GCConst,GPconst,baseType,BaseProc,GPatome,Arbana,Destext,Desexp,Menus,fenExpr, Types, WinCompat;
+  StdCtrls,GCConst,GPconst,baseType,BaseProc,GPatome,Arbana,Destext,Desexp,Menus,fenExpr, Types, WinCompat, SurfaceDessin;
 
 Const NbBnOutil=11;
 type
@@ -140,7 +140,7 @@ if not OKsyntax then begin info(PhraseDeNumero(er_SyntaxeIncorrecte),PhraseDeNum
 DC:=createMetafile(nil);SetMapMode(DC,MM_ANISOTROPIC);
 SetWindowOrg(DC,0,0);SetWindowExt(DC,xLong,yBas-yHaut);
 SetSaveDCautorise(false);
-GEexpformTailleTypCol(DC,'\'+copieTexte+'\',0,-yHaut/haut,tailleNormale,normal,noirFR);
+GEexpformTailleTypCol(SurfaceDe(DC),'\'+copieTexte+'\',0,-yHaut/haut,tailleNormale,normal,noirFR);
 SetSaveDCautorise(true);
 memo:=globalAlloc(Gmem_discardable or Gmem_Moveable,16);meta:=globalLock(memo);
 with meta^ do begin mm:=mm_AnIsotropic;xExt:=27*xLong;yExt:=27*(yBas-yHaut);
@@ -205,7 +205,7 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(width,yligne+1);
 	brush.style:=bsSolid;
 	brush.color:=clwhite;
 	SetFontTailleEtType(TaillePetite,Normal);
-	setTexteCoul(handle,BleuFR);ColExp:=bleuFR;TypExp:=Normal;
+	setTexteCoul(SurfaceDe(handle),BleuFR);ColExp:=bleuFR;TypExp:=Normal;
 	vy:=haut div 2+2;
 	for i:=1 to NbBnOutil do begin
 		rectangle(xgBnOutil[i],yhBnOutil,xdBnOutil[i],ybBnOutil);
@@ -213,17 +213,17 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(width,yligne+1);
 		if i<NbBnOutil then bou:='\'+bou+'\';{pas pour les guillemets français}
 		EncombrementExpG(bou,AudessusG,AudessousG,LongG,OkSyntax);
 		hx:=(lBnOutil-longG) div 2-1;
-		GEExpFormTailleTypCol(handle,bou,(xgBnOutil[i]+hx)/larg,
+		GEExpFormTailleTypCol(SurfaceDe(handle),bou,(xgBnOutil[i]+hx)/larg,
 			(yhBnOutil+vy)/haut,TaillePetite,TypExp,ColExp);
 		end;
 	brush.style:=bsclear;
  {dessin de l'expression}
- setTexteCoul(handle,NoirFR);
+ setTexteCoul(SurfaceDe(handle),NoirFR);
  SetFontTailleEtType(TailleNormale,Normal);
  controleSyntaxe;
- if OKsyntax then GEexpformTailleTypCol(handle,'\'+copieTexte+'\',edit1.left/larg,
+ if OKsyntax then GEexpformTailleTypCol(SurfaceDe(handle),'\'+copieTexte+'\',edit1.left/larg,
  	(expressionDessinee.top+expressionDessinee.height+5-yHaut)/haut,tailleNormale,normal,noirFR)
-   else GEexpformTailleTypCol(handle,copieTexte+' ???',edit1.left/larg,
+   else GEexpformTailleTypCol(SurfaceDe(handle),copieTexte+' ???',edit1.left/larg,
  	(expressionDessinee.top+expressionDessinee.height+5-yHaut)/haut,tailleNormale,normal,noirFR);
  {remise en état du handle (nécessaire?)}
 SetFontTailleEtType(TailleNormale,Normal);

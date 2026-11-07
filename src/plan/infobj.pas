@@ -39,7 +39,7 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr, Types, WinCompat;
+  BaseType,BaseProc,Arbana,Destext,Desexp,fenExpr, Types, WinCompat, SurfaceDessin;
 
 type
   TInfoObj = class(TForm)
@@ -68,12 +68,12 @@ procedure TInfoObj.FormPaint(Sender: TObject);
 var ColTexte:integer;TypExp,TypTexte:FontType;
 begin
 ColTexte:=bleuCR;TypExp:=gras;TypTexte:=normal;
-ExpFormColExpColTxtTypExpTypTxtTaille(canvas.handle,chaineAafficher,
+ExpFormColExpColTxtTypExpTypTxtTaille(SurfaceDe(canvas.handle),chaineAafficher,
 4/larg,(4-Audessus)/haut,colTexte,ColTexte,TypExp,TypTexte,tailleNormale);
-DessineSegment(canvas.handle,0,clientheight-1,width,clientheight-1,1,noirFR);
-DessineSegment(canvas.handle,clientwidth-1,0,clientwidth-1,clientheight,1,noirFR);
-DessineSegment(canvas.handle,0,0,clientwidth,0,1,grisCR);
-DessineSegment(canvas.handle,0,0,0,clientheight,1,grisCR);
+DessineSegment(SurfaceDe(canvas.handle),0,clientheight-1,width,clientheight-1,1,noirFR);
+DessineSegment(SurfaceDe(canvas.handle),clientwidth-1,0,clientwidth-1,clientheight,1,noirFR);
+DessineSegment(SurfaceDe(canvas.handle),0,0,clientwidth,0,1,grisCR);
+DessineSegment(SurfaceDe(canvas.handle),0,0,0,clientheight,1,grisCR);
 end;
 {-----------------------------------------------------------------}
 procedure afficheInfoObj(Xsouris,Ysouris:integer;texte:string);

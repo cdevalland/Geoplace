@@ -39,7 +39,7 @@ interface
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls,GCconst,GPconst,baseType,BaseProc,
-  GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr, Types, WinCompat;
+  GPatome,Arbana,Destext,Desexp,Menus, ExtCtrls,fenExpr, Types, WinCompat, SurfaceDessin;
 
 Const NbBnOutil=11;
 type
@@ -134,7 +134,7 @@ result:=OKsyntax;
 if not OKsyntax then exit;
 DC:=createMetafile(nil);SetMapMode(DC,MM_ANISOTROPIC);
 SetWindowOrg(DC,0,0);SetWindowExt(DC,xLong,yBas-yHaut);
-expformTexteColExpColTxtTypExpTypTxtTaille(DC,copieTexte,0,-yHaut/haut,noirFR,noirFR,gras,normal,TailleNormale);
+expformTexteColExpColTxtTypExpTypTxtTaille(SurfaceDe(DC),copieTexte,0,-yHaut/haut,noirFR,noirFR,gras,normal,TailleNormale);
 //expformTexte(DC,copieTexte,0,-yHaut/haut);
 memo:=globalAlloc(Gmem_discardable or Gmem_Moveable,16);meta:=globalLock(memo);
 with meta^ do begin mm:=mm_AnIsotropic;xExt:=27*xLong;yExt:=27*(yBas-yHaut);
@@ -201,7 +201,7 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(width,yligne+1);
 	brush.style:=bsSolid;
 	brush.color:=clwhite;
 	SetFontTailleEtType(TaillePetite,Normal);
-	setTexteCoul(handle,BleuFR);ColExp:=bleuFR;TypExp:=Normal;
+	setTexteCoul(SurfaceDe(handle),BleuFR);ColExp:=bleuFR;TypExp:=Normal;
 	vy:=haut div 2+2;
 	for i:=1 to NbBnOutil do begin
 		rectangle(xgBnOutil[i],yhBnOutil,xdBnOutil[i],ybBnOutil);
@@ -209,7 +209,7 @@ moveTo(1,yligne+1);pen.color:=clBlack;lineTo(width,yligne+1);
     if i<NbBnOutil then bou:='\'+bou+'\';{pas pour les guillemets français}
 		EncombrementExpG(bou,AudessusG,AudessousG,LongG,OkSyntax);
 		hx:=(lBnOutil-longG) div 2-1;
-		GEExpFormTailleTypCol(handle,bou,(xgBnOutil[i]+hx)/larg,
+		GEExpFormTailleTypCol(SurfaceDe(handle),bou,(xgBnOutil[i]+hx)/larg,
 			(yhBnOutil+vy)/haut,TaillePetite,TypExp,ColExp);
 		end;
 	brush.style:=bsclear;
@@ -309,7 +309,7 @@ var i:byte;bou:string[20];
 var posit:real;
 begin with paintBox1.canvas do begin
 {dessin de l'expression}
- setTexteCoul(handle,NoirFR);
+ setTexteCoul(SurfaceDe(handle),NoirFR);
  SetFontTailleEtType(TailleNormale,Normal);
 case copieTexte[1] of
       '{':begin {delete(copieTexte,1,1);
@@ -319,7 +319,7 @@ case copieTexte[1] of
         Accolade(handle,0,Posit+yHaut/haut,(ybas-yhaut)/Haut,noir);
         expform(handle,copieTexte,1,(5-yHaut)/haut);}
                end;
-			else if OKsyntax then expformTexteColExpColTxtTypExpTypTxtTaille(handle,copieTexte,0,(5-yHaut)/haut,noirFR,noirFR,gras,normal,TailleNormale);
+			else if OKsyntax then expformTexteColExpColTxtTypExpTypTxtTaille(SurfaceDe(handle),copieTexte,0,(5-yHaut)/haut,noirFR,noirFR,gras,normal,TailleNormale);
 //expformTexte(handle,copieTexte,0,(5-yHaut)/haut);
       end;
  {remise en état du handle (nécessaire?)}

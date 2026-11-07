@@ -40,7 +40,7 @@ interface
 uses
 	LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
 	StdCtrls,GCConst,GPconst,BaseType,BaseProc,GPatome,Arbana,Desexp,Destext,fenExpr,GPType,
-  ExtCtrls, Types, WinCompat;
+  ExtCtrls, Types, WinCompat, SurfaceDessin;
 
 type
 {Le type de fenêtre pour commentaire, avec écriture des expressions si entre \}
@@ -107,9 +107,9 @@ begin with paintBox1.canvas do begin
 brush.color:=clWhite;brush.style:=bsSolid;
 pen.color:=clWhite;
 rectangle(0,0,paintBox1.width,paintBox1.Height);
-setTexteCoul(handle,NoirFR);SetFontTailleEtType(TailleNormale,Normal);
+setTexteCoul(SurfaceDe(handle),NoirFR);SetFontTailleEtType(TailleNormale,Normal);
 setSaveDCautorise(false);
-expformTexte(handle,copieTexte,0,(5-yHaut)/haut);
+expformTexte(SurfaceDe(handle),copieTexte,0,(5-yHaut)/haut);
 setSaveDCautorise(true);
 SetFontTailleEtType(TailleNormale,Normal);end;end;
 {-----------------------------------------------------------------}

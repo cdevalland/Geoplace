@@ -38,7 +38,7 @@ unit GPGEimpor;
 {unite d'importation pour GE32}
 interface
 
-uses LCLIntf, LCLType, LMessages,graphics,basetype, Types, WinCompat;
+uses LCLIntf, LCLType, LMessages,graphics,basetype, Types, WinCompat, SurfaceDessin;
 
 type PItemChaineMath=^TItemChaineMath;
 		TItemChaineMath=object
@@ -47,7 +47,7 @@ type PItemChaineMath=^TItemChaineMath;
 		LaChaine:ANSIstring;
 		{le texte proprement dit}
 		constructor init(m:ANSIstring);
-		Procedure Dessine(DC:HDC;x,y:real;ColExp,ColTexte:integer);
+		Procedure Dessine(DC:TSurfaceDessin;x,y:real;ColExp,ColTexte:integer);
 		end;
   const {dllPlan='GP32.DLL';{}
   dllPlan='Geoplan.dll';{}
@@ -58,28 +58,28 @@ procedure desinscription(numeroDinscription:integer);
 function GPalerteEnCours:boolean;
 function larg:byte;
 function haut:byte;
-procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+procedure GEexpformTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;scolExp:integer);
-{procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+{procedure ExpFormTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					var TypExp:FontType;var colExp:integer);}
-procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
+procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;texte:Pchar;ht,vt:real;
 ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);
-{procedure ExpForm(DC:HDC;m:string;ht,vt:real);external dllPlan;}
-procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
+{procedure ExpForm(DC:TSurfaceDessin;m:string;ht,vt:real);external dllPlan;}
+procedure expformTexte(DC:TSurfaceDessin;texte:Pchar;ht,vt:real);
 function CouleurTexte:integer;
-procedure EmessG(DC:HDC;m:string;x,y:real);
+procedure EmessG(DC:TSurfaceDessin;m:string;x,y:real);
 procedure EncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);
-procedure SetTexteCoul(DC:hDC;col:integer);
+procedure SetTexteCoul(DC:TSurfaceDessin;col:integer);
 procedure SetFontTailleEtType(Taille:FontTaille;aFontType:FontType);
 procedure SetFontTaille(Taille:FontTaille);
-procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
+procedure EmessStylePave(Dc:TSurfaceDessin;m:string;X1,Y1,X2,Y2:real;
 	 colTexte,colFond:integer;aFontType:FontType);
-procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+procedure DessineRectangle(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
 procedure EncombrementExp(m:string;var audessus,audessous,longueur:real;var OKsyntax:boolean);
 procedure EncomBrementTexteG(texte:Pchar;var yHaut,yBas,xLong:integer);
-procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;
+procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;m:string;ht,vt:real;
 					var ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);
-procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);
+procedure DessineSegment(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);
 procedure montreExpression(fenetreAppelante:hwnd;expression:string;xg,yh:integer);
 procedure fermeFenetreExpression;
 function expressionSecondaireActive:boolean;
@@ -189,29 +189,29 @@ begin result:=Destext.larg;end;
 function haut:byte;
 begin result:=Destext.haut;end;
 
-procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+procedure GEexpformTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;scolExp:integer);
-{procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
+{procedure ExpFormTailleTypCol(DC:TSurfaceDessin;m:string;ht,vt:real;Taille:FontTaille;
 					var TypExp:FontType;var colExp:integer);}
 begin Desexp.GEexpformTailleTypCol(DC,m,ht,vt,Taille,TypExp,scolExp);end;
 
-procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
+procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;texte:Pchar;ht,vt:real;
 ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);
 begin Desexp.expformTexteColExpColTxtTypExpTypTxtTaille(DC,texte,ht,vt,ColExp,ColTxt,TypExp,TypTxt,Taille);end;
 
-procedure expformTexte(DC:HDC;texte:Pchar;ht,vt:real);
+procedure expformTexte(DC:TSurfaceDessin;texte:Pchar;ht,vt:real);
 begin Desexp.expformTexte(DC,texte,ht,vt);end;
 
 function CouleurTexte:integer;
 begin result:=Destext.CouleurTexte;end;
 
-procedure EmessG(DC:HDC;m:string;x,y:real);
+procedure EmessG(DC:TSurfaceDessin;m:string;x,y:real);
 begin Destext.EmessG(DC,m,x,y);end;
 
 procedure EncombrementExpG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boolean);
 begin Arbana.EncombrementExpG(m,yHaut,yBas,xLong,OKsyntax);end;
 
-procedure SetTexteCoul(DC:hDC;col:integer);
+procedure SetTexteCoul(DC:TSurfaceDessin;col:integer);
 begin Destext.SetTexteCoul(DC,col);end;
 
 procedure SetFontTailleEtType(Taille:FontTaille;aFontType:FontType);
@@ -220,11 +220,11 @@ begin Destext.SetFontTailleEtType(Taille,aFontType);end;
 procedure SetFontTaille(Taille:FontTaille);
 begin Destext.SetFontTaille(Taille);end;
 
-procedure EmessStylePave(Dc:hDC;m:string;X1,Y1,X2,Y2:real;
+procedure EmessStylePave(Dc:TSurfaceDessin;m:string;X1,Y1,X2,Y2:real;
 	 colTexte,colFond:integer;aFontType:FontType);
 begin Destext.EmessStylePave(Dc,m,X1,Y1,X2,Y2,colTexte,colFond,aFontType);end;
 
-procedure DessineRectangle(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
+procedure DessineRectangle(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:byte;col:integer);
 begin Destext.DessineRectangle(DC,X1,Y1,X2,Y2,epaisseur,col);end;
 
 procedure EncombrementExp(m:string;var audessus,audessous,longueur:real;var OKsyntax:boolean);
@@ -233,11 +233,11 @@ begin Arbana.EncombrementExp(m,audessus,audessous,longueur,OKsyntax);end;
 procedure EncomBrementTexteG(texte:Pchar;var yHaut,yBas,xLong:integer);
 begin Arbana.EncomBrementTexteG(texte,yHaut,yBas,xLong);end;
 
-procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:HDC;m:string;ht,vt:real;
+procedure ExpFormColExpColTxtTypExpTypTxtTaille(DC:TSurfaceDessin;m:string;ht,vt:real;
 					var ColExp,ColTxt:integer;var TypExp,TypTxt:FontType;Taille:FontTaille);
 begin Desexp.ExpFormColExpColTxtTypExpTypTxtTaille(DC,m,ht,vt,ColExp,ColTxt,TypExp,TypTxt,Taille);end;
 
-procedure DessineSegment(DC:HDC;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);
+procedure DessineSegment(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;epaisseur:integer;col:integer);
 begin Destext.DessineSegment(DC,X1,Y1,X2,Y2,epaisseur,col);end;
 
 procedure montreExpression(fenetreAppelante:hwnd;expression:string;xg,yh:integer);
@@ -350,11 +350,11 @@ begin result:=GPBase.GPfournitHandleSurTexte(numeroFigure,texte);end;
 
 Procedure PeindreFenEcritMath(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;
 	Couleur,IndicTaille:byte);
-begin EcritMath.PeindreFenEcritMath(hFenEcritMath,DC,Expression,Couleur,IndicTaille);end;
+begin EcritMath.PeindreFenEcritMath(hFenEcritMath,SurfaceDe(DC),Expression,Couleur,IndicTaille);end;
 
 Procedure PeindreFenEcritMathDansWord(hFenEcritMath:Hwnd;DC:hDC;Expression:Pchar;
 	Couleur,IndicTaille:byte);
-begin EcritMath.PeindreFenEcritMathDansWord(hFenEcritMath,DC,Expression,Couleur,IndicTaille);end;
+begin EcritMath.PeindreFenEcritMathDansWord(hFenEcritMath,SurfaceDe(DC),Expression,Couleur,IndicTaille);end;
 
 Function HauteurExpression(Expression:Pchar;IndicTaille:byte):longint;
 begin result:=EcritMath.HauteurExpression(Expression,IndicTaille);end;
@@ -477,7 +477,7 @@ var	OkSyntax:boolean;
 begin LaChaine:=m+#0;
 EncombrementTexteG(@LaChaine[1],AudessusG,AudessousG,LongG);end;
 {-----------------------------------------------------------------}
-Procedure TItemChaineMath.Dessine(DC:HDC;x,y:real;ColExp,ColTexte:integer);
+Procedure TItemChaineMath.Dessine(DC:TSurfaceDessin;x,y:real;ColExp,ColTexte:integer);
 var TypExp,TypTexte:FontType;
  begin TypExp:=gras;TypTexte:=normal;ExpFormTexteColExpColTxtTypExpTypTxtTaille(DC,
  @LaChaine[1],x/larg,y/haut,ColExp,ColTexte,

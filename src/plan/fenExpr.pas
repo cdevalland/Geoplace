@@ -39,7 +39,7 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics,clipbrd, Controls, Forms, Dialogs,
-  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers, Types, WinCompat;
+  StdCtrls,baseType,BaseProc,Arbana,Desexp,Destext,gcconst,printers, Types, WinCompat, SurfaceDessin;
 
 
 type
@@ -111,8 +111,8 @@ pen.color:=clBlue;
 brush.style:=bsSolid;
 brush.color:=clwhite;
 SetFontTailleEtType(TaillePetite,Normal);
-setTexteCoul(handle,BleuFR);TypExp:=normal;ColExp:=bleuFR;
-GEExpFormTailleTypCol(handle,expressionAdessiner,xdessin/larg,
+setTexteCoul(SurfaceDe(handle),BleuFR);TypExp:=normal;ColExp:=bleuFR;
+GEExpFormTailleTypCol(SurfaceDe(handle),expressionAdessiner,xdessin/larg,
 			ydessin/haut,TaillePetite,TypExp,ColExp);
 brush.style:=bsclear;
 SetFontTailleEtType(TailleNormale,Normal);

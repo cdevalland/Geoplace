@@ -37,7 +37,7 @@ unit GEtype;
 
 interface
 uses LCLIntf, LCLType, LMessages,dialogs,Graphics,basetype,GPbasCal,gcconst,Geconst,
-	BaseProc,GEensCm,GEnumero,Gebascal,GPGEimpor,GEatome, Types, WinCompat;
+	BaseProc,GEensCm,GEnumero,Gebascal,GPGEimpor,GEatome, Types, WinCompat, SurfaceDessin;
 
 type
 	PlisteLignes=^TlisteLignes;
@@ -518,7 +518,7 @@ type
 		LargCadre,HautCadre:integer;{dimensions de la figure en points écrans}
 		Araffiner:boolean;{signale à dessineFigure d'avoir à améliorer
 	 l'affichage des lettres}
-		DC:HDC;DCenService,
+		DC:TSurfaceDessin;DCenService,
 		crayonCree:boolean;
 		fenetre:Hwnd;{Handle de la fenêtre propriétaire de la figure}
 		optionCopieNB:boolean;{pour copie de la figure dans le presse papier}
