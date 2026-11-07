@@ -99,7 +99,7 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
 - Le contenu de tous les fichiers déplacés est identique (renommages à 100 %). Les `.dpr` ne sont pas modifiés : leurs chemins `in '…'` ne correspondent plus à l'arborescence, ce qui est sans conséquence puisqu'un projet Lazarus unique les remplacera en phase 4.
 
 ### Phase 3 : conversion en UTF-8 (1 à 2 jours)
-**✅ Faite le 07/11/2026** (commits `7d306d5` UTF-8, `278c608` LF, `7da6d6a` `.git-blame-ignore-revs`).
+**✅ Faite le 07/11/2026** (commits `7d306d5` UTF-8, `278c608` LF).
 
 - **Conversion** : script `outils/convertir_utf8.py`, appliqué à 136 fichiers.
   - Règle : CP1252 partout, sauf dans les commentaires des 4 fichiers hérités de DOS (`Arbana`, `Desexp`, `evana`, `Partiesr`), où les octets 0x80 à 0x9F sont en CP850.
@@ -111,7 +111,7 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
   - pour les 4 fichiers DOS, les octets ASCII et le nombre de caractères sont identiques ;
   - relecture à l'œil des cas ambigus.
 - **Fins de ligne** : passage en LF dans un commit à part. Aucun CR isolé ; seules les fins de ligne ont changé. `.gitattributes` impose `eol=lf` aux sources de `src/` et aux `.md`/`.py`. Le reste (binaires, `.dfm`, exemples, `.dof`/`.cfg`) reste `-text`.
-- **`git blame`** : `.git-blame-ignore-revs` est déclaré (`git config blame.ignoreRevsFile`), si bien que `git blame` remonte au commit `origine`. Sur une autre copie du dépôt, il faudra refaire ce `git config`.
+- **`git blame`** : aucune configuration particulière (le fichier `.git-blame-ignore-revs` a été retiré). `git blame` attribue simplement les lignes accentuées au commit de conversion. Un clone fonctionne sans manipulation préalable, sous Linux, Windows ou macOS.
 - **Restent à traiter** :
   - les **marqueurs internes** (`•†‡¶×`, `#255`), qui font maintenant 2 ou 3 octets : phase 6 ;
   - les 2 octets de contrôle `#$13` dans des chaînes de `GPExist`/`geexist` : à vérifier en phase 6 ;
@@ -226,7 +226,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
 - **Binaires d'origine dans git** (exe, dll, hlp, dcu), sans LFS.
 - **Dépôt local** pour l'instant ; copie sur GitHub plus tard.
 - **MDI remplacé par des onglets.**
-- **Fins de ligne : LF pour les sources** (`.pas`, `.lpr`, `.lfm`, `.lpi`, `.inc`, `.md`), dans un commit séparé juste après le passage en UTF-8, déclaré dans `.git-blame-ignore-revs`. **Exemples `.g2w`/`.g3w` laissés en CRLF.**
+- **Fins de ligne : LF pour les sources** (`.pas`, `.lpr`, `.lfm`, `.lpi`, `.inc`, `.md`), dans un commit séparé juste après le passage en UTF-8. **Exemples `.g2w`/`.g3w` laissés en CRLF.**
 - **Moteur graphique : abstraction `TSurfaceDessin` + BGRABitmap pour l'écran** (anticrénelage désactivable, rendu hors écran pour les tests), TCanvas pour l'imprimante, SVG pour la copie. Démarrage possible par la compatibilité `LCLIntf`.
 - **Lazarus 4.x + widgetset Qt6** dès le départ (installation hors dépôts, par exemple avec fpcupdeluxe dans un dossier séparé ; FPC 3.2.2). Livrer `libQt6Pas` avec le programme. Code sans unité propre à un widgetset.
 - **Fichiers de figures : enregistrement en UTF-8 seul, sans BOM ni ligne d'en-tête supplémentaire ; lecture des deux codages (CP1252 ou UTF-8) par détection automatique.**
