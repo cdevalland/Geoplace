@@ -148,7 +148,14 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
   - `plan/fenEditCom.dfm` : ancienne copie de `TFenEditTexMath`.
 
 ### Phase 5 : inventaire précis des points bloquants (1 jour, en parallèle de la phase 4)
-Lancer une compilation `lazbuild` en mode `{$mode delphi}{$H-}` (pour garder la sémantique ShortString d'origine) et classer les erreurs. Liste attendue :
+**✅ Faite le 07/11/2026.** Résultat détaillé : **[doc/inventaire-points-bloquants.md](doc/inventaire-points-bloquants.md)**.
+
+- La LCL se compile pour Qt6 ; le projet s'arrête à `basetype.pas`.
+- La suite de l'inventaire est statique (`outils/inventaire_api_windows.py`) : 100 identifiants de l'API Windows non fournis par la LCL, environ 650 occurrences. Les principaux thèmes sont les messages (153), la mémoire globale (139), les menus Win32 (120), le registre (59) et le presse-papiers/metafile (37). S'y ajoutent 47 appels `windows.xxx`.
+- **Aucune** conversion pointeur ↔ entier, aucun `absolute` ni `asm`.
+- 75 littéraux d'un caractère non ASCII et 219 codes `#128`…`#255` sont à revoir.
+
+Liste prévue initialement (à jour dans l'inventaire) :
 
 | Point bloquant | Traitement proposé |
 |---|---|

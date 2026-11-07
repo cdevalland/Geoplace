@@ -5,6 +5,7 @@
 | `convertir_utf8.py` | Conversion des sources Delphi CP1252/CP850 en UTF-8 | 3 |
 | `dfm_binaire_vers_texte.pas` | Conversion d'une fiche `.dfm` binaire en `.dfm` texte | 4 |
 | `verifier_proprietes_fiches.pas` | Liste, par la RTTI de la LCL, les propriétés et les classes d'une fiche inconnues de la LCL | 4 |
+| `inventaire_api_windows.py` | Inventaire statique des identifiants de l'API Windows non fournis par la LCL | 5 |
 
 ## Compilation des outils Pascal
 
@@ -22,6 +23,7 @@ fpc -Mobjfpc -Fu$L/lcl/units/x86_64-linux -Fu$L/lcl/units/x86_64-linux/nogui \
 
 ```bash
 python3 outils/convertir_utf8.py [--verifier] fichier.pas ...
+python3 outils/inventaire_api_windows.py /usr/share/fpcsrc/3.2.2 /usr/share/lazarus/4.8.0 src/*/*.pas > inventaire.tsv
 /tmp/outils/dfm_binaire_vers_texte entree.dfm sortie.dfm
 /tmp/outils/verifier_proprietes_fiches src/*/*.lfm
 ```
