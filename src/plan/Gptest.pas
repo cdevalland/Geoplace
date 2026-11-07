@@ -32,7 +32,7 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 unit Gptest;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {Version delphi du 12/12/2001}
 Interface

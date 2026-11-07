@@ -36,7 +36,7 @@ PS le 11-01-2001 pour couleurs RVB}
 
 unit EcritMath;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,

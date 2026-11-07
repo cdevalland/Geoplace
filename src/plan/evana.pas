@@ -162,7 +162,7 @@ function AD(F:arbre):Arbre;
   case F^.Opertyp of
     0:case F^.signe of
         '+','-': AD:=G0(F^.signe,AD(F^.operg),AD(F^.operd));
-        '*','ù': AD:=G0('+',G0('*',AD(F^.operg),F^.operd)
+        '*',#$F9: AD:=G0('+',G0('*',AD(F^.operg),F^.operd)
                       ,G0('*',F^.operg,AD(F^.operd)));
          '/': AD:=G0('/'
               ,G0('-',G0('*',AD(F^.operg),F^.operd)
@@ -229,11 +229,11 @@ function AD(F:arbre):Arbre;
                         ,G0('/',G0('*',AD(F^.Operand2),F),F^.Operand2));
             {l'exposant est supposé constant...}
             CodeMax:AD:=G0('+',
-                            G0('*',AD(F^.Operand1),G1(CodeMu,G0('ò',F^.Operand1,F^.Operand2)))
+                            G0('*',AD(F^.Operand1),G1(CodeMu,G0(#$F2,F^.Operand1,F^.Operand2)))
                             ,G0('*',AD(F^.Operand2),G1(CodeMu,G0('>',F^.Operand2,F^.Operand1))));
             {Max(u,v)=u*µ(u>=v)+v*µ(v>u), d'où la dérivée puisque µ'=0}
             CodeMin:AD:=G0('+',
-                            G0('*',AD(F^.Operand1),G1(CodeMu,G0('ó',F^.Operand1,F^.Operand2)))
+                            G0('*',AD(F^.Operand1),G1(CodeMu,G0(#$F3,F^.Operand1,F^.Operand2)))
                             ,G0('*',AD(F^.Operand2),G1(CodeMu,G0('<',F^.Operand2,F^.Operand1))));
             end;
        END;
@@ -519,7 +519,7 @@ procedure EvalueArbreExt(F:PArbreExt;var resul:real;var Okcalcul:boolean);
                                       ValExpr(OPERD));
              '-': ValExpr:=SubReal(ValExpr(OPERG),
                                       ValExpr(OPERD));
-             '*','ù': ValExpr:=MultReal(ValExpr(OPERG),
+             '*',#$F9: ValExpr:=MultReal(ValExpr(OPERG),
                                        ValExpr(OPERD));
              '/': ValExpr:=DivReal(ValExpr(OPERG),
                                       ValExpr(OPERD));

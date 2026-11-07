@@ -17,11 +17,36 @@ unit WinCompat;
 interface
 
 uses
-  Classes, SysUtils, Types, LCLType, LCLIntf, LMessages, Controls, Forms, Menus;
+  Classes, SysUtils, Types, LCLType, LCLIntf, LMessages, Controls, Forms, Menus, Graphics, Clipbrd, StdCtrls, Printers, Math;
 
 { ---------- Messages [OK] ---------- }
+{ Même disposition en mémoire que TLMessage (on peut donc passer l'un pour l'autre), avec en plus
+  les champs WParamLo/Hi, LParamLo/Hi, ResultLo/Hi du TMessage de Delphi (processeurs little-endian). }
 type
-  TMessage = TLMessage;
+  TMessage = record
+    Msg: Cardinal;
+{$ifdef cpu64}
+    UnusedMsg: Cardinal;
+{$endif}
+    case Integer of
+      0: (WParam: WPARAM;
+          LParam: LPARAM;
+          Result: LRESULT);
+      1: (WParamLo, WParamHi: Word;
+{$ifdef cpu64}
+          WParamFiller: LongWord;
+{$endif}
+          LParamLo, LParamHi: Word;
+{$ifdef cpu64}
+          LParamFiller: LongWord;
+{$endif}
+          ResultLo, ResultHi: Word
+{$ifdef cpu64}
+          ; ResultFiller: LongWord
+{$endif}
+          );
+  end;
+  PMessage = ^TMessage;
 
 { ---------- Mémoire globale (héritage des échanges entre DLL) [À REMPLACER] ---------- }
 const
@@ -93,6 +118,183 @@ function TrackPopupMenu(AMenu: HMENU; uFlags: LongWord; x, y, nReserved: Integer
 const
   TPM_RIGHTALIGN = $0008;
   TPM_BOTTOMALIGN = $0020;
+
+{ ---------- Dessin [À REMPLACER : moteur graphique] ---------- }
+{ Arc de Win32 (rectangle englobant + points de départ et d'arrivée) = RadialArc de la LCL ;
+  masque Arc(DC, x, y, l, h, angle1, angle2) de LCLIntf, inutilisé ici. }
+function Arc(DC: HDC; Left, Top, Right, Bottom, X1, Y1, X2, Y2: Integer): Boolean;
+{ Formes Win32 : tableau de TPoint passé « par valeur » (paramètre sans type), au lieu d'un PPoint. }
+function Polygon(DC: HDC; const Points; Count: Integer): Boolean;
+function PolyLine(DC: HDC; const Points; Count: Integer): Boolean;
+function CreatePolygonRgn(const Points; Count, FillMode: Integer): HRGN;
+function Chord(DC: HDC; Left, Top, Right, Bottom, X1, Y1, X2, Y2: Integer): Boolean;
+function SetPixel(DC: HDC; X, Y: Integer; Color: TColorRef): TColorRef;
+
+
+{ ---------- Messages Windows : constantes et types [OK] ---------- }
+const
+  WM_SIZE = LM_SIZE;
+  WM_ACTIVATE = LM_ACTIVATE;
+  WM_ERASEBKGND = LM_ERASEBKGND;
+  WM_KEYFIRST = LM_KEYFIRST;
+  WM_KEYDOWN = LM_KEYDOWN;
+  WM_KEYUP = LM_KEYUP;
+  WM_CHAR = LM_CHAR;
+  WM_KEYLAST = LM_KEYLAST;
+  WM_COMMAND = LM_COMMAND;
+  WM_TIMER = LM_TIMER;
+  WM_MOUSEFIRST = LM_MOUSEFIRST;
+  WM_MOUSEMOVE = LM_MOUSEMOVE;
+  WM_LBUTTONDOWN = LM_LBUTTONDOWN;
+  WM_LBUTTONUP = LM_LBUTTONUP;
+  WM_RBUTTONDOWN = LM_RBUTTONDOWN;
+  WM_RBUTTONUP = LM_RBUTTONUP;
+  WM_MOUSELAST = LM_MOUSELAST;
+  WM_MDIACTIVATE = $0222; { [SOUCHE] le MDI est remplacé par des onglets }
+type
+  TWMActivate = TLMActivate;
+  TWMEraseBkgnd = TLMEraseBkgnd;
+
+{ ---------- Fenêtres [SOUCHE] ---------- }
+function GetDesktopWindow: HWND;
+function MoveWindow(AWnd: HWND; X, Y, nWidth, nHeight: Integer; bRepaint: Boolean): Boolean;
+function WindowFromDC(DC: HDC): HWND;
+
+{ ---------- Curseurs [OK] ---------- }
+const
+  IDC_ARROW = PChar(crArrow);
+  IDC_SIZENS = PChar(crSizeNS);
+  IDC_SIZEWE = PChar(crSizeWE);
+  IDC_WAIT = PChar(crHourGlass);
+  IDC_APPSTARTING = PChar(crAppStart);
+  IDC_NO = PChar(crNo);
+{ LoadCursor(0, IDC_xxx) renvoie le curseur LCL correspondant (le « nom » porte le numéro TCursor). }
+function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;
+
+{ ---------- Clavier [OK] ---------- }
+function GetAsyncKeyState(vKey: Integer): SmallInt;
+
+{ ---------- Pinceaux [OK] ---------- }
+function CreateHatchBrush(fnStyle: Integer; clrref: TColorRef): HBRUSH;
+function GetNearestColor(DC: HDC; Color: TColorRef): TColorRef;
+
+{ ---------- Fichiers [À REMPLACER] ---------- }
+const
+  FILE_ATTRIBUTE_READONLY = faReadOnly;
+function GetFileAttributes(lpFileName: PChar): LongWord;
+function GetLastError: LongWord;
+function SetCurrentDirectory(lpPathName: PChar): Boolean;
+function GetTempPath(nBufferLength: LongWord; lpBuffer: PChar): LongWord;
+
+{ ---------- Registre [SOUCHE : préférences à mettre dans un fichier] ---------- }
+type
+  HKEY = PtrUInt;
+  PHKEY = ^HKEY;
+const
+  HKEY_CLASSES_ROOT = HKEY($80000000);
+  HKEY_CURRENT_USER = HKEY($80000001);
+  HKEY_USERS = HKEY($80000003);
+  KEY_READ = $20019;
+  KEY_ALL_ACCESS = $F003F;
+  REG_SZ = 1;
+  REG_OPTION_NON_VOLATILE = 0;
+  ERROR_SUCCESS = 0;
+  ERROR_FILE_NOT_FOUND = 2;
+function RegOpenKey(AKey: HKEY; lpSubKey: PChar; var phkResult: HKEY): LongInt;
+function RegOpenKeyEx(AKey: HKEY; lpSubKey: PChar; ulOptions: LongWord; samDesired: LongWord; var phkResult: HKEY): LongInt;
+function RegCreateKeyEx(AKey: HKEY; lpSubKey: PChar; Reserved: LongWord; lpClass: PChar; dwOptions: LongWord;
+  samDesired: LongWord; lpSecurityAttributes: Pointer; var phkResult: HKEY; lpdwDisposition: PLongWord): LongInt;
+function RegSetValueEx(AKey: HKEY; lpValueName: PChar; Reserved: LongWord; dwType: LongWord; lpData: Pointer; cbData: LongWord): LongInt;
+function RegQueryValueEx(AKey: HKEY; lpValueName: PChar; lpReserved: Pointer; lpType: PLongWord; lpData: PByte; lpcbData: PLongWord): LongInt;
+function RegCloseKey(AKey: HKEY): LongInt;
+
+{ ---------- Atomes [OK] ---------- }
+type
+  TAtom = Word;
+function InitAtomTable(nSize: LongWord): Boolean;
+function AddAtom(lpString: PChar): TAtom;
+function FindAtom(lpString: PChar): TAtom;
+
+{ ---------- Presse-papiers Windows : texte [OK], metafile [SOUCHE : copie en SVG/PNG à faire] ---------- }
+const
+  CF_TEXT = 1;
+  CF_METAFILEPICT = 3;
+type
+  TMetafilePict = record
+    mm, xExt, yExt: LongInt;
+    hMF: THandle;
+  end;
+  PMetafilePict = ^TMetafilePict;
+  TEnhMetaHeader = record
+    iType, nSize: LongWord;
+    rclBounds, rclFrame: TRect;
+    szlDevice, szlMillimeters: TSize;
+  end;
+
+  { Metafile Windows émulé par un bitmap [SOUCHE : la copie vectorielle deviendra un SVG en phase 7]. }
+  TMetafile = class(TBitmap)
+  private
+    FMMWidth, FMMHeight: Integer;
+    FEnhanced: Boolean;
+  public
+    procedure SaveToClipboardFormat(var AFormat: Word; var AData; var APalette); reintroduce; overload;
+    property MMWidth: Integer read FMMWidth write FMMWidth;
+    property MMHeight: Integer read FMMHeight write FMMHeight;
+    property Enhanced: Boolean read FEnhanced write FEnhanced;
+  end;
+
+  TMetafileCanvas = class
+  private
+    FMetafile: TMetafile;
+    function GetHandle: HDC;
+  public
+    constructor Create(AMetafile: TMetafile; ReferenceDevice: HDC);
+    property Handle: HDC read GetHandle;
+  end;
+
+  { SaveToClipboardFormat à 3 paramètres de Delphi : copie directement l'image dans le presse-papiers. }
+  TAideGraphique = class helper for TGraphic
+  public
+    procedure SaveToClipboardFormat(var AFormat: Word; var AData; var APalette); overload;
+  end;
+
+  { SetAsHandle de Delphi : ici sans effet, la copie est faite par TMetafile.SaveToClipboardFormat. }
+  TAideClipboard = class helper for TClipboard
+  public
+    procedure SetAsHandle(AFormat: Word; AData: PtrUInt);
+  end;
+function OpenClipboard(hWndNewOwner: HWND): Boolean;
+function EmptyClipboard: Boolean;
+function SetClipboardData(uFormat: LongWord; hMem: THandle): THandle;
+function CloseClipboard: Boolean;
+function CreateMetafile(lpszFile: PChar): HDC;
+function CloseMetafile(DC: HDC): THandle;
+function GetEnhMetaFileHeader(hemf: THandle; cbBuffer: LongWord; lpemh: Pointer): LongWord;
+
+{ ---------- Aide [SOUCHE : aide différée, numéros de contexte conservés] ---------- }
+const
+  HELP_CONTEXT = $0001;
+  HELP_QUIT = $0002;
+  HELP_INDEX = $0003;
+  HELP_CONTENTS = $0003;
+  HELP_FINDER = $000B;
+function WinHelp(AWnd: HWND; lpszHelp: PChar; uCommand: LongWord; dwData: PtrUInt): Boolean;
+
+{ ---------- Impression d'un mémo (TRichEdit.Print d'origine) [OK] ---------- }
+type
+  TAideImpressionMemo = class helper for TCustomMemo
+  public
+    procedure Print(const Titre: string);
+  end;
+
+{ ---------- Types divers ---------- }
+type
+  PSZ = PChar;
+  TDocInfo = record { impression Win32 ; seulement déclaré (variable inutilisée dans GPdialog) }
+    cbSize: Integer;
+    lpszDocName, lpszOutput, lpszDatatype: PChar;
+    fwType: LongWord;
+  end;
 
 { ---------- Octets [OK] ---------- }
 function LoByte(w: Word): Byte; inline;
@@ -524,6 +726,316 @@ begin
   end;
   A.Popup.OnClose := A.Fermeture;
   A.Popup.PopUp(x, y);
+end;
+
+{ ---------- Dessin ---------- }
+function Arc(DC: HDC; Left, Top, Right, Bottom, X1, Y1, X2, Y2: Integer): Boolean;
+begin
+  Result := RadialArc(DC, Left, Top, Right, Bottom, X1, Y1, X2, Y2);
+end;
+
+function Polygon(DC: HDC; const Points; Count: Integer): Boolean;
+begin
+  Result := LCLIntf.Polygon(DC, @Points, Count, False);
+end;
+
+function PolyLine(DC: HDC; const Points; Count: Integer): Boolean;
+begin
+  Result := LCLIntf.Polyline(DC, @Points, Count);
+end;
+
+function CreatePolygonRgn(const Points; Count, FillMode: Integer): HRGN;
+begin
+  Result := LCLIntf.CreatePolygonRgn(@Points, Count, FillMode);
+end;
+
+function Chord(DC: HDC; Left, Top, Right, Bottom, X1, Y1, X2, Y2: Integer): Boolean;
+begin
+  Result := RadialChord(DC, Left, Top, Right, Bottom, X1, Y1, X2, Y2);
+end;
+
+function SetPixel(DC: HDC; X, Y: Integer; Color: TColorRef): TColorRef;
+var
+  Stylo, Ancien: HPEN;
+begin
+  Stylo := CreatePen(PS_SOLID, 1, Color);
+  Ancien := SelectObject(DC, Stylo);
+  MoveToEx(DC, X, Y, nil);
+  LineTo(DC, X + 1, Y);
+  SelectObject(DC, Ancien);
+  DeleteObject(Stylo);
+  Result := Color;
+end;
+
+{ ---------- Fenêtres ---------- }
+function GetDesktopWindow: HWND;
+begin
+  Result := 0;
+end;
+
+function MoveWindow(AWnd: HWND; X, Y, nWidth, nHeight: Integer; bRepaint: Boolean): Boolean;
+var
+  C: TWinControl;
+begin
+  C := FindControl(AWnd);
+  Result := C <> nil;
+  if Result then
+    C.SetBounds(X, Y, nWidth, nHeight);
+end;
+
+function WindowFromDC(DC: HDC): HWND;
+begin
+  Result := 0;
+end;
+
+{ ---------- Curseurs ---------- }
+function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;
+begin
+  Result := Screen.Cursors[TCursor(PtrInt(lpCursorName))];
+end;
+
+{ ---------- Clavier ---------- }
+function GetAsyncKeyState(vKey: Integer): SmallInt;
+begin
+  Result := GetKeyState(vKey);
+end;
+
+{ ---------- Pinceaux ---------- }
+function CreateHatchBrush(fnStyle: Integer; clrref: TColorRef): HBRUSH;
+var
+  LB: TLogBrush;
+begin
+  LB.lbStyle := BS_HATCHED;
+  LB.lbColor := clrref;
+  LB.lbHatch := fnStyle;
+  Result := CreateBrushIndirect(LB);
+end;
+
+function GetNearestColor(DC: HDC; Color: TColorRef): TColorRef;
+begin
+  Result := Color; { écran en couleurs vraies }
+end;
+
+{ ---------- Fichiers ---------- }
+function GetFileAttributes(lpFileName: PChar): LongWord;
+var
+  a: LongInt;
+begin
+  a := FileGetAttr(StrPas(lpFileName));
+  if a < 0 then
+    Result := $FFFFFFFF
+  else
+    Result := a;
+end;
+
+function GetLastError: LongWord;
+begin
+  Result := GetLastOSError;
+end;
+
+function SetCurrentDirectory(lpPathName: PChar): Boolean;
+begin
+  Result := SetCurrentDir(StrPas(lpPathName));
+end;
+
+function GetTempPath(nBufferLength: LongWord; lpBuffer: PChar): LongWord;
+begin
+  StrPLCopy(lpBuffer, GetTempDir, nBufferLength - 1);
+  Result := StrLen(lpBuffer);
+end;
+
+{ ---------- Registre (souche) ---------- }
+function RegOpenKey(AKey: HKEY; lpSubKey: PChar; var phkResult: HKEY): LongInt;
+begin
+  phkResult := 0;
+  Result := ERROR_FILE_NOT_FOUND;
+end;
+
+function RegOpenKeyEx(AKey: HKEY; lpSubKey: PChar; ulOptions: LongWord; samDesired: LongWord; var phkResult: HKEY): LongInt;
+begin
+  phkResult := 0;
+  Result := ERROR_FILE_NOT_FOUND;
+end;
+
+function RegCreateKeyEx(AKey: HKEY; lpSubKey: PChar; Reserved: LongWord; lpClass: PChar; dwOptions: LongWord;
+  samDesired: LongWord; lpSecurityAttributes: Pointer; var phkResult: HKEY; lpdwDisposition: PLongWord): LongInt;
+begin
+  phkResult := 0;
+  Result := ERROR_FILE_NOT_FOUND;
+end;
+
+function RegSetValueEx(AKey: HKEY; lpValueName: PChar; Reserved: LongWord; dwType: LongWord; lpData: Pointer; cbData: LongWord): LongInt;
+begin
+  Result := ERROR_FILE_NOT_FOUND;
+end;
+
+function RegQueryValueEx(AKey: HKEY; lpValueName: PChar; lpReserved: Pointer; lpType: PLongWord; lpData: PByte; lpcbData: PLongWord): LongInt;
+begin
+  Result := ERROR_FILE_NOT_FOUND;
+end;
+
+function RegCloseKey(AKey: HKEY): LongInt;
+begin
+  Result := ERROR_SUCCESS;
+end;
+
+{ ---------- Atomes ---------- }
+var
+  Atomes: TStringList = nil;
+
+function InitAtomTable(nSize: LongWord): Boolean;
+begin
+  if Atomes = nil then
+    Atomes := TStringList.Create;
+  Result := True;
+end;
+
+function AddAtom(lpString: PChar): TAtom;
+var
+  i: Integer;
+begin
+  InitAtomTable(0);
+  i := Atomes.IndexOf(StrPas(lpString));
+  if i < 0 then
+    i := Atomes.Add(StrPas(lpString));
+  Result := $C000 + i; { les atomes de chaînes Windows commencent à $C000 }
+end;
+
+function FindAtom(lpString: PChar): TAtom;
+var
+  i: Integer;
+begin
+  InitAtomTable(0);
+  i := Atomes.IndexOf(StrPas(lpString));
+  if i < 0 then
+    Result := 0
+  else
+    Result := $C000 + i;
+end;
+
+{ ---------- Presse-papiers et metafile (souches) ---------- }
+function OpenClipboard(hWndNewOwner: HWND): Boolean;
+begin
+  Result := True;
+end;
+
+function EmptyClipboard: Boolean;
+begin
+  Clipboard.Clear;
+  Result := True;
+end;
+
+function SetClipboardData(uFormat: LongWord; hMem: THandle): THandle;
+var
+  P: PChar;
+begin
+  Result := 0;
+  if uFormat = CF_TEXT then
+  begin
+    P := GlobalLock(hMem);
+    if P <> nil then
+    begin
+      Clipboard.AsText := StrPas(P);
+      GlobalFree(hMem); { sous Windows le presse-papiers devient propriétaire du bloc }
+      Result := hMem;
+    end;
+  end;
+end;
+
+function CloseClipboard: Boolean;
+begin
+  Result := True;
+end;
+
+function CreateMetafile(lpszFile: PChar): HDC;
+begin
+  Result := 0;
+end;
+
+function CloseMetafile(DC: HDC): THandle;
+begin
+  Result := 0;
+end;
+
+function GetEnhMetaFileHeader(hemf: THandle; cbBuffer: LongWord; lpemh: Pointer): LongWord;
+var
+  H: TEnhMetaHeader;
+begin
+  FillChar(H, SizeOf(H), 0);
+  H.szlDevice.cx := Screen.Width;
+  H.szlDevice.cy := Screen.Height;
+  H.szlMillimeters.cx := Round(Screen.Width / Screen.PixelsPerInch * 25.4);
+  H.szlMillimeters.cy := Round(Screen.Height / Screen.PixelsPerInch * 25.4);
+  if (lpemh <> nil) and (cbBuffer >= SizeOf(H)) then
+    Move(H, lpemh^, SizeOf(H));
+  Result := SizeOf(H);
+end;
+
+procedure TMetafile.SaveToClipboardFormat(var AFormat: Word; var AData; var APalette);
+begin
+  Clipboard.Assign(Self);
+  AFormat := 0;
+end;
+
+constructor TMetafileCanvas.Create(AMetafile: TMetafile; ReferenceDevice: HDC);
+begin
+  inherited Create;
+  FMetafile := AMetafile;
+  if FMetafile.Width = 0 then
+    FMetafile.SetSize(Max(1, FMetafile.MMWidth * Screen.PixelsPerInch div 2540),
+      Max(1, FMetafile.MMHeight * Screen.PixelsPerInch div 2540));
+  FMetafile.Canvas.Brush.Color := clWhite;
+  FMetafile.Canvas.FillRect(0, 0, FMetafile.Width, FMetafile.Height);
+end;
+
+function TMetafileCanvas.GetHandle: HDC;
+begin
+  Result := FMetafile.Canvas.Handle;
+end;
+
+procedure TAideGraphique.SaveToClipboardFormat(var AFormat: Word; var AData; var APalette);
+begin
+  Clipboard.Assign(Self);
+  AFormat := 0;
+end;
+
+procedure TAideClipboard.SetAsHandle(AFormat: Word; AData: PtrUInt);
+begin
+end;
+
+{ ---------- Aide (souche) ---------- }
+function WinHelp(AWnd: HWND; lpszHelp: PChar; uCommand: LongWord; dwData: PtrUInt): Boolean;
+begin
+  if uCommand <> HELP_QUIT then
+    Application.MessageBox('L''aide n''est pas encore disponible dans cette version.', 'Aide', 0);
+  Result := True;
+end;
+
+{ ---------- Impression d'un mémo ---------- }
+procedure TAideImpressionMemo.Print(const Titre: string);
+var
+  i, y, Hauteur, Marge: Integer;
+begin
+  Printer.Title := Titre;
+  Printer.BeginDoc;
+  try
+    Printer.Canvas.Font.Assign(Font);
+    Hauteur := Printer.Canvas.TextHeight('Hg');
+    Marge := Printer.XDPI div 2; { 1,27 cm }
+    y := Marge;
+    for i := 0 to Lines.Count - 1 do
+    begin
+      if y + Hauteur > Printer.PageHeight - Marge then
+      begin
+        Printer.NewPage;
+        y := Marge;
+      end;
+      Printer.Canvas.TextOut(Marge, y, Lines[i]);
+      Inc(y, Hauteur);
+    end;
+  finally
+    Printer.EndDoc;
+  end;
 end;
 
 { ---------- Son ---------- }

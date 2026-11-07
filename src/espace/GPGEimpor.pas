@@ -33,7 +33,7 @@ termes.}
 {version du 05-01-2003}
 unit GPGEimpor;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {unite d'importation pour GE32}
 interface
@@ -61,7 +61,7 @@ function haut:byte;
 procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;scolExp:integer);
 {procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
-					var TypExp:FontType;var colExp:integer);};
+					var TypExp:FontType;var colExp:integer);}
 procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;
 ColExp,ColTxt:integer;TypExp,TypTxt:FontType;Taille:FontTaille);
 {procedure ExpForm(DC:HDC;m:string;ht,vt:real);external dllPlan;}
@@ -192,7 +192,7 @@ begin result:=Destext.haut;end;
 procedure GEexpformTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
 					TypExp:FontType;scolExp:integer);
 {procedure ExpFormTailleTypCol(DC:hDC;m:string;ht,vt:real;Taille:FontTaille;
-					var TypExp:FontType;var colExp:integer);};
+					var TypExp:FontType;var colExp:integer);}
 begin Desexp.GEexpformTailleTypCol(DC,m,ht,vt,Taille,TypExp,scolExp);end;
 
 procedure expformTexteColExpColTxtTypExpTypTxtTaille(DC:HDC;texte:Pchar;ht,vt:real;

@@ -33,7 +33,7 @@ termes.}
 {version delphi du 09-10-2002}
 unit GPclose;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,GCconst,GPconst,baseType,BaseProc,fenExpr,GPatome,GPType,

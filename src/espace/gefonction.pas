@@ -33,7 +33,7 @@ termes.}
 {version delphi du 10-07-2003}
 unit GEfonction;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {principe des copies, créations et suppressions des objets fonctions
 Lorsqu'une fonction est utilisée par une autre ou envoyée à un prototype,

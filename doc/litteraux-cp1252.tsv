@@ -1,0 +1,32 @@
+fichier	ligne	caractère	code	ligne modifiée
+plan/evana.pas	165	ù	#$F9	'*',#$F9: AD:=G0('+',G0('*',AD(F^.operg),F^.operd)
+plan/evana.pas	232	ò	#$F2	G0('*',AD(F^.Operand1),G1(CodeMu,G0(#$F2,F^.Operand1,F^.Operand2)))
+plan/evana.pas	236	ó	#$F3	G0('*',AD(F^.Operand1),G1(CodeMu,G0(#$F3,F^.Operand1,F^.Operand2)))
+plan/evana.pas	522	ù	#$F9	'*',#$F9: ValExpr:=MultReal(ValExpr(OPERG),
+plan/Partiesr.pas	487	Æ	#$C6	#$C6,'R':posop:=2;
+plan/Partiesr.pas	493	Ç	#$C7	{symbInter}#$C7:typop:=1;
+plan/Partiesr.pas	530	Æ	#$C6	#$C6{symbVide}:begin;inc(poserr);exit;end;
+plan/Arbana.pas	986	•	#$95	else if (T2^.OperTyp<0) and (T1^.Opertyp<0) and (C='&') then EMPILE(GenZero(#$95,T1,T2))
+plan/Arbana.pas	1232	×	#$D7	then Signe:=#$D7;
+plan/Arbana.pas	1235	•	#$95	#$95:
+plan/Arbana.pas	1493	•	#$95	'+','-',#$95,#$D7:Long:=OperG^.Long+OperD^.Long+1+2*PetitEspace;{petit esp. avant signe et après}
+plan/Arbana.pas	1493	×	#$D7	'+','-',#$95,#$D7:Long:=OperG^.Long+OperD^.Long+1+2*PetitEspace;{petit esp. avant signe et après}
+plan/Arbana.pas	1819	•	#$95	'+','-',#$95,#$D7:OperD^.Colonne:=Colonne+OperG^.Long+1+2*PetitEspace;
+plan/Arbana.pas	1819	×	#$D7	'+','-',#$95,#$D7:OperD^.Colonne:=Colonne+OperG^.Long+1+2*PetitEspace;
+plan/Desexp.pas	395	×	#$D7	'+','-',#$D7:begin Ecrit(OperG,Decalage);VaEn(Colonne+par+OperG^.Long+PetitEspace);
+commun/GPbasCal.pas	1549	§	#$A7	#$A7:begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
+commun/GPbasCal.pas	1662	²	#$B2	ge_vecteur:if not(sep in ['+','-',#$B2,sp_norm]) then exit;
+commun/GPbasCal.pas	1664	²	#$B2	ge_complexe:if not(sep in ['+','-',#$B2,sp_exp,sp_abs,sp_arg,sp_Re,
+commun/GPbasCal.pas	1676	²	#$B2	#$B2:if ge1=ge_vecteur then begin geRes:=ge_scalaire;codOp:=op_carreScal;end
+plan/gpctexpr.pas	317	²	#$B2	if ((ci in ['A'..'Z',sp_i,'0'..'9',')',sp_pi,'!',#$B2])
+plan/gpctexpr.pas	320	µ	#$B5	'A'..'Z',sp_i,'(',sp_pi,#$B5])
+plan/gpctexpr.pas	322	²	#$B2	or((ci in ['!',#$B2,')'])and(cj in ['0'..'9']))
+plan/gpctexpr.pas	368	²	#$B2	else if texte[L] in ['!',#$B2] then begin opertyp:=4;position:=L;
+plan/gpctexpr.pas	370	µ	#$B5	else if (c in [#1..#31,#$B5,sp_conj,sp_arg,sp_Re,sp_Im,
+espace/gectexpr.pas	283	²	#$B2	if ((ci in ['A'..'Z',sp_i,'0'..'9',')',sp_pi,'!',#$B2])
+espace/gectexpr.pas	286	µ	#$B5	'A'..'Z',sp_i,'(',sp_pi,#$B5])
+espace/gectexpr.pas	288	²	#$B2	or((ci in ['!',#$B2,')'])and(cj in ['0'..'9']))
+espace/gectexpr.pas	332	§	#$A7	else if trouve([#$A7])or trouve(['*','/']) or trouve(['&']) or trouve(['^'])
+espace/gectexpr.pas	334	²	#$B2	else if texte[L] in ['!',#$B2] then begin opertyp:=4;position:=L;
+espace/gectexpr.pas	336	µ	#$B5	else if (c in [#1..#31,#$B5,sp_conj,sp_arg,sp_Re,sp_Im,
+espace/gectexpr.pas	635	§	#$A7	'&',#$A7:ULnecessaireExp:=true;

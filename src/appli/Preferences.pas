@@ -33,7 +33,7 @@ termes.}
 {version du 13-11-2002}
 unit Preferences;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses
@@ -257,7 +257,7 @@ with fenetrePreferences do begin
 left:=0;top:=35;
 color:=boiteFenetrePreferences.color;
 nomFichierPreferences:='';
-setParent(handle,GPtableDesVariablesPartagees^.fenetreAccueilGeoplace);
+LCLIntf.setParent(handle,GPtableDesVariablesPartagees^.fenetreAccueilGeoplace);
 show;
 end;end;
 {-----------------------------------------------------------------}

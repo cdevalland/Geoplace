@@ -33,7 +33,7 @@ termes.}
 {version du 18-10-2002}
 unit GEfenRap;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses
@@ -151,9 +151,9 @@ if ensembleAffichages<>[] then begin
 if ensembleCommandes<>[] then begin
   installeChaine('$r'+phraseDeNumero(MotGoRappelCommandes));
   completeListeAvec(ensembleCommandes);end;
-if figureDeGeoplace then  getClientRect(
+if figureDeGeoplace then  LCLIntf.getClientRect(
 	GPtableDesVariablesPartagees^.fenetreAccueilGeoplace,rectMax)
-	else getWindowRect(getDeskTopWindow,rectMax);
+	else LCLIntf.getWindowRect(getDeskTopWindow,rectMax);
 clientwidth:=largeurMaxItem+15;
 if left+width>rectMax.right then
   width:=rectMax.right-left;

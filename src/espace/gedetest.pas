@@ -32,7 +32,7 @@ pris connaissance de la licence CeCILL, et que vous en avez accepté les
 termes.}
 unit GEDeTest;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {24/10/2001}
 {10/7/2000 : modification de la procédure deux polygones inclus pour

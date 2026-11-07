@@ -33,7 +33,7 @@ termes.}
 {version du 13-06-2002}
 unit GEatome;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Dialogs,Forms,basetype,BaseProc,gcconst,Geconst,GPGEimpor,

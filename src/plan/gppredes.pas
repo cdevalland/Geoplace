@@ -33,7 +33,7 @@ termes.}
 {version delphi du 05-01-2003}
 unit GPpreDes;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,classes,graphics,SysUtils,GCconst,GPconst,baseType,BaseProc,

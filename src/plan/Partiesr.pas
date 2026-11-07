@@ -33,7 +33,7 @@ termes.}
 {version delphi du 12-12-2001}
 unit Partiesr;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
 uses basetype,BaseProc,Arbana,evana;
@@ -484,13 +484,13 @@ var G,D:partieR;ch:string;
                  if (p1=0)and(p2=0) then begin numerr:=18;poserr:=poserr+lch;exit;end;
                  if p1=0 then posop:=p2+2 else if p2=0 then posop:=p1+2 else
                  if p1<p2 then posop:=p1+2 else posop:=p2+2;end;
-      'Æ','R':posop:=2;
+      #$C6,'R':posop:=2;
     else begin numerr:=1;exit;end;
     end;
     if posop>lch then begin typop:=4;exit;end;   {bloc unique}
     case cha[posop] of       {recherche de l'operation}
       'U':typop:=0;
-      {symbInter}'Ç':typop:=1;
+      {symbInter}#$C7:typop:=1;
       '-':typop:=2;
       {diffSym}#127:typop:=3;
     else begin numerr:=2;inc(poserr,posop-1);exit;end;
@@ -527,7 +527,7 @@ begin                {partie principale de codpartR}
             inc(poserr);exit;end;
   {#200:begin inc(poserr);codpartR(copy(cha,2,length(cha)-1),A);
             complemcode(A);exit;end;}
-  'Æ'{symbVide}:begin;inc(poserr);exit;end;
+  #$C6{symbVide}:begin;inc(poserr);exit;end;
   'R':begin A.vzone1:=true;inc(poserr);exit;end;
   '[',']':begin
           if cha=']-¥,+¥[' then begin A.vzone1:=true;inc(poserr,7);exit;end;

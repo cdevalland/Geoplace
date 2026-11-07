@@ -33,7 +33,7 @@ termes.}
 {version delphi du 11-10-2001}
 unit Gpdetrob;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseType,GCconst,GPconst,GPType,GPctExpr,GPconstr,GPctrl,GPDesFig;

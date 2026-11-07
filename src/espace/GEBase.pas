@@ -33,7 +33,7 @@ termes.}
 {version du 11-10-2002}
 unit GEBase;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Forms,Controls,StdCtrls,

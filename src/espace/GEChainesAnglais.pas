@@ -33,7 +33,7 @@ termes.}
 {16-11-02 MLH}
 Unit GEChainesAnglais;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 Uses gcconst,Geconst,GPGEimpor;

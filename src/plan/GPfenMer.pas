@@ -33,7 +33,7 @@ termes.}
 {version du 18-10-2002}
 unit GPfenMer;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 
@@ -144,7 +144,7 @@ begin with tableDesVariablesPartagees^ do begin
 if message.wparam=wParamDemandeParFenetreAnnexe then
   with tableDesFigures[numFigProprietaireDialogue]^ do begin
   if onGardeUneFenetreDelphiVisible and(fenetreDelphiVisible<>0) then
-    setActiveWindow(fenetreDelphiVisible) else
+    LCLIntf.setActiveWindow(fenetreDelphiVisible) else
   if not figureDeGeoplace then montrePageHTMLSelonFig(numFigProprietaireDialogue);
   fermeFenetreAnnexe;
   if not onGardeUneFenetreDelphiVisible then

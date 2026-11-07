@@ -33,7 +33,7 @@ termes.}
 {version delphi du 06-04-2004}
 unit GPAnobj;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,GCconst,GPconst,BaseProc,baseType,GPatome,Gpenscm,GPnumero,

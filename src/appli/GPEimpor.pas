@@ -33,7 +33,7 @@ termes.}
 {version du 06-11-2002}
 unit GPEimpor;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {unite d'importation pour Geoplan-Geospace}
 interface

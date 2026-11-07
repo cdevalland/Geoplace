@@ -33,7 +33,7 @@ termes.}
 {version delphi du 04-04-2004}
 Unit GpMenu;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
 Uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,controls,

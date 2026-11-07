@@ -33,7 +33,7 @@ termes.}
 {$F+} {PS le 06-04-2004}
 Unit Arbana;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {à faire: EXPRESSIONS AVEC DES SYMBOLES DE FONCTION SANS LISTE DE VAR}
 {3 avril 99:plus de variables globales}
@@ -122,7 +122,7 @@ Procedure RetireLineFeedEtc(var E:string);
 var i:integer;
 begin
  while pos(#10,E)>0 do delete(E,pos(#10,E),1);
- For i:=1 to length(E) do if E[i]='¶' then E[i]:=#13;
+ E:=StringReplace(E,'¶',#13,[rfReplaceAll]);{portage UTF-8 : '¶' fait 2 octets}
 end;
 
 Procedure RetireLineFeedEtcTexte(var P:pchar);
@@ -133,7 +133,8 @@ begin
   Q:=StrPos(P,#10);
   if Q<>NIL then for i:=0 to StrLen(Q)-1 do  (Q+i)^:=(Q+i+1)^;
  until StrPos(P,#10)=NIL;
- For i:=0 to StrLen(P)-1 do if (P+i)^='¶' then (P+i)^:=#13;
+ For i:=0 to StrLen(P)-2 do if ((P+i)^=#$C2) and ((P+i+1)^=#$B6) then
+   begin (P+i)^:=#13;(P+i+1)^:=#10;end;{portage UTF-8 : '¶' = $C2 $B6 -> #13#10}
 end;
 
 function LengthSansTildaNiDollar(m:string):integer;
@@ -983,7 +984,7 @@ procedure VectElem;
       DEPILE(T2);DEPILE(T1);
 			if(T2^.OperTyp>=0)and(T1^.Opertyp>=0)and((C='*')or(C='/'))then EMPILE(GenZero(C,T1,T2))
       {produit de scalaires avec étoile explicite ou quotient de scalaires}
-			else if (T2^.OperTyp<0) and (T1^.Opertyp<0) and (C='&') then EMPILE(GenZero('•',T1,T2))
+			else if (T2^.OperTyp<0) and (T1^.Opertyp<0) and (C='&') then EMPILE(GenZero(#$95,T1,T2))
 					 {produit scalaire d'expr vect}
 					 else if (T2^.OperTyp<0) and (T1^.Opertyp>=0) and (C='*')
 						then EMPILE(GenMoinsQuatre(T1,T2))
@@ -1229,10 +1230,10 @@ procedure Parenthesage(P:Arbre);
        then OperD^.Parenthese:=true;
 
        if FinitParNombre(OperG) and CommenceParNombre(OperD)
-        then Signe:='×';
+        then Signe:=#$D7;
        {ex (a5*4)(3b) ne doit pas donner a5*43b mais a5*4*3b}
 		 end;
-		'•':
+		#$95:
      begin
 			if (OperG^.Opertyp=-5) then OperG^.Parenthese:=true;
 			if (OperD^.Opertyp=-5) then OperD^.Parenthese:=true;
@@ -1490,7 +1491,7 @@ de l'arbre P, des feuilles à la racine; Pour un car ordinaire, Top=0, Bas=1}
 		 else
 			begin
        case Signe of
-       '+','-','•','×':Long:=OperG^.Long+OperD^.Long+1+2*PetitEspace;{petit esp. avant signe et après}
+       '+','-',#$95,#$D7:Long:=OperG^.Long+OperD^.Long+1+2*PetitEspace;{petit esp. avant signe et après}
        '*':Long:=OperG^.Long+OperD^.Long+PetitEspace;{pas de signe de mult: petit espace}
        '^':Long:=OperG^.Long+OperD^.Long;{pas d'espace entre}
        Code_Ou:Long:=OperG^.Long+OperD^.Long+length(ChaineOu)+4*PetitEspace;{2 petit esp avant et 2 après}
@@ -1816,7 +1817,7 @@ var par:byte;
 		begin
 		 OperG^.Colonne:=Colonne+par;
 		 Case Signe of
-       '+','-','•','×':OperD^.Colonne:=Colonne+OperG^.Long+1+2*PetitEspace;
+       '+','-',#$95,#$D7:OperD^.Colonne:=Colonne+OperG^.Long+1+2*PetitEspace;
        '*':OperD^.Colonne:=Colonne+OperG^.Long+PetitEspace;
        '/':OperD^.Colonne:=Colonne;
        '^','_':OperD^.Colonne:=Colonne+OperG^.Long;
@@ -2096,9 +2097,9 @@ begin copie:=strnew(texte);texte:=copie;{texte pointe sur la copie}
 ligne:=isoleLigne(texte);
 OldEncombrementExpG(ligne,yHaut,yBas,xLong,OkSyntax);
 repeat entreeTrouvee:=false;
-	while texte^ in [#13,#10,#0,'¶'] do begin
+	while texte^ in [#13,#10,#0] do begin {portage UTF-8 : '¶' (2 octets) est déjà changé en #13#10 par isoleLigne}
 		//if texte^='¶' then texte^:=#13;
-		if texte^ in [#13,'¶'] then if entreeTrouvee then yBas:=yBas+haut else entreeTrouvee:=true;
+		if texte^=#13 then if entreeTrouvee then yBas:=yBas+haut else entreeTrouvee:=true;
 		if texte^=#0 then begin strdispose(copie);exit;end;
 		inc(texte);end;
 	ligne:=isoleLigne(texte);

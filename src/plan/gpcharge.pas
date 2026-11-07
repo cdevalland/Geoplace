@@ -33,7 +33,7 @@ termes.}
 {version du 11-10-2002}
 unit GPcharge;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,

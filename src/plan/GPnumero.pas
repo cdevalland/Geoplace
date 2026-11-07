@@ -33,7 +33,7 @@ termes.}
 {version du 03-04-2004}
 Unit GPnumero;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
 uses GCConst,GPconst,Gpenscm;

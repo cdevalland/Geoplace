@@ -36,7 +36,7 @@ termes.}
  *******************************************}
 Unit GPchainesAllemand;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 Uses GCconst,GPconst;

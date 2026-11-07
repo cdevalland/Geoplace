@@ -33,7 +33,7 @@ termes.}
 {version delphi du 04-12-2002}
 unit GPbasCal;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,baseType,BaseProc,gcconst;
@@ -1546,7 +1546,7 @@ case sep of
   {opération binaire sur des nombres ou des vecteurs}
 	'&':begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
      geRes:=ge_scalaire;codOp:=op_scal;end;
-  '§':begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
+  #$A7:begin if (ge1<>ge_vecteur)or(ge2<>ge_vecteur) then exit;
      geRes:=ge_vecteur;codOp:=op_produitVectoriel;end;
 	'+':case ge1 of
       ge_scalaire:begin if ge2=ge_scalaire then begin geRes:=ge_scalaire;codOp:=op_som;end
@@ -1659,9 +1659,9 @@ begin stoCodeErreur:=codeErreur;
 codeErreur:=er_syntaxeIncorrecte;
 case ge1 of
 	ge_scalaire:if sep in [sp_non,sp_norm] then exit;
-  ge_vecteur:if not(sep in ['+','-','²',sp_norm]) then exit;
+  ge_vecteur:if not(sep in ['+','-',#$B2,sp_norm]) then exit;
 	ge_condition:if not(sep in [sp_non]) then exit;
-	ge_complexe:if not(sep in ['+','-','²',sp_exp,sp_abs,sp_arg,sp_Re,
+	ge_complexe:if not(sep in ['+','-',#$B2,sp_exp,sp_abs,sp_arg,sp_Re,
     sp_Im,sp_conj,sp_cos,sp_sin,sp_tan,sp_cosh,sp_sinh,sp_tanh
     {sp_arcCos,sp_arcSin,sp_arcTan,sp_arcCosh,sp_arcSinh,sp_arcTanh}]) then exit;
   else exit;end;
@@ -1673,7 +1673,7 @@ case sep of
     else if ge1=ge_complexe then codOp:=op_oppC
     else if ge1=ge_vecteur then codOp:=op_oppV;
   '+':codOp:=op_plusUnaire;{opération qui sera supprimée comme inutile}
-  '²':if ge1=ge_vecteur then begin geRes:=ge_scalaire;codOp:=op_carreScal;end
+  #$B2:if ge1=ge_vecteur then begin geRes:=ge_scalaire;codOp:=op_carreScal;end
   	else if ge1=ge_complexe then codOp:=op_carreC
     else if ge1=ge_scalaire then codOp:=op_carre;
   sp_non:codOp:=op_non;

@@ -33,7 +33,7 @@ termes.}
 {version du 17-01-2003}
 unit fenEditExpr;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses
@@ -185,7 +185,7 @@ ybBnOutil:=yhBnOutil+hBnOutil;
 		Slectionnertout1.Caption:=PhraseDeNumero(cm_ToutSelectionner);
 		ExpressionEnLigne.Caption:=PhraseDeNumero(MotLabelExpressionEnLigne);
 		ExpressionDessinee.Caption:=PhraseDeNumero(MotLabelExpressionDessinee);
-setparent(handle,fenetreParent(fenetreClient));
+LCLIntf.setparent(handle,fenetreParent(fenetreClient));
 show;edit1.setFocus;
 end;
 {-----------------------------------------------------------------}
@@ -246,7 +246,7 @@ else begin {cas appliquer}
 handleTexte:=globalAlloc(GMEM_fixed,length(copieTexte)+1);
 if handleTexte<>0 then begin strPcopy(globalLock(handleTexte),copieTexte);
   globalUnLock(handleTexte);end;
-setActiveWindow(fenetreParent(fenetreClient));hide;  
+LCLIntf.setActiveWindow(fenetreParent(fenetreClient));hide;  
 PostMessage(FenetreClient,WM_KEYUP,BasePourKeyUp+1,0);
 end;
 {-----------------------------------------------------------------}

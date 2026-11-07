@@ -33,7 +33,7 @@ termes.}
 {version du 28-11-2002}
 unit GERaPour;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 

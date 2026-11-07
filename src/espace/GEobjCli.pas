@@ -33,7 +33,7 @@ termes.}
 {version delphi du 15-09-2002}
 unit GEobjCli;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,basetype,BaseProc,gcconst,Geconst,GPbasCal,GEnumero,GEtype,GEconstr,

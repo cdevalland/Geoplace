@@ -34,7 +34,7 @@ termes.}
 {PS: rajouté motCylindre,motPolyedreConvexe,motTroncDeCone}
 unit GEexetes;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,BaseProc,basetype,GEensCm,GEnumero,

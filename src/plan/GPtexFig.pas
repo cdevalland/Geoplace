@@ -33,7 +33,7 @@ termes.}
 {version delphi du 11-10-2002}
 unit GPtexFig;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,dialogs,SysUtils,Controls,Forms,GCconst,GPconst,BaseProc,BaseType,gpAtome,

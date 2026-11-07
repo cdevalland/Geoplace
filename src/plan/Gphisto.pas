@@ -33,7 +33,7 @@ termes.}
 {version du 03-10-2002}
 unit Gphisto;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseProc,BaseType,GCconst,GPnumero,GPType,GPpreDes,GPDesFig,GPAnobj,GPmenu,

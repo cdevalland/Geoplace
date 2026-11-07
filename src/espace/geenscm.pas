@@ -33,7 +33,7 @@ termes.}
 {version delphi du 12-09-2002}
 unit GEensCm;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses gcconst,Geconst;
@@ -202,7 +202,7 @@ ensCmTraitesParTraiteMessage =
 	+ensCmTraitesParBoiteListe
 	+[cm_zoomIn,cm_ZoomOut,cm_oyzDeFace,cm_oxyDeFace,cm_separerLettres,
 	cm_lettres,cm_ozxDeFace,cm_vueInitiale,cm_vuePrecedente,cm_vueSuivante,
-	cm_lettres,cm_OxyDessine,cm_modeDeLoin,cm_ModeTraceAlaDemande,
+	{cm_lettres en double, refusé par FPC} cm_OxyDessine,cm_modeDeLoin,cm_ModeTraceAlaDemande,
 	cm_ModeTrace,cm_annuler,cm_annulerAnnuler,cm_copier,cm_tempsActif,
 	cm_import,cm_partiesCacheesEnPointille,cm_fildeFer,cm_projectionOblique,
 	cm_planDeFaceMaintenu,cm_rappel,cm_texte];

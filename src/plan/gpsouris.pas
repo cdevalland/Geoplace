@@ -33,7 +33,7 @@ termes.}
 {version delphi du 02-01-2003}
 unit GPsouris;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,SysUtils,gcconst,gpconst,BaseProc,GPbasCal,GPnumero,GPType,basetype,
@@ -307,7 +307,7 @@ if numeroAimant<>0 then begin reconstruitPartieMobile(fig);
   else begin if (CR[nuCR]>CR[7])and(CR[nuCR]<CR[8])and(CR[nuCR+1]>CR[9])and(CR[nuCR+1]<CR[10])
 		then begin P.X:=Xecra(CR[nuCR]);P.Y:=Yecra(CR[nuCR+1]);
 		PsourisApplique:=P;
-			clientToScreen(fenetre,Tpoint(P));setCursorPos(P.X,P.Y);end;
+			LCLIntf.clientToScreen(fenetre,Types.Tpoint(P));setCursorPos(P.X,P.Y);end;
 		recolleCollesSaufLibreActif(fig,ens);
 		redessineEnsemble(fig,ens);
 		{reDessinePartieMobile(fig);}

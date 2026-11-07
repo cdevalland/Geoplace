@@ -33,7 +33,7 @@ termes.}
 {version delphi du 10-07-2003}
 unit GEprecon;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,gcconst,Geconst,basetype,BaseProc,

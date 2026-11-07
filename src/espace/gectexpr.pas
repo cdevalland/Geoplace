@@ -33,7 +33,7 @@ termes.}
 {version delphi du 10-07-2003}
 unit GEctExpr;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,gcconst,Geconst,basetype,BaseProc,GPGEimpor,GEnumero,GEtype,GPbasCal,
@@ -280,12 +280,12 @@ if profPar>0 then begin codeErreur:=er_parenthesage;exit;end;
 i:=1;
 while i<length(texteFormule) do begin ci:=texteFormule[i];
 	cj:=texteFormule[i+1];
-	if ((ci in ['A'..'Z',sp_i,'0'..'9',')',sp_pi,'!','²'])
+	if ((ci in ['A'..'Z',sp_i,'0'..'9',')',sp_pi,'!',#$B2])
 		and(cj in [#1..#31,sp_conj,sp_arg,sp_Re,sp_Im,
     sp_cosh,sp_sinh,sp_tanh,sp_arcCosh,sp_arcSinh,sp_arcTanh,
-    'A'..'Z',sp_i,'(',sp_pi,'µ'])
+    'A'..'Z',sp_i,'(',sp_pi,#$B5])
 		and(not(ci in ensMajuscules)or(geVar[ci]=ge_scalaire)))
-		or((ci in ['!','²',')'])and(cj in ['0'..'9']))
+		or((ci in ['!',#$B2,')'])and(cj in ['0'..'9']))
 		then begin inc(i);Insert('*',texteFormule,i);end;
 	inc(i);end;
 for i:=1 to length(texteFormule) do begin ci:=texteFormule[i];
@@ -329,11 +329,11 @@ else if trouve(['<','>','=',sp_infEgal,sp_supEgal,sp_nonEgal])
  then opertyp:=0 {opération binaire}
 else if trouve(['+','-']) then begin
 	if position=1 then opertyp:=4 {opération unaire} else opertyp:=0;end
-else if trouve(['§'])or trouve(['*','/']) or trouve(['&']) or trouve(['^'])
+else if trouve([#$A7])or trouve(['*','/']) or trouve(['&']) or trouve(['^'])
  then opertyp:=0 {opération binaire}
-else if texte[L] in ['!','²'] then begin opertyp:=4;position:=L;
+else if texte[L] in ['!',#$B2] then begin opertyp:=4;position:=L;
 	separateur:=texte[L];end
-else if (c in [#1..#31,'µ',sp_conj,sp_arg,sp_Re,sp_Im,
+else if (c in [#1..#31,#$B5,sp_conj,sp_arg,sp_Re,sp_Im,
   sp_cosh,sp_sinh,sp_tanh,sp_arccosh,sp_arcsinh,sp_arctanh]) then begin {fonction}
 	position:=1;separateur:=c;opertyp:=1;
 	if c in [sp_min,sp_max,sp_anp,sp_cnp,sp_dist,sp_bipoint] then opertyp:=6;
@@ -632,7 +632,7 @@ var PtInt,NbBranches,genreResultatTrouve:byte;
 		      include(ensResXYZ,numR);end;
         {traitement spéciaux pour certaines opérations}
 		    case sep of
-          '&','§':ULnecessaireExp:=true;
+          '&',#$A7:ULnecessaireExp:=true;
             {les produits scalaire et vectoriel exigent une unité de longueur}
 		      '*':if sep1='/' then codeErreur:=er_ambiguAsurBfoisC;{a/b*c ambigu}
 		      '/':if sep1='/' then codeErreur:=er_ambiguAsurBsurC {a/b/c ambigu}

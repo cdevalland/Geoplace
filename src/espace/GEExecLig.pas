@@ -33,7 +33,7 @@ termes.}
 {version du 28-11-2002}
 unit GEExecLig;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 
@@ -143,7 +143,7 @@ La langue en cours doit être respectée}
 		if strPos(copie,PhraseActiverLaFigure)<>NIL then begin
 		 with TableDesFigures[NumeroFig]^ do if not figureDeGeoplace then  begin
       if fenetre=GPtableDesVariablesPartagees^.fenetreDelphiVisible then
-        begin setActiveWindow(fenetre);
+        begin LCLIntf.setActiveWindow(fenetre);
 				tabGEfenFig[numeroFig].repaint;end
       else if (fenetre=fenetreControle) then
 			GEmontreFenetreDelphi(numeroFig);

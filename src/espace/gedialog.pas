@@ -33,7 +33,7 @@ termes.}
 {version du 08-01-2003}
 unit GEdialog;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 
@@ -228,7 +228,7 @@ else with TableDesFigures[numeroFigureClienteDialogue]^ do begin
       postMessage(fenetre,wm_user+wm_lancerImpression,0,0);exit;end;
     else redessineBrutal(TableDesFigures[numeroFigureClienteDialogue]);
     end;{of case}
-  if commandePrecedente=cm_modifierDupliquer then setFocus(fenetre);
+  if commandePrecedente=cm_modifierDupliquer then LCLIntf.setFocus(fenetre);
   actualiserTexteSelonFig(numeroFigureClienteDialogue,true);
 	end;
 executeDialogue:=reussi;

@@ -33,7 +33,7 @@ termes.}
 {version delphi du 12-12-2001}
 unit GPExist;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
 uses

@@ -33,7 +33,7 @@ termes.}
 {version du 31-12-2001}
 unit GPValFon;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 

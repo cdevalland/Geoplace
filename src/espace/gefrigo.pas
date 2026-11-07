@@ -33,7 +33,7 @@ termes.}
 {version delphi du 28-11-2002}
 unit GEfrigo;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,gcconst,Geconst,basetype,BaseProc,GEnumero,GEtype,GEcovex0,GEconstr,

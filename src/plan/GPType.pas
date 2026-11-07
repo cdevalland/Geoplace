@@ -33,7 +33,7 @@ termes.}
 {version delphi du 28-11-2002}
 unit GPType;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,math,classes,graphics,GCConst,GPconst,baseType,BaseProc,
@@ -1237,21 +1237,21 @@ begin result:=(numFig<=numeroFigMax)and(numFig>0)and(TableDesFigures[numFig]<>ni
 {------------------------------------------------------------------}
 procedure InstalleFenetreAnnexe(numFig:integer;handle:Hwnd);
 begin with TableDesFigures[numFig]^ do if figureDeGeoplace then
-setParent(handle,tableDesVariablesPartagees.fenetreAccueilGeoplace)
-else if fenetrePageHTML<>0 then setParent(handle,fenetrePageHTML);
+LCLIntf.setParent(handle,tableDesVariablesPartagees.fenetreAccueilGeoplace)
+else if fenetrePageHTML<>0 then LCLIntf.setParent(handle,fenetrePageHTML);
 end;
 {------------------------------------------------------------------}
 procedure montrePageHTMLSelonFig(numFig:integer);
 begin if numFig=0 then exit;
 with TableDesFigures[numFig]^ do begin if figureDeGeoplace then exit;
-setActiveWindow(fenetrePageHTML);
+LCLIntf.setActiveWindow(fenetrePageHTML);
 end;end;
 {------------------------------------------------------------------}
 procedure getClientRectSelonFig(numFig:integer;var rectMax:Trect);
 begin with TableDesFigures[numFig]^ do
-if figureDeGeoplace then getClientRect(
+if figureDeGeoplace then LCLIntf.getClientRect(
 	tableDesVariablesPartagees^.fenetreAccueilGeoplace,rectMax)
-	else getClientRect(fenetrePageHTML{getDeskTopWindow},rectMax);end;
+	else LCLIntf.getClientRect(fenetrePageHTML{getDeskTopWindow},rectMax);end;
 {------------------------------------------------------------------}
 procedure actualiserTexteSelonFig(numFig:integer;important:boolean);
 begin with TableDesFigures[numFig]^ do

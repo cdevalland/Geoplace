@@ -41,7 +41,7 @@ PS le 14 mars pour conseils delphi PS le 15-11-00 pour couleurs ligne 347}
 //06-05-02 emessStyleG: ajoué $m, qui met en style normal et ne change pas la taille
 unit Destext;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,baseType,BaseProc;

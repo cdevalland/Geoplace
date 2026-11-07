@@ -33,7 +33,7 @@ termes.}
 {version du 04-10-2002}
 unit GEhisto;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,BaseProc,basetype,gcconst,GEnumero,GEtype,GEpreDes,GEDesFig,GEanobj,GEmenu,

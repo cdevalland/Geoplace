@@ -33,7 +33,7 @@ termes.}
 {version du 16-01-2002}
 unit MsgBx;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 

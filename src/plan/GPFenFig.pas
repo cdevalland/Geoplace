@@ -33,7 +33,7 @@ termes.}
 {version du 16-01-2002}
 unit GPFenFig;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {La fenetre de la figure peut être dans la DLL ou hors de la DLL.
 Si elle est dans la DLL, c'est cette unit avec sa fenêtre qui sert.}
@@ -181,15 +181,15 @@ with tableDesVariablesPartagees^ do if fenetreAnnexeOuverte
   then begin montreFenetreAnnexe(handle);exit;end;
 if fenetrePageHTML=0 then fenetrePageHTML:=fenetreParent(fenetreControle);  
 nePasReagirAdeactivate:=true;
-GetWindowRect(FenetreParentAussi,RParentUtilise);
+LCLIntf.GetWindowRect(FenetreParentAussi,RParentUtilise);
 width:=RParentUtilise.Right-RParentUtilise.left;
 height:=RParentUtilise.bottom-RParentUtilise.top;
 fenetre:=handle;
 if onSaccroche then begin {on s'accroche à la fenêtre du contrôle}
-	setParent(handle,0);{cette instruction est là parce que sinon,
+	LCLIntf.setParent(handle,0);{cette instruction est là parce que sinon,
   par la suite, à partir de la deuxième activation, la fenêtre est décalée vers la droite}
   left:=0;top:=0;
-	setParent(handle,fenetreParentAussi);
+	LCLIntf.setParent(handle,fenetreParentAussi);
 end else begin {si on ne s'accroche pas}
 	left:=RparentUtilise.Left;top:=RparentUtilise.top;end;
 ignorerLeProchainMouseDown:=false;

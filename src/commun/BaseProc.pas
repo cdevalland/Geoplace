@@ -33,7 +33,7 @@ termes.}
 {version delphi du 08-05-2002}
 unit BaseProc;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses LCLIntf, LCLType, LMessages, Types, WinCompat,SysUtils,dialogs,Forms,GCconst,baseType;
@@ -806,7 +806,7 @@ Procedure SetWindowExt(DC:hDC;X,Y:integer); {D2}
  var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- PtInRect:=PtInRect(Rect,WPoint);
+ PtInRect:=Types.PtInRect(Rect,WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
@@ -814,7 +814,7 @@ function ClientToScreen(h:hwnd;var Point: TPoint): TPoint;
  var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- ClientToScreen(h,WPoint);
+ LCLIntf.ClientToScreen(h,WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
@@ -822,7 +822,7 @@ function ScreenToClient(h:hwnd;var Point: TPoint): TPoint;
  var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- ScreenToClient(h,WPoint);
+ LCLIntf.ScreenToClient(h,WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
@@ -830,7 +830,7 @@ function GetCursorPos(var Point: TPoint): Boolean;
  var WPoint:Tpoint;
  begin
  WPoint.X:=Point.X;WPoint.Y:=Point.Y;
- Result:=GetCursorPos(WPoint);
+ Result:=LCLIntf.GetCursorPos(WPoint);
  Point.X:=WPoint.X;Point.Y:=WPoint.Y;
  end;
 
@@ -846,13 +846,13 @@ Procedure SetViewportExt(DC:hDC;W,H:integer); {D2}
  {-----------------------------------------------------------------}
 procedure cacheFiche(fiche:Tform);
 begin fiche.hide;
-if getParent(fiche.handle)<>0 then setParent(fiche.handle,0);end;
+if LCLIntf.getParent(fiche.handle)<>0 then LCLIntf.setParent(fiche.handle,0);end;
 {-----------------------------------------------------------------}
 function fenetreParent(fenetre:Hwnd):Hwnd;
 var conteneur:Hwnd;
-begin conteneur:=getParent(fenetre);
+begin conteneur:=LCLIntf.getParent(fenetre);
 if conteneur<>0 then begin
-  	while (getParent(conteneur)<>0) do conteneur:=getParent(conteneur);
+  	while (LCLIntf.getParent(conteneur)<>0) do conteneur:=LCLIntf.getParent(conteneur);
     end;
 result:=conteneur;
 end;

@@ -33,7 +33,7 @@ termes.}
 {version delphi du 09-01-2002}
 unit GPpremob;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 uses GCconst,GPconst,baseType,BaseProc,GPbasCal,fenExpr,GPnumero,GPType,

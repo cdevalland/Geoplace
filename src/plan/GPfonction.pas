@@ -33,7 +33,7 @@ termes.}
 {version delphi du 19-01-2002}
 unit GPfonction;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {principe des copies, créations et suppressions des objets fonctions
 Lorsqu'un objet fonction est utilisé par un autre objet fonction comme antécédent:

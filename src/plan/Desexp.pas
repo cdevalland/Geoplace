@@ -50,7 +50,7 @@ qui l'utilisent, même indirectement}
 {$F+}
 Unit Desexp;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 Interface
  Uses Arbana,Partiesr,LCLIntf, LCLType, LMessages, Types, WinCompat,Destext,BaseType,BaseProc,SysUtils;
@@ -392,7 +392,7 @@ var saveDCautorise:boolean;
 					Ecrit(OperD,Decalage+(Long-OperD^.Long)/2-par);
 				 end;
 				'^',sp_Indice,'*':begin	Ecrit(OperG,Decalage);Ecrit(OperD,Decalage);end;
-       '+','-','×':begin Ecrit(OperG,Decalage);VaEn(Colonne+par+OperG^.Long+PetitEspace);
+       '+','-',#$D7:begin Ecrit(OperG,Decalage);VaEn(Colonne+par+OperG^.Long+PetitEspace);
 					EcritCharSpecial(Signe,GetX,GetY);Ecrit(OperD,Decalage); end;
 				else begin Ecrit(OperG,Decalage);VaEn(Colonne+par+OperG^.Long+2*PetitEspace);
 					EcritCharSpecial(Signe,GetX,GetY);Ecrit(OperD,Decalage);end;
@@ -798,9 +798,8 @@ expform(DC,ligne,ht,vt);
 encombrementExp(ligne,audessus,audessous,longueur,OkSyntax);
 BordHaut:=vt+audessus;vt:=vt+audessous;
 repeat entreeTrouvee:=false;
-	while texte^ in [#13,#10,#0,'¶'] do
-	 begin
-		if texte^='¶' then texte^:=#13;
+	while texte^ in [#13,#10,#0] do
+	 begin {portage UTF-8 : '¶' (2 octets) est déjà changé en #13#10 par isoleLigne}
 		if texte^=#13 then if entreeTrouvee then vt:=vt+1 else entreeTrouvee:=true;;
 		if texte^=#0 then break;
 		inc(texte);
@@ -827,8 +826,7 @@ ExpFormColExpColTxtTypExpTypTxtTaille(DC,ligne,ht,vt,ColExp,ColTxt,TypExp,TypTxt
 encombrementExp(ligne,audessus,audessous,longueur,OkSyntax);
 vt:=vt+audessous;
 repeat entreeTrouvee:=false;
-	while texte^ in [#13,#10,#0,'¶'] do begin
-		if texte^='¶' then texte^:=#13;
+	while texte^ in [#13,#10,#0] do begin {portage UTF-8 : '¶' (2 octets) est déjà changé en #13#10 par isoleLigne}
 		if texte^=#13 then if entreeTrouvee then vt:=vt+1 else entreeTrouvee:=true;;
 		if texte^=#0 then exit;
 		inc(texte);end;

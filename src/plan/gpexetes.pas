@@ -33,7 +33,7 @@ termes.}
 {version delphi du 12/12/2001}
 unit gpexetes;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 {les numéros de phrases sont dans GincH et les phrases dans GPRappel.RC:périmé ;
 les phrases sont dans GPChai

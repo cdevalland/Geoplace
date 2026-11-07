@@ -33,7 +33,7 @@ termes.}
 {version du 05-01-2003}
 unit fenExpr;
 
-{$MODE Delphi}
+{$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
 
@@ -143,8 +143,8 @@ boutonOK.top:=clientHeight-boutonOk.height-3;
 boutonOk.left:=round(clientWidth/2-boutonOk.width/2);
 ydessin:=-auDessusG;
 tableDesVariablesPartagees^.fenExpressionOuverte:=true;
-if getParent(fenetreAppelante)<>0 then
-	setParent(handle,getParent(fenetreAppelante));
+if LCLIntf.getParent(fenetreAppelante)<>0 then
+	LCLIntf.setParent(handle,LCLIntf.getParent(fenetreAppelante));
 show;
 end;end;
 {-----------------------------------------------------------------}
@@ -187,8 +187,7 @@ rectLocal.right:=round(largeurImageVoulueEnMM/25.4{passage en pouces}*96{ppp});
 rectLocal.bottom:=round(rectLocal.right/LargeurAimprimerCopier*HauteurAimprimerCopier);
 bitmapLocal.width:=rectLocal.Right+1;bitmapLocal.height:=rectLocal.bottom+1;
 bitmapLocal.canvas.stretchDraw(rectLocal,bitMapAimprimerCopier);
-bitmapLocal.saveToClipBoardFormat(MyFormat,Adata,Apalette);
-clipboard.SetAsHandle(MyFormat,Adata);
+clipboard.Assign(bitmapLocal);{portage LCL : à la place de SaveToClipboardFormat/SetAsHandle}
 bitmapLocal.free;
 bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;
 {bitmapAimprimerCopier doit être détruit dans le module (GP32 ou GE32) où il a été créé.}
@@ -198,8 +197,7 @@ procedure copieBitmapFigureGeoplace;
 var MyFormat:word;Adata:Thandle;Apalette:Hpalette;
 begin with tableDesVariablesPartagees^ do begin
 if bitmapAimprimerCopier=nil then exit;
-bitmapAimprimerCopier.saveToClipBoardFormat(MyFormat,Adata,Apalette);
-clipboard.SetAsHandle(MyFormat,Adata);
+clipboard.Assign(bitmapAimprimerCopier);{portage LCL}
 bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;end;end;
 {-----------------------------------------------------------------}
 procedure imprimeFigureGeoplace;
@@ -219,7 +217,8 @@ info(chaine(getDeviceCaps(handle,PHYSICALHeight)),'PHYSICALHeight');
 info(chaine(PageWidth),'PageWidth');}
 {info(chaine(PageHeight),'PageHeight');}
 {bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;exit;}
-largeurRect:=round(pageWidth*largeurImageVoulueEnMM/GetDeviceCaps(handle,Horzsize));
+{portage LCL : largeur imprimable en mm = PageWidth/XDPI*25,4 (au lieu de GetDeviceCaps(handle,HORZSIZE))}
+largeurRect:=round(pageWidth*largeurImageVoulueEnMM/(pageWidth/XDPI*25.4));
 hauteurRect:=round(hauteurAimprimerCopier/largeurAimprimerCopier*largeurRect);
 rectLocal2.left:=(pageWidth-largeurRect) div 2;
 if rectLocal2.left>200 then rectLocal2.left:=200;
@@ -233,7 +232,7 @@ rectLocal.left:=0;rectLocal.top:=0;
 rectLocal.right:=rectLocal2.right-rectLocal2.left;
 rectLocal.bottom:=rectLocal2.bottom-rectLocal2.top;
 {bitmapLocal.canvas.stretchDraw(rectLocal,bitMapAimprimerCopier);}
-GetTempPath(200,pcharLocal);
+StrPLCopy(pcharLocal,GetTempDir,200);{portage}
 bitmapAimprimerCopier.saveToFile(pcharLocal+'essai.bmp');
 bitmapAimprimerCopier.loadFromFile(pcharLocal+'essai.bmp');
 {bitmapLocal.saveToFile(pcharLocal+'essai.bmp');
@@ -249,10 +248,11 @@ end;end;
 {-----------------------------------------------------------------}
 procedure GPmetAjourPrinter;
 begin with tableDesVariablesPartagees^ do begin
-largeurPapierMaxEnMM:=round(GetDeviceCaps(printer.handle,Horzsize)/printer.PageWidth
-	*(printer.PageWidth-2*GetDeviceCaps(Printer.Handle, PHYSICALOFFSETX)));
-hauteurPapierMaxEnMM:=round(GetDeviceCaps(printer.handle,Vertsize)/printer.PageHeight
-	*(printer.PageHeight-2*GetDeviceCaps(Printer.Handle, PHYSICALOFFSETY)));
+{portage LCL : HORZSIZE/VERTSIZE et PHYSICALOFFSETX/Y remplacés par XDPI/YDPI et la marge du papier}
+largeurPapierMaxEnMM:=round(25.4/printer.XDPI
+	*(printer.PageWidth-2*printer.PaperSize.PaperRect.WorkRect.Left));
+hauteurPapierMaxEnMM:=round(25.4/printer.YDPI
+	*(printer.PageHeight-2*printer.PaperSize.PaperRect.WorkRect.Top));
 end;end;
 {-----------------------------------------------------------------}
 function impressionPossible:boolean;
