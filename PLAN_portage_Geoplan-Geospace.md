@@ -257,6 +257,7 @@ Plan initial :
 
 ### Phase 10 : diffusion
 Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellement macOS ; aide ; publication des sources (CeCILL).
+- Licence et instructions de compilation : `LISEZMOI.md` et `COMPILATION.md` (08/11/2026).
 
 **Ordre de grandeur total : 2 à 3 mois à temps partiel.** La phase 6 est la plus incertaine.
 
@@ -327,6 +328,10 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
 - **Onglets et mosaïque** : les onglets par défaut, et une mosaïque horizontale ou verticale pour voir plusieurs figures à la fois (la cascade, sans objet sans fenêtres flottantes, est remplacée par le retour aux onglets).
 - **Instance unique par AdvancedIPC** (unité livrée avec FPC) plutôt que par le paquet UniqueInstance : rien de plus à installer pour compiler.
 - Prises sans demander, faute d'équivalent : préférences dans un fichier `.ini` ; SVG pour la copie vectorielle ; choix de l'imprimante au moment d'imprimer.
+
+### Prises pendant la phase 10 (08/11/2026)
+- **Licence : CeCILL 2.1 conservée** (pas de passage à la GPL, qui demanderait l'accord des titulaires). Précisée dans `LISEZMOI.md`.
+- **BGRABitmap non copié dans le dépôt** : les collègues utiliseront la version compilée ; celui qui compile (macOS par exemple) installe le paquet dans Lazarus, comme indiqué dans `COMPILATION.md`.
 
 ## 5. Risques principaux
 - **Codage et ShortString** : erreurs silencieuses dans l'analyseur de phrases (longueurs, indices, `majuscule` sur les accents, marqueurs internes). C'est le risque n°1. Il est atténué par les tests aller-retour sur les 210 exemples.
