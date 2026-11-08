@@ -1237,7 +1237,7 @@ begin result:=(numFig<=numeroFigMax)and(numFig>0)and(TableDesFigures[numFig]<>ni
 {------------------------------------------------------------------}
 procedure InstalleFenetreAnnexe(numFig:integer;handle:Hwnd);
 begin with TableDesFigures[numFig]^ do if figureDeGeoplace then
-LCLIntf.setParent(handle,tableDesVariablesPartagees.zoneFiguresGeoplace){portage : zone des figures}
+RendFenetreAnnexeFlottante(handle,tableDesVariablesPartagees.zoneFiguresGeoplace){portage : fenêtre flottante au-dessus de la zone des figures}
 else if fenetrePageHTML<>0 then LCLIntf.setParent(handle,fenetrePageHTML);
 end;
 {------------------------------------------------------------------}

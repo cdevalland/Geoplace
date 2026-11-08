@@ -257,7 +257,7 @@ with fenetrePreferences do begin
 left:=0;top:=0;{portage : dans la zone des figures, sous la barre d'outils (35 dans la fenêtre principale)}
 color:=boiteFenetrePreferences.color;
 nomFichierPreferences:='';
-LCLIntf.setParent(handle,GPtableDesVariablesPartagees^.zoneFiguresGeoplace);
+RendFenetreAnnexeFlottante(handle,GPtableDesVariablesPartagees^.zoneFiguresGeoplace);
 show;
 end;end;
 {-----------------------------------------------------------------}

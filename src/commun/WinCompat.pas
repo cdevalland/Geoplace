@@ -166,6 +166,11 @@ type
 { Filtre de fenêtre d'ouverture ou d'enregistrement : sous Linux et macOS, les masques (*.g2w)
   distinguent majuscules et minuscules, contrairement à Windows ; chaque masque est complété
   par ses variantes en minuscules et en majuscules (*.g2w;*.G2W). }
+{ Fenêtre annexe (commentaire, rappels, dialogues, style, préférences…) : sous Windows,
+  elle était fille de la zone des figures et gardait sa barre de titre. Qt retire la barre
+  de toute fenêtre incrustée ; elle devient donc une fenêtre flottante, au-dessus de la
+  fenêtre de Zone, à la position (Left, Top) qu'elle avait dans Zone. }
+procedure RendFenetreAnnexeFlottante(Fenetre, Zone: HWND);
 function FiltreToutesCasses(const Filtre: string): string;
 function GetDesktopWindow: HWND;
 function MoveWindow(AWnd: HWND; X, Y, nWidth, nHeight: Integer; bRepaint: Boolean): Boolean;
@@ -801,6 +806,28 @@ begin
 end;
 
 { ---------- Fenêtres ---------- }
+procedure RendFenetreAnnexeFlottante(Fenetre, Zone: HWND);
+var
+  F: TWinControl;
+  Z: TWinControl;
+  Origine: TPoint;
+begin
+  F := FindControl(Fenetre);
+  Z := FindControl(Zone);
+  if not (F is TCustomForm) then Exit;
+  with TCustomForm(F) do
+  begin
+    if Z <> nil then
+    begin
+      Origine := Z.ClientToScreen(Point(0, 0));
+      SetBounds(Left + Origine.X, Top + Origine.Y, Width, Height);
+      PopupParent := GetParentForm(Z);
+      PopupMode := pmExplicit;{reste au-dessus de la fenêtre principale}
+    end;
+    if BorderStyle = bsNone then BorderStyle := bsSizeable;
+  end;
+end;
+
 function FiltreToutesCasses(const Filtre: string): string;
 var
   Parties, Masques: TStringList;
