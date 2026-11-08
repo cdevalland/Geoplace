@@ -10,6 +10,10 @@ Les titulaires des droits restent ceux de la version d'origine : l'Association p
 
 La licence CeCILL est compatible avec la GNU GPL (article 5.3.4).
 
+## Installer
+
+Linux : AppImage prête à l'emploi, voir [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
+
 ## Compiler
 
 Voir [COMPILATION.md](COMPILATION.md). Une seule étape préalable : installer le paquet BGRABitmap dans Lazarus.
