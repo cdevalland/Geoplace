@@ -12,7 +12,7 @@ Le script compile le programme (option `-n` pour prendre `bin/GeoplanGeospace` t
 
 | Fichier | Rôle |
 |---|---|
-| `GeoplanGeospace-x86_64.AppImage` | le programme, avec Qt6 et libQt6Pas (environ 36 Mo) ; se lance sans installation |
+| `GeoplanGeospace-x86_64.AppImage` | le programme, avec Qt6, libQt6Pas, GTK 3 (dialogues natifs) et les exemples en UTF-8 (environ 42 Mo) ; se lance sans installation |
 | `integrer-geoplangeospace.sh` | facultatif : entrée dans le menu, icône, ouverture des `.g2w`/`.g3w` par double-clic |
 
 ### Pour l'utilisateur
@@ -24,12 +24,15 @@ Le script compile le programme (option `-n` pour prendre `bin/GeoplanGeospace` t
    ```
    Le script copie l'AppImage dans `~/.local/share/geoplangeospace/` et ne touche qu'au compte de l'utilisateur (aucun droit d'administrateur). `./integrer-geoplangeospace.sh --retirer` défait tout. Pour une mise à jour, relancer l'intégration avec la nouvelle AppImage.
 
+Les figures d'exemple sont dans l'AppImage : menu **Fichier → Exemples…**. Elles sont en lecture seule ; une figure modifiée s'enregistre ailleurs par « Enregistrer sous ». Elles n'entrent pas dans les fichiers récents (leur chemin, dans un dossier temporaire, change à chaque lancement).
+
 Si l'AppImage ne démarre pas sur un système ancien (Ubuntu 20.04, Debian 11), il manque `libfuse2` : l'installer (`sudo apt install libfuse2`), ou lancer `./GeoplanGeospace-x86_64.AppImage --appimage-extract-and-run`.
 
 ### Limites
 
 - **Version de la libc** : l'AppImage fonctionne sur les systèmes au moins aussi récents que celui de la construction. Construite sous Linux Mint 22 / Ubuntu 24.04 (glibc 2.39) : Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 40 et plus récents. Pour des systèmes plus anciens, construire sur un système plus ancien.
 - **X11** : le greffon Wayland de Qt n'est pas inclus ; sur un bureau Wayland, le programme passe par XWayland.
+- **Dialogues d'ouverture et d'enregistrement** : ceux de GTK 3 (greffon de thème `gtk3` de Qt, inclus avec GTK). Ils sont choisis par Qt sur les bureaux GNOME, Cinnamon, MATE, Xfce… ; sur KDE, Qt affiche ses propres dialogues. Leurs boutons « Open » et « Cancel » restent en anglais, comme avec `bin/` : le programme ne charge pas les traductions de Qt.
 - Icône : celle de la version d'origine (32×32, logo CREEM), agrandie à 128×128.
 
 ### Vérifié (08/11/2026)
@@ -38,4 +41,9 @@ Si l'AppImage ne démarre pas sur un système ancien (Ubuntu 20.04, Debian 11), 
 - relevé des valeurs calculées identique à celui de `bin/` (REFRACT, CUBE1 ; LATITUDE ne diffère que par ses restes de mémoire, voir `tests/LISEZMOI.md`) ;
 - intégration et retrait dans un compte isolé : entrée de menu valide, `.G2W` reconnu comme `application/x-geoplan`, programme par défaut enregistré puis retiré.
 
+- dialogue GTK ouvert en 0,6 s dans les exemples, figure `REFRACT.G2W` ouverte ; ni le dossier mémorisé ni les fichiers récents ne pointent ensuite dans l'AppImage.
+
 Non vérifié : lancement sur une autre distribution que Linux Mint 22.
+
+### Dépannage : dialogues lents
+Les dialogues propres à Qt (sans thème GTK) lisent `~/.config/QtProject.conf`, partagé par tous les programmes Qt du compte. Ce fichier peut grossir démesurément quand un programme Qt 5 et un programme Qt 6 l'écrivent tour à tour : un raccourci avec accent (`Téléchargements`) y est réécrit dans un mauvais codage et double de taille à chaque fois (constaté : 4 Mo). Les dialogues mettent alors plusieurs secondes à chaque clic. Remède : supprimer la ligne `shortcuts=` de ce fichier (Qt la recrée).

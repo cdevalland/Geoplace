@@ -51,15 +51,22 @@ rm -rf "$APPDIR"; mkdir -p "$APPDIR/usr/share/icons/hicolor/32x32/apps" \
 cp "$LINUX/geoplangeospace.png" "$APPDIR/usr/share/icons/hicolor/32x32/apps/geoplangeospace.png"
 cp "$LINUX/geoplangeospace-128.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/geoplangeospace.png"
 cp "$LINUX/geoplangeospace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplangeospace.xml"
+# figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplangeospace/exemples)
+mkdir -p "$APPDIR/usr/share/geoplangeospace"
+cp -r "$RACINE/exemples/utf8" "$APPDIR/usr/share/geoplangeospace/exemples"
 
 # 4. assemblage
 # QMAKE : le greffon Qt y trouve les dossiers de Qt6 (greffons, traductions).
 # Pas de greffon Wayland : le portage passe par X11 (XWayland sur un bureau Wayland).
 # APPIMAGE_EXTRACT_AND_RUN : les outils fonctionnent même sans FUSE.
+# DEPLOY_PLATFORM_THEMES : greffon de thème GTK de Qt, pour les dialogues natifs du bureau (ouvrir,
+# enregistrer) comme avec le Qt du système ; sans lui, Qt affiche ses propres dialogues, en anglais, lents
+# et qui écrivent dans ~/.config/QtProject.conf.
 cd "$SORTIE"
 rm -f GeoplanGeospace-x86_64.AppImage
 QMAKE="$(command -v qmake6 || command -v qmake)" \
 APPIMAGE_EXTRACT_AND_RUN=1 \
+DEPLOY_PLATFORM_THEMES=1 \
 OUTPUT=GeoplanGeospace-x86_64.AppImage \
   "$OUTILS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
     --executable "$RACINE/bin/GeoplanGeospace" \

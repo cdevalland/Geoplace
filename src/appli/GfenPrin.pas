@@ -156,6 +156,7 @@ type
     FFigureActive:TfenetreFigureGeoplace;
     ModeFenetres:integer;{0 : onglets ; 1 : mosaïque horizontale ; 2 : mosaïque verticale}
     ItemLissage:TMenuItem;{portage : anticrénelage des figures (phase 7)}
+    ItemExemples:TMenuItem;{portage : Fichier → Exemples, figures livrées avec le programme}
     boutonsAactualiser:boolean;
     sansFichierRecent,avecMessage:boolean;
     largeurMessage,hauteurMessage:integer;
@@ -178,6 +179,7 @@ type
     procedure ChoisitModeFenetres(mode:integer);
     procedure ActualiseTitresFigures;
     procedure ItemLissageClick(Sender:TObject);
+    procedure ItemExemplesClick(Sender:TObject);
     procedure ResauveEtQuitte(fille:TfenetreFigureGeoplace);
     procedure FusionneMenus(fille:TfenetreFigureGeoplace);
     procedure SepareMenus(fille:TfenetreFigureGeoplace);
@@ -206,6 +208,8 @@ var
 implementation
 
 {$R *.lfm}
+
+function DossierExemples:string; forward;
 
 {portage : cadre d'une figure dans ZoneFigures ; l'en-tête (nom de la figure) n'est
  visible qu'en mosaïque}
@@ -345,6 +349,53 @@ Gfenetre_surActivation:=ActiveFigure;Gfenetre_surFermeture:=FigureFermee;
 ItemLissage:=TMenuItem.Create(self);
 ItemLissage.OnClick:=ItemLissageClick;
 menuOptions.Insert(menuOptions.IndexOf(FigureSurFondNoir)+1,ItemLissage);
+{portage : Fichier → Exemples, après « Ouvrir une figure de l'espace », si des exemples sont livrés}
+ItemExemples:=TMenuItem.Create(self);
+ItemExemples.OnClick:=ItemExemplesClick;
+ItemExemples.Visible:=DossierExemples<>'';
+Fichier.Insert(Fichier.IndexOf(OuvrirEspace)+1,ItemExemples);
+end;
+
+{portage : dossier des figures d'exemple livrées avec le programme, '' s'il n'y en a pas.
+ Cherché par rapport à l'exécutable : ../share/geoplangeospace/exemples (AppImage Linux),
+ exemples (à côté de l'exécutable, Windows), ../exemples/utf8 (bin/ du dépôt des sources).}
+function DossierExemples:string;
+var base:string;
+begin
+base:=ExtractFilePath(ExpandFileName(ParamStr(0)));
+result:=base+'..'+PathDelim+'share'+PathDelim+'geoplangeospace'+PathDelim+'exemples';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+result:=base+'exemples';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+result:=base+'..'+PathDelim+'exemples'+PathDelim+'utf8';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+result:='';
+end;
+
+{portage : ouvre une figure d'exemple. Les exemples peuvent être en lecture seule et leur chemin
+ change d'un lancement à l'autre (AppImage) : ils ne vont ni dans les fichiers récents ni dans le
+ dossier mémorisé ; une figure modifiée s'enregistre ailleurs par « Enregistrer sous ».}
+procedure TFenetrePrincipale.ItemExemplesClick(Sender:TObject);
+var dialogue:TOpenDialog;nom,dossierMemorise:string;
+begin
+if not changerFigure then exit;
+dialogue:=TOpenDialog.Create(nil);
+try
+  dialogue.Title:=StripHotkey(ItemExemples.Caption);
+  dialogue.Filter:=FiltreToutesCasses('Geoplan, Geospace (.g2w, .g3w)|*.g2w;*.g3w|'
+    +GPphraseDeNumero(phrFigureGeoplanPourOuvrir)+' (.g2w)|*.g2w|'
+    +GPphraseDeNumero(phrFigureGeospacePourOuvrir)+' (.g3w)|*.g3w');
+  dialogue.InitialDir:=DossierExemples;
+  dialogue.Options:=[ofFileMustExist,ofHideReadOnly,ofEnableSizing];
+  if not dialogue.Execute then exit;
+  nom:=dialogue.FileName;
+finally
+  dialogue.Free;
+end;
+dossierMemorise:=GPtableDesVariablesPartagees^.dernierRepertoireUtilise;
+futureFigureDuPlan:=UpperCase(ExtractFileExt(nom))='.G2W';
+CreateMDIChild(nom);
+GPtableDesVariablesPartagees^.dernierRepertoireUtilise:=dossierMemorise;
 end;
 
 procedure TFenetrePrincipale.ItemLissageClick(Sender:TObject);
@@ -409,6 +460,12 @@ case GPtableDesVariablesPartagees^.langueEnCours of {portage : option nouvelle, 
   Allemand:ItemLissage.caption:='&Kantenglättung';
   Italien:ItemLissage.caption:='&Linee smussate';
   else ItemLissage.caption:='&Lisser les traits';
+  end;
+case GPtableDesVariablesPartagees^.langueEnCours of {portage : option nouvelle, sans phrase d'origine}
+  Anglais:ItemExemples.caption:='E&xamples...';
+  Allemand:ItemExemples.caption:='&Beispiele...';
+  Italien:ItemExemples.caption:='Ese&mpi...';
+  else ItemExemples.caption:='E&xemples...';
   end;
 ItemLissage.checked:=AnticrenelageEcran;
 BoutonChargerPlan.hint:=GPphraseSansEtCommercial(phrOuvrirUneFigureDuPlan);

@@ -259,6 +259,7 @@ Plan initial :
 Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellement macOS ; aide ; publication des sources (CeCILL).
 - Licence et instructions de compilation : `LISEZMOI.md` et `COMPILATION.md` (08/11/2026).
 - **Linux : AppImage** (08/11/2026) : `diffusion/linux/construire-appimage.sh` (linuxdeploy), 36 Mo, et script facultatif `integrer-geoplangeospace.sh` (menu, icône, association `.g2w`/`.g3w`). Voir `diffusion/LISEZMOI.md`.
+- AppImage complétée (08/11/2026) : dialogues natifs GTK (greffon de thème Qt `gtk3`), exemples UTF-8 inclus et menu **Fichier → Exemples…** (nouveau, `GfenPrin`), 42 Mo.
 
 **Ordre de grandeur total : 2 à 3 mois à temps partiel.** La phase 6 est la plus incertaine.
 
