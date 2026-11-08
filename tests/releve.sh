@@ -34,11 +34,16 @@ case "$MODE" in
 esac
 export DISPLAY="$ECRAN"
 
-XVFB=""
+XVFB=""; WM=""
 if ! xdpyinfo -display "$ECRAN" >/dev/null 2>&1; then
   Xvfb "$ECRAN" -screen 0 1280x1024x24 -nolisten tcp >/dev/null 2>&1 &
   XVFB=$!; sleep 2
+  # sans gestionnaire de fenêtres, le portage n'est pas maximisé : le cadre de la figure (1278 x 925
+  # attendu) et donc les bornes des repères seraient faux
+  if command -v metacity >/dev/null; then metacity --display="$ECRAN" >/dev/null 2>&1 & WM=$!; sleep 1
+  else echo "attention : metacity absent, la fenêtre ne sera pas maximisée (cadre faux)"; fi
 fi
+fin_ecran() { [ -n "$WM" ] && kill "$WM" 2>/dev/null; [ -n "$XVFB" ] && kill "$XVFB" 2>/dev/null; }
 
 windows() { echo "Z:$(echo "$1" | tr '/' '\\')"; }  # l'original cherche des '\' dans les chemins
 
@@ -61,7 +66,7 @@ if [ "$MODE" = reference ]; then
     rm -f "$sortie.1" "$sortie.2"
     printf '%-4s %s\n' "$code" "$rel"
   done < <(find "$SRC" -type f \( -iname '*.g2w' -o -iname '*.g3w' \) -print0 | sort -z)
-  [ -n "$XVFB" ] && kill "$XVFB" 2>/dev/null
+  fin_ecran
   exit 0
 fi
 
@@ -90,7 +95,7 @@ for source in cp1252 utf8; do
   done < <(find "$SRC" -type f \( -iname '*.g2w' -o -iname '*.g3w' \) -print0 | sort -z)
 done
 
-[ -n "$XVFB" ] && kill "$XVFB" 2>/dev/null
+fin_ecran
 echo
 for source in cp1252 utf8; do
   printf '%s :' "$source"

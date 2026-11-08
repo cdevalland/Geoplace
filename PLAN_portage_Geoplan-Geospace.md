@@ -243,7 +243,7 @@ Restent pour plus tard : la surface SVG (copie vectorielle, phase 8 avec le pres
 - Les différences restantes sont des réécritures que fait aussi l'original (voir `tests/LISEZMOI.md`).
 **✅ Relevé des valeurs calculées en place le 08/11/2026** (`tests/releve.sh`, variable `GEOPLACE_RELEVE`).
 - Référence : programme Windows `tests/releve/releveref.pas` (compilateur croisé FPC i386-win32) qui charge chaque figure dans la DLL d'origine sous wine et lit ses réels en mémoire ; 209 relevés versionnés dans `tests/releve-reference/`.
-- 201 exemples identiques à 10⁻⁶ près ; écarts restants : précision 80/64 bits (`REFRACT`), réels de travail, `LATITUDE` à examiner (voir `tests/LISEZMOI.md`).
+- 201 exemples identiques à 10⁻⁶ près ; écarts restants : précision 80/64 bits (`REFRACT`), réels de travail, restes de mémoire dans des réels non calculés (`LATITUDE`) ; aucun n'a d'effet visible (voir `tests/LISEZMOI.md`).
 - Défauts du portage trouvés et corrigés :
   - champs des objets prédéfinis non initialisés : « Range check error » aléatoire à l'ouverture de certaines figures de l'espace ;
   - un chemin relatif en ligne de commande ouvrait une figure vide (changement de dossier courant avant l'ouverture).

@@ -89,7 +89,7 @@ Comparaison (`releve/compare.py`) :
 - deux réels sont égaux si leur écart ne dépasse pas 10⁻⁶ (relatif au-delà de 1) ;
 - les réels d'un objet hors service dans les deux versions ne sont pas comparés : le moteur les laisse quelconques ;
 - un réel noté `*` dans la référence dépend du hasard et n'est pas comparé ;
-- le **cadre** de la figure (zone en pixels) doit être le même : les bornes des repères en dépendent. Le portage maximisé dans l'écran virtuel 1280×1024 a un cadre de 1278×925, et la référence est calculée avec ce cadre. Si l'interface du portage change de hauteur, la comparaison signale un « cadre de la figure » différent : il faut alors régénérer la référence avec le nouveau cadre.
+- le **cadre** de la figure (zone en pixels) doit être le même : les bornes des repères en dépendent. Le portage maximisé dans l'écran virtuel 1280×1024 a un cadre de 1278×925, et la référence est calculée avec ce cadre. Si l'interface du portage change de hauteur, la comparaison signale un « cadre de la figure » différent : il faut alors régénérer la référence avec le nouveau cadre. La maximisation demande un gestionnaire de fenêtres : `releve.sh` lance `metacity` avec l'écran virtuel qu'il crée (sur un écran existant, il en faut déjà un).
 
 Le portage écrit son relevé lui-même : variable d'environnement `GEOPLACE_RELEVE=fichier` (unité `src/appli/Releve.pas`), la figure ouverte au lancement est relevée, puis le programme s'arrête.
 
@@ -118,9 +118,10 @@ Au 08/11/2026, pour chaque codage : **201 exemples identiques**, 7 avec écarts,
 
 Écarts restants :
 - `REFRACT.G2W` : l'arc `c5` est hors service dans l'original, valide dans le portage. Son extrémité est exactement à l'opposé de l'origine sur le cercle, et `anglePourArc` calcule `arccos(-1)` à l'arrondi près. L'original calcule en précision étendue (80 bits) et obtient un peu moins de -1 : `arccos` échoue. Le portage, en double précision (64 bits), obtient -1 et trace l'arc. Même cause pour `c6` (angle 1,2·10⁻⁶ ° contre 0). Différence de précision du processeur, non corrigée.
+- `LATITUDE.G3W` : les réels des segments désignés par leurs extrémités (« Segment [oA] », `oE`, `b5b7`, `b6b7`) valent 0 dans l'original, « 4 0 88 … » dans le portage. Le moteur ne calcule pas ces réels : il y recopie le tableau `coef` du bloc d'analyse de la ligne, alloué par `new` sans mise à zéro, donc ce qui reste en mémoire de la ligne précédente. Le dessin d'un tel segment n'utilise que ses extrémités : aucun effet visible. Les deux gestionnaires de mémoire (Delphi, FPC) redonnent en général le même bloc d'une ligne à l'autre, d'où les mêmes restes dans 200 exemples ; ici seulement ils divergent. Mettre le bloc à zéro a été essayé : LATITUDE devient identique, mais 47 autres exemples, où l'original garde ces restes, ne le sont plus. Non corrigé.
 - Réels de travail, sans effet sur la figure : dernier point calculé d'une courbe (`CBEPARAM` C, `KosCinEspace` L), dernière valeur d'une fonction (`SurfaceRevolution` f), mémoire des commandes (`VILLARC` Cm5, `VitreDurer_Espace` Cm0 et Cm1, qui partagent la case d'objets hors service tirés au hasard).
-- `LATITUDE.G3W` : 4 objets (`oA`, `oE`, `b5b7`, `b6b7`) dont certains réels valent 0 dans l'original et sont remplis dans le portage. À examiner.
 
 Défaut du portage trouvé par le relevé et corrigé : les champs `nuModele`, `nuFonction`, `numCauseHS` et `numeroAimant` des objets prédéfinis (repère, axes…) n'étaient jamais initialisés (`gpfrigo`, `gefrigo`). Sous Delphi, une figure neuve était toujours remplie de zéros ; avec FPC, selon la mémoire réutilisée, un faux numéro de modèle provoquait une « Range check error » à l'ouverture (`ProgLin`, `CubEau2.g3w`, `PaysageSinusoidal`).
+
 
 ## À venir
