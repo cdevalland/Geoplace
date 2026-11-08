@@ -85,7 +85,7 @@ type PItemChaineMath=^TItemChaineMath;
 
 Implementation
 
-uses GCconst;
+uses GCconst, LConvEncoding;
 var saveDCautorise:boolean;
 
  Procedure EcritArbre(DC:TSurfaceDessin;F:ParbreExt;Decalage,LaLigne:real);
@@ -372,6 +372,9 @@ var saveDCautorise:boolean;
 		Code_Et:emessG1(ChaineEt,x,y);
 		Code_Non:emessG1(ChaineNon,x,y);
     Code_ProduitVectoriel:emessG1(symb+#217,x,y);
+    {portage : les signes #$95 (produit scalaire •) et #$D7 (×) sont des octets Windows-1252 ;
+     écrits tels quels, ils ne forment pas un caractère UTF-8 valide et s'affichent « ? »}
+    Else if C>=#$80 then emessG1(CP1252ToUTF8(C),x,y)
     Else emessG1(C,x,y);
    end;
   end;
