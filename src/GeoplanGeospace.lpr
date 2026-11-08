@@ -11,6 +11,7 @@ uses
   LCLIntf, LCLType, LMessages, Types, WinCompat, Interfaces,
   SysUtils,
   InstanceUnique in 'appli/InstanceUnique.pas',
+  Releve in 'appli/Releve.pas',
   SurfaceDessin in 'commun/SurfaceDessin.pas',
   SurfaceBGRA in 'commun/SurfaceBGRA.pas',
   SurfaceSVG in 'commun/SurfaceSVG.pas',

@@ -241,7 +241,12 @@ Restent pour plus tard : la surface SVG (copie vectorielle, phase 8 avec le pres
   - hachures « diagonales » et « diagonales inverses » échangées à chaque enregistrement ;
   - `cnp`/`anp` réécrits `x0np` (majuscule prise pour une variable).
 - Les différences restantes sont des réécritures que fait aussi l'original (voir `tests/LISEZMOI.md`).
-- Reste : le relevé des valeurs calculées (option `--releve` à ajouter).
+**✅ Relevé des valeurs calculées en place le 08/11/2026** (`tests/releve.sh`, variable `GEOPLACE_RELEVE`).
+- Référence : programme Windows `tests/releve/releveref.pas` (compilateur croisé FPC i386-win32) qui charge chaque figure dans la DLL d'origine sous wine et lit ses réels en mémoire ; 209 relevés versionnés dans `tests/releve-reference/`.
+- 201 exemples identiques à 10⁻⁶ près ; écarts restants : précision 80/64 bits (`REFRACT`), réels de travail, `LATITUDE` à examiner (voir `tests/LISEZMOI.md`).
+- Défauts du portage trouvés et corrigés :
+  - champs des objets prédéfinis non initialisés : « Range check error » aléatoire à l'ouverture de certaines figures de l'espace ;
+  - un chemin relatif en ligne de commande ouvrait une figure vide (changement de dossier courant avant l'ouverture).
 
 Plan initial :
 1. **Référence wine** : script `Xvfb :99` + wine + `xdotool` (ouverture, maximisation, capture `import -window`) pour chacun des 210 exemples **reconvertis en CP1252**. Les images vont dans `tests/reference/`.

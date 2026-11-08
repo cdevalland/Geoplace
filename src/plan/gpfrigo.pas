@@ -111,7 +111,9 @@ CR[13]:=0;CR[14]:=0;CR[15]:=0;CR[16]:=1;{origine et vecteur pour oy /oxy}
 avec ses CR successifs dans le tableau des CR}
 CR[17]:=0;{valeur du temps qui sera mis à jour à l'activation ?}
 for i:=0 to NbOCpreDEf do with OC[i] do begin HS:=false;noAN:=0;nuAN:=0;noEX:=0;nuCdr:=0;
-	nuEX:=0;noPC:=0;nuPC:=0;nuUL:=0;end;
+	nuEX:=0;noPC:=0;nuPC:=0;nuUL:=0;
+	nuModele:=0;nuFonction:=0;numCauseHS:=0;numeroAimant:=0;end;{portage : sous Delphi la figure
+	neuve était remplie de zéros ; avec FPC, un nuModele quelconque provoquait un Range check error}
 for i:=0 to NbOCpreDef do if i<>4 then with OC[i] do begin GD.donneesGroupees:=0;
 	booleensGroupes:=rb_protege;nuCdr:=0;end;
 TX:='UoxyoyijRoxytime';

@@ -67,6 +67,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="appli/Releve.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="commun/SurfaceSVG.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>

@@ -74,5 +74,53 @@ Résultat au 08/11/2026 : 55 identiques, 153 différents (réécritures ci-dessu
 
 Attendu : `Pick.g2w` (« Phrase incorrecte », déjà dans la version d'origine).
 
+## Relevé des valeurs calculées
+
+`releve.sh portage` relève, pour chaque exemple et pour chaque objet de la figure, le genre, l'état « hors service » et tous les réels calculés par le moteur (tableau `CR` : coordonnées, coefficients, valeurs…), puis les compare à ceux de la version d'origine, versionnés dans `releve-reference/`.
+
+```bash
+tests/releve.sh portage                  # environ 15 min pour les 420 ouvertures
+tests/releve.sh portage -f Exemple1Plan  # une partie seulement
+```
+
+Options : `-f`, `-d`, `-o` comme pour l'aller-retour (`tests/sortie/releve` par défaut). Résultats dans `DOSSIER/resultats.tsv`, écarts objet par objet dans `DOSSIER/<source>/<chemin>.txt.ecarts`.
+
+Comparaison (`releve/compare.py`) :
+- deux réels sont égaux si leur écart ne dépasse pas 10⁻⁶ (relatif au-delà de 1) ;
+- les réels d'un objet hors service dans les deux versions ne sont pas comparés : le moteur les laisse quelconques ;
+- un réel noté `*` dans la référence dépend du hasard et n'est pas comparé ;
+- le **cadre** de la figure (zone en pixels) doit être le même : les bornes des repères en dépendent. Le portage maximisé dans l'écran virtuel 1280×1024 a un cadre de 1278×925, et la référence est calculée avec ce cadre. Si l'interface du portage change de hauteur, la comparaison signale un « cadre de la figure » différent : il faut alors régénérer la référence avec le nouveau cadre.
+
+Le portage écrit son relevé lui-même : variable d'environnement `GEOPLACE_RELEVE=fichier` (unité `src/appli/Releve.pas`), la figure ouverte au lancement est relevée, puis le programme s'arrête.
+
+### Régénérer la référence (rarement)
+La version d'origine ne sait pas écrire ce relevé. Le petit programme Windows `releve/releveref.pas` charge la figure dans `geoplan.dll` ou `Geospace.dll` (`reference-windows/`), par la fonction qu'utilise `GeoplanGeospace.exe` (`creeFigureGPPourFenetreExterne`), puis lit les valeurs dans la mémoire de la DLL. Les DLL n'exportent aucune fonction pour cela : l'adresse de la table des figures et la place des champs ont été relevées dans leur code compilé (désassemblage de `GPValeurScalaireDouble` et de `CR1`). Elles sont écrites dans `releveref.pas` et ne valent que pour ces DLL.
+
+Il faut un compilateur FPC pour Windows 32 bits. Le compilateur croisé se construit à partir des sources de FPC installées avec Lazarus (`/usr/share/fpcsrc`), sans rien télécharger :
+
+```bash
+cp -r /usr/share/fpcsrc/3.2.2 /tmp/fpcsrc && cd /tmp/fpcsrc
+make crossall crossinstall CPU_TARGET=i386 OS_TARGET=win32 INSTALL_PREFIX=/tmp/fpc-win32
+/tmp/fpc-win32/lib/fpc/3.2.2/ppcross386 -Twin32 -Fu'/tmp/fpc-win32/lib/fpc/3.2.2/units/i386-win32/*' \
+  -FE/tmp/fpc-win32 /chemin/vers/Geoplace/tests/releve/releveref.pas
+```
+
+Puis, avec wine :
+
+```bash
+RELEVEREF=/tmp/fpc-win32/releveref.exe tests/releve.sh reference
+```
+
+Chaque exemple de `exemples/cp1252/` est relevé deux fois ; les valeurs qui changent d'une fois à l'autre (objets aléatoires) sont notées `*` (`releve/fusionne.py`). Avant chaque relevé, la figure est dessinée une fois et les messages de la DLL sont traités pendant 1,5 s, comme dans l'exécutable d'origine. Environ 1 h.
+
+### Résultats
+Au 08/11/2026, pour chaque codage : **201 exemples identiques**, 7 avec écarts, 1 échec attendu (`Pick.g2w`, « Phrase incorrecte » comme dans l'original). Les relevés CP1252 et UTF-8 du portage sont identiques. (`exemples/utf8/test.g2w` n'a pas de version CP1252, donc pas de référence.)
+
+Écarts restants :
+- `REFRACT.G2W` : l'arc `c5` est hors service dans l'original, valide dans le portage. Son extrémité est exactement à l'opposé de l'origine sur le cercle, et `anglePourArc` calcule `arccos(-1)` à l'arrondi près. L'original calcule en précision étendue (80 bits) et obtient un peu moins de -1 : `arccos` échoue. Le portage, en double précision (64 bits), obtient -1 et trace l'arc. Même cause pour `c6` (angle 1,2·10⁻⁶ ° contre 0). Différence de précision du processeur, non corrigée.
+- Réels de travail, sans effet sur la figure : dernier point calculé d'une courbe (`CBEPARAM` C, `KosCinEspace` L), dernière valeur d'une fonction (`SurfaceRevolution` f), mémoire des commandes (`VILLARC` Cm5, `VitreDurer_Espace` Cm0 et Cm1, qui partagent la case d'objets hors service tirés au hasard).
+- `LATITUDE.G3W` : 4 objets (`oA`, `oE`, `b5b7`, `b6b7`) dont certains réels valent 0 dans l'original et sont remplis dans le portage. À examiner.
+
+Défaut du portage trouvé par le relevé et corrigé : les champs `nuModele`, `nuFonction`, `numCauseHS` et `numeroAimant` des objets prédéfinis (repère, axes…) n'étaient jamais initialisés (`gpfrigo`, `gefrigo`). Sous Delphi, une figure neuve était toujours remplie de zéros ; avec FPC, selon la mémoire réutilisée, un faux numéro de modèle provoquait une « Range check error » à l'ouverture (`ProgLin`, `CubEau2.g3w`, `PaysageSinusoidal`).
+
 ## À venir
-- **Relevé des valeurs calculées** de chaque objet, comparé à 10⁻⁶ près (option cachée `--releve` à ajouter).

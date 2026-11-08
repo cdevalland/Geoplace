@@ -153,7 +153,9 @@ CR[44]:=0;CR[45]:=0;CR[46]:=1;CR[47]:=1;CR[48]:=-7;CR[49]:=7;
 {origine}CR[86]:=0;CR[87]:=0;CR[88]:=0;
 NbCR:=88;
 for i:=0 to NbOCpreDEf do with OC[i] do begin HS:=false;noAN:=0;nuAN:=0;noEX:=0;
-	nuEX:=0;noPC:=0;nuPC:=0;nuUL:=0;nuCdr:=0;nuCvx:=0;end;
+	nuEX:=0;noPC:=0;nuPC:=0;nuUL:=0;nuCdr:=0;nuCvx:=0;
+	nuModele:=0;nuFonction:=0;numCauseHS:=0;numeroAimant:=0;end;{portage : sous Delphi la figure
+	neuve était remplie de zéros ; avec FPC, un nuModele quelconque provoquait un Range check error}
 for i:=0 to NbOCpreDef do with OC[i] do begin GD.donneesGroupees:=0;
 	booleensGroupes:=rb_protege;end;
 TX:='Rxyz'+'Uxyz'+'time'+'i'+'j'+'k'+'ox'+'oy'+'oz'+'oxy'+'oyz'+'ozx';

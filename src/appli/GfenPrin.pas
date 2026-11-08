@@ -40,7 +40,7 @@ interface
 uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
-  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat;
+  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve;
 
 type
 	TFenetrePrincipale = class(TForm)
@@ -744,6 +744,9 @@ with GPtableDesVariablesPartagees^ do begin
   end;
 nomFic:=paramstr(1);
 if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+paramStr(i);
+{portage : chemin rendu absolu avant le changement de dossier courant ci-dessous (préférence
+ Dossier), sinon un chemin relatif donné en ligne de commande ouvre une figure vide}
+if nomFic<>'' then nomFic:=ExpandFileName(nomFic);
 if nomFic<>'' then suff:=majuscule(copy(nomFic,length(nomFic)-3,4)) else suff:='';
 GPtableDesVariablesPartagees^.ficheGeoplace:=self;
 GPtableDesVariablesPartagees^.fenetreAccueilGeoplace:=Handle;
@@ -1022,6 +1025,11 @@ if LitMessageInstance(texteInstance) then begin
   Application.BringToFront;BringToFront;
   if texteInstance<>'' then begin fichierParametreBis:=texteInstance;
     postMessage(handle,wm_user+wm_lancerFichierParametreBis,0,0);end;
+  end;
+if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RELEVE')<>'') then begin
+  timer1.enabled:=false;{relevé des valeurs calculées, voir tests/releve.sh}
+  with FigureNumero(0) do
+    if EcritReleve(figureDuPlan,numero,GetEnvironmentVariable('GEOPLACE_RELEVE')) then halt(0) else halt(1);
   end;
 if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RESAUVER')<>'') then begin
   ResauveEtQuitte(FigureNumero(0));exit;end;{la figure ouverte au lancement, active ou non}
