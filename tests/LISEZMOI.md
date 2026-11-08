@@ -83,7 +83,7 @@ tests/releve.sh portage                  # environ 15 min pour les 420 ouverture
 tests/releve.sh portage -f Exemple1Plan  # une partie seulement
 ```
 
-Options : `-f`, `-d`, `-o` comme pour l'aller-retour (`tests/sortie/releve` par défaut). Résultats dans `DOSSIER/resultats.tsv`, écarts objet par objet dans `DOSSIER/<source>/<chemin>.txt.ecarts`.
+Options : `-f`, `-d`, `-o` comme pour l'aller-retour (`tests/sortie/releve` par défaut). `-w` relève la version Windows du portage (`bin/GeoplanGeospace.exe`, voir `diffusion/windows/construire-windows.sh`) sous wine, dans le préfixe `GEOPLACE_WINEPREFIX` s'il est défini (un préfixe neuf convient). Sous wine, le cadre est de 1278×931 : les bornes des repères diffèrent donc toutes de la référence, en plus des restes de mémoire ; les autres réels doivent être identiques (vérifié le 09/11/2026). Résultats dans `DOSSIER/resultats.tsv`, écarts objet par objet dans `DOSSIER/<source>/<chemin>.txt.ecarts`.
 
 Comparaison (`releve/compare.py`) :
 - deux réels sont égaux si leur écart ne dépasse pas 10⁻⁶ (relatif au-delà de 1) ;

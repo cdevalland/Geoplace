@@ -1,7 +1,8 @@
 #!/bin/bash
 # Relevé des valeurs calculées des exemples (phase 9, tests de non-régression).
 #
-#   tests/releve.sh portage   [-f FILTRE] [-d :N] [-o DOSSIER]  : relevé du portage et comparaison
+#   tests/releve.sh portage   [-f FILTRE] [-d :N] [-o DOSSIER] [-w]  : relevé du portage et comparaison
+#       -w : version Windows du portage (bin/GeoplanGeospace.exe) sous wine, préfixe GEOPLACE_WINEPREFIX
 #   tests/releve.sh reference [-f FILTRE] [-d :N]               : régénère tests/releve-reference/ (rarement)
 #
 # Pour chaque exemple, le relevé donne, objet par objet, le genre, l'état « hors service » et les
@@ -21,11 +22,16 @@
 set -u
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="${1:-}"; shift || true
-FILTRE=""; ECRAN=":94"; DOSSIER="$RACINE/tests/sortie/releve"
-while getopts "f:d:o:" o; do case $o in f) FILTRE="$OPTARG";; d) ECRAN="$OPTARG";; o) DOSSIER="$OPTARG";; esac; done
+FILTRE=""; ECRAN=":94"; DOSSIER="$RACINE/tests/sortie/releve"; WIN=0
+while getopts "f:d:o:w" o; do case $o in f) FILTRE="$OPTARG";; d) ECRAN="$OPTARG";; o) DOSSIER="$OPTARG";; w) WIN=1;; esac; done
 REF="$RACINE/tests/releve-reference"
 case "$MODE" in
-  portage) mkdir -p "$DOSSIER"; DOSSIER="$(cd "$DOSSIER" && pwd)";;
+  portage) mkdir -p "$DOSSIER"; DOSSIER="$(cd "$DOSSIER" && pwd)"
+    if [ $WIN = 1 ]; then
+      [ -f "$RACINE/bin/GeoplanGeospace.exe" ] || { echo "bin/GeoplanGeospace.exe introuvable"; exit 1; }
+      [ -n "${GEOPLACE_WINEPREFIX:-}" ] && export WINEPREFIX="$GEOPLACE_WINEPREFIX"
+      export WINEDEBUG=-all
+    fi;;
   reference)
     if [ ! -f "${RELEVEREF:-}" ]; then echo "RELEVEREF doit désigner releveref.exe"; exit 1; fi
     [ -n "${GEOPLACE_WINEPREFIX:-}" ] && export WINEPREFIX="$GEOPLACE_WINEPREFIX"
@@ -79,9 +85,15 @@ for source in cp1252 utf8; do
     [ -n "$FILTRE" ] && [[ "$rel" != *"$FILTRE"* ]] && continue
     sortie="$DOSSIER/$source/$rel.txt"
     mkdir -p "$(dirname "$sortie")"; rm -f "$sortie" "$sortie.ecarts"
-    ( cd "$RACINE" && QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$DOSSIER/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
-        GEOPLACE_RELEVE="$sortie" timeout 30 bin/GeoplanGeospace "$f" >/dev/null 2>&1 )
-    code=$?
+    if [ $WIN = 1 ]; then
+      ( cd "$RACINE" && GEOPLACE_INSTANCE_UNIQUE=0 GEOPLACE_RELEVE="$(windows "$sortie")" \
+          timeout 60 wine bin/GeoplanGeospace.exe "$(windows "$f")" >/dev/null 2>&1 )
+      code=$?; [ $code -eq 124 ] && wineserver -k 2>/dev/null
+    else
+      ( cd "$RACINE" && QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$DOSSIER/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
+          GEOPLACE_RELEVE="$sortie" timeout 30 bin/GeoplanGeospace "$f" >/dev/null 2>&1 )
+      code=$?
+    fi
     if [ $code -ne 0 ] || [ ! -f "$sortie" ]; then
       r="echec"; d="code $code$([ $code -eq 124 ] && echo ' (délai dépassé)')"
     elif [ ! -f "$REF/$rel.txt" ]; then

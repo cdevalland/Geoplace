@@ -42,12 +42,25 @@ lazbuild --ws=qt6 src/GeoplanGeospace.lpi
 
 Le programme est produit dans `bin/GeoplanGeospace`. On peut aussi ouvrir `src/GeoplanGeospace.lpi` dans Lazarus et faire **Exécuter → Construire**.
 
-## Windows et macOS
+## Windows, depuis Linux (compilation croisée)
 
-Le projet est réglé pour l'interface Qt6. La construction sous Windows et sous macOS **n'a pas encore été essayée** ; ces instructions seront complétées quand elle le sera.
+La version Windows diffusée se construit sous Linux, sans rien télécharger :
 
-- **macOS** : installer Lazarus, BGRABitmap (comme ci-dessus), Qt6 et `libQt6Pas` (framework livré avec les sources de Lazarus, dossier `lcl/interfaces/qt6/cbindings`). Puis `lazbuild --ws=qt6 src/GeoplanGeospace.lpi`. On peut aussi essayer l'interface native : `--ws=cocoa`.
-- **Windows** : installer Lazarus et BGRABitmap, puis `lazbuild --ws=win32 src/GeoplanGeospace.lpi` (interface native de Windows, sans Qt à livrer).
+```bash
+diffusion/windows/construire-windows.sh
+```
+
+Le script construit une fois le compilateur Free Pascal pour Windows 32 bits à partir des sources de Free Pascal installées avec Lazarus (paquet `fpc-src`, `/usr/share/fpcsrc`), copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` (la configuration de l'utilisateur n'est pas modifiée), compile le programme avec l'interface native de Windows (`--ws=win32`, sans Qt à livrer) et produit `diffusion/sortie/GeoplanGeospace-windows.zip`. Détails dans le script et dans [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
+
+**32 bits plutôt que 64** : sous Windows 64 bits, Free Pascal n'a pas les réels de 80 bits (`Extended` = `Double`). En 32 bits, les calculs ont la même précision que la version d'origine et que la version Linux ; le programme fonctionne sur tous les Windows.
+
+## Windows, sous Windows
+
+Pas encore essayé. Installer Lazarus 4.x et BGRABitmap, puis `lazbuild --ws=win32 --cpu=i386 src/GeoplanGeospace.lpi` (ou, dans Lazarus, choisir l'interface win32 dans les options du projet).
+
+## macOS
+
+Pas encore essayé. Installer Lazarus, BGRABitmap (comme ci-dessus), Qt6 et `libQt6Pas` (framework livré avec les sources de Lazarus, dossier `lcl/interfaces/qt6/cbindings`). Puis `lazbuild --ws=qt6 src/GeoplanGeospace.lpi`. On peut aussi essayer l'interface native : `--ws=cocoa`.
 
 ## Tests
 

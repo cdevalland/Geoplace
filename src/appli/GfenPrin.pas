@@ -40,7 +40,7 @@ interface
 uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
-  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve;
+  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve, LazUTF8;
 
 type
 	TFenetrePrincipale = class(TForm)
@@ -362,7 +362,7 @@ end;
 function DossierExemples:string;
 var base:string;
 begin
-base:=ExtractFilePath(ExpandFileName(ParamStr(0)));
+base:=ExtractFilePath(ExpandFileName(ParamStrUTF8(0)));
 result:=base+'..'+PathDelim+'share'+PathDelim+'geoplangeospace'+PathDelim+'exemples';
 if DirectoryExists(result) then exit(ExpandFileName(result));
 result:=base+'exemples';
@@ -795,12 +795,14 @@ panel1.width:=richEditMessage.width+2*richEditMessage.left;
 panel1.height:=richEditMessage.height+2*richEditMessage.left;
 panel1.visible:=avecMessage;
 with GPtableDesVariablesPartagees^ do begin
-	dossierAideGeoplace:=paramstr(0);
+	dossierAideGeoplace:=ParamStrUTF8(0);
   repeat delete(dossierAideGeoplace,length(dossierAideGeoplace),1)
   until (dossierAideGeoplace='')or(dossierAideGeoplace[length(dossierAideGeoplace)]=PathDelim);{portage : séparateur de chemin \ -> PathDelim}
   end;
-nomFic:=paramstr(1);
-if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+paramStr(i);
+{portage : ParamStrUTF8 et non ParamStr, qui sous Windows donne le nom dans le codage
+ ANSI de Windows : une figure au nom accentué (Napoléon.g2w) ne s'ouvrait pas}
+nomFic:=ParamStrUTF8(1);
+if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+ParamStrUTF8(i);
 {portage : chemin rendu absolu avant le changement de dossier courant ci-dessous (préférence
  Dossier), sinon un chemin relatif donné en ligne de commande ouvre une figure vide}
 if nomFic<>'' then nomFic:=ExpandFileName(nomFic);
@@ -1083,10 +1085,10 @@ if LitMessageInstance(texteInstance) then begin
   if texteInstance<>'' then begin fichierParametreBis:=texteInstance;
     postMessage(handle,wm_user+wm_lancerFichierParametreBis,0,0);end;
   end;
-if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RELEVE')<>'') then begin
+if (NombreDeFigures>0) and (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'') then begin
   timer1.enabled:=false;{relevé des valeurs calculées, voir tests/releve.sh}
   with FigureNumero(0) do
-    if EcritReleve(figureDuPlan,numero,GetEnvironmentVariable('GEOPLACE_RELEVE')) then halt(0) else halt(1);
+    if EcritReleve(figureDuPlan,numero,GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')) then halt(0) else halt(1);
   end;
 if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RESAUVER')<>'') then begin
   ResauveEtQuitte(FigureNumero(0));exit;end;{la figure ouverte au lancement, active ou non}

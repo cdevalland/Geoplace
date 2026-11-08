@@ -12,7 +12,7 @@ La licence CeCILL est compatible avec la GNU GPL (article 5.3.4).
 
 ## Installer
 
-Linux : AppImage prête à l'emploi, voir [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
+Linux : AppImage prête à l'emploi. Windows : zip à décompresser, sans installation. Voir [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
 
 ## Compiler
 

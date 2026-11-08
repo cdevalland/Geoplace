@@ -9,7 +9,7 @@ program GeoplanGeospace;
 uses
   Forms,
   LCLIntf, LCLType, LMessages, Types, WinCompat, Interfaces,
-  SysUtils,
+  SysUtils, LazUTF8,
   InstanceUnique in 'appli/InstanceUnique.pas',
   Releve in 'appli/Releve.pas',
   SurfaceDessin in 'commun/SurfaceDessin.pas',
@@ -151,14 +151,14 @@ begin
  de figure est toujours ouvert par l'instance déjà lancée ; sans fichier, une seconde
  instance n'est lancée que si la préférence MultiLancement ne vaut pas « Non ».}
 if AutreInstanceActive then begin
-  nomFic:=paramstr(1);
-  if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+paramStr(i);
+  nomFic:=ParamStrUTF8(1);{voir GfenPrin}
+  if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+ParamStrUTF8(i);
   if nomFic<>'' then suff:=majuscule(copy(nomFic,length(nomFic)-3,4)) else suff:='';
   if (suff='.G2W')or(suff='.G3W') then begin
     if EnvoieAAutreInstance(ExpandFileName(nomFic)) then exit;end
   else if litProprieteGeoplace('MultiLancement')='Non' then begin
     if EnvoieAAutreInstance('') then exit;end;
 	end;
-Application.Initialize;
+if not (AppInitialized in Application.Flags) then Application.Initialize;{déjà fait sous Windows (GPfenMer)}
 Application.CreateForm(TFenetrePrincipale, FenetrePrincipale);
   Application.Run;end.

@@ -1,5 +1,12 @@
 # Diffusion
 
+| Système | Fichier | Construction |
+|---|---|---|
+| Linux | `GeoplanGeospace-x86_64.AppImage` (+ `integrer-geoplangeospace.sh`) | `diffusion/linux/construire-appimage.sh` |
+| Windows | `GeoplanGeospace-windows.zip` | `diffusion/windows/construire-windows.sh` (sous Linux) |
+
+Les fichiers produits sont dans `diffusion/sortie/`, les outils dans `diffusion/outils/` (tous deux ignorés par git).
+
 ## Linux : AppImage
 
 Construction (depuis la racine du dépôt) :
@@ -47,3 +54,38 @@ Non vérifié : lancement sur une autre distribution que Linux Mint 22.
 
 ### Dépannage : dialogues lents
 Les dialogues propres à Qt (sans thème GTK) lisent `~/.config/QtProject.conf`, partagé par tous les programmes Qt du compte. Ce fichier peut grossir démesurément quand un programme Qt 5 et un programme Qt 6 l'écrivent tour à tour : un raccourci avec accent (`Téléchargements`) y est réécrit dans un mauvais codage et double de taille à chaque fois (constaté : 4 Mo). Les dialogues mettent alors plusieurs secondes à chaque clic. Remède : supprimer la ligne `shortcuts=` de ce fichier (Qt la recrée).
+
+## Windows : zip, sans installation
+
+Construction, sous Linux (depuis la racine du dépôt) :
+
+```bash
+diffusion/windows/construire-windows.sh
+```
+
+La première fois, le script construit le compilateur Free Pascal pour Windows 32 bits (2 à 3 minutes, à partir des sources de Free Pascal livrées avec Lazarus) et copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` ; les fois suivantes, il ne fait que compiler (15 secondes). Voir aussi `COMPILATION.md`.
+
+Résultat : `diffusion/sortie/GeoplanGeospace-windows.zip` (environ 3 Mo), qui contient un dossier `GeoplanGeospace` avec :
+
+| Fichier | Rôle |
+|---|---|
+| `GeoplanGeospace.exe` | le programme (7 Mo), 32 bits, interface native de Windows : aucune DLL à livrer |
+| `exemples/` | les figures d'exemple en UTF-8 (menu **Fichier → Exemples…**) |
+| `LISEZMOI.txt` | mode d'emploi pour l'utilisateur (`diffusion/windows/LISEZMOI.txt`) |
+| `Licence_CeCILL_V2.1-fr.txt` | la licence |
+
+### Pour l'utilisateur
+
+Décompresser le zip où l'on veut (Documents, clé USB) et lancer `GeoplanGeospace.exe`. Le programme n'est pas signé : au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » ; cliquer sur « Informations complémentaires », puis « Exécuter quand même ». L'ouverture des figures par double-clic se règle à la main (« Ouvrir avec… », expliqué dans `LISEZMOI.txt`) ; un installateur (Inno Setup) pourra le faire plus tard.
+
+### Corrections faites pour Windows (09/11/2026)
+
+- **Fenêtres « mères » de Geoplan et de Geospace** (`GPfenMer`, `gefenmer`) : créées, comme dans l'original, à l'initialisation des unités, donc avant `Application.Initialize`. L'interface Windows de la LCL refuse (« Failed to create win32 control », arrêt immédiat avec le code 217). Sous Windows seulement, l'interface est initialisée juste avant. Elles ne sont pas déplacées après `Application.Initialize` : cela change l'ordre des allocations de mémoire, et le relevé Linux perdait 18 exemples identiques (restes de mémoire, voir `tests/LISEZMOI.md`).
+- **Noms de figures accentués** (`Napoléon.g2w`) passés en paramètre : lus par `ParamStrUTF8` (et `GetEnvironmentVariableUTF8` pour le relevé), car `ParamStr` donne sous Windows le codage ANSI.
+
+### Vérifié sous wine 9.0 (09/11/2026)
+
+- lancement du `.exe` du zip, figures du plan et de l'espace, menu **Fichier → Exemples…** ;
+- relevé des valeurs calculées (`tests/releve.sh portage -w`) sur les 209 exemples, en `cp1252` et en `utf8` : tous s'ouvrent (sauf `Pick.g2w`, trop long, comme sous Linux). Les écarts avec la version d'origine viennent tous de deux causes connues : la zone de dessin, plus haute de 6 pixels sous wine (cadre 1278×931 au lieu de 1278×925), d'où des bornes de repères différentes ; et les restes de mémoire recopiés dans certains objets (sans effet sur le dessin). Aucun écart de calcul.
+
+Non vérifié : un vrai Windows (polices, impression, dialogues, avertissement SmartScreen). À faire essayer par un collègue.

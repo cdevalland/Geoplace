@@ -182,6 +182,8 @@ begin GEappliqueLangue(message.lparam);end;
 {-----------------------------------------------------------------}
 var i:byte;
 initialization
+{portage : voir GPfenMer}
+{$ifdef windows}if not (AppInitialized in Application.Flags) then Application.Initialize;{$endif}
 fenetreMereDLL:=TGEFenetreMereDLL.create(nil);
 GPtableDesVariablesPartagees.fenetreMereDeGE32:=fenetreMereDLL.Handle;
 fenetreMereDLL.initTimers;

@@ -227,6 +227,12 @@ fenetreMereDLL.Free;
 end;
 
 initialization
+{portage : l'original crée cette fenêtre à l'initialisation de l'unité, avant Application.Initialize.
+ L'interface Qt le tolère, pas celle de Windows (la classe de fenêtre de la LCL n'y est pas encore
+ enregistrée) : sous Windows, l'interface est initialisée d'abord. La création reste ici, et non
+ après Application.Initialize : déplacée, elle change l'ordre des allocations de mémoire, donc
+ les restes de mémoire recopiés dans certains objets, et le relevé (tests/LISEZMOI.md).}
+{$ifdef windows}if not (AppInitialized in Application.Flags) then Application.Initialize;{$endif}
 fenetreMereDLL:=TfenetreMereDLL.create(nil);
 TableDesVariablesPartagees.fenetreMereDeGP32:=fenetreMereDLL.handle;
 fenetreMereDLL.initTimers;
