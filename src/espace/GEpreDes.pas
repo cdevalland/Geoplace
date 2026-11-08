@@ -1471,7 +1471,7 @@ with PobjetTournable(ELT[num])^ do case typT of
 end;end;
 {-----------------------------------------------------------------}
 procedure prepareDessinTournableOC(fig:PfigureGeospace;num:byte);
-var dessinHS:boolean;genreObjLocal:byte;
+var dessinHS:boolean;genreObjLocal:byte;etat:TEtatCalcul;
 	visibleAvant:boolean;	nouveau:Pointer;
 
 begin with fig^,PdessinTournable(dessinTournable)^,OC[num],GD do begin
@@ -1495,7 +1495,7 @@ if (genreObjLocal=ge_point)and not OkLettres and not Amarquer then exit;
 actualiseCouleur(fig,num);if couleurHS then exit;
 newElementTournable(genreObjLocal,nouveau);
 {prévoir le cas droite graduee}dessinHS:=false;
-try
+etat:=DebutCalcul;try try{portage : exceptions de calcul comme sous Delphi (GPbasCal.DebutCalcul)}
 case genreObjLocal of
 	ge_point:calculeDessinTournablePoint(fig,num,nouveau,dessinHS);
 	ge_segment:calculeDessinTournableSegment(fig,num,nouveau,dessinHS);
@@ -1514,7 +1514,7 @@ case genreObjLocal of
 	ge_patronPolyedre:calculeDessinTournablePatronPolyedre(fig,num,nouveau,dessinHS);
 	ge_calotteSpherique:calculeDessinTournableCalotte(fig,num,nouveau,dessinHS);
 	end;
-except dessinHS:=true;end;  
+except dessinHS:=true;end;finally FinCalcul(etat);end;
 if (code in ensCmOpacifiables)and not filDeFer and opaque
 	and(visibleAvant or not dessinHS) and not vuePlanIsole then partiesCachantesModifiees:=true;
 if dessinHS then begin disposeElementTournable(nouveau);exit;end;

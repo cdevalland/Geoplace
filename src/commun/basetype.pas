@@ -95,7 +95,10 @@ const
 
 type
 	TpointInteger=record x: Integer;y: Integer;end;{D2}
-	mot=string[80];
+	{portage UTF-8 : 80 caractères dans l'original (CP1252, 1 octet par caractère) ; en UTF-8 un
+	 accent prend 2 octets, d'où 160 octets pour garder 80 caractères accentués (textes affichés,
+	 « A la place de… afficher », noms). Avec 80 octets, « trait épais » devenait « trait épa ».}
+	mot=string[160];
 	chaine10=string[10];
 	byteSet=set of byte;
 	charSet=set of char;

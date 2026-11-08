@@ -178,6 +178,7 @@ type
     procedure ChoisitModeFenetres(mode:integer);
     procedure ActualiseTitresFigures;
     procedure ItemLissageClick(Sender:TObject);
+    procedure ResauveEtQuitte(fille:TfenetreFigureGeoplace);
     procedure FusionneMenus(fille:TfenetreFigureGeoplace);
     procedure SepareMenus(fille:TfenetreFigureGeoplace);
     procedure CreateMDIChild(const Name: string);
@@ -998,6 +999,20 @@ noteFuturRecent(fichierParametreBis);
 
 end;
 {-----------------------------------------------------------------}
+{portage, tests de non-régression (phase 9, aller-retour) : avec la variable
+ d'environnement GEOPLACE_RESAUVER=fichier, la figure ouverte au lancement est enregistrée
+ sous ce nom sans rien demander, puis le programme s'arrête (code 0 si l'enregistrement a
+ réussi, 1 sinon). Voir tests/allerretour.sh.}
+procedure TFenetrePrincipale.ResauveEtQuitte(fille:TfenetreFigureGeoplace);
+var nomLoc:string;reussi:integer;
+begin
+timer1.enabled:=false;
+nomLoc:=GetEnvironmentVariable('GEOPLACE_RESAUVER')+#0;
+if fille.figureDuPlan then reussi:=GPsauveFigure(fille.numero,@nomLoc[1])
+	else reussi:=GEsauveFigure(fille.numero,@nomLoc[1]);
+if reussi=0 then halt(0) else halt(1);
+end;
+{-----------------------------------------------------------------}
 procedure TFenetrePrincipale.Timer1Timer(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;texteInstance:ansistring;
 begin if geoplace_fermetureEnCours then exit;
@@ -1008,6 +1023,8 @@ if LitMessageInstance(texteInstance) then begin
   if texteInstance<>'' then begin fichierParametreBis:=texteInstance;
     postMessage(handle,wm_user+wm_lancerFichierParametreBis,0,0);end;
   end;
+if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RESAUVER')<>'') then begin
+  ResauveEtQuitte(FigureNumero(0));exit;end;{la figure ouverte au lancement, active ou non}
 filleActive:=FigureActive;
 if filleActive=nil then begin
   if imprimer1.enabled then imprimer1.enabled:=false;

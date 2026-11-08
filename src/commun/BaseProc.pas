@@ -36,7 +36,8 @@ unit BaseProc;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages,SysUtils,dialogs,Forms,GCconst,baseType, Types, WinCompat;
+uses LCLIntf, LCLType, LMessages,SysUtils,Classes,dialogs,Forms,GCconst,baseType, Types, WinCompat,
+  LazUTF8, LConvEncoding;
 
 var InfosSuspendues:boolean;
 
@@ -631,12 +632,28 @@ var rep:pchar;
 begin getmem(rep,255);getCurrentDirectory(255,rep);
 result:=strpas(rep);freemem(rep,255);end;
 {-----------------------------------------------------------------}
+{portage : lecture des deux codages. Les fichiers enregistrés par l'original sont en
+ Windows-1252 et contiennent souvent des octets #0 (chaînes à zéro terminal écrites telles
+ quelles) ; le portage enregistre en UTF-8. On lit tout le fichier, on retire les #0 (ils
+ couperaient le texte, rangé dans un Pchar) et un éventuel BOM UTF-8, puis on convertit
+ depuis Windows-1252 si le texte n'est pas de l'UTF-8 valide. Un texte en ASCII pur est
+ identique dans les deux codages.}
 function chargeTexte(nomComplet:string;texteFigure:Pchar;tailleMax:integer):integer;
-var F:TextFile;i:Longint;
-begin if FileExists(nomComplet) then begin AssignFile(F,nomComplet);Reset(F);i:=0;
-while not Eof(F) do begin Read(F,TexteFigure[i]);inc(i);
-	if i=tailleMax then begin result:=1;exit;end;end;
-TexteFigure[i]:=#0;closeFile(F);result:=0;end else result:=1;end;
+var Flux:TFileStream;Brut:RawByteString;i,j:Longint;
+begin result:=1;
+if not FileExists(nomComplet) then exit;
+try Flux:=TFileStream.Create(nomComplet,fmOpenRead or fmShareDenyNone);
+	try SetLength(Brut,Flux.Size);
+		if Flux.Size>0 then Flux.ReadBuffer(Brut[1],Flux.Size);
+	finally Flux.Free;end;
+except exit;end;
+j:=0;for i:=1 to length(Brut) do if Brut[i]<>#0 then begin inc(j);Brut[j]:=Brut[i];end;
+SetLength(Brut,j);
+if copy(Brut,1,3)=#$EF#$BB#$BF then delete(Brut,1,3)
+else if FindInvalidUTF8Codepoint(PChar(Brut),length(Brut))>=0 then Brut:=CP1252ToUTF8(Brut);
+if length(Brut)>=tailleMax then exit;
+if Brut<>'' then move(Brut[1],texteFigure^,length(Brut));
+texteFigure[length(Brut)]:=#0;result:=0;end;
 {-----------------------------------------------------------------}
 function LitFichierTexte(Texte,Filtre:Pchar;tailleMax:integer):integer;
 var OpenDialog:TOpenDialog;

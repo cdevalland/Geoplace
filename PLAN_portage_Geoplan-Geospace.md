@@ -232,7 +232,16 @@ Restent pour plus tard : la surface SVG (copie vectorielle, phase 8 avec le pres
 - `tests/captures.sh` et `tests/galerie.py` ; 209 captures de référence wine versionnées dans `tests/reference/`.
 - Premier passage : 50 exemples en erreur (opérateurs `µ`/`§` en UTF-8), corrigés. Il ne reste qu'`exemples/…/Pick.g2w`, en erreur aussi dans la version d'origine.
 - Écarts d'image : moyenne 1,9 % ; 174 exemples sous 2 %, 20 entre 2 et 5 %, 15 au-delà. Ces écarts viennent surtout des polices, des pointillés et des textes de commentaire.
-- Restent : l'aller-retour lecture → écriture et le relevé des valeurs calculées (options en ligne de commande à ajouter).
+**✅ Aller-retour lecture → écriture en place le 08/11/2026** (`tests/allerretour.sh`, variable `GEOPLACE_RESAUVER`).
+- Défauts du portage trouvés et corrigés :
+  - la lecture CP1252 n'était pas écrite : tout fichier de l'ancienne version s'arrêtait sur un message d'erreur. `chargeTexte` lit désormais les deux codages et retire les octets NUL ;
+  - `mot` (`string[80]`) comptait des octets : les textes accentués perdaient leurs dernières lettres. Il passe à 160 octets ;
+  - la LCL Qt masque les exceptions de calcul, sur lesquelles le moteur compte pour déclarer un objet hors service. Une division par zéro laissait l'objet valide (« Range check error » dans Riemann, paramètres de lieux faux dans sable_L). Elles sont rétablies le temps des calculs (`GPbasCal.DebutCalcul`/`FinCalcul`).
+- Défauts de l'original corrigés :
+  - hachures « diagonales » et « diagonales inverses » échangées à chaque enregistrement ;
+  - `cnp`/`anp` réécrits `x0np` (majuscule prise pour une variable).
+- Les différences restantes sont des réécritures que fait aussi l'original (voir `tests/LISEZMOI.md`).
+- Reste : le relevé des valeurs calculées (option `--releve` à ajouter).
 
 Plan initial :
 1. **Référence wine** : script `Xvfb :99` + wine + `xdotool` (ouverture, maximisation, capture `import -window`) pour chacun des 210 exemples **reconvertis en CP1252**. Les images vont dans `tests/reference/`.

@@ -354,6 +354,10 @@ procedure adapteCouleurV(coul:longInt;var coulV:byte); }
 function anglePourArc(X,Y:real):real;
 function roundSecurite(x:real):integer;
 function roundSecuriteLong(x:real):integer;
+{portage : exceptions de calcul comme sous Delphi, voir DebutCalcul dans l'implémentation}
+type TEtatCalcul=TFPUExceptionMask;
+function DebutCalcul:TEtatCalcul;
+procedure FinCalcul(etat:TEtatCalcul);
 function distanceEcran(X1,Y1,X2,Y2:integer):real;
 procedure arrangeCouple(var r1,r2:real;var nul1,nul2,reussi:boolean;
 												 var n1,n2:integer);
@@ -450,13 +454,29 @@ if HS then exit;
 if p>n-p then p:=n-p;if p=0 then begin Y:=1;exit;end;
 Y:=n;for i:=2 to p do begin dec(n);Y:=Y/i*n;end;end;
 {-----------------------------------------------------------------}
+{portage : le moteur de calcul de l'original compte sur les exceptions de Delphi (division par
+ zéro, opération invalide, dépassement) pour déclarer un objet hors service (try … except
+ HS:=true). La LCL Qt masque toutes ces exceptions (qt62.pas) : 1/0 donnait l'infini sans
+ erreur, l'objet restait valide et un NaN finissait au dessin (« Range check error » dans
+ Riemann.g2w). DebutCalcul rétablit le masque de Delphi le temps d'un calcul, FinCalcul
+ remet celui de la LCL ; on ne démasque pas tout le programme, le code C++ de Qt n'y résisterait
+ pas. Les drapeaux en attente sont effacés avant de démasquer, sans quoi l'instruction
+ suivante lèverait une exception fantôme.}
+function DebutCalcul:TEtatCalcul;
+begin result:=GetExceptionMask;
+if result<>[exDenormalized,exUnderflow,exPrecision] then begin
+	ClearExceptions(false);SetExceptionMask([exDenormalized,exUnderflow,exPrecision]);end;
+end;
+procedure FinCalcul(etat:TEtatCalcul);
+begin if GetExceptionMask<>etat then begin ClearExceptions(false);SetExceptionMask(etat);end;end;
+{-----------------------------------------------------------------}
 function roundSecurite(x:real):integer;
-begin if x>integerMax then roundSecurite:=integerMax
+begin if IsNan(x) then roundSecurite:=integerMax else if x>integerMax then roundSecurite:=integerMax
   else if x<integerMin then roundSecurite:=integerMin
   else roundSecurite:=round(x);end;
 {-----------------------------------------------------------------}
 function roundSecuriteLong(x:real):integer;
-begin if x>integerMaxLong then result:=integerMaxLong
+begin if IsNan(x) then result:=integerMaxLong else if x>integerMaxLong then result:=integerMaxLong
   else if x<integerMinLong then result:=integerMinLong
   else result:=round(x);end;
 {-----------------------------------------------------------------}
@@ -544,8 +564,8 @@ begin equaDroitePV(XPD,YPD,XV,YV,A,B,C);
 interDroiteCercleEq(A,B,C,X0,Y0,R,sens,X,Y,HS);end;
 {-----------------------------------------------------------------}
 procedure operationBinaire(codOp:byte;x1,x2:real;var y:real;var HS:boolean);
-var re:real;
-begin try case codOp of
+var re:real;etat:TEtatCalcul;
+begin etat:=DebutCalcul;try try case codOp of
 	op_som:y:=x1+x2; op_diff:y:=x1-x2; op_mul:y:=x1*x2; op_div:y:=x1/x2;
 	op_puissE:CalculePuissanceEntiere(x1,round(x2),y,HS);
 	op_min:if x1<x2 then y:=x1 else y:=x2;
@@ -564,11 +584,11 @@ begin try case codOp of
 	op_et:y:=ord((x1=1)and(x2=1));
 	op_ou:y:=ord((x1=1)or(x2=1));
 	end;
-except HS:=true;end;end;
+except HS:=true;end;finally FinCalcul(etat);end;end;
 {-----------------------------------------------------------------}
 procedure operationUnaire(codOp:byte;x:real;var y:real;var HS:boolean);
-var r1:real;
-begin try case codOp of
+var r1:real;etat:TEtatCalcul;
+begin etat:=DebutCalcul;try try case codOp of
 	op_cos:y:=cos(x);
 	op_sin:y:=sin(x);
 	op_tan:y:=tan(x);
@@ -596,7 +616,7 @@ begin try case codOp of
   op_partieReelleR:y:=x;{partie réelle d'un réel}
   op_partieImaginaireR:y:=0;{partie imaginaire d'un réel}
 	end;
-except HS:=true;end;end;
+except HS:=true;end;finally FinCalcul(etat);end;end;
 {-----------------------------------------------------------------}
 function angleExcessif(XL,YL:real;var Xdir,Ydir,XLPrec,YLPrec:real):boolean;
 var XdirPrec,YdirPrec,norm:real;
@@ -1510,7 +1530,10 @@ remet('arctanh',sp_arcTanh);remet('arccos',sp_arcCos);
 remet('arcsin',sp_arcSin);remet('arctan',sp_arcTan);
 remet('min',sp_min);remet('max',sp_max);
 remet('norm',sp_norm);remet('dist',sp_dist);
-remet('Anp',sp_anp);remet('Cnp',sp_cnp);remet('abs',sp_abs);
+{portage, correction d'un défaut de l'original : 'Anp' et 'Cnp' étaient remis avec une
+ majuscule, que texteExpression (gpctrl) prend ensuite pour les variables codées A et C :
+ « cnp(n,1)(x1-x0) » s'enregistrait « x0np(n,1)(x1-x0) ». Les minuscules sont sans ambiguïté.}
+remet('anp',sp_anp);remet('cnp',sp_cnp);remet('abs',sp_abs);
 remet('cosh',sp_cosh);remet('sinh',sp_sinh);remet('tanh',sp_tanh);
 remet('cos',sp_cos);remet('sin',sp_sin);remet('tan',sp_tan);
 remet('exp',sp_exp);remet('int',sp_int);remet('ln',sp_ln);
@@ -1784,8 +1807,8 @@ procedure TblocCalculCommun.bcc_initBlocCalculCommun;
 begin bcc_PR[81]:=0;bcc_PR[82]:=1;{i imaginaire pur}end;
 
 procedure TblocCalculCommun.bcc_calculStandard(var HS:boolean);
-var r1,c1,s1,c2,s2:real;
-begin try
+var r1,c1,s1,c2,s2:real;etat:TEtatCalcul;
+begin etat:=DebutCalcul;try try
 case bcc_codOp of
   op_cosh,op_sinh,op_tanh,op_arcCosh,op_arcSinh,op_arcTanh,
   op_cos,op_sin,op_tan,op_arcCos,op_arcSin,op_arcTan,op_Exp,op_ln,op_rac,op_int,
@@ -1847,6 +1870,7 @@ case bcc_codOp of
   op_arcTanhC:;
   end;
 	except HS:=true;end;
+finally FinCalcul(etat);end;
 end;
 {-----------------------------------------------------------------}
 

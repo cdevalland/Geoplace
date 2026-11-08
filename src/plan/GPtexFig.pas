@@ -279,8 +279,12 @@ if (genre in [ge_cercle,ge_polygone,ge_demiPlan,ge_arc,ge_rectangle,ge_cadre])
 	if pleinCoulFond then aj(motRempliCouleurFond)
 	else if stylePinceau=bs_solid then aj(motPlein)
 	else case styleHachures of
-		hs_Bdiagonal:aj(motHdiagonal);
-		hs_Fdiagonal:aj(motHdiagonalInverse);
+		{portage, correction d'un défaut de l'original : la lecture range « hachures diagonales »
+		 en hs_Fdiagonal et « hachures diagonales inverses » en hs_Bdiagonal (GPType, donnees
+		 groupées 4 et 1) ; l'écriture faisait l'inverse, si bien que chaque enregistrement
+		 retournait les hachures. On écrit désormais ce qu'on a lu.}
+		hs_Fdiagonal:aj(motHdiagonal);
+		hs_Bdiagonal:aj(motHdiagonalInverse);
 		hs_cross:aj(motCroise);
 		hs_diagCross:aj(motCroiseDiagonal);
 		hs_vertical:aj(motHvertical);

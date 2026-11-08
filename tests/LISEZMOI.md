@@ -48,8 +48,31 @@ Deux pièges de la version d'origine :
 ### Lecture du fichier `etat.tsv`
 Pour chaque exemple, `etat.tsv` liste les fenêtres apparues en plus de la fenêtre principale. Ce sont généralement des boîtes d'erreur, par exemple « Range check error » côté portage : à examiner en priorité.
 
-## À venir
-- **Aller-retour lecture → écriture** : fichier réenregistré identique à l'original (au codage et aux octets NUL près).
-- **Relevé des valeurs calculées** de chaque objet, comparé à 10⁻⁶ près.
+## Aller-retour lecture → écriture
 
-Ces deux tests demandent une option cachée en ligne de commande dans le portage (`--resauver`, `--releve`).
+`allerretour.sh` ouvre chaque exemple avec le portage et le réenregistre aussitôt, sans rien toucher, puis compare le fichier obtenu à l'exemple de `exemples/utf8/` (le portage enregistre en UTF-8). Chaque exemple est ouvert deux fois : depuis `exemples/cp1252/` (fichiers des utilisateurs de la version d'origine) et depuis `exemples/utf8/`.
+
+```bash
+tests/allerretour.sh                  # environ 15 min pour les 420 ouvertures
+tests/allerretour.sh -f Exemple1Plan  # une partie seulement
+```
+
+Options : `-f FILTRE` (morceau du chemin), `-d :N` (écran virtuel, `:94` par défaut, lancé s'il n'existe pas), `-o DOSSIER` (`tests/sortie/allerretour` par défaut). Résultats dans `DOSSIER/resultats.tsv`, fichiers réenregistrés et diffs dans `DOSSIER/cp1252/` et `DOSSIER/utf8/`.
+
+Le réenregistrement passe par la variable d'environnement `GEOPLACE_RESAUVER=fichier` : la figure ouverte au lancement est enregistrée sous ce nom, puis le programme s'arrête (code 0 si l'enregistrement a réussi).
+
+Un fichier **différent** n'est pas forcément un défaut : la version d'origine, elle aussi, réécrit certaines lignes en enregistrant. Différences normales :
+- `Fin de la figure` ajouté, lignes vides, numéro de version mis à jour ;
+- ancien paragraphe « Paramètres de copie ajustée » remplacé par « Préférences pour l'impression ou la copie ajustée » ;
+- lignes longues (`Options interdites`, `Paramètres pour Cm…`) coupées autrement, sans perte ;
+- objets, commandes et affichages réordonnés ;
+- `(unité de longueur …)` retiré quand la valeur n'en dépend pas ;
+- positions d'affichage ramenées dans la fenêtre (au moins (2,1), au plus la largeur de la fenêtre moins 20 : dépend de la taille de l'écran de test) ;
+- paramètre libre ramené dans son intervalle (1.5707963268 > π/2 devient 1.57079632679).
+
+Résultat au 08/11/2026 : 55 identiques, 153 différents (réécritures ci-dessus), 1 échec attendu, pour chaque codage ; chaque fichier CP1252 donne exactement le même fichier que sa version UTF-8.
+
+Attendu : `Pick.g2w` (« Phrase incorrecte », déjà dans la version d'origine).
+
+## À venir
+- **Relevé des valeurs calculées** de chaque objet, comparé à 10⁻⁶ près (option cachée `--releve` à ajouter).

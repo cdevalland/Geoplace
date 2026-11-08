@@ -1374,6 +1374,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure ConstruitObjet(fig:PfigureGeoplan;num:byte);
 var i,noCR1,noEX1,noAN1,numAnte,numAnte2,numac:byte;X1,Y1,X2,Y2:real;j,nuPC2:word;
+	etat:TEtatCalcul;{portage : exceptions de calcul comme sous Delphi (GPbasCal.DebutCalcul)}
   procedure envoieObjetFonction(source:PobjetFonction;nuFonctionDansModele:byte);
   begin with fig^,PblocModeles(figureMere^.blocModeles)^,modele[numac]^,figureDuModele^ do begin
   if PBlocFonction(blocFonctions)^.objetFonction[nuFonctionDansModele]<>nil then begin
@@ -1401,7 +1402,7 @@ var i,noCR1,noEX1,noAN1,numAnte,numAnte2,numac:byte;X1,Y1,X2,Y2:real;j,nuPC2:wor
 	var i:byte;
 	begin with fig^,PblocModeles(figureMere^.blocModeles)^,modele[numac]^,figureDuModele^ do
 	for i:=1 to nombre do fig^.CR[numArr+i]:=CR[numDep+i];end;
-begin with fig^,OC[num] do begin try
+begin with fig^,OC[num] do begin etat:=DebutCalcul;try try
 if numodele<>0 then with PblocModeles(figureMere^.blocModeles)^,modele[numodele]^ do begin
 	calculeHS(fig,num);
   if HS then begin NumCauseHS:=er_antecedentInvalide;{installeHSdansModele(true);}exit;end;
@@ -1500,7 +1501,7 @@ if code=cm_CourbeLieu then begin
 	calculeHS(fig,num);if HS then begin NumCauseHS:=er_antecedentInvalide;exit;end;
 	construitLieu(fig,num);
 end else construitNonLieu(fig,num);
-except HS:=true;end;end;end;
+except HS:=true;end;finally FinCalcul(etat);end;end;end;
 {-----------------------------------------------------------------}
 procedure ConstruitObjetsLiesAfenetre(fig:PfigureGeoplan);
 var i:byte;
