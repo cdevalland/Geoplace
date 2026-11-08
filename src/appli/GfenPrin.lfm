@@ -29,7 +29,7 @@ object FenetrePrincipale: TFenetrePrincipale
     BorderWidth = 1
     ButtonHeight = 27
     ButtonWidth = 28
-    Color = clBtnFace
+    Color = clWhite
     EdgeBorders = [ebLeft, ebTop]
     Images = ImagesBoutons
     Indent = 5
