@@ -265,11 +265,13 @@ begin
   M := FBitmap.FontPixelMetric;
   { taille SVG = hauteur des caractères (em) ; une hauteur GDI positive est celle de la cellule }
   with FEtat.DPolice do
-    if lfHeight < 0 then Taille := Abs(lfHeight) * Abs(EchelleY)
+    if FBitmap.FontHeight > 0 then Taille := FBitmap.FontHeight{hauteur em}
     else if M.Lineheight > 0 then Taille := M.Lineheight / 1.17
     else Taille := 16;
   Police := StrPas(FEtat.DPolice.lfFaceName);
-  if Police = '' then Police := 'sans-serif' else Police := EchappeXML(Police) + ', sans-serif';
+  if SameText(Police, 'Courier New') then Police := 'Courier New, FreeMono, monospace';
+  if Police = '' then Police := 'sans-serif'
+  else if Pos('monospace', Police) = 0 then Police := EchappeXML(Police) + ', sans-serif';
   Style := '';
   if FEtat.DPolice.lfWeight >= FW_SEMIBOLD then Style := Style + ' font-weight="bold"';
   if FEtat.DPolice.lfItalic <> 0 then Style := Style + ' font-style="italic"';
