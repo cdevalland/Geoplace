@@ -258,6 +258,7 @@ Plan initial :
 ### Phase 10 : diffusion
 Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellement macOS ; aide ; publication des sources (CeCILL).
 - Licence et instructions de compilation : `LISEZMOI.md` et `COMPILATION.md` (08/11/2026).
+- **Linux : AppImage** (08/11/2026) : `diffusion/linux/construire-appimage.sh` (linuxdeploy), 36 Mo, et script facultatif `integrer-geoplangeospace.sh` (menu, icône, association `.g2w`/`.g3w`). Voir `diffusion/LISEZMOI.md`.
 
 **Ordre de grandeur total : 2 à 3 mois à temps partiel.** La phase 6 est la plus incertaine.
 
@@ -331,6 +332,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
 
 ### Prises pendant la phase 10 (08/11/2026)
 - **Licence : CeCILL 2.1 conservée** (pas de passage à la GPL, qui demanderait l'accord des titulaires). Précisée dans `LISEZMOI.md`.
+- **Linux : AppImage d'abord**, construite avec linuxdeploy (téléchargé par le script), plus un script facultatif d'intégration au bureau ; un `.deb` plus tard si besoin.
 - **BGRABitmap non copié dans le dépôt** : les collègues utiliseront la version compilée ; celui qui compile (macOS par exemple) installe le paquet dans Lazarus, comme indiqué dans `COMPILATION.md`.
 
 ## 5. Risques principaux

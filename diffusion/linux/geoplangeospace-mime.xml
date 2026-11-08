@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Types de fichiers de Geoplan-Geospace (les motifs ignorent la casse : .g2w et .G2W) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-geoplan">
+    <comment>Figure Geoplan</comment>
+    <comment xml:lang="fr">Figure Geoplan</comment>
+    <sub-class-of type="text/plain"/>
+    <icon name="geoplangeospace"/>
+    <glob pattern="*.g2w"/>
+  </mime-type>
+  <mime-type type="application/x-geospace">
+    <comment>Geospace figure</comment>
+    <comment xml:lang="fr">Figure Geospace</comment>
+    <sub-class-of type="text/plain"/>
+    <icon name="geoplangeospace"/>
+    <glob pattern="*.g3w"/>
+  </mime-type>
+</mime-info>

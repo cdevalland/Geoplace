@@ -13,3 +13,6 @@ backup/
 /tests/sortie/
 # Python
 __pycache__/
+# Diffusion : outils téléchargés et paquets produits
+/diffusion/outils/
+/diffusion/sortie/

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Geoplan-Geospace
+GenericName=Géométrie interactive
+GenericName[en]=Interactive geometry
+Comment=Géométrie interactive dans le plan et dans l'espace
+Comment[en]=Interactive geometry in the plane and in space
+Exec=GeoplanGeospace %f
+Icon=geoplangeospace
+Terminal=false
+Categories=Education;Math;
+MimeType=application/x-geoplan;application/x-geospace;
+Keywords=géométrie;geometrie;mathématiques;geometry;math;
