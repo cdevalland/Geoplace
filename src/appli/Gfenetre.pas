@@ -437,6 +437,7 @@ type
     procedure FormMouseWheel(Sender: TObject; Shift: TShiftState;
       WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);
 	private
+		cumulMolette:integer;{portage : crans de molette pas encore traités (pavés tactiles)}
 		procedure transmetMessage(var Message:Tmessage);
 		procedure WMimportationAintegrer(var message: Tmessage);
     	message wm_user+wm_importationAintegrer;
@@ -1233,7 +1234,23 @@ end;end;
 procedure TFenetreFigureGeoplace.FormMouseWheel(Sender: TObject;
   Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint;
   var Handled: Boolean);
-begin handled:=true;end;
+{portage : la molette agit comme les menus Agrandir (vers l'avant) et Réduire (vers soi),
+un cran par commande ; rien si le menu est masqué ou désactivé (préférences, figure).}
+const crantMolette=120;{WHEEL_DELTA de Windows : un cran de molette}
+var commande:TMenuItem;
+
+	function utilisable(m:TMenuItem):boolean;
+	begin result:=true;
+	while m<>nil do begin if not (m.visible and m.enabled) then exit(false);m:=m.parent;end;end;
+
+begin handled:=true;
+cumulMolette:=cumulMolette+WheelDelta;
+while abs(cumulMolette)>=crantMolette do begin
+	if cumulMolette>0 then begin commande:=agrandir;dec(cumulMolette,crantMolette);end
+	else begin commande:=reduire;inc(cumulMolette,crantMolette);end;
+	if utilisable(commande) then traiteMenu(commande);
+	end;
+end;
 
 initialization
 fermeturePourChargement:=false;monoFenetre:=false;
