@@ -96,8 +96,8 @@ function OffsetWindowOrgEx(DC: HDC; nX, nY: Integer; var Points: TPoint): Boolea
 function OffsetViewportOrgEx(DC: HDC; nX, nY: Integer; var Points: TPoint): Boolean;
 
 { ---------- Menus Win32 par handle, émulés sur TMenuItem [OK, à garder] ----------
-  Un HMENU est l'adresse d'un TMenuWin32. Les commandes choisies sont envoyées à la fenêtre
-  cible par PostMessage(cible, LM_COMMAND, identifiant, 0), comme sous Windows. }
+  Un HMENU est l'adresse d'un TMenuWin32. Les commandes choisies sont transmises à la fenêtre
+  cible comme un message LM_COMMAND (identifiant, 0), en différé comme le PostMessage de Windows. }
 type
   TMenuWin32 = class(TMenuItem)
   public
@@ -513,10 +513,40 @@ begin
     Result := nil;
 end;
 
-procedure TMenuWin32.Clic(Sender: TObject);
+type
+  { commande choisie dans un menu, à transmettre une fois le menu refermé }
+  TEnvoiCommande = class
+    Cible: HWND;
+    Identifiant: PtrUInt;
+    procedure Envoi(Data: PtrInt);
+  end;
+
+procedure TEnvoiCommande.Envoi(Data: PtrInt);
+var
+  Fenetre: TWinControl;
 begin
-  if CibleCommandes <> 0 then
-    PostMessage(CibleCommandes, LM_COMMAND, Identifiant, 0);
+  { portage : un WM_COMMAND posté avec LParam=0 est pris par la LCL Windows pour un clic
+    sur un de ses propres menus, et perdu s'il n'en trouve pas. On le remet donc directement
+    à la fenêtre LCL cible, ce qui marche de la même façon sous Windows, Linux et macOS. }
+  Fenetre := FindControl(Cible);
+  if Fenetre <> nil then
+    Fenetre.Perform(LM_COMMAND, Identifiant, 0)
+  else
+    PostMessage(Cible, LM_COMMAND, Identifiant, 0);
+  Free;
+end;
+
+procedure TMenuWin32.Clic(Sender: TObject);
+var
+  E: TEnvoiCommande;
+begin
+  if CibleCommandes = 0 then exit;
+  E := TEnvoiCommande.Create;
+  E.Cible := CibleCommandes;
+  E.Identifiant := Identifiant;
+  { différé : la commande peut détruire ce menu (fermeture de la figure, changement de
+    langue), ce qui ne doit pas arriver pendant le traitement du clic sur cet élément }
+  Application.QueueAsyncCall(E.Envoi, 0);
 end;
 
 function NouveauMenu(SousMenu: Boolean): TMenuWin32;
@@ -762,14 +792,29 @@ type
     Popup: TPopupMenu;
     Source: TMenuItem;
     procedure Fermeture(Sender: TObject);
+    procedure Restitution(Data: PtrInt);
   end;
 
 procedure TAfficheurMenu.Fermeture(Sender: TObject);
 begin
+  { Qt signale la fermeture avant d'avoir fini de traiter le clic sur l'élément choisi :
+    déplacer les éléments tout de suite détruit leurs objets Qt encore utilisés
+    (violation d'accès). On attend donc la fin du traitement des événements. }
+  Application.QueueAsyncCall(Restitution, 0);
+end;
+
+procedure TAfficheurMenu.Restitution(Data: PtrInt);
+var
+  Element: TMenuItem;
+begin
   { remettre les éléments dans leur menu d'origine, une fois la commande envoyée }
+  { un élément ne peut avoir qu'un parent : le retirer avant de l'ajouter ailleurs,
+    sinon la LCL lève « Menu inserted twice » (division par zéro volontaire) }
   while Popup.Items.Count > 0 do
   begin
-    Source.Add(Popup.Items[0]);
+    Element := Popup.Items[0];
+    Popup.Items.Remove(Element);
+    Source.Add(Element);
   end;
   Application.ReleaseComponent(Popup);
   Free;
@@ -779,6 +824,7 @@ function TrackPopupMenu(AMenu: HMENU; uFlags: LongWord; x, y, nReserved: Integer
 var
   M: TMenuWin32;
   A: TAfficheurMenu;
+  Element: TMenuItem;
 begin
   M := Menu(AMenu);
   Result := M <> nil;
@@ -789,7 +835,9 @@ begin
   A.Popup := TPopupMenu.Create(nil);
   while M.Count > 0 do
   begin
-    A.Popup.Items.Add(M.Items[0]);
+    Element := M.Items[0];
+    M.Remove(Element);
+    A.Popup.Items.Add(Element);
   end;
   A.Popup.OnClose := A.Fermeture;
   A.Popup.PopUp(x, y);
