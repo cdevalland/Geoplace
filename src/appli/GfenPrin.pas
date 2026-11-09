@@ -243,12 +243,18 @@ begin for i:=0 to CadresFigures.count-1 do begin
     cadre.Entete.color:=clHighlight;cadre.Entete.font.color:=clHighlightText;end
   else begin cadre.Entete.color:=clBtnFace;cadre.Entete.font.color:=clBtnText;end;
   end;
+{portage : comme la fenêtre MDI d'origine, le titre de l'application nomme la figure active}
+if FFigureActive<>nil then nom:='Geoplan-Geospace - ['+ExtractFileName(FFigureActive.caption)+']'
+else nom:='Geoplan-Geospace';
+if caption<>nom then caption:=nom;
 end;
 
 procedure TFenetrePrincipale.ZoneFiguresResize(Sender:TObject);
 var n,i,lignes,colonnes,l,c,larg,haut:integer;cadre:TCadreFigure;
 begin n:=CadresFigures.count;
-OngletsFigures.visible:=(ModeFenetres=0)and(n>1);
+{onglet affiché dès une figure : sa croix remplace celle que la barre de menus MDI
+ d'origine plaçait à droite des menus (impossible sous Qt et avec la LCL Windows)}
+OngletsFigures.visible:=(ModeFenetres=0)and(n>=1);
 if n=0 then exit;
 if ModeFenetres=0 then begin
   for i:=0 to n-1 do begin cadre:=TCadreFigure(CadresFigures[i]);
