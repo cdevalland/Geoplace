@@ -48,6 +48,7 @@ function objetClique(fig:Pfiguregeoplan;var msg:Tmessage;
 	var numOb:byte):boolean;export;
 {procedure changeStyleClique(fig:Pfiguregeoplan;var msg:Tmessage);export;}
 procedure SourisDeplacee(fig:Pfiguregeoplan;var msg:Tmessage);
+function pointDeplacableSurvole(fig:Pfiguregeoplan;X,Y:integer):boolean;
 procedure detruitCurseurs;
 
 var AltAppuye,MAJappuye,CTRLappuye:boolean;
@@ -360,6 +361,22 @@ if deplacementAffichageEnCours then deplaceAffichage(fig,numeroAffichageAdeplace
 else if deplacementCloisonEnCours then deplaceCloison(fig,YS)
 else if deplacementCadreImpressionCopieEnCours then deplaceCadreImpressionCopie(fig,XS,YS,NumCote)
 else deplaceMobile(fig,XS,YS);
+end;end;
+{-----------------------------------------------------------------}
+
+function pointDeplacableSurvole(fig:Pfiguregeoplan;X,Y:integer):boolean;
+{portage : vrai si un clic gauche en (X,Y) attraperait un point mobile ; sert à montrer
+la main au survol. Mêmes conditions que boutonGaucheAppuye, sans rien modifier.}
+var numob:byte;
+begin result:=false;with fig^ do begin
+if boutonDroitEnService or boutonGaucheEnService then exit;
+if word(getAsyncKeyState(Vk_Control))>255 then exit;{Ctrl+clic : informations}
+if fenetreStyleOuverte and(fenetreCourrier=tableDesVariablesPartagees^.handleFenetreFigure)
+	then exit;{un clic y changerait le style d'un objet}
+with tableDesVariablesPartagees^ do
+	if (codeFenetreAnnexe=cf_gpdialog)and(fenetreCourrier=handleFenetreFigure) then exit;
+	{un clic y désignerait un objet}
+rechercheMobile(fig,X,Y,numob);result:=numob<>0;
 end;end;
 {-----------------------------------------------------------------}
 

@@ -45,6 +45,7 @@ uses LCLIntf, LCLType, LMessages,gcconst,
 function traiteMessageCommande(fig:PfigureGeospace;wParam:word;Lparam:longint):boolean;
 function traiteMessageGE(fig:PfigureGeospace;var tmsg:Tmessage):boolean; export;
 function traiteMessageGEParNumero(numFig:integer;var tmsg:Tmessage):boolean;export;
+function pointDeplacableSurvoleGE(numFig,X,Y:integer):boolean;
 function executeTouche(fig:PfigureGeospace;c:char):boolean; export;
 procedure interditTouches(fig:PfigureGeospace;liste:Pchar); export;
 procedure executeCommandeBoiteListe(fig:PfigureGeospace);
@@ -430,5 +431,9 @@ end;traiteMessageGE:=true;end;end;
 function traiteMessageGEParNumero(numFig:integer;var tmsg:Tmessage):boolean;
 begin if existeFigureDeNumero(numFig) then
 result:=traiteMessageGE(tableDesFigures[numFig],tmsg);end;
+{-----------------------------------------------------------------}
+function pointDeplacableSurvoleGE(numFig,X,Y:integer):boolean;
+begin result:=existeFigureDeNumero(numFig)
+	and pointDeplacableSurvole(tableDesFigures[numFig],X,Y);end;
 {-----------------------------------------------------------------}
 begin entreeEnregistree:=false;programmeur:=false;pasZoom:=1.05;end.

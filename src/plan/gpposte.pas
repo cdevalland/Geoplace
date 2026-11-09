@@ -45,6 +45,7 @@ uses LCLIntf, LCLType, LMessages,SysUtils,GCconst,GPconst,BaseType,BaseProc,GPba
 
 function traiteMessageGP(fig:PfigureGeoplan;var tmsg:Tmessage):boolean; export;
 function traiteMessageGPParNumero(numFig:integer;var tmsg:Tmessage):boolean;
+function pointDeplacableSurvoleGP(numFig,X,Y:integer):boolean;
 	export;
 function executeTouche(fig:PfigureGeoplan;c:char):boolean; export;
 procedure interditTouches(fig:PfigureGeoplan;liste:Pchar); export;
@@ -380,5 +381,9 @@ end;end;
 function traiteMessageGPParNumero(numFig:integer;var tmsg:Tmessage):boolean;
 begin result:=true;if existeFigureDeNumero(numFig) then
 result:=traiteMessageGP(tableDesFigures[numFig],tmsg);end;
+{-----------------------------------------------------------------}
+function pointDeplacableSurvoleGP(numFig,X,Y:integer):boolean;
+begin result:=existeFigureDeNumero(numFig)
+	and pointDeplacableSurvole(tableDesFigures[numFig],X,Y);end;
 {-----------------------------------------------------------------}
 begin entreeEnregistree:=false;programmeur:=false;end.

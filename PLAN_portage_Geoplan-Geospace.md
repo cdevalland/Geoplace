@@ -343,6 +343,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
   - à la fermeture d'une figure ou du programme, les fenêtres annexes (Styles, Rappels, tableau de valeurs, dialogue de construction…) sont fermées d'office ; le message d'origine ne reste que pour l'éditeur du texte de la figure, l'éditeur des commentaires et les fonctions définies par valeurs ;
   - une figure ouverte par *Fichier → Exemples* : « Enregistrer » demande un nom.
   - une croix « × » à droite du nom de chaque onglet ferme la figure (avec la proposition d'enregistrer) ; elle fait partie du titre, les croix natives de la LCL n'existant pas sous Windows.
+  - au survol d'un point que l'on peut déplacer, le curseur devient la main ouverte du programme d'origine (main fermée pendant le glisser). Le test est celui du clic (`pointDeplacableSurvole` dans GPsouris/GEsouris : 5 px dans le plan, 20 px dans l'espace). Pas de main si un clic sert à autre chose : Ctrl enfoncé, fenêtre Styles ou dialogue de construction ouvert pour la figure. Les affichages, la cloison et les bords du cadre d'impression ne sont pas signalés. Correction liée sous Windows : le retour à la flèche mettait `Screen.Cursor` à `crArrow` au lieu de `crDefault`, ce qui imposait la flèche à tous les contrôles.
 
 ## 5. Risques principaux
 - **Codage et ShortString** : erreurs silencieuses dans l'analyseur de phrases (longueurs, indices, `majuscule` sur les accents, marqueurs internes). C'est le risque n°1. Il est atténué par les tests aller-retour sur les 210 exemples.

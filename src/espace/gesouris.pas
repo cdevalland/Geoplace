@@ -48,6 +48,7 @@ procedure changeStyleClique(fig:PfigureGeospace;var msg:Tmessage);
 function objetClique(fig:PfigureGeospace;var msg:Tmessage;
 	var numOb:byte):boolean;
 procedure SourisDeplacee(fig:PfigureGeospace;var msg:Tmessage);
+function pointDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):boolean;
 
 var AltAppuye,MAJappuye,CTRLappuye:boolean;
     stockNLibreActif:byte;{pour le remettre après la souris à celui
@@ -587,6 +588,21 @@ figureModifiee:=true;end;end;
 
 {**********  partie concernant les dialogues  ***********}
 
+function pointDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):boolean;
+{portage : vrai si un clic gauche en (X,Y) attraperait un point mobile ; sert à montrer
+la main au survol. Mêmes conditions que boutonGaucheAppuye, sans rien modifier.}
+var numob:byte;
+begin result:=false;with fig^ do begin
+if (blocSouris<>nil)or(blocAdessiner=nil) then exit;{glisser en cours ou figure non dessinée}
+if word(getAsyncKeyState(Vk_Control))>255 then exit;{Ctrl+clic : informations}
+if fenetreStyleOuverte and(fenetreCourrier=GPtableDesVariablesPartagees^.handleFenetreFigure)
+	then exit;{un clic y changerait le style d'un objet}
+with GPtableDesVariablesPartagees^ do
+	if (codeFenetreAnnexe=cf_gedialog)and(fenetreCourrier=handleFenetreFigure) then exit;
+	{un clic y désignerait un objet}
+rechercheMobile(fig,X,Y,numob);result:=numob<>0;
+end;end;
+{-----------------------------------------------------------------}
 function objetCliqueXY(fig:PfigureGeospace;X,Y:integer;var numOb:byte):boolean;
 begin rechercheObjet(fig,X,Y,numOb);objetCliqueXY:=numOb<>0;end;
 {-----------------------------------------------------------------}

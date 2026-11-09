@@ -208,6 +208,9 @@ function SetCursor(hCursor: HCURSOR): HCURSOR;
 { DestroyCursor : les curseurs rendus par LoadCursor sont partagés (Screen.Cursors), comme les
   curseurs des ressources sous Windows ; il ne faut pas les détruire. }
 function DestroyCursor(hCursor: HCURSOR): Boolean;
+{ CurseurGeoplace : numéro TCursor d'un curseur des ressources Geoplace ('MAIN', ...), à donner
+  à la propriété Cursor d'un contrôle ; crDefault si le nom est inconnu. }
+function CurseurGeoplace(const Nom: string): TCursor;
 
 { ---------- Clavier [OK] ---------- }
 function GetAsyncKeyState(vKey: Integer): SmallInt;
@@ -1014,6 +1017,9 @@ function NumeroCurseur(hCursor: HCURSOR): TCursor;
 var
   c: Integer;
 begin
+  { crDefault d'abord : sa poignée est celle de crArrow, et Screen.Cursor = crArrow imposerait
+    la flèche à tous les contrôles (curseurs propres, main du survol...) }
+  if hCursor = Screen.Cursors[crDefault] then Exit(crDefault);
   for c := PremierCurseurGeoplace to PremierCurseurGeoplace + NbCurseursGeoplace - 1 do
     if Screen.Cursors[c] = hCursor then Exit(TCursor(c));
   for c := crLow to crHigh do
@@ -1038,6 +1044,17 @@ begin
   {$else}
   Result := LCLIntf.SetCursor(hCursor);
   {$endif}
+end;
+
+function CurseurGeoplace(const Nom: string): TCursor;
+var
+  i: Integer;
+begin
+  if not CurseursGeoplaceCharges then ChargeCurseursGeoplace;
+  for i := 0 to NbCurseursGeoplace - 1 do
+    if NomsCurseursGeoplace[i] = UpperCase(Nom) then
+      Exit(TCursor(PremierCurseurGeoplace + i));
+  Result := crDefault;
 end;
 
 function DestroyCursor(hCursor: HCURSOR): Boolean;

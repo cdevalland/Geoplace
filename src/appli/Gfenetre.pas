@@ -1063,9 +1063,17 @@ case button of MbLeft:msg:=WM_LBUTTONDOWN;MbRight:msg:=WM_RBUTTONDOWN;end;
 LParamLo:=Word(X);LParamHi:=Word(Y);end;traiteMessage;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseMove(Sender: TObject; Shift: TShiftState; X,Y: Integer);
+var survol:boolean;curseurVoulu:TCursor;
 begin if (ssLeft in Shift)	or (ssRight in Shift) then with messageEnCours
 do begin msg:=WM_MOUSEMOVE;LParamLo:=Word(X);LParamHi:=Word(Y);
-traiteMessage;end;end;
+traiteMessage;exit;end;
+{portage : main ouverte au survol d'un point que l'on peut déplacer}
+if numero<=0 then exit;
+if figureDuPlan then survol:=pointDeplacableSurvoleGP(numero,X,Y)
+else survol:=pointDeplacableSurvoleGE(numero,X,Y);
+if survol then curseurVoulu:=CurseurGeoplace('MAIN') else curseurVoulu:=crDefault;
+if Cursor<>curseurVoulu then Cursor:=curseurVoulu;
+end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseUp(Sender: TObject; Button: TMouseButton;	Shift: TShiftState; X, Y: Integer);
 begin with messageEnCours do begin
