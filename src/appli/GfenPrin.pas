@@ -92,9 +92,6 @@ type
     BoutonPlanIsole: TToolButton;
     Imprimer1: TMenuItem;
     configImpr: TMenuItem;
-    separateur2: TToolButton;
-    separateur3: TToolButton;
-    Separateur1: TToolButton;
     BoutonRepereOxy: TToolButton;
     OuvrirPlan: TMenuItem;
     menuOptions: TMenuItem;

@@ -63,14 +63,6 @@ object FenetrePrincipale: TFenetrePrincipale
       Visible = False
       OnClick = SauverlaFigureExecute
     end
-    object Separateur1: TToolButton
-      Left = 90
-      Height = 8
-      Top = 2
-      Caption = 'Separateur1'
-      ImageIndex = 20
-      Style = tbsSeparator
-    end
     object BoutonRappels: TToolButton
       Tag = 78
       Left = 96
@@ -185,14 +177,6 @@ object FenetrePrincipale: TFenetrePrincipale
       Visible = False
       OnClick = reponseBoutonOuItemStandard
     end
-    object separateur2: TToolButton
-      Left = 405
-      Height = 8
-      Top = 2
-      Caption = 'separateur2'
-      ImageIndex = 20
-      Style = tbsSeparator
-    end
     object BoutonFilDeFer: TToolButton
       Tag = 183
       Left = 411
@@ -214,14 +198,6 @@ object FenetrePrincipale: TFenetrePrincipale
       Style = tbsCheck
       Visible = False
       OnClick = reponseBoutonOuItemStandard
-    end
-    object separateur3: TToolButton
-      Left = 468
-      Height = 8
-      Top = 2
-      Caption = 'separateur3'
-      ImageIndex = 20
-      Style = tbsSeparator
     end
     object BoutonVuePrecedente: TToolButton
       Tag = 171
