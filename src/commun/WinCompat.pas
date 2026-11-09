@@ -170,7 +170,9 @@ type
   elle était fille de la zone des figures et gardait sa barre de titre. Qt retire la barre
   de toute fenêtre incrustée ; elle devient donc une fenêtre flottante, au-dessus de la
   fenêtre de Zone, à la position (Left, Top) qu'elle avait dans Zone. }
-procedure RendFenetreAnnexeFlottante(Fenetre, Zone: HWND);
+{ Renvoie le handle de la fenêtre après l'opération : sous Windows, la LCL recrée la fenêtre quand
+  on change PopupParent, son handle n'est donc plus le même (voir InstalleFenetreAnnexe). }
+function RendFenetreAnnexeFlottante(Fenetre, Zone: HWND): HWND;
 function FiltreToutesCasses(const Filtre: string): string;
 function GetDesktopWindow: HWND;
 { Le bureau n'a pas de handle sous la LCL : GetDesktopWindow renvoie 0, et ces deux versions de
@@ -818,12 +820,13 @@ begin
 end;
 
 { ---------- Fenêtres ---------- }
-procedure RendFenetreAnnexeFlottante(Fenetre, Zone: HWND);
+function RendFenetreAnnexeFlottante(Fenetre, Zone: HWND): HWND;
 var
   F: TWinControl;
   Z: TWinControl;
   Origine: TPoint;
 begin
+  Result := Fenetre;
   F := FindControl(Fenetre);
   Z := FindControl(Zone);
   if not (F is TCustomForm) then Exit;
@@ -837,6 +840,7 @@ begin
       PopupMode := pmExplicit;{reste au-dessus de la fenêtre principale}
     end;
     if BorderStyle = bsNone then BorderStyle := bsSizeable;
+    Result := Handle;
   end;
 end;
 

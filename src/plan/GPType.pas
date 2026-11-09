@@ -1235,9 +1235,16 @@ end;end;
 function existeFigureDeNumero(numFig:integer):boolean;
 begin result:=(numFig<=numeroFigMax)and(numFig>0)and(TableDesFigures[numFig]<>nil);end;
 {------------------------------------------------------------------}
+{portage : sous Windows, la LCL recrée la fenêtre annexe en la rendant flottante (PopupParent),
+ avec un nouveau handle. Plusieurs fenêtres (dialogue de construction...) ont déjà noté leur handle
+ dans handleFenetreAnnexe : sans mise à jour, leurs demandes de fermeture étaient refusées
+ (dialogue impossible à fermer, puis « Access violation » au second clic sur Ok).}
 procedure InstalleFenetreAnnexe(numFig:integer;handle:Hwnd);
-begin with TableDesFigures[numFig]^ do if figureDeGeoplace then
-RendFenetreAnnexeFlottante(handle,tableDesVariablesPartagees.zoneFiguresGeoplace){portage : fenêtre flottante au-dessus de la zone des figures}
+var nouveau:Hwnd;
+begin with TableDesFigures[numFig]^ do if figureDeGeoplace then begin
+  nouveau:=RendFenetreAnnexeFlottante(handle,tableDesVariablesPartagees.zoneFiguresGeoplace);{portage : fenêtre flottante au-dessus de la zone des figures}
+  with tableDesVariablesPartagees^ do if (nouveau<>handle)and(handleFenetreAnnexe=handle) then handleFenetreAnnexe:=nouveau;
+  end
 else if fenetrePageHTML<>0 then LCLIntf.setParent(handle,fenetrePageHTML);
 end;
 {------------------------------------------------------------------}
