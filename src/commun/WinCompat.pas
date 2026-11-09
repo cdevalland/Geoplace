@@ -788,59 +788,80 @@ begin
 end;
 
 type
+  { portage : le menu surgissant affiché est une copie du menu émulé (textes, états grisé
+    et coché, sous-menus). Auparavant on y déplaçait les éléments du menu émulé, puis on les
+    rendait et on libérait le menu à sa fermeture. Mais la LCL Windows retrouve l'élément
+    cliqué dans le dernier menu surgissant affiché, qu'elle mémorise sans jamais l'oublier,
+    en traitant un WM_COMMAND posté après la fermeture : sur un vrai Windows, le menu était
+    déjà vidé et libéré, et le clic perdu (sous wine, l'ordre était favorable). La copie
+    reste donc en vie jusqu'à l'affichage du menu suivant, et le menu émulé n'est plus touché. }
   TAfficheurMenu = class
     Popup: TPopupMenu;
-    Source: TMenuItem;
-    procedure Fermeture(Sender: TObject);
-    procedure Restitution(Data: PtrInt);
+    Cible: HWND;
+    procedure Copie(Source, Dest: TMenuItem);
+    procedure ClicCopie(Sender: TObject);
   end;
 
-procedure TAfficheurMenu.Fermeture(Sender: TObject);
+var
+  AfficheurPrecedent: TAfficheurMenu = nil;
+
+procedure TAfficheurMenu.Copie(Source, Dest: TMenuItem);
+var
+  i: Integer;
+  S, C: TMenuItem;
 begin
-  { Qt signale la fermeture avant d'avoir fini de traiter le clic sur l'élément choisi :
-    déplacer les éléments tout de suite détruit leurs objets Qt encore utilisés
-    (violation d'accès). On attend donc la fin du traitement des événements. }
-  Application.QueueAsyncCall(Restitution, 0);
+  for i := 0 to Source.Count - 1 do
+  begin
+    S := Source.Items[i];
+    C := TMenuItem.Create(Popup);
+    C.Caption := S.Caption;
+    C.Enabled := S.Enabled;
+    C.Checked := S.Checked;
+    if S.Count > 0 then
+      Copie(S, C)
+    else if (S is TMenuWin32) and not TMenuWin32(S).EstSousMenu then
+    begin
+      C.Tag := PtrInt(TMenuWin32(S).Identifiant);
+      C.OnClick := ClicCopie;
+    end;
+    Dest.Add(C);
+  end;
 end;
 
-procedure TAfficheurMenu.Restitution(Data: PtrInt);
+procedure TAfficheurMenu.ClicCopie(Sender: TObject);
 var
-  Element: TMenuItem;
+  E: TEnvoiCommande;
 begin
-  { remettre les éléments dans leur menu d'origine, une fois la commande envoyée }
-  { un élément ne peut avoir qu'un parent : le retirer avant de l'ajouter ailleurs,
-    sinon la LCL lève « Menu inserted twice » (division par zéro volontaire) }
-  while Popup.Items.Count > 0 do
-  begin
-    Element := Popup.Items[0];
-    Popup.Items.Remove(Element);
-    Source.Add(Element);
-  end;
-  Application.ReleaseComponent(Popup);
-  Free;
+  if Cible = 0 then exit;
+  E := TEnvoiCommande.Create;
+  E.Cible := Cible;
+  E.Identifiant := PtrUInt((Sender as TMenuItem).Tag);
+  { différé : la commande peut détruire la figure ou ses menus }
+  Application.QueueAsyncCall(E.Envoi, 0);
 end;
 
 function TrackPopupMenu(AMenu: HMENU; uFlags: LongWord; x, y, nReserved: Integer; AWnd: HWND; prcRect: PRect): Boolean;
 var
   M: TMenuWin32;
-  A: TAfficheurMenu;
-  Element: TMenuItem;
+  A, Ancien: TAfficheurMenu;
 begin
   M := Menu(AMenu);
   Result := M <> nil;
   if not Result then exit;
   CibleCommandes := AWnd;
   A := TAfficheurMenu.Create;
-  A.Source := M;
+  A.Cible := AWnd;
   A.Popup := TPopupMenu.Create(nil);
-  while M.Count > 0 do
-  begin
-    Element := M.Items[0];
-    M.Remove(Element);
-    A.Popup.Items.Add(Element);
-  end;
-  A.Popup.OnClose := A.Fermeture;
+  A.Copie(M, A.Popup.Items);
+  Ancien := AfficheurPrecedent;
+  AfficheurPrecedent := A;
   A.Popup.PopUp(x, y);
+  { le menu précédent n'est plus mémorisé par la LCL : on peut le libérer }
+  if Ancien <> nil then
+  begin
+    Ancien.Popup.Free;
+    Ancien.Free;
+  end;
 end;
 
 { ---------- Dessin ---------- }
