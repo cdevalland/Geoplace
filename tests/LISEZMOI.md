@@ -114,7 +114,7 @@ RELEVEREF=/tmp/fpc-win32/releveref.exe tests/releve.sh reference
 Chaque exemple de `exemples/cp1252/` est relevé deux fois ; les valeurs qui changent d'une fois à l'autre (objets aléatoires) sont notées `*` (`releve/fusionne.py`). Avant chaque relevé, la figure est dessinée une fois et les messages de la DLL sont traités pendant 1,5 s, comme dans l'exécutable d'origine. Environ 1 h.
 
 ### Résultats
-Au 08/11/2026, pour chaque codage : **201 exemples identiques**, 7 avec écarts, 1 échec attendu (`Pick.g2w`, « Phrase incorrecte » comme dans l'original). Les relevés CP1252 et UTF-8 du portage sont identiques. (`exemples/utf8/test.g2w` n'a pas de version CP1252, donc pas de référence.)
+Au 08/11/2026, pour chaque codage : **201 exemples identiques**, 7 avec écarts, 1 échec attendu (`Pick.g2w`, « Phrase incorrecte » comme dans l'original). Les relevés CP1252 et UTF-8 du portage sont identiques.
 
 Écarts restants :
 - `REFRACT.G2W` : l'arc `c5` est hors service dans l'original, valide dans le portage. Son extrémité est exactement à l'opposé de l'origine sur le cercle, et `anglePourArc` calcule `arccos(-1)` à l'arrondi près. L'original calcule en précision étendue (80 bits) et obtient un peu moins de -1 : `arccos` échoue. Le portage, en double précision (64 bits), obtient -1 et trace l'arc. Même cause pour `c6` (angle 1,2·10⁻⁶ ° contre 0). Différence de précision du processeur, non corrigée.
