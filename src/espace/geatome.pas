@@ -652,6 +652,13 @@ begin case langue of
 new(tablePhrasesEclatees);
 with tablePhrasesEclatees^ do for numPhr:=numPhraseMin to numMotMin-1 do begin
 	phraseEclatee[numPhr].textePartieFixe:=phraseDeNumero(numPhr);
+	{portage : numPhraseProgrammeurPublicMax n'est pas une phrase de Geospace ;
+	phraseDeNumero y renvoie la phrase de Geoplan de même numéro (en anglais
+	« Execute #1 time(s) the command(s) #2 ») qui capturait les lignes
+	« Execute ... associated with key ... » (message « Ordre incorrect »).
+	On y met une phrase impossible à taper.}
+	if numPhr=numPhraseProgrammeurPublicMax then
+		phraseEclatee[numPhr].textePartieFixe:=#1;
 	eclatePhrase(@phraseEclatee[numPhr]);end;
 case langue of
   Allemand:tablePhrasesEclateesAllemand:=tablePhrasesEclatees;
