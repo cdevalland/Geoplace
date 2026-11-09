@@ -153,7 +153,7 @@ if ensembleCommandes<>[] then begin
   completeListeAvec(ensembleCommandes);end;
 if figureDeGeoplace then  LCLIntf.getClientRect(
 	GPtableDesVariablesPartagees^.zoneFiguresGeoplace,rectMax)
-	else LCLIntf.getWindowRect(getDeskTopWindow,rectMax);
+	else getWindowRect(getDeskTopWindow,rectMax);
 clientwidth:=largeurMaxItem+15;
 if left+width>rectMax.right then
   width:=rectMax.right-left;

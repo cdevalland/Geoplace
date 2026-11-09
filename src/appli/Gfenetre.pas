@@ -457,6 +457,7 @@ type
 		Numero:integer;
 		figureDuPlan:boolean;
 		figureInitialementVide:boolean;
+		figureExemple:boolean;{portage : ouverte par Fichier > Exemples, « Enregistrer » demande un nom (voir GfenPrin)}
 		fenetreParent:hwnd;
 	 	nomCompletDeLaFigure:string;
     procedure InstallationDesPhrasesDeMenuEtAutres;
@@ -533,7 +534,7 @@ begin if figureDuPlan then GPimporteMouvement(numero) else GEimporteMouvement(nu
 {-----------------------------------------------------------------}
 function TfenetreFigureGeoplace.sauveFigure:boolean;
 var nomLoc:string;reussi:boolean;
-begin if figureInitialementVide then begin result:=sauverSous;exit;end;
+begin if figureInitialementVide or figureExemple then begin result:=sauverSous;exit;end;
 nomLoc:=nomCompletDeLaFigure+#0;
 if figureDuPlan then reussi:=GPsauveFigure(numero,@nomLoc[1])=0
 	else reussi:=GEsauveFigure(numero,@nomLoc[1])=0;
@@ -545,7 +546,7 @@ var nomLoc:string;
 begin if figureDuPlan then nomLoc:=GPsauveFigureSous(numero,nomSimplifie)
 	else nomLoc:=GEsauveFigureSous(numero,nomSimplifie);
 if nomLoc<>'' then begin nomCompletDeLaFigure:=nomLoc;caption:=nomLoc;
-	figureInitialementVide:=false;end;
+	figureInitialementVide:=false;figureExemple:=false;end;
 result:=nomLoc<>'';end;
 {-----------------------------------------------------------------}
 function TfenetreFigureGeoplace.sauverImageSous:boolean;

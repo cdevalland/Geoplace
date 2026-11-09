@@ -173,6 +173,13 @@ type
 procedure RendFenetreAnnexeFlottante(Fenetre, Zone: HWND);
 function FiltreToutesCasses(const Filtre: string): string;
 function GetDesktopWindow: HWND;
+{ Le bureau n'a pas de handle sous la LCL : GetDesktopWindow renvoie 0, et ces deux versions de
+  GetClientRect / GetWindowRect (qui masquent celles de LCLIntf dans les unités utilisant WinCompat)
+  donnent alors le rectangle de l'écran principal, comme sous Win32. Sans cela le rectangle était
+  vide : tolérance de clic nulle (GPobjcli, GEobjCli : aucun objet ne pouvait être désigné à la
+  souris, fenêtre Styles, dialogues de construction, Ctrl+clic). }
+function GetClientRect(AWnd: HWND; var ARect: TRect): Boolean;
+function GetWindowRect(AWnd: HWND; var ARect: TRect): Integer;
 function MoveWindow(AWnd: HWND; X, Y, nWidth, nHeight: Integer; bRepaint: Boolean): Boolean;
 function WindowFromDC(DC: HDC): HWND;
 
@@ -875,6 +882,18 @@ end;
 function GetDesktopWindow: HWND;
 begin
   Result := 0;
+end;
+
+function GetClientRect(AWnd: HWND; var ARect: TRect): Boolean;
+begin
+  if AWnd = 0 then begin ARect := Rect(0, 0, Screen.Width, Screen.Height); Result := True; end
+  else Result := LCLIntf.GetClientRect(AWnd, ARect);
+end;
+
+function GetWindowRect(AWnd: HWND; var ARect: TRect): Integer;
+begin
+  if AWnd = 0 then begin ARect := Rect(0, 0, Screen.Width, Screen.Height); Result := 1; end
+  else Result := LCLIntf.GetWindowRect(AWnd, ARect);
 end;
 
 function MoveWindow(AWnd: HWND; X, Y, nWidth, nHeight: Integer; bRepaint: Boolean): Boolean;

@@ -374,7 +374,9 @@ end;
 
 {portage : ouvre une figure d'exemple. Les exemples peuvent être en lecture seule et leur chemin
  change d'un lancement à l'autre (AppImage) : ils ne vont ni dans les fichiers récents ni dans le
- dossier mémorisé ; une figure modifiée s'enregistre ailleurs par « Enregistrer sous ».}
+ dossier mémorisé ; une figure modifiée s'enregistre ailleurs : « Enregistrer » (disquette) y
+ demande un nom, comme « Enregistrer sous », plutôt que de modifier l'exemple livré (sous Windows,
+ le dossier des exemples est modifiable).}
 procedure TFenetrePrincipale.ItemExemplesClick(Sender:TObject);
 var dialogue:TOpenDialog;nom,dossierMemorise:string;
 begin
@@ -395,6 +397,7 @@ end;
 dossierMemorise:=GPtableDesVariablesPartagees^.dernierRepertoireUtilise;
 futureFigureDuPlan:=UpperCase(ExtractFileExt(nom))='.G2W';
 CreateMDIChild(nom);
+if (FigureActive<>nil)and(FigureActive.nomCompletDeLaFigure=nom) then FigureActive.figureExemple:=true;
 GPtableDesVariablesPartagees^.dernierRepertoireUtilise:=dossierMemorise;
 end;
 
@@ -585,7 +588,7 @@ procedure TFenetrePrincipale.SauverlaFigureExecute(Sender: TObject);
 var filleActive:TfenetreFigureGeoplace;
 begin filleActive:=FigureActive;
 if filleActive=nil then exit;
-if filleActive.figureInitialementVide then SauverSousExecute(Sender) else
+if filleActive.figureInitialementVide or filleActive.figureExemple then SauverSousExecute(Sender) else
 filleActive.sauveFigure;end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.SauverSousExecute(Sender: TObject);
