@@ -164,6 +164,7 @@ type
     function NombreDeFigures:integer;
     function FigureNumero(i:integer):TfenetreFigureGeoplace;
     procedure ActiveFigure(fille:TfenetreFigureGeoplace);
+    procedure DonneFocusFigure(Data:PtrInt);
     procedure FigureFermee(fille:TfenetreFigureGeoplace);
     procedure LibereCadre(Data:PtrInt);
     procedure DisposeFigures;
@@ -301,7 +302,16 @@ if fille<>nil then begin
   end;
 ZoneFiguresResize(nil);ActualiseTitresFigures;
 boutonsAactualiser:=true;
+{portage : la figure activée (ouverte, créée, choisie par son onglet) reçoit le clavier
+ (F2, Maj+R…) sans qu'il faille cliquer dessus ; en différé, car elle n'est pas
+ encore affichée quand on vient de la créer}
+if fille<>nil then Application.QueueAsyncCall(DonneFocusFigure,0);
 end;
+
+procedure TFenetrePrincipale.DonneFocusFigure(Data:PtrInt);
+var fille:TfenetreFigureGeoplace;
+begin fille:=FigureActive;
+if (fille<>nil)and fille.CanFocus and not fille.Focused then fille.SetFocus;end;
 
 procedure TFenetrePrincipale.OngletsFiguresChange(Sender:TObject);
 var i:integer;
