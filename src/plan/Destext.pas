@@ -120,7 +120,7 @@ function SymboleEnUnicode(const car:string):string;
 
 implementation
 
-uses LazUTF8, LConvEncoding{$IFDEF WINDOWS}, Forms{$ENDIF};
+uses Classes, LazUTF8, LConvEncoding;
 
 function OctetsCar(c:char):integer;
 begin
@@ -322,21 +322,62 @@ begin	with TheLogFont do begin
 	else GetFontType:=Normal;
 end;end;
 {-----------------------------------------------------------------}
-var policeSymbolesPresente:integer=-1;{-1 : pas encore cherchée}
+{$IFDEF WINDOWS}
+{portage : sous Windows (et wine), GDI ne cherche pas dans une autre police un caractère absent
+ de la police courante : il dessine un carré. C'est le cas, selon les polices installées, des
+ lettres grecques et des opérateurs (π, ∧…) de la police Symbol, convertis en Unicode.
+ On vérifie donc que la police courante contient le caractère, sinon on prend la première
+ police de secours qui le contient. Fonctions de gdi32 déclarées ici (absentes de l'unité
+ Windows de Free Pascal pour GetGlyphIndicesW), avec des noms propres pour ne pas masquer
+ celles de WinCompat et SurfaceDessin.}
+function gdiCreateCompatibleDC(dc:PtrUInt):PtrUInt;stdcall;external 'gdi32.dll' name 'CreateCompatibleDC';
+function gdiDeleteDC(dc:PtrUInt):LongBool;stdcall;external 'gdi32.dll' name 'DeleteDC';
+function gdiSelectObject(dc,h:PtrUInt):PtrUInt;stdcall;external 'gdi32.dll' name 'SelectObject';
+function gdiDeleteObject(h:PtrUInt):LongBool;stdcall;external 'gdi32.dll' name 'DeleteObject';
+function gdiCreateFontW(h,w,e,o,poids:longint;it,so,ba,jeu,pre,cpre,qual,fam:DWORD;
+	nom:PWideChar):PtrUInt;stdcall;external 'gdi32.dll' name 'CreateFontW';
+function gdiGetGlyphIndicesW(dc:PtrUInt;texte:PWideChar;n:longint;indices:PWord;
+	options:DWORD):DWORD;stdcall;external 'gdi32.dll' name 'GetGlyphIndicesW';
+
+const PolicesDeSecours:array[0..7] of string=('Segoe UI Symbol','Cambria Math',
+	'Lucida Sans Unicode','Arial Unicode MS','DejaVu Sans','FreeSerif','Symbola','Noto Sans Math');
+var CachePolices:TStringList=nil;
+
+function PoliceContient(const nom:string;const w:WideString):boolean;
+var dc,f,ancienne:PtrUInt;indice:word;nomW:WideString;
+begin result:=false;if w='' then exit;
+nomW:=UTF8Decode(nom);
+dc:=gdiCreateCompatibleDC(0);if dc=0 then exit;
+f:=gdiCreateFontW(-16,0,0,0,400,0,0,0,1{DEFAULT_CHARSET},0,0,0,0,PWideChar(nomW));
+ancienne:=gdiSelectObject(dc,f);indice:=$FFFF;
+result:=(gdiGetGlyphIndicesW(dc,PWideChar(w),1,@indice,1{GGI_MARK_NONEXISTING_GLYPHS})<>$FFFFFFFF)
+	and(indice<>$FFFF);
+gdiSelectObject(dc,ancienne);gdiDeleteObject(f);gdiDeleteDC(dc);
+end;
+
+{police à utiliser pour car : '' si la police courante convient}
+function PolicePourSymbole(const car,courante:string):string;
+var cle:string;i,k:integer;w:WideString;
+begin
+if CachePolices=nil then CachePolices:=TStringList.Create;
+cle:=car+'|'+courante;k:=CachePolices.IndexOfName(cle);
+if k>=0 then exit(CachePolices.ValueFromIndex[k]);
+result:='';w:=UTF8Decode(car);
+if not PoliceContient(courante,w) then
+	for i:=low(PolicesDeSecours) to high(PolicesDeSecours) do
+		if PoliceContient(PolicesDeSecours[i],w) then begin result:=PolicesDeSecours[i];break;end;
+CachePolices.Add(cle+'='+result);
+end;
+{$ENDIF}
+
 procedure TextOutSymbole(DC:TSurfaceDessin;x,y:integer;const car:string);
-{portage : écrit le caractère Unicode issu de la police Symbol. Sous Windows, la police
- courante (Courier New) n'a pas les opérateurs mathématiques comme ∧ (produit vectoriel) et
- GDI, sans police de secours, dessine un carré : on les écrit avec Segoe UI Symbol.
- Les lettres grecques (2 octets en UTF-8) restent dans la police courante.}
-{$IFDEF WINDOWS}var lf:TLogFont;ancienne:HGDIOBJ;{$ENDIF}
+{portage : écrit le caractère Unicode issu de la police Symbol (voir PolicePourSymbole)}
+{$IFDEF WINDOWS}var lf:TLogFont;ancienne:HGDIOBJ;nom:string;{$ENDIF}
 begin
 {$IFDEF WINDOWS}
-{si la police manque (wine, très vieux Windows), on garde la police courante}
-if policeSymbolesPresente<0 then
-	if Screen.Fonts.IndexOf('Segoe UI Symbol')>=0 then policeSymbolesPresente:=1
-	else policeSymbolesPresente:=0;
-if (length(car)>=3)and(policeSymbolesPresente=1) then begin
-	lf:=TheLogFont;StrCopy(lf.lfFaceName,'Segoe UI Symbol');
+nom:=PolicePourSymbole(car,StrPas(TheLogFont.lfFaceName));
+if nom<>'' then begin
+	lf:=TheLogFont;StrPLCopy(lf.lfFaceName,nom,high(lf.lfFaceName));
 	lf.lfCharSet:=DEFAULT_CHARSET;lf.lfPitchAndFamily:=VARIABLE_PITCH;lf.lfWidth:=0;
 	ancienne:=SelectObject(DC,CreateFontIndirect(lf));
 	TextOut(DC,x,y,@car[1],length(car));
