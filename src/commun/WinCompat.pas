@@ -201,8 +201,9 @@ const
   remplace par le vrai curseur, chargé à la première utilisation. }
 function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;
 { SetCursor : sous Qt, le curseur ainsi fixé s'impose à toute l'application (sous Windows, il ne
-  valait que jusqu'au mouvement suivant de la souris) ; la flèche rend donc la main aux curseurs
-  propres à chaque contrôle. }
+  valait que jusqu'au mouvement suivant de la souris, sauf souris capturée) ; la flèche rend donc la
+  main aux curseurs propres à chaque contrôle. Sous Windows, le portage passe par Screen.Cursor
+  pour obtenir le même comportement. }
 function SetCursor(hCursor: HCURSOR): HCURSOR;
 { DestroyCursor : les curseurs rendus par LoadCursor sont partagés (Screen.Cursors), comme les
   curseurs des ressources sous Windows ; il ne faut pas les détruire. }
@@ -1008,6 +1009,18 @@ begin
   Result := Screen.Cursors[crDefault];
 end;
 
+{ Numéro TCursor (Screen.Cursors) d'un curseur rendu par LoadCursor ; crDefault s'il est inconnu. }
+function NumeroCurseur(hCursor: HCURSOR): TCursor;
+var
+  c: Integer;
+begin
+  for c := PremierCurseurGeoplace to PremierCurseurGeoplace + NbCurseursGeoplace - 1 do
+    if Screen.Cursors[c] = hCursor then Exit(TCursor(c));
+  for c := crLow to crHigh do
+    if Screen.Cursors[c] = hCursor then Exit(TCursor(c));
+  Result := crDefault;
+end;
+
 function SetCursor(hCursor: HCURSOR): HCURSOR;
 begin
   if (hCursor >= BaseCurseursGeoplace) and (hCursor < BaseCurseursGeoplace + NbCurseursGeoplace) then
@@ -1016,7 +1029,15 @@ begin
     hCursor := Screen.Cursors[PremierCurseurGeoplace + Integer(hCursor - BaseCurseursGeoplace)];
   end;
   if hCursor = Screen.Cursors[crArrow] then hCursor := Screen.Cursors[crDefault];
+  {$ifdef windows}
+  { Sous Windows, la LCL remet le curseur de la fenêtre (la flèche) au mouvement suivant de la
+    souris : la main du déplacement d'un point n'apparaissait qu'un instant. Screen.Cursor, lui,
+    reste en place jusqu'au retour à la flèche, comme le curseur fixé sous Qt. }
+  Result := Screen.Cursors[Screen.Cursor];
+  Screen.Cursor := NumeroCurseur(hCursor);
+  {$else}
   Result := LCLIntf.SetCursor(hCursor);
+  {$endif}
 end;
 
 function DestroyCursor(hCursor: HCURSOR): Boolean;
