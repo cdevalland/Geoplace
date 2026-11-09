@@ -171,6 +171,7 @@ type
     procedure LibereCadre(Data:PtrInt);
     procedure DisposeFigures;
     procedure OngletsFiguresChange(Sender:TObject);
+    procedure OngletsFiguresMouseUp(Sender:TObject;Button:TMouseButton;Shift:TShiftState;X,Y:Integer);
     procedure ZoneFiguresResize(Sender:TObject);
     procedure EnteteFigureClick(Sender:TObject);
     procedure ChoixOnglets(Sender:TObject);
@@ -211,6 +212,8 @@ var
 
 implementation
 
+const CroixOnglet='   ×';{portage : voir OngletsFiguresMouseUp}
+
 {$R *.lfm}
 
 function DossierExemples:string; forward;
@@ -236,7 +239,7 @@ var i:integer;cadre:TCadreFigure;nom:string;
 begin for i:=0 to CadresFigures.count-1 do begin
   cadre:=TCadreFigure(CadresFigures[i]);if cadre.Fille=nil then continue;
   nom:=ExtractFileName(cadre.Fille.caption);
-  if (i<OngletsFigures.Tabs.count)and(OngletsFigures.Tabs[i]<>nom) then OngletsFigures.Tabs[i]:=nom;
+  if (i<OngletsFigures.Tabs.count)and(OngletsFigures.Tabs[i]<>nom+CroixOnglet) then OngletsFigures.Tabs[i]:=nom+CroixOnglet;
   if cadre.Entete.caption<>nom then cadre.Entete.caption:=nom;
   if cadre.Fille=FFigureActive then begin
     cadre.Entete.color:=clHighlight;cadre.Entete.font.color:=clHighlightText;end
@@ -308,6 +311,23 @@ var i:integer;
 begin i:=OngletsFigures.TabIndex;
 if (i>=0)and(i<CadresFigures.count) then ActiveFigure(FigureNumero(i));end;
 
+{portage : une croix à droite du nom de chaque onglet ferme la figure, comme on le ferait par
+ Fichier > Fermer (avec la proposition d'enregistrer). Les croix natives de la LCL n'existent
+ qu'avec Qt, pas sous Windows : la croix fait donc partie du titre, et un clic sur la partie
+ droite de l'onglet, où elle se trouve, ferme la figure.}
+procedure TFenetrePrincipale.OngletsFiguresMouseUp(Sender:TObject;Button:TMouseButton;
+  Shift:TShiftState;X,Y:Integer);
+var i,droite:integer;
+begin if Button<>mbLeft then exit;
+i:=OngletsFigures.IndexOfTabAt(X,Y);
+if (i<0)or(i>=CadresFigures.count) then exit;
+{bord droit de l'onglet : TabRect renvoie un rectangle vide sous Qt, IndexOfTabAt est fiable}
+droite:=X;while (droite<X+2000)and(OngletsFigures.IndexOfTabAt(droite+1,Y)=i) do inc(droite);
+if X<droite-Scale96ToScreen(24) then exit;{la croix et sa marge}
+ActiveFigure(FigureNumero(i));
+FigureNumero(i).close;
+end;
+
 procedure TFenetrePrincipale.EnteteFigureClick(Sender:TObject);
 begin ActiveFigure(TCadreFigure((Sender as TPanel).Parent).Fille);end;
 
@@ -339,7 +359,7 @@ with ZoneFigures do begin Parent:=self;Align:=alClient;BevelOuter:=bvNone;
 Panel1.Parent:=ZoneFigures;{message d'accueil éventuel}
 OngletsFigures:=TTabControl.Create(self);
 with OngletsFigures do begin Parent:=self;Align:=alTop;Top:=BarreDeBoutons.Height+1;
-  Height:=28;Visible:=false;OnChange:=OngletsFiguresChange;end;
+  Height:=28;Visible:=false;OnChange:=OngletsFiguresChange;OnMouseUp:=OngletsFiguresMouseUp;end;
 CadresFigures:=TList.Create;FFigureActive:=nil;ModeFenetres:=0;
 FileClose1.OnExecute:=FermeFigureClick;{action standard « fermer la fille MDI » de Delphi}
 FileClose1.ShortCut:=Menus.ShortCut(VK_F4,[ssCtrl]);{raccourci de fermeture d'une fenêtre MDI sous Windows}
@@ -608,7 +628,7 @@ if name='' then with child do begin
 	else caption:='Geospace_'+chaine(numero);
 	end;
 Child.fenetreParent:=handle;
-OngletsFigures.Tabs.add(ExtractFileName(Child.caption));
+OngletsFigures.Tabs.add(ExtractFileName(Child.caption)+CroixOnglet);
 ActiveFigure(Child);
 end;
 {-----------------------------------------------------------------}

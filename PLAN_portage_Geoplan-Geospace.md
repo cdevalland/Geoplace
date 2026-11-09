@@ -342,6 +342,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
   - une seule commande *Fichier → Ouvrir une figure…* (et un seul bouton, dossier simple) : Geoplan ou Geospace selon l'extension ; les préférences qui interdisent l'un des deux types restent respectées ;
   - à la fermeture d'une figure ou du programme, les fenêtres annexes (Styles, Rappels, tableau de valeurs, dialogue de construction…) sont fermées d'office ; le message d'origine ne reste que pour l'éditeur du texte de la figure, l'éditeur des commentaires et les fonctions définies par valeurs ;
   - une figure ouverte par *Fichier → Exemples* : « Enregistrer » demande un nom.
+  - une croix « × » à droite du nom de chaque onglet ferme la figure (avec la proposition d'enregistrer) ; elle fait partie du titre, les croix natives de la LCL n'existant pas sous Windows.
 
 ## 5. Risques principaux
 - **Codage et ShortString** : erreurs silencieuses dans l'analyseur de phrases (longueurs, indices, `majuscule` sur les accents, marqueurs internes). C'est le risque n°1. Il est atténué par les tests aller-retour sur les 210 exemples.
