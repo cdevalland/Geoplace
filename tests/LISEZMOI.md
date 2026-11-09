@@ -25,7 +25,7 @@ tests/captures.sh portage -o tests/sortie/phase8
 python3 tests/galerie.py tests/sortie/phase8
 ```
 
-Le portage est lancé avec des préférences isolées (`<dossier>/.config`, rien n'est écrit dans `~/.config`) et sans instance unique (`GEOPLACE_INSTANCE_UNIQUE=0`) : un Geoplace ouvert par ailleurs ne gêne pas les captures. Le fichier `<dossier>/haut-figure` indique à `galerie.py` où commence la figure (83 pixels avec les onglets, 107 avec l'ancien MDI).
+Le portage est lancé avec des préférences isolées (`<dossier>/.config`, rien n'est écrit dans `~/.config`) et sans instance unique (`GEOPLACE_INSTANCE_UNIQUE=0`) : un Geoplace ouvert par ailleurs ne gêne pas les captures. La fenêtre est agrandie (`GEOPLACE_AGRANDIE=1`), comme pour la référence : sans cela, le portage reprend la taille de la fenêtre enregistrée, ou 80 % de l'écran au premier lancement. Le relevé et l'aller-retour (`GEOPLACE_RELEVE`, `GEOPLACE_RESAUVER`) agrandissent aussi la fenêtre d'office. Le fichier `<dossier>/haut-figure` indique à `galerie.py` où commence la figure (83 pixels avec les onglets, 107 avec l'ancien MDI).
 
 Le portage dessine avec anticrénelage (traits lissés) ; l'original non. Les traits obliques fins comptent donc comme des écarts, même quand la figure est la même. Pour comparer sans lissage :
 

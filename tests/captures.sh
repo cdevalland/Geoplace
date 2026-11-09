@@ -71,7 +71,7 @@ capture_reference() {  # $1 = chemin du fichier, $2 = image
 
 capture_portage() {
   cd "$RACINE"
-  QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$SORTIE/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
+  QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$SORTIE/.config" GEOPLACE_INSTANCE_UNIQUE=0 GEOPLACE_AGRANDIE=1 \
     timeout 40 bin/GeoplanGeospace "$1" >/dev/null 2>&1 &
   local PID=$!   # arrêt par PID : « pkill -x GeoplanGeospace » viserait aussi la version wine (nom tronqué à 15 car.)
   sleep 7

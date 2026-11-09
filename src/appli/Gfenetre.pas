@@ -585,6 +585,15 @@ end;
 function TfenetreFigureGeoplace.fermetureAutorisee:boolean;
 var titre,texte:string;
 begin
+{portage : les fenêtres annexes de la figure (Styles, Rappels, tableau de valeurs, commentaires,
+ dialogue de construction...) sont fermées d'office, comme le fait le programme quand on en ouvre
+ une autre. Seules les fenêtres où une saisie en cours serait perdue (éditeur du texte de la
+ figure, éditeur des commentaires, fonction définie par valeurs) gardent le message d'origine.}
+with GPtableDesVariablesPartagees^ do
+	if (codeFenetreAnnexe<>0)and (numero=numFigProprietaireDialogue)
+  and(handleFenetreFigure=handle)
+  and not (codeFenetreAnnexe in [cf_gpEdit,cf_geEdit,cf_gpEditCom,cf_geEditCom,cf_gpValFon,cf_geValFon])
+  then demandeFermetureFenetreAnnexe(handleFenetreFigure);
 with GPtableDesVariablesPartagees^ do
 	if (codeFenetreAnnexe<>0)and (numero=numFigProprietaireDialogue)
   and(handleFenetreFigure=handle) then begin

@@ -180,6 +180,10 @@ type
     procedure ActualiseTitresFigures;
     procedure ItemLissageClick(Sender:TObject);
     procedure ItemExemplesClick(Sender:TObject);
+    procedure RestaureGeometrie;
+    procedure OuvrirFigureClick(Sender:TObject);
+    function OuverturePermise(plan:boolean):boolean;
+    procedure EnregistreGeometrie;
     procedure ResauveEtQuitte(fille:TfenetreFigureGeoplace);
     procedure FusionneMenus(fille:TfenetreFigureGeoplace);
     procedure SepareMenus(fille:TfenetreFigureGeoplace);
@@ -354,6 +358,11 @@ ItemExemples:=TMenuItem.Create(self);
 ItemExemples.OnClick:=ItemExemplesClick;
 ItemExemples.Visible:=DossierExemples<>'';
 Fichier.Insert(Fichier.IndexOf(OuvrirEspace)+1,ItemExemples);
+{portage : « Ouvrir une figure du plan » et « … de l'espace » réunies en « Ouvrir une figure »,
+ le programme choisissant Geoplan ou Geospace selon l'extension (.g2w ou .g3w)}
+OuvrirPlan.OnClick:=OuvrirFigureClick;BoutonChargerPlan.OnClick:=OuvrirFigureClick;
+BoutonChargerPlan.ImageIndex:=0;{dossier ouvert, sans « 2 »}
+OuvrirEspace.Visible:=false;BoutonChargerEspace.Visible:=false;
 end;
 
 {portage : dossier des figures d'exemple livrées avec le programme, '' s'il n'y en a pas.
@@ -401,6 +410,68 @@ if (FigureActive<>nil)and(FigureActive.nomCompletDeLaFigure=nom) then FigureActi
 GPtableDesVariablesPartagees^.dernierRepertoireUtilise:=dossierMemorise;
 end;
 
+{portage : taille et position de la fenêtre principale. L'original s'ouvrait toujours agrandi
+ (plein écran). Le portage reprend la fenêtre telle qu'on l'a laissée à la fermeture précédente
+ (propriété Geometrie : gauche,haut,largeur,hauteur,agrandie) ; au premier lancement, ou si la
+ fenêtre enregistrée n'est plus sur un écran (second écran débranché), elle occupe 80 % de l'écran,
+ au centre. Les tests de non-régression (GEOPLACE_RELEVE, GEOPLACE_RESAUVER, GEOPLACE_AGRANDIE=1)
+ gardent la fenêtre agrandie : la taille de la zone de dessin change les bornes des repères.}
+{portage : ouverture d'une figure du plan ou de l'espace, selon l'extension. Les préférences peuvent
+ interdire l'ouverture de l'un des deux types (options op_ouvrirFigureDuPlan,
+ op_ouvrirFigureDeLespace) : le dialogue ne propose alors que l'autre.}
+function TFenetrePrincipale.OuverturePermise(plan:boolean):boolean;
+begin with GPtableDesVariablesPartagees^ do
+if plan then result:=not(op_ouvrirFigureDuPlan in pref_ensembleOptionsAretirer)
+else result:=not(op_ouvrirFigureDeLespace in pref_ensembleOptionsAretirer);
+end;
+
+procedure TFenetrePrincipale.OuvrirFigureClick(Sender:TObject);
+var nomDuFichier,filtre,ext:string;plan,espace:boolean;
+begin if not changerFigure then exit;
+plan:=OuverturePermise(true);espace:=OuverturePermise(false);
+if plan and espace then filtre:='Geoplan, Geospace (.g2w, .g3w)|*.g2w;*.g3w|'
+  +GPphraseDeNumero(phrFigureGeoplanPourOuvrir)+' (.g2w)|*.g2w|'
+  +GPphraseDeNumero(phrFigureGeospacePourOuvrir)+' (.g3w)|*.g3w'
+else if plan then filtre:=GPphraseDeNumero(phrFigureGeoplanPourOuvrir)+' (.g2w)|*.g2w'
+else if espace then filtre:=GPphraseDeNumero(phrFigureGeospacePourOuvrir)+' (.g3w)|*.g3w'
+else exit;
+nomDuFichier:=nomDuFichierACharger(filtre,StripHotkey(OuvrirPlan.caption));getlastError;
+if nomDuFichier='' then exit;
+ext:=UpperCase(ExtractFileExt(nomDuFichier));
+if (ext='.G2W')and plan then futureFigureDuPlan:=true
+else if (ext='.G3W')and espace then futureFigureDuPlan:=false
+else exit;
+CreateMDIChild(nomDuFichier);noteFuturRecent(nomDuFichier);
+end;
+
+procedure TFenetrePrincipale.RestaureGeometrie;
+var texte:AnsiString;valeurs:array[0..4] of integer;n,p:integer;R,ecran:TRect;agrandie:boolean;
+begin
+if (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'')or(GetEnvironmentVariableUTF8('GEOPLACE_RESAUVER')<>'')
+  or(GetEnvironmentVariableUTF8('GEOPLACE_AGRANDIE')='1') then begin WindowState:=wsMaximized;exit;end;
+ecran:=Screen.WorkAreaRect;
+texte:=litProprieteGeoplace('Geometrie')+',';n:=0;
+while (n<5) do begin p:=Pos(',',texte);if p=0 then break;
+  valeurs[n]:=StrToIntDef(Copy(texte,1,p-1),-1);Delete(texte,1,p);inc(n);end;
+agrandie:=false;R:=Rect(0,0,0,0);
+if n=5 then begin R:=Bounds(valeurs[0],valeurs[1],valeurs[2],valeurs[3]);agrandie:=valeurs[4]=1;end;
+if (R.Width<200)or(R.Height<150)or(Screen.MonitorFromRect(R,mdNull)=nil) then begin
+  R:=Bounds(0,0,ecran.Width*8 div 10,ecran.Height*8 div 10);
+  R.Offset(ecran.Left+(ecran.Width-R.Width) div 2,ecran.Top+(ecran.Height-R.Height) div 2);
+  agrandie:=false;end;
+WindowState:=wsNormal;Position:=poDesigned;
+BoundsRect:=R;
+if agrandie then WindowState:=wsMaximized;
+end;
+
+procedure TFenetrePrincipale.EnregistreGeometrie;
+const ouiNon:array[boolean] of string=('0','1');
+begin
+if WindowState=wsMinimized then exit;
+enregistreProprieteGeoplace('Geometrie',Format('%d,%d,%d,%d,%s',[RestoredLeft,RestoredTop,
+  RestoredWidth,RestoredHeight,ouiNon[WindowState=wsMaximized]]));
+end;
+
 procedure TFenetrePrincipale.ItemLissageClick(Sender:TObject);
 var i:integer;
 begin AnticrenelageEcran:=not AnticrenelageEcran;
@@ -430,7 +501,12 @@ begin
 Fichier.caption:=GPphraseDeNumero(cm_fichier);
 Nouvellefigureduplan.caption:=GPphraseDeNumero(itemNouvelleFigureDuPlan);
 Nouvellefiguredelespace.caption:=GPphraseDeNumero(itemNouvelleFigureDeLespace);
-OuvrirPlan.caption:=GPphraseDeNumero(phrOuvrirUneFigureDuPlan);
+case GPtableDesVariablesPartagees^.langueEnCours of {portage : commande nouvelle, sans phrase d'origine}
+  Anglais:OuvrirPlan.caption:='&Open a figure...';
+  Allemand:OuvrirPlan.caption:='Figur ö&ffnen...';
+  Italien:OuvrirPlan.caption:='&Apri una figura...';
+  else OuvrirPlan.caption:='&Ouvrir une figure...';
+  end;
 OuvrirEspace.caption:=GPphraseDeNumero(phrOuvrirUneFigureDeLespace);
 Enregistrer.caption:=GPphraseDeNumero(cm_fileSave);
 EnregistrerSous.caption:=GPphraseDeNumero(cm_fileSaveAs);
@@ -471,7 +547,7 @@ case GPtableDesVariablesPartagees^.langueEnCours of {portage : option nouvelle, 
   else ItemExemples.caption:='E&xemples...';
   end;
 ItemLissage.checked:=AnticrenelageEcran;
-BoutonChargerPlan.hint:=GPphraseSansEtCommercial(phrOuvrirUneFigureDuPlan);
+BoutonChargerPlan.hint:=StripHotkey(OuvrirPlan.caption);
 BoutonChargerEspace.hint:=GPphraseSansEtCommercial(phrOuvrirUneFigureDeLespace);
 BoutonSauver.hint:=GPphraseDeNumero(survolBoutonSauverGeoplace);
 BoutonRappels.hint:=GPphraseDeNumero(survolBoutonRappelsGeoplace);
@@ -725,8 +801,8 @@ var nomFic:string;suff,valProp:string;po:byte;langueLue,i:integer;
   else result:='...'+copy(nomFichier,length(nomFichier)-36,37);end;
   procedure completeMenu;
   begin if sansFichierRecent or (valProp='') or not existeFichier(valProp) then exit;
-  if not ouvrirPlan.visible and(valProp[length(valProp)-1]='2') then exit;
-  if not ouvrirEspace.visible and(valProp[length(valProp)-1]='3') then exit;
+  if not OuverturePermise(true) and(valProp[length(valProp)-1]='2') then exit;
+  if not OuverturePermise(false) and(valProp[length(valProp)-1]='3') then exit;
   if not sepRecent.visible then sepRecent.visible:=true;
   if fichierRecent[1]='' then begin fichierRecent[1]:=valProp;
   	recent1.caption:=nomReduit(valProp);recent1.visible:=true;exit;end;
@@ -835,10 +911,9 @@ if suff=majuscule(suffpref) then with GPtableDesVariablesPartagees^ do begin
 	{tenir compte des données du fichier de préférences}
   nouvelleFigureDuPlan.visible:=not(op_nouvelleFigureDuPlan in pref_ensembleOptionsAretirer);
   nouvelleFigureDeLespace.visible:=not(op_nouvelleFigureDeLespace in pref_ensembleOptionsAretirer);
-  ouvrirPlan.visible:=not(op_ouvrirFigureDuPlan in pref_ensembleOptionsAretirer);
+  {portage : une seule commande « Ouvrir une figure » (voir OuvrirFigureClick)}
+  ouvrirPlan.visible:=OuverturePermise(true) or OuverturePermise(false);
   boutonChargerPlan.visible:=ouvrirPlan.visible;
-  OuvrirEspace.visible:=not(op_ouvrirFigureDeLespace in pref_ensembleOptionsAretirer);
-  boutonChargerEspace.visible:=ouvrirEspace.visible;
   Enregistrer.visible:=not(op_enregistrer in pref_ensembleOptionsAretirer);
 	EnregistrerSous.visible:=not(op_enregistrerSous in pref_ensembleOptionsAretirer);
   FermeFigure.visible:=not(op_fermerLaFigureActive in pref_ensembleOptionsAretirer);
@@ -954,6 +1029,7 @@ for i:=1 to NbFichiersRecentMax do futurFichierRecent[i]:='';
 sansFichierRecent:=false;
 color:=$00F0FBFF;
 DisposeFigures;
+RestaureGeometrie;{portage}
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.ItemAssocierClick(Sender: TObject);
@@ -1042,6 +1118,7 @@ for i:=1 to NbFichiersRecentMax do if futurFichierRecent[i]<>'' then begin
 	enregistreProprieteGeoplace('Recent'+chaine(i),futurFichierRecent[i]);end;
 enregistreProprieteGeoplace('Fenetre','0');
 enregistreProprieteGeoplace('Parametre','');
+EnregistreGeometrie;{portage}
 canClose:=true;
 end;
 {-----------------------------------------------------------------}
