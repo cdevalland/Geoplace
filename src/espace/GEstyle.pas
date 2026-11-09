@@ -302,7 +302,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 			end;
 			if index=MaxCouleurs+7 then begin xF:=xF-7;yF:=yF-3;end;
 			with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			SetTextColor(aDC,bleuFR);
 			if index-MaxCouleurs in [1,2,3,7] then textOut(aDC,xF,yF,'A',1);
 			if index>MaxCouleurs+1 then begin
@@ -402,12 +402,12 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 			end;
 			if index=MaxCouleurs+22 then begin
 				with TheLogFont do begin lfHeight:=14;lfWidth:=6;end;
-				DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+				DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 				setTextColor(aDC,rougeCR);
 				TextOut(aDC,xO+2,yO,'5',1);
 				if select then TextOut(aDC,xO-23,yO,'0',1);
 				with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
-				DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+				DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			end;
 			if index=MaxCouleurs+23 then begin
 				yO:=yO+4;
@@ -478,7 +478,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 				xO:=xF;yO:=Top+((Bottom-Top-hCar) div 2);
 			end;
 			with TheLogFont do begin lfHeight:=14;lfWidth:=6;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			if index=MaxCouleurs+30 then begin
 				setTextColor(aDc,rougeCR);
 				strPcopy(P,motNon);
@@ -491,7 +491,7 @@ begin if Select then caseLoc:=SelectCase else caseLoc:=cases[index];
 				TexTOut(aDC,xO,yO,P,length(motDessine));
 			end;
 			with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 		end;{les états}
   	end;{of case}
 	SelectObject(aDC,OldBrush);DeleteObject(NewBrush);
@@ -511,7 +511,7 @@ var
   MemoDC:hDC;
 begin
   memoDC:=SaveDC(PaintDC);{pour rétablir les options par défaut}
-	DeleteObject(SelectObject(PaintDC,CreateFontIndirect(TheLogFont)));
+	DeleteObject(SelectObject(PaintDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 	OldBkMode:=SetBkMode(PaintDC,transparent);
 	for i:=0 to maxCases do if not (i in [57,58]) then DessineCase(PaintDc,i,false);
 	NewPen:=createPen(ps_Solid,2,RougeFR);
@@ -569,12 +569,12 @@ left:=0;{GetSystemMetrics(sm_CXScreen)-w-2;}{pour être à gche de l'écran}
 top:=0;
 yBn:=Height-getSystemMetrics(sm_CYcaption)-hEdit-2-3{PS};
 with SelectCase do begin
-		Left:=round((Width-6*LCarE)/2);Right:=left+6*LCarE;
+		Left:=round((Self.Width-6*LCarE)/2);Right:=left+6*LCarE;
 		Top:=yBn-{3*}hEdit-2*Inter;{le 3 est au cas où on rétablit nom...}
 		Bottom:=top+hEdit;
 	end;
 	with ColCase do begin
-		Left:=2;Right:=Width-5;Top:=yBn-hEdit-Inter+1;Bottom:=top+hEdit;
+		Left:=2;Right:=Self.Width-5;Top:=yBn-hEdit-Inter+1;Bottom:=top+hEdit;
 	end;
 	CaseSelectionnee:=43;CouleurCourante:=couleurParDefautNonRVB;
 	InitTheLogFont;initCases;InitStyles;initTextes;

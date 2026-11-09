@@ -472,33 +472,7 @@ begin
   Result := CreateBrushIndirect(LB);
 end;
 
-var
-  CourierDisponible: Integer = -1;{-1 : pas encore cherché}
-
-{ Courier New, police des expressions et des commentaires, est livrée avec Windows et
-  macOS mais pas avec Linux, où fontconfig la remplace par Liberation Mono, aux traits
-  épais. On prend alors FreeMono, plus fine et plus proche du rendu d'origine.
-  Geoplan écrit ces textes caractère par caractère sur une grille dont la case a la
-  largeur lfWidth (la moitié de la hauteur de cellule si lfWidth=0), qui est la chasse de
-  Courier New sous Windows. Les caractères de FreeMono font 0,6 em de large : sa taille
-  est choisie pour qu'ils tiennent dans la case, sinon ils empiètent sur leurs voisins. }
-function PoliceDeRemplacement(const LogFont: TLogFont): TLogFont;
-var
-  Largeur: Integer;
-begin
-  Result := LogFont;
-  if not SameText(StrPas(LogFont.lfFaceName), 'Courier New') then Exit;
-  if CourierDisponible < 0 then
-    CourierDisponible := Ord((Screen.Fonts.IndexOf('Courier New') >= 0)
-      or (Screen.Fonts.IndexOf('FreeMono') < 0));
-  if CourierDisponible = 1 then Exit;
-  StrCopy(Result.lfFaceName, 'FreeMono');
-  if LogFont.lfWidth > 0 then Largeur := LogFont.lfWidth
-  else if LogFont.lfHeight > 0 then Largeur := LogFont.lfHeight div 2
-  else Exit;
-  Result.lfHeight := -Max(1, Trunc(Largeur / 0.6));{hauteur négative : em}
-  Result.lfWidth := 0;
-end;
+{ PoliceDeRemplacement : voir WinCompat. }
 
 function CreateFontIndirect(const LogFont: TLogFont): HFONT;
 var

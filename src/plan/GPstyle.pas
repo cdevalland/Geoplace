@@ -282,7 +282,7 @@ begin
 			end;
 			if index=MaxCouleurs+7 then begin xF:=xF-7;yF:=yF-3;end;
 			with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			SetTextColor(aDC,bleuFR);
 			if index-MaxCouleurs in [1,2,3,7] then textOut(aDC,xF,yF,'A',1);
 			if index>MaxCouleurs+1 then begin
@@ -349,12 +349,12 @@ begin
 			end;
 			if index=MaxCouleurs+14 then begin
 				with TheLogFont do begin lfHeight:=14;lfWidth:=6;end;
-				DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+				DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 				setTextColor(aDC,rougeCR);
 				TextOut(aDC,xO+2,yO,'5',1);
 				if select then TextOut(aDC,xO-23,yO,'0',1);
 				with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
-				DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+				DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			end;
 			if index=MaxCouleurs+15 then begin
 				yO:=yO+4;
@@ -434,7 +434,7 @@ begin
 				xO:=xF;yO:=Top+((Bottom-Top-hCar) div 2);
 			end;
 			with TheLogFont do begin lfHeight:=14;lfWidth:=6;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			if index=MaxCouleurs+25 then begin
 				setTextColor(aDc,rougeCR);
 				strPcopy(P,motNon);
@@ -447,7 +447,7 @@ begin
 				TexTOut(aDC,xO,yO,P,length(motDessine));
 			end;
 			with TheLogFont do begin lfHeight:=16;lfWidth:=8;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 		end;{les états}
 		maxCases+1:begin {couleur courante}
 			NewPen:=createPen(ps_Solid,1,noirFR);
@@ -484,13 +484,13 @@ begin
 				xD:=Left+((Right-Left-16*5) div 2);yD:=Top+3;
 			end;
 			with TheLogFont do begin lfHeight:=14;lfWidth:=6;end;
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 			if couleurCouranteNonRVB in [exBlanc,exJaune,exVert,exGris,exCiel]
 				then setTextColor(aDc,noirFR)
 				 else setTextColor(aDc,blancCR);
 				strPcopy(P,copy(phraseDeNumero(MotGoStyleCouleurCourante),1,16));
 				TextOut(aDC,xD,yD,P,16);
-			DeleteObject(SelectObject(aDC,CreateFontIndirect(TheLogFont)));
+			DeleteObject(SelectObject(aDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 		end;{couleurCourante}
 	end;{of case}
 	SelectObject(aDC,OldBrush);DeleteObject(NewBrush);
@@ -510,7 +510,7 @@ var
   MemoDC:hDC;
 begin
   memoDC:=SaveDC(PaintDC);{pour rétablir les options par défaut}
-	DeleteObject(SelectObject(PaintDC,CreateFontIndirect(TheLogFont)));
+	DeleteObject(SelectObject(PaintDC,CreateFontIndirect(PoliceDeRemplacement(TheLogFont))));
 	OldBkMode:=SetBkMode(PaintDC,transparent);
 	for i:=0 to maxCases+1 do DessineCase(PaintDc,i,false);
 	NewPen:=createPen(ps_Solid,2,bleuFR);
@@ -570,12 +570,12 @@ top:=Round(Max(0,getSystemMetrics(sm_CYScreen)-Height-50));{en bas
 						de l'écran pas tout à fait à cause de Windows95 qui a sa barre en bas.}
 yBn:=Height-getSystemMetrics(sm_CYcaption)-hEdit-2-3{PS};
 with SelectCase do begin
-  Left:=round((Width-6*LCarE)/2-2{PS});Right:=left+6*LCarE;
+  Left:=round((Self.Width-6*LCarE)/2-2{PS});Right:=left+6*LCarE;
   Top:=yBn-{3*}2*hEdit-3*Inter;{le 3 est au cas où on rétablit nom...}
   Bottom:=top+hEdit;
   end;
 with ColCase do begin
-  Left:=2;Right:=Width-5;Top:=yBn-hEdit-Inter+1;Bottom:=top+hEdit;
+  Left:=2;Right:=Self.Width-5;Top:=yBn-hEdit-Inter+1;Bottom:=top+hEdit;
   end;
 CaseSelectionnee:=43;CouleurCouranteNonRVB:=couleurParDefautNonRVB;
 InitTheLogFont;initCases;InitStyles;initTextes;

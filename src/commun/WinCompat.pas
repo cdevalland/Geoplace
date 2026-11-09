@@ -343,6 +343,11 @@ type
 function LoByte(w: Word): Byte; inline;
 function HiByte(w: Word): Byte; inline;
 
+{ ---------- Polices ---------- }
+{ Courier New, police des expressions, des commentaires et de la fenêtre Styles, est livrée avec
+  Windows et macOS mais pas avec Linux. Voir l'implémentation. }
+function PoliceDeRemplacement(const LogFont: TLogFont): TLogFont;
+
 implementation
 
 uses StrUtils;
@@ -877,6 +882,41 @@ begin
     Masques.Free;
     Parties.Free;
   end;
+end;
+
+{ ---------- Polices ---------- }
+var
+  PoliceMonoDisponible: string;{'' : pas encore cherché ; '-' : Courier New installée}
+
+{ Courier New est livrée avec Windows et macOS mais pas avec Linux, où fontconfig la remplace
+  par Liberation Mono, aux traits épais. On prend alors FreeMono, plus fine et plus proche du
+  rendu d'origine, ou à défaut la police à chasse fixe du système (Monospace).
+  Geoplan écrit ces textes sur une grille dont la case a la largeur lfWidth (la moitié de la
+  hauteur de cellule si lfWidth=0), qui est la chasse de Courier New sous Windows ; sous Linux,
+  lfWidth est ignoré. Les caractères de ces polices font 0,6 em de large : la taille est choisie
+  pour qu'ils tiennent dans la case, sinon ils empiètent sur leurs voisins.
+  « CourierNew » (sans espace, dans la fenêtre Styles d'origine) est traité comme Courier New :
+  Windows, faute de police de ce nom, prenait une police à chasse fixe de la largeur demandée. }
+function PoliceDeRemplacement(const LogFont: TLogFont): TLogFont;
+var
+  Largeur: Integer;
+  Nom: string;
+begin
+  Result := LogFont;
+  Nom := StrPas(LogFont.lfFaceName);
+  if not (SameText(Nom, 'Courier New') or SameText(Nom, 'CourierNew')) then Exit;
+  StrCopy(Result.lfFaceName, 'Courier New');
+  if PoliceMonoDisponible = '' then
+    if Screen.Fonts.IndexOf('Courier New') >= 0 then PoliceMonoDisponible := '-'
+    else if Screen.Fonts.IndexOf('FreeMono') >= 0 then PoliceMonoDisponible := 'FreeMono'
+    else PoliceMonoDisponible := 'Monospace';
+  if PoliceMonoDisponible = '-' then Exit;
+  StrCopy(Result.lfFaceName, PChar(PoliceMonoDisponible));
+  if LogFont.lfWidth > 0 then Largeur := LogFont.lfWidth
+  else if LogFont.lfHeight > 0 then Largeur := LogFont.lfHeight div 2
+  else Exit;
+  Result.lfHeight := -Max(1, Trunc(Largeur / 0.6));{hauteur négative : em}
+  Result.lfWidth := 0;
 end;
 
 function GetDesktopWindow: HWND;
