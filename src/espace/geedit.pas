@@ -782,8 +782,9 @@ end;end;
 procedure TGEFenetreEditeur.insereMot(ch:mot);
 begin with memo do begin
 if length(text)-selLength+length(bout)>maxLength then exit;
-memo2.text:=ch;memo2.SelectAll;memo2.CopyToClipboard;
-pasteFromClipBoard;end;end;
+{portage : insertion directe ; le passage par le presse-papiers (memo2) collait sous Windows
+ un contenu ancien du presse-papiers et écrasait celui de l'utilisateur}
+SelText:=ch;end;end;
 {-----------------------------------------------------------------}
 procedure TGEFenetreEditeur.ArborescenceDesPhrasesMouseDown(Sender: TObject;
   Button: TMouseButton; Shift: TShiftState; X, Y: Integer);

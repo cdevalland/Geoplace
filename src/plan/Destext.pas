@@ -120,7 +120,7 @@ function SymboleEnUnicode(const car:string):string;
 
 implementation
 
-uses LazUTF8, LConvEncoding;
+uses LazUTF8, LConvEncoding{$IFDEF WINDOWS}, Forms{$ENDIF};
 
 function OctetsCar(c:char):integer;
 begin
@@ -322,6 +322,30 @@ begin	with TheLogFont do begin
 	else GetFontType:=Normal;
 end;end;
 {-----------------------------------------------------------------}
+var policeSymbolesPresente:integer=-1;{-1 : pas encore cherchée}
+procedure TextOutSymbole(DC:TSurfaceDessin;x,y:integer;const car:string);
+{portage : écrit le caractère Unicode issu de la police Symbol. Sous Windows, la police
+ courante (Courier New) n'a pas les opérateurs mathématiques comme ∧ (produit vectoriel) et
+ GDI, sans police de secours, dessine un carré : on les écrit avec Segoe UI Symbol.
+ Les lettres grecques (2 octets en UTF-8) restent dans la police courante.}
+{$IFDEF WINDOWS}var lf:TLogFont;ancienne:HGDIOBJ;{$ENDIF}
+begin
+{$IFDEF WINDOWS}
+{si la police manque (wine, très vieux Windows), on garde la police courante}
+if policeSymbolesPresente<0 then
+	if Screen.Fonts.IndexOf('Segoe UI Symbol')>=0 then policeSymbolesPresente:=1
+	else policeSymbolesPresente:=0;
+if (length(car)>=3)and(policeSymbolesPresente=1) then begin
+	lf:=TheLogFont;StrCopy(lf.lfFaceName,'Segoe UI Symbol');
+	lf.lfCharSet:=DEFAULT_CHARSET;lf.lfPitchAndFamily:=VARIABLE_PITCH;lf.lfWidth:=0;
+	ancienne:=SelectObject(DC,CreateFontIndirect(lf));
+	TextOut(DC,x,y,@car[1],length(car));
+	DeleteObject(SelectObject(DC,ancienne));
+	exit;end;
+{$ENDIF}
+TextOut(DC,x,y,@car[1],length(car));
+end;
+{-----------------------------------------------------------------}
 procedure emessG(DC:TSurfaceDessin;m:string;x,y:real);
 var i,k,n:integer;car:string;IndicSymb:boolean;
 {		FaceNameMemo:String[Lf_FACESIZE];} {inutile si on ne prend
@@ -342,8 +366,8 @@ begin
 		if IndicSymb then delete(m,i,1);
 		if i>length(m) then break;
 		n:=OctetsCar(m[i]);car:=copy(m,i,n);
-		if IndicSymb then car:=SymboleEnUnicode(car);
-		TextOut(DC,round(x)+k*largL,round(y),@car[1],length(car));
+		if IndicSymb then TextOutSymbole(DC,round(x)+k*largL,round(y),SymboleEnUnicode(car))
+		else TextOut(DC,round(x)+k*largL,round(y),@car[1],length(car));
 		inc(i,n);inc(k);
  until i>length(m);
  DeleteObject(SelectObject(DC,GetStockObject(SYSTEM_FONT)));
@@ -383,8 +407,8 @@ repeat
 			if IndicSymb then delete(mm,i,1);
 			if i>length(mm) then break;
 			n:=OctetsCar(mm[i]);car:=copy(mm,i,n);
-			if IndicSymb then car:=SymboleEnUnicode(car);
-			TextOut(DC,round(x)+k*largL,round(y),@car[1],length(car));
+			if IndicSymb then TextOutSymbole(DC,round(x)+k*largL,round(y),SymboleEnUnicode(car))
+			else TextOut(DC,round(x)+k*largL,round(y),@car[1],length(car));
 			inc(i,n);inc(k);
  until i>length(mm);
  if j<>0 then begin  {changement de style ou de couleur ou de ligne}

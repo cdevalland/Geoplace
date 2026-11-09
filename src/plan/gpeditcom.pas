@@ -130,8 +130,9 @@ var fenEditCom:TfenEditCom;
 procedure TFenEditCom.insereMot(bout:mot);
 begin with memo1 do begin
 if length(text)-selLength+length(bout)>maxLength then exit;
-memo2.text:=bout;memo2.SelectAll;memo2.CopyToClipboard;
-pasteFromClipBoard;end;end;
+{portage : insertion directe ; le passage par le presse-papiers (memo2) collait sous Windows
+ un contenu ancien du presse-papiers et écrasait celui de l'utilisateur}
+SelText:=bout;end;end;
 {-----------------------------------------------------------------}
 procedure TFenEditCom.controleSyntaxe;
 begin if controleSuspendu then exit;strPcopy( copieTexte,memo1.text);

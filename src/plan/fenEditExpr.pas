@@ -115,10 +115,9 @@ procedure TFenEditExp.insereMot(bout:mot);
 var futurSelStart:integer;
 begin with edit1 do begin
 if length(text)-selLength+length(bout)>maxLength then exit;
-edit2.text:=bout;
-edit2.SelectAll;
-edit2.CopyToClipboard;
-edit1.pasteFromClipBoard;
+{portage : insertion directe ; le passage par le presse-papiers (memo2) collait sous Windows
+ un contenu ancien du presse-papiers et écrasait celui de l'utilisateur}
+SelText:=bout;
 {	futurSelStart:=SelStart+length(bout);
 	text:=copy(text,1,selStart)+bout
 		+copy(text,selStart+selLength+1,length(text));
