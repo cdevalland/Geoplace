@@ -54,6 +54,7 @@ cp "$LINUX/geoplangeospace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplangeo
 # figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplangeospace/exemples)
 mkdir -p "$APPDIR/usr/share/geoplangeospace"
 cp -r "$RACINE/exemples/utf8" "$APPDIR/usr/share/geoplangeospace/exemples"
+rm -f "$APPDIR/usr/share/geoplangeospace/exemples/test.g2w"   # fichier d'essai, pas un exemple
 chmod -R a-x+X "$APPDIR/usr/share/geoplangeospace/exemples"  # des figures, pas des programmes
 
 # 4. assemblage
