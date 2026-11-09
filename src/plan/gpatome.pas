@@ -793,6 +793,7 @@ procedure installeLangueProvisoire(langue:word);
 begin  with tableDesVariablesPartagees^ do begin
 if (langue=0)or(langueEnCours=langue) then exit;
 langueEnCours:=langue;
+TraduitDialogues(langue);{portage : boutons des boîtes de la LCL}
 if blocDesMots<>nil then dispose(blocDesMots);blocDesMots:=nil;
 remplitTabledesMots;installeTablePhrasesEclatees(langue);end;end;
 {-----------------------------------------------------------------}
@@ -804,6 +805,7 @@ begin if langue=0 then exit;
 GPdetruitMenuFigures;fermeFenetreAnnexe;
 tableDesVariablesPartagees^.langueEnCours:=langue;
 tableDesVariablesPartagees^.languePermanente:=langue;
+TraduitDialogues(langue);{portage : boutons des boîtes de la LCL}
  if blocDesMots<>nil then dispose(blocDesMots);
  blocDesMots:=nil;remplitTabledesMots;
  installeTablePhrasesEclatees(langue);

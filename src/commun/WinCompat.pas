@@ -213,10 +213,15 @@ function DestroyCursor(hCursor: HCURSOR): Boolean;
 function CurseurGeoplace(const Nom: string): TCursor;
 
 { ---------- Boîtes de message ---------- }
-{ MessageBox : celle de la LCL, mais, hors Windows, une boîte sans icône reçoit l'icône question
-  (Oui/Non) ou information. La LCL 4.8 pour Qt traite mal les boîtes sans icône : titre et texte
-  inversés, boutons Oui/Non remplacés par un bouton vide et OK, réponse toujours négative. }
+{ MessageBox : sous Windows, celle du système. Ailleurs, MessageDlg de la LCL : la boîte native de
+  Qt n'a que des boutons en anglais (les traductions de Qt ne sont pas accessibles depuis la LCL)
+  et la LCL 4.8 pour Qt traite mal les boîtes sans icône (titre et texte inversés, bouton vide et
+  OK au lieu de Oui/Non). Une boîte sans icône reçoit l'icône question (Oui/Non) ou information. }
 function MessageBox(hWnd: HWND; lpText, lpCaption: PChar; uType: Cardinal = MB_OK): Integer;
+{ TraduitDialogues : boutons (Oui, Non, Annuler...) et titres (Erreur, Avertissement...) des
+  boîtes de la LCL dans la langue du programme (1 français, 2 anglais, 3 allemand, 4 italien,
+  5 espagnol, comme GCconst). Appelée à chaque changement de langue. }
+procedure TraduitDialogues(Langue: Integer);
 
 { ---------- Clavier [OK] ---------- }
 function GetAsyncKeyState(vKey: Integer): SmallInt;
@@ -362,7 +367,7 @@ function PoliceDeRemplacement(const LogFont: TLogFont): TLogFont;
 
 implementation
 
-uses StrUtils;
+uses StrUtils, Dialogs;
 
 { ---------- Mémoire globale ---------- }
 type
@@ -1070,15 +1075,74 @@ end;
 
 { ---------- Boîtes de message ---------- }
 function MessageBox(hWnd: HWND; lpText, lpCaption: PChar; uType: Cardinal): Integer;
+{$ifndef windows}
+var
+  Genre: TMsgDlgType;
+  Boutons: TMsgDlgButtons;
+  ParDefaut: TMsgDlgBtn;
+  Ordre: array[0..2] of TMsgDlgBtn;
+  i, n: Integer;
+{$endif}
 begin
-  {$ifndef windows}
-  if uType and $F0 = 0 then { pas d'icône (MB_ICONMASK) }
-    if uType and $0F in [MB_YESNO, MB_YESNOCANCEL] then { type de boutons (MB_TYPEMASK) }
-      uType := uType or MB_ICONQUESTION
-    else
-      uType := uType or MB_ICONINFORMATION;
-  {$endif}
+  {$ifdef windows}
   Result := LCLIntf.MessageBox(hWnd, lpText, lpCaption, uType);
+  {$else}
+  case uType and $0F of { MB_TYPEMASK }
+    MB_OKCANCEL:         begin Ordre[0] := mbOK;    Ordre[1] := mbCancel; n := 2; end;
+    MB_ABORTRETRYIGNORE: begin Ordre[0] := mbAbort; Ordre[1] := mbRetry; Ordre[2] := mbIgnore; n := 3; end;
+    MB_YESNOCANCEL:      begin Ordre[0] := mbYes;   Ordre[1] := mbNo; Ordre[2] := mbCancel; n := 3; end;
+    MB_YESNO:            begin Ordre[0] := mbYes;   Ordre[1] := mbNo; n := 2; end;
+    MB_RETRYCANCEL:      begin Ordre[0] := mbRetry; Ordre[1] := mbCancel; n := 2; end;
+  else
+    begin Ordre[0] := mbOK; n := 1; end;
+  end;
+  Boutons := [];
+  for i := 0 to n - 1 do Include(Boutons, Ordre[i]);
+  ParDefaut := Ordre[Min(n - 1, Integer((uType and $0300) shr 8))]; { MB_DEFBUTTON1..3 }
+  case uType and $F0 of { MB_ICONMASK }
+    MB_ICONHAND:        Genre := mtError;
+    MB_ICONQUESTION:    Genre := mtConfirmation;
+    MB_ICONEXCLAMATION: Genre := mtWarning;
+    MB_ICONASTERISK:    Genre := mtInformation;
+  else
+    if uType and $0F in [MB_YESNO, MB_YESNOCANCEL] then Genre := mtConfirmation
+    else Genre := mtInformation;
+  end;
+  { mrOk..mrNo valent IDOK..IDNO }
+  Result := MessageDlg(StrPas(lpCaption), StrPas(lpText), Genre, Boutons, 0, ParDefaut);
+  {$endif}
+end;
+
+function TraductionDialogue(Name, Value: AnsiString; Hash: Longint; arg: Pointer): AnsiString;
+const
+  Noms: array[0..12] of string = ('RSMBYES', 'RSMBNO', 'RSMBOK', 'RSMBCANCEL', 'RSMBABORT',
+    'RSMBRETRY', 'RSMBIGNORE', 'RSMBCLOSE', 'RSMBHELP', 'RSMTWARNING', 'RSMTERROR',
+    'RSMTINFORMATION', 'RSMTCONFIRMATION');
+  Textes: array[1..5, 0..12] of string = (
+    ('&Oui', '&Non', '&OK', 'Annuler', 'Abandonner', '&Réessayer', '&Ignorer', '&Fermer', '&Aide',
+     'Avertissement', 'Erreur', 'Information', 'Confirmation'),
+    ('', '', '', '', '', '', '', '', '', '', '', '', ''),
+    ('&Ja', '&Nein', '&OK', 'Abbrechen', 'Abbruch', '&Wiederholen', '&Ignorieren', '&Schließen', '&Hilfe',
+     'Warnung', 'Fehler', 'Information', 'Bestätigung'),
+    ('&Sì', '&No', '&OK', 'Annulla', 'Interrompi', '&Riprova', '&Ignora', '&Chiudi', '&Aiuto',
+     'Attenzione', 'Errore', 'Informazione', 'Conferma'),
+    ('&Sí', '&No', '&Aceptar', 'Cancelar', 'Abortar', '&Reintentar', '&Ignorar', '&Cerrar', '&Ayuda',
+     'Advertencia', 'Error', 'Información', 'Confirmación'));
+var
+  Langue, i: Integer;
+begin
+  Result := Value; { anglais : texte d'origine de la LCL }
+  Langue := PtrInt(arg);
+  if (Langue < 1) or (Langue > 5) then Exit;
+  Name := UpperCase(Name);
+  if Pos('.', Name) > 0 then Delete(Name, 1, Pos('.', Name));
+  for i := 0 to High(Noms) do
+    if (Name = Noms[i]) and (Textes[Langue, i] <> '') then Exit(Textes[Langue, i]);
+end;
+
+procedure TraduitDialogues(Langue: Integer);
+begin
+  SetUnitResourceStrings('lclstrconsts', @TraductionDialogue, Pointer(PtrInt(Langue)));
 end;
 
 { ---------- Clavier ---------- }

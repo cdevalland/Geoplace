@@ -913,6 +913,7 @@ valProp:=LitProprieteGeoplace('Dossier');
 if valProp<>'' then begin valProp:=valProp+#0;setCurrentDirectory(@valProp[1]);end;
 langueLue:=litLangueInstallationOuPrecedente;
 if langueLue<>francais then GEappliqueLangue(LangueLue);
+if langueLue=francais then TraduitDialogues(francais);{portage : français par défaut, sans GEappliqueLangue}
 {valProp:=LitProprieteGeoplace('Fond noir');
 GPtableDesVariablesPartagees.fondNoirDansGeoplace:=valProp='Oui';}
 {valProp:=LitProprieteGeoplace('Affichage grossi');
