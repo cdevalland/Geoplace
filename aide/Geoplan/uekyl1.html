@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fonction µ</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-indent:18px"><span style="color:#0000ff"><b>La fonction µ</b></span><b> </b></p>
+<p style="text-indent:18px"><b>exemples : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>µ(x&lt;3) vaut 1 si x&lt;3 est vrai et 0 sinon ; </p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) prend la valeur 1 lorsque les deux conditions sont réalisées.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) prend la valeur 1 lorsque l'une au moins des deux conditions est réalisée.</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span><span class="tab"></span></p>
+<p style="text-indent:18px">Elle a pour argument n'importe quelle relation prenant la valeur vrai ou faux. </p>
+<p style="text-indent:18px">Elle a pour résultat 0 si la relation n'est pas vérifiée et 1 si la relation est vérifiée. On peut utiliser les opérateurs et, ou et non dans l'écriture des conditions.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Exemples d'utilisation</b>:</p>
+<p style="text-indent:18px">Définir une fonction sur un intervalle: la fonction f définie par:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = x²/µ(-5&lt;x&lt;4) est définie sur ]-5 4[ .</p>
+<p style="text-indent:18px">Définir une fonction par intervalles: la fonction f définie par:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = x + 1 si x &lt; 3 et f(x) = 7 – x sinon, </p>
+<p style="text-indent:18px"><span class="tab"></span>s'écrit:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Faire apparaître ou disparaître des objets selon certaines valeurs des variables de la figure. Par exemple, si on crée B image de A par la translation de vecteur vec(i)/µ(dist(I,H)&lt;0.1), le point B sera non valide tant que la distance entre les points I et H sera supérieure à 0.1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Avertissement:</b></p>
+<p style="text-indent:18px">Il faut parfois trouver "la bonne astuce" pour obtenir ce que l'on veut avec la fonction µ. Par exemple pour obtenir une fonction réciproque de la fonction définie par f(x)=xabs(x), on ne peut pas écrire:</p>
+<p style="text-indent:18px"><span class="tab"></span> f(x)=rac(x)µ(x&gt;=0)-rac(-x)µ(x&lt;0)</p>
+<p style="text-indent:18px">car cette expression n'est définie pour aucune valeur de x,</p>
+<p style="text-indent:18px">on peut écrire, par exemple,:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x)=rac(xµ(x&gt;=0))-rac(-xµ(x&lt;0)) </p>
+<p style="text-indent:18px"><span class="tab"></span>ou </p>
+<p style="text-indent:18px"><span class="tab"></span>f(x)=(µ(x&gt;=0)-µ(x&lt;0)) rac(abs(x)).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

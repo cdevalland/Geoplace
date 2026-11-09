@@ -1,0 +1,33 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 505" preserveAspectRatio="none" width="768" height="505">
+<desc>wmf2svg</desc>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 66.064522 272.112640)"
+	>l</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 154.150543 272.112640)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 242.236557 272.112640)"
+	>m</text>
+<text x="0" y="0" style="font-family:serif; font-style:normal; font-weight:normal; font-size:174.562820; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 88.086021 456.943848)"
+	>→</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 0.000000 467.212250)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 220.215057 467.212250)"
+	>0</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 308.301086 385.065063)"
+	>+</text>
+<polyline points="506.494629,5.134201 
+	484.473114,77.013008 473.462341,148.891815 473.462341,220.770630 484.473114,292.649414 
+	506.494629,364.528259 "
+	style="stroke-width:10.639578; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="528.516174" y1="200.233826" x2="704.688171" y2="200.233826" 
+	style="stroke-width:10.639578; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 572.559143 169.428619)"
+	>1</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:164.294434; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 572.559143 374.796661)"
+	>x</text>
+<polyline points="726.709717,5.134201 
+	748.731140,77.013008 759.741943,148.891815 759.741943,220.770630 748.731140,292.649414 
+	726.709717,364.528259 "
+	style="stroke-width:10.639578; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+</svg>

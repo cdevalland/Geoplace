@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les prototypes (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="1ttv0sy.html">◀ Précédent</a> <a href="1rpf6h4.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Les prototypes</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Geospace permet de définir ses propres types d'objets : les prototypes.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un prototype est une fonction, au sens informatique du terme, qui, une fois défini, permet comme tout article du menu <i>Créer</i>, de créer un objet à partir d'autres objets.</p>
+<p style="text-indent:18px">On peut, par exemple, définir le prototype ''centre sphère circonscrite'' ( qui à partir de quatre points fabrique un point) ou le prototype ''plan bissecteur'' (qui à partir de quatre points fabrique un plan).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Pour qu'une figure puisse utiliser un prototype, la définition de celui-ci doit être présente dans le texte de la figure. Le sous menu <i>Objet selon prototype</i> du menu <i>Créer</i> offre alors la possibilité de créer directement par boîte de dialogue des objets de ce type.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">On peut définir un prototype :</p>
+<p style="text-indent:18px"><span class="tab"></span>- à partir d'une figure en utilisant l'article <i>Définir un prototype</i> du menu <i>Divers</i>, </p>
+<p style="text-indent:18px"> <span class="tab"></span>- ou directement par l'éditeur du texte de la figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Exemple : texte définissant le prototype ''Centre sphère circonscrite'' suivi d'un exemple d'utilisation :</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>Début du texte définissant le prototype et titre de l'article de menu correspondant</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Début de [Centre sphère circonscrite]</span></p>
+<p style="text-indent:18px"><i>Les objets de départ </i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">A point donné</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">B point donné</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">C point donné</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">D point donné</span></p>
+<p style="text-indent:18px"><i>Définition du prototype. P1, P2, P3, D1 et I sont des variables muettes </i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P1 plan médiateur du segment [AB]</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P2 plan médiateur du segment [AC]</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P3 plan médiateur du segment [AD]</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">D1 droite d'intersection des plans P1 et P2</span></p>
+<p style="text-indent:18px"><i>Le résultat(on peut imposer sa couleur qui sera alors la même pour tous les objets créés selon ce prototype):</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">I point d'intersection de la droite D1 et du plan P3</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Dessin de I : bleu</span></p>
+<p style="text-indent:18px"><i>Il est maintenant nécessaire de dire comment utiliser ce prototype.</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Description de l'interface</span></p>
+<p style="text-indent:18px"><i>Phrase</i><span style="color:#008000"><i> </i></span><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html"><i>modèle</i></a><i> (phrase de rappel et phrase utilisée dans un texte de figure), I, A, B, C et D sont des variables muettes:</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">I centre de la sphère passant par A, B, C, D</span></p>
+<p style="text-indent:18px"><i>Phrases d'invite de la boîte de dialogue de l'article "Centre sphère circonscrite".</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Antécédent 1 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Antécédent 2 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Antécédent 3 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Antécédent 4 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Nom du centre:</span></p>
+<p style="text-indent:18px"><i>Texte d'une aide éventuelle. Elle est de taille limitée, les passages à la ligne sont à prévoir.</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Si les quatre points sont coplanaires, le centre de la sphère circonscrite sera non valide.</span></p>
+<p style="text-indent:18px"><i>Fin du texte définissant le prototype</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Fin de [Centre sphère circonscrite]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>La boîte de dialogue associée est la suivante :</i></p>
+<p style="text-indent:18px"><img class="img-c" src="images/bm96.svg" width="273" height="208" style="width:20.48em;height:15.60em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>Fragment de texte d'une figure Geospace utilisant le prototype ''Centre sphère circonscrite''</i></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">M point libre dans l'espace</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre M, paramètres: 0, 1, 3</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">N point libre dans l'espace</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre N, paramètres: -2, 1, -1</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P point libre dans l'espace</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre P, paramètres: 1.5, 2, -2</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Q point libre dans l'espace</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre Q, paramètres: 2, -3, -1</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">T1 polyèdre convexe de sommets MNPQ</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">I centre de la sphère passant par M, N, P, Q</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">S sphère de centre I et de rayon IM (unité de longueur Uxyz)</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Dessin de S : rouge</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>On obtient:</i> <img class="img-c" src="images/bm97.svg" width="151" height="99" style="width:11.33em;height:7.43em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Les objets de départ sur lesquels peut agir un prototype sont des points, droites nommées, demi-droite nommées, segments nommés, plan nommés, cercles, arcs de cercle, variables réelles, transformations, vecteurs, repères, unités de longueur, solides ou fonctions mais ni des courbes ni des objets prédéfinis.</p>
+<p style="text-indent:18px">Le résultat ne peut pas être un objet libre ni un affichage ni une commande ni une droite définie par deux points sauf si elle a été nommée ni une demi-droite définie par deux points sauf si elle a été nommée ni un segment défini par deux points sauf s'il a été nommé, ni un plan défini par trois points sauf s'il a été nommé.</p>
+<p style="text-indent:18px">Un prototype peut utiliser dans sa définition une variable résultat d'un autre prototype.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Article <a href="adsiic.html">Définir un prototype</a> du menu <i>Divers</i></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="1hcxdgd.html">Compléments sur les prototypes</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="2dpkzi1.html">Editer texte figure</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p style="text-indent:18px">Une phrase modèle doit :</p>
+<p style="text-indent:18px"><span class="tab"></span>- commencer par le nom de l'objet résultant,</p>
+<p style="text-indent:18px"><span class="tab"></span>- contenir la liste de <b>tous</b> les objets de départ <b>séparés les uns des autres par des mots ou des virgules</b> (<span style="color:#ff0000">des espaces ne suffisent pas</span>),</p>
+<p style="text-indent:18px"><span class="tab"></span>- comporter des mots qui la rendent compréhensible (dans les rappels en particulier) </p>
+<p style="text-indent:18px"><span class="tab"></span>- être suffisamment différente des phrases utilisées par le logiciel afin d'éviter d'éventuelles confusions</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

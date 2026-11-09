@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Funktion µ</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">GEOPLAN Hilfe</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-indent:18px"><span style="color:#0000ff"><b>Die Funktion µ</b></span></p>
+<p style="text-indent:18px"><b>Beispiele:</b> </p>
+<p style="text-indent:30px">µ(x&lt;3) ist gleich 1, falls x&lt;3 wahr ist  und 0 sonst ; </p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) nimmt den Wert 1 an, wenn die beiden Bedingungen erfüllt sind.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) nimmt den Wert 1 an, wenn zumindest eine von der beiden Bedingungen erfüllt ist.</p>
+<p style="text-indent:18px">Ihr Argument ist  irgendein Ausdruck, der die Werte "wahr " oder "falsch" annehmen kann.</p>
+<p style="text-indent:18px">Die Funktion µ nimmt den Wert 0 an, falls ihr Argument falsch ist, und 1 sonst. Die Operatoren " et" (d.h. und), "ou" (d.h. oder) und "non" (d.h. nicht) dürfen im Ausdruck vorkommen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Benutzungsbeispiele:</b></p>
+<p style="text-indent:18px">Definition einer Funktion auf einem Intervall: die Funktion f , definiert durch:</p>
+<p style="text-indent:18px">f(x) = x²/µ(-5&lt;x&lt;4), wird eigentlich auf  ]-5 4[ definiert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Definition einer Funktion auf verschiedenen Intervallen: die Funktion f , definiert durch:</p>
+<p style="text-indent:18px"> f(x) =  x + 1, falls  x &lt; 3, und  f(x) = 7 – x sonst, schreibt man als f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Um an/aus-schalten der Anzeige eines Objektes, abhängig von Variablen der Figur. Z.B. wenn man erzeugt den Punkt B als Bildung des Punktes A durch die Verschiebung des Vektors vec(i)/µ(dist(I,H)&lt;0.1), dann wird B ungültig solange wie den Abstand zwischen I und H größer als 0.1 bleibt.</p>
+<p style="text-indent:18px"><b>Vorsicht:</b></p>
+<p style="text-indent:18px">Manchmal muss man "den richtigen Trick" finden, um das was, man möchte, mit Hilfe der Funktion µ aufzuschreiben.</p>
+<p style="text-indent:18px"> Z.B.: um die Umkehrfunktion von f(x)=x*abs(x) zu bekommen, genügt es nicht f als </p>
+<p style="text-indent:18px">f(x)=rac(x)*µ(x&gt;=0)-rac(-x)*µ(x&lt;0) zu schreiben, weil dieser Ausdruck für keinen Wert von x definiert ist.</p>
+<p style="text-indent:18px">Man könnte aber sie bestimmen durch </p>
+<p style="text-indent:18px">f(x)=rac(x*µ(x&gt;=0))-rac(-x*µ(x&lt;0)) </p>
+<p style="text-indent:18px">oder durch</p>
+<p style="text-indent:18px"> f(x)=(µ(x&gt;=0)-µ(x&lt;0))*rac(abs(x))</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index of the first null term of a sequence (sub-menu item of CREATE)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geoplan help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="15mp1gj.html">◀ Previous</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Index of the first null term of a sequence</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(Create menu)</span></p>
+<p class="vide" style="text-align:center">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Use this item for creating an integer variable which is the index of the first term of an already created sequence whose value is zero.</p>
+<p style="text-indent:18px">If the sequence hasn’t any null term or if this index is greater than 30000, the variable is <a class="surgissant" href="17e8jcz.html" data-surgissant="17e8jcz.html">invalid</a>.</p>
+<p style="text-indent:18px"><b>Example of use :</b> finding an approximate value of the zero of a given function.</p>
+<p style="text-indent:18px">Let f be a continuous function defined on the interval [a ; b]. For finding a zero of f on [a ; b], we can search for a given value of a little step h (for instance : h = (b - a)/1000), the first value of the integer n verifying the two conditions : f(a)f(a + nh) &gt; 0 and a + nh  b.</p>
+<p style="text-indent:18px">We will use the <a class="surgissant" href="definitionmu.html" data-surgissant="definitionmu.html">µ Boolean function</a> (whose value is 0 if its argument is false, 1 if its argument is true) for testing the two conditions by µ(f(a+nh)f(a)&gt;0 and a+nh &lt;= b). Try this sample of text :</p>
+<p style="text-indent:28px"><span style="color:#000080">h = (b-a)/1000</span></p>
+<p style="text-indent:28px"><span style="color:#000080">u sequence defined from 0 by u(n)=µ(f(a+nh)f(a)&gt;0 et a+nh&lt;=b)</span></p>
+<p style="text-indent:28px"><span style="color:#000080">n index of the first null term of sequence u</span></p>
+<p style="text-indent:28px"><span style="color:#000080">c = (a+nh)/µ(u(n)&lt;=b)</span></p>
+<p style="text-indent:18px"><b>Comment :</b> the definition of c (the sought zero) takes into account the fact that the function could have not any zero inside the interval. Then (u(n)  b) is false and c is invalid because the value of the denominator is zero.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Dialog box :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="h1lz16.html" data-surgissant="h1lz16.html">Name</a> of the index</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="13slng5.html" data-surgissant="13slng5.html">Re-definition</a> of an object</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="1egqonp.html">Numeric</a> sub-menu</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Close">
+<div class="contenu-surgissant" data-page="13slng5.html"><p style="text-indent:18px"><span style="color:#0000ff"><b>Re-definition</b></span> : when you create a new object, you can name it with the name (say <b>x</b>) of an already existing object of the same type, this message box will open : "<b>Re-define x?</b>" and you will have to confirm your action.</p>
+<p style="text-indent:18px">Some objects may depend on the object to modify and the re-definition will be accepted if it is compatible with the figure. If necessary, the software will automatically <a class="surgissant" href="d3bbvt.html" data-surgissant="d3bbvt.html">re-order</a> the list of constructed objects.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="17e8jcz.html"><p style="text-indent:18px">Geoplan keeps under control the<span style="color:#0000ff"> </span><span style="color:#0000ff"><b>validity</b></span><span style="color:#0000ff"> </span>of any creation.</p>
+<p style="text-indent:18px">The software may refuse to create an object if its construction is always impossible. Nevertheless, a construction may be impossible but the object to be created has the possibility to exist if some variables from which it depends take some values. In this case, Geoplan will ask you to confirm the creation of this <b>actually invalid object</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="definitionmu.html"><p style="text-indent:18px">The <span style="color:#0000ff"><b>µ</b></span><b> </b><span style="color:#0000ff"><b>function</b></span> is a logical function. It operates on any relation which is "true" or "false". It takes the value 1 if the relation is true, the value 0 if the relation is false. You can use logical operators <b>et</b>, <b>ou</b> and <b>non</b> for associating several relations (French notations are only accepted, we apologize).</p>
+<p style="text-indent:18px"><b>Examples : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>µ(x&lt;3) takes the value 1 if x&lt;3 is true, 0 if not.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) takes the value 1 when the two conditions are satisfied.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) takes the value 1when one (at least) of the two conditions are satisfied.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Some useful examples :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Defining a function on an interval : f(x) = x²/µ(-5&lt;x&lt;4) is defined on the interval ]-5 ; 4[.</p>
+<p style="text-indent:18px"><span class="tab"></span>Defining a function by intervals : f(x) = (x+1)µ(x&lt;3)+(7-x)µ(x&gt;=3) gives x+1 if x&lt;3 and 7-x else.</p>
+<p style="text-indent:18px"><span class="tab"></span>Show or hide some objects depending on variables : The point B image of A by the translation of vector vec(i)/µ(dist(M,H)&lt;0.1) will be invalid if the distance MH is greater than 0.1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">It is necessary to find the "good trick" for using the µ function. For instance, if you want to construct the inverse mapping g of the function defined by f(x)=xabs(x) :</p>
+<p style="text-indent:18px"><span class="tab"></span>g(x)=sqrt(x)µ(x&gt;=0)-sqrt(-x)µ(x&lt;0) is not a good solution because it is defined for no value of x ;</p>
+<p style="text-indent:18px"><span class="tab"></span>g(x)=sqrt(xµ(x&gt;=0))-sqrt(-xµ(x&lt;0)) or g(x)=(µ(x&gt;=0)-µ(x&lt;0)) sqrt(abs(x)) works.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="h1lz16.html"><p style="text-indent:18px">The name of a <span style="color:#0000ff"><b>numeric variable</b></span> can contain at most four characters, the first character must be a letter, the second must be a letter, a number, prime (') or second ("), each of the third and the fourth must be a letter or a number. In addition, it cannot contain one of these characters strings : <b>min</b>, <b>max</b>, <b>norm</b>, <b>dist</b>, <b>anp</b>, <b>cnp</b>, <b>abs</b>, <b>cos</b>, <b>sin</b>, <b>tan</b>, <b>exp</b>, <b>ln</b>, <b>int</b>, <b>sqrt</b>, <b>rac</b>, <b>vec</b>, <b>et</b>, <b>ou</b>, <b>non</b>, <b>pi</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatting a text (annexe)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="18ht7wd.html">◀ Previous</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Formatting a text</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">In the text of a <b>comment</b> or for <b>displaying a text</b>, the character <b>$</b> followed by a coding character indicates a <b>change</b> of style or color :</p>
+<div class="tableau"><table><tr><td style="width:189px"><p style="text-indent:18px">for changing the style :</p></td><td style="width:264px"><p style="text-indent:18px">for changing the color :</p></td></tr><tr><td style="width:189px"><p style="text-indent:18px"><code>m standard</code><br><code>i </code><i><code>italic</code></i><br><code>g </code><b><code>bold</code></b><br><code>J </code><b><i><code>italic bold</code></i></b><br><code>S </code><code>underlined</code><br><code>I </code><i><code>italic underlined</code></i><br><code>G </code><b><code>bold underlined</code></b><br><code>B </code><span style="text-decoration:line-through"><code>crossed</code></span><br></p></td><td style="width:132px"><p style="text-indent:18px"><span style="font-size:1.20em">b white</span><br><span style="font-size:1.20em">r </span><span style="font-size:1.20em;color:#ff0000">red</span><br><span style="font-size:1.20em">k </span><span style="font-size:1.20em;color:#0000ff">blue</span><br><span style="font-size:1.20em">y </span><span style="font-size:1.20em;color:#ffff00">yellow</span><br><span style="font-size:1.20em">v </span><span style="font-size:1.20em;color:#00ff00">green</span><br><span style="font-size:1.20em">p </span><span style="font-size:1.20em;color:#ff00ff">pink</span><br><span style="font-size:1.20em">c </span><span style="font-size:1.20em;color:#00ffff">sky</span><br><span style="font-size:1.20em">q </span><span style="font-size:1.20em;color:#c0c0c0">grey</span></p></td><td style="width:132px"><p style="text-indent:18px"><span style="font-size:1.20em">n black</span><br><span style="font-size:1.20em">R </span><span style="font-size:1.20em;color:#800000">dark red</span><br><span style="font-size:1.20em">K </span><span style="font-size:1.20em;color:#000080">dark blue</span><br><span style="font-size:1.20em">Y </span><span style="font-size:1.20em;color:#808000">dark yellow</span><br><span style="font-size:1.20em">V </span><span style="font-size:1.20em;color:#008000">dark green</span><br><span style="font-size:1.20em">P </span><span style="font-size:1.20em;color:#800080">dark pink</span><br><span style="font-size:1.20em">C </span><span style="font-size:1.20em;color:#008080">dark sky</span><br><span style="font-size:1.20em">Q </span><span style="font-size:1.20em;color:#808080">dark grey</span></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Note that a change concerns the<b> following of the text until there is another changing</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Example</b> : the text : "$gAttention $m$k\rac(x)\ $nis invalid if $g$kx$m$n is $rnegative$n." will be displayed :</p>
+<p style="text-indent:18px"><img class="img-c" src="images/bm49.svg" width="331" height="19" style="width:24.83em;height:1.43em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Important comment :</b> if the text contains expressions (between backslashes), any change of style must be done <b>outside</b> the backslashes.</p>
+<p style="text-indent:18px">In any part of the text, even in the expressions, you can use ~ (it is an accent which appears with the following character) which sets in symbol police the following character (only one). So you can obtain π by: ~p or \pi\.</p>
+<p style="text-indent:18px">Some set expressions can be drawn if they are written between backslashes (only in texts). They are: real intervals (limits separated by a comma, <b>+inf </b> for 'plus infinite' and <b>-inf </b>for 'minus infinite'), unions of intervals (use cap <b>U</b> for union), R, finite sets of numbers, intersections (use <b>inter</b>). Don’t use letters for sets.</p>
+<p style="text-indent:18px"><span style="color:#800080">examples: </span></p>
+<p style="text-indent:18px"><span style="color:#800080">[-3.5 , -1.2] U [8 , 10.7]</span></p>
+<p style="text-indent:18px"><span style="color:#800080">]-inf , 2.3]</span></p>
+<p style="text-indent:18px"><span style="color:#800080">{2,3/2}</span></p>
+<p style="text-indent:18px"><span style="color:#800080">R-{0}</span></p>
+<p style="text-indent:18px"><span style="color:#800080">[1,5] inter [3,8]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">but A inter B will not be drawn. In this case, you can use the intersection symbol of the symbol font.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

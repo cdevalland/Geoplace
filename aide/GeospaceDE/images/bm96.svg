@@ -1,0 +1,1021 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 694 512" preserveAspectRatio="none" width="694" height="512">
+<desc>wmf2svg</desc>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 22.210701)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 36.633236)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 36.633236)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 36.633236)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 22.210701)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 22.210701)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 22.210701)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 22.210701)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 22.210701)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 22.210701)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 22.210701)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 22.210701)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 22.210701)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 22.210701)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 22.210701)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 22.210701)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 22.210701)"
+	>c</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 22.210701)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 22.210701)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 22.210701)"
+	>w</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 22.210701)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 22.210701)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 22.210701)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 22.210701)"
+	>l</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 22.210701)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 22.210701)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 22.210701)"
+	>g</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 22.210701)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 22.210701)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 414.362183 22.210701)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 428.608856 22.210701)"
+	>K</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 442.855530 22.210701)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 457.102234 22.210701)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 471.348907 22.210701)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 485.595581 22.210701)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 499.842316 22.210701)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 514.088989 22.210701)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 528.335632 22.210701)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 542.582397 22.210701)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 556.829041 22.210701)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 571.075745 22.210701)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 585.322449 22.210701)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 599.569092 22.210701)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 613.815796 22.210701)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 628.062500 22.210701)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 642.309204 22.210701)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 656.555847 22.210701)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 61.872669)"
+	>U</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 76.295204)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 76.295204)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 76.295204)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 61.872669)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 61.872669)"
+	>E</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 61.872669)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 61.872669)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 61.872669)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 61.872669)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 61.872669)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 61.872669)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 61.872669)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 61.872669)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 61.872669)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 61.872669)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 61.872669)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 61.872669)"
+	>c</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 61.872669)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 61.872669)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 61.872669)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 61.872669)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 61.872669)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 61.872669)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 61.872669)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 61.872669)"
+	>K</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 61.872669)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 61.872669)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 61.872669)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 414.362183 61.872669)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 428.608856 61.872669)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 442.855530 61.872669)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 457.102234 61.872669)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 471.348907 61.872669)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 485.595581 61.872669)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 499.842316 61.872669)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 514.088989 61.872669)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 528.335632 61.872669)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 542.582397 61.872669)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 556.829041 61.872669)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 571.075745 61.872669)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 585.322449 61.872669)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 599.569092 61.872669)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 613.815796 61.872669)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 628.062500 61.872669)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 642.309204 76.295204)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 656.555847 76.295204)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 670.802551 76.295204)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 101.534637)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 115.957169)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 115.957169)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 115.957169)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 101.534637)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 101.534637)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 101.534637)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 101.534637)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 101.534637)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 101.534637)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 101.534637)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 101.534637)"
+	>f</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 101.534637)"
+	>ü</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 101.534637)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 101.534637)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 101.534637)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 101.534637)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 101.534637)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 101.534637)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 101.534637)"
+	>U</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 101.534637)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 101.534637)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 101.534637)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 101.534637)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 101.534637)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 101.534637)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 101.534637)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 101.534637)"
+	>(</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 101.534637)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 414.362183 101.534637)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 428.608856 101.534637)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 442.855530 101.534637)"
+	>S</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 457.102234 101.534637)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 471.348907 101.534637)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 485.595581 101.534637)"
+	>u</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 499.842316 101.534637)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 514.088989 101.534637)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 528.335632 101.534637)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 542.582397 101.534637)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 556.829041 101.534637)"
+	>)</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 146.605057)"
+	>i</text>
+<line x1="1.208200" y1="117.759987" x2="15.454888" y2="117.759987" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="10.112380" y1="114.154350" x2="15.454888" y2="117.759987" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="10.112380" y1="121.365623" x2="15.454888" y2="117.759987" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 146.605057)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 146.605057)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 146.605057)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 146.605057)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 146.605057)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 146.605057)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 146.605057)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 146.605057)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 146.605057)"
+	>B</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 146.605057)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 146.605057)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 146.605057)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 146.605057)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 146.605057)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 146.605057)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 146.605057)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 146.605057)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 146.605057)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 146.605057)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 146.605057)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 146.605057)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 146.605057)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 146.605057)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 146.605057)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 146.605057)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 159.224762)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 159.224762)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 159.224762)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 191.675461)"
+	>j</text>
+<line x1="1.208200" y1="162.830399" x2="15.454888" y2="162.830399" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="10.112380" y1="159.224777" x2="15.454888" y2="162.830399" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="10.112380" y1="166.436035" x2="15.454888" y2="162.830399" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 191.675461)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 191.675461)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 191.675461)"
+	>w</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 191.675461)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 191.675461)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 191.675461)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 191.675461)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 191.675461)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 191.675461)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 191.675461)"
+	>B</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 191.675461)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 191.675461)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 191.675461)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 191.675461)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 191.675461)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 191.675461)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 191.675461)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 191.675461)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 191.675461)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 191.675461)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 191.675461)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 191.675461)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 191.675461)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 191.675461)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 191.675461)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 191.675461)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 206.098007)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 206.098007)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 414.362183 206.098007)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 236.745895)"
+	>k</text>
+<line x1="1.208200" y1="207.900833" x2="15.454888" y2="207.900833" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="10.112380" y1="204.295197" x2="15.454888" y2="207.900833" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="10.112380" y1="211.506470" x2="15.454888" y2="207.900833" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 236.745895)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 236.745895)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 236.745895)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 236.745895)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 236.745895)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 236.745895)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 236.745895)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 236.745895)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 236.745895)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 236.745895)"
+	>B</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 236.745895)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 236.745895)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 236.745895)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 236.745895)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 236.745895)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 236.745895)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 236.745895)"
+	>k</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 236.745895)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 236.745895)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 236.745895)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 236.745895)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 236.745895)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 236.745895)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 236.745895)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 236.745895)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 236.745895)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 249.365616)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 249.365616)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 414.362183 249.365616)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 276.407867)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 15.454888 276.407867)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 29.701578 276.407867)"
+	>U</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 43.948265 276.407867)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 58.194954 276.407867)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 72.441643 276.407867)"
+	>p</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.688332 276.407867)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 100.935013 276.407867)"
+	>u</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 115.181709 276.407867)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 129.428391 276.407867)"
+	>g</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 143.675079 276.407867)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 157.921783 276.407867)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 172.168457 276.407867)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 186.415161 276.407867)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 200.661835 276.407867)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 214.908524 276.407867)"
+	>K</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 229.155228 276.407867)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 243.401901 276.407867)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 257.648590 276.407867)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 271.895294 276.407867)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 286.141968 276.407867)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 300.388672 276.407867)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 314.635345 276.407867)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.882019 276.407867)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 343.128723 276.407867)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 357.375397 276.407867)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 371.622101 276.407867)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 385.868774 276.407867)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.115448 276.407867)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 414.362183 276.407867)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 428.608856 276.407867)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 442.855530 276.407867)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 457.102234 276.407867)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 471.348907 276.407867)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 485.595581 276.407867)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 499.842316 289.027557)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 514.088989 289.027557)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 528.335632 289.027557)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 316.069824)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 17.235723 316.069824)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 31.482412 316.069824)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 45.729099 316.069824)"
+	>G</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 59.975788 316.069824)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 74.222481 316.069824)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 88.469170 316.069824)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 102.715858 316.069824)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 116.962540 316.069824)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 131.209229 316.069824)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 145.455917 316.069824)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 159.702606 316.069824)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 173.949295 316.069824)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 188.195984 316.069824)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 202.442688 316.069824)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 216.689362 316.069824)"
+	>-</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 230.936050 316.069824)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 245.182739 316.069824)"
+	>c</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 259.429413 316.069824)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 273.676117 316.069824)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 287.922821 316.069824)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 302.169495 316.069824)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 316.416168 316.069824)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 330.662872 316.069824)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 344.909576 316.069824)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 359.156250 316.069824)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 373.402924 316.069824)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 387.649628 328.689545)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 401.896301 328.689545)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 416.142975 328.689545)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 355.731781)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 17.235723 355.731781)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 31.482412 355.731781)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 45.729099 355.731781)"
+	>G</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 59.975788 355.731781)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 74.222481 355.731781)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 88.469170 355.731781)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 102.715858 355.731781)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 116.962540 355.731781)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 131.209229 355.731781)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 145.455917 355.731781)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 159.702606 355.731781)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 173.949295 355.731781)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 188.195984 355.731781)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 202.442688 355.731781)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 216.689362 355.731781)"
+	>-</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 230.936050 355.731781)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 245.182739 355.731781)"
+	>c</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 259.429413 355.731781)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 273.676117 355.731781)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 287.922821 355.731781)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 302.169495 355.731781)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 316.416168 355.731781)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 330.662872 355.731781)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 344.909576 355.731781)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 359.156250 355.731781)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 373.402924 355.731781)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 387.649628 368.351501)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 401.896301 368.351501)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 416.142975 368.351501)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 395.393768)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 17.235723 395.393768)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 31.482412 395.393768)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 45.729099 395.393768)"
+	>G</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 59.975788 395.393768)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 74.222481 395.393768)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 88.469170 395.393768)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 102.715858 395.393768)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 116.962540 395.393768)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 131.209229 395.393768)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 145.455917 395.393768)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 159.702606 395.393768)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 173.949295 395.393768)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 188.195984 395.393768)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 202.442688 395.393768)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 216.689362 395.393768)"
+	>-</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 230.936050 395.393768)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 245.182739 395.393768)"
+	>c</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 259.429413 395.393768)"
+	>h</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 273.676117 395.393768)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 287.922821 395.393768)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 302.169495 395.393768)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 316.416168 395.393768)"
+	>v</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 330.662872 395.393768)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 344.909576 395.393768)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 359.156250 395.393768)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 373.402924 395.393768)"
+	>R</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 387.649628 408.013489)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 401.896301 408.013489)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 416.142975 408.013489)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 440.464172)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 17.235723 440.464172)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 33.263248 440.464172)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 47.509937 440.464172)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 61.756622 440.464172)"
+	>E</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 76.003311 440.464172)"
+	>b</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 90.250000 440.464172)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 104.496696 440.464172)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 118.743378 440.464172)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 132.990067 440.464172)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 147.236755 440.464172)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 161.483444 440.464172)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 175.730133 440.464172)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 189.976822 440.464172)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 204.223511 440.464172)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 218.470200 440.464172)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 232.716873 440.464172)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 246.963577 440.464172)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 261.210266 440.464172)"
+	>K</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 275.456940 440.464172)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 289.703644 440.464172)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 303.950348 440.464172)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 318.197021 440.464172)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 332.443695 440.464172)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 346.690369 440.464172)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 360.937103 440.464172)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 375.183777 440.464172)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 389.430450 440.464172)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 403.677155 440.464172)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 417.923828 440.464172)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 432.170502 440.464172)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 446.417236 440.464172)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 460.663910 440.464172)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 474.910583 440.464172)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 489.157288 440.464172)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 503.403961 440.464172)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 517.650635 440.464172)"
+	>(</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 531.897339 440.464172)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 546.144043 440.464172)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 560.390686 440.464172)"
+	>i</text>
+<line x1="560.390686" y1="411.619110" x2="574.637451" y2="411.619110" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="569.294922" y1="408.013489" x2="574.637451" y2="411.619110" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="569.294922" y1="415.224762" x2="574.637451" y2="411.619110" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 574.637451 440.464172)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 588.884094 440.464172)"
+	>j</text>
+<line x1="588.884094" y1="411.619110" x2="603.130798" y2="411.619110" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="597.788269" y1="408.013489" x2="603.130798" y2="411.619110" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="597.788269" y1="415.224762" x2="603.130798" y2="411.619110" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 603.130798 440.464172)"
+	>)</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 472.914886)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 17.235723 472.914886)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 33.263248 472.914886)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 47.509937 472.914886)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 61.756622 472.914886)"
+	>E</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 76.003311 472.914886)"
+	>b</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 90.250000 472.914886)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 104.496696 472.914886)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 118.743378 472.914886)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 132.990067 472.914886)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 147.236755 472.914886)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 161.483444 472.914886)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 175.730133 472.914886)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 189.976822 472.914886)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 204.223511 472.914886)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 218.470200 472.914886)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 232.716873 472.914886)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 246.963577 472.914886)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 261.210266 472.914886)"
+	>K</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 275.456940 472.914886)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 289.703644 472.914886)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 303.950348 472.914886)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 318.197021 472.914886)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 332.443695 472.914886)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 346.690369 472.914886)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 360.937103 472.914886)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 375.183777 472.914886)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 389.430450 472.914886)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 403.677155 472.914886)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 417.923828 472.914886)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 432.170502 472.914886)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 446.417236 472.914886)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 460.663910 472.914886)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 474.910583 472.914886)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 489.157288 472.914886)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 503.403961 472.914886)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 517.650635 472.914886)"
+	>(</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 531.897339 472.914886)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 546.144043 472.914886)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 560.390686 472.914886)"
+	>j</text>
+<line x1="560.390686" y1="444.069824" x2="574.637451" y2="444.069824" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="569.294922" y1="440.464172" x2="574.637451" y2="444.069824" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="569.294922" y1="447.675446" x2="574.637451" y2="444.069824" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 574.637451 472.914886)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 588.884094 472.914886)"
+	>k</text>
+<line x1="588.884094" y1="444.069824" x2="603.130798" y2="444.069824" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="597.788269" y1="440.464172" x2="603.130798" y2="444.069824" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="597.788269" y1="447.675446" x2="603.130798" y2="444.069824" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 603.130798 472.914886)"
+	>)</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 1.208200 505.365601)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 17.235723 505.365601)"
+	>z</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 33.263248 505.365601)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 47.509937 505.365601)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 61.756622 505.365601)"
+	>E</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 76.003311 505.365601)"
+	>b</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 90.250000 505.365601)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 104.496696 505.365601)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 118.743378 505.365601)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 132.990067 505.365601)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 147.236755 505.365601)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 161.483444 505.365601)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 175.730133 505.365601)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 189.976822 505.365601)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 204.223511 505.365601)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 218.470200 505.365601)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 232.716873 505.365601)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 246.963577 505.365601)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 261.210266 505.365601)"
+	>K</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 275.456940 505.365601)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 289.703644 505.365601)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 303.950348 505.365601)"
+	>r</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 318.197021 505.365601)"
+	>d</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 332.443695 505.365601)"
+	>i</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 346.690369 505.365601)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 360.937103 505.365601)"
+	>a</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 375.183777 505.365601)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 389.430450 505.365601)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 403.677155 505.365601)"
+	>n</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 417.923828 505.365601)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 432.170502 505.365601)"
+	>y</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 446.417236 505.365601)"
+	>s</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 460.663910 505.365601)"
+	>t</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 474.910583 505.365601)"
+	>e</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 489.157288 505.365601)"
+	>m</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 503.403961 505.365601)"
+	> </text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 517.650635 505.365601)"
+	>(</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 531.897339 505.365601)"
+	>o</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 546.144043 505.365601)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 560.390686 505.365601)"
+	>k</text>
+<line x1="560.390686" y1="476.520508" x2="574.637451" y2="476.520508" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="569.294922" y1="472.914886" x2="574.637451" y2="476.520508" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="569.294922" y1="480.126160" x2="574.637451" y2="476.520508" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 574.637451 505.365601)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 588.884094 505.365601)"
+	>i</text>
+<line x1="588.884094" y1="476.520508" x2="603.130798" y2="476.520508" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="597.788269" y1="472.914886" x2="603.130798" y2="476.520508" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="597.788269" y1="480.126160" x2="603.130798" y2="476.520508" 
+	style="stroke-width:1.791826; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:28.845068; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 603.130798 505.365601)"
+	>)</text>
+</svg>

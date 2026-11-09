@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boucler le pilotage (article de PILOTER)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="dv0z5m.html">◀ Précédent</a> <a href="1bissy.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Boucler</b></span><span style="color:#0000ff"> </span><span style="color:#0000ff"><b>le</b></span><span style="color:#0000ff"> </span><span style="color:#0000ff"><b>pilotage</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(menu Piloter)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Cet article sert à rendre bouclé le <a class="surgissant" href="115.38v.html" data-surgissant="115.38v.html">mode</a> de pilotage d'une variable numérique dans un intervalle : lorsqu'une borne de l'intervalle est atteinte la valeur suivante de la variable est l'autre borne. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Cette propriété reste attachée à l'objet, et on la retrouve donc chaque fois que l'on sélectionne à nouveau cet objet pour le piloter au clavier.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Remarque</b> <b>:</b> Le pilotage en boucle des variables réelles et entières n'est pas tout à fait le même :</p>
+<p style="text-indent:18px">Si, par exemple l'intervalle est [0 10], pour une variable réelle, les valeurs sont calculées modulo 10 (la longueur de l'intervalle) et pour une variable entière modulo 11 (le nombre d'entiers de l'intervalle), cela afin de permettre à tous les entiers de l'intervalle d'être atteints. </p>
+<p style="text-indent:18px">Ainsi 11 sera remplacé par 1 pour une variable réelle et par 0 pour une variable entière.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Boîte</b> <b>de</b> <b>sélection</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>On sélectionne, comme dans l'explorateur de Windows, la ou les variables numériques concernées.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir</b> <b>aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="piloterauclavier.html">Piloter au clavier</a> </p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="piloter.html">Piloter</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="115.38v.html"><p style="text-indent:18px"><span style="color:#0000ff"><b>Le mode de pilotage</b></span> d'une variable numérique dans un intervalle (borné) peut être</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>bouclé</b> : lorsqu'une borne de l'intervalle est atteinte la valeur suivante de la variable est l'autre borne; </p>
+<p style="text-indent:18px"><span class="tab"></span>- ou <b>non bouclé</b> : lorsqu'une borne de l'intervalle est atteinte la valeur n'est plus modifiée tant qu'on ne change pas le sens du pilotage.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

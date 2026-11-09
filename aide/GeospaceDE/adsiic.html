@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un prototype (article de DIVERS)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="1bhpb15.html">◀ Zurück</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Prototyp erzeugen</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(Menü Verschiedenes)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Geoplan ermöglicht die Erzeugung seiner eigenen Objektessorte: die <a class="surgissant" href="erqq7u.html" data-surgissant="erqq7u.html">Prototypen</a>.</p>
+<p style="text-indent:18px">Von einer Figur ausgehend kann man sie mit Hilfe dieses Abschnittes « automatisch » erzeugen. </p>
+<p style="text-indent:18px">Die Namen der benutzbaren Objekte sind jene der Figur; sie werden aber als Lokalnamen für die Definition des Prototyps betrachtet.</p>
+<p style="text-indent:18px">Beispiel (ohne mathematischen Wissenswert, sondern einfach): man möchte einen Prototyp herstellen, der es ermöglicht, aus zwei Punkten eine Kugeloberfläche zu erzeugen; ihr Mittelpunkt liegt im ersten Punkt und sein Radius beträgt zweimal den Abstand zwischen den zwei Punkten.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">In einer Figur erzeugt man zwei freie Punkte A und B, und die Kugeloberfläche S mit Zentrum A und Radius 2AB.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Man aktiviert den Abschnitt <i>Prototyp definieren</i> und füllt den Dialogkasten folgenderweise aus:</p>
+<p style="text-indent:18px">Titel des Prototyps : Meine Kugeloberfläche</p>
+<p style="text-indent:18px">Startobjekte : A B</p>
+<p style="text-indent:18px">Zielobjekt : S</p>
+<p style="text-indent:18px">Mustersatz : S Kugeloberfläche mit Zentrum A und Radius 2AB.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Das Ergebnis dieser Handlung wird die automatische Erzeugung eines Teils des Figurentextes sein:</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span style="color:#000080">Anfang von [Mein Kugeloberfläche]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">A gegebener Punkt</span></p>
+<p style="text-indent:18px"><span style="color:#000080">B gegebener Punkt</span></p>
+<p style="text-indent:18px"><span style="color:#000080">S Kugeloberfläche (Kugelmittelpunkt A, Kugelradius 2AB) (Längenmass Uxyz)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Beschreibung der Schnittstelle</span></p>
+<p style="text-indent:18px"><span style="color:#000080">S Kugeloberfläche mit Zentrum A und Radius 2AB</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Urbild 1 (Punkt):</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Urbild 2 (Punkt):</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Ergebnis (Kugel):</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Besondere Hilfe nicht geschrieben.</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Ende von [Mein Kugel]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Und das Erscheinen eines neuen Abschnittes im Untermenü <i>Objekt nach Prototyp</i> des Menüs <i>Erzeugen : Mein Kugel.</i></p>
+<p style="text-indent:18px">Die Benutzung von diesem Abschnitt ermöglicht die Erzeugung von mehreren Kreisen dieser Sorte. Der Mustersatz, welcher der Situation anpassend ist, erscheint in den Erinnerungen und im Text der Figur.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Falls man die Sätze des Dialogkastens verändern möchte (z.B. damit sie klarer werden), oder die Hilfe, die durch die Betätigung der Schaltfläche des Dialogkastens « Hilfe » angerufen wird, neu schreiben möchte, muss man <b>direkt im Text des Prototyps</b> arbeiten.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Dialogkasten :</b></p>
+<p style="text-indent:18px"><b>Titel des Prototyps : </b>Titel des Abschnittes des Untermenüs <i>Objekt nach Prototyp</i> und des entsprechenden Dialogkastens (maximal 40 Schriftzeichen ).</p>
+<p style="text-indent:18px"><b>Startobjekte :</b> Die Liste der Namen, mit einem Leerzeichen oder Komma getrennt, und der Objekte der Figur, von denen der zu erzeugende Prototyp abhängt. </p>
+<p style="text-indent:18px">Bestimmte Objekte können nicht als Urbilder einer Erzeugung gelten, also auch nicht eines Prototyps. Das ist der Fall zum Beispiel für die Kurven und die Netze. Die vordefinierten Objekte, die unbenannten Geraden, Halbgeraden, Strecken, und Ebenen gelten auch nicht als Urbilder eines Prototyps.</p>
+<p style="text-indent:18px"><b>Zielobjekt :</b> Der Name des Objektes der Figur, das man als Prototyp definieren möchte.</p>
+<p style="text-indent:18px">Das Ergebnis kann weder ein freies Objekt, noch unbenannte Gerade , Halbgerade , Strecke, Ebene, noch eine Anzeige oder ein Befehl sein.</p>
+<p style="text-indent:18px"><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html">Mustersatz :</a> dieser Satz wird in den Erinnerungen und im Text der Figur benutzt, wenn man ein Objekt nach diesem Prototyp erzeugt.</p>
+<p style="text-indent:18px">Taste <a class="surgissant" href="2bn6zlu.html" data-surgissant="2bn6zlu.html">R</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="prototype.html">Die Prototypen</a> (Beschreibung)</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="1hcxdgd.html">Zusätzliche Informationen über die Prototypen</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Menü<b> </b><a href="divers.html">Verschiedenes</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="2bn6zlu.html"><p>Wenn man den<span style="color:#0000ff"> Knopf </span><span style="color:#0000ff"><b>R</b></span> anklickt bekommt man die Liste der schon erzeugten Objekte die für das Ausfüllen des aktivierten  Feldes im Dialogkasten nützlich sein können.</p>
+<p>Man kann ein Objekt der Liste der schon erzeugten Objekte auswählen, indem man es mit der Maus anklickt. Wenn man den Knopf  <b>OK</b> anklickt, wird sein Name in das aktivierte Feld des Dialogkastens kopiert und der Dialogkasten geschlossen. Falls man eine ausgewählte Zeile doppelt anklickt, wird der Name des Objektes in das aktivierte Feld eingesetzt ohne den Dialogkasten zu schließen. Das ermöglicht mehrere Namen in das gleiche Feld zu kopieren.</p>
+<p class="vide">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="erqq7u.html"><p>Ein <span style="color:#0000ff"><b>Prototyp</b></span> ist eine Funktion ( Programmierung Sinne), die, sobald sie definiert ist, wie jeder Abschnitt des Menüs <i>Erzeugen</i>, ermöglicht ein Objekt mit Hilfe von anderen Objekten zu erzeugen.</p>
+<p>Falls der Text einer Figur Definitionen von Prototypen enthält, ermöglicht dann das Untermenü  <i>Objekt nach Prototyp</i> des Menüs <i>Erzeugen</i> direkt durch einen Dialogkasten solche Objekte zu erzeugen.</p>
+<p>Man kann einen Prototyp :</p>
+<p style="text-indent:18px">- mit Hilfe einer Figur definieren, indem man den Abschnitt <i>Prototyp erzeugen </i>des Menüs <i>Verschiedenes</i> benutzt, oder direkt </p>
+<p style="text-indent:18px">- durch den Texteditor der Figur, um seine Schnittstelle zu verbessern, z.B. mit der besonderen Hilfe dazu geschrieben.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p>Ein Mustersatz muss:</p>
+<p><span class="tab"></span>- mit dem Namen des Zielobjektes anfangen,</p>
+<p><span class="tab"></span>- die Liste <b>aller</b> Anfangsobjekte enthalten, welche durch Wörter oder ein Komma (das Leerzeichen reicht nicht aus) getrennt müssen, außer den Punktnamen, die man zusammenstellen kann.</p>
+<p><span class="tab"></span>- Wörter enthalten, die den Satz verständlich machen (insbesondere in der Erinnerungen)</p>
+<p style="text-indent:18px"><span class="tab"></span>- sich von den anderen Sätze, die die Software benutzt, unterscheiden, um Missverständnisse zu vermeiden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

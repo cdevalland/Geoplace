@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piloting a free object (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Piloting a free object</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">You can <b>pilot</b> free points and numeric variables. Every object depending on the object for piloting is modified consequently. Free numeric variables must be piloted with keyboard. Free points can be piloted with mouse or keyboard.</p>
+<p style="text-indent:18px"><b>Piloting with mouse :</b> choose a point (the cursor becomes <img class="img-c" src="images/bm106.svg" width="29" height="22" style="width:2.18em;height:1.65em" alt="">) and move it with the left button of the mouse continually pressed on.</p>
+<p style="text-indent:18px"><b>Piloting with keyboard :</b> select the object for piloting by the <b>Piloting</b> menu. Then you can change its value or position by pressing on the <b>arrow</b>, <b>Pgup</b> and <b>Pgdown</b> keys. You can change the <a class="surgissant" href="14om_oa.html" data-surgissant="14om_oa.html">piloting parameters</a> (step for piloting, loop or not piloting for a variable in an interval, etc.) by using the <b>Piloting</b> menu.</p>
+<p style="text-indent:18px">The last selected object will stay for piloting until another one is selected. You can see which object is the pilot by using the item <b>Piloting with keyboard</b> of the <b>Piloting</b> menu. The <b>free active object for piloting with keyboard</b> is notified in the text of the figure.</p>
+<p style="text-indent:18px">When you pilot a free object, you can keep the <a href="0q.jp5.html">trace</a> of some drawable objects that depend on the pilot.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Rules for piloting free points </b>(try in trace mode for better understanding)<b> :</b></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>1 - Free point in space </b></p>
+<p style="text-indent:18px">When piloted with mouse, the point stays on a plane parallel to the screen following the cursor.</p>
+<p style="text-indent:18px">When piloted with keyboard, the point moves on lines parallel to the axes of <b>Rxyz</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>- relatively to <b>oy</b> (axis Y-coordinates) the horizontal <b>arrow</b> keys "<b>?</b>" and "<b>?</b>" ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- relatively to <b>oz</b> (axis Z-coordinates) the vertical <b>arrow</b> keys "<b>?</b>" and "<b>?</b>" ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- relatively to <b>ox</b> (axis X-coordinates) the <b>Pgup</b> and <b>Pgdown</b> keys.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2 - Free point with integer coordinates</b></p>
+<p style="text-indent:18px">When piloted with mouse, the point tries to follow the cursor. Only two coordinates of the point (relatively to the coordinate system used for its definition) are modified for each elementary move. For a precise piloting, choose a front plane parallel to a coordinate plane.</p>
+<p style="text-indent:18px">When piloted with keyboard, the rules are the same as for free point in space, the moves are relative to the coordinate system used for the definition of the point.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>3 - Free point on a plane</b></p>
+<p style="text-indent:18px">When piloted with mouse, the point stays on the plane following the cursor. It is impossible to move a point with mouse when the plane is perpendicular to the screen.</p>
+<p style="text-indent:18px">When piloted with keyboard, the point moves (use <b>arrow</b> keys) on lines parallel to the axes of a coordinate system of the plane. If the plane is not defined by three points, the coordinate system is orthonormal and chosen by the software.</p>
+<p style="text-indent:18px"><b>Comment :</b> if the plane is almost perpendicular to the screen, don't pilot it with mouse.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4 - Free point on a line, segment, ray, circle or on an arc</b></p>
+<p style="text-indent:18px">When piloted with mouse, the point stays on the curve following the cursor.</p>
+<p style="text-indent:18px">When piloted with keyboard, the point follows the curve when pressing on the <b>arrow</b> keys.</p>
+<p style="text-indent:18px"><b>Comment :</b> it is impossible to move a point with mouse when the line (or ray, or segment) is perpendicular to the screen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>5 - Free point in a convex polygon</b></p>
+<p style="text-indent:18px">When piloted with mouse, the point stays inside the interior of the polygon following the cursor.</p>
+<p style="text-indent:18px">When piloted with keyboard, the point moves (use <b>arrow</b> keys) on lines parallel to the axes of a coordinate system of the plane of the polygon which is chosen by the software.</p>
+<div class="tableau"><table><tr><td style="width:283px"><p style="text-indent:18px">If a pressing on a key tend to put the point outside the polygon (on M'), its next position (on M) is the intersection point of the polygon and [GM'], where G is the isobarycenter of all the vertices of the polygon.</p></td><td style="width:170px"><p><img class="img-c" src="images/bm107.svg" width="158" height="113" style="width:11.85em;height:8.48em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>5 - Free point on a sphere</b></p>
+<p style="text-indent:18px">When piloted with mouse, the point stays on the same hemisphere (the visible or the hidden one) following the cursor.</p>
+<div class="tableau"><table><tr><td style="width:217px"><p style="text-indent:18px">When piloted with keyboard :</p><p style="text-indent:18px"><span class="tab"></span>- with <b>horizontal arrow</b> keys, the point moves keeping a constant latitude, the North/South axis is parallel to <b>oz</b> and has the same orientation ;</p><p style="text-indent:18px"><span class="tab"></span>- with <b>vertical arrow</b> keys, the point moves keeping a constant longitude and stops at poles.</p></td><td style="width:236px"><p><img class="img-c" src="images/bm108.svg" width="225" height="195" style="width:16.88em;height:14.63em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="piloter.html">Piloting</a> menu</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="113q624.html">Free point</a> sub-menu of <a href="creer.html">Create</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Close">
+<div class="contenu-surgissant" data-page="14om_oa.html"><p style="text-indent:18px">Any free object (point or numeric variable) has its own <span style="color:#0000ff"><b>parameters for piloting with keyboard</b></span>.</p>
+<p style="text-indent:18px">A numeric variable has a <b>step for piloting</b> which is the value of an elementary move.</p>
+<p style="text-indent:18px">A free point has a <b>unit</b> (<b>Uxyz</b> or another length unit like the length of a segment for a free point on a segment or on a ray) and a <b>step for piloting</b> which is relative to this unit (for instance if the step is 0.01, an elementary move is 0.01 unit).</p>
+<p style="text-indent:18px">Default values of these parameters depend on the type of the object.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

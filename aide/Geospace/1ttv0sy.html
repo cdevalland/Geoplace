@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction entre les figures (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="91lt_n.html">◀ Précédent</a> <a href="prototype.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Interaction entre les figures</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Lorsque plusieurs figures Geoplan ou Geospace sont présentes dans un même document (page html ou document Word par exemple), ou dans une même application (le logiciel Geoplan-Geospace ou une application en Visual Basic par exemple) on peut transmettre de l'une à l'autre des valeurs pour certaines variables.</p>
+<p style="text-indent:18px">Toute figure active exporte les valeurs de ses variables numériques libres ou liées vers toute figure ''importatrice''. </p>
+<p style="text-indent:18px">Une figure devient ''importatrice'' lorsqu'on coche l'option <i>Importer</i> du menu <i>Piloter </i>de la figure et chacune de ses variables numériques libres et non bornées reçoit la valeur d'une variable ''exportée'' portant le même nom s'il en existe.</p>
+<p style="text-indent:18px">Exemple :</p>
+<p style="text-indent:18px">Figure 1: un point libre M dans le plan oxy mis de face, a son abscisse et b son ordonnée dans le repère Rxyz.</p>
+<p style="text-indent:18px">Figure 2: la courbe paramétrée c définie par X = acos(t), Y = asin(t) et Z = bt dans le repère Rxyz.</p>
+<p style="text-indent:18px">La figure 2 est ''importatrice''.</p>
+<p style="text-indent:18px">Lorsqu'on pilote le point M de la figure 1, la courbe c de la figure 2 est modifiée en conséquence.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Il est recommandé d'éviter le cas où il existerait plusieurs variables ''exportées'' de même nom qu'une variable ''importatrice'', car aucune gestion du conflit n'est prévue.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="piloter.html">Piloter</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

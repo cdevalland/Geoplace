@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index des ersten nullwertigen Gliedes einer Folge (Abschnitt von ERZEUGEN)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="11q19.6.html">◀ Zurück</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Index des ersten nullwertigen Gliedes einer Folge</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(Menü Erzeugen)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Dieser Abschnitt ermöglicht die Erzeugung von einer Zahl: der Index des ersten nullwertigen Gliedes einer schon erzeugten Folge (wenn diese Zahl nicht existiert oder größer als 30 000 ist, dann ist das Objekt nicht gültig).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Beispiel:</b> Näherung einer Nullstelle einer Funktion mit Hilfe der <a class="surgissant" href="uekyl1.html" data-surgissant="uekyl1.html">logischen Funktion µ</a> (sie ist gleich 1 für wahr und 0 für falsch).</p>
+<p style="text-indent:18px">Sei f eine stetige Funktion im Intervall [a,b]. Man untersucht, ob die Funktion eine Nullstelle in [a,b] hat. Also sucht man eine Zahl c im Intervall [a,b], so dass <b>f(a)f(c) ? 0. </b>Eine klassische  Näherungsmethode ist schrittweise von a nach b zu versuchen. Man hört auf, wenn der Vorzeichen der Funktion sich ändert. Die Schrittlänge kann zum Beispiel <b>h = (b-a)/1000 </b>sein.</p>
+<p style="text-indent:18px">Also sucht man das erste Index  n so dass <b>f(a)f(a+nh) ? 0</b> ; die Ungleichung wird dann ausgedrückt mit Hilfe der logischen Funktion µ : <b>µ(f(a)f(a+nh) &gt; 0) = 0</b>.<br>Man definiert die Folge <b>u</b> durch:</p>
+<p style="text-indent:18px"><span style="color:#000080">u Folge definiert ab 0 durch u(n)=µ(f(a+nh)f(a)&gt;0 und a+nh &lt;= b)</span></p>
+<p style="text-indent:18px">Diese Folge wird gleich Null sein, wenn <b>f(a)f(a+nh) ? 0</b> ist oder wenn <b>a+nh</b> grösser als <b>b</b> ist:<br><span style="color:#000080">n Index des ersten nullwertigen Gliedes der Folge u</span><br><span style="color:#000080">c = u(n)</span></p>
+<p style="text-indent:18px">Bemerkung: wenn es keine Nullstelle im Intervall gibt, dann ist <b>u(n) &gt; b</b> . Die Definition von c kann dann sein: <br><span style="color:#000080">c = u(n)/µ(u(n)&gt;b)</span></p>
+<p style="text-indent:18px">Der Nenner wird in diesem Fall gleich Null sein: c wird dann als nicht gültig vorkommen: es gibt keine Nullstelle im Intervall.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Dialogkasten :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Name vom <a class="surgissant" href="h1lz16.html" data-surgissant="h1lz16.html">Index</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span>Untermenü <a href="1egqonp.html">Numerisch</a> </p>
+<p style="text-indent:18px"><span class="tab"></span><a href="13slng5.html">Umbestimmung</a> eines Objektes</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="h1lz16.html"><p style="text-indent:18px">Der Name einer <span style="color:#0000ff"><b>numerischen Variable </b></span>enthält maximal 4 Schriftzeichen: das erste ist ein Buchstabe, das zweite eine Zahl, ein Buchstabe oder ('), ("); das dritte und das vierte sind Zahlen oder Buchstaben. Es dürfen keine Namen der vordefinierten Funktionen verwendet werden wie: <i>min</i>, <i>max</i>, <i>norm, dist, anp, cnp, abs, cos, sin, tan, exp, ln, int, sqrt, rac, vec, et, ou, non</i>  und <i>pi</i>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="uekyl1.html"><p><span style="color:#0000ff"><b>Die Funktion µ</b></span></p>
+<p><b>Beispiele:</b> </p>
+<p style="text-indent:30px">µ(x&lt;3) ist gleich 1, falls x&lt;3 wahr ist  und 0 sonst ; </p>
+<p><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) nimmt den Wert 1 an, wenn die beiden Bedingungen erfüllt sind.</p>
+<p><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) nimmt den Wert 1 an, wenn zumindest eine von den beiden Bedingungen erfüllt ist.</p>
+<p>Ihr Argument ist  irgendeiner Ausdruck, der die Werte "wahr " oder "falsch" annehmen kann.</p>
+<p>Die Funktion µ nimmt den Wert 0 an, falls ihr Argument falsch ist, und 1 sonst. Die Operatoren " et" (d.h. und), "ou" (d.h. oder) und "non" (d.h. nicht) dürfen im Ausdruck vorkommen.</p>
+<p class="vide">&nbsp;</p>
+<p><b>Benutzungsbeispiele:</b></p>
+<p>Definition einer Funktion auf einem Intervall: die Funktion f , definiert durch:</p>
+<p>f(x) = x²/µ(-5&lt;x&lt;4), wird eigentlich auf  ]-5 4[ definiert.</p>
+<p class="vide">&nbsp;</p>
+<p>Definition einer Funktion auf verschiedenen Intervallen: die Funktion f , definiert durch:</p>
+<p style="text-indent:18px"> f(x) =  x + 1, falls  x &lt; 3, und  f(x) = 7 – x sonst, schreibt man als f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Um an/aus-schalten der Anzeige eines Objektes, abhängig von Variablen der Figur. Z.B. wenn man erzeugt den Punkt B als Bildung des Punktes A durch die Verschiebung des Vektors vec(i)/µ(dist(I,H)&lt;0.1), dann wird B ungültig solange wie den Abstand zwischen I und H größer als 0.1 bleibt.</p>
+<p style="text-indent:18px"><b>Vorsicht:</b></p>
+<p style="text-indent:18px">Manchmal muss man "den richtigen Trick" finden, um das was, man möchte, mit Hilfe der Funktion µ aufzuschreiben.</p>
+<p style="text-indent:18px"> Z.B.: um die Umkehrfunktion von f(x)=x*abs(x) zu bekommen, genügt es nicht f als </p>
+<p style="text-indent:18px">f(x)=rac(x)*µ(x&gt;=0)-rac(-x)*µ(x&lt;0) zu schreiben, weil dieser Ausdruck für keinen Wert von x definiert ist.</p>
+<p style="text-indent:18px">Man könnte aber sie bestimmen durch </p>
+<p style="text-indent:18px">f(x)=rac(x*µ(x&gt;=0))-rac(-x*µ(x&lt;0)) </p>
+<p style="text-indent:18px">oder durch</p>
+<p style="text-indent:18px"> f(x)=(µ(x&gt;=0)-µ(x&lt;0))*rac(abs(x))</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

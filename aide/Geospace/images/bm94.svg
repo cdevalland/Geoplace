@@ -1,0 +1,31 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 283" preserveAspectRatio="none" width="768" height="283">
+<desc>wmf2svg</desc>
+<polyline points="6.193548,129.195663 
+	30.967743,104.586960 "
+	style="stroke-width:12.345722; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="30.967743,104.586960 
+	68.129036,190.717407 "
+	style="stroke-width:12.345722; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="68.129036,190.717407 
+	92.903229,6.152173 "
+	style="stroke-width:12.345722; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="105.290321,6.152173 
+	687.483887,6.152173 "
+	style="stroke-width:12.345722; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:159.956528; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 538.838745 190.717407)"
+	>1</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:159.956528; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 613.161316 190.717407)"
+	>)</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:159.956528; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 192.000000 190.717407)"
+	>(</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:159.956528; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 241.548370 190.717407)"
+	>a</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:159.956528; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 105.290321 190.717407)"
+	>-</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:110.739136; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 328.258057 129.195663)"
+	>2</text>
+<text x="0" y="0" style="font-family:serif; font-style:normal; font-weight:normal; font-size:159.956528; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 439.741913 190.717407)"
+	>+</text>
+</svg>

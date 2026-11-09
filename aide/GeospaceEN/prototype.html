@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototypes (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="1ttv0sy.html">◀ Previous</a> <a href="1rpf6h4.html">Next ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Prototypes</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">With Geospace you can also define your own types of objects : the <b>prototypes</b>.</p>
+<p style="text-indent:18px">A prototype is a programming (non-mathematical) function ; it allows to create (using <b>Create</b> menu) an object starting from other objects.</p>
+<p style="text-indent:18px">For instance, you can define a prototype "circumsphere center". It will create the center of the sphere passing through 4 points. Another example : the prototype " sphere tangent to a plane" will create a sphere from its center and a given plane.</p>
+<p style="text-indent:18px">If you want to use a prototype in a figure, its definition must be written in the text of the figure. Then, the <b>Object by prototype</b> sub-menu of the <b>Create</b> menu will allow to create directly any object of this type.</p>
+<p style="text-indent:18px">You can define a prototype :</p>
+<p style="text-indent:18px"><span class="tab"></span>- by using the item <b>Create a prototype</b> of the <b>Other</b> menus ;</p>
+<p style="text-indent:18px"> <span class="tab"></span>- by acting directly on the text of the figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Example :</b> text (with comments) for defining the prototype "<b>Circumsphere center</b>" :</p>
+<p style="text-indent:18px"><i>%Beginning of the text which defines the prototype and title of the corresponding item :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Beginning of [Circumsphere center]</span></p>
+<p style="text-indent:18px"><i>%Starting objects :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">A given point</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">B given point</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">C given point</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">D given point</span></p>
+<p style="text-indent:18px"><i>%Definition of the prototype, P1, P2, P3, D1 and I are local variables :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P1 perpendicular plane bisector of [AB]</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P2 perpendicular plane bisector of [AC]</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P3 perpendicular plane bisector of [AD]</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">D1 intersection line of planes P1 and P2</span></p>
+<p style="text-indent:18px"><i>%The result (you can fix the color for all the objects constructed by this prototype) :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">I intersection point of line D1 and plane P3</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Drawing of I: blue</span></p>
+<p style="text-indent:18px"><i>%Now, it is necessary to describe how to use the prototype :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Interface description</span></p>
+<p style="text-indent:18px"><i>%The </i><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html"><i>pattern</i></a><i> phrase (for the reminder and the text of the figure) ;</i></p>
+<p style="text-indent:18px"><i>%I, A, B, C and D are local variables :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">I center of the sphere through A, B, C, D</span></p>
+<p style="text-indent:18px"><i>%Phrases which appear in the dialog box of the item corresponding to the prototype :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Parent 1 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Parent 2 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Parent 3 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Parent 4 (point):</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Name of the center:</span></p>
+<p style="text-indent:18px"><i>%You can also write a specific help for using the prototype :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">If the four points are in the same plane then the center of the circumsphere will be invalid.</span></p>
+<p style="text-indent:18px"><i>%End of the definition of the prototype :</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">End of [Circumsphere center]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">The corresponding dialog box looks like that :</p>
+<p style="text-indent:18px"><img class="img-c" src="images/bm113.svg" width="258" height="208" style="width:19.35em;height:15.60em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Now you can use this prototype in the text of a figure :</p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">M free point in space</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Free object M, parameters: 0, 1, 3</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">N free point in space</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Free object N, parameters: -2, 1, -1</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P free point in space</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Free object P, parameters: 1.5, 2, -2</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Q free point in space</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Free object Q, parameters: 2, -3, 2</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">T1 convex polyhedron with vertices MNPQ</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">I center of the sphere through M, N, P, Q</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">S sphere with center I and radius IM (length unit Uxyz)</span></p>
+<p style="text-indent:18px"><i>%You may change the color of an object from prototype</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Drawing of S : red</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<div class="tableau"><table><tr><td style="width:104px"><p>You obtain :</p></td><td style="width:170px"><p><i><img class="img-c" src="images/bm114.svg" width="158" height="143" style="width:11.85em;height:10.73em" alt=""></i></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">The starting objects for a prototype can be points, named lines, named rays, named segments, named planes, circles, arcs of circle, real variables, transformations, vectors, coordinate systems, length units, solids or functions. They can't be curves or pre-defined objects.</p>
+<p style="text-indent:18px">The resulting object for a prototype is not allowed to be free, it can't be a display nor a command nor a not named (defined by two points) line, ray or segment.</p>
+<p style="text-indent:18px">You can use an object created by prototype in the definition of another prototype.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="adsiic.html">Create a prototype</a> item of <a href="divers.html">Other</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="1hcxdgd.html">More on prototypes</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="2dpkzi1.html">Edit text of figure</a> item of <a href="editer.html">Edit</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Close">
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p style="text-indent:18px">A pattern phrase :</p>
+<p style="text-indent:18px"><span class="tab"></span>- must start with the name of the resulting object ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- must contain the list of <b>all</b> the antecedents separated with <b>commas</b> or <b>words</b> (a space cannot be a separator) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- has to be comprehensive (particularly in the <b>Reminder</b>) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- has to be different from the phrases generated by the software.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

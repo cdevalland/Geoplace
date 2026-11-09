@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatage d&#x27;un texte</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="18ht7wd.html">◀ Précédent</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Formatage d'un texte</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Dans un texte prévu pour le <b>commentaire de la figure</b> ou pour <b>l'affichage d'un texte</b> la présence du caractère $ indique un <b>changement</b> de style ou de couleur à condition qu'il soit suivi d'une lettre qui code ce changement:</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<div class="tableau"><table><tr><td style="width:198px"><p style="text-indent:18px">Pour un changement de style :<br></p></td><td style="width:255px"><p style="text-indent:18px">Pour un changement de couleur :<br></p></td></tr><tr><td style="width:198px"><p><code>m droit maigre</code><br><code>i </code><i><code>italique</code></i><br><code>g </code><b><code>gras</code></b><br><code>J </code><b><i><code>italique gras</code></i></b><br><code>S </code><code>souligné</code><br><code>I </code><i><code>italique souligné</code></i><br><code>G </code><b><code>gras souligné</code></b><br><code>B </code><span style="text-decoration:line-through"><code>biffé</code></span><code> </code><br></p></td><td style="width:75px"><p><span style="font-size:1.20em">b blanc</span><br><span style="font-size:1.20em">r </span><span style="font-size:1.20em;color:#ff0000">rouge</span><br><span style="font-size:1.20em">k </span><span style="font-size:1.20em;color:#0000ff">bleu</span><br><span style="font-size:1.20em">y </span><span style="font-size:1.20em;color:#ffff00">jaune</span><br><span style="font-size:1.20em">v </span><span style="font-size:1.20em;color:#00ff00">vert</span><br><span style="font-size:1.20em">p </span><span style="font-size:1.20em;color:#ff00ff">rose</span><br><span style="font-size:1.20em">c </span><span style="font-size:1.20em;color:#00ffff">ciel</span><br><span style="font-size:1.20em">q </span><span style="font-size:1.20em;color:#c0c0c0">gris</span><br></p></td><td style="width:170px"><p><span style="font-size:1.20em">n noir</span><br><span style="font-size:1.20em">R </span><span style="font-size:1.20em;color:#800000">rouge foncé</span><br><span style="font-size:1.20em">K </span><span style="font-size:1.20em;color:#000080">bleu foncé</span><br><span style="font-size:1.20em">Y </span><span style="font-size:1.20em;color:#808000">jaune foncé</span><br><span style="font-size:1.20em">V </span><span style="font-size:1.20em;color:#008000">vert foncé</span><br><span style="font-size:1.20em">P </span><span style="font-size:1.20em;color:#800080">rose foncé</span><br><span style="font-size:1.20em">C </span><span style="font-size:1.20em;color:#008080">ciel foncé</span><br><span style="font-size:1.20em">Q </span><span style="font-size:1.20em;color:#808080">gris foncé</span><br></p></td></tr></table></div>
+<p style="text-indent:18px">Notez bien qu'il s'agit d'indiquer des <b>changements concernant tout le texte qui suit jusqu'au prochain changement</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Exemple</b> : le texte:</p>
+<p style="text-indent:18px">"$rAttention $g$k\rac(x)\ $m$nn'est valide que si $g$kx$m$n est $rpositif$n."</p>
+<p style="text-indent:18px">donnera:</p>
+<p style="text-indent:18px"><img class="img-c" src="images/bm36.svg" width="381" height="19" style="width:28.58em;height:1.43em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Remarque importante</b>: si le texte contient des expressions (entre antislashs) les changements doivent se faire <b>à l'extérieur</b> des antislashs.</p>
+<p style="text-indent:18px">Dans n'importe quelle partie du texte, même dans une expression, on peut aussi utiliser le caractère ~ (c'est un accent, sa parution est déclenchée par la frappe du caractère suivant) qui met en police symbol le caractère suivant (un seul). Ainsi il y a deux façons d'écrire π dans ces textes: ~p ou \pi\.</p>
+<p style="text-indent:18px">Certaines expressions ensemblistes sont comprises par le logiciel (uniquement dans l'écriture des textes) et dessinées si elles sont placées entre antislashs. Ce sont : les intervalles de R (les bornes sont séparées par une virgule, <b>+inf </b> pour 'plus infini' et <b>-inf </b>pour 'moins infini'), les réunions d'intervalles (en utilisant la lettre <b>U</b> <b><i>majuscule</i></b> pour union), R, des ensembles finis de réels, des intersections (utiliser <b>inter</b>) et il ne faut pas utiliser de lettres pour désigner des ensembles</p>
+<p style="text-indent:18px"><span style="color:#800080">exemples d'écriture comprises : </span></p>
+<p style="text-indent:18px"><span style="color:#800080">[-3.5 , -1.2] U [8 , 10.7]</span></p>
+<p style="text-indent:18px"><span style="color:#800080">]-inf , 2.3]</span></p>
+<p style="text-indent:18px"><span style="color:#800080">{2,3/2}</span></p>
+<p style="text-indent:18px"><span style="color:#800080">R-{0}</span></p>
+<p style="text-indent:18px"><span style="color:#800080">[1,5] inter [3,8]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">mais A inter B n’est pas compris. Dans ce cas on peut utiliser le symbole d’intersection de la police symbol.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

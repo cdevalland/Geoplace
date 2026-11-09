@@ -1,0 +1,33 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 304" preserveAspectRatio="none" width="768" height="304">
+<desc>wmf2svg</desc>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:166.973145; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 6.611190 197.826874)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:166.973145; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 116.797707 197.826874)"
+	>B</text>
+<polyline points="6.611190,30.853733 
+	226.984222,32.668659 "
+	style="stroke-width:12.055967; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="185.113327,9.074628 
+	226.984222,30.853733 "
+	style="stroke-width:12.055967; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="185.113327,52.632839 
+	226.984222,30.853733 "
+	style="stroke-width:12.055967; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:serif; font-style:normal; font-weight:normal; font-size:181.492554; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 253.428986 190.567184)"
+	>∧</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:166.973145; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 379.041595 197.826874)"
+	>C</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:166.973145; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 489.228088 197.826874)"
+	>D</text>
+<polyline points="379.041595,30.853733 
+	599.414612,32.668659 "
+	style="stroke-width:12.055967; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="557.543762,9.074628 
+	599.414612,30.853733 "
+	style="stroke-width:12.055967; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="557.543762,52.632839 
+	599.414612,30.853733 "
+	style="stroke-width:12.055967; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+</svg>

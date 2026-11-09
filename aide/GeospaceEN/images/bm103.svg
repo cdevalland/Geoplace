@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 714 460" preserveAspectRatio="none" width="714" height="460">
+<desc>wmf2svg</desc>
+<polyline points="12.749997,230.000015 
+	38.250004,208.095261 "
+	style="stroke-width:23.702383; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="38.250004,208.095261 
+	89.250008,295.714294 "
+	style="stroke-width:23.702383; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="89.250008,295.714294 
+	191.250015,10.952385 "
+	style="stroke-width:23.702383; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polyline points="191.250015,10.952385 
+	548.250061,10.952385 "
+	style="stroke-width:23.702383; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:284.761902; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 369.750000 317.619080)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:284.761902; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 191.250015 317.619080)"
+	>-</text>
+</svg>

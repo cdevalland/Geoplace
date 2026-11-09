@@ -1,0 +1,23 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" preserveAspectRatio="none" width="512" height="512">
+<desc>wmf2svg</desc>
+<rect x="0.319246" y="0.509960" width="511.361511" height="510.980103" 
+	style="fill-opacity:1.0; fill-rule:evenodd; fill:white; stroke:none" />
+<ellipse cx="48.199539" cy="58.135460" rx="35.112213" ry="56.605576" 
+	style="fill-opacity:0.5; fill-rule:evenodd; fill:olive; stroke-width:0.829162; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:olive" />
+<ellipse cx="48.199539" cy="58.135460" rx="21.705734" ry="35.187248" 
+	style="fill-opacity:0.5; fill-rule:evenodd; fill:lime; stroke-width:0.829162; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:lime" />
+<line x1="26.493807" y1="59.665340" x2="26.493807" y2="59.665340" 
+	style="stroke-width:1.658324; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:16.318726; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 20.109766 78.023903)"
+	>A</text>
+<line x1="71.820480" y1="15.808765" x2="71.820480" y2="15.808765" 
+	style="stroke-width:1.658324; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:16.318726; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 73.097290 14.788845)"
+	>B</text>
+<line x1="48.199539" y1="57.625500" x2="48.199539" y2="57.625500" 
+	style="stroke-width:1.658324; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:16.318726; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 41.815498 56.605579)"
+	>C</text>
+</svg>

@@ -261,6 +261,7 @@ Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellem
 - **Linux : AppImage** (08/11/2026) : `diffusion/linux/construire-appimage.sh` (linuxdeploy), 36 Mo, et script facultatif `integrer-geoplangeospace.sh` (menu, icône, association `.g2w`/`.g3w`). Voir `diffusion/LISEZMOI.md`.
 - AppImage complétée (08/11/2026) : dialogues natifs GTK (greffon de thème Qt `gtk3`), exemples UTF-8 inclus et menu **Fichier → Exemples…** (nouveau, `GfenPrin`), 42 Mo.
 - **Windows** (09/11/2026) : compilation croisée depuis Linux, 32 bits, interface native win32, `diffusion/windows/construire-windows.sh` → zip de 3 Mo (exe de 7 Mo, exemples). Deux corrections : fenêtres mères créées avant `Application.Initialize` (refusé par l'interface Windows) et noms de fichiers accentués en paramètre (`ParamStrUTF8`). Vérifié sous wine (relevé complet) ; pas encore sur un vrai Windows. Installateur Inno Setup plus tard.
+- **Aide** (09/11/2026) : les 9 fichiers `.hlp` d'origine (Geoplan, Geospace, Geoplan-Geospace ; français, anglais, allemand) convertis en pages HTML dans `aide/` : décompilation par helpdeco, puis `outils/aide/hlp2html.py` (une page par sujet, sommaire, index alphabétique avec filtre, définitions en bulles, images WMF en SVG). `WinHelp` ouvre la page du numéro de contexte (`contextes.txt`) dans le navigateur par défaut ; aide anglaise pour l'italien. Incluse dans l'AppImage et le zip Windows. Le texte reste celui de 2008 (menus Windows d'origine).
 
 **Ordre de grandeur total : 2 à 3 mois à temps partiel.** La phase 6 est la plus incertaine.
 
@@ -309,7 +310,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
   - Vérifié : chaque fichier, converti de CP1252 en UTF-8, est identique à son homologue de `Exemples UTF8/` aux octets NUL près. 146 originaux contiennent des octets `#0` (l'ancien programme écrit des chaînes à zéro terminal), qui ont été retirés des versions UTF-8. La lecture doit les ignorer.
   - `test.g2w` n'existe qu'en UTF-8.
 - **API des DLL `gp32`/`ge32` abandonnée** (et avec elle `geoplan.dll`/`Geospace.dll`) : un seul exécutable. Les fonctions exportées restent des procédures Pascal appelées directement. Un pilotage externe éventuel passera par la ligne de commande.
-- **Aide différée.**
+- **Aide différée** (faite le 09/11/2026, voir la phase 10).
   - Pendant le portage, `WinHelp` est remplacé par une souche qui affiche « aide non disponible » en **conservant les numéros de contexte** (28 appels `HELP_CONTEXT`, 8 `HELP_INDEX`).
   - Conversion `.hlp` → HTML plus tard, en tâche séparée : décompilation avec `helpdeco` (à compiler, sources `.rtf`/`.hpj` introuvables), puis ouverture des pages avec `OpenURL`.
 

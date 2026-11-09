@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expressions (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Les expressions</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Dans Geoplan, toute donnée numérique ou vectorielle est écrite sous forme d'expression.</b></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Une expression numérique définit un nombre, une expression vectorielle définit un vecteur.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Exemples d'expressions numériques: 2, 2+3, -2x+3y, f(x)+f(2), 2dist(A,B)-vec(i)&amp;vec(v))</p>
+<p style="text-indent:18px">Exemples d'expressions vectorielles: 2vec(i), 2vec(i)+f(3)vec(j), xvec(v), 2dist(A,B)vec(v), </p>
+<p style="text-indent:18px">(les variables x et y, la fonction f, les vecteurs i et v et les points A et B doivent être déjà créés)</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Au clavier, une expression s'écrit en ligne. </b></p>
+<p style="text-indent:18px">Elle peut contenir des ''espaces'' sauf dans la saisie des bornes d'un intervalle, où l'espace est utilisé comme séparateur.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Dans les rappels, elles sont dessinées de la manière usuelle. Dans une boîte de dialogue, lorsque la ligne active (rouge) contient une expression, l'appui sur le bouton <b>E</b> permet de la voir en écriture mathématique.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Pour définir une expression, on peut utiliser :</p>
+<p style="text-indent:18px"><span class="tab"></span>- tous les nombres,</p>
+<p style="text-indent:18px"><span class="tab"></span>- tous les points, vecteurs, variables numériques, fonctions, suites (déjà créés),</p>
+<p style="text-indent:18px"><span class="tab"></span>- les opérations et fonctions numériques usuelles.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Il faut respecter quelques conventions d'écriture et de syntaxe :</p>
+<p style="text-indent:18px"><span class="tab"></span>- l'argument d'une fonction doit être mis entre parenthèses : sin(x+pi/2), ln(1+ y), exp(t),</p>
+<p style="text-indent:18px"><span class="tab"></span>- utiliser <b>x^y</b> pour élever x à la puissance y (taper un espace derrière la touche ^),</p>
+<p style="text-indent:18px"><span class="tab"></span>- la valeur absolue de x est notée <b>abs(x)</b>,</p>
+<p style="text-indent:18px"><span class="tab"></span>- la racine carrée de x est notée <b>rac(x)</b> ou <b>sqrt(x)</b>,</p>
+<p style="text-indent:18px"><span class="tab"></span>- la distance de deux points, M et N par exemple, est notée <b>dist(M,N)</b> ou <b>MN</b> s'il n'existe pas de variable s'appelant MN,</p>
+<p style="text-indent:18px"><span class="tab"></span>- utiliser <b>vec(u)</b> pour le vecteur <img class="img-c" src="images/bm73.svg" width="12" height="15" style="width:0.90em;height:1.13em" alt=""> et <b>vec(A,B)</b> pour le vecteur <img class="img-c" src="images/bm74.svg" width="21" height="19" style="width:1.58em;height:1.43em" alt="">,</p>
+<p style="text-indent:18px"><span class="tab"></span>- la norme du vecteur <img class="img-c" src="images/bm75.svg" width="11" height="20" style="width:0.83em;height:1.50em" alt=""> est notée <b>norm(vec(u))</b>,</p>
+<p style="text-indent:18px"><span class="tab"></span>- le produit scalaire de deux vecteurs est noté &amp; : <b>vec(A,B)&amp;vec(j)</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">La<b> barre d'outils</b> en bas de chaque boîte de dialogue <img class="img-c" src="images/bm76.svg" width="305" height="29" style="width:22.88em;height:2.18em" alt=""> permet d'obtenir directement : le nombre ð, les vecteurs et quelques fonctions ou opérations mentionnées ci-dessus. L'utilisateur n'a plus qu'à remplacer les arguments proposés par ceux de son choix.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="2nhsgwe.html">liste des fonctions usuelles</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

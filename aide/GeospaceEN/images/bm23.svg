@@ -1,0 +1,35 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 345" preserveAspectRatio="none" width="768" height="345">
+<desc>wmf2svg</desc>
+<line x1="10.421566" y1="141.154297" x2="161.603775" y2="141.154297" 
+	style="stroke-width:9.653015; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 10.421566 121.440002)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.012657 121.440002)"
+	>B</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 10.421566 308.725739)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 86.012657 308.725739)"
+	>C</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 218.297073 210.154282)"
+	>=</text>
+<line x1="341.132599" y1="141.154297" x2="643.497009" y2="141.154297" 
+	style="stroke-width:9.653015; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 341.132599 121.440002)"
+	>7</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 416.723724 121.440002)"
+	>.</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 492.314819 121.440002)"
+	>1</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 567.905884 121.440002)"
+	>1</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 341.132599 308.725739)"
+	>6</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 416.723724 308.725739)"
+	>.</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 492.314819 308.725739)"
+	>4</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:157.714294; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 567.905884 308.725739)"
+	>1</text>
+</svg>

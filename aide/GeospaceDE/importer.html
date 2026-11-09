@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerische Werte importieren (an/aus) (Abschnitt von STEUERN)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="jhmg_o.html">◀ Zurück</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Numerische Werte importieren (an/aus)</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(Menü Steuern)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Wenn mehrere Figuren aktiviert sind, kann man die Werte bestimmter Variablen von einer Figur zu einer anderen übertragen. Eine Figur ist entweder nur exportierend (<i>importieren aus</i>) oder beides ex- und importierend (<i>importieren an</i>). Jede offene Figur exportiert die Werte ihrer freien oder gebundenen Variablen zu jeder "importierenden" Figur.</p>
+<p style="text-indent:18px">Eine Figur wird effektiv "importierend", wenn man die Option <i>Importieren</i> des Menüs <i>Steuern</i> der Figur anklickt. Jede ihrer freien nicht beschränkten (d.h. ohne Intervall), numerischen Variablen bekommt den Wert einer "exportierten" Variablen, die den gleichen Namen trägt, falls sie existiert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Beispiel:</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Figur 1: Ein freier Punkt A, seine x-Koordinate a, seine y-Koordinate b, seine z-Koordinaten c im Koordinatensystem <b>Rxyz</b>.</p>
+<p style="text-indent:18px"><span class="tab"></span>Figur 2: Die Ebene E mit der Gleichung  aX + bY = c  im Koordinatensystem Rxyz.</p>
+<p style="text-indent:18px"><span class="tab"></span>Die Figur 2 ist "importierend".</p>
+<p style="text-indent:18px">Wenn man den Punkt A der Figur 1 bewegt, wird die Ebene der Figur 2 verändert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Man kann die folgenden Konfigurationen haben:</p>
+<p style="text-indent:18px"><span class="tab"></span>- keine Übertragung : jede Figur hat einen <i>ausgeschalteten</i> Import (die entsprechenden Menüs sind nicht abgehakt).</p>
+<p style="text-indent:18px"><span class="tab"></span>- ein einfacher Import: eine Figur hat einen <i>angeschalteten</i> Import (ein entsprechendes Menü wird abgehakt), und die importierende Figur enthält eine freie nicht begrenzte Variable mit dem gleichen Namen, wie eine Variable einer exportierenden Figur.</p>
+<p style="text-indent:18px"><span class="tab"></span>- ein doppelter Import: zwei Figuren haben einen <i>angeschalteten</i> Import (entsprechende Menüs werden abgehakt), und die beiden importierenden Figuren enthalten eine oder mehrere Variable, die die Regeln von Import/Export respektieren.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Konflikte können geschehen, wenn mehrere Figuren enthalten eine Variable, die den gleichen Namen hat wie eine Variable einer importierenden Figur.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span>Menü <a href="2n7d_ib.html">Steuern</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

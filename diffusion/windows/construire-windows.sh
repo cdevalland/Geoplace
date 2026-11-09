@@ -79,6 +79,7 @@ DOSSIER="$SORTIE/windows/$NOM"
 rm -rf "$SORTIE/windows"; mkdir -p "$DOSSIER"
 cp "$RACINE/bin/GeoplanGeospace.exe" "$DOSSIER/"
 cp -r "$RACINE/exemples/utf8" "$DOSSIER/exemples"   # menu Fichier → Exemples
+cp -r "$RACINE/aide" "$DOSSIER/aide"               # menu Aide (pages HTML)
 cp "$RACINE/Licence_CeCILL_V2.1-fr.txt" "$DOSSIER/"
 cp "$RACINE/diffusion/windows/LISEZMOI.txt" "$DOSSIER/"
 ( cd "$SORTIE/windows" && rm -f "$SORTIE/GeoplanGeospace-windows.zip" && zip -q -r -9 "$SORTIE/GeoplanGeospace-windows.zip" "$NOM" )

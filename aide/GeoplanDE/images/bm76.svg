@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 305 512" preserveAspectRatio="none" width="305" height="512">
+<desc>wmf2svg</desc>
+<path d="M-135.555557,-273.436157 A144.027771,166.759262 0 0,1 152.500000,-315.125977 "
+	style="fill:none; stroke-width:18.894676; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="211.805557" y1="122.617119" x2="296.527771" y2="122.617119" 
+	style="stroke-width:18.894676; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="279.583313" y1="18.392565" x2="279.583313" y2="122.617119" 
+	style="stroke-width:18.894676; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:333.518555; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 8.472222 435.290710)"
+	>A</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:333.518555; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 160.972229 435.290710)"
+	>B</text>
+</svg>

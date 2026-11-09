@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualisation parameters of a figure (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="15vwxuj.html">◀ Previous</a> <a href="yns7h4.html">Next ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Visualisation parameters of a Geospace figure</b></span></p>
+<p class="vide" style="text-align:center">&nbsp;</p>
+<p style="text-indent:18px">We call <b>virtual model</b> the mathematical object of the space which is obtained from the figure for the actual values of its variables.</p>
+<p style="text-indent:18px">So we obtain on the screen a representation of the virtual model : its projection on the plane of the screen. In fact, the drawing that we can see is only obtained from a part of the virtual model formed by the <b>drawn</b> objects and limited to the <a class="surgissant" href="gisezg.html" data-surgissant="gisezg.html">visibility domain</a> of the figure, inside the interior of a convex object or to an isolated plane.</p>
+<p style="text-indent:18px">Moreover, you can change the aspect of the objects that appear on screen by many ways. Some changing are individual, they concern the <b>style</b> of each object (color, opacity, etc.) but some are global , you can :</p>
+<p style="text-indent:18px"><span class="tab"></span>- rotate the virtual model ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- translate it by modifying its position parameters ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- enlarge ("<b>&gt;</b>" key) or reduce ("<b>&lt;</b>" key) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- use an orthogonal or an oblique projection ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- change the visualisation mode of the figure (wire mode, opaque mode with or without dotted hidden parts) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- display it with thick drawing.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>1 - Views</b></p>
+<p style="text-indent:18px">Every objects of the figure are relative to the pre-defined coordinate system <b>Rxyz</b>, you can show or hide it with the item <b>Display Rxyz coordinate system</b> of the <b>Showing</b> menu (<b>CAP R</b> is a keyboard shortcut).</p>
+<p style="text-indent:18px"><b>Rxyz</b> can rotate relatively to an <a class="surgissant" href="7ae_n..html" data-surgissant="7ae_n..html">absolute coordinate system</a> of the space, this rotation is defined by three angles. The virtual model, and the traces (if there are some) rotate with <b>Rxyz</b>. The rotation parameters can be changed with :</p>
+<p style="text-indent:18px"><span class="tab"></span><b>- mouse</b> (the cursor becomes <img class="img-c" src="images/bm92.svg" width="20" height="25" style="width:1.50em;height:1.88em" alt="">)<b> :</b> by moving the mouse and keeping the <b>right button</b> pressed, you can cause a rotation of <b>Rxyz</b> around an axis which is a line parallel to the screen, orthogonal to the moving of the mouse and passing through the origin of <b>Rxyz</b> ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>keyboard :</b> by pressing on the keys <b>CAP arrows</b>, <b>Pgup</b> or <b>Pgdown</b>, you can rotate <b>Rxyz </b>around an axis which is horizontal, vertical or perpendicular to the plane of the screen. You also can change the value of the angle elementary rotation by pressing on <b>CTRL +</b> or <b>CTRL -</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">By pressing on <b>CTRL F1</b> you can recover the initial view of <b>Rxyz</b> (also accessible by the <b>Initial view</b> item of the <b>Views</b> menu).</p>
+<p style="text-indent:18px">With the <b>Views</b> menu, you can obtain particular views by fixing a <b>front plane</b> or all the 1000 memorised last views. It is also possible to create <b>Change of view commands</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2 - Positions</b></p>
+<p style="text-indent:18px">You can change the position of <b>o</b> (origin point of both<b> Rxyz</b> and the absolute coordinate system) on the screen. This position is fixed by the two parameters of position, modifying these parameters cause a parallel to the screen moving of the virtual model. This can be done with :</p>
+<p style="text-indent:18px"><span class="tab"></span><b>- mouse</b> (the cursor becomes <img class="img-c" src="images/bm93.svg" width="24" height="26" style="width:1.80em;height:1.95em" alt="">)<b> :</b> by moving the mouse and keeping simultaneously the <b>right button</b> and the <b>CTRL</b> key pressed, you can cause a translation of <b>Rxyz</b> and the absolute coordinate system ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>keyboard :</b> by pressing on the keys <b>CAP CTRL arrows</b>, you cause the translation.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>3 - Projections</b></p>
+<p style="text-indent:18px">Default is the orthogonal projection on the plane of the screen.</p>
+<p style="text-indent:18px">You can also use an oblique projection whose direction is controlled by two parameters : the coordinates, in the plane of the screen, of the projection of a unit vector orthogonal with this plane and directed forward. </p>
+<p style="text-indent:18px"><b>Example :</b></p>
+<p style="text-indent:18px">ABCDEFGH is a cube of center o and edge 4, the faces ABCD and EFGH are parallel to the plane <b>ozx</b> which is the front plane.</p>
+<div class="tableau"><table><tr><td style="width:246px"><p style="text-indent:18px">orthogonal projection </p></td><td style="width:293px"><p style="text-indent:18px">oblique projection with parameters (1 , -0.5)</p></td></tr><tr><td style="width:246px"><p style="text-indent:18px"><img class="img-c" src="images/bm94.svg" width="158" height="150" style="width:11.85em;height:11.25em" alt=""></p></td><td style="width:293px"><p style="text-indent:18px"><img class="img-c" src="images/bm95.svg" width="225" height="195" style="width:16.88em;height:14.63em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">For changing the mode of projection, use <b>Oblique projection</b> and <b>Oblique projection parameters</b> items of the <b>Views</b> menu. It is also possible to create <b>Oblique projection commands</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4 – Visualisation modes</b></p>
+<p style="text-indent:18px">There are three modes accessible from the <b>Showing</b> menu :</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>wire</b>, an object cannot hide another ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>opaque with dotted hidden parts</b>, the parts of the objects which are hidden by solid, polygons or circles with <a class="surgissant" href="if2zfa.html" data-surgissant="if2zfa.html">opaque style</a> are drawn with dotted lines ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>opaque without dotted hidden parts</b> (default mode), the parts of the objects which are hidden by solids, polygons or circles with opaque style are not drawn.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="vues.html">Views</a> menu</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="669p0je.html">Showing</a> menu</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="commande.html">Command</a> sub-menu of <a href="creer.html">Create</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Close">
+<div class="contenu-surgissant" data-page="7ae_n..html"><p style="text-indent:18px">The <span style="color:#0000ff"><b>absolute coordinate system of space</b></span> has the same origin <b>o</b> as <b>Rxyz</b>, its first axis is horizontal and directed forward, its second axis is horizontal from left to right, its third axis is vertical from down to up.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="gisezg.html"><p style="text-indent:18px">The <span style="color:#0000ff"><b>visibility domain</b></span> is a big cube attached to the <b>Rxyz</b> coordinate system whose dimensions depend on the dimensions of the window. The drawing of the objects are limited to this domain.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="if2zfa.html"><p style="text-indent:18px">Some objects (solids, development of polyhedrons, convex polygons and circles) can have the style :</p>
+<p style="text-indent:18px"><span class="tab"></span>- opaque (<b>O</b>) hatched or not (the opacity is effective if the figure is in <b>opaque mode)</b> ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- non opaque (<b>NO</b>) (they are not concerned by the visualisation mode).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Default is non opaque, you can change the style of an object by using the <b>Style box</b>.</p>
+<p style="text-indent:18px">Moreover, an opaque object loose its opacity capability if it is clipped inside a convex.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

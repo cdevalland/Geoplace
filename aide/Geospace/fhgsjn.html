@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilotage d&#x27;un objet libre (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Pilotage d'un objet libre</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">On peut <b>piloter</b> les points libres et les variables numériques. Tous les objets qui en dépendent seront modifiés en conséquence.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Les points libres peuvent être pilotés à la souris ou au clavier. Les variables numériques (non dessinables) sont pilotées au clavier.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Pour piloter à la souris</b> un point libre, on le sélectionne en cliquant dessus. Si le curseur devient <img class="img-c" src="images/bm81.svg" width="29" height="22" style="width:2.18em;height:1.65em" alt=""> on peut alors déplacer le point avec la souris en maintenant le bouton gauche enfoncé.</p>
+<p style="text-indent:18px"><b>Pour piloter au clavier</b>, on sélectionne l'objet à piloter en passant par le menu <i>Piloter</i> puis on modifie sa valeur à l'aide des flèches du clavier. On peut changer les <a class="surgissant" href="14om_oa.html" data-surgissant="14om_oa.html">paramètres du pilotage</a> au clavier (choix du pas, choix d'un pilotage bouclé ou non bouclé pour une variable entière ou non, dans un intervalle) dans le menu <i>Piloter</i>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Les règles régissant le mouvement d'un point libre sont les suivantes :</b></p>
+<p style="text-indent:18px">On peut, en cas de pilotage au clavier, passer en mode Trace pour mieux les comprendre. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">1) <b>Point libre de l'espace</b> </p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté à la souris, il suit le mouvement de la souris sur l'écran en restant dans un plan parallèle à l'écran. </p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté au clavier, on déplace le point parallèlement aux axes du repère Rxyz :</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>selon oy (axe des ordonnées) avec les flèches ''droite et gauche'',</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>selon oz (axe des cotes) avec les flèches ''haut et bas'',</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>selon ox (axe des abscisses) avec les touches ''pg up'' et ''pg down''. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">2) <b>Point libre à coordonnées entières</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté à la souris, il se déplace dans le plan de coordonnées (lié au repère dans lequel le point est défini) qui est le plus de face : deux des coordonnées seulement sont modifiées de manière à ce que le déplacement du point sur l'écran soit le plus important possible, on ne réalise donc un déplacement précis qu'en mettant de face le plan dans lequel on souhaite agir.</p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté au clavier, les règles sont les mêmes que pour un point libre dans l'espace.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">3) <b>Point libre dans un plan</b> </p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté à la souris, il se déplace dans le plan en suivant le mouvement de la souris ; il est impossible de déplacer un point à la souris si le plan est perpendiculaire au plan de l'écran (''sur la tranche'') ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté au clavier, on déplace le point avec les flèches du clavier parallèlement aux axes du repère du plan choisi par le logiciel. Ce repère est orthonormal sauf si le plan est défini par trois points qui définissent alors le repère.</p>
+<p style="text-indent:18px">Remarque : si le plan est presque perpendiculaire à l'écran, il vaut mieux éviter de déplacer le point à la souris. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">4) <b>Point libre sur une droite, un segment, une demi-droite, un cercle ou un arc</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté à la souris, il se déplace sur son support en suivant le mouvement de la souris,</p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté au clavier, on déplace le point sur son support avec les flèches du clavier. </p>
+<p style="text-indent:18px">Remarque : on ne peut pas déplacer à la souris un point libre sur une droite (demi-droite ou segment) perpendiculaire au plan de l'écran.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">5) <b>Point libre dans un polygone convexe</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté à la souris, il se déplace à l'intérieur du polygone en suivant le mouvement de la souris,</p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté au clavier, on déplace le point avec les flèches du clavier parallèlement aux axes du repère du plan du polygone choisi par le logiciel.</p>
+<div class="tableau"><table><tr><td style="width:406px"><p style="text-indent:18px">Si un appui sur une touche tend à le placer à l'extérieur, en M' par exemple, la position suivante est le point M intersection du polygone et de [GM'], G étant l'isobarycentre des sommets du polygone.</p></td><td style="width:132px"><p class="vide" style="text-indent:18px">&nbsp;</p><p style="text-indent:18px"><img class="img-c" src="images/bm82.svg" width="143" height="96" style="width:10.73em;height:7.20em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">6) <b>Point libre sur une sphère</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- s'il est piloté à la souris, il se déplace en restant sur la même demi-sphère (visible ou cachée) en suivant le mouvement de la souris ;</p>
+<div class="tableau"><table><tr><td style="width:378px"><p style="text-indent:18px"><span class="tab"></span>- s'il est piloté au clavier,</p><p style="text-indent:18px"> * avec les flèches horizontales, on déplace le point à latitude constante, l'axe Sud-Nord de la sphère étant parallèle à oz et de même sens,</p><p style="text-indent:18px"> * avec les flèches verticales, on déplace le point à longitude constante avec arrêt aux pôles.</p></td><td style="width:231px"><p style="text-indent:18px"><img class="img-c" src="images/bm83.svg" width="225" height="214" style="width:16.88em;height:16.05em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Le dernier objet sélectionné reste pilotable par le clavier tant qu'il n'est pas remplacé par un autre ou supprimé de la sélection.</b> On peut voir quel est cet objet par l'article <i>piloter au clavier</i> du menu <i>Piloter</i>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Lorsqu'on pilote un objet, on peut demander la trace de certains objets dessinables.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="piloter.html">Piloter</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="113q624.html">Point libre</a> </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="14om_oa.html"><p style="text-indent:18px">Tout objet libre (variable numérique ou point) est muni de <span style="color:#0000ff"><b>paramètres de pilotage au clavier</b></span>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Une <b>variable numérique</b> dispose d'un <b>pas de pilotage</b> absolu qui correspond au déplacement élémentaire.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un <b>point libre</b> dispose d'une <b>unité de référence</b> qui peut être l'unité de longueur Uxyz ou une autre (longueur du cercle pour un point sur cercle, longueur du segment pour un point sur segment ou demi-droite...) et d'un <b>pas de pilotage</b> relatif à l'unité choisie (par exemple si le pas vaut 0.01 le déplacement élémentaire est 0.01*unité de référence).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Les valeurs par défaut de ces paramètres dépendent du type de l'objet.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

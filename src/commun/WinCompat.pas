@@ -331,7 +331,7 @@ function CreateMetafile(lpszFile: PChar): HDC;
 function CloseMetafile(DC: HDC): THandle;
 function GetEnhMetaFileHeader(hemf: THandle; cbBuffer: LongWord; lpemh: Pointer): LongWord;
 
-{ ---------- Aide [SOUCHE : aide différée, numéros de contexte conservés] ---------- }
+{ ---------- Aide [OK : pages HTML converties de l'aide WinHelp, voir WinHelp] ---------- }
 const
   HELP_CONTEXT = $0001;
   HELP_QUIT = $0002;
@@ -1437,12 +1437,129 @@ procedure TAideClipboard.SetAsHandle(AFormat: Word; AData: PtrUInt);
 begin
 end;
 
-{ ---------- Aide (souche) ---------- }
-function WinHelp(AWnd: HWND; lpszHelp: PChar; uCommand: LongWord; dwData: PtrUInt): Boolean;
+{ ---------- Aide ---------- }
+{ L'aide WinHelp d'origine (.hlp) est convertie en pages HTML (outils/aide), rangées dans
+  aide/<nom du fichier .hlp>/ : une page par sujet, index.html (sommaire) et contextes.txt
+  (numéro d'aide du programme → page). WinHelp ouvre la page dans le navigateur par défaut. }
+
+function DossierAide: string;
+var
+  Base: string;
 begin
-  if uCommand <> HELP_QUIT then
-    Application.MessageBox('L''aide n''est pas encore disponible dans cette version.', 'Aide', 0);
+  Base := ExtractFilePath(ExpandFileName(ParamStr(0)));
+  { AppImage et installation Linux : ../share/geoplangeospace/aide ; Windows : à côté de
+    l'exe ; compilation dans le dépôt : bin/../aide }
+  Result := Base + '..' + PathDelim + 'share' + PathDelim + 'geoplangeospace' + PathDelim + 'aide';
+  if DirectoryExists(Result) then exit(ExpandFileName(Result));
+  Result := Base + 'aide';
+  if DirectoryExists(Result) then exit(ExpandFileName(Result));
+  Result := Base + '..' + PathDelim + 'aide';
+  if DirectoryExists(Result) then exit(ExpandFileName(Result));
+  Result := '';
+end;
+
+{ Dossier de l'aide demandée, sans tenir compte de la casse (les noms viennent du code
+  d'origine, écrit pour Windows). '' si absent. }
+function DossierDeLAide(const Racine, Nom: string): string;
+var
+  F: TSearchRec;
+begin
+  Result := '';
+  if DirectoryExists(Racine + PathDelim + Nom) then
+    exit(Racine + PathDelim + Nom);
+  if FindFirst(Racine + PathDelim + '*', faDirectory, F) = 0 then
+  try
+    repeat
+      if ((F.Attr and faDirectory) <> 0) and SameText(F.Name, Nom) then
+        exit(Racine + PathDelim + F.Name);
+    until FindNext(F) <> 0;
+  finally
+    FindClose(F);
+  end;
+end;
+
+{ Page de l'aide associée à un numéro de contexte (contextes.txt : « numéro page.html »). }
+function PageDuContexte(const Dossier: string; Numero: PtrUInt): string;
+var
+  Lignes: TStringList;
+  i, p: Integer;
+  Ligne: string;
+begin
+  Result := '';
+  if not FileExists(Dossier + PathDelim + 'contextes.txt') then exit;
+  Lignes := TStringList.Create;
+  try
+    Lignes.LoadFromFile(Dossier + PathDelim + 'contextes.txt');
+    for i := 0 to Lignes.Count - 1 do
+    begin
+      Ligne := Trim(Lignes[i]);
+      p := Pos(' ', Ligne);
+      if (p > 1) and (Ligne[1] <> '#') and (StrToIntDef(Copy(Ligne, 1, p - 1), -1) = Int64(Numero)) then
+        exit(Trim(Copy(Ligne, p + 1, MaxInt)));
+    end;
+  finally
+    Lignes.Free;
+  end;
+end;
+
+{ adresse file:// d'un chemin local (C:\x → file:///C:/x, /x → file:///x), espaces codés }
+function AdresseFichier(const Chemin: string): string;
+var
+  i: Integer;
+  c: Char;
+begin
+  Result := '';
+  for i := 1 to Length(Chemin) do
+  begin
+    c := Chemin[i];
+    if c = '\' then Result := Result + '/'
+    else if c in [' ', '%', '#', '?'] then Result := Result + '%' + IntToHex(Ord(c), 2)
+    else Result := Result + c;
+  end;
+  if (Result <> '') and (Result[1] = '/') then Result := 'file://' + Result
+  else Result := 'file:///' + Result;
+end;
+
+function WinHelp(AWnd: HWND; lpszHelp: PChar; uCommand: LongWord; dwData: PtrUInt): Boolean;
+var
+  Racine, Nom, Langue, Dossier, Page: string;
+begin
   Result := True;
+  if uCommand = HELP_QUIT then exit;
+  Nom := ChangeFileExt(ExtractFileName(StrPas(lpszHelp)), '');
+  { anciens noms des aides de Geoplan (GP32) et de Geospace (GE32) }
+  if SameText(Copy(Nom, 1, 4), 'GP32') then Nom := 'Geoplan' + Copy(Nom, 5, MaxInt)
+  else if SameText(Copy(Nom, 1, 4), 'GE32') then Nom := 'Geospace' + Copy(Nom, 5, MaxInt);
+  Racine := DossierAide;
+  Dossier := '';
+  if Racine <> '' then
+  begin
+    Dossier := DossierDeLAide(Racine, Nom);
+    { langue sans aide (italien) : aide anglaise, à défaut française }
+    Langue := UpperCase(Copy(Nom, Length(Nom) - 1, 2));
+    if (Dossier = '') and ((Langue = 'IT') or (Langue = 'ES')) then
+    begin
+      Nom := Copy(Nom, 1, Length(Nom) - 2);
+      Dossier := DossierDeLAide(Racine, Nom + 'EN');
+      if Dossier = '' then Dossier := DossierDeLAide(Racine, Nom);
+    end;
+  end;
+  if Dossier = '' then
+  begin
+    Application.MessageBox('Cette aide n''est pas disponible.', 'Aide', 0);
+    exit;
+  end;
+  Page := '';
+  if uCommand = HELP_CONTEXT then
+    Page := PageDuContexte(Dossier, dwData);
+  if (Page = '') or not FileExists(Dossier + PathDelim + Page) then
+    Page := 'index.html';
+  Page := Dossier + PathDelim + Page;
+  { le fichier, sinon son adresse file:// (gestionnaire web du système) }
+  if not OpenDocument(Page) then
+    if not OpenURL(AdresseFichier(Page)) then
+      Application.MessageBox(PChar('Le navigateur n''a pas pu être ouvert. Page de l''aide :'
+        + LineEnding + Page), 'Aide', 0);
 end;
 
 { ---------- Impression d'un mémo ---------- }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines, curves (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="178w6uj.html">◀ Previous</a> <a href="wvbjg.html">Next ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Lines</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">The only three pre-defined lines are <b>ox</b>, <b>oy</b> and <b>oz</b>, the axes (which are lines with coordinate systems) of the coordinate system <b>Rxyz</b>.</p>
+<p style="text-indent:18px">You cannot create "free line" but you can create a :</p>
+<p style="text-indent:18px"><span class="tab"></span>- straight line (defined by two points, parallel, perpendicular to a plane or a line, bisector, image line by geometric transformation, defined by a point and a vector, line with a coordinate system or named line defined by two points) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- ray (defined by two points or named defined by two points) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- segment (defined by two points or named defined by two points) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- planar <a class="surgissant" href="154irv9.html" data-surgissant="154irv9.html">convex</a> polygon (defined by its vertices, section of a polyhedron by a plane, image of a polygon, regular polygon or convex hull of a set of points and polygons all in the same plane).</p>
+<p style="text-indent:18px"><span class="tab"></span>- circle (defined by plane center and radius, by plane center and point, by axis and point, circumcircle, incircle, section of a sphere by a plane, intersection of two spheres) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- arc of a circle ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- curve (locus of a point, graph of a function, parametric curve) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- <a class="surgissant" href="j0oppp.html" data-surgissant="j0oppp.html">meshing</a> (of a locus of a point with 2 pilots or of the graph of a 2-variables function).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">It is possible to apply the <a class="surgissant" href="if2zfa.html" data-surgissant="if2zfa.html">opaque style</a> to polygons and circles.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="ligne.html">Line</a> sub-menu of <a href="creer.html">Create</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="15vwxuj.html">Geospace objects</a><span style="font-variant:small-caps"> </span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Close">
+<div class="contenu-surgissant" data-page="154irv9.html"><p style="text-indent:18px">An object like a solid or a polygon is <span style="color:#0000ff"><b>convex</b></span> if, for every couple of point (A, B) of the object, the segment [AB] is contained in the interior of the object.</p>
+<p style="text-indent:18px">Spheres, cylinders, regular polyhedrons, circles are convex.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="if2zfa.html"><p style="text-indent:18px">Some objects (solids, development of polyhedrons, convex polygons and circles) can have the style :</p>
+<p style="text-indent:18px"><span class="tab"></span>- opaque (<b>O</b>) hatched or not (the opacity is effective if the figure is in <b>opaque mode)</b> ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- non opaque (<b>NO</b>) (they are not concerned by the visualisation mode).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Default is non opaque, you can change the style of an object by using the <b>Style box</b>.</p>
+<p style="text-indent:18px">Moreover, an opaque object loose its opacity capability if it is clipped inside a convex.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="j0oppp.html"><p>Let be u a real variable in the interval  [a, b] and v a real variable in the interval [c, d]. If x, y and z are functions of u and v, the point with coordinates (x, y, z) describes a surface when u and v vary.</p>
+<p>When u is fixed and v varies, the point describes a curve on the surface and similarly when v is fixed and u varies. When u takes n values, regularly distributed from a to b, this give a network of curves and similarly when v takes p values regularly distributed from c to d.</p>
+<p>Th np points of the surface corresponding to these values of u and v are the points of a meshing of the surface. Such a meshing may be represented by these points but also by the segments joining these points following the curves of the network (default option).</p>
+<p class="vide">&nbsp;</p>
+<p>Two choices are proposed for the creation of a meshing : locus of a point with two pilots or graph of a two-variables function.</p>
+<p>In the first case, the two pilots must be "one-dimensioned and limited" as are a free numeric variable in an interval, a free point on a segment, on a circle or on an arc of circle (but not on a sphere or in a polygon). The numerical variables of the above description are those which define the position of each pilot.</p>
+<p>In the second case, the variables u and v are simply the x- and the y-coordinate ; the coordinates of the point of the surface are (x, y, f(x, y)). This case is a peculiar case of the first one, but it was distinguished for the sake of commodity for the user.</p>
+<p class="vide">&nbsp;</p>
+<p>As it is for all representations in Geospace, changing of views allowes to see better the surface on which the mesching is drawn.</p>
+<p class="vide">&nbsp;</p>
+<p class="vide">&nbsp;</p></div>
+</div>
+</body>
+</html>

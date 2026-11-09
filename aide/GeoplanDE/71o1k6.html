@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatierung eines Textes;deutlichere Anzeige</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">GEOPLAN Hilfe</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="18ht7wd.html">◀ Zurück</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Formatierung eines Textes</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Die Software ermöglicht die Formatierung einer Text, der in einer <b>Anzeige</b> oder in dem <b>Kommentar</b> zur Figur eingefügt werden muss.</p>
+<p> Der Zeichen <i>$</i> führt eine Veränderung des Stils oder der Farbe ein; die verschiedenen Möglichkeiten sind:</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<div class="tableau"><table><tr><td style="width:264px"><p style="text-indent:18px">Stil Veränderung nach“$“<br></p></td><td style="width:283px"><p style="text-indent:18px">Farbe Veränderung<br></p></td></tr><tr><td style="width:264px"><p><code>m normal </code><br><code>i </code><i><code>Kursivdruck</code></i><br><code>g </code><b><code>Fettdruck</code></b><br><code>J </code><b><i><code>Kursiv-Fettdruck</code></i></b><br><code>S </code><code>untergestrichelt</code><br><code>I </code><i><code>Kursivdruck untergestrichelt</code></i><br><code>G </code><b><code>Fettdruck untergestrichelt</code></b><br><code>B </code><span style="text-decoration:line-through"><code>durchgestrichelt</code></span><code> </code><br></p></td><td style="width:104px"><p><span style="font-size:1.20em">b blanc</span><br><span style="font-size:1.20em">r </span><span style="font-size:1.20em;color:#ff0000">rot</span><br><span style="font-size:1.20em">k </span><span style="font-size:1.20em;color:#0000ff">blau</span><br><span style="font-size:1.20em">y </span><span style="font-size:1.20em;color:#ffff00">gelb</span><br><span style="font-size:1.20em">v </span><span style="font-size:1.20em;color:#00ff00">grün</span><br><span style="font-size:1.20em">p </span><span style="font-size:1.20em;color:#ff00ff">rosa</span><br><span style="font-size:1.20em">c </span><span style="font-size:1.20em;color:#00ffff">himmelblau</span><br><span style="font-size:1.20em">q </span><span style="font-size:1.20em;color:#c0c0c0">grau</span><br></p></td><td style="width:170px"><p><span style="font-size:1.20em">n schwarz</span><br><span style="font-size:1.20em">R </span><span style="font-size:1.20em;color:#800000">dunkel rot</span><br><span style="font-size:1.20em">K </span><span style="font-size:1.20em;color:#000080">dunkel blau</span><br><span style="font-size:1.20em">Y </span><span style="font-size:1.20em;color:#808000">dunkel gelb</span><br><span style="font-size:1.20em">V </span><span style="font-size:1.20em;color:#008000">dunkel grün</span><br><span style="font-size:1.20em">P </span><span style="font-size:1.20em;color:#800080">dunkel rosa</span><br><span style="font-size:1.20em">C </span><span style="font-size:1.20em;color:#008080">dunkel himmelblau</span><br><span style="font-size:1.20em">Q </span><span style="font-size:1.20em;color:#808080">dunkel grau</span><br></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Beispiel</b>: Formatierung des Textes „ Vorsicht, die Quadratwurzel von x ist nicht gültig, wenn x negativ ist“ :</p>
+<p style="text-align:center">"$rVorsicht: $g$k\rac(x)\ $m$n ist nicht gültig, wenn $g$kx$m$r negativ$n ist"</p>
+<p style="text-indent:18px">formatiert :</p>
+<p style="text-align:center"><img class="img-c" src="images/bm89.svg" width="415" height="27" style="width:31.13em;height:2.03em" alt=""></p>
+<p style="text-indent:18px"><b>Wichtige Bemerkung:</b> Wenn der Text Ausdrücke (zwischen zwei Backslashs) enthält, muss die Markierung $... unbedingt außerhalb des Ausdrucks sein.</p>
+<p style="text-indent:18px">An jeder Stelle des Textes, sogar in einem Ausdruck, kann man auch das Schriftzeichen ~ verwenden (es handelt sich hierbei um einen Akzent, dessen Erscheinen durch das folgende Schriftzeichen ausgelöst wird), das das folgende Zeichen im Symbolschriftformat schreibt. Dadurch gibt es zwei Möglichkeiten die Zahl p in diesen Texten zu schreiben: ~p oder \pi\. </p>
+<p style="text-indent:18px">Gewisse Ausdrücke für Menge werden vom Programm verstanden (nur beim Schreiben von Texten) und auch gezeichnet, wenn sie zwischen zwei Backslashs stehen. Dazu gehören: die Intervalle von R (die Schranken durch Komma getrennt müssen, <b>+inf</b>  für +Unendlich, <b>-inf</b>  für -Unendlich), die Vereinigung von Intervallen (indem man den <b>Großbuchstaben</b> <b>U</b> für "<i>union</i>" verwendet), R, endliche Menge von reellen Zahlen, Schnitte von Intervallen (indem man den Wort <b>inter</b> für "<i>intersection</i>" verwendet), und man darf keine Buchstaben verwenden um eine Menge zu bezeichnen.</p>
+<p style="text-indent:18px"><span style="color:#800080">Beispiele verstandener Schriftzeichen:</span></p>
+<p style="text-indent:18px"><span style="color:#800080">[-3.5 , -1.2] U [8 , 10.7]</span></p>
+<p style="text-indent:18px"><span style="color:#800080">]-inf , 2.3]</span></p>
+<p style="text-indent:18px"><span style="color:#800080">{2,3/2}</span></p>
+<p style="text-indent:18px"><span style="color:#800080">R-{0}</span></p>
+<p style="text-indent:18px"><span style="color:#800080">[1,5] inter [3,8]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Aber A inter B wird nicht verstanden. In diesem Falle kann man die Schnittsymbole des Symbolschriftformats verwenden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

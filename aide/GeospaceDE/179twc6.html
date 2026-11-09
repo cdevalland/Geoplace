@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gültigkeit eines Objektes (Kommentar)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Gültigkeit eines Objektes</b></span></p>
+<p class="vide" style="text-align:center">&nbsp;</p>
+<p style="text-indent:18px">Geospace kontrolliert, ob die Erzeugungen gültig sind oder nicht.</p>
+<p style="text-indent:18px">Geospace akzeptiert zum Beispiel die ''Zahl'' <img class="img-c" src="images/bm32.svg" width="27" height="17" style="width:2.03em;height:1.28em" alt=""> oder die Mittelsenkrechte Ebene der Strecke AA nicht.</p>
+<p style="text-indent:18px">Ein variierendes Objekt kann zum Zeitpunkt der Erzeugung ungültig sein (d.h. keinen Wert haben), später aber trotzdem existieren. Es hängt von den Werten der Variablen ab.</p>
+<p style="text-indent:18px">In diesem Fall ist die Entscheidung dem Benutzer überlassen; falls er die Erzeugung bestätigt, wird das Objekt erzeugt. Es kommt aber in den <b>Erinnerungen</b> mit dem Vorzeichen <b>xx </b>vor: was « <b>Objekt zur Zeit nicht gültig</b> » bedeutet.</p>
+<p style="text-indent:18px">Ein Objekt, dessen Erzeugung zu diesem Zeitpunkt gültig ist, kann ungültig werden, wenn die Variablen, von denen es abhängt, andere Werte annehmen.</p>
+<p style="text-indent:18px">Beispiele:</p>
+<p style="text-indent:18px">- falls x eine Variable ist, kann <img class="img-c" src="images/bm33.svg" width="21" height="17" style="width:1.58em;height:1.28em" alt=""> erzeugt werden und gleichzeitig noch nicht existieren, falls x zum Zeitpunkt der Erzeugung negativ ist.</p>
+<p style="text-indent:18px">- falls A und B zwei freie Punkte sind, existiert die Mittelsenkrechte Ebene der Strecke AB, wenn beide Punkte aufeinander liegen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Ein ungültiges Objekt wird nicht gezeichnet. Alle Objekte, die von einem ungültigen Objekt abhängen, sind ebenfalls ungültig.</p>
+<p style="text-indent:18px">Es kann passieren, dass Geospace nicht entdeckt, dass manche Objekte wie <img class="img-c" src="images/bm34.svg" width="58" height="21" style="width:4.35em;height:1.58em" alt=""> nie gültig werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch:</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="15vwxuj.html">Die Geospace-Objekte</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

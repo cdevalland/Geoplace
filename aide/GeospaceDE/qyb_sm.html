@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Befehl für iterative Erzeugung (Abschnitt von ERZEUGEN)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="1jkjg_x.html">◀ Zurück</a> <a href="1nt2mpp.html">Weiter ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Befehl für iterative Erzeugung</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(Menü Erzeugen)</span></p>
+<p class="vide" style="text-align:center">&nbsp;</p>
+<p style="text-indent:18px">Der <a class="surgissant" href="18gagut.html" data-surgissant="18gagut.html">Befehl</a> für iterative Erzeugung ermöglicht eine Folge von Erzeugungen auszuführen, die vom gleichen Algorithmus stammen.</p>
+<p style="text-indent:18px"><b>Beispiel</b> : Sie können den blauen Text kopieren um diesen Befehl für iterative Erzeugung zu probieren.</p>
+<div class="tableau"><table><tr><td style="width:368px"><p style="text-indent:18px">Text der linksstehenden Figur (vor der Ausführung des Befehls)</p><p><span style="font-size:0.80em;color:#000080">a = 0.3</span></p><p><span style="font-size:0.80em;color:#000080">x0 = 4</span></p><p><span style="font-size:0.80em;color:#000080">y0 = 0</span></p><p><span style="font-size:0.80em;color:#000080">z0 = -4</span></p><p><span style="font-size:0.80em;color:#000080">x1 = x0cos(a)- y0sin(a)</span></p><p><span style="font-size:0.80em;color:#000080">y1 = x0sin(a)+ y0cos(a)</span></p><p><span style="font-size:0.80em;color:#000080">z1 = z0+1</span></p><p><span style="font-size:0.80em;color:#000080">A0 Punkt mit den Koordinaten (0,0,z0) im Koordinatensystem Rxyz</span></p><p><span style="font-size:0.80em;color:#000080">A1 Punkt mit den Koordinaten (0,0,z1) im Koordinatensystem Rxyz</span></p><p><span style="font-size:0.80em;color:#000080">B1 Punkt mit den Koordinaten (x0,y0,z1) im Koordinatensystem Rxyz</span></p><p><span style="font-size:0.80em;color:#000080">C1 Punkt mit den Koordinaten (x1,y1,z1) im Koordinatensystem Rxyz</span></p><p><span style="font-size:0.80em;color:#000080">Strecke [A0A1]</span></p><p><span style="font-size:0.80em;color:#000080">T1 konvexes Vieleck mit Ecken A1B1C1</span></p><p class="vide">&nbsp;</p><p><span style="font-size:0.80em;color:#000080">Cm0 (Taste S) Iteration: x1, y1, z1, A1, B1, C1, [A0A1], T1 indem x0, y0, z0, A0 durch x1, y1, z1, A1 ersetzt wird</span></p><p class="vide" style="text-indent:18px">&nbsp;</p><p style="text-indent:18px">Durch die Betätigung der Befehlstaste S werden je 8 neue Objekte erzeugt und der Text der Figur verändert sich.</p></td><td style="width:297px"><p style="text-indent:18px">Figur (nach 5 Iterationen):</p><p class="vide" style="margin-left:33px;text-indent:-14px">&nbsp;</p><p style="text-indent:18px"><img class="img-c" src="images/bm13.svg" width="211" height="229" style="width:15.83em;height:17.18em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Dieser Befehl kann weder vordefinierte Objekte, noch Befehle oder Anzeigen reproduzieren.</p>
+<p style="text-indent:18px">Dieser Befehl kann auf Objekte angewandt werden, die durch <a class="surgissant" href="1fzs_j.html" data-surgissant="1fzs_j.html">Steuerungsverbot</a> unsteuerbar sind.</p>
+<p style="text-indent:18px">Falls die Erzeugung des Befehls in der Zeitfolge der Figur nach dem Schutz oder nach dem <a class="surgissant" href="jffy2z.html" data-surgissant="jffy2z.html">Zugangsverbot</a> eines Objektes kommt, kann der Befehl nicht auf diesem Objekt angewandt werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Wurde bereits eine bestimmte Anzahl von Objekten bei jeder Betätigung auf die Befehlstaste erzeugt und wurde der Befehl selbst verändert, so ist es sinnvoll die Figur vor der ersten Benutzung des Befehls zu speichern.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Dieser Befehl ist durch die Eingabe von 3 Listen definiert:</b></p>
+<p style="text-indent:18px">- L1 : Die Liste der zu reproduzierenden Objekte: sie werden unter einem automatisch gegebenen Namen erzeugt und manche von ihren Urbildern werden ersetzt.</p>
+<p style="text-indent:18px">- L2: Die Liste der zu ersetzenden Urbilder von Objekten aus L1;</p>
+<p style="text-indent:18px">- L3: Die Liste der Objekte, die die vorherigen Objekte ersetzen sollen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Die Bedingungen sind:</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- Die Listen L1 und L2 müssen disjunkt sein: man kann nicht gleichzeitig ein Objekt ersetzen und reproduzieren;</p>
+<p style="text-indent:18px"><span class="tab"></span>- Die Listen L2 und L3 müssen die gleiche Anzahl von Elementen enthalten;</p>
+<p style="text-indent:18px"><span class="tab"></span>- Die Objekte der Listen L2 und L3 müssen sich entsprechen;</p>
+<p style="text-indent:18px"><span class="tab"></span>- Die Liste L3 ist ein Teil von L1;</p>
+<p style="text-indent:18px"><span class="tab"></span>- Jedes Objekt von L1 hat mindestens ein direktes Urobjekt in L2 oder in den Elementen von L1, die vor ihm sind, sonst wäre seine „neue“ Definition immer gleich;</p>
+<p style="text-indent:18px"><span class="tab"></span>- Jedes Objekt von L2 ist das direkte Urbild von mindestens einem Objekt von L1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Befehl für eine iterative Erzeugung kann man nicht mit anderen Befehlen zu einer Gruppe sammeln.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Dialogkasten</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span>Man gibt die Namen der Objekte ein, die in jeder Liste stehen.</p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="b9j4fm.html" data-surgissant="b9j4fm.html">Befehlstaste</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="g80n.y.html" data-surgissant="g80n.y.html">Name des Befehls</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Knopf <a class="surgissant" href="2bn6zlu.html" data-surgissant="2bn6zlu.html"> R</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span>Untermenü<b> </b><a href="376yip.html">Befehl</a> des Menüs <a href="creer.html">Erzeugen</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="18gagut.html"><p style="text-indent:18px">Ein <span style="color:#0000ff"><b>Befehl </b></span>ist ein Auftrag oder eine Folge von Aufträgen, die durch die Betätigung einer Taste aktiviert werden. Man muss dann nicht unbedingt die Menüs benutzen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="1fzs_j.html"><p style="text-indent:18px">Jedes freie Objekt kann <span style="color:#0000ff"><b>blockiert</b></span> werden, d.h. es kann nicht mehr gesteuert werden. Man benutzt dafür das Untermenü <i>Filtrieren</i> des Menüs <i>Verschiedenes</i>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="2bn6zlu.html"><p>Wenn man den<span style="color:#0000ff"> Knopf </span><span style="color:#0000ff"><b>R</b></span> anklickt bekommt man die Liste der schon erzeugten Objekte die für das Ausfüllen des aktivierten  Feldes im Dialogkasten nützlich sein können.</p>
+<p>Man kann ein Objekt der Liste der schon erzeugten Objekte auswählen, indem man es mit der Maus anklickt. Wenn man den Knopf  <b>OK</b> anklickt, wird sein Name in das aktivierte Feld des Dialogkastens kopiert und der Dialogkasten geschlossen. Falls man eine ausgewählte Zeile doppelt anklickt, wird der Name des Objektes in das aktivierte Feld eingesetzt ohne den Dialogkasten zu schließen. Das ermöglicht mehrere Namen in das gleiche Feld zu kopieren.</p>
+<p class="vide">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="b9j4fm.html"><p>Ein Befehl wird durch die Betätigung einer <span style="color:#0000ff"><b>Taste</b></span>:  ein Buchstabe, eine Zahl, ein Zeichen oder die Leertaste, oder auch durch eine <span style="color:#0000ff"><b>Tastenkombination</b></span> (z.B. die CTRL-Taste bleibt gedrückt, während eine andere Taste betätigt wird.) aktiviert.</p>
+<p>Man soll schreiben :</p>
+<p>Leertaste, falls man die Leertaste auswählt,</p>
+<p>CTRL-I, falls man die Tastenkombination CTRL+ I auswählt.</p>
+<p class="vide">&nbsp;</p>
+<p>CTRL M, CTRL B, + und – sind bei Geoplan vordefiniert, und dürfen nicht für Befehle benutzt werden.</p>
+<p>Man soll nicht die Befehlstaste mit dem Namen des Befehls vertauschen.</p>
+<p>Falls man für mehrere Befehle die gleiche Taste benutzt, werden diese Befehle bei Betätigung dieser Taste in der Reihenfolge ihrer Erzeugung alle nacheinander aktiviert. </p>
+<p style="text-indent:18px">Falls man für einen Befehl die Taste "KEINE" benutzt, wird der Befehl unerreichbar mit der Tastatur sein. Dies kann für einen Befehl praktisch sein, der von einem Befehl "Befehle Wiederholen" benutzt wird.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="g80n.y.html"><p>Der Name eines <span style="color:#0000ff"><b>Befehls</b></span> enthält maximal 4 Schriftzeichen: das erste ist ein Buchstabe, das zweite eine Zahl, ein Buchstabe oder ('), ("); das dritte und das vierte sind Zahlen oder Buchstaben. Es dürfen keine Namen der vordefinierten Funktionen verwendet werden wie: <i>min</i>, <i>max</i>, <i>norm, dist, anp, cnp, abs, cos, sin, tan, exp, ln, int, sqrt, rac, vec, et, ou, non</i>  und <i>pi</i>.</p>
+<p>Ein Name, den man aber verändern kann, wird automatisch vorgeschlagen.</p>
+<p class="vide">&nbsp;</p>
+<p>Man darf den Namen des Befehls nicht mit der Befehlstaste verwechseln.</p>
+<p class="vide">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="jffy2z.html"><p>Ein Objekt dessen <span style="color:#0000ff"><b>Zugang verboten</b></span> ist kann weder verändert noch gelöscht werden. Es erscheint nicht in den Erinnerungen und kann auch nicht für eine Erzeugung genutzt werden. Falls es frei ist kann man es mit der Tastatur nicht mehr steuern und es ist nicht mehr zuweisbar: außer es wurde mit dem Befehl für die<i> Steuerung mit der Tastatur</i> oder <i>Zuweisung</i> vor dem Zugangsverbot definiert. </p>
+<p>Es bleibt mit der Maus steuerbar.</p>
+<p class="vide">&nbsp;</p></div>
+</div>
+</body>
+</html>

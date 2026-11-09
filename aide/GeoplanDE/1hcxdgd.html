@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zusätzlichen Informationen über die Prototypen</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">GEOPLAN Hilfe</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Zusätzlichen Informationen über die Prototypen</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Es kann praktisch sein, direkt im Texteditor den Text eines Prototyps zu bearbeiten. Man kann dann einen expliziteren Dialogkasten (für die Erzeugung eines Objektes nach diesem Prototyp) bekommen, man kann den Prototyp verändern, etc. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Der Text ist folgenderweise strukturiert:</p>
+<p style="text-indent:18px"><span style="color:#800080">Anfang von </span> <span style="color:#800080">[</span>Titel des Abschnitts zum Einfügen in dem Menü <i>Erzeugen/Objekt nach Prototyp</i><span style="color:#800080">]</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Die Eingangsobjekte , oder Urbilder, als „gegebenen Objekte“ beschrieben (z.B.: M gegebener Punkt)</p>
+<p style="text-indent:18px"><span class="tab"></span>Bestimmung des Prototyps durch Geoplan-Geospace Konstruktionen</p>
+<p style="text-indent:18px"><span class="tab"></span>Das Zielobjekt</p>
+<p style="text-indent:18px"><span style="color:#800080">Beschreibung der Schnittstelle</span></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html">Mustersatz</a> (dieser Satz wird in den Erinnerungen und in dem Text der Figur erscheinen, falls ein Objekt nach diesem Prototyp erzeugt wird)</p>
+<p style="text-indent:18px"><span class="tab"></span>Satz zur Hilfe (Seine Größe ist begrenzt, und mehrere kürzen Linien sind besser als eine lange Linie)</p>
+<p style="text-indent:18px"><span style="color:#800080">Ende von</span> <span style="color:#800080">[</span>Titel des Abschnitts zum Einfügen in dem Menü <i>Erzeugen/Objekt nach Prototyp</i><span style="color:#800080">]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Man kann übrigens den entsprechenden Abschnitt von dem Menü <i>Erzeugen/Objekt nach Prototyp  </i>abziehen.  Man muss dafür den Satz "<span style="color:#000080">Prototyp durch das Menü unzugänglich " </span>vor der Beschreibung der Schnittstelle einfügen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Bemerkungen</b><b> :</b></p>
+<p style="text-indent:18px"><b>1) über Urbilder</b></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Einige Objekte von Geoplan können auf keinen Fall benutz werden für weitere Erzeugungen, und dann für die werden nicht akzeptiert als Urbild eines Prototyps. Solche Objekte sind z.B. Vielecke oder Kurven.</p>
+<p style="text-indent:18px">Andere Objekte, wie Geraden, Halbgeraden, Strecken durch zwei Punkte bestimmt werden als Urbild eines Prototyps akzeptiert nur unter der Bedingung die wurden benannt.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Eine Funktion darf als Urbild eines Prototyps  benutzt werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Beispiel , wobei eine <span style="color:#ff0000"><b>Funktion ist ein gegebenes Objekt (d.h. Urbild des Zielobjekts)</b></span>: </p>
+<p style="text-indent:18px">Mit Hilfe der logischen Funktion <a class="surgissant" href="uekyl1.html" data-surgissant="uekyl1.html">µ( )</a>, der Prototyp berechnet den größten Wert von <b>f</b>  zwischen  <b>a</b> und <b>b</b>: der numerische Algorithmus benutzt einen Schritt <b>h</b> , und vergleicht rekursiv <b>f(a+nh)</b> mit <b>f(a+(n-1)h)</b>.</p>
+<p><span style="color:#000080">Anfang von [max]</span></p>
+<p><span style="color:#000080">f gegebene Funktion</span></p>
+<p><span style="color:#000080">a gegebene reelle Zahl</span></p>
+<p><span style="color:#000080">b gegebene reelle Zahl</span></p>
+<p><span style="color:#000080">h = (b-a)/1000</span></p>
+<p><span style="color:#000080">u rekursiv definierte Folge ab 0 mit u(n)=u(n-1)µ(u(n-1)&gt;=f(a+nh))+f(a+nh)µ(u(n-1)&lt;f(a+nh)) und dem Anfangsglied f(a)</span></p>
+<p><span style="color:#000080">m = u(1000)</span></p>
+<p><span style="color:#000080">Beschreibung der Schnittstelle</span></p>
+<p><span style="color:#000080">m grösster Wert von f zwischen a und b</span></p>
+<p><span style="color:#000080">Funktion:</span></p>
+<p><span style="color:#000080">Kleiner Schrank des Intervalls:</span></p>
+<p><span style="color:#000080">Grosser Schrank des Intervalls:</span></p>
+<p><span style="color:#000080">Name des höchsten Funktionswerts:</span></p>
+<p><span style="color:#000080">Ende von [max]</span></p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px">Ein zweiter Prototyp darf auch als Urbild eines ersten Prototyps  benutzt werden..</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2) über das Zielobjekt</b></p>
+<p style="text-indent:18px">Das Zielobjekt darf noch ein freies Objekt, noch eine Gerade (bzw. Halbgerade, Strecke) durch zwei Punkte bestimmt, noch  eine Anzeige, noch ein Befehl. Im Gegensatz dazu, das Zielobjekt darf zum Beispiel eine Funktion (von 1, 2, oder 3 Variablen) oder eine Folge.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Beispiel mit <span style="color:#ff0000"><b>Funktionen als Ur- und Zielobjekt</b></span>: numerische Ableitung</p>
+<p style="margin-left:18px"><span style="color:#0000ff">Anfang von [numerische Ableitung]</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">f gegebene Funktion</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">g Funktion: x|-&gt;(f(x+0.001)-f(x))/0.001</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Beschreibung der Schnittstelle</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">g numerische Ableitung von f</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Funktion:</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Name der Ableitungsfunktion:</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ende von [numerische Ableitung]</span></p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px"><b>3) über den Mustersatz</b></p>
+<p style="text-indent:18px">Man hat im Prinzip eine große Freiheit, aber sollen vermieden werden  Begriffen, die zu ähnlich wie einer vorgegebene Erzeugungssatz von Geoplan oder wie der Mustersatz eines anderen Prototyps. Das ist wichtig für den Benutzer wie für das Programm, das muss den Text analysieren.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4) über die Prototypen, deren Zielobjekte Funktionen sind</b></p>
+<p style="text-indent:18px">Das Zielobjekt eines Prototyps kann eine ausdruckslos Funktion sein, z.B. wenn die Funktion durch eine numerische Variable und eine geometrische Konstruktion erzeugt wird.</p>
+<p style="text-indent:18px">Beispiel mit einer <span style="font-size:0.90em;color:#ff0000"><b>ausdruckslos Funktion (durch eine geometrische Konstruktion erzeugt) als Zielobjekt</b></span><span style="font-size:0.90em">: </span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Anfang von [Kotangente]</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">x Lokale Variable</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">D Gerade mit der Gleichung Y=1 (Koordinatensystem Roxy)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">C Kreis mit dem Mittelpunkt o und dem Radius 1 (Längenmass Uoxy)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">M Punkt auf dem Kreis C, Winkel /ox: x (Bogenmass)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">T Schnittpunkt der Geraden (oM) und D</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">y x-Koordinate von T (Koordinatensystem Roxy)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Beschreibung der Schnittstelle</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">f  Kotangente Funktion</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Name der Funktion:</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Besondere Hilfe nicht geschrieben.</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ende von [Kotangente]</span></p>
+<p class="vide">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="margin-left:18px">In diesem letzten Prototyp, im Gegensatz zu den anderen, der Mustersatz (<span style="color:#0000ff">f  Kotangente Funktion</span>) muss nicht unbedingt mit den Namen des letzten erzeugten Objektes anfangen (d.h. der steht direkt vor der Linie <span style="color:#0000ff">Beschreibung der Schnittstelle</span>, hier "y"). Das ist logisch: y ist nicht die Funktion, da die Funktion ordnet die lokale Variable x zu y.</p>
+<p style="text-indent:18px">Die lokale Variable ist kein Urbild. Zwei Objekte durch diesen Prototyp sind genau die selben Objekte, außer ihrer Namen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Der Abschnitt <i>Prototyp erzeugen</i> des Menüs <i>Verschiedenes</i> ist unreichend für die Erzeugung des Prototyps „Kotangente“.  Man muss ihn entweder direkt schreiben im Texteditor, oder durch die entsprechenden Menüs erzeugen eine numerische Variable <i>x</i>, dann <i>y</i> bauen, dann den Abschnitt <i>Prototyp erzeugen</i> benutzen. Das würde diesen Text geben.</p>
+<p style="margin-left:18px"><span style="color:#0000ff">Anfang von [Kotangente]</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">x gegebene reelle Zahl</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">D Gerade mit der Gleichung Y=1 (Koordinatensystem Roxy)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">C Kreis mit dem Mittelpunkt o und dem Radius 1 (Längenmass Uoxy)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">M Punkt auf dem Kreis C, Winkel /ox: x (Bogenmass)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">T Schnittpunkt der Geraden (oM) und D</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">y x-Koordinate von T (Koordinatensystem Roxy)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Beschreibung der Schnittstelle</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">y Bild von x durch Funktion Kotangente</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Urbild 1 (Reelle Zahl):</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ergebnis (Reelle Zahl):</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Besondere Hilfe nicht geschrieben.</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ende von [Kotangente]</span></p>
+<p class="vide">&nbsp;</p>
+<p style="margin-left:18px">Man durch den Texteditor ersetzt "<span style="color:#0000ff"> x gegebene reelle Zahl</span><span style="color:#000080"> "</span> durch "<span style="color:#0000ff">x lokale Variable</span><span style="color:#000080">"</span>, löscht die Linie "<span style="color:#0000ff"> Urbild 1 (Reelle Zahl):</span><span style="color:#000080">"</span>, ersetzt "<span style="color:#0000ff"> y Bild von x durch Funktion Kotangente</span><span style="color:#000080">"</span> durch "<span style="color:#0000ff">f Funktion Kotangente</span><span style="color:#000080">"</span>  und "<span style="color:#0000ff"> Ergebnis (Reelle Zahl):</span><span style="color:#000080">"</span> durch <span style="color:#000080">"</span><span style="color:#0000ff">Name der Funktion:</span><span style="color:#000080">".</span></p>
+<p style="text-indent:18px">Dieses Beispiel ist nicht die Konstruktion eines neuen Typs, der wurde „Funktionen“ erzeugen. Es ist nur die Konstruktion eines Typs von einer Variablen, die zur einer anderen Variablen Funktionsweise verbunden ist. Das ist kräftiger als eine Erzeugung eines einfachen Ausdrucks wie u = 1/tan(a), der durch den Abschnitt <i>algebraische Berechnung</i> des Menüs <i>Erzeugen/numerisch</i> erzeugt sein kann. </p>
+<p style="text-indent:18px">Man praktisch wieder entdeckt einer unter die gründlichen Prinzipe des mathematischen Formalismus. <i>Funktion</i> und <i>Ausdruck</i> sind zwei verschiedene Wörter, die beschreiben zwei verschiedene (jedoch verbundene) Konzepte. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="prototype.html">Die Prototypen</a> (allgemeines)</p>
+<p style="text-indent:18px"><span class="tab"></span>Menü <a href="2dpkzi1.html">Text der Figur bearbeiten</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="uekyl1.html"><p style="text-indent:18px"><span style="color:#0000ff"><b>Die Funktion µ</b></span></p>
+<p style="text-indent:18px"><b>Beispiele:</b> </p>
+<p style="text-indent:30px">µ(x&lt;3) ist gleich 1, falls x&lt;3 wahr ist  und 0 sonst ; </p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) nimmt den Wert 1 an, wenn die beiden Bedingungen erfüllt sind.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) nimmt den Wert 1 an, wenn zumindest eine von der beiden Bedingungen erfüllt ist.</p>
+<p style="text-indent:18px">Ihr Argument ist  irgendein Ausdruck, der die Werte "wahr " oder "falsch" annehmen kann.</p>
+<p style="text-indent:18px">Die Funktion µ nimmt den Wert 0 an, falls ihr Argument falsch ist, und 1 sonst. Die Operatoren " et" (d.h. und), "ou" (d.h. oder) und "non" (d.h. nicht) dürfen im Ausdruck vorkommen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Benutzungsbeispiele:</b></p>
+<p style="text-indent:18px">Definition einer Funktion auf einem Intervall: die Funktion f , definiert durch:</p>
+<p style="text-indent:18px">f(x) = x²/µ(-5&lt;x&lt;4), wird eigentlich auf  ]-5 4[ definiert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Definition einer Funktion auf verschiedenen Intervallen: die Funktion f , definiert durch:</p>
+<p style="text-indent:18px"> f(x) =  x + 1, falls  x &lt; 3, und  f(x) = 7 – x sonst, schreibt man als f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Um an/aus-schalten der Anzeige eines Objektes, abhängig von Variablen der Figur. Z.B. wenn man erzeugt den Punkt B als Bildung des Punktes A durch die Verschiebung des Vektors vec(i)/µ(dist(I,H)&lt;0.1), dann wird B ungültig solange wie den Abstand zwischen I und H größer als 0.1 bleibt.</p>
+<p style="text-indent:18px"><b>Vorsicht:</b></p>
+<p style="text-indent:18px">Manchmal muss man "den richtigen Trick" finden, um das was, man möchte, mit Hilfe der Funktion µ aufzuschreiben.</p>
+<p style="text-indent:18px"> Z.B.: um die Umkehrfunktion von f(x)=x*abs(x) zu bekommen, genügt es nicht f als </p>
+<p style="text-indent:18px">f(x)=rac(x)*µ(x&gt;=0)-rac(-x)*µ(x&lt;0) zu schreiben, weil dieser Ausdruck für keinen Wert von x definiert ist.</p>
+<p style="text-indent:18px">Man könnte aber sie bestimmen durch </p>
+<p style="text-indent:18px">f(x)=rac(x*µ(x&gt;=0))-rac(-x*µ(x&lt;0)) </p>
+<p style="text-indent:18px">oder durch</p>
+<p style="text-indent:18px"> f(x)=(µ(x&gt;=0)-µ(x&lt;0))*rac(abs(x))</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p style="text-indent:18px">Ein Mustersatz muss:</p>
+<p style="text-indent:18px"><span class="tab"></span>- mit dem Namen des Zielobjektes anfangen,</p>
+<p style="text-indent:18px"><span class="tab"></span>- die Liste <b>aller</b> Anfangsobjekte enthalten, welche durch Wörter oder ein Komma (das Leerzeichen reicht nicht aus) getrennt müssen, außer den Punktnamen, die man zusammenstellen kann.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Wörter enthalten, die den Satz verständlich machen (insbesondere in der Erinnerungen)</p>
+<p style="text-indent:18px"><span class="tab"></span>- sich von den anderen Sätze, die die Software benutzt, unterscheiden, um Missverständnisse zu vermeiden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

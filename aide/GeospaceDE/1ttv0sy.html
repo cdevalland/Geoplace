@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wechselwirkung zwischen den Figuren eines Dokumentes (Beschreibung)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="91lt_n.html">◀ Zurück</a> <a href="prototype.html">Weiter ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Kommunikation zwischen mehreren Figuren</b></span></p>
+<p class="vide" style="text-align:center">&nbsp;</p>
+<p style="text-indent:18px">Wenn sich mehrere Geoplan oder Geospace-Figuren in demselben Dokument oder in derselben Anwendung befinden (z. B. Html Seite, Word Datei, Geoplan-Geospace-Dokument oder Visual Basic Datei), kann man einige Variabelenwerte einer Figur mit den Werten einer anderen austauschen.</p>
+<p style="text-indent:18px">Jede aktive Figur exportiert die Werte ihrer freien oder gebundenen numerischen Variablen zu jeder « importierenden » Figur </p>
+<p style="text-indent:18px">Eine Figur wird « importierend », wenn man die Option <i>Importieren</i> des Menüs <i>Steuern</i> der Figur aktiviert. Jede freie numerische und nicht beschränkte Variable bekommt dann den Wert einer « exportierten » Variable, die den gleichen Namen trägt (falls so eine Variable existiert). Ferner erscheint der Satz <b>Import aktiv</b> im Text der Figur.</p>
+<p style="text-indent:18px"><b>Beispiel:</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Figur 1: ein freier Punkt M in der Ebene oxy, mit Abszisse a und Ordinate b im Koordinatensystem Rxyz.</p>
+<p style="text-indent:18px"><span class="tab"></span>Figur 2: die parametrische Kurve c durch X = acos(t), Y = asin(t) und Z = bt im Koordinatensystem Rxyz.</p>
+<p style="text-indent:18px"><span class="tab"></span>Die Figur 2 ist die « importierende ».</p>
+<p style="text-indent:18px"><span class="tab"></span>Wenn man den Punkt M der Figur 1 steuert, wird die Kurve c der Figur 2 verändert</p>
+<p style="text-indent:18px">Es wird empfohlen zu vermeiden, dass mehrere « exportierende Variablen » den gleichen Namen wie eine « importierende » haben.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch:</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Menü <a href="2n7d_ib.html">Steuern</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

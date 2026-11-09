@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maillage défini comme lieu d&#x27;un point (article de CREER)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="4grmed.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Maillage d'un lieu d'un point à deux pilotes</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(menu Créer)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Cet article permet de créer et tracer un <a class="surgissant" href="j0oppp.html" data-surgissant="j0oppp.html">maillage</a> du lieu d'un point dépendant de deux pilotes (points libres ou variables numériques) lorsque ces objets décrivent leurs ensembles de référence.</p>
+<p style="text-indent:18px">Les objets libres appelés ''<b>pilotes</b>'' doivent être :</p>
+<p style="text-indent:18px"><span class="tab"></span>soit un point libre sur un segment ou un cercle ou un arc de cercle,</p>
+<p style="text-indent:18px"><span class="tab"></span>soit une variable numérique libre dans un intervalle.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Par défaut, le maillage est tracé en <a class="surgissant" href="1r9otqp.html" data-surgissant="1r9otqp.html">style</a> ''points liés''. On peut le modifier en utilisant la boîte de style (en particulier on peut obtenir le tracé de lignes de niveau pour l'un des deux paramètres).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Boîte de dialogue</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>Nombre des valeurs : écriture d'une <a class="surgissant" href="1h9m5dc.html" data-surgissant="1h9m5dc.html">expression</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Nom du <a class="surgissant" href="k4tvo0.html" data-surgissant="k4tvo0.html">maillage</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Le bouton<a class="surgissant" href="boutonr.html" data-surgissant="boutonr.html"> R</a> et <a class="surgissant" href="boutone.html" data-surgissant="boutone.html">E</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="13slng5.html">Redéfinition</a> d'un objet</p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="maillage.html">Maillage</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="2nhsgwe.html">Liste</a> des fonctions usuelles.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="1h9m5dc.html"><p style="text-indent:18px">Une <span style="color:#0000ff"><b>expression</b></span> s'écrit en ligne. </p>
+<p style="text-indent:18px">Elle peut contenir des ''espaces'' sauf lorsque l'espace est utilisé comme séparateur (c'est le cas par exemple pour les bornes d'un intervalle).</p>
+<p style="text-indent:18px">Si la ligne active (en rouge) de la boîte de dialogue contient une expression, le bouton <b>E</b> la ''traduit'' en écriture mathématique usuelle et signale si l'écriture est incorrecte ce qui permet de vérifier si on a bien écrit ce que l'on souhaitait.</p>
+<p style="text-indent:18px"><b>Quelques règles</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>un vecteur s'écrit obligatoirement vec( ) ; ex : vec(i), vec(A,C), A et C étant des points ;</p>
+<p style="text-indent:18px"><span class="tab"></span>la distance entre deux points, A et B par exemple, s'écrit dist(A ,B ) ou AB (s'il n'existe pas de variable s'appelant AB) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>la norme d'un vecteur ; ex : norm(vec(u)) pour ||<img class="img-c" src="images/bm64.svg" width="11" height="20" style="width:0.83em;height:1.50em" alt="">|| ; </p>
+<p style="text-indent:18px"><span class="tab"></span>le produit scalaire de deux vecteurs ; ex : vec(i )&amp;vec(A,B) pour<img class="img-c" src="images/bm65.svg" width="11" height="20" style="width:0.83em;height:1.50em" alt=""><b>.</b> <img class="img-c" src="images/bm66.svg" width="20" height="27" style="width:1.50em;height:2.03em" alt=""> ;</p>
+<p style="text-indent:18px"><span class="tab"></span>le produit vectoriel de deux vecteurs (ex : vec(A,B)§vec(C,D) pour <img class="img-c" src="images/bm67.svg" width="43" height="17" style="width:3.23em;height:1.28em" alt="">) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>l'argument d'une fonction numérique est mis entre parenthèses (ex : sin(pi/6), exp(a), g(b) a et b étant des variables et g une fonction) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>''x puissance y'' s'écrit x^y (^ est une touche à retardement qu'il faut faire suivre d'un espace) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>exponentielle s'écrit exp( ), racine carrée rac( ).</p>
+<p style="text-indent:18px"><b>Dans une expression, </b>on peut utiliser :</p>
+<p style="text-indent:18px"><span class="tab"></span>- les nombres, les objets prédéfinis,</p>
+<p style="text-indent:18px"><span class="tab"></span>- les points, variables numériques, suites, vecteurs et fonctions déjà créés, </p>
+<p style="text-indent:18px"><span class="tab"></span>- les opérations et fonctions numériques usuelles, la fonction µ (voir la liste en annexe)</p>
+<p style="text-indent:18px">La<b> barre d'outils</b> du bas de la boîte de dialogue permet d'obtenir directement : le nombre ð, les vecteurs et quelques fonctions ou opérations mentionnées ci-dessus. L'utilisateur n'a plus qu'à remplacer les arguments proposés par ceux de son choix.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="1r9otqp.html"><p style="text-indent:18px">Les points d'un maillage peuvent être:</p>
+<p style="text-indent:18px">- liés en traits fins (option par défaut) ou en traits épais,</p>
+<p style="text-indent:18px">- non liés (fins ou épais),</p>
+<p style="text-indent:18px">- liés selon des lignes de niveau du premier paramètre en traits fins ou épais,</p>
+<p style="text-indent:18px">- liés selon des lignes de niveau du deuxième paramètre en traits fins ou épais.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="boutone.html"><p style="text-indent:18px">En appuyant sur le<span style="color:#0000ff"> bouton </span><span style="color:#0000ff"><b>E</b></span>, on obtient l'écriture mathématique de l'expression de la ligne active de la boîte de dialogue.</p>
+<p style="text-indent:18px">Les erreurs suivantes sont signalées : calcul reconnu comme toujours impossible, utilisation d'un nom inconnu, incompatibilité entre le type des objets et les opérations mises en jeu.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="boutonr.html"><p style="text-indent:18px">En appuyant sur le<span style="color:#0000ff"> bouton </span><span style="color:#0000ff"><b>R</b></span>, on obtient les rappels des objets utiles à la ligne active de la boîte de dialogue.</p>
+<p style="text-indent:18px">On peut sélectionner un objet de cette liste à l'aide de la souris. Si l'on appuie sur le bouton<b> OK,</b> son nom sera recopié dans la ligne active et la boîte contenant les rappels sera fermée. Si l'on double-clique sur la ligne sélectionnée, le nom de l'objet est recopié dans la ligne active mais la boîte des rappels n'est pas refermée ce qui permet de recopier plusieurs noms sur une même ligne.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="j0oppp.html"><p>Soient u une variable réelle dans l'intervalle [a, b] et v une variable réelle dans l'intervalle [c, d]. Si x, y et z sont fonctions de u et v, le point de coordonnées (x, y, z) décrit une surface dans l'espace lorsque u et v varient.</p>
+<p>Quand u est fixé, le point décrit une courbe sur la surface lorsque v varie ; il en est de même quand v est fixé et que u varie. Quand on prend un ensemble de n valeurs régulièrement espacées de a à b pour u, on obtient donc une famille de n courbes. De même avec v en prenant p valeurs régulièrement espacées de c à d.</p>
+<p>Les np points de la surface correspondants aux valeurs de u et de v ainsi choisies forment les points d'un maillage de la surface. Un tel maillage peut être représenté par ces points mais aussi en joignant ces points par des segments en suivant les courbes du réseau (option par défaut).</p>
+<p class="vide">&nbsp;</p>
+<p>Deux choix sont proposés pour la création d'un maillage : lieu d'un point avec deux pilotes ou graphe d'une fonction à deux variables.</p>
+<p>Dans le premier cas, les deux pilotes doivent être "à une dimension et bornés", comme une variable libre dans un intervalle, un point libre sur un segment, sur un cercle ou sur un arc de cercle (mais pas sur une sphère ou dans un polygone). Les variables numériques u et v de la description ci-dessus sont celles définissant les positions de chaque pilote.</p>
+<p>Dans le deuxième cas, les variables u et v sont simplement l'abscisse et l'ordonnée, le point de la surface étant le point de coordonnées (x, y, ,f(x, y)). On aurait pu faire entrer ce cas dans le premier, mais il est séparé pour des raisons de commodité pour l’utilisateur.</p>
+<p>Comme dans toutes les représentations faites par Geospace mais de manière encore beaucoup plus nette ici, ce sont les changements de vue qui permettent de voir la surface grâce au maillage qu'elle porte.</p>
+<p class="vide">&nbsp;</p>
+<p class="vide">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="k4tvo0.html"><p style="text-indent:18px">Le nom d'un <span style="color:#0000ff"><b>maillage</b></span> est constitué d'au plus quatre caractères, le premier étant une lettre , le deuxième un chiffre ou une lettre ou les caractères prime (') ou seconde (''), les troisième et quatrième des chiffres ou des lettres. De plus, il ne peut contenir le nom d'une fonction prédéfinie soit <i>min</i>, <i>max</i>, <i>norm, dist, anp, cnp, abs, cos, sin, tan, exp, ln, int, sqrt, rac, vec, et, ou, non</i> et <i>pi</i>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

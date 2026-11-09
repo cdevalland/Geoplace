@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validité d&#x27;un objet (commentaire)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Validité d'un objet</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Geoplan contrôle la <b>validité</b> des créations.</p>
+<p style="text-indent:18px">Par exemple, il refuse de créer le ''nombre'' <img class="img-c" src="images/bm70.svg" width="27" height="17" style="width:2.03em;height:1.28em" alt=""> ou la médiatrice du segment AA.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un objet variable peut être non valide (c'est-à-dire ne pas avoir de valeur) au moment de la création mais être susceptible d'exister selon les valeurs des variables dont il dépend.</p>
+<p style="text-indent:18px">Dans ce cas un choix est offert à l'utilisateur ; si celui-ci confirme sa demande de création, celle-ci est effectuée et l'objet créé apparaît dans les rappels précédé du signe <b>xx</b> qui signifie ''<b>objet actuellement non valide</b>''.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un objet valide à la création peut devenir non valide selon les valeurs des variables.</p>
+<p style="text-indent:18px">Exemples :</p>
+<p style="text-indent:18px">- si x est une variable, <img class="img-c" src="images/bm71.svg" width="21" height="17" style="width:1.58em;height:1.28em" alt=""> peut être créé et ne pas exister au moment de la création si x<i> </i>est alors négatif.</p>
+<p style="text-indent:18px">- si A et B sont deux points libres, la médiatrice du segment AB n'existe pas si A et B sont confondus.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un objet non valide n'est évidemment pas dessiné et tous les objets qui l'utilisent sont eux-mêmes non valides.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Il se peut que Geoplan ne détecte pas que certains objets tels que <img class="img-c" src="images/bm72.svg" width="58" height="21" style="width:4.35em;height:1.58em" alt=""> ne sont jamais valides.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="15vwxuj.html">Les objets Geoplan</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

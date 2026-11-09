@@ -1,0 +1,39 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 338" preserveAspectRatio="none" width="768" height="338">
+<desc>wmf2svg</desc>
+<line x1="8.998083" y1="192.922363" x2="720.301086" y2="192.922363" 
+	style="stroke-width:7.415937; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 8.998083 122.768784)"
+	>f</text>
+<polyline points="126.245834,3.507679 
+	110.612793,38.584476 102.796280,73.661270 102.796280,101.722702 110.612793,136.799500 
+	126.245834,171.876297 "
+	style="stroke-width:7.415937; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 141.878876 122.768784)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 204.410995 178.891647)"
+	>1</text>
+<polyline points="274.759644,3.507679 
+	298.209198,38.584476 306.025726,73.661270 306.025726,101.722702 298.209198,136.799500 
+	274.759644,171.876297 "
+	style="stroke-width:7.415937; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 337.291779 122.768784)"
+	>+</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 399.823914 122.768784)"
+	>g</text>
+<polyline points="524.888184,3.507679 
+	501.438599,38.584476 493.622131,73.661270 493.622131,101.722702 501.438599,136.799500 
+	524.888184,171.876297 "
+	style="stroke-width:7.415937; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 532.704712 122.768784)"
+	>x</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 595.236816 178.891647)"
+	>2</text>
+<polyline points="673.401978,3.507679 
+	689.035034,38.584476 696.851562,73.661270 696.851562,101.722702 689.035034,136.799500 
+	673.401978,171.876297 "
+	style="stroke-width:7.415937; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:112.245743; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 337.291779 312.183472)"
+	>2</text>
+</svg>

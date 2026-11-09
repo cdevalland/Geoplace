@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indice du premier terme nul d&#x27;une suite (article de CREER)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="11q19.6.html">◀ Précédent</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Indice du premier terme nul d’une suite</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(menu Créer)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Cet article permet de créer un nombre qui est, lorsqu’il existe, l’indice du premier terme nul d’une suite déjà créée (lorsqu’il n’existe pas, ou lorsqu’il est supérieur à 30 000, l’objet est non valide).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Exemple d’utilisation</b> : Localisation d'un zéro de fonction à l’aide de la <a class="surgissant" href="uekyl1.html" data-surgissant="uekyl1.html">fonction logique µ</a>, dont on rappelle qu'elle s'applique aux relations pour donner <b>0</b> pour <b>faux</b> ou <b>1</b> pour <b>vrai</b>.</p>
+<p style="text-indent:18px">Soit <b>f</b> une fonction continue sur <b>[a,b]</b>. On cherche si la fonction a un zéro dans l'intervalle <b>[a,b]</b>. On cherche donc un nombre <b>c</b> de <b>[a,b]</b> tel que <b>f(a)f(c) ≤ 0</b>. Une méthode (approchée) consiste à avancer par petits pas à partir de <b>a</b> et s'arrêter quand la fonction a changé de signe. Le pas est par exemple <b>h = (b-a)/1000</b><br>On cherche donc le premier entier <b>n</b> tel que<b> f(a)f(a+nh) ≤ 0 et a+nh ≤ b</b>, soit encore <b>µ(f(a)f(a+nh) &gt; 0 et a+nh ≤ b) = 0</b>.<br>On définit la suite <b>u</b> par :<br><span style="color:#000080">u suite définie à partir de 0 par u(n)=µ(f(a+nh)f(a)&gt;0 et a+nh &lt;= b)</span><br>Cette suite devient nulle quand <b>f(a)f(a+nh) ≤ 0</b> ou quand <b>a+nh</b> a dépassé <b>b</b> :<br><span style="color:#000080">n indice du premier terme nul de la suite u</span><br><span style="color:#000080">c = a+nh</span><br>Remarque : s'il n'y a pas de zéro dans l'intervalle, alors <b>u(n) &gt; b</b> ; on peut en tenir compte dans la définition de <b>c</b> en l'invalidant dans ce cas.<br>La définition de <b>c</b> peut être alors :<br><span style="color:#000080">c = (a+nh)/µ(u(n)&gt;b)</span><br>car le dénominateur est nul dans ce cas (puisque <b>u(n)≤ b</b> est faux).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Boîte de dialogue</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span>Nom de l'<a class="surgissant" href="h1lz16.html" data-surgissant="h1lz16.html">indice</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>Sous-menu <a href="1egqonp.html">Numérique</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="13slng5.html">Redéfinition</a> d'un objet</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="h1lz16.html"><p style="text-indent:18px">Le nom d'une<b> </b><span style="color:#0000ff"><b>variable numérique</b></span> est constitué d'au plus quatre caractères, le premier étant une lettre , le deuxième un chiffre ou une lettre ou les caractères prime (') ou seconde (''), les troisième et quatrième des chiffres ou des lettres. De plus, il ne peut contenir le nom d'une fonction prédéfinie soit <i>min</i>, <i>max</i>, <i>norm, dist, anp, cnp, abs, cos, sin, tan, exp, ln, int, sqrt, rac, vec, et, ou, non</i> et <i>pi</i>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="uekyl1.html"><p style="text-indent:18px"><span style="color:#0000ff"><b>La fonction µ</b></span><b> </b></p>
+<p style="text-indent:18px"><b>exemples : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>µ(x&lt;3) vaut 1 si x&lt;3 est vrai  et 0 sinon ; </p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) prend la valeur 1 lorsque les deux conditions sont réalisées.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) prend la valeur 1 lorsque l'une au moins des deux conditions est réalisée.</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span><span class="tab"></span></p>
+<p style="text-indent:18px">Elle a pour argument n'importe quelle relation prenant la valeur vrai ou faux. </p>
+<p style="text-indent:18px">Elle a pour résultat 0 si la relation n'est pas vérifiée et 1 si la relation est vérifiée. On peut utiliser les opérateurs et, ou et non dans l'écriture des conditions.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Exemples d'utilisation</b>:</p>
+<p style="text-indent:18px">Définir une fonction sur un intervalle: la fonction f définie par:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = x²/µ(-5&lt;x&lt;4) est définie sur ]-5 4[ .</p>
+<p style="text-indent:18px">Définir une fonction par intervalles: la fonction f définie par:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) =  x + 1 si x &lt; 3 et f(x) = 7 – x sinon, </p>
+<p style="text-indent:18px"><span class="tab"></span>s'écrit:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Faire apparaître ou disparaître des objets selon certaines valeurs des variables de la figure. Par exemple, si on crée B image de A par la translation de vecteur vec(i)/µ(dist(I,H)&lt;0.1), le point B sera non valide tant que la distance entre les points I et H sera supérieure à 0.1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Avertissement:</b></p>
+<p style="text-indent:18px">Il faut parfois trouver "la bonne astuce" pour obtenir ce que l'on veut avec la fonction µ.  Par exemple pour obtenir une fonction réciproque de la fonction définie par f(x)=xabs(x), on ne peut pas écrire:</p>
+<p style="text-indent:18px"><span class="tab"></span> f(x)=rac(x)µ(x&gt;=0)-rac(-x)µ(x&lt;0)</p>
+<p style="text-indent:18px">car cette expression n'est définie pour aucune valeur de x,</p>
+<p style="text-indent:18px">on peut écrire, par exemple,:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x)=rac(xµ(x&gt;=0))-rac(-xµ(x&lt;0)) </p>
+<p style="text-indent:18px"><span class="tab"></span>ou </p>
+<p style="text-indent:18px"><span class="tab"></span>f(x)=(µ(x&gt;=0)-µ(x&lt;0)) rac(abs(x)).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

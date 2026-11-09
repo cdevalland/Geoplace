@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les prototypes (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="1ttv0sy.html">◀ Précédent</a> <a href="1rpf6h4.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Les prototypes</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Geoplan permet de définir ses propres types d'objets : les prototypes.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un prototype est une fonction, au sens informatique du terme, qui, une fois défini, permet comme tout article du menu <i>Créer</i>, de créer un objet à partir d'autres objets.</p>
+<p style="text-indent:18px">On peut, par exemple, définir le prototype ''représentant d'un vecteur'' ( qui à partir d'un point et d'un vecteur fabrique un polygone) ou le prototype ''parabole définie par foyer et directrice'' (qui à partir d'un point et d'une droite fabrique une courbe).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Pour qu'une figure puisse utiliser un prototype, la définition de celui-ci doit être présente dans le texte de la figure. Le sous menu <i>Objet selon prototype</i> du menu <i>Créer</i> offre alors la possibilité de créer directement par boîte de dialogue des objets de ce type.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">On peut définir un prototype :</p>
+<p style="text-indent:18px"><span class="tab"></span>- à partir d'une figure en utilisant l'article <i>Définir un prototype</i> du menu <i>Divers</i>, </p>
+<p style="text-indent:18px"> <span class="tab"></span>- ou directement par l'éditeur du texte de la figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Exemple : texte définissant le prototype ''Représentant d'un vecteur'' suivi d'un exemple d'utilisation :</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>Début du texte définissant le prototype et titre de l'article de menu correspondant</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Début de [Représentant d'un vecteur]</span></p>
+<p style="text-indent:18px"><i>Les objets de départ </i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">M point donné</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">vec(u) vecteur donné</span></p>
+<p style="text-indent:18px"><i>Définition du prototype. M, u, N, P, Q et F sont des variables muettes </i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">N image de M par la translation de vecteur vec(u)</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">P image de M dans la similitude (centre N angle 40 (degré) rapport 1/(3NM) (unité de longueur Uoxy))</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Q image de P par la symétrie d'axe (MN)</span></p>
+<p style="text-indent:18px"><i>Le résultat(on peut imposer sa couleur qui sera alors la même pour tous les objets créés selon ce prototype):</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">F polygone MNQNPN</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Dessin de F: bleu</span></p>
+<p style="text-indent:18px"><i>Il est maintenant nécessaire de dire comment utiliser ce prototype.</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Description de l'interface</span></p>
+<p style="text-indent:18px"><i>Phrase</i><span style="color:#008000"><i> </i></span><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html"><i>modèle</i></a><i> (phrase de rappel et phrase utilisée dans un texte de figure), F, M et u sont des variables muettes.</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">F représentant de vec(u) d'origine M</span></p>
+<p style="text-indent:18px"><i>Phrases d'invite de la boîte de dialogue de l'article "Représentant d'un vecteur".</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Origine du représentant:</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Vecteur représenté:</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Nom du représentant:</span></p>
+<p style="text-indent:18px"><i>Texte d'une aide éventuelle. Elle est de taille limitée, les passages à la ligne sont à prévoir.</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">L'objet réalisé est un simple polygone</span></p>
+<p style="text-indent:18px"><i>Fin du texte définissant le prototype</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Fin de [Représentant d'un vecteur]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>La boîte de dialogue associée est la suivante :</i></p>
+<p style="text-indent:18px"><img class="img-c" src="images/bm77.svg" width="408" height="183" style="width:30.61em;height:13.73em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>Fragment de texte d'une figure Geoplan utilisant le prototype ''représentant de vecteur''</i></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">A point libre</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre A, paramètres: -6.3063, -3.7044</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">B point libre</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre B, paramètres: -3.3516, 1.6758</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">F1 représentant de vec(A,B) d'origine A</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">C point libre</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Objet libre C, paramètres: 3.59415, -1.96245</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">F2 représentant de vec(A,C) d'origine A</span></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">F3 représentant de vec(A,B)+vec(A,C) d'origine A</span></p>
+<p style="text-indent:18px"><i>On peut changer la couleur d'un objet créé selon prototype</i></p>
+<p style="text-indent:18px"><span class="tab"></span><span style="color:#000080">Dessin de F3: rouge</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><i>On obtient:</i> <img class="img-c" src="images/bm78.svg" width="165" height="108" style="width:12.38em;height:8.10em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Les objets de départ sur lesquels peut agir un prototype sont des points, droites nommées, demi-droites nommées, segments nommés, cercles, arcs de cercle, variables réelles, transformations, vecteurs, repères, unités de longueur ou fonctions mais ni des courbes ni des objets prédéfinis.</p>
+<p style="text-indent:18px">Le résultat ne peut pas être un objet libre ni un affichage ni une commande ni une droite définie par deux points sauf si elle est nommée ni une demi-droite définie par deux points sauf si elle est nommée ni un segment défini par deux points sauf s'il est nommé.</p>
+<p style="text-indent:18px">Un prototype peut utiliser dans sa définition une variable résultat d'un autre prototype.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Article <a href="adsiic.html">Définir un prototype</a> du menu <i>Divers</i></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="1hcxdgd.html">Compléments sur les prototypes</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="2dpkzi1.html">Editer texte figure</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p style="text-indent:18px">Une phrase modèle doit :</p>
+<p style="text-indent:18px"><span class="tab"></span>- commencer par le nom de l'objet résultant,</p>
+<p style="text-indent:18px"><span class="tab"></span>- contenir la liste de <b>tous</b> les objets de départ <b>séparés les uns des autres par des mots ou des virgules</b> (<b>des espaces ne suffisent pas</b>),</p>
+<p style="text-indent:18px"><span class="tab"></span>- comporter des mots qui la rendent compréhensible (dans les rappels en particulier) </p>
+<p style="text-indent:18px"><span class="tab"></span>- être suffisamment différente des phrases utilisées par le logiciel afin d'éviter d'éventuelles confusions.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

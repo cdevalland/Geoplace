@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droite munie d&#x27;un repère (article de CREER)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="2ch6ivp.html">◀ Précédent</a> <a href="hl2jvo.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Droite munie d'un repère</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(menu Créer)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Le repère est défini par un point déjà créé et un vecteur non nul.</p>
+<p style="text-indent:18px">Le vecteur  peut avoir déjà été créé, être défini à l'aide de 2 points déjà créés ou plus généralement par une <a class="surgissant" href="2cgb1vp.html" data-surgissant="2cgb1vp.html">expression vectorielle</a>.</p>
+<p style="text-indent:18px">Il faut aussi donner le pas de graduation, nécessaire lorsqu'on choisit de <a class="surgissant" href="k7.ybd.html" data-surgissant="k7.ybd.html">graduer</a> la droite dans la boîte de style. On indique aussi les bornes du dessin, c'est à dire de l'intervalle que décrit l'abscisse des points dessinés de la droite. Ces trois nombres sont des expressions numériques.</p>
+<p style="text-indent:18px">Si le vecteur est nul au moment de la création, le logiciel propose en général de créer quand même la droite en la déclarant actuellement non<span style="color:#008000"> </span><a class="surgissant" href="17e8jcz.html" data-surgissant="17e8jcz.html">valide</a>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Boîte de dialogue</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>Vecteur : écriture d'une <a class="surgissant" href="1h9m5dc.html" data-surgissant="1h9m5dc.html">expression </a></p>
+<p style="text-indent:18px"><span class="tab"></span>Pas de graduation, bornes du dessin : écriture d'une <a class="surgissant" href="1h9m5dc.html" data-surgissant="1h9m5dc.html">expression </a></p>
+<p style="text-indent:18px"><span class="tab"></span>Nom de la <a class="surgissant" href="_5_g6a.html" data-surgissant="_5_g6a.html">droite</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Les boutons<span style="color:#008000"> </span><a class="surgissant" href="boutonr.html" data-surgissant="boutonr.html">R</a> et <a class="surgissant" href="boutone.html" data-surgissant="boutone.html">E</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="13slng5.html">Redéfinition</a> d'un objet  </p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="droite.html">Droite</a> </p>
+<p style="text-indent:18px"><span class="tab"></span><a href="2nhsgwe.html">Liste</a> des fonctions usuelles.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="17e8jcz.html"><p style="text-indent:18px">Geospace contrôle la<span style="color:#0000ff"> </span><span style="color:#0000ff"><b>validité</b></span><span style="color:#0000ff"> </span>des créations. </p>
+<p style="text-indent:18px">Il refuse les créations qu'il arrive à reconnaître comme toujours impossibles.</p>
+<p style="text-indent:18px">En revanche, des objets peuvent ne pas exister au moment de la création mais être susceptibles d'exister selon les valeurs des variables dont ils dépendent. Dans ce cas, Geospace signale que l'objet n'est pas valide actuellement et demande confirmation de la création sauf si la configuration de Geospace interdit la création des objets non valides.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="1h9m5dc.html"><p style="text-indent:18px">Une <span style="color:#0000ff"><b>expression</b></span> s'écrit en ligne. </p>
+<p style="text-indent:18px">Elle peut contenir des ''espaces'' sauf lorsque l'espace est utilisé comme séparateur (c'est le cas par exemple pour les bornes d'un intervalle).</p>
+<p style="text-indent:18px">Si la ligne active (en rouge) de la boîte de dialogue contient une expression, le bouton <b>E</b> la ''traduit'' en écriture mathématique usuelle et signale si l'écriture est incorrecte ce qui permet de vérifier si on a bien écrit ce que l'on souhaitait.</p>
+<p style="text-indent:18px"><b>Quelques règles</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>un vecteur s'écrit obligatoirement vec( ) ; ex : vec(i), vec(A,C), A et C étant des points ;</p>
+<p style="text-indent:18px"><span class="tab"></span>la distance entre deux points, A et B par exemple, s'écrit dist(A ,B ) ou AB (s'il n'existe pas de variable s'appelant AB) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>la norme d'un vecteur ; ex : norm(vec(u)) pour ||<img class="img-c" src="images/bm64.svg" width="11" height="20" style="width:0.83em;height:1.50em" alt="">|| ; </p>
+<p style="text-indent:18px"><span class="tab"></span>le produit scalaire de deux vecteurs ; ex : vec(i )&amp;vec(A,B) pour<img class="img-c" src="images/bm65.svg" width="11" height="20" style="width:0.83em;height:1.50em" alt=""><b>.</b> <img class="img-c" src="images/bm66.svg" width="20" height="27" style="width:1.50em;height:2.03em" alt=""> ;</p>
+<p style="text-indent:18px"><span class="tab"></span>le produit vectoriel de deux vecteurs (ex : vec(A,B)§vec(C,D) pour <img class="img-c" src="images/bm67.svg" width="43" height="17" style="width:3.23em;height:1.28em" alt="">) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>l'argument d'une fonction numérique est mis entre parenthèses (ex : sin(pi/6), exp(a), g(b) a et b étant des variables et g une fonction) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>''x puissance y'' s'écrit x^y (^ est une touche à retardement qu'il faut faire suivre d'un espace) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>exponentielle s'écrit exp( ), racine carrée rac( ).</p>
+<p style="text-indent:18px"><b>Dans une expression, </b>on peut utiliser :</p>
+<p style="text-indent:18px"><span class="tab"></span>- les nombres, les objets prédéfinis,</p>
+<p style="text-indent:18px"><span class="tab"></span>- les points, variables numériques, suites, vecteurs et fonctions déjà créés, </p>
+<p style="text-indent:18px"><span class="tab"></span>- les opérations et fonctions numériques usuelles, la fonction µ (voir la liste en annexe)</p>
+<p style="text-indent:18px">La<b> barre d'outils</b> du bas de la boîte de dialogue permet d'obtenir directement : le nombre ð, les vecteurs et quelques fonctions ou opérations mentionnées ci-dessus. L'utilisateur n'a plus qu'à remplacer les arguments proposés par ceux de son choix.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="2cgb1vp.html"><p style="text-indent:18px">Une <span style="color:#0000ff"><b>expression vectorielle </b></span>a pour résultat<span style="color:#0000ff"><b> </b></span>un vecteur.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p><b>Exemples</b> : vec(u) + 2vec(A,B) pour <img class="img-c" src="images/bm61.svg" width="13" height="15" style="width:0.98em;height:1.13em" alt=""> + 2<img class="img-c" src="images/bm62.svg" width="21" height="19" style="width:1.58em;height:1.43em" alt="">, vec(A,B)§(vec(i)+vec(k)) pour <img class="img-c" src="images/bm63.svg" width="70" height="21" style="width:5.25em;height:1.58em" alt="">.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Les éléments constitutifs d'une expression vectorielle sont des objets (vecteurs, points, variables, fonctions) déjà créés ou des constantes et des fonctions usuelles.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="_5_g6a.html"><p style="text-indent:18px">Le nom d'une<b> </b><span style="color:#0000ff"><b>droite</b></span><b> </b>est composé d'un à quatre caractères, le premier étant une lettre, le deuxième un chiffre ou ( ' ) ou ( '' ), les troisième et quatrième des chiffres.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="boutone.html"><p style="text-indent:18px">En appuyant sur le<span style="color:#0000ff"> bouton </span><span style="color:#0000ff"><b>E</b></span>, on obtient l'écriture mathématique de l'expression de la ligne active de la boîte de dialogue.</p>
+<p style="text-indent:18px">Les erreurs suivantes sont signalées : calcul reconnu comme toujours impossible, utilisation d'un nom inconnu, incompatibilité entre le type des objets et les opérations mises en jeu.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="boutonr.html"><p style="text-indent:18px">En appuyant sur le<span style="color:#0000ff"> bouton </span><span style="color:#0000ff"><b>R</b></span>, on obtient les rappels des objets utiles à la ligne active de la boîte de dialogue.</p>
+<p style="text-indent:18px">On peut sélectionner un objet de cette liste à l'aide de la souris. Si l'on appuie sur le bouton<b> OK,</b> son nom sera recopié dans la ligne active et la boîte contenant les rappels sera fermée. Si l'on double-clique sur la ligne sélectionnée, le nom de l'objet est recopié dans la ligne active mais la boîte des rappels n'est pas refermée ce qui permet de recopier plusieurs noms sur une même ligne.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="k7.ybd.html"><p style="text-indent:18px">Une droite munie d'un repère peut être graduée ou non. Pour cela on utilise les styles ''Repère'' de la boite de styles.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

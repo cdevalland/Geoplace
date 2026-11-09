@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The µ function (definition)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-indent:18px">The <span style="color:#0000ff"><b>µ</b></span><b> </b><span style="color:#0000ff"><b>function</b></span> is a logical function. It operates on any relation which is "true" or "false". It takes the value 1 if the relation is true, the value 0 if the relation is false. You can use logical operators <b>et</b>, <b>ou</b> and <b>non</b> for associating several relations (french notations are only accepted, we apologize).</p>
+<p style="text-indent:18px"><b>Examples : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>µ(x&lt;3) takes the value 1 if x&lt;3 is true, 0 if not.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;–1) et (b&gt;4)) takes the value 1 when the two conditions are satisfied.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;–1) ou (b&gt;4)) takes the value 1when one (at least) of the two conditions are satisfied.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Some useful examples :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Defining a function on an interval : f(x) = x²/µ(-5&lt;x&lt;4) is defined on the interval ]-5 ; 4[.</p>
+<p style="text-indent:18px"><span class="tab"></span>Defining a function by intervals : f(x) = (x+1)µ(x&lt;3)+(7-x)µ(x&gt;=3) gives x+1 if x&lt;3 and 7-x else.</p>
+<p style="text-indent:18px"><span class="tab"></span>Show or hide some objects depending on variables : The point B image of A by the translation of vector vec(i)/µ(dist(M,H)&lt;0.1) will be invalid if the distance MH is greater than 0.1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">It is necessary to find the "good trick" for using the µ function. For instance, if you want to construct the inverse mapping g of the function defined by f(x)=xabs(x) :</p>
+<p><span class="tab"></span>g(x)=sqrt(x)µ(x&gt;=0)-sqrt(-x)µ(x&lt;0) is not a good solution because it is defined for no value of x ;</p>
+<p><span class="tab"></span>g(x)=sqrt(xµ(x&gt;=0))-sqrt(-xµ(x&lt;0)) or g(x)=(µ(x&gt;=0)-µ(x&lt;0)) sqrt(abs(x)) works.</p>
+<p class="vide">&nbsp;</p>
+</main>
+</body>
+</html>

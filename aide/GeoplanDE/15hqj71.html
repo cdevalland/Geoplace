@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste des phrases (texte de la figure)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">GEOPLAN Hilfe</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="1rpf6h4.html">◀ Zurück</a> <a href="2nhsgwe.html">Weiter ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Liste der im Text einer Figur benutzbaren und gespeicherten Sätze </b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">In allen folgenden Sätzen müssen die Fragezeichen durch  Objektnamen, Listen von Objekten  (getrennt durch ein Leerzeichen oder Komma), Ausdrücke oder Wörter ersetzt werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Bestimmte Sätze sind kaum unterschiedlich. Z.B : </p>
+<p style="text-indent:18px">"? regelmässiges Vieleck mit ? Ecken, mit dem Zentrum ? , mit den Eckpunkt ?" und</p>
+<p style="text-indent:18px">"? regelmässiges Vieleck mit ? Ecken, mit dem Zentrum ? , mit den Eckpunkt ? (Längenmass ? )".</p>
+<p style="text-indent:18px">Das Längenmass muss eingegeben werden, wenn ein Objekt von einem Längenmass abhängt.</p>
+<p style="text-indent:18px">Beispiel : in einer Figur, die drei Punkte A, B und C enthält, sind folgende Sätze richtig:</p>
+<p style="text-indent:18px">"P regelmässiges Vieleck mit 5 Ecken, mit dem Zentrum o , mit den Eckpunkt A"</p>
+<p style="text-indent:18px">"P regelmässiges Vieleck mit int(BC) Ecken, mit dem Zentrum o , mit den Eckpunkt A (Längenmass Uoxy ).</p>
+<p style="text-indent:18px">Aber der Satz: " P regelmässiges Vieleck mit int(BC) Ecken, mit dem Zentrum o , mit den Eckpunkt A" wird nicht akzeptiert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Bemerkung</b> Wegen informatischen Starrheit, der Buchstabe <b>ß</b> wurde innerhalb des Programms ersetzt durch <b>ss</b>. Die Schnittstelle enthält dann, für die entsprechenden Wörter, zwei verschiedene Rechschreibungen.  Zum Beispiel, in den Hilfe-Dateien werden Sie lesen „regelmäßiges Vieleck“, und erscheint jedoch „regelmässiges Vieleck“ in den Menüs und im Text zur Figur.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span style="color:#ff0000"><b>Erzeugung Sätze</b></span> <span style="color:#ff0000"><b> (bekommen durch das Menü  </b></span><span style="color:#ff0000"><b><i>Erzeugen</i></b></span><span style="color:#ff0000"><b>)</b></span><span style="color:#ff0000">:</span></p>
+<p style="text-indent:18px"><b>Punkt</b></p>
+<p style="text-indent:18px"><span class="tab"></span><b>Freie Punkte</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt mit ganzzahligen Koordinaten (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt im Rahmen ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt auf der Strecke ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt auf der Halbgeraden ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt auf der Geraden ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt auf dem Kreis ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt auf dem Kreisbogen ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? freier Punkt mit ganzzahliger Abszisse in Koordinatensystem der Geraden ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Punkte mit Koordinaten</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt mit den Koordinaten ( ? , ? ) im Koordinatensystem ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt mit den Koordinaten ( ? , ? ) im Koordinatensystem ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt mit der Abszisse ? im Koordinatensystem ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt mit der Abszisse ? im Koordinatensystem ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt auf der Halbgeraden ? , Entfernung zum Ursprung ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt auf dem Kreis ? , Winkel /ox: ? ( ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Punkt auf dem Kreis ? , Winkel /ox: ? ( ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Schnittpunkt zweier Geraden</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schnittpunkt der Geraden ? und ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Schnittpunkte Gerade-Kreis</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schnittpunkt ? der Geraden ? mit dem Kreis ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schnittpunkt der Geraden ? mit dem Kreis ? jedoch nicht ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Schnittpunkte von 2 Kreisen</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schnittpunkt ? der Kreise ? und ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schnittpunkt der Kreise ? und ? jedoch nicht ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Mittelpunkt</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Mittelpunkt der Strecke ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Besondere Punkte</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schwerpunkt des Dreiecks ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Inkreismittelpunkt des Dreiecks ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Umkreismittelpunkt des Dreiecks ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Höhenschnittpunkt des Dreiecks ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Mittelpunkt des Kreises ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Schwerpunkt</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schwerpunkt von ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Schwerpunkt von ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Bildpunkt bei</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Abbildung ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Geradenspiegelung an der Geraden ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Punktspiegelung am Zentrum ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Verschiebung um den Vektor ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Verschiebung um den Vektor ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Verschiebung, die ? in ? überführt</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der zentrischen Streckung (Streckzentrum ? , Streckfaktor ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der zentrischen Streckung (Streckzentrum ? , Streckfaktor ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der zentrischen Streckung (Streckzentrum ? ), die ? in ? überführt</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Drehung (Zentrum ? , Winkel ? ( ? ) (Längenmass ? ))</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Drehung (Zentrum ? , Winkel ? ( ? ))</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Drehung (Zentrum ? , Winkel ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Drehstreckung (Zentrum ? , Winkel ? ( ? ), Streckfaktor ? (Längenmass ? ))</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Drehstreckung (Zentrum ? , Winkel ? ( ? ), Streckfaktor ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Drehstreckung mit dem Zentrum ? , die ? in ? überführt</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Orthogonalprojektion auf ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildpunkt von ? bei der Parallelprojektion auf die Geraden ? parallel zur Geraden ? </p>
+<p style="text-indent:18px"><b>Linien</b></p>
+<p style="text-indent:18px"><span class="tab"></span><b>Gerade(n)</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>Gerade ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade parallel zu ? durch den Punkt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade senkrecht zu der Geraden ? und durch den Punkt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Mittelsenkrechte der Strecke ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Winkelhalbierende von ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildgerade von ? bei der Abbildung ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade durch den Punkt ? mit dem Steigungsfaktor ? (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade durch den Punkt ? mit Steigungsfaktor ? (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade mit Gleichung ? (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade mit der Gleichung ? (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade mit dem Koordinatensystem ( ? , ? ) Gradierungsschritt ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade mit dem Koordinatensystem ( ? , ? ) Gradierungsschritt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Gerade ( ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Halbgerade(n)</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>Halbgerade ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Halbgerade mit Anfangspunkt ? durch den Punkt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Strecke(n)</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>Strecke ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Strecke [ ? ]</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Kreise</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kreis mit dem Mittelpunkt ? und dem Radius ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kreis mit dem Mittelpunkt ? durch den Punkt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Umkreis des Dreiecks ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Inkreis des Dreiecks ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kreis mit dem Mittelpunkt ? mit der Tangente ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kreis mit den Durchmesser ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Bildkreis von dem Kreis ? bei der Abbildung ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Kreisbogen</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Halbkreis mit dem Anfangspunkt ? und dem Endpunkt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kreisbogen mit dem Anfangspunkt ? und dem Endpunkt ? auf dem Kreis ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kreisbogen mit dem Anfangspunkt ? und dem Endpunkt ? auf dem Kreis mit dem Mittelpunkt ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Kurve</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Ort des Punktes ? , Steuerobjekt ? ( ? Punkte) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Ort des Punktes ? , Steuerobjekt ? ( ? Punkte)</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktionkurve von ? auf [ ? ] ( ? Punkte, Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktionkurve von ? auf [ ? ] ( ? Punkte, Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktionkurve von ? auf [ ? ] (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktionkurve von ? auf [ ? ] (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kurve definiert durch Y= ? , X auf [ ? ] ( ? Punkte, Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kurve definiert durch Y= ? , X auf [ ? ] ( ? Punkte, Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Parametrische Kurve durch X= ? , Y= ? , ? auf [ ? ] ( ? Punkte, Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Parametrische Kurve durch X= ? , Y= ? , ? auf [ ? ] ( ? Punkte, Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kurve in Polarkoordinaten: rho= ? , ? auf [ ? ] ( ? Punkte, Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kurve in Polarkoordinaten: rho= ? , ? auf [ ? ] ( ? Punkte, Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kurve der Folge ? auf [ ? ] (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Kurve der Folge ? auf [ ? ] (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Rechteck</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Rechteck mit der Diagonale ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Rechteck ? × ? in ( ? , ? ) (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Rechteck : ? × ? in ( ? , ? ) (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Vieleck</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Vieleck ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? regelmässiges Vieleck mit ? Ecken, mit dem Zentrum ? , mit den Eckpunkt ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? regelmässiges Vieleck mit ? Ecken, mit dem Zentrum ? , mit den Eckpunkt ? </p>
+<p style="text-indent:18px"><b>Abbildung</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Geradenspiegelung an der Geraden ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? Punktspiegelung an dem Zentrum ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? Verschiebung um den Vektor ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Verschiebung um den Vektor ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? Verschiebung die ? in ? überführt</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Drehung um das Zentrum ? mit dem Winkel ? ( ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Drehung um das Zentrum ? mit dem Winkel ? ( ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Drehung um das Zentrum ? mit dem Winkel ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? zentrische Streckung mit Streckzentrum ? und Streckfaktor ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? zentrische Streckung mit Streckzentrum ? und Streckfaktor ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? zentrische Streckung mit Streckzentrum ? die ? in ? überführt</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Drehstreckung um das Zentrum ? , mit dem Winkel ? ( ? ) und dem Streckfaktor ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Drehstreckung um das Zentrum ? , mit dem Winkel ? ( ? ) und dem Streckfaktor ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? Drehstreckung um das Zentrum ? die ? in ? überführt</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Verkettung: ? gefolgt von ? </p>
+<p style="text-indent:18px"><b>Numerisch (numerische Variablen, Funktionen und Folgen)</b></p>
+<p style="text-indent:18px"><b>Freie Variablen</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? freie reelle Zahl in [ ? ] (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? freie reelle Zahl in [ ? ]</p>
+<p style="text-indent:18px"><span class="tab"></span> ? freie reelle Zahl</p>
+<p style="text-indent:18px"><span class="tab"></span> ? freie ganze Zahl in [ ? ] (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? freie ganze Zahl in [ ? ]</p>
+<p style="text-indent:18px"><span class="tab"></span> ? freie ganze Zahl</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Geometrische Berechnung</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Länge der Strecke ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Radius des Kreises ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Steigung der Geraden ? (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Flächeninhalt des Dreiecks ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Entfernung des Punktes ? von der Geraden ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? skalares Produkt ? . ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Grösse des Winkels ? (Winkelmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Grösse des Winkels der Vektoren ( ? , ? ) Winkelmass ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Grösse des Winkels der Vektoren ( ? , ? ) Winkelmass ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Abszisse von ? im Koordinatensystem ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? x-Koordinate von ? (Koordinatensystem ? )(Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? x-Koordinate von ? (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? y-Koordinate von ? (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? y-Koordinate von ? (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><b>Algebraische Berechnung</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? = ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? = ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Numerische Funktion</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion: ? |-&gt; ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion: ? |-&gt; ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion:( ? , ? )|-&gt; ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion: ( ? , ? )|-&gt; ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion:( ? , ? , ? )|-&gt; ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion: ( ? , ? , ? )|-&gt; ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Funktion durch ihre Werte bestimmt ( ? Interpolation)</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span>Werte für ? : ? </p>
+<p style="text-indent:18px"><span class="tab"></span><b>Numerische Folge</b></p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Folge ab ? mit ? definiert (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Folge ab ? mit ? definiert</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? rekursiv definierte Folge ab ? mit ? und dem Anfangsglied ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? rekursiv definierte Folge ab ? mit ? und dem Anfangsglied ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? rekursiv definierte Folge ab ? mit ? und den Anfangsgliedern ? und ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? rekursiv definierte Folge ab ? mit ? und den Anfangsgliedern ? und ? </p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span> ? Index des ersten nullwertigen Gliedes der Folge ? </p>
+<p style="text-indent:18px"><b>Koordinatensystem</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Koordinatensystem ( ? , ? , ? ) (Gradierungen: ? , ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Koordinatensystem ( ? , ? , ? ) (Gradierungen: ? , ? )</p>
+<p style="text-indent:18px"><b>Längenmass</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Längenmass (Einheitsvektor ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Längenmass (Einheitsvektor ? )</p>
+<p style="text-indent:18px"><b>Vektor</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? = ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? = ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? ( ? , ? ) (Koordinatensystem ? ) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? ( ? , ? ) (Koordinatensystem ? )</p>
+<p style="text-indent:18px"><b>Halbebene</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Halbebene ? begrenzt durch die Gerade ? und die den Punkt ? enthalt</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Halbebene mit Ungleichung ? im Koordinatensystem ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Halbebene mit Ungleichung ? im Koordinatensystem ? </p>
+<p style="text-indent:18px"><b>Rahmen</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Rahmen mit der Diagonale ? </p>
+<p style="text-indent:18px"><b>Anzeige</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige des Werts von ? (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige der Koordinaten des Punktes ? (Koordinatensystem ? ) (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige einer Gleichung der Geraden ? (Koordinatensystem ? ) (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige der Gleichung (Hauptform) der Geraden ? (Koordinatensystem ? ) (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige der Länge der Strecke ? (Längenmass ? ) (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige des Flächeninhaltes des Dreiecks ? (Längenmass ? ) (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige einer Grösse (Einheit ? ) des Winkels ? (Stellenzahl ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Anzeige des Textes: ? </p>
+<p style="text-indent:18px"><b>Befehl</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Zeichnung (im Ganzen) von ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Zeichnung (schrittweise) von ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Spur von ? behalten</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Spur von ? nach Wahl behalten</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Spur-Modus verlassen</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Auswahl von ? für die Steuerung mit der Tastatur</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Wert(e) von ? zugewiesen zu ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) zufällige Zuweisung(en) von ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) gespeicherte Position(en) von ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Zoom mit dem Zentrum ? , Faktor ? (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Zoom mit dem Zentrum ? , Faktor ? </p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) Iteration: ? indem ? durch ? ersetzt wird</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) ? mal wiederholen: ? (Zeitabstand ? ms) (Längenmass ? )</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) ? mal wiederholen: ? (Zeitabstand ? ms)</p>
+<p style="text-indent:18px"><span class="tab"></span> ? (Taste ? ) für ? Wertetabelle, von ? (Schritt ? ) ( ? Linien)</p>
+<p style="text-indent:18px"><b>Prototyp erzeugen (Sätze zum Erzeugungstext eines Prototyps)</b></p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebener Punkt</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Gerade</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Halbgerade</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebener Kreis</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebener Kreisbogen</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene reelle Zahl</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebener Vektor</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebenes Koordinatensystem</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebenes Längenmass</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Abbildung</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Funktion</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Folge</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Funktion von zwei Variablen</p>
+<p style="text-indent:18px"><span class="tab"></span> ? gegebene Funktion von drei Variablen</p>
+<p style="text-indent:18px"><span class="tab"></span> ? Lokale Variable</p>
+<p style="text-indent:18px"><span class="tab"></span>Anfang von ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Ende von ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Beschreibung der Schnittstelle</p>
+<p style="text-indent:18px"><span class="tab"></span>Prototyp durch das Menü unzugänglich</p>
+<p style="text-indent:18px"><span class="tab"></span>Urbild</p>
+<p style="text-indent:18px"><span class="tab"></span>Ergebnis</p>
+<p style="text-indent:18px"><span class="tab"></span>Besondere nicht geschriebene Hilfe.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span style="color:#ff0000"><b>Parameter für die Objekte oder die Figur </b></span><span style="color:#ff0000">(Sätze die selbsttätig oder durch Benutzung des Menüs geschrieben werden können)</span></p>
+<p style="text-indent:18px"><span class="tab"></span>freies Objekt ? , mit Parameter: ? (Freier Punkt auf einer Linie, oder freie numerische Variable)</p>
+<p style="text-indent:18px"><span class="tab"></span>freies Objekt ? , Parameter: ? , ? (Freier Punkt auf der Ebene)</p>
+<p style="text-indent:18px"><span class="tab"></span>Zeichnung von ? : ? (einem einzigen Objekt verfolgt bei einer Liste von Besonderheiten)</p>
+<p style="text-indent:18px"><span class="tab"></span>Position der Anzeige ? : ( ? , ? )</p>
+<p style="text-indent:18px"><span class="tab"></span>Parameter für ? : ? (einen Befehl für gespeicherte Zuweisung)</p>
+<p style="text-indent:18px"><span class="tab"></span>Zeichnungen begrenzt zum Rahmen ? : ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Auswahl für die Spur: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Auswahl für die Spur (Folge): ? (nur benutzt wenn die vorhausgehende Liste zu lang war)</p>
+<p style="text-indent:18px"><span class="tab"></span>Freie Objekte mit verbotener Steuerung: ? <span style="color:#008000">(eine Liste)</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Geschützte Objekte: ? <span style="color:#008000">(eine Liste)</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Objekte mit verbotenem Zugang: ? <span style="color:#008000">(eine Liste)</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Verbotene Optionen: ? <span style="color:#008000">(abzuziehen Optionen des Menüs)</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Höhe der Anzeigezone: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Namen der Punkte nicht anzeigen</p>
+<p style="text-indent:18px"><span class="tab"></span>Uhrzeit erneut jede ? ms</p>
+<p style="text-indent:18px"><span class="tab"></span>Import an</p>
+<p style="text-indent:18px"><span class="tab"></span>Geoplan Figur (Deutsch)</p>
+<p style="text-indent:18px"><span class="tab"></span>Versionnummer: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Positionsparameter von Roxy: Xmin: ? , Xmax: ? , Ymax: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Standardes Koordinatensystem: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Standarder Längenmass: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Grad als standarder Winkelmass</p>
+<p style="text-indent:18px"><span class="tab"></span>Kommentar</p>
+<p style="text-indent:18px"><span class="tab"></span>Ende der Figur</p>
+<p style="text-indent:18px"><b>Bezüglich der Steuerung mit der Tastatur</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Freies Objekt aktiv mit der Tastatur: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Steuerung mit Iterationsschleife für: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Schritt der Steuerung von ? : ? ( ? ) mit der Tastatur</p>
+<p style="text-indent:18px"><b>Wörter bezüglich des Schritts der Steuerung:</b></p>
+<p style="text-indent:18px"><span class="tab"></span>/ Fenster</p>
+<p style="text-indent:18px"><span class="tab"></span>/ Roxy</p>
+<p style="text-indent:18px"><span class="tab"></span>/ Kreisbogen</p>
+<p style="text-indent:18px"><span class="tab"></span>/ Kreis</p>
+<p style="text-indent:18px"><span class="tab"></span>/ Strecke</p>
+<p style="text-indent:18px"><span class="tab"></span>/ Koordinatensystem der Halbgeraden</p>
+<p style="text-indent:18px"><span class="tab"></span>/ Koordinatensystem der Geraden</p>
+<p style="text-indent:18px"><span class="tab"></span>veränderbar</p>
+<p style="text-indent:18px"><span class="tab"></span>nicht veränderbar</p>
+<p style="text-indent:18px"><span class="tab"></span>mit Iterationsschleife</p>
+<p style="text-indent:18px"><b>Sätze über das Drucken oder das Kopieren :</b></p>
+<p style="text-indent:18px"><b>Bearbeiten</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Angepasste Kopierparameter : ? , ? gleich ? mm, auf ? begrenzt</p>
+<p style="text-indent:18px"><span class="tab"></span>Doppelte Rahmen für das Bild (Druck oder Kopie) : ( ? , ? ) &gt;&gt; ( ? , ? ) in Vergleich zum Fenster</p>
+<p style="text-indent:18px"><span class="tab"></span>Parameter des doppelten Rahmens für Bildes Begrenzung : ? , ? gleich ? mm</p>
+<p style="text-indent:18px"><b>Drucken</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Doppelte Rahmen für das Bild (Druck oder Kopie) : ( ? , ? ) &gt;&gt; ( ? , ? ) in Vergleich zum Fenster</p>
+<p style="text-indent:18px"><span class="tab"></span>Druckparameter: ? , ? gleich ? mm, auf ? begrenzt</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span style="color:#ff0000"><b>Elemente von Sätzen (Wörter)</b></span></p>
+<p style="text-indent:18px"><b>Die Farben</b></p>
+<p style="text-indent:18px"><span class="tab"></span>weiss</p>
+<p style="text-indent:18px"><span class="tab"></span>schwarz</p>
+<p style="text-indent:18px"><span class="tab"></span>grau</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkel grau</p>
+<p style="text-indent:18px"><span class="tab"></span>rosa</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkel rosa</p>
+<p style="text-indent:18px"><span class="tab"></span>rot</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkel rot</p>
+<p style="text-indent:18px"><span class="tab"></span>himmelblau</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkel himmelblau</p>
+<p style="text-indent:18px"><span class="tab"></span>blau</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkelblau </p>
+<p style="text-indent:18px"><span class="tab"></span>gelb</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkel gelb</p>
+<p style="text-indent:18px"><span class="tab"></span>grün</p>
+<p style="text-indent:18px"><span class="tab"></span>dunkel grün</p>
+<p style="text-indent:18px"><span class="tab"></span>Grundfarbe</p>
+<p style="text-indent:18px"><span class="tab"></span>Farbe RGB(</p>
+<p style="text-indent:18px"><b>Die Punkte</b></p>
+<p style="text-indent:18px"><span class="tab"></span>nicht gezeichnete Markierung</p>
+<p style="text-indent:18px"><span class="tab"></span>dünne Marke</p>
+<p style="text-indent:18px"><span class="tab"></span>dicke Marke</p>
+<p style="text-indent:18px"><span class="tab"></span>Name oben</p>
+<p style="text-indent:18px"><span class="tab"></span>Name unten</p>
+<p style="text-indent:18px"><span class="tab"></span>Name rechts</p>
+<p style="text-indent:18px"><span class="tab"></span>Name links</p>
+<p style="text-indent:18px"><span class="tab"></span>nicht gezeichneter Name</p>
+<p style="text-indent:18px"><b>Die Linien</b></p>
+<p style="text-indent:18px"><span class="tab"></span>gestrichelt</p>
+<p style="text-indent:18px"><span class="tab"></span>dicke Linie</p>
+<p style="text-indent:18px"><b>Die Koordinatensysteme</b></p>
+<p style="text-indent:18px"><span class="tab"></span>nicht graduiert</p>
+<p style="text-indent:18px"><span class="tab"></span>mit numerischer Beschriftung</p>
+<p style="text-indent:18px"><span class="tab"></span>mit Gitterlinien</p>
+<p style="text-indent:18px"><b>Die Muster</b></p>
+<p style="text-indent:18px"><span class="tab"></span>grenzfarbig</p>
+<p style="text-indent:18px"><span class="tab"></span>Mit der Hintergrundfarbe gefärbt</p>
+<p style="text-indent:18px"><span class="tab"></span>horizontale Schraffur</p>
+<p style="text-indent:18px"><span class="tab"></span>vertikale Schraffur</p>
+<p style="text-indent:18px"><span class="tab"></span>diagonale Schraffur</p>
+<p style="text-indent:18px"><span class="tab"></span>inverse diagonale Schraffur</p>
+<p style="text-indent:18px"><span class="tab"></span>gekreuzte Schraffur</p>
+<p style="text-indent:18px"><span class="tab"></span>diagonal gekreuzte Schraffur</p>
+<p style="text-indent:18px"><b>Die zeichenbaren Objekte : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>nicht gezeichnet</p>
+<p style="text-indent:18px"><span class="tab"></span>gezeichnet</p>
+<p style="text-indent:18px"><b>Die Kurven</b></p>
+<p style="text-indent:18px"><span class="tab"></span>verbundene Punkte</p>
+<p style="text-indent:18px"><span class="tab"></span>nicht verbundene Punkte</p>
+<p style="text-indent:18px"><span class="tab"></span>dünne Punkte</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Name der Taste</b> (für einen Befehl)</p>
+<p style="text-indent:18px"><span class="tab"></span>Leertaste</p>
+<p style="text-indent:18px"><span class="tab"></span>keine</p>
+<p style="text-indent:18px"><b>Winkelmass :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Grad</p>
+<p style="text-indent:18px"><span class="tab"></span>Bogenmass</p>
+<p style="text-indent:18px"><b>Die Halbebene</b></p>
+<p style="text-indent:18px"><span class="tab"></span>offen</p>
+<p style="text-indent:18px"><span class="tab"></span>abgeschlossen</p>
+<p style="text-indent:18px"><b>Die Druckparameter oder die anpassende Kopie</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Breite des Bildes</p>
+<p style="text-indent:18px"><span class="tab"></span>Einheitsstrecke Uoxy</p>
+<p style="text-indent:18px"><span class="tab"></span>schwarz und weiss</p>
+<p style="text-indent:18px"><span class="tab"></span>Farbe</p>
+<p style="text-indent:18px"><span class="tab"></span>Fenster</p>
+<p style="text-indent:18px"><b>les paramètres d'impression ou de copie ajustée</b></p>
+<p style="text-indent:18px"><span class="tab"></span>largeur de l'image</p>
+<p style="text-indent:18px"><span class="tab"></span>unité de longueur Uoxy</p>
+<p style="text-indent:18px"><span class="tab"></span>noir et blanc</p>
+<p style="text-indent:18px"><span class="tab"></span>couleur</p>
+<p style="text-indent:18px"><span class="tab"></span>la fenêtre</p>
+<p style="text-indent:18px"><span class="tab"></span>vectorisée en couleur</p>
+<p style="text-indent:18px"><span class="tab"></span>vectorisée en noir et blanc</p>
+<p style="text-indent:18px"><span class="tab"></span>point par point en couleur</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span style="color:#0000ff"><b>Sätze die im Text der Figur direkt geschrieben müssen</b></span></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="1ifgu55.html" data-surgissant="1ifgu55.html">Rahmenveränderung verboten</a></p>
+<p style="text-indent:18px"><span class="tab"></span> ? Schützen ausser von neu definieren</p>
+<p style="text-indent:18px"><span class="tab"></span>Geschützte Objekte <a class="surgissant" href="1_bz1gi.html" data-surgissant="1_bz1gi.html">mit limitierten Wiederruf</a>: ? </p>
+<p style="text-indent:18px"><span class="tab"></span>Export verboten (die Vorgegebene Satzung ist Export angeschaltet)</p>
+<p style="text-indent:18px"><span class="tab"></span>Der Punkt ? muss an den Punkt ? <a class="surgissant" href="2iwmxw.html" data-surgissant="2iwmxw.html">geklebt</a> sein </p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="_dozsg.html" data-surgissant="_dozsg.html">Anstatt ?, anzeigen: ?</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="040cp..html" data-surgissant="040cp..html">Anstatt ?, gross anzeigen: ?</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Grundfarbe: Farbe RGB(</p>
+<p style="text-indent:18px"><span class="tab"></span>Die Erzeugung von ungültigen Objekten verbieten</p>
+<p style="text-indent:18px"><span class="tab"></span>Die Erzeugung von ungültigen Objekten erlauben</p>
+<p style="text-indent:18px"><b>Sätze die müssen ausgeführt werden,  nach dem Laden der Figur oder beim Verlassen des Texteditors, falls der Text ausgeführt wurde.</b></p>
+<p style="text-indent:18px"><span style="color:#008000">Diese Sätze, wenn sie sich im Text der Figur befinden, sind automatisch vor dem Kommentar zusammengestellt</span><span style="color:#008000"><i>.</i></span></p>
+<p style="text-indent:18px"><span class="tab"></span>Mit dicken Buchstaben anfangen</p>
+<p style="text-indent:18px"><span class="tab"></span>Im Spur-Modus anfangen</p>
+<p style="text-indent:18px"><span class="tab"></span>Im Spur-nach-Wahl-Modus anfangen</p>
+<p style="text-indent:18px"><span class="tab"></span>Anfangen und ? mal den Befehl assoziiert zur Taste ? ausführen</p>
+<p style="text-indent:18px"><span class="tab"></span>Anfangen und ? mal die Befehle ? ausführen</p>
+<p style="text-indent:18px"><span class="tab"></span>Anfangen mit der Zeitmessung an</p>
+<p style="text-indent:18px"><span class="tab"></span>Mit angezeigten Kommentare anfangen</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span style="color:#ff0000"><b>Sätze, die nur durch Programmierung benutzbar sind</b></span></p>
+<p style="text-indent:18px">Die Programmierung  « von der Umgebung » in den Text der Figur ist geleistet durch die Methode « Execute ligne ».</p>
+<p style="text-indent:18px">Diese Methode benutzt Sätze, die ermöglichen dem Programmierer die Simulation von bestimmten Handlungen, die gewöhnlich mit Hilfe eines Menüs durchgeführt werden. </p>
+<p style="text-indent:18px">Zeichnen ?<span style="color:#008000"> (Eine Liste)</span></p>
+<p style="text-indent:18px">Radieren ? <span style="color:#008000">(Eine Liste)</span></p>
+<p style="text-indent:18px">? löschen <span style="color:#008000">(Eine Liste)</span></p>
+<p style="text-indent:18px">? nicht mehr schützen<span style="color:#008000"> (Eine Liste)</span></p>
+<p style="text-indent:18px">? nicht mehr fixieren<span style="color:#008000"> (Eine Liste)</span></p>
+<p style="text-indent:18px">? umbenennen: <span style="color:#008000">(Zwei Listen von alten und neuen Namen für Objekte)</span></p>
+<p style="text-indent:18px">Zeichnungswechsel von ?, Besonderheiten: ? <span style="color:#008000">(Ermöglicht die Veränderung oder die Hinzufügung einer Besonderheit der Zeichnung eines Objektes )</span></p>
+<p style="text-indent:18px">Die numerische Variable ? zuweisen, Wert: ?</p>
+<p style="text-indent:18px">Den freien Punkt ? zuweisen, Wert: ? <span style="color:#008000">(um einen freien Punkt auf der Stelle eines anderen Punktes zu platzieren)</span></p>
+<p style="text-indent:18px">Den freien Punkt ? zuweisen, Koordinaten: (?,?) im Koordinatensystem ?</p>
+<p style="text-indent:18px">Rahmenwechsel erlaubt</p>
+<p style="text-indent:18px">Erlaubte Zugang zu ? <span style="color:#008000">(Eine Liste)</span></p>
+<p style="text-indent:18px">Steuern erlauben <span style="color:#008000">(Eine Liste)</span></p>
+<p style="text-indent:18px">Optionen erlauben: ?<span style="color:#008000"> (Eine Liste von Nummern, die bestimmen die Menüs, die wieder erlaubt werden müssen)</span></p>
+<p style="text-indent:18px">Export erlaubt</p>
+<p style="text-indent:18px">Import aus</p>
+<p style="text-indent:18px">Spur-Modus</p>
+<p style="text-indent:18px">Spur-nach-Wahl-Modus</p>
+<p style="text-indent:18px">Spur-Modus beenden</p>
+<p style="text-indent:18px">Rückgängig machen</p>
+<p style="text-indent:18px">Rückgängig machen löschen</p>
+<p style="text-indent:18px">? mal den(die) Befehl(e) assoziiert zur Taste ? ausführen</p>
+<p style="text-indent:18px">? mal die Befehle ? ausführen </p>
+<p style="text-indent:18px">Zeitmessung an</p>
+<p style="text-indent:18px">Zeitmessung aus</p>
+<p style="text-indent:18px">Namen der Punkte anzeigen</p>
+<p style="text-indent:18px">Löschen für ? die Bilder von: ? <span style="color:#008000">(für eine Funktion durch ihre Werte bestimmt)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Spezieller Satz zum Öffnen eines Dialogkastens:</b></p>
+<p style="text-indent:18px">Dialog:? <span style="color:#008000">(Eine Nummer die eine Option des Menüs bestimmt)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span>Menü <a href="editer.html">Bearbeiten</a> Untermenü <a href="2dpkzi1.html">Text der Figur bearbeiten</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="1rpf6h4.html">Erzeugungen von Figuren mit Hilfe eines Texteditors</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="040cp..html"><p style="text-indent:18px">Falls die Option <i>dicke Linien</i> des Menüs <i>Anzeigen</i> angeschaltet wird, wird der Text fett und groß geschrieben.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="1_bz1gi.html"><p>Die Erinnerungen von  Objekten <span style="color:#0000ff"><b>mit limitierten Wiederruf</b></span> geben nur die Sorte des Objektes an.</p>
+<p> (z.B.: Punkt, Gerade). Diese Eigenschaft kann nur durch ihren Eintrag im Text der Figur (Untermenü <i>Text der Figur bearbeiten</i>, geben Sie « Geschützte Objekte mit limitierten Wiederruf: ... ») einem Objekt gegeben werden. </p>
+<p class="vide">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="1ifgu55.html"><p style="text-indent:18px">Die Position und die Größe der Figur am Bildschirm sind nicht mehr veränderbar, wenn dieser Satz sich im Text der Figur befindet.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="2iwmxw.html"><p style="text-indent:18px">Der Satz "der Punkt A muss auf dem Punkt B liegen" wirkt folgenderweise: während einer Veränderung der Position von A oder B, wird der Punkt A möglicherweise am Platz von B liegen.</p>
+<p style="text-indent:18px">Der Punkt A muss ein freier Punkt in der Ebene sein.</p>
+<p style="text-indent:18px">B kann mit Hilfe von A erzeugt sein.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="_dozsg.html"><p style="text-indent:18px">Beispiel: Anstatt E, anzeigen: Mögliche Handlungen:</p>
+<p style="text-indent:18px">E ist der Name eines Punktes der Figur.</p>
+<p style="text-indent:18px">Man sieht dann am Bildschirm statt E den Text "Mögliche Handlungen".</p>
+<p style="text-indent:18px">Die Schriftregeln sind die gleichen wie für das Kommentar. Man kann insbesondere Ausdrücke, welche eventuell die Variablenwerte der Figur enthalten, hinschreiben. (z.B. Die ständig  aktualisierte Werte von x mit 3 Nachkommastellen ist angezeigt durch val(x,3)).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More on prototypes</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>More on prototypes</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">For improving the dialog box of creation from a prototype or for modifying an already created prototype or just for creating a new prototype, you can act directly on the text of the figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>The structure of the text of a prototype follows this model :</b></p>
+<p style="text-indent:18px"><span style="color:#000080">Beginning of [</span>title of the item that appears in the <b>Object from prototype</b> sub-menu of <b>Create</b><span style="color:#000080">]</span></p>
+<p style="text-indent:18px"><span class="tab"></span>The antecedents of the object which the prototype defines (ex : M given point)</p>
+<p style="text-indent:18px"><span class="tab"></span>Definition of the prototype</p>
+<p style="text-indent:18px"><span class="tab"></span>Result of the prototype</p>
+<p style="text-indent:18px"><span style="color:#000080">Interface description</span></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html">Pattern phrase</a> (this is also the creation phrase and it appears in the <b>Reminder</b> ; it starts with the name of the result and it contains the list of all the antecedents)</p>
+<p style="text-indent:18px"><span class="tab"></span>Phrases corresponding to the fields of the dialog box</p>
+<p style="text-indent:18px"><span class="tab"></span>Possible help (the number of characters is limited and you have to deal with line return)</p>
+<p style="text-indent:18px"><span style="color:#000080">End of [</span>title of the prototype<span style="color:#000080">]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">If you don't want that an item appears in the <b>Object from prototype</b> sub-menu of <b>Create</b>, you have to write the phrase "<span style="color:#000080">Prototype not available by menu</span>" just before the interface description.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Comments :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><b>1 - about the antecedents</b></p>
+<p style="text-indent:18px">A prototype may use a variable which is the result of another prototype in its definition.</p>
+<p style="text-indent:18px">Some objects, like curves or developments of polyhedrons, cannot be antecedents for any creation and for any prototype.</p>
+<p style="text-indent:18px">An object which is not named, like a straight line, a ray or a segment defined by two points, cannot be an antecedent for a prototype.</p>
+<p style="text-indent:18px">Functions can be antecedents.</p>
+<p style="text-indent:18px"><b>Example :</b></p>
+<p style="text-indent:18px">Using the logical function <a class="surgissant" href="definitionmu.html" data-surgissant="definitionmu.html">µ()</a>, this prototype calculates the maximum of a function f in the interval [a ; b]. This maximum is numerically calculated by defining a step h and comparing f(a+nh) to the precedent result.</p>
+<p style="text-indent:18px"><span style="color:#000080">Beginning of [max]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">f given function</span></p>
+<p style="text-indent:18px"><span style="color:#000080">a given real</span></p>
+<p style="text-indent:18px"><span style="color:#000080">b given real</span></p>
+<p style="text-indent:18px"><span style="color:#000080">h = (b-a)/1000</span></p>
+<p style="text-indent:18px"><span style="color:#000080">u sequence defined from 0 by u(n)=u(n-1)µ(u(n-1)&gt;=f(a+nh))+f(a+nh)µ(u(n-1)&lt;f(a+nh)) and first term f(a)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">m = u(1000)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Interface description</span></p>
+<p style="text-indent:18px"><span style="color:#000080">m maximum of f between a and b</span></p>
+<p style="text-indent:18px"><span style="color:#000080">function:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">first bound of the interval:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">last bound of the interval:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Name of the maximum:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">End of [max]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span class="tab"></span><b>2 - about the result</b></p>
+<p style="text-indent:18px">The result of a prototype cannot be a free object, an unnamed line, ray or segment defined by two points, a command or a display.</p>
+<p style="text-indent:18px">The result may be a function (with one, two or three variables) or a sequence or a meshing.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Example :</b></p>
+<p style="text-indent:18px">You can use the following prototype for numerically calculating the derivative of any function.</p>
+<p style="text-indent:18px"><span style="color:#000080">Beginning of [numerical derivative]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">f given function</span></p>
+<p style="text-indent:18px"><span style="color:#000080">g function: x|-&gt;(f(x+0.001)-f(x))/0.001</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Interface description</span></p>
+<p style="text-indent:18px"><span style="color:#000080">g numerical derivative of f</span></p>
+<p style="text-indent:18px"><span style="color:#000080">function:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Name of the derivative:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">End of [numerical derivative]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span class="tab"></span><b>3 - about the pattern phrase</b></p>
+<p style="text-indent:18px">You have to choose a pattern phrase which is different from the phrases of creation and from the pattern phrases of the others prototypes, this is necessary for the text analysis performed by Geospace.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><span class="tab"></span><b>4 - about a prototype whose result is a function</b></p>
+<p style="text-indent:18px">You can create a function which is not defined by an explicit expression, it will be defined as a prototype from numeric variables and a numeric or geometric construction.</p>
+<p style="text-indent:18px"><b>Example :</b></p>
+<p style="text-indent:18px">3 variables function from a geometric construction.</p>
+<p style="text-indent:18px"><span style="color:#000080">Beginning of [volume of regular prism]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">r local variable</span></p>
+<p style="text-indent:18px"><span style="color:#000080">h local variable</span></p>
+<p style="text-indent:18px"><span style="color:#000080">n local variable</span></p>
+<p style="text-indent:18px"><span style="color:#000080">A point with coordinates (r,0,0) in coordinate system Rxyz</span></p>
+<p style="text-indent:18px"><span style="color:#000080">P regular prism with axis oz, height h, basis with vertex A and with n edges (length unit Uxyz)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">v volume of solid P (length unit Uxyz)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Interface description</span></p>
+<p style="text-indent:18px"><span style="color:#000080">f function volume of regular prism (radius, height, edges number)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Name of the function:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Specific help not written.</span></p>
+<p style="text-indent:18px"><span style="color:#000080">End of [volume of regular prism]</span></p>
+<p style="text-indent:18px"><b>Comments :</b></p>
+<p style="text-indent:18px">Contrarily to others prototypes, the pattern phrase (here : <span style="color:#000080">f function volume of regular prism (radius, height, edges number)</span>) doesn't begin with the name of the last created object (here : the numeric variable v which is defined just before the interface description). The result of the prototype is not the variable v but the function which associates v to any value of the local variables.</p>
+<p style="text-indent:18px">The name of the local variable doesn't matter, it just has to be allowed as the name of a numeric variable.</p>
+<p style="text-indent:18px">For this prototype, there is no antecedent (the local variable is not an antecedent) ; so all the objects created from this prototype are the same (the function so defined).</p>
+<p style="text-indent:18px">You can't create such a prototype by using the <b>Create a prototype</b> item of the <b>Other</b> menu but you can easily create a prototype which calculates v from r, h and n and modify it. You obtain:</p>
+<p style="text-indent:18px"><span style="color:#000080">Beginning of [volume of regular prism]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">r given real</span></p>
+<p style="text-indent:18px"><span style="color:#000080">h given real</span></p>
+<p style="text-indent:18px"><span style="color:#000080">n given real</span></p>
+<p style="text-indent:18px"><span style="color:#000080">A point with coordinates (r,0,0) in coordinate system Rxyz</span></p>
+<p style="text-indent:18px"><span style="color:#000080">P regular prism with axis oz, height h, basis with vertex A and with n edges (length unit Uxyz)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">v volume of solid P (length unit Uxyz)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Interface description</span></p>
+<p style="text-indent:18px"><span style="color:#000080">v volume of regular prism defined by r, h and n</span></p>
+<p style="text-indent:18px"><span style="color:#000080">radius:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">height:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Number of edges:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Name of the volume:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Specific help not written.</span></p>
+<p style="text-indent:18px"><span style="color:#000080">End of [volume of regular prism]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">You just have to replace the lines "<span style="color:#000080"> r given real"</span> by "<span style="color:#000080">r local variable", "h given real"</span> by "<span style="color:#000080">h local variable", "n given real"</span> by "<span style="color:#000080">n local variable"</span>, "<span style="color:#000080"> v volume of regular prism defined by r, h and n "</span> by "<span style="color:#000080"> f function volume of regular prism (radius, height, edges number)"</span> (The function does not depend of r, h and n, so it is natural to elimine them from the pattern phrase) and at last "<span style="color:#000080"> Name of the volume:" </span>by<span style="color:#000080"> " Name of the function:"</span>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">In fact, this last example defines a prototype whose result is a variable which depends functionally on a given variable. The modification of the text transforms the prototype : the created object will be a function. As you know, we must distinguish a function f from its expression f(x).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="prototype.html">prototypes</a> (generalities)</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="2dpkzi1.html">Edit text of figure</a> item of <a href="editer.html">Edit</a> menu</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Close">
+<div class="contenu-surgissant" data-page="definitionmu.html"><p style="text-indent:18px">The <span style="color:#0000ff"><b>µ</b></span><b> </b><span style="color:#0000ff"><b>function</b></span> is a logical function. It operates on any relation which is "true" or "false". It takes the value 1 if the relation is true, the value 0 if the relation is false. You can use logical operators <b>et</b>, <b>ou</b> and <b>non</b> for associating several relations (french notations are only accepted, we apologize).</p>
+<p style="text-indent:18px"><b>Examples : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>µ(x&lt;3) takes the value 1 if x&lt;3 is true, 0 if not.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;–1) et (b&gt;4)) takes the value 1 when the two conditions are satisfied.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;–1) ou (b&gt;4)) takes the value 1when one (at least) of the two conditions are satisfied.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Some useful examples :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>Defining a function on an interval : f(x) = x²/µ(-5&lt;x&lt;4) is defined on the interval ]-5 ; 4[.</p>
+<p style="text-indent:18px"><span class="tab"></span>Defining a function by intervals : f(x) = (x+1)µ(x&lt;3)+(7-x)µ(x&gt;=3) gives x+1 if x&lt;3 and 7-x else.</p>
+<p style="text-indent:18px"><span class="tab"></span>Show or hide some objects depending on variables : The point B image of A by the translation of vector vec(i)/µ(dist(M,H)&lt;0.1) will be invalid if the distance MH is greater than 0.1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">It is necessary to find the "good trick" for using the µ function. For instance, if you want to construct the inverse mapping g of the function defined by f(x)=xabs(x) :</p>
+<p><span class="tab"></span>g(x)=sqrt(x)µ(x&gt;=0)-sqrt(-x)µ(x&lt;0) is not a good solution because it is defined for no value of x ;</p>
+<p><span class="tab"></span>g(x)=sqrt(xµ(x&gt;=0))-sqrt(-xµ(x&lt;0)) or g(x)=(µ(x&gt;=0)-µ(x&lt;0)) sqrt(abs(x)) works.</p>
+<p class="vide">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p style="text-indent:18px">A pattern phrase :</p>
+<p style="text-indent:18px"><span class="tab"></span>- must start with the name of the resulting object ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- must contain the list of <b>all</b> the antecedents separated with <b>commas</b> or <b>words</b> (a space cannot be a separator) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- has to be comprehensive (particularly in the <b>Reminder</b>) ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- has to be different from the phrases generated by the software.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

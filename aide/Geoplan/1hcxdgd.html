@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compléments sur les prototypes</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Compléments sur les prototypes</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Pour améliorer l'interface de la boîte du dialogue de création d'un objet selon un prototype ou pour modifier un prototype existant ou pour créer un prototype, on peut intervenir directement dans le texte de la figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">La structure du texte d'un prototype est la suivante :</p>
+<p style="text-indent:18px"><span style="color:#800080">Début de</span> <span style="color:#800080">[</span>titre de l'article de menu créer/objet selon prototype<span style="color:#800080">]</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Les antécédents de l'objet servant à définir le prototype (ex : M point donné)</p>
+<p style="text-indent:18px"><span class="tab"></span>Définition du prototype</p>
+<p style="text-indent:18px"><span class="tab"></span>Le résultat</p>
+<p style="text-indent:18px"><span style="color:#800080">Description de l'interface</span></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html">Phrase modèle</a> (c'est aussi la phrase de rappel, de création ; elle commence par le nom du résultat et contient la liste de tous les antécédents)</p>
+<p style="text-indent:18px"><span class="tab"></span>Phrases d'invite de la boîte de dialogue</p>
+<p style="text-indent:18px"><span class="tab"></span>Texte d'une aide éventuelle (elle est de taille limitée et les passages à la ligne sont à prévoir)</p>
+<p style="text-indent:18px"><span style="color:#800080">Fin de</span> <span style="color:#800080">[</span>titre de l'article de menu créer/objet selon prototype<span style="color:#800080">]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Si on ne veut pas qu'un article de menu pour créer un objet selon ce prototype apparaisse dans les menus, il suffit d'ajouter juste avant la description de l'interface la phrase "<span style="color:#000080">Prototype non accessible par le menu"</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Remarques</b><b> :</b></p>
+<p style="text-indent:18px"><b>1) sur les antécédents</b></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Certains objets de Geoplan ne peuvent servir d'antécédents à aucune création donc à aucun prototype. C'est le cas par exemple des polygones, et des courbes. Les objets comme les droites, demi-droites et segments définis par deux points ne peuvent servir d'antécédents à un prototype que si ils ont été nommés.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Une fonction peut être antécédent dans un prototype:</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Exemple de <span style="color:#ff0000"><b>Fonction en entrée</b></span>:</p>
+<p style="text-indent:18px">Grâce à la fonction logique <a class="surgissant" href="uekyl1.html" data-surgissant="uekyl1.html">µ()</a>, le prototype suivant permet de calculer le numériquement le maximum de <b>f</b> entre <b>a</b> et <b>b</b>: on avance par pas de <b>h</b> en comparant <b>f(a+nh)</b> au résultat précédent.</p>
+<p style="text-indent:18px"><span style="color:#000080">Début de [max]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">f fonction donnée</span></p>
+<p style="text-indent:18px"><span style="color:#000080">a réel donné</span></p>
+<p style="text-indent:18px"><span style="color:#000080">b réel donné</span></p>
+<p style="text-indent:18px"><span style="color:#000080">h=(b-a)/1000</span></p>
+<p style="text-indent:18px"><span style="color:#000080">u suite définie à partir de 0 par u(n)=u(n-1)µ(u(n-1)&gt;=f(a+nh))+f(a+nh)µ(u(n-1)&lt;f(a+nh)) et le premier terme f(a)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">m =u(1000)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Description de l'interface</span></p>
+<p style="text-indent:18px"><span style="color:#000080">m maximum de f entre a et b</span></p>
+<p style="text-indent:18px"><span style="color:#000080">fonction:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">début de l'intervalle:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">fin de l'intervalle:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Nom du maximum:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Fin de [max]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un prototype peut utiliser dans sa définition une variable qui est le résultat d'un autre prototype.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2) sur les résultats</b></p>
+<p style="text-indent:18px">Le résultat ne peut pas être un objet libre ni une droite définie par deux points ni une demi-droite définie par deux points ni un segment, ni un affichage ni une commande. En particulier, l'objet fourni par le type fabriqué dans un prototype peut être une fonction (de une, deux ou trois variables) ou une suite.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Exemple de <span style="color:#ff0000"><b>Fonctions en entrée et sortie</b></span> : dérivée numérique</p>
+<p style="text-indent:18px"><span style="color:#000080">Début de [dérivée approchée]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">f fonction donnée</span></p>
+<p style="text-indent:18px"><span style="color:#000080">g fonction: x|-&gt;(f(x+0.001)-f(x))/0.001</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Description de l'interface</span></p>
+<p style="text-indent:18px"><span style="color:#000080">g dérivée approchée de f</span></p>
+<p style="text-indent:18px"><span style="color:#000080">fonction:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Nom de la dérivée:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Fin de [dérivée approchée]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>3) sur la phrase modèle</b></p>
+<p style="text-indent:18px">Il faut évidemment éviter de choisir une phrase modèle identique à une phrase de création de Geoplan ou à une phrase modèle d'un autre prototype de la figure pour ne pas poser de problèmes lors de l'analyse du texte de la figure par Geoplan.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4) sur les prototypes donnant des fonctions</b></p>
+<p style="text-indent:18px">Il est possible de créer une fonction sans expression numérique explicite, à partir d’une variable numérique et d’une construction numérique ou géométrique.</p>
+<p style="text-indent:18px">Exemple de <span style="font-size:0.90em;color:#ff0000"><b>fonction numérique décrite à partir d'une construction géométrique</b></span><span style="font-size:0.90em">:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Début de [Cotangente]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">x variable muette</span></p>
+<p style="text-indent:18px"><span style="color:#000080">D droite d'équation Y=1 (repère Roxy)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">C cercle de centre o et de rayon 1 (unité Uoxy)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">M point sur le cercle C, angle /ox: x (radian)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">T point d'intersection des droites (oM) et D</span></p>
+<p style="text-indent:18px"><span style="color:#000080">y abscisse de T (repère Roxy)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Description de l'interface</span></p>
+<p style="text-indent:18px"><span style="color:#000080">f fonction cotangente</span></p>
+<p style="text-indent:18px"><span style="color:#000080">nom de la fonction:</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Aide particulière non écrite.</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Fin de [Cotangente]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">On peut remarquer que, contrairement aux autres prototypes, il n'est pas obligatoire que la phrase modèle (<span style="color:#000080">f fonction cotangente</span>) commence par le nom du dernier objet créé (celui décrit juste avant la ligne "Description de l'interface" et appelé ici "y" nom qui n'intervient pas dans l'utilisation du prototype). En effet, ce n'est pas ce dernier objet qui sera le prototype mais la fonction qui est ainsi définie: pour chaque valeur de la variable muette, la valeur de la fonction est celle du dernier objet.</p>
+<p style="text-indent:18px">Le nom de la variable muette peut être n'importe quel nom autorisé pour une variable numérique.</p>
+<p style="text-indent:18px">Deuxième remarque: comme il n'y a pas d'antécédents (la variable muette n'en est pas un), tous les objets créés selon ce prototype sont égaux (à la fonction cotangente).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">On ne peut pas créer ce texte si on utilise l'article <i>créer un prototype</i>. Une façon de procéder (outre l'écriture directe du texte) est de créer une variable x et une variable y liée à x par le procédé ci-dessus. On obtiendrait:</p>
+<p style="text-indent:18px"><span style="color:#000080">Début de [Cotangente]</span></p>
+<p style="text-indent:18px"><span style="color:#000080">x réel donné</span></p>
+<p style="text-indent:18px"><span style="color:#000080">D droite d'équation Y=1 (repère Roxy)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">C cercle de centre o et de rayon 1 (unité Uoxy)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">M point sur le cercle C, angle /ox: x (radian)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">T point d'intersection des droites (oM) et D</span></p>
+<p style="text-indent:18px"><span style="color:#000080">y abscisse de T (repère Roxy)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Description de l'interface</span></p>
+<p style="text-indent:18px"><span style="color:#000080">y = cotan(x)</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Antécédent 1 (nombre réel):</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Résultat (nombre réel):</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Aide particulière non écrite.</span></p>
+<p style="text-indent:18px"><span style="color:#000080">Fin de [Cotangente]</span></p>
+<p style="text-indent:18px">Il suffit ensuite de remplacer à la main la ligne "<span style="color:#000080">x réel donné"</span> par "<span style="color:#000080">x variable muette"</span>, de supprimer la ligne "<span style="color:#000080">Antécédent 1 (nombre réel):", </span>de remplacer, pour être plus clair, "<span style="color:#000080">y = cotan(x)"</span> par "<span style="color:#000080">f fonction cotangente"</span> (en effet la fonction ne dépend pas de x, il est donc naturel de l'éliminer de la phrase de rappel) et "<span style="color:#000080">Résultat (nombre réel):"</span> par <span style="color:#000080">"nom de la fonction:".</span></p>
+<p style="text-indent:18px">Remarque: ce dernier exemple fabrique un type de variable liée à une autre par une relation fonctionnelle mais pas un type dont les objets sont des fonctions. On pourra créer à l'aide ce type des objets décrits par une expression du genre u = cotan(a), comme on peut créer (par l'article <i>Calcul algébrique</i>) u = sin(a). Une expression n'est pas une fonction mais peut servir à décrire une fonction. C'est la raison pour laquelle on doit modifier le prototype (ce qui est prévu d'être fait à la main).</p>
+<p style="text-indent:18px">On retrouve ici les principes formels, au demeurant abstraits, qui font que depuis déjà assez longtemps on distingue entre la fonction f et son expression en x: f(x). On ne dit plus "soit la fonction y=sin(x)" mais on dit "soit la fonction f définie par l'expression sin(x) où x est la variable".</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="prototype.html">Les prototypes</a> (généralités)</p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="2dpkzi1.html">Editer texte figure</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Fermer">
+<div class="contenu-surgissant" data-page="uekyl1.html"><p style="text-indent:18px"><span style="color:#0000ff"><b>La fonction µ</b></span><b> </b></p>
+<p style="text-indent:18px"><b>exemples : </b></p>
+<p style="text-indent:18px"><span class="tab"></span>µ(x&lt;3) vaut 1 si x&lt;3 est vrai et 0 sinon ; </p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) prend la valeur 1 lorsque les deux conditions sont réalisées.</p>
+<p style="text-indent:18px"><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) prend la valeur 1 lorsque l'une au moins des deux conditions est réalisée.</p>
+<p style="text-indent:18px"><span class="tab"></span><span class="tab"></span><span class="tab"></span></p>
+<p style="text-indent:18px">Elle a pour argument n'importe quelle relation prenant la valeur vrai ou faux. </p>
+<p style="text-indent:18px">Elle a pour résultat 0 si la relation n'est pas vérifiée et 1 si la relation est vérifiée. On peut utiliser les opérateurs et, ou et non dans l'écriture des conditions.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Exemples d'utilisation</b>:</p>
+<p style="text-indent:18px">Définir une fonction sur un intervalle: la fonction f définie par:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = x²/µ(-5&lt;x&lt;4) est définie sur ]-5 4[ .</p>
+<p style="text-indent:18px">Définir une fonction par intervalles: la fonction f définie par:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = x + 1 si x &lt; 3 et f(x) = 7 – x sinon, </p>
+<p style="text-indent:18px"><span class="tab"></span>s'écrit:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Faire apparaître ou disparaître des objets selon certaines valeurs des variables de la figure. Par exemple, si on crée B image de A par la translation de vecteur vec(i)/µ(dist(I,H)&lt;0.1), le point B sera non valide tant que la distance entre les points I et H sera supérieure à 0.1.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Avertissement:</b></p>
+<p style="text-indent:18px">Il faut parfois trouver "la bonne astuce" pour obtenir ce que l'on veut avec la fonction µ. Par exemple pour obtenir une fonction réciproque de la fonction définie par f(x)=xabs(x), on ne peut pas écrire:</p>
+<p style="text-indent:18px"><span class="tab"></span> f(x)=rac(x)µ(x&gt;=0)-rac(-x)µ(x&lt;0)</p>
+<p style="text-indent:18px">car cette expression n'est définie pour aucune valeur de x,</p>
+<p style="text-indent:18px">on peut écrire, par exemple,:</p>
+<p style="text-indent:18px"><span class="tab"></span>f(x)=rac(xµ(x&gt;=0))-rac(-xµ(x&lt;0)) </p>
+<p style="text-indent:18px"><span class="tab"></span>ou </p>
+<p style="text-indent:18px"><span class="tab"></span>f(x)=(µ(x&gt;=0)-µ(x&lt;0)) rac(abs(x)).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p style="text-indent:18px">Une phrase modèle doit :</p>
+<p style="text-indent:18px"><span class="tab"></span>- commencer par le nom de l'objet résultant,</p>
+<p style="text-indent:18px"><span class="tab"></span>- contenir la liste de <b>tous</b> les objets de départ <b>séparés les uns des autres par des mots ou des virgules</b> (<b>des espaces ne suffisent pas</b>),</p>
+<p style="text-indent:18px"><span class="tab"></span>- comporter des mots qui la rendent compréhensible (dans les rappels en particulier) </p>
+<p style="text-indent:18px"><span class="tab"></span>- être suffisamment différente des phrases utilisées par le logiciel afin d'éviter d'éventuelles confusions.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

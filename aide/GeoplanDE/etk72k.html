@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausdrücke (Beschreibung)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">GEOPLAN Hilfe</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Die Ausdrücke</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>In Geoplan wird jede Angabe, numerisch oder vektoren, in der Form eines Ausdrucks geschrieben.</b></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Ein numerischer Ausdruck definiert eine Zahl, ein Vektorenausdruck definiert einen Vektor.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Beispiele für numerische Ausdrücke: 2, 2+3, -2x+3y, f(x)+f(2), 2dist(A,B)-vec(i)&amp;vec(v))</p>
+<p style="text-indent:18px">Beispiele für Vektorenausdrücke: 2vec(i), 2vec(i)+f(3)vec(j), xvec(v), 2dist(A,B)vec(v), </p>
+<p style="text-indent:18px">(Die Variablen x und y, die Funktion f, die Vektoren i und v und die Punkte A und B müssen vorher erzeugt werden).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Einen <span style="color:#0000ff"><b>Ausdruck</b></span> schreibt man <b>anschließend</b>.</p>
+<p style="text-indent:18px">Es kann Leerzeichen enthalten, außer wenn das Leerzeichen als "Trennendes Zeichen" benutzt wird, wie z.B. zwischen den Schranken eines Intervalls.</p>
+<p style="text-indent:18px">Wenn das aktivierte Feld (rot) des Dialogkastens einen korrekt getippten Ausdruck enthält, wird dieser beim Gebrauch des Knopfes <b>E</b> in eine gewöhnliche mathematische Schrift "übersetzt". Bei einer ungültigen Schreibweise wird es gemeldet.</p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px">Um einen Ausdruck zu definieren, kann man folgendes benutzen:</p>
+<p style="text-indent:18px"><span class="tab"></span>- alle Zahlen,</p>
+<p style="text-indent:18px"><span class="tab"></span>- alle Punkte, Vektoren, numerischen Variablen, Funktionen, Folgen, die schon erzeugt sind,</p>
+<p style="text-indent:18px"><span class="tab"></span>- die gewöhnlichen Operationen und numerischen Funktionen.</p>
+<p style="text-indent:18px">Man muss folgende Regeln beachten:</p>
+<p style="text-indent:18px"><span class="tab"></span>- Das Argument einer Funktion muss in Klammern stehen: sin(x+pi/2), ln(1+ y), exp(t).</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>x^y</b> wird benutzt, um x hoch y zu schreiben (setzen Sie ein Leerzeichen nach dem Symbol ^).</p>
+<p style="text-indent:18px"><span class="tab"></span>- Den Betrag von x schreibt man als <b>abs(x)</b>.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Die Quadratwurzel von x schreibt man als <b>rac(x)</b> oder <b>sqrt(x)</b>.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Den Abstand zwischen zwei Punkten, M und N schreibt man als <b>dist(M,N)</b> oder als <b>MN,</b> falls noch keine Variable MN heißt.</p>
+<p style="text-indent:18px"><span class="tab"></span>- <b>vec(u)</b> benutzt man für den Vektor <img class="img-c" src="images/bm46.svg" width="12" height="15" style="width:0.90em;height:1.13em" alt=""> und <b>vec(A,B)</b> für den Vektor <img class="img-c" src="images/bm47.svg" width="21" height="19" style="width:1.58em;height:1.43em" alt="">.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Die Norm des Vektors <img class="img-c" src="images/bm48.svg" width="11" height="20" style="width:0.83em;height:1.50em" alt=""> schreibt man als <b>norm(vec(u)).</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- Das Skalarprodukt von zwei Vektoren wird mit &amp; notiert: <b>vec(A,B)&amp;vec(j)</b>.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Die <b>Symbolleiste</b> im unteren Teil des Dialogkastens <img class="img-c" src="images/bm49.svg" width="265" height="26" style="width:19.88em;height:1.95em" alt=""> ermöglicht direkt die Zahl p und die gewöhnlichen Vektoren, Funktionen oder Operationen zu bekommen. Der Benutzer muss dann lediglich die Argumente eintragen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="2nhsgwe.html">Liste der gewöhnlichen Funktionen</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

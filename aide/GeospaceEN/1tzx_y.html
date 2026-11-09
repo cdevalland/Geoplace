@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical limitations (annexe)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="cdves.html">◀ Previous</a> <a href="18ht7wd.html">Next ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Technical limitations</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>1 - You have to select small size for the Windows font,</b> this is necessary for correctly displaying the texts in the dialog boxes.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2 -</b> <b>The maximal size of a Geospace figure is 32 KO</b>. If you try to save figure which is greater than 32 KO, it will cause an execution error in Geospace.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>3 -</b> <b>A figure can contain at most :</b></p>
+<p style="text-indent:18px">- 237<b> </b>objects (250 with the 13 pre-definedobjects) ; the direct creation of the 237th object will cause an execution error in Geospace ; any iterative creation is automatically limited to 237 objects ;</p>
+<p style="text-indent:18px">- 100 possibly opaque convex objects convexes (circles, polygons, solids) ;</p>
+<p style="text-indent:18px">- 500 expressions.</p>
+<p style="text-indent:18px">- 50 meshings.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4 - Polyedrons, developments of polyhedrons :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- a polyhedron defined by its vertices must have, at most, 40 vertices and 80 faces ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- the other polyhedrons and developments must have, at most, 160 edges, 160 vertices and 40 vertices per face.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>5 - </b>A <b>polygon</b> must have 40 vertices at most. A meshing must have 10 000 points at most.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>6 -</b> The last 1000 <b>views</b> are memorised.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>7 -</b> <b>The memorized traces :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- for each point, the last 5000 positions,</p>
+<p style="text-indent:18px"><span class="tab"></span>- for each circle, arc, polygon or curve, the last 20 ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- for each straight line, ray and segment, the last 200.</p>
+<p style="text-indent:18px"><span class="tab"></span>- for meshing, the last 20.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>8 -</b> <b>Size of an expression :</b></p>
+<p style="text-indent:18px">The size of an expression written in a dialog box is limited to 80 characters ;</p>
+<p style="text-indent:18px">You can define intermediary variables for solving these issues.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>9 -</b> The number of calculated points for constructing <b>all the curves</b> of a figure is limited to 12 000.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>10</b> - The terms of any <b>numeric sequence</b> are only calculated for an index between 0 and 30 000.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>11 - Editor :</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- by closing and re-opening the editor, you cause a new cutting of the text of the figure into blocks ; it can be useful for preventing from saturation of a text which is composed by other parts of text ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- a phrase directly written with the editor is limited to 256 characters, if it is longer, only the first 256 characters will be taken in account and it can cause a syntax error for the execution ; you can shorten a phrase with intermediate variables for the expressions ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- in the text of a figure, each free object has its own parameters of position. They are numerical values. They can be defined by means of expressions (directly written in the text of the figure or by affectation). In this case, after execution, they will be replaced by their values in the text of the figure.</p>
+<p style="text-indent:18px"><span class="tab"></span>- some phrases, which are in the rubric <b>Other phrases</b> of the help, are programming phrases which are not accessible by the menus ; they are executed but they are not always saved in the text of the figure ; the user will be judge of the pertinence of using them.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>12 - displaying issues due to the approximations :</b></p>
+<p style="text-indent:18px">- a point belonging in an isolated plane may be not displayed.</p>
+<p style="text-indent:18px">- if two polyhedrons with opaque hatched style have indistinct faces, the hatches may be randomly displayed.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

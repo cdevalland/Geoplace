@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zusätzlichen Informationen über die Prototypen</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Zusätzliche Informationen über die Prototypen</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Es kann praktisch sein, direkt im Texteditor den Text eines Prototyps zu bearbeiten. Man kann dann einen spezifischen Dialogkasten (für die Erzeugung eines Objektes nach diesem Prototyp) bekommen, den Prototyp verändern, etc. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Der Text ist wie folgt strukturiert:</p>
+<p style="text-indent:18px"><span style="color:#800080">Anfang von </span> <span style="color:#800080">[</span>Titel des Abschnitts, wie er im Menü <i>Erzeugen/Objekt nach Prototyp</i> erscheinen soll<span style="color:#800080">]</span></p>
+<p style="text-indent:18px"><span class="tab"></span>Die Eingangsobjekte, oder Urbilder, als „gegebene Objekte“ beschrieben (z.B.: M gegebener Punkt)</p>
+<p style="text-indent:18px"><span class="tab"></span>Erstellen des Prototyps durch entsprechende Geospace Konstruktionen</p>
+<p style="text-indent:18px"><span class="tab"></span>Das Zielobjekt</p>
+<p style="text-indent:18px"><span style="color:#800080">Beschreibung der Schnittstelle</span></p>
+<p style="text-indent:18px"><span class="tab"></span><a class="surgissant" href="xz6e8s.html" data-surgissant="xz6e8s.html">Mustersatz</a> (dieser Satz wird in den Erinnerungen und in dem Text der Figur erscheinen, falls ein Objekt nach diesem Prototyp erzeugt wird)</p>
+<p style="text-indent:18px"><span class="tab"></span>Satz zur Hilfe (Seine Größe ist begrenzt, und mehrere kürzere Zeilen sind besser als eine lange)</p>
+<p style="text-indent:18px"><span style="color:#800080">Ende von</span> <span style="color:#800080">[</span>Titel des Abschnitts, wie er im Menü <i>Erzeugen/Objekt nach Prototyp</i> erscheinen soll<span style="color:#800080">]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Man kann übrigens den entsprechenden Abschnitt des Menüs <i>Erzeugen/Objekt nach Prototyp  </i>unterdrücken, indem man den Satz "<span style="color:#000080">Prototyp durch das Menü unzugänglich " </span>vor der Beschreibung der Schnittstelle einfügt.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Bemerkungen :</b></p>
+<p style="text-indent:18px"><b>1) über Urbilder</b></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Einige Objekte von Geospace können auf keinen Fall für weitere Erzeugungen benutzt werden. Sie werden nicht als Urbild eines Prototyps akzeptiert. Solche Objekte sind z.B. Netze von Polyedern oder Kurven.</p>
+<p style="text-indent:18px">Andere Objekte, wie Geraden, Halbgeraden, Strecken durch zwei Punkte bestimmt, werden als Urbild eines Prototyps akzeptiert unter der Bedingung, dass sie benannt wurden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Eine Funktion darf als Urbild eines Prototyps benutzt werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Beispiel mit einer <span style="color:#ff0000"><b>Funktion als Urbild</b></span>: </p>
+<p style="text-indent:18px">Mit Hilfe der logischen Funktion <a class="surgissant" href="uekyl1.html" data-surgissant="uekyl1.html">µ( )</a>, berechnet der Prototyp den größten Wert von <b>f</b>  zwischen  <b>a</b> und <b>b</b>: der numerische Algorithmus benutzt einen Schritt <b>h</b>, und vergleicht rekursiv <b>f(a+nh)</b> mit <b>f(a+(n-1)h)</b>.</p>
+<p><span style="color:#000080">Anfang von [max]</span></p>
+<p><span style="color:#000080">f gegebene Funktion</span></p>
+<p><span style="color:#000080">a gegebene reelle Zahl</span></p>
+<p><span style="color:#000080">b gegebene reelle Zahl</span></p>
+<p><span style="color:#000080">h = (b-a)/1000</span></p>
+<p><span style="color:#000080">u rekursiv definierte Folge ab 0 mit u(n)=u(n-1)µ(u(n-1)&gt;=f(a+nh))+f(a+nh)µ(u(n-1)&lt;f(a+nh)) und dem Anfangsglied f(a)</span></p>
+<p><span style="color:#000080">m = u(1000)</span></p>
+<p><span style="color:#000080">Beschreibung der Schnittstelle</span></p>
+<p><span style="color:#000080">m größter Wert von f zwischen a und b</span></p>
+<p><span style="color:#000080">Funktion:</span></p>
+<p><span style="color:#000080">Kleine Schranke des Intervalls:</span></p>
+<p><span style="color:#000080">Große Schranke des Intervalls:</span></p>
+<p><span style="color:#000080">Name des größten Funktionswerts:</span></p>
+<p><span style="color:#000080">Ende von [max]</span></p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px">Ein Prototyp darf auch als Urbild eines anderen Prototyps benutzt werden..</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2) über das Zielobjekt</b></p>
+<p style="text-indent:18px">Das Zielobjekt darf weder ein freies Objekt, noch eine namenlose Gerade (Halbgerade oder Strecke) durch zwei Punkte bestimmt, sein. Ebenfalls unzulässig sind namenlose Ebenen durch drei Punkte bestimmt, Anzeigen, oder Befehle. Im Gegensatz dazu darf das Zielobjekt zum Beispiel eine Funktion (von 1, 2, oder 3 Variablen) , eine Folge, oder, oder ein Maschennetz sein.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Beispiel mit <span style="color:#ff0000"><b>Funktionen als Ur- und Zielobjekt</b></span>: numerische Ableitung</p>
+<p style="margin-left:18px"><span style="color:#0000ff">Anfang von [numerische Ableitung]</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">f gegebene Funktion</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">g Funktion: x|-&gt;(f(x+0.001)-f(x))/0.001</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Beschreibung der Schnittstelle</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">g numerische Ableitung von f</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Funktion:</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Name der Ableitungsfunktion:</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ende von [numerische Ableitung]</span></p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px"><b>3) über den Mustersatz</b></p>
+<p style="text-indent:18px">Man hat im Prinzip eine große Freiheit, aber es sollen Begriffe die einem vorgegebenen Erzeugungssatz von Geospace oder einem Mustersatz eines anderen Prototyps zu ähnlich sind vermieden werden. Das ist wichtig für den Benutzer wie für das Programm, das den Text analysiert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4) über die Prototypen, deren Zielobjekte Funktionen sind</b></p>
+<p style="text-indent:18px">Das Zielobjekt eines Prototyps kann eine ausdruckslose Funktion sein, z.B. wenn die Funktion durch eine numerische Variable und eine geometrische Konstruktion erzeugt wird.</p>
+<p style="text-indent:18px">Beispiel mit einer <span style="font-size:0.90em;color:#ff0000"><b>ausdruckslosen Funktion (durch eine geometrische Konstruktion erzeugt) als Zielobjekt</b></span><span style="font-size:0.90em">: </span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Anfang von [Rauminhalt eines regelmäßigen Prismas]</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">r lokale Variable</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">h lokale Variable</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">n lokale Variable</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">A Punkt mit den Koordinaten (r,0,0) im Koordinatensystem Rxyz</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">P regelmässiges Prisma (Achse oz, Höhe h, Ecke der Grundfläche : A) mit  n Seiten (Längenmass Uxyz)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">v Volumen des Körpers P (Längenmass Uxyz)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Beschreibung der Schnittstelle</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">f Funktion Rauminhalt eines regelmäßigen Prismas (Radius, Höhe, Anzahl der Eckpunkte der Grundfläche)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Name der Funktion:</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Besondere Hilfe nicht geschrieben.</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ende von [Rauminhalt eines regelmäßigen Prismas]</span></p>
+<p class="vide">&nbsp;</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="margin-left:18px">In diesem letzten Prototyp, im Gegensatz zu den anderen, muss der Mustersatz (<span style="color:#0000ff">v Volumen des Körpers P (Längenmass Uxyz)</span>) nicht unbedingt mit dem Namen des letzten erzeugten Objektes anfangen (d.h. das Objekt das direkt vor der Zeile <span style="color:#0000ff">Beschreibung der Schnittstelle</span>, hier "<span style="color:#0000ff"> v</span> ", steht). Das ist logisch: <span style="color:#0000ff">v</span> ist nicht die Funktion, da die Funktion die drei lokalen Variablen <span style="color:#0000ff">r</span> , <span style="color:#0000ff">h</span>, und <span style="color:#0000ff">n</span> zu <span style="color:#0000ff">v </span>ordnet.</p>
+<p style="text-indent:18px">Die lokalen Variablen sind kein Urbild. Zwei Objekte die durch diesen Prototyp erzeugt werden sind genau die selben Objekte, außer ihren Namen. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Der Abschnitt <i>Prototyp erzeugen</i> des Menüs <i>Verschiedenes</i> ist unzureichend für die Erzeugung des Prototyps „<span style="color:#0000ff">Rauminhalt eines regelmäßigen Prismas</span>“.  Man muss ihn entweder direkt im Texteditor schreiben, oder durch die entsprechenden Menüs die numerischen Variablen <i>r</i>, <i>h</i>, <i>n </i>erzeugen, damit das Zielobjekt <i>v</i> und dann den Abschnitt <i>Prototyp erzeugen</i> benutzen. Das würde diesen Text geben.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="margin-left:18px"><span style="color:#0000ff">Anfang von [Rauminhalt eines regelmäßigen Prismas]</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">r gegebene reelle Zahl</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">h gegebene reelle Zahl</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">n gegebene reelle Zahl</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">O Punkt mit der Abszisse r im Koordinatensystem ox</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">P regelmässiges Prisma (Achse oz, Höhe h, Ecke der Grundfläche : O) mit  n Seiten (Längenmass Uxyz)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">v Volumen des Körpers P (Längenmass Uxyz)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Beschreibung der Schnittstelle</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">v,  Rauminhalt des regelmäßigen Prismas(Radius r, Höhe h, n+1 Eckpunkte)</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Urbild 1 (reelle Zahl):</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Urbild 2 (reelle Zahl):</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Urbild 3 (reelle Zahl):</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ergebnis (reelle Zahl):</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Besondere Hilfe nicht geschrieben.</span></p>
+<p style="margin-left:18px"><span style="color:#0000ff">Ende von [Rauminhalt eines regelmäßigen Prismas]</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="margin-left:18px">Man ersetzt mittels Texteditor: "<span style="color:#0000ff"> r gegebene reelle Zahl</span><span style="color:#000080"> "</span> durch "<span style="color:#0000ff">r lokale Variable</span><span style="color:#000080">"</span>, "<span style="color:#0000ff"> h gegebene reelle Zahl</span><span style="color:#000080"> "</span> durch "<span style="color:#0000ff">h lokale Variable</span><span style="color:#000080">"</span>, "<span style="color:#0000ff"> n gegebene reelle Zahl</span><span style="color:#000080"> "</span> durch "<span style="color:#0000ff">n lokale Variable</span><span style="color:#000080">"</span>. </p>
+<p style="margin-left:18px">Man löscht die Zeilen "<span style="color:#0000ff"> Urbild 1 (Reelle Zahl):</span><span style="color:#000080">", </span>"<span style="color:#0000ff"> Urbild 2 (Reelle Zahl):</span><span style="color:#000080">", </span>"<span style="color:#0000ff"> Urbild 3 (Reelle Zahl):</span><span style="color:#000080">"</span>, </p>
+<p style="margin-left:18px">anschliessend ersetzt man "<span style="color:#0000ff"> v,  Rauminhalt des regelmäßigen Prismas (Radius r, Höhe h, n+1 Eckpunkte)</span><span style="color:#000080">"</span> durch "<span style="color:#0000ff">f Funktion (von 3 Variablen) Rauminhalt eines regelmäßigen Prismas</span><span style="color:#000080"> "</span>  und "<span style="color:#0000ff"> Ergebnis (Reelle Zahl):</span><span style="color:#000080">"</span> durch <span style="color:#000080">"</span><span style="color:#0000ff">Name der Funktion:</span><span style="color:#000080">", </span>und schließlich,<span style="color:#000080"> „</span><span style="color:#0000ff">Besondere Hilfe nicht geschrieben.“ </span>durch<span style="color:#0000ff"> „Bedingungen: h&gt;0 und n ganzzahlig.“</span></p>
+<p class="vide" style="margin-left:18px">&nbsp;</p>
+<p style="text-indent:18px">Dieses Beispiel ist nicht die Konstruktion eines neuen Typs, der „Funktionen“ erzeugen würde. Es ist nur die Konstruktion eines Typs von einer Variable, die mit anderen Variablen funktionsweise verbunden ist.</p>
+<p style="text-indent:18px">Eigentlich begegnen wir hier einem grundlegenden Prinzip des mathematischen Formalismus. <i>Funktion</i> und <i>Ausdruck</i> sind zwei verschiedene Wörter, die zwei verschiedene (jedoch verbundene) Konzepte beschreiben. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Siehe auch</b>:</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="prototype.html">Die Prototypen</a> (Allgemeines)</p>
+<p style="text-indent:18px"><span class="tab"></span>Menü Text der Figur bearbeiten</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="uekyl1.html"><p><span style="color:#0000ff"><b>Die Funktion µ</b></span></p>
+<p><b>Beispiele:</b> </p>
+<p style="text-indent:30px">µ(x&lt;3) ist gleich 1, falls x&lt;3 wahr ist  und 0 sonst ; </p>
+<p><span class="tab"></span>µ((a&gt;-1) et (b&gt;4)) nimmt den Wert 1 an, wenn die beiden Bedingungen erfüllt sind.</p>
+<p><span class="tab"></span>µ((a&gt;-1) ou (b&gt;4)) nimmt den Wert 1 an, wenn zumindest eine von den beiden Bedingungen erfüllt ist.</p>
+<p>Ihr Argument ist  irgendeiner Ausdruck, der die Werte "wahr " oder "falsch" annehmen kann.</p>
+<p>Die Funktion µ nimmt den Wert 0 an, falls ihr Argument falsch ist, und 1 sonst. Die Operatoren " et" (d.h. und), "ou" (d.h. oder) und "non" (d.h. nicht) dürfen im Ausdruck vorkommen.</p>
+<p class="vide">&nbsp;</p>
+<p><b>Benutzungsbeispiele:</b></p>
+<p>Definition einer Funktion auf einem Intervall: die Funktion f , definiert durch:</p>
+<p>f(x) = x²/µ(-5&lt;x&lt;4), wird eigentlich auf  ]-5 4[ definiert.</p>
+<p class="vide">&nbsp;</p>
+<p>Definition einer Funktion auf verschiedenen Intervallen: die Funktion f , definiert durch:</p>
+<p style="text-indent:18px"> f(x) =  x + 1, falls  x &lt; 3, und  f(x) = 7 – x sonst, schreibt man als f(x) = (x + 1)µ(x&lt;3) + (7 - x)µ(x&gt;=3).</p>
+<p style="text-indent:18px">Um an/aus-schalten der Anzeige eines Objektes, abhängig von Variablen der Figur. Z.B. wenn man erzeugt den Punkt B als Bildung des Punktes A durch die Verschiebung des Vektors vec(i)/µ(dist(I,H)&lt;0.1), dann wird B ungültig solange wie den Abstand zwischen I und H größer als 0.1 bleibt.</p>
+<p style="text-indent:18px"><b>Vorsicht:</b></p>
+<p style="text-indent:18px">Manchmal muss man "den richtigen Trick" finden, um das was, man möchte, mit Hilfe der Funktion µ aufzuschreiben.</p>
+<p style="text-indent:18px"> Z.B.: um die Umkehrfunktion von f(x)=x*abs(x) zu bekommen, genügt es nicht f als </p>
+<p style="text-indent:18px">f(x)=rac(x)*µ(x&gt;=0)-rac(-x)*µ(x&lt;0) zu schreiben, weil dieser Ausdruck für keinen Wert von x definiert ist.</p>
+<p style="text-indent:18px">Man könnte aber sie bestimmen durch </p>
+<p style="text-indent:18px">f(x)=rac(x*µ(x&gt;=0))-rac(-x*µ(x&lt;0)) </p>
+<p style="text-indent:18px">oder durch</p>
+<p style="text-indent:18px"> f(x)=(µ(x&gt;=0)-µ(x&lt;0))*rac(abs(x))</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+<div class="contenu-surgissant" data-page="xz6e8s.html"><p>Ein Mustersatz muss:</p>
+<p><span class="tab"></span>- mit dem Namen des Zielobjektes anfangen,</p>
+<p><span class="tab"></span>- die Liste <b>aller</b> Anfangsobjekte enthalten, welche durch Wörter oder ein Komma (das Leerzeichen reicht nicht aus) getrennt müssen, außer den Punktnamen, die man zusammenstellen kann.</p>
+<p><span class="tab"></span>- Wörter enthalten, die den Satz verständlich machen (insbesondere in der Erinnerungen)</p>
+<p style="text-indent:18px"><span class="tab"></span>- sich von den anderen Sätze, die die Software benutzt, unterscheiden, um Missverständnisse zu vermeiden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

@@ -55,6 +55,9 @@ cp "$LINUX/geoplangeospace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplangeo
 mkdir -p "$APPDIR/usr/share/geoplangeospace"
 cp -r "$RACINE/exemples/utf8" "$APPDIR/usr/share/geoplangeospace/exemples"
 chmod -R a-x+X "$APPDIR/usr/share/geoplangeospace/exemples"  # des figures, pas des programmes
+# aide en HTML (menu Aide, cherchée dans ../share/geoplangeospace/aide)
+cp -r "$RACINE/aide" "$APPDIR/usr/share/geoplangeospace/aide"
+chmod -R a-x+X "$APPDIR/usr/share/geoplangeospace/aide"
 
 # 4. assemblage
 # QMAKE : le greffon Qt y trouve les dossiers de Qt6 (greffons, traductions).

@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone="no"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 351 512" preserveAspectRatio="none" width="351" height="512">
+<desc>wmf2svg</desc>
+<line x1="7.020000" y1="142.538971" x2="175.500000" y2="12.217632" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="343.979980" y1="142.538971" x2="175.500000" y2="12.217632" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:260.642700; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 7.020000 452.052185)"
+	>u</text>
+<line x1="7.020000" y1="191.409470" x2="119.339996" y2="191.409470" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="77.219994" y1="158.829147" x2="119.339996" y2="191.409470" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="77.219994" y1="223.989822" x2="119.339996" y2="191.409470" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:260.642700; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 119.339996 452.052185)"
+	>,</text>
+<text x="0" y="0" style="font-family:Courier; font-style:normal; font-weight:normal; font-size:260.642700; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 231.660004 452.052185)"
+	>v</text>
+<line x1="231.660004" y1="191.409470" x2="343.979980" y2="191.409470" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="301.859985" y1="158.829147" x2="343.979980" y2="191.409470" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="301.859985" y1="223.989822" x2="343.979980" y2="191.409470" 
+	style="stroke-width:15.165085; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+</svg>

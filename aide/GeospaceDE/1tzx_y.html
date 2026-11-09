@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations techniques</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a> <a href="cdves.html">◀ Zurück</a> <a href="18ht7wd.html">Weiter ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Technische Begrenzungen</b></span></p>
+<p class="vide" style="text-align:center">&nbsp;</p>
+<p style="text-indent:18px"><b>1</b> – Windows darf in den Desktop Eigenschaften nicht in großem oder extra großem Schriftformat konfiguriert werden, da sonst die Überschriften im Dialogkasten abgeschnitten werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>2 –</b> <b>Die Größe einer Figurendatei ist maximal 32 KB</b>. Sonst kann Geospace die Figur nicht erfolgreich speichern.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>3 –</b> <b>Die Anzahl der Objekte einer Figur ist maximal 237 </b>(250-13 vordefinierte Objekte). Die 238te direkte Erzeugung wird mit Sicherheit nicht akzeptiert. Die Anzahl der iterativen Erzeugungen von Objekten ist selbsttätig mit 237 begrenzt. Andere Begrenzungen:</p>
+<p style="text-indent:18px">- maximal 100 Konvexe möglicherweise undurchsichtige Objekte (Kreise, Vielecke, Körper) ;</p>
+<p style="text-indent:18px">- maximal 500 Ausdrücke.</p>
+<p style="text-indent:18px">- maximal 50 Maschennetze.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>4 - Polyeder, Netz eines Polyeders</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- Ein Polyeder, durch seine Eckpunkte bestimmt, hat maximal 40 Eckpunkte und 80 Seiten;</p>
+<p style="text-indent:18px"><span class="tab"></span>- die anderen Polyeder und Netzte von Polyedern haben maximal 160 seitliche Kanten und 160 Eckpunkte, mit maximal 40 Eckpunkten pro Fläche.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>5 - </b>Ein <b>Vieleck</b> hat maximal 40 Eckpunkte. Ein Maschennetz hat maximal 10 000 Punkte.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>6 –</b> Die letzten 1000 <b>Ansichten</b> sind gespeichert.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>7 –</b> <b>Im Spur-Modus</b> sind gespeichert:</p>
+<p><span class="tab"></span>- für jeden Punkt, die letzten 5000 Positionen,</p>
+<p><span class="tab"></span>- für Polygone die letzten 500,</p>
+<p><span class="tab"></span>- für Geraden, Halbgeraden, Strecken, die letzten 200,</p>
+<p><span class="tab"></span>- für Kreise, Kreisbogen, Vielecke und Kurven, die letzten 100.</p>
+<p><span class="tab"></span>- für die Maschennetze, die letzten 20.</p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px"><b>8 –</b> <b>Größe von Ausdrücken</b>:</p>
+<p><span class="tab"></span>- Ein Ausdruck eingegeben in einem Dialogkasten enthält maximal 80 Zeichen.</p>
+<p><span class="tab"></span>- Eine Linie, direkt im Texteditor geschrieben, enthält maximal 256 Zeichen. Die Aufteilung eines langen</p>
+<p><span class="tab"></span>  Ausdrucks in mehrere kürzere kann dann das Problem lösen.</p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px"><b>9 –</b> Die Anzahl der Punkte, die für die Zeichnung <b>aller</b> Kurven der Figur berechnet werden, ist maximal 12000.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>10</b> – Das Glied einer <b>numerischen Folge</b> ist berechenbar, wenn sein Index kleiner als 30 000 ist. Dieselbe Begrenzung gilt für den <i>Index des ersten nullwertigen Gliedes</i> einer Folge. </p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>11 - Editor</b></p>
+<p><span class="tab"></span>- Eine Linie, die direkt im Texteditor eingegeben wird, enthält maximal 256 Zeichen. Die Aufteilung eines langen Ausdrucks in mehrere kürzere kann dann das Problem lösen.</p>
+<p><span class="tab"></span>- Das <i>Ausführen</i> eines Figurentextes löscht Formatierungen anderer Texteditoren (Word,.) die durch Ausschneiden/Einfügen importiert wurden. </p>
+<p><span class="tab"></span>- Im Text der Figur, ist jedes freie Objekt vorläufig durch Parameter, die numerische Variablen sind, „platziert“. Man kann diese Parameter jedoch durch Ausdrücke bestimmen (manuell Einfügen, oder per Zuweisung). Formelle Ausdrücke werden nach dem <i>Ausführen</i> immer durch numerische Werte ersetzt.</p>
+<p>Einige Sätze sind nur durch Programmierung (d.h. mit Script in einer Internet-Seite, die Geospace-Figuren enthält) benutzbar. Sie sind durch kein Menü zugänglich.</p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px"><b>12 - Probleme verbunden mit der numerischen Programmierung, z.B. für die Begrenzungen von Zeichnungen</b></p>
+<p style="text-indent:18px">Falls die Option <i>Anzeige/Isolierte Ebene </i>angehakt wurde: ein Punkt der auf der isolierten Ebene liegt wird manchmal nicht angezeigt. </p>
+<p style="text-indent:18px">Falls zwei schraffierte Polyeder eine gemeinsame Fläche haben, kann die Schraffierung durch Geospace willkürlich angezeigt werden.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

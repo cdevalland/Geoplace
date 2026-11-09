@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freie Objekte steuern (Beschreibung)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOSPACE</span><a href="index.html">Inhalt</a> <a href="motscles.html">Index</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Freie Objekte steuern</b></span></p>
+<p class="vide">&nbsp;</p>
+<p>Man kann freie Punkte und numerische Variablen <b>steuern</b>. Alle Objekte, die von diesen Objekten abhängen, werden dann verändert.</p>
+<p>Die numerischen Variablen (unzeichenbar) sind mit der Tastatur steuerbar.</p>
+<p>Die freien Punkte können mit der Maus oder mit der Tastatur gesteuert werden.</p>
+<p><b>Mit der Maus steuern:</b> Man wählt einen freien Punkt durch Anklicken und steuert ihn dann mit der Maus (linke Maustaste gedrückt halten; das Symbol <img class="img-c" src="images/bm20.svg" width="29" height="22" style="width:2.18em;height:1.65em" alt="">erscheint).</p>
+<p><b>Mit der Tastatur steuern:</b> Man wählt das Objekt mit Hilfe des Menüs <i>Steuern</i> aus und verändert dessen Wert durch die Pfeiltasten. Man kann die <a class="surgissant" href="14om_oa.html" data-surgissant="14om_oa.html">Parameter der Steuerung</a> per Tastatur im Menü <i>Steuern</i> verändern (Auswahl des Bewegungsschrittes, Steuerung mit oder ohne Iterationsschleife für eine Variable in einem Intervall).</p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px">1) <b>Freier Punkt im Raum</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Maus : er wird in jener Ebene verschoben, die parallel zum Bildschirm ist und durch die letzte Position des Punktes geht, genau wie die Maus bewegt wird.</p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Tastatur : der Punkt wird parallel zu den Achsen des Koordinatensystems <b>Rxyz </b>verschoben: parallel zu  <b>oy </b>(Y-Achse) mit Pfeiltasten nach rechts/nach links, parallel zu <b>oz </b>(Z-Achse) mit Pfeiltasten nach oben/nach unten, parallel zu <b>ox </b>(X-Achse) mit Pfeiltasten pg up / pg down.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">2) <b>Freier Punkt mit ganzzahligen Koordinaten (relativ zu einem bestimmten Koordinatensystem)</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Maus : er springt von einer Position mit ganzzahligen Koordinaten  zu einer anderen, so dass die Bewegungen fast innerhalb einer Ebene parallel zum Bildschirm bleiben. Man bekommt eine genauere Bestimmung , wenn vorher eine Ebene als Vorne ausgewählt wurde (Menü <i>Ansichten</i>).</p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Tastatur : wie für einen Freien Punkt im Raum (siehe oben).</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">3) <b>Freier Punkt auf einer Ebene</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Maus : er wird in seiner Ebene, in Bezug zu den Bewegungen der Maus verschoben. Den Punkt zu steuern ist nicht möglich, wenn seine Ebene orthogonal zum Bildschirm ist.</p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Tastatur : der Punkt wird parallel zu den Achsen eines Koordinatensystems der Ebene mit den Pfeiltasten verschoben. Dieses Koordinatensystem ist rechtwinklig, außer wenn es durch drei Punkte bestimmt wurde.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">4) <b>Freier Punkt auf einer Geraden, einer Strecke, einer Halbgeraden, einem Kreis oder einem Kreisbogen</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Maus : die Bewegungen der Maus bewirken Bewegungen des freien Objektes auf seinem Trägerobjekt.</p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Tastatur : die Betätigung einer Pfeiltaste (oder pg up / pg down) bewirkt Bewegungen des freien Objektes auf seinem Trägerobjekt.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">5) <b>Freier Punkt in einem konvexen Vieleck</b></p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Maus: er wird in seinem Vieleck, in Bezug zu den Bewegungen der Maus verschoben. Den Punkt zu steuern ist nicht möglich, wenn die Ebene des Vielecks orthogonal zum Bildschirm ist.</p>
+<p style="text-indent:18px"><span class="tab"></span>- mit Hilfe der Tastatur: der Punkt wird parallel zu den Achsen eines Koordinatensystems der Ebene des Vielecks mit den Pfeiltasten verschoben.</p>
+<div class="tableau"><table><tr><td style="width:475px"><p style="text-indent:18px">Sollte die Betätigung einer Taste die neue Position des Punktes außerhalb des Vielecks bestimmen,  z.B. auf M', ist die nächste Position auf dem Punkt M, Schnitt des Vielecks und der Strecke [GM'], wobei G der Schwerpunkt von den Eckpunkten ist.</p></td></tr><tr><td style="width:475px"><p style="text-align:center"><img class="img-c" src="images/bm21.svg" width="143" height="96" style="width:10.73em;height:7.20em" alt=""></p></td></tr></table></div>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">6) <b>Freier Punkt auf einer Kugeloberfläche</b></p>
+<p style="margin-left:54px;text-indent:-24px">-<span class="tab"></span>mit Hilfe der Maus: er wird auf eine Hälfte der Kugeloberfläche, in Bezug zu den Bewegungen der Maus verschoben.</p>
+<p style="margin-left:54px;text-indent:-24px">-<span class="tab"></span>mit Hilfe der Tastatur: </p>
+<p style="margin-left:30px">mit nach rechts /links Pfeiltasten, bewegt man den Punkt, wobei die Breite konstant bleibt ; die Achse Nord-Süd ist parallel zu <b>oz</b> , und hat die selbe Orientierung.</p>
+<p style="margin-left:30px">mit nach oben/unten Pfeiltasten, ist der Punkt bis zu den Polen steuerbar, wobei die Länge konstant bleibt.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-align:center"><img class="img-c" src="images/bm22.svg" width="220" height="206" style="width:16.50em;height:15.45em" alt=""></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p><b>Das Objekt, das zuletzt ausgewählt wurde, bleibt per Tastatur steuerbar, solange es nicht ersetzt oder aus der Auswahlliste gelöscht wird.</b> Mit Hilfe des Abschnittes <i>Mit der Tastatur steuern</i> des Menüs <i>Steuern </i>kann man erfahren, welches Objekt zur Zeit steuerbar ist.</p>
+<p style="text-indent:18px">Wenn man ein freies Objekt steuert, kann man die <a href="0q.jp5.html">Spur</a> von einigen zeichenbaren Objekten anzeigen lassen.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p><b>Siehe auch</b>:</p>
+<p><span class="tab"></span><a href="2n7d_ib.html">Menü Steuern</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="113q624.html">freier Punkt</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+<div id="surgissants" hidden data-fermer="Schließen">
+<div class="contenu-surgissant" data-page="14om_oa.html"><p>Jedes freie Objekt (eine numerische Variable oder ein Punkt) besitzt <span style="color:#0000ff"><b>Parameter zur Steuerung mit der Tastatur</b></span>.</p>
+<p class="vide">&nbsp;</p>
+<p><span class="tab"></span>Eine <b>numerische Variable</b> ist mit einem absoluten <b>Steuerungsschritt</b> , der die elementare Vermehrung bestimmt, verbunden.</p>
+<p class="vide">&nbsp;</p>
+<p><span class="tab"></span>Ein <b>freier Punkt</b> hat eine <b>Referenzeinheit</b> (z.B. Breite des Fensters) und einen <b>Steuerungsschritt</b>, der relativ zu dem ausgewählten Längenmass (falls der Schritt 0.01 ist, ist die elementare Bewegung 0.01 multipliziert durch Längenmass) ist.</p>
+<p class="vide">&nbsp;</p>
+<p style="text-indent:18px">Die Standardwerte dieser Parameter hängen von der Objektesorte ab.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p></div>
+</div>
+</body>
+</html>

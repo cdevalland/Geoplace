@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction between different figures (description)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Geospace&#x27;s help</span><a href="index.html">Contents</a> <a href="motscles.html">Index</a> <a href="91lt_n.html">◀ Previous</a> <a href="prototype.html">Next ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Interaction between different figures</b></span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">When several figures are open at the same time (in a html file, in a word document or in an application, for instance in Geoplan-Geospace or in a Visual Basic application), you can transmit the values of some variables between these figures.</p>
+<p style="text-indent:18px">Any open figure is by default "exporting", its (free or not) numeric variables may be imported by an "importing" figure.</p>
+<p style="text-indent:18px">A figure becomes <b>importing</b> if you select the item Import of its Piloting menu. Thereafter, every free numeric variable (not limited to an bounded interval) of the importing figure takes the value of the exported variable of the same name (if such a variable exists).</p>
+<p style="text-indent:18px"><b>Example :</b><span style="color:#ff0000"> </span></p>
+<p style="text-indent:18px"><span class="tab"></span>Figure 1: a free point M in the plane <b>oxy</b> set front, its X-coordinate a and its Y-coordinate b in coordinate system <b>Rxyz</b>.</p>
+<p style="text-indent:18px"><span class="tab"></span>Figure 2: a parametric curve c defined by X = acos(t), Y = asin(t) and Z = bt in coordinate system <b>Rxyz</b>.</p>
+<p style="text-indent:18px"><span class="tab"></span>Figure 2 is ''importing''.</p>
+<p style="text-indent:18px">When you move the point A in the figure 1, the curve c in the figure 2 is modified.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Be careful: don’t export several variables with the same name, error conflicts are not controlled.</p>
+<p style="text-indent:18px">If the figure is in <b>Active import</b> mode, it is notified in the text of the figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>See also :</b></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="piloter.html">Piloting</a> menu</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>
