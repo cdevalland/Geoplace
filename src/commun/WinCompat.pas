@@ -212,6 +212,12 @@ function DestroyCursor(hCursor: HCURSOR): Boolean;
   à la propriété Cursor d'un contrôle ; crDefault si le nom est inconnu. }
 function CurseurGeoplace(const Nom: string): TCursor;
 
+{ ---------- Boîtes de message ---------- }
+{ MessageBox : celle de la LCL, mais, hors Windows, une boîte sans icône reçoit l'icône question
+  (Oui/Non) ou information. La LCL 4.8 pour Qt traite mal les boîtes sans icône : titre et texte
+  inversés, boutons Oui/Non remplacés par un bouton vide et OK, réponse toujours négative. }
+function MessageBox(hWnd: HWND; lpText, lpCaption: PChar; uType: Cardinal = MB_OK): Integer;
+
 { ---------- Clavier [OK] ---------- }
 function GetAsyncKeyState(vKey: Integer): SmallInt;
 
@@ -1060,6 +1066,19 @@ end;
 function DestroyCursor(hCursor: HCURSOR): Boolean;
 begin
   Result := True;
+end;
+
+{ ---------- Boîtes de message ---------- }
+function MessageBox(hWnd: HWND; lpText, lpCaption: PChar; uType: Cardinal): Integer;
+begin
+  {$ifndef windows}
+  if uType and $F0 = 0 then { pas d'icône (MB_ICONMASK) }
+    if uType and $0F in [MB_YESNO, MB_YESNOCANCEL] then { type de boutons (MB_TYPEMASK) }
+      uType := uType or MB_ICONQUESTION
+    else
+      uType := uType or MB_ICONINFORMATION;
+  {$endif}
+  Result := LCLIntf.MessageBox(hWnd, lpText, lpCaption, uType);
 end;
 
 { ---------- Clavier ---------- }
