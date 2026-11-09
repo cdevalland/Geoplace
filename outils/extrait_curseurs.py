@@ -20,6 +20,22 @@ SOURCES = [  # (fichier .res, curseurs à garder) ; MAIN existe dans les deux, c
 ]
 SORTIE = os.path.join(RACINE, 'src', 'commun', 'curseurs.inc')
 
+# Curseurs ajoutés par le portage, dérivés d'un curseur d'origine dont on redessine
+# quelques lignes (# noir, o blanc, . transparent ; colonnes à partir de 0, le reste
+# de la ligne est conservé). Même point chaud que le curseur de base.
+#  PINCEOUVERTE : main pincée dont l'index est levé (survol d'un point déplaçable) ;
+#  seul l'index diffère, si bien que le passage à MAINPINCEE au clic referme la pince.
+DERIVES = [
+    ('PINCEOUVERTE', 'MAINPINCEE', {
+        2: '..###oooooooo#',
+        3: '.#oooooooooooo#',
+        4: '.#ooo####oooooo#',
+        5: '..###....#oooooo#',
+        6: '..........#oooooo#',
+        7: '..........#ooooooo#',
+        8: '...#####.#oooooooo#'}),
+]
+
 
 def ressources(chemin):
     d = open(chemin, 'rb').read()
@@ -65,10 +81,29 @@ def fichier_cur(res, nom):
     return entete + repertoire + corps
 
 
+def redessine(cur, lignes):
+    """Copie d'un fichier .cur monochrome 32x32 (une image) dont les lignes données sont redessinées."""
+    position = struct.unpack_from('<I', cur, 18)[0]
+    dib = bytearray(cur[position:])
+    assert struct.unpack_from('<iiHH', dib, 4) == (32, 64, 1, 1), 'curseur 32x32 monochrome attendu'
+    xor, et = 40 + 8, 40 + 8 + 128  # après l'en-tête et la palette (noir, blanc) ; lignes de bas en haut
+    for y, motif in lignes.items():
+        r = 31 - y
+        for x, c in enumerate(motif):
+            octet, bit = r * 4 + x // 8, 0x80 >> (x % 8)
+            for zone, allume in ((xor, c == 'o'), (et, c == '.')):
+                if allume:
+                    dib[zone + octet] |= bit
+                else:
+                    dib[zone + octet] &= ~bit
+    return cur[:position] + bytes(dib)
+
+
 def main():
     lignes = ['{ Curseurs de Geoplan et Geospace, extraits des ressources Windows d\'origine',
-              '  par outils/extrait_curseurs.py (ne pas modifier à la main). Chaque tableau',
-              '  contient un fichier .cur. }', 'const', '  NbCurseursGeoplace = %d;' % sum(len(c) for _, c in SOURCES),
+              '  par outils/extrait_curseurs.py (ne pas modifier à la main), plus ceux que le',
+              '  portage en dérive (voir DERIVES dans le script). Chaque tableau contient un',
+              '  fichier .cur. }', 'const', '  NbCurseursGeoplace = %d;' % (sum(len(c) for _, c in SOURCES) + len(DERIVES)),
               '  NomsCurseursGeoplace: array[0..NbCurseursGeoplace - 1] of string = (']
     noms, tableaux = [], []
     for chemin, curseurs in SOURCES:
@@ -76,6 +111,9 @@ def main():
         for nom in curseurs:
             noms.append(nom)
             tableaux.append(fichier_cur(res, nom))
+    for nom, base, lignes_redessinees in DERIVES:
+        noms.append(nom)
+        tableaux.append(redessine(tableaux[noms.index(base)], lignes_redessinees))
     lignes.append('    ' + ', '.join("'%s'" % n for n in noms) + ');')
     for k, octets in enumerate(tableaux):
         lignes.append('  Curseur%d: array[0..%d] of Byte = (' % (k, len(octets) - 1))

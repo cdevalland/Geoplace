@@ -196,7 +196,7 @@ const
 { LoadCursor(0, IDC_xxx) renvoie le curseur LCL correspondant (le « nom » porte le numéro TCursor).
   LoadCursor(HInstance, 'NOM') renvoie un curseur de Geoplan ou Geospace (GE, GP, MAIN,
   MAINPINCEE, MAINTOURNANTE, MAINPLATETOURNANTE, ECRITMATH, ECRITMATH0 : fichier curseurs.inc,
-  extrait des ressources d'origine). Ces curseurs sont demandés pendant l'initialisation des
+  extrait des ressources d'origine ; PINCEOUVERTE, ajouté par le portage, en est dérivé). Ces curseurs sont demandés pendant l'initialisation des
   unités, avant que la LCL puisse les créer : LoadCursor rend un numéro réservé, que SetCursor
   remplace par le vrai curseur, chargé à la première utilisation. }
 function LoadCursor(hInstance: THandle; lpCursorName: PChar): HCURSOR;

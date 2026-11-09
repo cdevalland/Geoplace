@@ -1,10 +1,11 @@
 { Curseurs de Geoplan et Geospace, extraits des ressources Windows d'origine
-  par outils/extrait_curseurs.py (ne pas modifier à la main). Chaque tableau
-  contient un fichier .cur. }
+  par outils/extrait_curseurs.py (ne pas modifier à la main), plus ceux que le
+  portage en dérive (voir DERIVES dans le script). Chaque tableau contient un
+  fichier .cur. }
 const
-  NbCurseursGeoplace = 8;
+  NbCurseursGeoplace = 9;
   NomsCurseursGeoplace: array[0..NbCurseursGeoplace - 1] of string = (
-    'GE', 'MAIN', 'MAINPINCEE', 'MAINTOURNANTE', 'MAINPLATETOURNANTE', 'GP', 'ECRITMATH', 'ECRITMATH0');
+    'GE', 'MAIN', 'MAINPINCEE', 'MAINTOURNANTE', 'MAINPLATETOURNANTE', 'GP', 'ECRITMATH', 'ECRITMATH0', 'PINCEOUVERTE');
   Curseur0: array[0..325] of Byte = (
     $00,$00,$02,$00,$01,$00,$20,$20,$00,$00,$00,$00,$00,$00,$30,$01,$00,$00,$16,$00,
     $00,$00,$28,$00,$00,$00,$20,$00,$00,$00,$40,$00,$00,$00,$01,$00,$01,$00,$00,$00,
@@ -149,6 +150,24 @@ const
     $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
     $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$FF,$FF,
     $FF,$FF,$FF,$FF,$FF,$FF);
+  Curseur8: array[0..325] of Byte = (
+    $00,$00,$02,$00,$01,$00,$20,$20,$00,$00,$02,$00,$09,$00,$30,$01,$00,$00,$16,$00,
+    $00,$00,$28,$00,$00,$00,$20,$00,$00,$00,$40,$00,$00,$00,$01,$00,$01,$00,$00,$00,
+    $00,$00,$00,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
+    $00,$00,$00,$00,$00,$00,$FF,$FF,$FF,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
+    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
+    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
+    $00,$00,$00,$00,$10,$00,$00,$00,$18,$00,$00,$00,$08,$00,$00,$00,$34,$00,$00,$00,
+    $7B,$00,$00,$07,$FD,$80,$00,$0F,$F8,$00,$01,$FF,$F8,$00,$0F,$FF,$F0,$00,$0F,$7F,
+    $E0,$00,$00,$3F,$C0,$00,$00,$1F,$C0,$00,$00,$1F,$80,$00,$00,$3F,$00,$00,$38,$7E,
+    $00,$00,$3F,$FC,$00,$00,$07,$F8,$00,$00,$00,$F0,$00,$00,$00,$00,$00,$00,$FF,$FF,
+    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,
+    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,
+    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,
+    $CF,$FF,$FF,$FF,$87,$FF,$FF,$F8,$03,$FF,$FF,$F0,$01,$FF,$FE,$00,$03,$FF,$F0,$00,
+    $03,$FF,$C0,$00,$07,$FF,$E0,$00,$0F,$FF,$E0,$80,$1F,$FF,$FF,$C0,$1F,$FF,$FF,$C0,
+    $3F,$FF,$C7,$80,$7F,$FF,$80,$00,$FF,$FF,$80,$01,$FF,$FF,$C0,$03,$FF,$FF,$F8,$07,
+    $FF,$FF,$FF,$0F,$FF,$FF);
 
 function DonneesCurseurGeoplace(Numero: Integer; out Taille: Integer): Pointer;
 begin
@@ -161,6 +180,7 @@ begin
     5: begin Result := @Curseur5; Taille := SizeOf(Curseur5); end;
     6: begin Result := @Curseur6; Taille := SizeOf(Curseur6); end;
     7: begin Result := @Curseur7; Taille := SizeOf(Curseur7); end;
+    8: begin Result := @Curseur8; Taille := SizeOf(Curseur8); end;
   else
     begin Result := nil; Taille := 0; end;
   end;

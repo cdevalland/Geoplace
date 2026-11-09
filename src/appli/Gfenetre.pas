@@ -1067,11 +1067,11 @@ var survol:boolean;curseurVoulu:TCursor;
 begin if (ssLeft in Shift)	or (ssRight in Shift) then with messageEnCours
 do begin msg:=WM_MOUSEMOVE;LParamLo:=Word(X);LParamHi:=Word(Y);
 traiteMessage;exit;end;
-{portage : main ouverte au survol d'un point que l'on peut déplacer}
+{portage : pince ouverte (main pincée, index levé) au survol d'un point que l'on peut déplacer}
 if numero<=0 then exit;
 if figureDuPlan then survol:=pointDeplacableSurvoleGP(numero,X,Y)
 else survol:=pointDeplacableSurvoleGE(numero,X,Y);
-if survol then curseurVoulu:=CurseurGeoplace('MAIN') else curseurVoulu:=crDefault;
+if survol then curseurVoulu:=CurseurGeoplace('PINCEOUVERTE') else curseurVoulu:=crDefault;
 if Cursor<>curseurVoulu then Cursor:=curseurVoulu;
 end;
 {-----------------------------------------------------------------}
