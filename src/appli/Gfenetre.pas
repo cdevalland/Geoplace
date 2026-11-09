@@ -1064,15 +1064,21 @@ case button of MbLeft:msg:=WM_LBUTTONDOWN;MbRight:msg:=WM_RBUTTONDOWN;end;
 LParamLo:=Word(X);LParamHi:=Word(Y);end;traiteMessage;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseMove(Sender: TObject; Shift: TShiftState; X,Y: Integer);
-var survol:boolean;curseurVoulu:TCursor;
+var survol:integer;curseurVoulu:TCursor;
 begin if (ssLeft in Shift)	or (ssRight in Shift) then with messageEnCours
 do begin msg:=WM_MOUSEMOVE;LParamLo:=Word(X);LParamHi:=Word(Y);
 traiteMessage;exit;end;
-{portage : pince ouverte (main pincée, index levé) au survol d'un point que l'on peut déplacer}
+{portage : au survol, curseur annonçant ce qu'un clic déplacerait : pince ouverte (main pincée,
+index levé) sur un point mobile, double flèche sur la cloison ou un bord du cadre d'impression}
 if numero<=0 then exit;
-if figureDuPlan then survol:=pointDeplacableSurvoleGP(numero,X,Y)
-else survol:=pointDeplacableSurvoleGE(numero,X,Y);
-if survol then curseurVoulu:=CurseurGeoplace('PINCEOUVERTE') else curseurVoulu:=crDefault;
+if figureDuPlan then survol:=elementDeplacableSurvoleGP(numero,X,Y)
+else survol:=elementDeplacableSurvoleGE(numero,X,Y);
+case survol of
+	1:curseurVoulu:=CurseurGeoplace('PINCEOUVERTE');
+	2:curseurVoulu:=crSizeNS;
+	3:curseurVoulu:=crSizeWE;
+	else curseurVoulu:=crDefault;
+	end;
 if Cursor<>curseurVoulu then Cursor:=curseurVoulu;
 end;
 {-----------------------------------------------------------------}

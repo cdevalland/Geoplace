@@ -55,8 +55,8 @@ function traiteMessageGEParNumero
 	(numFig:integer;var tmsg:Tmessage):boolean;
 function traiteMessageGPParNumero
 	(numFig:integer;var tmsg:Tmessage):boolean;
-function pointDeplacableSurvoleGP(numFig,X,Y:integer):boolean;
-function pointDeplacableSurvoleGE(numFig,X,Y:integer):boolean;
+function elementDeplacableSurvoleGP(numFig,X,Y:integer):integer;
+function elementDeplacableSurvoleGE(numFig,X,Y:integer):integer;
 procedure GPimporteMouvement(numFig:integer);
 procedure GEimporteMouvement(numFig:integer);
 function GPfigureModifiee(numero:integer):integer;
@@ -133,11 +133,11 @@ function traiteMessageGPParNumero
 	(numFig:integer;var tmsg:Tmessage):boolean;
 begin result:=GPposte.traiteMessageGPParNumero(numFig,tmsg);end;
 
-function pointDeplacableSurvoleGP(numFig,X,Y:integer):boolean;
-begin result:=GPposte.pointDeplacableSurvoleGP(numFig,X,Y);end;
+function elementDeplacableSurvoleGP(numFig,X,Y:integer):integer;
+begin result:=GPposte.elementDeplacableSurvoleGP(numFig,X,Y);end;
 
-function pointDeplacableSurvoleGE(numFig,X,Y:integer):boolean;
-begin result:=GEposte.pointDeplacableSurvoleGE(numFig,X,Y);end;
+function elementDeplacableSurvoleGE(numFig,X,Y:integer):integer;
+begin result:=GEposte.elementDeplacableSurvoleGE(numFig,X,Y);end;
 
 procedure GPimporteMouvement(numFig:integer);
 begin GPpremob.GPimporteMouvement(numFig);end;

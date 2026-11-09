@@ -48,7 +48,7 @@ procedure changeStyleClique(fig:PfigureGeospace;var msg:Tmessage);
 function objetClique(fig:PfigureGeospace;var msg:Tmessage;
 	var numOb:byte):boolean;
 procedure SourisDeplacee(fig:PfigureGeospace;var msg:Tmessage);
-function pointDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):boolean;
+function elementDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):integer;
 
 var AltAppuye,MAJappuye,CTRLappuye:boolean;
     stockNLibreActif:byte;{pour le remettre après la souris à celui
@@ -588,11 +588,13 @@ figureModifiee:=true;end;end;
 
 {**********  partie concernant les dialogues  ***********}
 
-function pointDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):boolean;
-{portage : vrai si un clic gauche en (X,Y) attraperait un point mobile ; sert à montrer
-la main au survol. Mêmes conditions que boutonGaucheAppuye, sans rien modifier.}
-var numob:byte;
-begin result:=false;with fig^ do begin
+function elementDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):integer;
+{portage : ce qu'un clic gauche en (X,Y) commencerait à déplacer, pour adapter le curseur au
+survol : 0 rien, 1 point mobile, 2 cloison ou bord horizontal du cadre d'impression ou de copie,
+3 bord vertical de ce cadre. Mêmes conditions et même ordre que boutonGaucheAppuye, sans rien
+modifier.}
+var numob:byte;X1,Y1,X2,Y2:integer;
+begin result:=0;with fig^ do begin
 if (blocSouris<>nil)or(blocAdessiner=nil) then exit;{glisser en cours ou figure non dessinée}
 if word(getAsyncKeyState(Vk_Control))>255 then exit;{Ctrl+clic : informations}
 if fenetreStyleOuverte and(fenetreCourrier=GPtableDesVariablesPartagees^.handleFenetreFigure)
@@ -600,7 +602,16 @@ if fenetreStyleOuverte and(fenetreCourrier=GPtableDesVariablesPartagees^.handleF
 with GPtableDesVariablesPartagees^ do
 	if (codeFenetreAnnexe=cf_gedialog)and(fenetreCourrier=handleFenetreFigure) then exit;
 	{un clic y désignerait un objet}
-rechercheMobile(fig,X,Y,numob);result:=numob<>0;
+rechercheMobile(fig,X,Y,numob);if numob<>0 then exit(1);
+if CadreImpressionCopieAffiche then with CadreImpressionCopie do begin
+	X1:=round(XG*largCadre);Y1:=round(YG*hautCadre);
+	X2:=round(XD*largCadre);Y2:=round(YD*hautCadre);
+	if (Y>=Y1-2)and(Y<=Y1+4)and(X>X1-2)and(X<X2+2) then exit(2);
+	if (Y>=Y2-4)and(Y<=Y2+2)and(X>X1-2)and(X<X2+2) then exit(2);
+	if (X>=X1-2)and(X<=X1+4)and(Y>Y1-2)and(Y<Y2+2) then exit(3);
+	if (X>=X2-4)and(X<=X2+2)and(Y>Y1-2)and(Y<Y2+2) then exit(3);
+	end;
+if (Ycloison<>0)and(Y>=Ycloison-2)and(Y<=Ycloison+2) then exit(2);
 end;end;
 {-----------------------------------------------------------------}
 function objetCliqueXY(fig:PfigureGeospace;X,Y:integer;var numOb:byte):boolean;
