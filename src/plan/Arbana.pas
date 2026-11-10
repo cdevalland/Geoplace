@@ -138,12 +138,16 @@ begin
 end;
 
 function LengthSansTildaNiDollar(m:string):integer;
-var copie:string;
+{portage UTF-8 : longueur en caractères et non en octets, sinon le texte suivant (expression
+ entre \, par exemple) est décalé d'une colonne par lettre accentuée qui précède}
+var copie:string;i,n:integer;
  begin
   copie:=m;
   while pos('~',copie)>0 do delete(copie,pos('~',copie),1);
   while pos('$',copie)>0 do delete(copie,pos('$',copie),2);
-	LengthSansTildaNiDollar:=length(copie);
+  n:=0;
+  for i:=1 to length(copie) do if (ord(copie[i]) and $C0)<>$80 then inc(n);
+	LengthSansTildaNiDollar:=n;
  end;
 
 procedure minusculise(var texte:string);
