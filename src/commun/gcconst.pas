@@ -1336,6 +1336,9 @@ TypSel_FenStyle=2;
  typCopie_VectoriseeCouleur=2;
  typCopie_VectoriseeNoirEtBlanc=3;
  typCopie_BitmapCouleurNonAjustee=4;
+ typCopie_VectoriseeAutomatique=5;{portage : menu Copier image (automatique), vectorisée en
+   couleur à la largeur LargeurCopieAutomatiqueMM, au lieu du bitmap non ajusté d'origine}
+ LargeurCopieAutomatiqueMM=150;
 
 {constantes pour les dialogues de saisie}
 Dlg_AvecRien=45;

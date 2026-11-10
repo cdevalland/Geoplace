@@ -2449,14 +2449,14 @@ var ADC:HDC;
 begin ADC:=GetDC(0);echelleAappliquer:=2540/GetDeviceCaps(ADC,LogPixelsX);
 ReleaseDC(0,ADC);echelleSpecialeEnCours:=true;end;
 {-----------------------------------------------------------------}
-procedure copieVectoriseeWin32(fig:PfigureGeospace);
+procedure copieVectoriseeWin32(fig:PfigureGeospace;NoirEtBlanc:boolean);
 {portage : le métafichier Windows (EMF) est remplacé par une image SVG, accompagnée dans le
  presse-papiers d'une image PNG du même dessin (voir GPDesFig)}
 var S:TSurfaceSVG;
 begin with fig^,PblocDessin(blocAdessiner)^,GPtableDesVariablesPartagees^ do begin
 S:=TSurfaceSVG.Create(largeurAimprimerCopier,HauteurAimprimerCopier);
 DC:=S;copieEnCours:=true;
-optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
+optionCopieNB:=NoirEtBlanc;
 calculeCadresEcran(fig);
 SetWindowOrgEx(DC,gaucheAimprimerCopier,hautAimprimerCopier,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
@@ -2473,12 +2473,13 @@ if typeDeCopie<>typCopie_BitmapCouleurNonAjustee then begin
   else largeurImageVoulueEnMM:=
   	round(copieImpressionMMdefaut*largCadreImpressionCopie/CoefReelsPixels);
   end;
+if typeDeCopie=typCopie_VectoriseeAutomatique then largeurImageVoulueEnMM:=LargeurCopieAutomatiqueMM;
 case typeDeCopie of
 	typCopie_BitmapCouleurAjustee:begin remplitBitmapImpressionCopie(bitmapAdessiner);
  		copieAjusteeBitmapFigureGeoplace;end;
   typCopie_BitmapCouleurNonAjustee:begin remplitBitmapImpressionCopie(bitmapAdessiner);
  		copieBitmapFigureGeoplace;end;
-  else copieVectoriseeWin32(fig);
+  else copieVectoriseeWin32(fig,typeDeCopie=typCopie_VectoriseeNoirEtBlanc);
   end;
 end;end;
 {-----------------------------------------------------------------}

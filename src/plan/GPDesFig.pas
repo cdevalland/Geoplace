@@ -1038,7 +1038,7 @@ bitblt(DClocal,0,0,bitmapAdessiner.width,bitmapAdessiner.height,
 result:=closeMetaFile(DClocal);
 end;end;
 {-----------------------------------------------------------------}
-procedure copieVectoriseeWin32(fig:PfigureGeoplan);
+procedure copieVectoriseeWin32(fig:PfigureGeoplan;NoirEtBlanc:boolean);
 {portage : le métafichier Windows (EMF) est remplacé par une image SVG, accompagnée dans le
  presse-papiers d'une image PNG du même dessin. La figure est dessinée à l'échelle de l'écran,
  la largeur voulue (en mm) n'étant que la taille physique du SVG : le changement d'échelle
@@ -1054,7 +1054,7 @@ if pourFigurePassive then begin
   exit;end;
 S:=TSurfaceSVG.Create(largeurAimprimerCopier,HauteurAimprimerCopier);
 DCdeLaFigure:=S;copieEnCours:=true;
-optionCopieNB:=typeDeCopieParDefaut=typCopie_VectoriseeNoirEtBlanc;
+optionCopieNB:=NoirEtBlanc;
 calculeCadresEcran(fig);
 SetWindowOrgEx(DCdeLaFigure,gaucheAimprimerCopier,hautAimprimerCopier,nil);{translation de l'origine}
 setSaveDCautorise(false);dessineFigure(fig);setSaveDCautorise(true);
@@ -1072,12 +1072,13 @@ if typeDeCopie<>typCopie_BitmapCouleurNonAjustee then begin
 	if copieImpressionLargeurImageDefaut then largeurImageVoulueEnMM:=copieImpressionMMdefaut
   else largeurImageVoulueEnMM:=copieImpressionMMdefaut*LargeurAimprimerCopier/uXecr;
   end;
+if typeDeCopie=typCopie_VectoriseeAutomatique then largeurImageVoulueEnMM:=LargeurCopieAutomatiqueMM;
 case typeDeCopie of
 	typCopie_BitmapCouleurAjustee:begin remplitBitmapImpressionCopie(bitmapAdessiner);
  		copieAjusteeBitmapFigureGeoplace;end;
   typCopie_BitmapCouleurNonAjustee:begin remplitBitmapImpressionCopie(bitmapAdessiner);
  		copieBitmapFigureGeoplace;end;
-  else copieVectoriseeWin32(fig);
+  else copieVectoriseeWin32(fig,typeDeCopie=typCopie_VectoriseeNoirEtBlanc);
   end;
 end;end;
 {-----------------------------------------------------------------}

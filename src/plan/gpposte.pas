@@ -292,7 +292,7 @@ case wParam of {***********PROVISOIRE: VOIR PH.SER}
 	cm_separerLettres:messageTraite:=raffineAffichageDesNoms(fig);
 	cm_import:begin messageTraite:=true;import:=not import;
 		if import then newBlocImport(fig) else disposeBlocImport(fig);end;
-	cm_copier:begin messageTraite:=true;CopieFigure(fig,typCopie_BitmapCouleurNonAjustee);end;
+	cm_copier:begin messageTraite:=true;CopieFigure(fig,typCopie_VectoriseeAutomatique);end;
 	cm_tempsActif:begin if TempsActif then KillTimer(fenetreCourrier,Timer_Id)
 		else SetTimer(fenetreCourrier, Timer_Id,delaiTemps,nil);
 		TempsActif:=not TempsActif;messageTraite:=true;end;

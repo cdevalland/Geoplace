@@ -351,7 +351,7 @@ case wParam of
 		prepareObjetsCachants(fig);prepareDessinEcran(fig);
 		miseAjourFenetre(fig);end else begin if cacherGPfenAvant(fig) then exit;
     	GEAfficheDialogue(numeroFigure,Wparam);end;
-	cm_copier:begin resultat:=true;CopieFigure(fig,typCopie_BitmapCouleurNonAjustee);end;
+	cm_copier:begin resultat:=true;CopieFigure(fig,typCopie_VectoriseeAutomatique);end;
 	cm_tempsActif:begin resultat:=fenetre<>0;
 		if resultat then if TempsActif then KillTimer(fenetre,Timer_Id)
 				else SetTimer(fenetre, Timer_Id,delaiTemps,nil);
