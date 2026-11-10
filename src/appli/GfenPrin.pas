@@ -400,13 +400,13 @@ OuvrirEspace.Visible:=false;BoutonChargerEspace.Visible:=false;
 end;
 
 {portage : dossier des figures d'exemple livrées avec le programme, '' s'il n'y en a pas.
- Cherché par rapport à l'exécutable : ../share/geoplangeospace/exemples (AppImage Linux),
+ Cherché par rapport à l'exécutable : ../share/geoplace/exemples (AppImage Linux),
  exemples (à côté de l'exécutable, Windows), ../exemples/utf8 (bin/ du dépôt des sources).}
 function DossierExemples:string;
 var base:string;
 begin
 base:=ExtractFilePath(ExpandFileName(ParamStrUTF8(0)));
-result:=base+'..'+PathDelim+'share'+PathDelim+'geoplangeospace'+PathDelim+'exemples';
+result:=base+'..'+PathDelim+'share'+PathDelim+'geoplace'+PathDelim+'exemples';
 if DirectoryExists(result) then exit(ExpandFileName(result));
 result:=base+'exemples';
 if DirectoryExists(result) then exit(ExpandFileName(result));

@@ -5,14 +5,14 @@
     <comment>Figure Geoplan</comment>
     <comment xml:lang="fr">Figure Geoplan</comment>
     <sub-class-of type="text/plain"/>
-    <icon name="geoplangeospace"/>
+    <icon name="geoplace"/>
     <glob pattern="*.g2w"/>
   </mime-type>
   <mime-type type="application/x-geospace">
     <comment>Geospace figure</comment>
     <comment xml:lang="fr">Figure Geospace</comment>
     <sub-class-of type="text/plain"/>
-    <icon name="geoplangeospace"/>
+    <icon name="geoplace"/>
     <glob pattern="*.g3w"/>
   </mime-type>
 </mime-info>

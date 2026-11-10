@@ -48,16 +48,16 @@ fi
 APPDIR="$SORTIE/AppDir"
 rm -rf "$APPDIR"; mkdir -p "$APPDIR/usr/share/icons/hicolor/32x32/apps" \
   "$APPDIR/usr/share/icons/hicolor/128x128/apps" "$APPDIR/usr/share/mime/packages"
-cp "$LINUX/geoplangeospace.png" "$APPDIR/usr/share/icons/hicolor/32x32/apps/geoplangeospace.png"
-cp "$LINUX/geoplangeospace-128.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/geoplangeospace.png"
-cp "$LINUX/geoplangeospace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplangeospace.xml"
-# figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplangeospace/exemples)
-mkdir -p "$APPDIR/usr/share/geoplangeospace"
-cp -r "$RACINE/exemples/utf8" "$APPDIR/usr/share/geoplangeospace/exemples"
-chmod -R a-x+X "$APPDIR/usr/share/geoplangeospace/exemples"  # des figures, pas des programmes
-# aide en HTML (menu Aide, cherchée dans ../share/geoplangeospace/aide)
-cp -r "$RACINE/aide" "$APPDIR/usr/share/geoplangeospace/aide"
-chmod -R a-x+X "$APPDIR/usr/share/geoplangeospace/aide"
+cp "$LINUX/geoplace.png" "$APPDIR/usr/share/icons/hicolor/32x32/apps/geoplace.png"
+cp "$LINUX/geoplace-128.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/geoplace.png"
+cp "$LINUX/geoplace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplace.xml"
+# figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplace/exemples)
+mkdir -p "$APPDIR/usr/share/geoplace"
+cp -r "$RACINE/exemples/utf8" "$APPDIR/usr/share/geoplace/exemples"
+chmod -R a-x+X "$APPDIR/usr/share/geoplace/exemples"  # des figures, pas des programmes
+# aide en HTML (menu Aide, cherchée dans ../share/geoplace/aide)
+cp -r "$RACINE/aide" "$APPDIR/usr/share/geoplace/aide"
+chmod -R a-x+X "$APPDIR/usr/share/geoplace/aide"
 
 # 4. assemblage
 # QMAKE : le greffon Qt y trouve les dossiers de Qt6 (greffons, traductions).
@@ -74,8 +74,8 @@ DEPLOY_PLATFORM_THEMES=1 \
 OUTPUT=Geoplace-x86_64.AppImage \
   "$OUTILS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
     --executable "$RACINE/bin/Geoplace" \
-    --desktop-file "$LINUX/geoplangeospace.desktop" \
-    --icon-file "$LINUX/geoplangeospace.png" \
+    --desktop-file "$LINUX/geoplace.desktop" \
+    --icon-file "$LINUX/geoplace.png" \
     --plugin qt --output appimage
 cp "$LINUX/integrer-geoplace.sh" "$SORTIE/"
 echo

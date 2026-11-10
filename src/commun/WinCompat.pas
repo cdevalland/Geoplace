@@ -1447,9 +1447,9 @@ var
   Base: string;
 begin
   Base := ExtractFilePath(ExpandFileName(ParamStr(0)));
-  { AppImage et installation Linux : ../share/geoplangeospace/aide ; Windows : à côté de
+  { AppImage et installation Linux : ../share/geoplace/aide ; Windows : à côté de
     l'exe ; compilation dans le dépôt : bin/../aide }
-  Result := Base + '..' + PathDelim + 'share' + PathDelim + 'geoplangeospace' + PathDelim + 'aide';
+  Result := Base + '..' + PathDelim + 'share' + PathDelim + 'geoplace' + PathDelim + 'aide';
   if DirectoryExists(Result) then exit(ExpandFileName(Result));
   Result := Base + 'aide';
   if DirectoryExists(Result) then exit(ExpandFileName(Result));

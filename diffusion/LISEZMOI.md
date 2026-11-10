@@ -29,7 +29,7 @@ Le script compile le programme (option `-n` pour prendre `bin/Geoplace` tel quel
    ```bash
    ./integrer-geoplace.sh
    ```
-   Le script copie l'AppImage dans `~/.local/share/geoplangeospace/` et ne touche qu'au compte de l'utilisateur (aucun droit d'administrateur). `./integrer-geoplace.sh --retirer` défait tout. Pour une mise à jour, relancer l'intégration avec la nouvelle AppImage.
+   Le script copie l'AppImage dans `~/.local/share/geoplace/` et ne touche qu'au compte de l'utilisateur (aucun droit d'administrateur). `./integrer-geoplace.sh --retirer` défait tout. Pour une mise à jour, relancer l'intégration avec la nouvelle AppImage.
 
 Les figures d'exemple sont dans l'AppImage : menu **Fichier → Exemples…**. Elles sont en lecture seule ; une figure modifiée s'enregistre ailleurs par « Enregistrer sous ». Elles n'entrent pas dans les fichiers récents (leur chemin, dans un dossier temporaire, change à chaque lancement).
 
