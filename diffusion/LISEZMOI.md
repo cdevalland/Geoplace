@@ -2,7 +2,7 @@
 
 | Système | Fichier | Construction |
 |---|---|---|
-| Linux | `Geoplace-x86_64.AppImage` (+ `integrer-geoplangeospace.sh`) | `diffusion/linux/construire-appimage.sh` |
+| Linux | `Geoplace-x86_64.AppImage` (+ `integrer-geoplace.sh`) | `diffusion/linux/construire-appimage.sh` |
 | Windows | `Geoplace-windows.zip` | `diffusion/windows/construire-windows.sh` (sous Linux) |
 
 Les fichiers produits sont dans `diffusion/sortie/`, les outils dans `diffusion/outils/` (tous deux ignorés par git).
@@ -20,16 +20,16 @@ Le script compile le programme (option `-n` pour prendre `bin/Geoplace` tel quel
 | Fichier | Rôle |
 |---|---|
 | `Geoplace-x86_64.AppImage` | le programme, avec Qt6, libQt6Pas, GTK 3 (dialogues natifs) et les exemples en UTF-8 (environ 42 Mo) ; se lance sans installation |
-| `integrer-geoplangeospace.sh` | facultatif : entrée dans le menu, icône, ouverture des `.g2w`/`.g3w` par double-clic |
+| `integrer-geoplace.sh` | facultatif : entrée dans le menu, icône, ouverture des `.g2w`/`.g3w` par double-clic |
 
 ### Pour l'utilisateur
 
 1. Télécharger `Geoplace-x86_64.AppImage`, le rendre exécutable (clic droit → Propriétés → Permissions, ou `chmod +x`), double-cliquer.
-2. Facultatif, pour l'avoir dans le menu et ouvrir les figures par double-clic, placer `integrer-geoplangeospace.sh` à côté de l'AppImage et lancer :
+2. Facultatif, pour l'avoir dans le menu et ouvrir les figures par double-clic, placer `integrer-geoplace.sh` à côté de l'AppImage et lancer :
    ```bash
-   ./integrer-geoplangeospace.sh
+   ./integrer-geoplace.sh
    ```
-   Le script copie l'AppImage dans `~/.local/share/geoplangeospace/` et ne touche qu'au compte de l'utilisateur (aucun droit d'administrateur). `./integrer-geoplangeospace.sh --retirer` défait tout. Pour une mise à jour, relancer l'intégration avec la nouvelle AppImage.
+   Le script copie l'AppImage dans `~/.local/share/geoplangeospace/` et ne touche qu'au compte de l'utilisateur (aucun droit d'administrateur). `./integrer-geoplace.sh --retirer` défait tout. Pour une mise à jour, relancer l'intégration avec la nouvelle AppImage.
 
 Les figures d'exemple sont dans l'AppImage : menu **Fichier → Exemples…**. Elles sont en lecture seule ; une figure modifiée s'enregistre ailleurs par « Enregistrer sous ». Elles n'entrent pas dans les fichiers récents (leur chemin, dans un dossier temporaire, change à chaque lancement).
 

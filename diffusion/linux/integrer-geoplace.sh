@@ -3,10 +3,10 @@
 # applications, icône, et ouverture des figures .g2w / .g3w par double-clic.
 # Pour l'utilisateur courant seulement, sans droits d'administrateur.
 #
-#   ./integrer-geoplangeospace.sh [CHEMIN/Geoplace-x86_64.AppImage]
+#   ./integrer-geoplace.sh [CHEMIN/Geoplace-x86_64.AppImage]
 #       copie l'AppImage dans ~/.local/share/geoplangeospace/ et l'intègre
 #       (par défaut, l'AppImage cherchée à côté de ce script)
-#   ./integrer-geoplangeospace.sh --retirer
+#   ./integrer-geoplace.sh --retirer
 #       retire tout ce que l'intégration a installé
 #
 # Pour mettre à jour le programme, relancer l'intégration avec la nouvelle AppImage.

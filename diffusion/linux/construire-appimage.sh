@@ -6,7 +6,7 @@
 #     -n : ne pas recompiler, prendre bin/Geoplace tel quel
 #
 # Résultat, les deux fichiers à diffuser : diffusion/sortie/Geoplace-x86_64.AppImage et
-# diffusion/sortie/integrer-geoplangeospace.sh (intégration facultative au menu du bureau)
+# diffusion/sortie/integrer-geoplace.sh (intégration facultative au menu du bureau)
 #
 # Outils : linuxdeploy et son greffon Qt (projet https://github.com/linuxdeploy), téléchargés une
 # seule fois dans diffusion/outils/ (ignoré par git). linuxdeploy copie dans l'AppImage les
@@ -77,6 +77,6 @@ OUTPUT=Geoplace-x86_64.AppImage \
     --desktop-file "$LINUX/geoplangeospace.desktop" \
     --icon-file "$LINUX/geoplangeospace.png" \
     --plugin qt --output appimage
-cp "$LINUX/integrer-geoplangeospace.sh" "$SORTIE/"
+cp "$LINUX/integrer-geoplace.sh" "$SORTIE/"
 echo
-ls -l "$SORTIE"/Geoplace-x86_64.AppImage "$SORTIE"/integrer-geoplangeospace.sh
+ls -l "$SORTIE"/Geoplace-x86_64.AppImage "$SORTIE"/integrer-geoplace.sh
