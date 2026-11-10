@@ -406,12 +406,12 @@ object FenetrePrincipale: TFenetrePrincipale
         Caption = 'Aide pour lespace'
         OnClick = AideGeospacWClick
       end
-      object HelpAboutItem: TMenuItem
-        Action = HelpAbout1
-      end
       object AideGeoplace: TMenuItem
         Caption = 'Aide de Geoplan-Geospace'
         OnClick = AideGeoplaceClick
+      end
+      object HelpAboutItem: TMenuItem
+        Action = HelpAbout1
       end
     end
     object menuOptions: TMenuItem
