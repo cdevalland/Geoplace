@@ -1,9 +1,9 @@
 #!/bin/bash
-# Intègre l'AppImage de Geoplan-Geospace au bureau (facultatif) : entrée dans le menu des
+# Intègre l'AppImage de Géoplace au bureau (facultatif) : entrée dans le menu des
 # applications, icône, et ouverture des figures .g2w / .g3w par double-clic.
 # Pour l'utilisateur courant seulement, sans droits d'administrateur.
 #
-#   ./integrer-geoplangeospace.sh [CHEMIN/GeoplanGeospace-x86_64.AppImage]
+#   ./integrer-geoplangeospace.sh [CHEMIN/Geoplace-x86_64.AppImage]
 #       copie l'AppImage dans ~/.local/share/geoplangeospace/ et l'intègre
 #       (par défaut, l'AppImage cherchée à côté de ce script)
 #   ./integrer-geoplangeospace.sh --retirer
@@ -14,7 +14,7 @@
 set -euo pipefail
 DONNEES="${XDG_DATA_HOME:-$HOME/.local/share}"
 DOSSIER="$DONNEES/geoplangeospace"
-APPIMAGE="$DOSSIER/GeoplanGeospace.AppImage"
+APPIMAGE="$DOSSIER/Geoplace.AppImage"
 DESKTOP="$DONNEES/applications/geoplangeospace.desktop"
 MIME="$DONNEES/mime/packages/geoplangeospace.xml"
 ICONES="$DONNEES/icons/hicolor"
@@ -31,12 +31,12 @@ if [ "${1:-}" = "--retirer" ]; then
   LISTE="${XDG_CONFIG_HOME:-$HOME/.config}/mimeapps.list"  # programme par défaut des figures
   [ -f "$LISTE" ] && sed -i '/geoplangeospace\.desktop/d' "$LISTE"
   actualise
-  echo "Geoplan-Geospace retiré du menu et des associations de fichiers."
+  echo "Géoplace retiré du menu et des associations de fichiers."
   exit 0
 fi
 
-SOURCE="${1:-$(dirname "$0")/GeoplanGeospace-x86_64.AppImage}"
-[ -f "$SOURCE" ] || { echo "AppImage introuvable : $SOURCE"; echo "usage : $0 [CHEMIN/GeoplanGeospace-x86_64.AppImage] | --retirer"; exit 1; }
+SOURCE="${1:-$(dirname "$0")/Geoplace-x86_64.AppImage}"
+[ -f "$SOURCE" ] || { echo "AppImage introuvable : $SOURCE"; echo "usage : $0 [CHEMIN/Geoplace-x86_64.AppImage] | --retirer"; exit 1; }
 SOURCE="$(cd "$(dirname "$SOURCE")" && pwd)/$(basename "$SOURCE")"
 
 # 1. l'AppImage, à un endroit fixe (l'entrée de menu y renvoie)
@@ -54,11 +54,11 @@ cp "$TMP/squashfs-root/usr/share/icons/hicolor/128x128/apps/geoplangeospace.png"
 cp "$TMP/squashfs-root/usr/share/mime/packages/geoplangeospace.xml" "$MIME"
 sed "s|^Exec=.*|Exec=\"$APPIMAGE\" %f|; s|^TryExec=.*||" "$TMP/squashfs-root/geoplangeospace.desktop" > "$DESKTOP"
 
-# 3. bases du bureau, puis Geoplan-Geospace comme programme par défaut pour ses figures
+# 3. bases du bureau, puis Géoplace comme programme par défaut pour ses figures
 actualise
 if command -v xdg-mime >/dev/null; then
   xdg-mime default geoplangeospace.desktop application/x-geoplan application/x-geospace
 fi
-echo "Geoplan-Geospace est dans le menu des applications (rubrique Éducation)."
+echo "Géoplace est dans le menu des applications (rubrique Éducation)."
 echo "Les figures .g2w et .g3w s'ouvrent par double-clic."
 echo "Pour tout retirer : $0 --retirer"

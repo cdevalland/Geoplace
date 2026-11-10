@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Geoplan-Geospace
+Name=Géoplace
 GenericName=Géométrie interactive
 GenericName[en]=Interactive geometry
 Comment=Géométrie interactive dans le plan et dans l'espace
 Comment[en]=Interactive geometry in the plane and in space
-Exec=GeoplanGeospace %f
+Exec=Geoplace %f
 Icon=geoplangeospace
 Terminal=false
 Categories=Education;Math;

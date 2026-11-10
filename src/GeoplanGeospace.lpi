@@ -708,7 +708,7 @@
   <CompilerOptions>
     <Version Value="11"/>
     <Target>
-      <Filename Value="../bin/GeoplanGeospace"/>
+      <Filename Value="../bin/Geoplace"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="appli;commun;plan;espace"/>

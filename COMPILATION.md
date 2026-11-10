@@ -1,4 +1,4 @@
-# Compiler Geoplan-Geospace
+# Compiler Géoplace
 
 La plupart des utilisateurs n'ont pas besoin de compiler : ils prennent la version déjà construite. Ce qui suit sert à ceux qui veulent modifier le programme ou le construire pour un système sans version prête (macOS par exemple).
 
@@ -40,7 +40,7 @@ Puis, depuis la racine du dépôt :
 lazbuild --ws=qt6 src/GeoplanGeospace.lpi
 ```
 
-Le programme est produit dans `bin/GeoplanGeospace`. On peut aussi ouvrir `src/GeoplanGeospace.lpi` dans Lazarus et faire **Exécuter → Construire**.
+Le programme est produit dans `bin/Geoplace`. On peut aussi ouvrir `src/GeoplanGeospace.lpi` dans Lazarus et faire **Exécuter → Construire**.
 
 ## Windows, depuis Linux (compilation croisée)
 
@@ -50,7 +50,7 @@ La version Windows diffusée se construit sous Linux, sans rien télécharger :
 diffusion/windows/construire-windows.sh
 ```
 
-Le script construit une fois le compilateur Free Pascal pour Windows 32 bits à partir des sources de Free Pascal installées avec Lazarus (paquet `fpc-src`, `/usr/share/fpcsrc`), copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` (la configuration de l'utilisateur n'est pas modifiée), compile le programme avec l'interface native de Windows (`--ws=win32`, sans Qt à livrer) et produit `diffusion/sortie/GeoplanGeospace-windows.zip`. Détails dans le script et dans [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
+Le script construit une fois le compilateur Free Pascal pour Windows 32 bits à partir des sources de Free Pascal installées avec Lazarus (paquet `fpc-src`, `/usr/share/fpcsrc`), copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` (la configuration de l'utilisateur n'est pas modifiée), compile le programme avec l'interface native de Windows (`--ws=win32`, sans Qt à livrer) et produit `diffusion/sortie/Geoplace-windows.zip`. Détails dans le script et dans [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
 
 **32 bits plutôt que 64** : sous Windows 64 bits, Free Pascal n'a pas les réels de 80 bits (`Extended` = `Double`). En 32 bits, les calculs ont la même précision que la version d'origine et que la version Linux ; le programme fonctionne sur tous les Windows.
 

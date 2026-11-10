@@ -1657,7 +1657,7 @@ comme nouveau texte de la figure}
   itemAssocierGeoplace:P:='&Associa';
   phrVoulezVousAssocier:P:='Voulez-vous associer les fichiers figures'
   	               +#13#10+'Geoplan (.g2w) et Geospace (.g3w)'
-                   +#13#10+'à cette version de Geoplan-Geospace ?';
+                   +#13#10+'à cette version de Géoplace ?';
   phrTitAssocierFichiers:P:='Associare i files';
   phrPreferences:P:='&Preferenze';
 	phrFichierDInitialisations:P:='File di configurazione';
@@ -1676,9 +1676,9 @@ comme nouveau texte de la figure}
   phrPrefOuvrirSansBarreDoutils:P:='Apri senza la barra dei strumenti';
   phrPrefSansMessageSauvegarde:P:='Lascia senza proporre il salvataggio';
   phrPrefSansFichierRecent:P:='Non proporre i files più recenti';
-  phrPrefInterdireMultiLancement:P:='Impedire l''apertura di più istanze di Geoplan-Geospace';
+  phrPrefInterdireMultiLancement:P:='Impedire l''apertura di più istanze di Géoplace';
   phrOptionsDesMenusAretirer:P:='Opzioni da togliere del menu:';
-  phrInfoMonoFenetre:P:='Geoplan-Geospace est configuré pour'+
+  phrInfoMonoFenetre:P:='Géoplace est configuré pour'+
   	#13#10+'n''autoriser qu''une seule figure ouverte.';
 	phrFichierNonValide:P:='File non valido:';
 	phrCopieNonEffectuee:P:='Copia del testo non effetuata';

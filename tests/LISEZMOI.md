@@ -83,7 +83,7 @@ tests/releve.sh portage                  # environ 15 min pour les 420 ouverture
 tests/releve.sh portage -f Exemple1Plan  # une partie seulement
 ```
 
-Options : `-f`, `-d`, `-o` comme pour l'aller-retour (`tests/sortie/releve` par défaut). `-w` relève la version Windows du portage (`bin/GeoplanGeospace.exe`, voir `diffusion/windows/construire-windows.sh`) sous wine, dans le préfixe `GEOPLACE_WINEPREFIX` s'il est défini (un préfixe neuf convient). Sous wine, le cadre est de 1278×931 : les bornes des repères diffèrent donc toutes de la référence, en plus des restes de mémoire ; les autres réels doivent être identiques (vérifié le 09/11/2026). Résultats dans `DOSSIER/resultats.tsv`, écarts objet par objet dans `DOSSIER/<source>/<chemin>.txt.ecarts`.
+Options : `-f`, `-d`, `-o` comme pour l'aller-retour (`tests/sortie/releve` par défaut). `-w` relève la version Windows du portage (`bin/Geoplace.exe`, voir `diffusion/windows/construire-windows.sh`) sous wine, dans le préfixe `GEOPLACE_WINEPREFIX` s'il est défini (un préfixe neuf convient). Sous wine, le cadre est de 1278×931 : les bornes des repères diffèrent donc toutes de la référence, en plus des restes de mémoire ; les autres réels doivent être identiques (vérifié le 09/11/2026). Résultats dans `DOSSIER/resultats.tsv`, écarts objet par objet dans `DOSSIER/<source>/<chemin>.txt.ecarts`.
 
 Comparaison (`releve/compare.py`) :
 - deux réels sont égaux si leur écart ne dépasse pas 10⁻⁶ (relatif au-delà de 1) ;
@@ -94,7 +94,7 @@ Comparaison (`releve/compare.py`) :
 Le portage écrit son relevé lui-même : variable d'environnement `GEOPLACE_RELEVE=fichier` (unité `src/appli/Releve.pas`), la figure ouverte au lancement est relevée, puis le programme s'arrête.
 
 ### Régénérer la référence (rarement)
-La version d'origine ne sait pas écrire ce relevé. Le petit programme Windows `releve/releveref.pas` charge la figure dans `geoplan.dll` ou `Geospace.dll` (`reference-windows/`), par la fonction qu'utilise `GeoplanGeospace.exe` (`creeFigureGPPourFenetreExterne`), puis lit les valeurs dans la mémoire de la DLL. Les DLL n'exportent aucune fonction pour cela : l'adresse de la table des figures et la place des champs ont été relevées dans leur code compilé (désassemblage de `GPValeurScalaireDouble` et de `CR1`). Elles sont écrites dans `releveref.pas` et ne valent que pour ces DLL.
+La version d'origine ne sait pas écrire ce relevé. Le petit programme Windows `releve/releveref.pas` charge la figure dans `geoplan.dll` ou `Geospace.dll` (`reference-windows/`), par la fonction qu'utilise `Geoplace.exe` (`creeFigureGPPourFenetreExterne`), puis lit les valeurs dans la mémoire de la DLL. Les DLL n'exportent aucune fonction pour cela : l'adresse de la table des figures et la place des champs ont été relevées dans leur code compilé (désassemblage de `GPValeurScalaireDouble` et de `CR1`). Elles sont écrites dans `releveref.pas` et ne valent que pour ces DLL.
 
 Il faut un compilateur FPC pour Windows 32 bits. Le compilateur croisé se construit à partir des sources de FPC installées avec Lazarus (`/usr/share/fpcsrc`), sans rien télécharger :
 

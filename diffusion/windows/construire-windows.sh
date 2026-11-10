@@ -1,11 +1,11 @@
 #!/bin/bash
-# Construit, depuis Linux, la version Windows 32 bits de Geoplan-Geospace (compilation croisée) :
-# un seul GeoplanGeospace.exe, interface native de Windows (sans Qt à livrer), qui fonctionne sur
+# Construit, depuis Linux, la version Windows 32 bits de Géoplace (compilation croisée) :
+# un seul Geoplace.exe, interface native de Windows (sans Qt à livrer), qui fonctionne sur
 # tous les Windows, 32 et 64 bits.
 #
 #   diffusion/windows/construire-windows.sh
 #
-# Résultat, le fichier à diffuser : diffusion/sortie/GeoplanGeospace-windows.zip (le programme,
+# Résultat, le fichier à diffuser : diffusion/sortie/Geoplace-windows.zip (le programme,
 # les exemples et la licence ; à décompresser n'importe où, sans installation).
 #
 # Prérequis : ceux de la compilation sous Linux (COMPILATION.md : Lazarus, BGRABitmap installé
@@ -74,15 +74,15 @@ echo "compilation du programme pour Windows"
   || { echo "échec, voir $OUTILS/lazbuild-win32.log"; exit 1; }
 
 # 4. dossier à diffuser, puis zip
-NOM=GeoplanGeospace
+NOM=Geoplace
 DOSSIER="$SORTIE/windows/$NOM"
 rm -rf "$SORTIE/windows"; mkdir -p "$DOSSIER"
-cp "$RACINE/bin/GeoplanGeospace.exe" "$DOSSIER/"
+cp "$RACINE/bin/Geoplace.exe" "$DOSSIER/"
 cp -r "$RACINE/exemples/utf8" "$DOSSIER/exemples"   # menu Fichier → Exemples
 cp -r "$RACINE/aide" "$DOSSIER/aide"               # menu Aide (pages HTML)
 cp "$RACINE/Licence_CeCILL_V2.1-fr.txt" "$DOSSIER/"
 cp "$RACINE/diffusion/windows/LISEZMOI.txt" "$DOSSIER/"
-( cd "$SORTIE/windows" && rm -f "$SORTIE/GeoplanGeospace-windows.zip" && zip -q -r -9 "$SORTIE/GeoplanGeospace-windows.zip" "$NOM" )
+( cd "$SORTIE/windows" && rm -f "$SORTIE/Geoplace-windows.zip" && zip -q -r -9 "$SORTIE/Geoplace-windows.zip" "$NOM" )
 rm -rf "$SORTIE/windows"
 echo
-ls -l "$SORTIE/GeoplanGeospace-windows.zip"
+ls -l "$SORTIE/Geoplace-windows.zip"

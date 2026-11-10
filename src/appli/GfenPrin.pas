@@ -211,6 +211,7 @@ var
 implementation
 
 const CroixOnglet='   ×';{portage : voir OngletsFiguresMouseUp}
+      VersionGeoplace='2026.11.10';{portage : version du programme porté (boîte À propos)}
 
 {$R *.lfm}
 
@@ -244,8 +245,8 @@ begin for i:=0 to CadresFigures.count-1 do begin
   else begin cadre.Entete.color:=clBtnFace;cadre.Entete.font.color:=clBtnText;end;
   end;
 {portage : comme la fenêtre MDI d'origine, le titre de l'application nomme la figure active}
-if FFigureActive<>nil then nom:='Geoplan-Geospace - ['+ExtractFileName(FFigureActive.caption)+']'
-else nom:='Geoplan-Geospace';
+if FFigureActive<>nil then nom:='Géoplace - ['+ExtractFileName(FFigureActive.caption)+']'
+else nom:='Géoplace';
 if caption<>nom then caption:=nom;
 end;
 
@@ -547,7 +548,7 @@ FermeFigure.caption:=GPphraseDeNumero(itemFermerFigureActiveGeoplace);
 Imprimer1.caption:=GPphraseDeNumero(cm_PrintTexteEditeur);
 configImpr.caption:=GPphraseDeNumero(phrConfiguereImprimante);
 EnregistreImage.caption:=GPphraseDeNumero(phrEnregistrerUneImage);
-QuitterGeoplace.caption:=GPphraseDeNumero(itemQuitterGeoplace)+' (Geoplan-Geospace)';
+QuitterGeoplace.caption:=GPphraseDeNumero(itemQuitterGeoplace)+' (Géoplace)';
 menuOptions.caption:=GPphraseDeNumero(itemOptionsGeoplace);
 menuLangue.caption:=GPphraseDeNumero(itemLangueGeoplace);
 menuFrancais.caption:=GPphraseDeNumero(itemFrancaisGeoplace);
@@ -673,9 +674,11 @@ if nomDuFichier<>'' then begin  futureFigureDuPlan:=false;
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.HelpAbout1Execute(Sender: TObject);
-begin  info('Version de Janvier 2003'+
-#13#10+'      AID-CREEM'
-+#13#10+' Informations : http:\\www2.cnam.fr/creem/','Geoplan-Geospace');
+{portage : le programme porté s'appelle Géoplace, pour ne pas le confondre avec l'original}
+begin  info('Version '+VersionGeoplace+' créée par Christophe Devalland (www.cmath.xyz)'
++#13#10+'à partir de la version de Geoplan-Geospace de AID-CREEM'
++#13#10+'(http://www.aid-creem.org/)',
+'Géoplace');
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.FileExit1Execute(Sender: TObject);

@@ -2,8 +2,8 @@
 
 | Système | Fichier | Construction |
 |---|---|---|
-| Linux | `GeoplanGeospace-x86_64.AppImage` (+ `integrer-geoplangeospace.sh`) | `diffusion/linux/construire-appimage.sh` |
-| Windows | `GeoplanGeospace-windows.zip` | `diffusion/windows/construire-windows.sh` (sous Linux) |
+| Linux | `Geoplace-x86_64.AppImage` (+ `integrer-geoplangeospace.sh`) | `diffusion/linux/construire-appimage.sh` |
+| Windows | `Geoplace-windows.zip` | `diffusion/windows/construire-windows.sh` (sous Linux) |
 
 Les fichiers produits sont dans `diffusion/sortie/`, les outils dans `diffusion/outils/` (tous deux ignorés par git).
 
@@ -15,16 +15,16 @@ Construction (depuis la racine du dépôt) :
 diffusion/linux/construire-appimage.sh
 ```
 
-Le script compile le programme (option `-n` pour prendre `bin/GeoplanGeospace` tel quel), télécharge à la première utilisation **linuxdeploy** et son greffon Qt (https://github.com/linuxdeploy, dans `diffusion/outils/`, ignoré par git), puis produit dans `diffusion/sortie/` les deux fichiers à diffuser :
+Le script compile le programme (option `-n` pour prendre `bin/Geoplace` tel quel), télécharge à la première utilisation **linuxdeploy** et son greffon Qt (https://github.com/linuxdeploy, dans `diffusion/outils/`, ignoré par git), puis produit dans `diffusion/sortie/` les deux fichiers à diffuser :
 
 | Fichier | Rôle |
 |---|---|
-| `GeoplanGeospace-x86_64.AppImage` | le programme, avec Qt6, libQt6Pas, GTK 3 (dialogues natifs) et les exemples en UTF-8 (environ 42 Mo) ; se lance sans installation |
+| `Geoplace-x86_64.AppImage` | le programme, avec Qt6, libQt6Pas, GTK 3 (dialogues natifs) et les exemples en UTF-8 (environ 42 Mo) ; se lance sans installation |
 | `integrer-geoplangeospace.sh` | facultatif : entrée dans le menu, icône, ouverture des `.g2w`/`.g3w` par double-clic |
 
 ### Pour l'utilisateur
 
-1. Télécharger `GeoplanGeospace-x86_64.AppImage`, le rendre exécutable (clic droit → Propriétés → Permissions, ou `chmod +x`), double-cliquer.
+1. Télécharger `Geoplace-x86_64.AppImage`, le rendre exécutable (clic droit → Propriétés → Permissions, ou `chmod +x`), double-cliquer.
 2. Facultatif, pour l'avoir dans le menu et ouvrir les figures par double-clic, placer `integrer-geoplangeospace.sh` à côté de l'AppImage et lancer :
    ```bash
    ./integrer-geoplangeospace.sh
@@ -33,7 +33,7 @@ Le script compile le programme (option `-n` pour prendre `bin/GeoplanGeospace` t
 
 Les figures d'exemple sont dans l'AppImage : menu **Fichier → Exemples…**. Elles sont en lecture seule ; une figure modifiée s'enregistre ailleurs par « Enregistrer sous ». Elles n'entrent pas dans les fichiers récents (leur chemin, dans un dossier temporaire, change à chaque lancement).
 
-Si l'AppImage ne démarre pas sur un système ancien (Ubuntu 20.04, Debian 11), il manque `libfuse2` : l'installer (`sudo apt install libfuse2`), ou lancer `./GeoplanGeospace-x86_64.AppImage --appimage-extract-and-run`.
+Si l'AppImage ne démarre pas sur un système ancien (Ubuntu 20.04, Debian 11), il manque `libfuse2` : l'installer (`sudo apt install libfuse2`), ou lancer `./Geoplace-x86_64.AppImage --appimage-extract-and-run`.
 
 ### Limites
 
@@ -65,18 +65,18 @@ diffusion/windows/construire-windows.sh
 
 La première fois, le script construit le compilateur Free Pascal pour Windows 32 bits (2 à 3 minutes, à partir des sources de Free Pascal livrées avec Lazarus) et copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` ; les fois suivantes, il ne fait que compiler (15 secondes). Voir aussi `COMPILATION.md`.
 
-Résultat : `diffusion/sortie/GeoplanGeospace-windows.zip` (environ 3 Mo), qui contient un dossier `GeoplanGeospace` avec :
+Résultat : `diffusion/sortie/Geoplace-windows.zip` (environ 3 Mo), qui contient un dossier `Geoplace` avec :
 
 | Fichier | Rôle |
 |---|---|
-| `GeoplanGeospace.exe` | le programme (7 Mo), 32 bits, interface native de Windows : aucune DLL à livrer |
+| `Geoplace.exe` | le programme (7 Mo), 32 bits, interface native de Windows : aucune DLL à livrer |
 | `exemples/` | les figures d'exemple en UTF-8 (menu **Fichier → Exemples…**) |
 | `LISEZMOI.txt` | mode d'emploi pour l'utilisateur (`diffusion/windows/LISEZMOI.txt`) |
 | `Licence_CeCILL_V2.1-fr.txt` | la licence |
 
 ### Pour l'utilisateur
 
-Décompresser le zip où l'on veut (Documents, clé USB) et lancer `GeoplanGeospace.exe`. Le programme n'est pas signé : au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » ; cliquer sur « Informations complémentaires », puis « Exécuter quand même ». L'ouverture des figures par double-clic se règle à la main (« Ouvrir avec… », expliqué dans `LISEZMOI.txt`) ; un installateur (Inno Setup) pourra le faire plus tard.
+Décompresser le zip où l'on veut (Documents, clé USB) et lancer `Geoplace.exe`. Le programme n'est pas signé : au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » ; cliquer sur « Informations complémentaires », puis « Exécuter quand même ». L'ouverture des figures par double-clic se règle à la main (« Ouvrir avec… », expliqué dans `LISEZMOI.txt`) ; un installateur (Inno Setup) pourra le faire plus tard.
 
 ### Corrections faites pour Windows (09/11/2026)
 

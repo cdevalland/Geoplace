@@ -3,7 +3,7 @@
 #
 #   tests/allerretour.sh [-f FILTRE] [-d :N] [-o DOSSIER]
 #
-# Chaque exemple est ouvert par la version Lazarus (bin/GeoplanGeospace) puis aussitôt réenregistré
+# Chaque exemple est ouvert par la version Lazarus (bin/Geoplace) puis aussitôt réenregistré
 # sans rien toucher (variable d'environnement GEOPLACE_RESAUVER, voir GfenPrin.ResauveEtQuitte).
 # On le fait deux fois : depuis l'original en CP1252 (exemples/cp1252, les fichiers des
 # utilisateurs) et depuis sa version UTF-8 (exemples/utf8). Le portage enregistre en UTF-8 ;
@@ -44,7 +44,7 @@ for source in cp1252 utf8; do
     sortie="$DOSSIER/$source/$rel"
     mkdir -p "$(dirname "$sortie")"; rm -f "$sortie" "$sortie.diff"
     ( cd "$RACINE" && QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$DOSSIER/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
-        GEOPLACE_RESAUVER="$sortie" timeout 30 bin/GeoplanGeospace "$f" >/dev/null 2>&1 )
+        GEOPLACE_RESAUVER="$sortie" timeout 30 bin/Geoplace "$f" >/dev/null 2>&1 )
     code=$?
     if [ $code -ne 0 ] || [ ! -f "$sortie" ]; then
       r="echec"; d="code $code$([ $code -eq 124 ] && echo ' (délai dépassé)')"

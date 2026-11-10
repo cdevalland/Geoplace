@@ -1611,7 +1611,7 @@ comme nouveau texte de la figure}
 	itemAideGE32PourGeoplace:P:='H&ilfe für Geospace';
   itemAideGP32PourGeoplace:P:='&Hilfe für Geoplan';
   itemAideGeoplace:P:='Hi&lfe für Geoplan-Geospace';
-  itemAproposGeoplace:P:='Ü&ber Geoplan-Geospace';
+  itemAproposGeoplace:P:='Ü&ber Géoplace';
   itemFenetreGeoplace:P:='&Fenster';
   itemCascadeGeoplace:P:='&Registerkarten';{portage : les onglets remplacent la cascade}
   itemMosaiqueHGeoplace:P:='&Waagrechte Anordnung ';
@@ -1657,7 +1657,7 @@ comme nouveau texte de la figure}
   itemAssocierGeoplace:P:='&Verknüpfen';
   phrVoulezVousAssocier:P:='die Dateien Geoplan (.g2w)'
   	               +#13#10+'und Geospace (.g3w) automatisch mit dieser'
-                   +#13#10+' Fassung von Geoplan-Geospace öffnen ?';
+                   +#13#10+' Fassung von Géoplace öffnen ?';
   phrTitAssocierFichiers:P:='Verknüpfen die Dateien';
   phrPreferences:P:='V&oreinstellungen';
 	phrFichierDInitialisations:P:='Initialisierungsdatei';
@@ -1676,9 +1676,9 @@ comme nouveau texte de la figure}
   phrPrefOuvrirSansBarreDoutils:P:='ohne Symbolleiste öffnen';
   phrPrefSansMessageSauvegarde:P:='Verlassen ohne Speicherungswarnen';
   phrPrefSansFichierRecent:P:='Die letzten geöffneten Dateien nicht vorschlagen';
-  phrPrefInterdireMultiLancement:P:='Mehrere Instanzen des Programms Geoplan-Geospace verbieten';
+  phrPrefInterdireMultiLancement:P:='Mehrere Instanzen des Programms Géoplace verbieten';
   phrOptionsDesMenusAretirer:P:='Herausziehen die Optionen :';
-  phrInfoMonoFenetre:P:='Geoplan-Geospace ist konfiguriert um'+
+  phrInfoMonoFenetre:P:='Géoplace ist konfiguriert um'+
   	#13#10+'nur eine Figur zugleich zu öffnen.';
 	phrFichierNonValide:P:='Ungültige Datei :';
 	phrCopieNonEffectuee:P:='Kopie des Textes nicht gemacht';

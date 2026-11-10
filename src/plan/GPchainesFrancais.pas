@@ -1611,7 +1611,7 @@ comme nouveau texte de la figure}
 	itemAideGE32PourGeoplace:P:='Aide pour l''&espace';
   itemAideGP32PourGeoplace:P:='Aide pour le &plan';
   itemAideGeoplace:P:='Aide pour &Geoplan-Geospace';
-  itemAproposGeoplace:P:='&A propos';
+  itemAproposGeoplace:P:='&À propos';
   itemFenetreGeoplace:P:='Fe&nêtre';
   itemCascadeGeoplace:P:='&Onglets';{portage : les onglets remplacent la cascade}
   itemMosaiqueHGeoplace:P:='Mosaïque &horizontale';
@@ -1657,7 +1657,7 @@ comme nouveau texte de la figure}
   itemAssocierGeoplace:P:='&Associer';
   phrVoulezVousAssocier:P:='Voulez-vous associer les fichiers figures'
   	               +#13#10+'Geoplan (.g2w) et Geospace (.g3w)'
-                   +#13#10+'à cette version de Geoplan-Geospace ?';
+                   +#13#10+'à cette version de Géoplace ?';
   phrTitAssocierFichiers:P:='Associer les fichiers';
   phrPreferences:P:='&Préférences';
 	phrFichierDInitialisations:P:='Fichier de configuration';
@@ -1676,9 +1676,9 @@ comme nouveau texte de la figure}
   phrPrefOuvrirSansBarreDoutils:P:='Ouvrir sans barre d''outils';
   phrPrefSansMessageSauvegarde:P:='Quitter sans proposer de sauvegarde';
   phrPrefSansFichierRecent:P:='Ne pas proposer les fichiers récemment ouverts';
-  phrPrefInterdireMultiLancement:P:='Interdire d''ouvrir plusieurs instances de Geoplan-Geospace';
+  phrPrefInterdireMultiLancement:P:='Interdire d''ouvrir plusieurs instances de Géoplace';
   phrOptionsDesMenusAretirer:P:='Options à retirer des menus :';
-  phrInfoMonoFenetre:P:='Geoplan-Geospace est configuré pour'+
+  phrInfoMonoFenetre:P:='Géoplace est configuré pour'+
   	#13#10+'n''autoriser qu''une seule figure ouverte.';
 	phrFichierNonValide:P:='Fichier non valide :';
 	phrCopieNonEffectuee:P:='Copie du texte non effectuée';

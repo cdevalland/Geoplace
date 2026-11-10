@@ -1,11 +1,11 @@
 #!/bin/bash
-# Construit l'AppImage Linux de Geoplan-Geospace : un seul fichier exécutable qui contient le
+# Construit l'AppImage Linux de Géoplace : un seul fichier exécutable qui contient le
 # programme, Qt6 et libQt6Pas, et fonctionne sans installation.
 #
 #   diffusion/linux/construire-appimage.sh [-n]
-#     -n : ne pas recompiler, prendre bin/GeoplanGeospace tel quel
+#     -n : ne pas recompiler, prendre bin/Geoplace tel quel
 #
-# Résultat, les deux fichiers à diffuser : diffusion/sortie/GeoplanGeospace-x86_64.AppImage et
+# Résultat, les deux fichiers à diffuser : diffusion/sortie/Geoplace-x86_64.AppImage et
 # diffusion/sortie/integrer-geoplangeospace.sh (intégration facultative au menu du bureau)
 #
 # Outils : linuxdeploy et son greffon Qt (projet https://github.com/linuxdeploy), téléchargés une
@@ -42,7 +42,7 @@ if [ $COMPILER = 1 ]; then
   echo "compilation"
   lazbuild --ws=qt6 "$RACINE/src/GeoplanGeospace.lpi" >/dev/null
 fi
-[ -x "$RACINE/bin/GeoplanGeospace" ] || { echo "bin/GeoplanGeospace introuvable"; exit 1; }
+[ -x "$RACINE/bin/Geoplace" ] || { echo "bin/Geoplace introuvable"; exit 1; }
 
 # 3. dossier de l'AppImage
 APPDIR="$SORTIE/AppDir"
@@ -67,16 +67,16 @@ chmod -R a-x+X "$APPDIR/usr/share/geoplangeospace/aide"
 # enregistrer) comme avec le Qt du système ; sans lui, Qt affiche ses propres dialogues, en anglais, lents
 # et qui écrivent dans ~/.config/QtProject.conf.
 cd "$SORTIE"
-rm -f GeoplanGeospace-x86_64.AppImage
+rm -f Geoplace-x86_64.AppImage
 QMAKE="$(command -v qmake6 || command -v qmake)" \
 APPIMAGE_EXTRACT_AND_RUN=1 \
 DEPLOY_PLATFORM_THEMES=1 \
-OUTPUT=GeoplanGeospace-x86_64.AppImage \
+OUTPUT=Geoplace-x86_64.AppImage \
   "$OUTILS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
-    --executable "$RACINE/bin/GeoplanGeospace" \
+    --executable "$RACINE/bin/Geoplace" \
     --desktop-file "$LINUX/geoplangeospace.desktop" \
     --icon-file "$LINUX/geoplangeospace.png" \
     --plugin qt --output appimage
 cp "$LINUX/integrer-geoplangeospace.sh" "$SORTIE/"
 echo
-ls -l "$SORTIE"/GeoplanGeospace-x86_64.AppImage "$SORTIE"/integrer-geoplangeospace.sh
+ls -l "$SORTIE"/Geoplace-x86_64.AppImage "$SORTIE"/integrer-geoplangeospace.sh

@@ -2,7 +2,7 @@
 # Captures d'écran des exemples, pour les tests de non-régression (phase 9).
 #
 #   tests/captures.sh reference  : version Windows d'origine sous wine, exemples/cp1252  -> tests/reference/
-#   tests/captures.sh portage    : version Lazarus (bin/GeoplanGeospace), exemples/utf8 -> tests/sortie/portage/
+#   tests/captures.sh portage    : version Lazarus (bin/Geoplace), exemples/utf8 -> tests/sortie/portage/
 #   options : -f FILTRE (sous-chaîne du chemin de l'exemple), -l LISTE (fichier : un exemple par ligne,
 #             met à jour leurs lignes dans etat.tsv), -d DISPLAY (défaut :97 / :98),
 #             -o DOSSIER (portage : dossier des captures, défaut tests/sortie/portage)
@@ -56,7 +56,7 @@ fi
 autres_fenetres() {
   for w in $(xdotool search --onlyvisible --name '.' 2>/dev/null); do
     n=$(xdotool getwindowname "$w" 2>/dev/null)
-    case "$n" in metacity|Geoplan-Geospace*|"Geo - Wine desktop"|GeoplanGeospace|Geoplangeospace|"") ;; *) printf '%s; ' "$n";; esac
+    case "$n" in metacity|Geoplan-Geospace*|Géoplace*|Geoplace|"Geo - Wine desktop"|GeoplanGeospace|Geoplangeospace|"") ;; *) printf '%s; ' "$n";; esac
   done
 }
 
@@ -72,11 +72,11 @@ capture_reference() {  # $1 = chemin du fichier, $2 = image
 capture_portage() {
   cd "$RACINE"
   QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$SORTIE/.config" GEOPLACE_INSTANCE_UNIQUE=0 GEOPLACE_AGRANDIE=1 \
-    timeout 40 bin/GeoplanGeospace "$1" >/dev/null 2>&1 &
-  local PID=$!   # arrêt par PID : « pkill -x GeoplanGeospace » viserait aussi la version wine (nom tronqué à 15 car.)
+    timeout 40 bin/Geoplace "$1" >/dev/null 2>&1 &
+  local PID=$!   # arrêt par PID : un « pkill » par nom risquerait de viser d'autres instances
   sleep 7
   local W
-  W=$(xdotool search --onlyvisible --name '^Geoplan-Geospace$' 2>/dev/null | head -1)
+  W=$(xdotool search --onlyvisible --name '^Géoplace( - \[.*\])?$' 2>/dev/null | head -1)
   if [ -n "$W" ]; then
     xdotool windowsize "$W" 1280 1024; xdotool windowmove "$W" 0 0; sleep 3
   fi

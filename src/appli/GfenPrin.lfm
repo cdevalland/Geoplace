@@ -4,7 +4,7 @@ object FenetrePrincipale: TFenetrePrincipale
   Top = 185
   Width = 769
   Anchors = [akTop, akLeft, akBottom]
-  Caption = 'Geoplan-Geospace'
+  Caption = 'Géoplace'
   ClientHeight = 372
   ClientWidth = 769
   Color = clCream

@@ -1,14 +1,16 @@
-Geoplan-Geospace pour Windows
-=============================
+Géoplace pour Windows
+=====================
 
-Logiciel de géométrie interactive, plane (Geoplan) et dans l'espace (Geospace),
-de l'Association pour l'Innovation Didactique. Logiciel libre, licence CeCILL 2.1
+Logiciel de géométrie interactive, plane (Geoplan) et dans l'espace (Geospace).
+Géoplace est le portage, par Christophe Devalland (www.cmath.xyz), de
+Geoplan-Geospace de l'Association pour l'Innovation Didactique (AID-CREEM,
+http://www.aid-creem.org/). Logiciel libre, licence CeCILL 2.1
 (texte dans Licence_CeCILL_V2.1-fr.txt).
 
 Utilisation
 -----------
 Pas d'installation : décompresser le dossier où l'on veut (Documents, clé USB...)
-et lancer GeoplanGeospace.exe.
+et lancer Geoplace.exe.
 
 Les figures d'exemple sont dans le dossier « exemples », ouvert directement par
 le menu Fichier > Exemples...
@@ -23,4 +25,4 @@ Ouvrir les figures par double-clic
 ----------------------------------
 Clic droit sur une figure .g2w (ou .g3w) > Ouvrir avec > Choisir une autre
 application > Plus d'applications > Rechercher une autre application sur ce PC,
-choisir GeoplanGeospace.exe et cocher « Toujours utiliser cette application ».
+choisir Geoplace.exe et cocher « Toujours utiliser cette application ».

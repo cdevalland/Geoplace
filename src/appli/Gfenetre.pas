@@ -1144,7 +1144,7 @@ var rectLocal:Trect;largeurRect,hauteurRect:integer;
 	MyFormat:word;Adata:Thandle;Apalette:Hpalette;
 begin with GPtableDesVariablesPartagees^ do begin
 if bitMapAimprimerCopier=nil then exit;
-with printer do begin  title:='Geoplan-Geospace';
+with printer do begin  title:='Géoplace';
   beginDoc;
   {portage LCL : largeur imprimable en mm = PageWidth/XDPI*25,4}
   largeurRect:=round(pageWidth*largeurImageVoulueEnMM/(pageWidth/XDPI*25.4));

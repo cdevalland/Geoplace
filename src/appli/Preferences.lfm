@@ -110,7 +110,7 @@ object FenetrePreferences: TFenetrePreferences
         'Ouvrir sans barre doutils'
         'Ne pas afficher de message de sauvegarde'
         'Ne pas proposer les fichiers récemment utilisés'
-        'Interdire douvrir plusieurs instances de Geoplan-Geospace'
+        'Interdire douvrir plusieurs instances de Géoplace'
       )
       ItemHeight = 23
       TabOrder = 1

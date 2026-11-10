@@ -160,5 +160,6 @@ if AutreInstanceActive then begin
     if EnvoieAAutreInstance('') then exit;end;
 	end;
 if not (AppInitialized in Application.Flags) then Application.Initialize;{déjà fait sous Windows (GPfenMer)}
+Application.Title:='Géoplace';{portage : nom du programme porté (barre des tâches)}
 Application.CreateForm(TFenetrePrincipale, FenetrePrincipale);
   Application.Run;end.

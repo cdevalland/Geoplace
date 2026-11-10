@@ -357,7 +357,7 @@ begin
     Lignes.Add('<?xml version="1.0" encoding="UTF-8"?>');
     Lignes.Add('<svg xmlns="http://www.w3.org/2000/svg" version="1.1" ' + Dimensions +
       SysUtils.Format(' viewBox="0 0 %d %d">', [L, H]));
-    Lignes.Add('<title>Geoplan-Geospace</title>');
+    Lignes.Add('<title>Géoplace</title>');
     if FDefs.Count > 0 then
     begin
       Lignes.Add('<defs>');
