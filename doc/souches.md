@@ -10,7 +10,7 @@ Les éléments sont marqués `[SOUCHE]` dans le code.
 
 | Élément | Comportement actuel | À faire |
 |---|---|---|
-| Registre (`RegCreateKeyEx`, `RegSetValueEx`, `RegQueryValueEx`…) | ✅ phase 8 : les préférences de Geoplace sont dans `GeoplanGeospace.ini` (`GPEimpor`) ; le registre ne sert plus qu'à `gpposte` (page d'accueil d'Internet Explorer, sans objet) | associations `.g2w`/`.g3w` confiées à l'installeur (phase 10) |
+| Registre (`RegCreateKeyEx`, `RegSetValueEx`, `RegQueryValueEx`…) | ✅ phase 8 : les préférences de Geoplace sont dans `Geoplace.ini` (`GPEimpor`) ; le registre ne sert plus qu'à `gpposte` (page d'accueil d'Internet Explorer, sans objet) | associations `.g2w`/`.g3w` confiées à l'installeur (phase 10) |
 | Instance unique (`CreateMutex`) | ✅ phase 8 : `appli/InstanceUnique.pas` (AdvancedIPC) ; `CreateMutex` n'est plus appelé | — |
 | Metafile (`TMetafile`, `TMetafileCanvas`, `CreateMetafile`) | ✅ phase 8 : copie vectorisée et image `.svg` par `SurfaceSVG` ; reste `hmetadessin` (non appelée) | — |
 | `OpenClipboard`/`SetClipboardData` | seul `CF_TEXT` est réellement copié | via le presse-papiers de la LCL |

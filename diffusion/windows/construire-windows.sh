@@ -70,7 +70,7 @@ echo "compilation de BGRABitmap pour Windows"
 "${LAZ[@]}" "$CONF/BGRABitmap/bgrabitmap/bgrabitmappack.lpk" >"$OUTILS/lazbuild-win32.log" 2>&1 \
   || { echo "échec, voir $OUTILS/lazbuild-win32.log"; exit 1; }
 echo "compilation du programme pour Windows"
-"${LAZ[@]}" --opt=-g- --opt=-Xs "$RACINE/src/GeoplanGeospace.lpi" >"$OUTILS/lazbuild-win32.log" 2>&1 \
+"${LAZ[@]}" --opt=-g- --opt=-Xs "$RACINE/src/Geoplace.lpi" >"$OUTILS/lazbuild-win32.log" 2>&1 \
   || { echo "échec, voir $OUTILS/lazbuild-win32.log"; exit 1; }
 
 # 4. dossier à diffuser, puis zip

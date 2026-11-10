@@ -29,7 +29,7 @@ implementation
 uses Classes, SysUtils, AdvancedIPC;
 
 const
-  IdentifiantServeur = 'GeoplanGeospace';
+  IdentifiantServeur = 'Geoplace';
   TypeOuverture = 1;{seul type de message : fichier à ouvrir, ou vide pour activer}
 
 var

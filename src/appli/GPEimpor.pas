@@ -271,12 +271,14 @@ end;end;
 {portage : les propriétés de Geoplace (clé de registre HKCU\Software\Geoplace sous
  Windows) sont rangées dans un fichier texte, section [Geoplace], dans le dossier de
  configuration de l'utilisateur :
-   Linux   : ~/.config/GeoplanGeospace/GeoplanGeospace.ini
-   Windows : %LOCALAPPDATA%\GeoplanGeospace\GeoplanGeospace.ini
-   (dossier donné par GetAppConfigDir de FPC)}
+   Linux   : ~/.config/Geoplace/Geoplace.ini
+   Windows : %LOCALAPPDATA%\Geoplace\Geoplace.ini
+   (dossier parent donné par GetAppConfigDir de FPC ; le nom est fixé ici, car
+   GetAppConfigDir le tire du titre de l'application, qui porte un accent)}
 function FichierProprietes:ansistring;
-begin result:=GetAppConfigDir(false);ForceDirectories(result);
-result:=IncludeTrailingPathDelimiter(result)+'GeoplanGeospace.ini';end;
+begin result:=ExtractFilePath(ExcludeTrailingPathDelimiter(GetAppConfigDir(false)))+'Geoplace';
+ForceDirectories(result);
+result:=IncludeTrailingPathDelimiter(result)+'Geoplace.ini';end;
 
 procedure enregistreProprieteGeoplace(propriete,valeur:string);
 var ini:TIniFile;
@@ -296,7 +298,7 @@ end;
 function litLangueInstallation:integer;
 var texte:Pchar;nomComplet:string;
 begin result:=Francais;
-nomComplet:=GPtableDesVariablesPartagees^.dossierAideGeoplace+'GeoplanGeospace.ini';
+nomComplet:=GPtableDesVariablesPartagees^.dossierAideGeoplace+'Geoplace.ini';
 if not fileExists(nomComplet) then exit;
 getmem(texte,100);
 if chargeTexte(nomComplet,texte,100)<>0 then begin freemem(texte,100);exit;end;

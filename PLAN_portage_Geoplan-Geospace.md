@@ -191,7 +191,7 @@ bin/GeoplanGeospace exemples/utf8/Plan/Exemple1Plan/LOSANGE.G2W
 
 **Compilation** (prérequis : Lazarus 4.x avec le paquet BGRABitmapPack installé) :
 ```bash
-lazbuild --ws=qt6 src/GeoplanGeospace.lpi
+lazbuild --ws=qt6 src/Geoplace.lpi
 ```
 
 - **`src/commun/SurfaceDessin.pas`** : classe abstraite `TSurfaceDessin`, aux opérations du GDI.
@@ -220,7 +220,7 @@ Restent pour plus tard : la surface SVG (copie vectorielle, phase 8 avec le pres
   - Fermeture de Geoplace : chaque figure est consultée (enregistrement proposé), comme le faisait le MDI.
 - **Menus de la figure fusionnés** dans la barre principale (Fichier, Créer, Piloter, Afficher, Divers, Editer, [Vues], Fenêtre, Aide, Options), comme sous Windows. `TMainMenu.Merge` de la LCL crée sous Qt une barre séparée pour une fiche intégrée : les menus de la figure active sont donc déplacés dans la barre principale, puis rendus à la figure.
 - **Fenêtres annexes** (dialogues, styles, rappels, éditeur, préférences) : rattachées à la zone des figures (`zoneFiguresGeoplace`), l'équivalent de la zone client du MDI. Rattachées à la fenêtre principale, elles ne recevaient plus les clics de leurs boutons.
-- **Préférences dans un fichier** au lieu du registre : `GeoplanGeospace.ini`, section `[Geoplace]`, dans le dossier de configuration de l'utilisateur (`~/.config/GeoplanGeospace/` sous Linux). Nouvelle option *Options → Lisser les traits* (anticrénelage, enregistrée). L'association des fichiers `.g2w`/`.g3w` est laissée à l'installeur (phase 10).
+- **Préférences dans un fichier** au lieu du registre : `Geoplace.ini`, section `[Geoplace]`, dans le dossier de configuration de l'utilisateur (`~/.config/Geoplace/` sous Linux). Nouvelle option *Options → Lisser les traits* (anticrénelage, enregistrée). L'association des fichiers `.g2w`/`.g3w` est laissée à l'installeur (phase 10).
 - **Instance unique** (`appli/InstanceUnique.pas`, AdvancedIPC de FPC) : un fichier ouvert alors que Geoplace tourne déjà est envoyé à l'instance ouverte, qui l'affiche dans un nouvel onglet. Sans fichier, une seconde instance n'est lancée que si la préférence `MultiLancement` ne vaut pas `Non` (comportement d'origine). `GEOPLACE_INSTANCE_UNIQUE=0` désactive le mécanisme (tests).
 - **Impression** : `Printer4Lazarus` (livré avec Lazarus). *Configurer l'imprimante* ouvre la mise en page ; le choix de l'imprimante se fait au moment d'imprimer (fenêtre d'impression du système), car hors de Windows la mise en page ne le propose pas.
 - **Copie vectorisée et image vectorielle : SVG** au lieu du métafichier EMF (`commun/SurfaceSVG.pas`). La surface SVG dérive de la surface BGRABitmap et en reprend la géométrie ; le presse-papiers reçoit le SVG (`image/svg+xml`) et une image PNG du même dessin. *Enregistrer une image* propose `.jpg` ou `.svg`.
@@ -262,7 +262,7 @@ Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellem
 - AppImage complétée (08/11/2026) : dialogues natifs GTK (greffon de thème Qt `gtk3`), exemples UTF-8 inclus et menu **Fichier → Exemples…** (nouveau, `GfenPrin`), 42 Mo.
 - **Windows** (09/11/2026) : compilation croisée depuis Linux, 32 bits, interface native win32, `diffusion/windows/construire-windows.sh` → zip de 3 Mo (exe de 7 Mo, exemples). Deux corrections : fenêtres mères créées avant `Application.Initialize` (refusé par l'interface Windows) et noms de fichiers accentués en paramètre (`ParamStrUTF8`). Vérifié sous wine (relevé complet) ; pas encore sur un vrai Windows. Installateur Inno Setup plus tard.
 - **Aide** (09/11/2026) : les 9 fichiers `.hlp` d'origine (Geoplan, Geospace, Geoplan-Geospace ; français, anglais, allemand) convertis en pages HTML dans `aide/` : décompilation par helpdeco, puis `outils/aide/hlp2html.py` (une page par sujet, sommaire, index alphabétique avec filtre, définitions en bulles, images WMF en SVG). `WinHelp` ouvre la page du numéro de contexte (`contextes.txt`) dans le navigateur par défaut ; aide anglaise pour l'italien. Incluse dans l'AppImage et le zip Windows. Le texte reste celui de 2008 (menus Windows d'origine).
-- **Nom : Géoplace** (10/11/2026), pour ne pas confondre le portage avec le programme d'origine : titres, menus, messages, boîte À propos (version 2026.11.10), entrée du menu des applications ; exécutable `bin/Geoplace` (`Geoplace.exe`), paquets `Geoplace-x86_64.AppImage` et `Geoplace-windows.zip`. Inchangés : « Aide pour Geoplan-Geospace » (aide d'origine), noms internes (projet `GeoplanGeospace.lpi`, préférences `GeoplanGeospace.ini`, identifiant d'instance unique). Côté Linux, entrée de menu, icône, types de fichiers et dossier `share` s'appellent `geoplace`.
+- **Nom : Géoplace** (10/11/2026), pour ne pas confondre le portage avec le programme d'origine : titres, menus, messages, boîte À propos (version 2026.11.10), entrée du menu des applications ; exécutable `bin/Geoplace` (`Geoplace.exe`), paquets `Geoplace-x86_64.AppImage` et `Geoplace-windows.zip`. Inchangés : « Aide pour Geoplan-Geospace » (aide d'origine). Les noms internes suivent : projet `src/Geoplace.lpi`, préférences `~/.config/Geoplace/Geoplace.ini`, identifiant d'instance unique, et côté Linux entrée de menu, icône, types de fichiers et dossier `share` (`geoplace`).
 
 **Ordre de grandeur total : 2 à 3 mois à temps partiel.** La phase 6 est la plus incertaine.
 

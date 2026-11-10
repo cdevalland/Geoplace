@@ -40,7 +40,7 @@ telecharge linuxdeploy/linuxdeploy-plugin-qt linuxdeploy-plugin-qt-x86_64.AppIma
 # 2. compilation
 if [ $COMPILER = 1 ]; then
   echo "compilation"
-  lazbuild --ws=qt6 "$RACINE/src/GeoplanGeospace.lpi" >/dev/null
+  lazbuild --ws=qt6 "$RACINE/src/Geoplace.lpi" >/dev/null
 fi
 [ -x "$RACINE/bin/Geoplace" ] || { echo "bin/Geoplace introuvable"; exit 1; }
 

@@ -1,8 +1,8 @@
-{ Projet unique Geoplan-Geospace : coquille (appli), Geoplan (plan), Geospace (espace)
+{ Projet unique de Géoplace (portage de Geoplan-Geospace) : coquille (appli), Geoplan (plan), Geospace (espace)
   et unités communes, réunis pour la conversion Lazarus (phase 4 du portage).
   Liste des unités = union de celles des trois projets Delphi d'origine :
   appli/GeoplanGeospace.dpr, plan/geoplan.dpr, espace/Geospace.dpr. }
-program GeoplanGeospace;
+program Geoplace;
 
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 

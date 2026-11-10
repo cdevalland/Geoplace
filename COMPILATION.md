@@ -37,10 +37,10 @@ sudo apt install libqt6pas6-dev
 Puis, depuis la racine du dépôt :
 
 ```bash
-lazbuild --ws=qt6 src/GeoplanGeospace.lpi
+lazbuild --ws=qt6 src/Geoplace.lpi
 ```
 
-Le programme est produit dans `bin/Geoplace`. On peut aussi ouvrir `src/GeoplanGeospace.lpi` dans Lazarus et faire **Exécuter → Construire**.
+Le programme est produit dans `bin/Geoplace`. On peut aussi ouvrir `src/Geoplace.lpi` dans Lazarus et faire **Exécuter → Construire**.
 
 ## Windows, depuis Linux (compilation croisée)
 
@@ -56,11 +56,11 @@ Le script construit une fois le compilateur Free Pascal pour Windows 32 bits à 
 
 ## Windows, sous Windows
 
-Pas encore essayé. Installer Lazarus 4.x et BGRABitmap, puis `lazbuild --ws=win32 --cpu=i386 src/GeoplanGeospace.lpi` (ou, dans Lazarus, choisir l'interface win32 dans les options du projet).
+Pas encore essayé. Installer Lazarus 4.x et BGRABitmap, puis `lazbuild --ws=win32 --cpu=i386 src/Geoplace.lpi` (ou, dans Lazarus, choisir l'interface win32 dans les options du projet).
 
 ## macOS
 
-Pas encore essayé. Installer Lazarus, BGRABitmap (comme ci-dessus), Qt6 et `libQt6Pas` (framework livré avec les sources de Lazarus, dossier `lcl/interfaces/qt6/cbindings`). Puis `lazbuild --ws=qt6 src/GeoplanGeospace.lpi`. On peut aussi essayer l'interface native : `--ws=cocoa`.
+Pas encore essayé. Installer Lazarus, BGRABitmap (comme ci-dessus), Qt6 et `libQt6Pas` (framework livré avec les sources de Lazarus, dossier `lcl/interfaces/qt6/cbindings`). Puis `lazbuild --ws=qt6 src/Geoplace.lpi`. On peut aussi essayer l'interface native : `--ws=cocoa`.
 
 ## Tests
 
