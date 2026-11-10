@@ -67,6 +67,7 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 - **Hachures inversées à l'enregistrement** : les hachures « diagonales » et « diagonales inverses » étaient échangées à chaque enregistrement de la figure. Une figure enregistrée puis rouverte n'avait donc plus le même aspect.
 - **Expressions modifiées à l'enregistrement** : les fonctions `cnp` et `anp` étaient réécrites `x0np` (leur majuscule était prise pour une variable). L'expression changeait de sens.
 - **Presse-papiers écrasé** : les boutons d'insertion des éditeurs (π, racine, vecteur…) passaient par le presse-papiers et effaçaient ce que l'utilisateur y avait copié. Ils insèrent maintenant directement le symbole.
+- **Exemple qui ne s'ouvrait pas** : la figure `Pick.g2w` (théorème de Pick) appelait `re` sa fonction reste euclidien, nom déjà pris par la fonction « partie réelle ». Elle provoquait l'erreur « Phrase incorrecte », y compris dans la version d'origine. La fonction a été renommée et la figure s'ouvre. Sa formule comptait aussi deux fois les sommets du triangle, ce qui donnait un nombre de points intérieurs faux, et même pas entier : elle est corrigée.
 
 ## Préférences
 
@@ -76,4 +77,3 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
 - **Compatibilité avec l'ancien programme** : Géoplace enregistre les figures en UTF-8, le codage actuel des textes. Une figure contenant des lettres accentuées, enregistrée par Géoplace puis ouverte dans l'ancien Geoplan-Geospace, y affichera des accents déformés. L'inverse ne pose aucun problème.
 - **Commande par d'autres logiciels abandonnée** : les bibliothèques `gp32` et `ge32` permettaient de piloter Geoplan-Geospace depuis Visual Basic ou Word. Elles ne sont pas reprises.
-- **Une figure d'exemple** (`Pick.g2w`) ne s'ouvre pas, pas plus que dans la version d'origine.

@@ -29,8 +29,8 @@ a variable muette
 b variable muette
 c = max(abs(a),abs(b))
 e = min(abs(a),abs(b))
-re fonction reste euclidien
-u suite définie à partir de 0 par u(n)=re(u(n-2),u(n-1)) et les premiers termes c et e
+rs fonction reste euclidien
+u suite définie à partir de 0 par u(n)=rs(u(n-2),u(n-1)) et les premiers termes c et e
 n indice du premier terme nul de la suite u
 d = u(n-1)
 Prototype non accessible par le menu
@@ -67,8 +67,7 @@ f fonction Plus Grand Diviseur Commun
 n31 = f(x31,y31)
 n12 = f(x12,y12)
 n23 = f(x23,y23)
-u' = n12+n23+n31+3-µ(xM2=xM1 et yM2=yM1)-µ(xM3=xM1 et yM3=yM1)-µ(xM2=xM3 et yM2=yM3)
-x = u'+µ(xM3=xM1 et yM3=yM1)*µ(xM2=xM3 et yM2=yM3)*µ(xM2=xM1 et yM2=yM1)
+x = n12+n23+n31
 
 Hauteur de la zone des affichages: 79
 Af0 affichage du texte: le triangle a pour aire $KA=val( A,1)$n
