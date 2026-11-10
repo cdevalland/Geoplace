@@ -1,0 +1,79 @@
+# Géoplace : les nouveautés par rapport à Geoplan-Geospace
+
+Géoplace est la nouvelle version de **Geoplan-Geospace**, le logiciel de géométrie dynamique du plan et de l'espace créé par l'AID-CREEM.
+
+## Pourquoi une nouvelle version ?
+
+L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origine, écrit en 2008 avec Delphi 4, ne fonctionnait que sous Windows. Ses sources ont été recompilées avec des outils libres et actuels, Lazarus et Free Pascal, qui produisent le même programme pour Linux, Windows et, à terme, macOS.
+
+- **Le moteur graphique a été entièrement réécrit.** L'original dessinait les figures avec les fonctions de Windows, qui n'existent pas sur les autres systèmes. Géoplace les dessine avec une bibliothèque indépendante du système (BGRABitmap).
+- **Le moteur de calcul d'origine, écrit en Pascal, a été repris intégralement**, sans réécriture, pour garantir une parfaite compatibilité. Constructions, calculs, lieux, animations et format des fichiers sont ceux de Geoplan-Geospace.
+- **Tous les exemples et toutes les sources ont d'abord été convertis en UTF-8**, le codage actuel des textes. Le logiciel se détache ainsi des anciens codages DOS et Windows, qui déformaient les accents hors de Windows.
+
+On y retrouve **les mêmes figures, les mêmes menus et les mêmes calculs**. Les 209 figures d'exemple ont été comparées à la version d'origine. Les valeurs calculées sont les mêmes. À l'écran, les seules différences viennent du lissage des traits et des polices de caractères. Géoplace corrige en plus plusieurs défauts de l'original et apporte des améliorations pratiques.
+
+Version 2026.11.10, sous licence libre CeCILL 2.1, comme l'original.
+
+## Sur quels ordinateurs ?
+
+- **Linux** : un seul fichier, `Geoplace-x86_64.AppImage`, à rendre exécutable puis à lancer, sans installation. Un script facultatif, `integrer-geoplace.sh`, ajoute Géoplace au menu des applications et fait ouvrir les figures `.g2w` et `.g3w` d'un double-clic.
+- **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, qui fonctionne sur les Windows actuels.
+- **macOS** : pas encore disponible.
+
+Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
+
+## Plus facile à prendre en main
+
+- **Exemples intégrés** : *Fichier → Exemples…* ouvre directement les figures d'exemple fournies avec le logiciel (plan, espace, figures communicantes). Un exemple modifié ne peut pas être écrasé par erreur : *Enregistrer* demande un nouveau nom.
+- **Une seule commande d'ouverture** : *Fichier → Ouvrir une figure…* et une seule icône dans la barre d'outils, au lieu de deux. Géoplace reconnaît lui-même une figure du plan (`.g2w`) ou de l'espace (`.g3w`).
+- **Le curseur indique ce qu'on peut faire** :
+  - au survol d'un point qu'on peut déplacer, il devient une pince ouverte, qui se referme sur le point au clic ;
+  - au survol de la séparation entre les valeurs et la figure, ou des bords du cadre d'impression, il devient une double flèche.
+- **La molette de la souris** agrandit ou réduit la figure, comme les commandes *Agrandir* et *Réduire*. Elle fonctionne aussi avec un pavé tactile.
+- **Des onglets pour les figures ouvertes**, avec une croix pour fermer chacune. *Fenêtre* permet aussi de les disposer en mosaïque, horizontale ou verticale.
+- **Le nom de la figure active** s'affiche dans la barre de titre.
+- **La figure active réagit tout de suite au clavier** (F2, Maj+R…), sans clic préalable.
+- **La fenêtre retrouve sa taille et sa position** d'une séance à l'autre.
+- **Un fichier ouvert alors que Géoplace tourne déjà** (double-clic sur une figure, par exemple) s'ajoute à la fenêtre ouverte, dans un nouvel onglet.
+- **Les boîtes de dialogue** (Oui, Non, Annuler…) sont dans la langue choisie pour le logiciel.
+
+## Un affichage plus net
+
+- **Lissage des traits** : *Options → Lisser les traits* adoucit les droites, les cercles et les courbes. Il est activé par défaut, et on peut le désactiver pour retrouver l'aspect d'origine.
+- **Accents et symboles** : les lettres accentuées et les symboles mathématiques (π, ∞, ∧, produit scalaire…) s'affichent correctement partout, dans les figures, les textes et les expressions.
+- **Le même rendu sur tous les systèmes** : le dessin des figures ne dépend plus de Windows. Il est identique sous Linux et sous Windows, hachures et pointillés compris.
+
+## Images et copier-coller
+
+- **Copie vectorielle** : *Editer → Copier image (automatique)* place dans le presse-papiers un dessin vectoriel de 150 mm de large. Collé dans un traitement de texte (LibreOffice, Word…), il reste net quel que soit l'agrandissement, à l'écran comme à l'impression.
+- **Copie ajustée** : *Editer → Copier image (copie ajustée)* garde le choix du type (vectoriel en couleur, en noir et blanc, ou image bitmap) et de la taille. Le bitmap est utile pour les logiciels qui n'acceptent pas les dessins vectoriels (logiciel de dessin, courriel…).
+- **Enregistrer une image** : *Fichier → Enregistrer une image* propose trois formats :
+  - JPG ;
+  - **SVG**, l'image vectorielle du web, que lisent les navigateurs, Inkscape et les traitements de texte récents ;
+  - EMF, le format vectoriel de Windows et de Word.
+
+## L'aide
+
+- **L'aide d'origine s'ouvre de nouveau.** Elle était au format WinHelp, que Windows ne lit plus depuis Windows Vista. Elle a été convertie en pages web, qui s'ouvrent dans le navigateur, depuis le menu *Aide* et depuis le bouton *Aide* des boîtes de dialogue.
+- **Ce qu'elle propose** :
+  - un sommaire ;
+  - un index alphabétique avec un champ de recherche ;
+  - des définitions qui s'affichent dans une bulle.
+- **Les langues** : français, anglais et allemand. L'italien utilise l'aide anglaise.
+- **Son contenu** est celui de 2008 : il décrit encore les menus et les fenêtres de l'époque.
+
+## Défauts de l'original corrigés
+
+- **Hachures inversées à l'enregistrement** : les hachures « diagonales » et « diagonales inverses » étaient échangées à chaque enregistrement de la figure. Une figure enregistrée puis rouverte n'avait donc plus le même aspect.
+- **Expressions modifiées à l'enregistrement** : les fonctions `cnp` et `anp` étaient réécrites `x0np` (leur majuscule était prise pour une variable). L'expression changeait de sens.
+- **Presse-papiers écrasé** : les boutons d'insertion des éditeurs (π, racine, vecteur…) passaient par le presse-papiers et effaçaient ce que l'utilisateur y avait copié. Ils insèrent maintenant directement le symbole.
+
+## Préférences
+
+- **Plus de base de registre** : les préférences sont enregistrées dans un simple fichier texte, `Geoplace.ini`, dans le dossier de configuration de l'utilisateur. Rien n'est écrit dans le système.
+
+## À savoir
+
+- **Compatibilité avec l'ancien programme** : Géoplace enregistre les figures en UTF-8, le codage actuel des textes. Une figure contenant des lettres accentuées, enregistrée par Géoplace puis ouverte dans l'ancien Geoplan-Geospace, y affichera des accents déformés. L'inverse ne pose aucun problème.
+- **Commande par d'autres logiciels abandonnée** : les bibliothèques `gp32` et `ge32` permettaient de piloter Geoplan-Geospace depuis Visual Basic ou Word. Elles ne sont pas reprises.
+- **Une figure d'exemple** (`Pick.g2w`) ne s'ouvre pas, pas plus que dans la version d'origine.
