@@ -2651,7 +2651,7 @@ SetWindowOrgEx(DC,gaucheAimprimerCopier,
 SetSaveDCautorise(false);dessineFigure(fig);SetSaveDCautorise(true);
 DC:=nil;copieEnCours:=false;
 calculeCadresEcran(fig);{remise en état des cadres de clipping}
-result:=S.EnregistreSVG(strpas(NomFichImage),0);
+result:=S.EnregistreImage(strpas(NomFichImage),0);
 S.Free;
 end;end;
 {-----------------------------------------------------------------}
@@ -2662,7 +2662,7 @@ calculeCadreImpressionCopie(tableDesFigures[numFig]);
 suff:=majuscule(copy(NomFichImage,length(nomFichImage)-3,4));
 if suff='.JPG' then begin remplitBitmapImpressionCopie(PblocDessin(blocAdessiner)^.bitmapAdessiner);
 	result:=enregistreImageJpegFigureGeoplace(NomFichImage);end
-else if (suff='.SVG')or(suff='.EMF') then {portage : SVG}
+else if (suff='.SVG')or(suff='.EMF') then {portage : SVG, ou EMF écrit par EcritureEMF}
 	result:=enregistreImageVectorisee(tableDesFigures[numFig],NomFichImage)
 else result:=false;
 end;end;

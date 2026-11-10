@@ -14,6 +14,7 @@ uses
   Releve in 'appli/Releve.pas',
   SurfaceDessin in 'commun/SurfaceDessin.pas',
   SurfaceBGRA in 'commun/SurfaceBGRA.pas',
+  EcritureEMF in 'commun/EcritureEMF.pas',
   SurfaceSVG in 'commun/SurfaceSVG.pas',
   GfenPrin in 'appli/GfenPrin.pas',
   Gfenetre in 'appli/Gfenetre.pas',

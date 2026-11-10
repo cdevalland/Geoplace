@@ -94,6 +94,23 @@ implementation
 {$R *.lfm}
 var FenetreExpression: TFenetreExpression;
 {-----------------------------------------------------------------}
+procedure CopieBitmapDansPressePapiers(B:Graphics.Tbitmap);
+{portage : une image PNG, que tous les logiciels collent ; sous Windows, aussi le bitmap
+ du système (CF_BITMAP). Sous Linux, le BMP que place clipboard.Assign(bitmap) n'est pas
+ collé par LibreOffice : il n'y est donc pas mis.}
+var Png:TPortableNetworkGraphic;FluxPNG{$IFDEF WINDOWS},FluxBMP{$ENDIF}:TMemoryStream;
+begin FluxPNG:=TMemoryStream.Create;Png:=TPortableNetworkGraphic.Create;
+{$IFDEF WINDOWS}FluxBMP:=TMemoryStream.Create;{$ENDIF}
+try Png.Assign(B);Png.SaveToStream(FluxPNG);FluxPNG.Position:=0;
+  {$IFDEF WINDOWS}B.SaveToStream(FluxBMP);FluxBMP.Position:=0;{$ENDIF}
+  Clipboard.Open;
+  try Clipboard.Clear;
+    {$IFDEF WINDOWS}Clipboard.AddFormat(PredefinedClipboardFormat(pcfBitmap),FluxBMP);{$ENDIF}
+    Clipboard.AddFormat(RegisterClipboardFormat('image/png'),FluxPNG);
+  finally Clipboard.Close;end;
+finally Png.Free;FluxPNG.Free;{$IFDEF WINDOWS}FluxBMP.Free;{$ENDIF}end;
+end;
+{-----------------------------------------------------------------}
 procedure setVersionComprise(numero:integer);
 begin versionComprise:=numero;end;
 {-----------------------------------------------------------------}
@@ -187,7 +204,7 @@ rectLocal.right:=round(largeurImageVoulueEnMM/25.4{passage en pouces}*96{ppp});
 rectLocal.bottom:=round(rectLocal.right/LargeurAimprimerCopier*HauteurAimprimerCopier);
 bitmapLocal.width:=rectLocal.Right+1;bitmapLocal.height:=rectLocal.bottom+1;
 bitmapLocal.canvas.stretchDraw(rectLocal,bitMapAimprimerCopier);
-clipboard.Assign(bitmapLocal);{portage LCL : à la place de SaveToClipboardFormat/SetAsHandle}
+CopieBitmapDansPressePapiers(bitmapLocal);{portage LCL : à la place de SaveToClipboardFormat/SetAsHandle}
 bitmapLocal.free;
 bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;
 {bitmapAimprimerCopier doit être détruit dans le module (GP32 ou GE32) où il a été créé.}
@@ -197,7 +214,7 @@ procedure copieBitmapFigureGeoplace;
 var MyFormat:word;Adata:Thandle;Apalette:Hpalette;
 begin with tableDesVariablesPartagees^ do begin
 if bitmapAimprimerCopier=nil then exit;
-clipboard.Assign(bitmapAimprimerCopier);{portage LCL}
+CopieBitmapDansPressePapiers(bitmapAimprimerCopier);{portage LCL}
 bitmapAimprimerCopier.free;bitmapAimprimerCopier:=nil;end;end;
 {-----------------------------------------------------------------}
 procedure imprimeFigureGeoplace;

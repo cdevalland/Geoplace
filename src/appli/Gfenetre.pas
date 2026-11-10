@@ -1234,7 +1234,7 @@ GPmetAjourPrinter;traiteMessage;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.DialogueSauverSousTypeChange(Sender: TObject);
 begin if copieDialogueSauverSous<>nil then with copiedialogueSauverSous do begin
-if filterIndex=2 then defaultExt:='svg'{portage : SVG au lieu d'EMF} else defaultExt:='jpg';
+case filterIndex of 2:defaultExt:='svg';3:defaultExt:='emf';else defaultExt:='jpg';end;{portage : SVG ajouté}
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseWheel(Sender: TObject;

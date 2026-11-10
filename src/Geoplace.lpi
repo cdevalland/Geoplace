@@ -71,6 +71,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="commun/EcritureEMF.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="commun/SurfaceSVG.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>

@@ -1,14 +1,14 @@
 { SurfaceSVG : surface de dessin qui produit une image vectorielle SVG (phase 8 du portage).
 
   Remplace le métafichier Windows (TMetafile, EMF) de la « copie vectorisée » et de
-  l'enregistrement d'une image .emf : le SVG se colle dans LibreOffice, Inkscape, les
-  traitements de texte récents, et s'agrandit sans perte.
+  l'enregistrement d'une image .emf. Elle produit en même temps un EMF (unité EcritureEMF) :
+  LibreOffice et les traitements de texte Windows collent l'EMF comme un dessin vectoriel,
+  Inkscape et les logiciels récents le SVG.
 
   La surface dérive de TSurfaceBGRA : elle en garde l'émulation du GDI (crayon, pinceau,
   police, repères, découpage) et la construction des chemins (rectangles, ellipses, arcs,
   polygones), qu'elle écrit en éléments <path> au lieu de les peindre seulement. Elle peint
-  aussi l'image BGRABitmap correspondante : le presse-papiers reçoit ainsi le SVG et, pour
-  les logiciels qui ne lisent pas le SVG, une image PNG du même dessin.
+  aussi l'image BGRABitmap correspondante (images de fond, copies de pixels).
 
   Coordonnées SVG = pixels de l'image ; la taille physique (en mm) est donnée à TexteSVG. }
 unit SurfaceSVG;
@@ -19,7 +19,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Math, LCLType, LCLIntf, Graphics,
-  BGRABitmap, BGRABitmapTypes, SurfaceDessin, SurfaceBGRA;
+  BGRABitmap, BGRABitmapTypes, SurfaceDessin, SurfaceBGRA, EcritureEMF;
 
 type
   TSurfaceSVG = class(TSurfaceBGRA)
@@ -28,6 +28,9 @@ type
     FDefs: TStringList;
     FDecoupages: TStringList;
     FMotifs: TStringList;
+    FEMF: TEcritEMF;
+    function PolysEMF: TArray<TPointsEMF>;
+    procedure DecoupageEMF;
     function Attributs(const Base: string): string;
     function Decoupage: string;
     function CheminSVG: string;
@@ -48,13 +51,26 @@ type
     { document SVG complet ; LargeurMM <= 0 : taille en pixels à 96 points par pouce }
     function TexteSVG(LargeurMM: Double): string;
     function EnregistreSVG(const NomFichier: string; LargeurMM: Double): Boolean;
-    { place le SVG (image/svg+xml) et une image PNG du même dessin dans le presse-papiers }
+    { EMF si le nom finit par .emf, SVG sinon }
+    function EnregistreImage(const NomFichier: string; LargeurMM: Double): Boolean;
+    { place l'EMF et le SVG (image/svg+xml) du dessin dans le presse-papiers }
     procedure CopieDansPressePapiers(LargeurMM: Double);
   end;
 
 implementation
 
 uses Base64, Clipbrd;
+
+{$IFDEF WINDOWS}
+{ API Windows du métafichier dans le presse-papiers (l'unité Windows masquerait les types de LCLType) }
+const
+  CF_ENHMETAFILE_ = 14;
+function SetEnhMetaFileBits(nSize: LongWord; pb: Pointer): THandle; stdcall; external 'gdi32';
+function DeleteEnhMetaFile(hemf: THandle): LongBool; stdcall; external 'gdi32';
+function OuvrePressePapiers(hWndNewOwner: THandle): LongBool; stdcall; external 'user32' name 'OpenClipboard';
+function DonneesPressePapiers(uFormat: LongWord; hMem: THandle): THandle; stdcall; external 'user32' name 'SetClipboardData';
+function FermePressePapiers: LongBool; stdcall; external 'user32' name 'CloseClipboard';
+{$ENDIF}
 
 var
   Format: TFormatSettings;
@@ -95,10 +111,13 @@ begin
   FDefs := TStringList.Create;
   FDecoupages := TStringList.Create;
   FMotifs := TStringList.Create;
+  FEMF := TEcritEMF.Create(Largeur, Hauteur);
+  FEMF.Rectangle(0, 0, Largeur, Hauteur, $FFFFFF);
 end;
 
 destructor TSurfaceSVG.Destroy;
 begin
+  FEMF.Free;
   FMotifs.Free;
   FDecoupages.Free;
   FDefs.Free;
@@ -157,6 +176,35 @@ begin
   Result := Trim(Result);
 end;
 
+{ chemin courant en lignes brisées pour l'EMF (mêmes coordonnées que CheminSVG) }
+function TSurfaceSVG.PolysEMF: TArray<TPointsEMF>;
+var
+  P: ArrayOfTPointF;
+  i, n: Integer;
+begin
+  P := C.currentPath;
+  Result := nil;
+  n := -1;
+  for i := 0 to High(P) do
+    if isEmptyPointF(P[i]) then
+      n := -1
+    else
+    begin
+      if n < 0 then
+      begin
+        SetLength(Result, Length(Result) + 1);
+        n := High(Result);
+      end;
+      SetLength(Result[n], Length(Result[n]) + 1);
+      Result[n][High(Result[n])] := Point(UL(P[i].X + 0.5), UL(P[i].Y + 0.5));
+    end;
+end;
+
+procedure TSurfaceSVG.DecoupageEMF;
+begin
+  FEMF.Decoupage(FEtat.AvecDecoupage, FEtat.Decoupage);
+end;
+
 { motif de hachures du GDI (8 x 8 pixels, aligné sur l'origine de l'image) }
 function TSurfaceSVG.Motif(const Desc: TLogBrush): string;
 const
@@ -197,6 +245,7 @@ var
   Epaisseur: Double;
   Style: Integer;
   Pointilles, Chemin, Bouts: string;
+  Polys: TArray<TPointsEMF>;
 begin
   inherited Trace;
   if not AvecCrayon then Exit;
@@ -212,6 +261,12 @@ begin
       PS_DASHDOT: Pointilles := '9 6 3 6';
       PS_DASHDOTDOT: Pointilles := '9 3 3 3 3 3';
     end;
+  if Pointilles = '' then Style := PS_SOLID;
+  Polys := PolysEMF;
+  DecoupageEMF;
+  if (Style <> PS_SOLID) and (FEtat.ModeFond = OPAQUE) then
+    FEMF.Lignes(Polys, FEtat.CouleurFond, Epaisseur, PS_SOLID, False);
+  FEMF.Lignes(Polys, FEtat.DCrayon.lopnColor, Epaisseur, Style, Epaisseur > 1);
   if Epaisseur > 1 then Bouts := ' stroke-linecap="round" stroke-linejoin="round"'
   else Bouts := ' stroke-linecap="butt" stroke-linejoin="miter"';
   if (Pointilles <> '') and (FEtat.ModeFond = OPAQUE) then
@@ -235,6 +290,10 @@ begin
   end;
   Chemin := CheminSVG;
   if Chemin = '' then Exit;
+  DecoupageEMF;
+  if Desc.lbStyle = BS_SOLID then FEMF.Surface(PolysEMF, Desc.lbColor, -1, False, 0)
+  else FEMF.Surface(PolysEMF, Desc.lbColor, EnsureRange(Desc.lbHatch, HS_HORIZONTAL, HS_DIAGCROSS),
+    FEtat.ModeFond = OPAQUE, FEtat.CouleurFond);
   FCorps.Add('<path d="' + Chemin + '" fill="' + Remplissage + '" fill-rule="evenodd" stroke="none"' +
     Attributs('') + '/>');
 end;
@@ -242,6 +301,8 @@ end;
 function TSurfaceSVG.SetPixel(X, Y: Integer; Color: TColorRef): TColorRef;
 begin
   Result := inherited SetPixel(X, Y, Color);
+  DecoupageEMF;
+  FEMF.Rectangle(Round(DX(X)), Round(DY(Y)), 1, 1, Color);
   FCorps.Add(SysUtils.Format('<rect x="%d" y="%d" width="1" height="1" fill="%s"%s/>',
     [Round(DX(X)), Round(DY(Y)), CouleurSVG(Color), Decoupage]));
 end;
@@ -253,8 +314,10 @@ var
   S, Police, Style, Rotation: string;
   T: TSize;
   M: TFontPixelMetric;
-  PX, PY: Integer;
+  PX, PY, i: Integer;
   Taille: Double;
+  U: UnicodeString;
+  Avances: array of Double;
 begin
   Result := inherited TextOut(X, Y, Str, Count);
   if (Str = nil) or (Count <= 0) then Exit;
@@ -280,6 +343,15 @@ begin
   if FEtat.DPolice.lfEscapement <> 0 then
     Rotation := ' transform="rotate(' + Nb(-FEtat.DPolice.lfEscapement / 10) + ' ' +
       IntToStr(PX) + ' ' + IntToStr(PY) + ')"';
+  { EMF : avance de chaque caractère UTF-16, d'après les largeurs cumulées }
+  U := UTF8Decode(S);
+  SetLength(Avances, Length(U));
+  for i := 1 to Length(U) do
+    Avances[i - 1] := FBitmap.TextSize(UTF8Encode(Copy(U, 1, i))).cx;
+  for i := High(Avances) downto 1 do Avances[i] := Avances[i] - Avances[i - 1];
+  DecoupageEMF;
+  if FEtat.ModeFond = OPAQUE then FEMF.Rectangle(PX, PY, T.cx, T.cy, FEtat.CouleurFond);
+  FEMF.Texte(PX, PY + M.Baseline, S, Avances, FEtat.DPolice, Taille, FEtat.CouleurTexte);
   if FEtat.ModeFond = OPAQUE then
     FCorps.Add(SysUtils.Format('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"%s%s/>',
       [PX, PY, T.cx, T.cy, CouleurSVG(FEtat.CouleurFond), Rotation, Decoupage]));
@@ -295,7 +367,25 @@ end;
 procedure TSurfaceSVG.Image(X, Y: Double; Source: TBGRABitmap);
 var
   Flux: TStringStream;
+  Pixels: array of Byte;
+  Lig, Col: Integer;
+  P: PBGRAPixel;
 begin
+  { EMF : pixels B, V, R, A de haut en bas, quel que soit l'ordre interne de BGRABitmap }
+  SetLength(Pixels, Source.Width * Source.Height * 4);
+  for Lig := 0 to Source.Height - 1 do
+  begin
+    P := Source.ScanLine[Lig];
+    for Col := 0 to Source.Width - 1 do
+    begin
+      Pixels[(Lig * Source.Width + Col) * 4] := P^.blue;
+      Pixels[(Lig * Source.Width + Col) * 4 + 1] := P^.green;
+      Pixels[(Lig * Source.Width + Col) * 4 + 2] := P^.red;
+      Inc(P);
+    end;
+  end;
+  DecoupageEMF;
+  if Length(Pixels) > 0 then FEMF.Image(Round(X), Round(Y), Source.Width, Source.Height, @Pixels[0]);
   Flux := TStringStream.Create('');
   try
     Source.SaveToStreamAsPng(Flux);
@@ -390,29 +480,74 @@ begin
   end;
 end;
 
+function TSurfaceSVG.EnregistreImage(const NomFichier: string; LargeurMM: Double): Boolean;
+var
+  Flux: TFileStream;
+begin
+  if not SameText(ExtractFileExt(NomFichier), '.emf') then
+    Exit(EnregistreSVG(NomFichier, LargeurMM));
+  try
+    Flux := TFileStream.Create(NomFichier, fmCreate);
+    try
+      FEMF.Document(Flux, LargeurMM);
+    finally
+      Flux.Free;
+    end;
+    Result := True;
+  except
+    Result := False;
+  end;
+end;
+
+{ Format EMF du presse-papiers : sous Windows, le format standard CF_ENHMETAFILE (ajouté par
+  l'API Windows, la LCL ne gérant que des flux) ; ailleurs, le type que LibreOffice reconnaît
+  (il ignore image/svg+xml, et un SVG collé dans Writer ne donne rien).
+  Pas d'image PNG, comme dans l'original qui ne copiait que le métafichier : proposée en même
+  temps, elle serait préférée à l'EMF par le collage ordinaire de Writer. }
 procedure TSurfaceSVG.CopieDansPressePapiers(LargeurMM: Double);
 var
-  FluxSVG, FluxPNG: TMemoryStream;
+  FluxSVG, FluxEMF: TMemoryStream;
   Texte: string;
+{$IFDEF WINDOWS}
+  Meta: THandle;
+{$ENDIF}
 begin
   Texte := TexteSVG(LargeurMM);
   FluxSVG := TMemoryStream.Create;
-  FluxPNG := TMemoryStream.Create;
+  FluxEMF := TMemoryStream.Create;
   try
     if Texte <> '' then FluxSVG.WriteBuffer(Texte[1], Length(Texte));
     FluxSVG.Position := 0;
-    FBitmap.SaveToStreamAsPng(FluxPNG);
-    FluxPNG.Position := 0;
+    FEMF.Document(FluxEMF, LargeurMM);
+{$IFNDEF WINDOWS}
+    { la LCL Qt retire un #0 final (prévu pour le texte) : l'EMF finit par des zéros }
+    FluxEMF.WriteByte(0);
+{$ENDIF}
+    FluxEMF.Position := 0;
     Clipboard.Open;
     try
       Clipboard.Clear;
+{$IFNDEF WINDOWS}
+      Clipboard.AddFormat(RegisterClipboardFormat(
+        'application/x-openoffice-emf;windows_formatname="Image EMF"'), FluxEMF);
+{$ENDIF}
       Clipboard.AddFormat(RegisterClipboardFormat('image/svg+xml'), FluxSVG);
-      Clipboard.AddFormat(RegisterClipboardFormat('image/png'), FluxPNG);
     finally
       Clipboard.Close;
     end;
+{$IFDEF WINDOWS}
+    { ajouté au contenu que la LCL vient de placer (sans vider le presse-papiers) }
+    Meta := SetEnhMetaFileBits(FluxEMF.Size, FluxEMF.Memory);
+    if Meta <> 0 then
+      if OuvrePressePapiers(0) then
+      begin
+        if DonneesPressePapiers(CF_ENHMETAFILE_, Meta) = 0 then DeleteEnhMetaFile(Meta);
+        FermePressePapiers;
+      end
+      else DeleteEnhMetaFile(Meta);
+{$ENDIF}
   finally
-    FluxPNG.Free;
+    FluxEMF.Free;
     FluxSVG.Free;
   end;
 end;
