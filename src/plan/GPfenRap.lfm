@@ -55,6 +55,7 @@ object GPrappels: TGPrappels
     MultiSelect = True
     Style = lbOwnerDrawVariable
     TabOrder = 0
+    OnDblClick = ListBox1DblClick
     OnDrawItem = ListBox1DrawItem
     OnMeasureItem = ListBox1MeasureItem
   end

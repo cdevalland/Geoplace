@@ -50,6 +50,7 @@ object GErappels: TGErappels
     ItemHeight = 14
     Style = lbOwnerDrawVariable
     TabOrder = 0
+    OnDblClick = ListBox1DblClick
     OnDrawItem = ListBox1DrawItem
     OnMeasureItem = ListBox1MeasureItem
   end

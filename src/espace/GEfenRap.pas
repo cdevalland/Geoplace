@@ -52,10 +52,12 @@ type
 			Rect: TRect; State: TOwnerDrawState);
 		procedure FormResize(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+    procedure ListBox1DblClick(Sender: TObject);
 
  	private
 		monNumero:integer;
     ItemChaineMath:Array[0..NbItemMax]of PItemChaineMath;
+    numObjetItem:Array[0..NbItemMax]of byte;{portage : objet de chaque ligne, 0 pour un titre}
   	ensembleSelectionnable,ensemblePredefinis,ensembleCreesMath,
     ensembleCommandes,ensembleAffichages:byteSet;
     ExisteObjetBloque,ExisteObjetHS:boolean;
@@ -74,7 +76,7 @@ procedure focusFenetreRappels;
 
 implementation
 {$R *.lfm}
-uses GEfenFig;
+uses GEfenFig,GEdialog;
 var fenRappels:TGErappels;
 
 {-----------------------------------------------------------------}
@@ -102,8 +104,8 @@ begin ListBox1.Width:=Width-8;ListBox1.height:=height-24;end;
 {-----------------------------------------------------------------}
 procedure TGERappels.prepareFenetreRappels;
 var i,j:integer;rect,rectMax:Trect;
-  procedure installeChaine(ch:ANSIstring);
-  begin ItemChaineMath[j]:=New(PItemChaineMath,Init(ch));
+  procedure installeChaine(ch:ANSIstring;num:byte=0);
+  begin ItemChaineMath[j]:=New(PItemChaineMath,Init(ch));numObjetItem[j]:=num;
 	with ItemChaineMath[j]^ do begin
 		hauteurTotale:=hauteurTotale+audessousG-audessusG+1;
 		if longG>largeurMaxItem then largeurMaxItem:=longG;
@@ -113,7 +115,7 @@ var i,j:integer;rect,rectMax:Trect;
   procedure completeListeAvec(ens:byteSet);
   var i:integer;
   begin with tableDesFigures[monNumero]^ do for i:=1 to NbOC do if i in ens then
-  installeChaine(PhraseObjet(TableDesfigures[monNumero],i));end;
+  installeChaine(PhraseObjet(TableDesfigures[monNumero],i),i);end;
 begin with tableDesFigures[monNumero]^ do begin
 initItemsAnil;
 Caption:=NomFigure+PhraseDeNumero(PhrSuppObjetsDeLaFigure);
@@ -190,6 +192,14 @@ fenRappels.disposeItems;fenRappels.free;fenRappels:=nil;end;
 {-----------------------------------------------------------------}
 procedure focusFenetreRappels;
 begin if fenRappels<>nil then FenRappels.show;end;
+{-----------------------------------------------------------------}
+procedure TGERappels.ListBox1DblClick(Sender: TObject);
+{portage : un double-clic sur un objet modifiable ferme les rappels et ouvre sa boîte de
+modification ; rien sur un titre ou sur un objet non modifiable (repère Roxy…)}
+var i:integer;
+begin i:=ListBox1.ItemIndex;if (i<0)or(i>NbItemMax) then exit;
+if not GEObjetModifiable(monNumero,numObjetItem[i]) then exit;
+GEModifieObjetDiffere(monNumero,numObjetItem[i]);prepareFermeture;end;
 {-----------------------------------------------------------------}
 procedure TGERappels.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin canClose:=fermetureParFenetreMere;

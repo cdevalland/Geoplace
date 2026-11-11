@@ -29,7 +29,7 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 - **Le curseur indique ce qu'on peut faire** :
   - au survol d'un point qu'on peut déplacer, il devient une pince ouverte, qui se referme sur le point au clic ;
   - au survol de la séparation entre les valeurs et la figure, ou des bords du cadre d'impression, il devient une double flèche.
-- **Un double-clic sur un objet** (point, droite, cercle, polygone, texte affiché…) ouvre directement sa boîte de modification, sans passer par *Modifier/Dupliquer* ni taper son nom. Un double-clic ailleurs dans la figure affiche toujours le menu de la figure.
+- **Un double-clic sur un objet** (point, droite, cercle, polygone, texte affiché…) ouvre directement sa boîte de modification, sans passer par *Modifier/Dupliquer* ni taper son nom. Cela marche aussi dans la liste des objets de la figure (*Rappel*, touche F2). Un double-clic ailleurs dans la figure, ou sur un objet qu'on ne peut pas modifier comme le repère, affiche toujours le menu de la figure.
 - **La molette de la souris** agrandit ou réduit la figure, comme les commandes *Agrandir* et *Réduire*. Elle fonctionne aussi avec un pavé tactile.
 - **Des onglets pour les figures ouvertes**, avec une croix pour fermer chacune. *Fenêtre* permet aussi de les disposer en mosaïque, horizontale ou verticale.
 - **Le nom de la figure active** s'affiche dans la barre de titre.

@@ -145,7 +145,10 @@ type
 	end;
 
 procedure GPAfficheDialogue(numeroFigure:word;codeMenu:word);
+function GPObjetModifiable(numeroFigure:word;numOb:byte):boolean;
+function GPModifieObjet(numeroFigure:word;numOb:byte):boolean;
 function GPModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
+procedure GPModifieObjetDiffere(numeroFigure:word;numOb:byte);
 procedure fermeFenetreDialogue;
 procedure focusFenetreDialogue;
 {procedure cacheFenetreDialogue;}
@@ -830,34 +833,69 @@ handleFenetreAnnexe:=handle;
 prepareFenetreDialogue;
 end;end;end;
 {-----------------------------------------------------------------}
-function GPModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
-{portage : double-clic sur un objet (X,Y : coordonnées dans la fenêtre de la figure). Ouvre la
-boîte Modifier/Dupliquer, y écrit le nom de l'objet et la valide, ce qui ouvre directement la
-boîte de modification de l'objet. Faux si aucun objet n'est sous le pointeur ou si la commande
-n'est pas disponible (comme pour Ctrl+M) : le double-clic garde alors son effet d'origine.}
-var numOb:byte;
+function GPObjetModifiable(numeroFigure:word;numOb:byte):boolean;
+{portage : vrai si Modifier/Dupliquer accepte l'objet (mêmes tests que traiteDialogue : ni objet
+prédéfini comme le repère Roxy, ni objet à accès interdit ou à rappel limité) et si la commande
+est disponible (comme pour Ctrl+M)}
 begin result:=false;if TableDesFigures[numeroFigure]=nil then exit;
 with TableDesFigures[numeroFigure]^ do begin
 if (fenetre=0)or modeRepetition or modeTrace or modeTraceAlaDemande or historiqueEnCours
-	or not(cm_modifierDupliquer in ensembleOptions)
-	or tableDesVariablesPartagees^.fenetreAnnexeOuverte then exit;
-rechercheObjet(TableDesFigures[numeroFigure],X,Y,numOb);
-if numOb=0 then exit;
+	or not(cm_modifierDupliquer in ensembleOptions) then exit;
+if (numOb<=NbOCpreDef)or(numOb>NbOC) then exit;
+result:=not OC[numOb].accesInterdit and not OC[numOb].rappelLimite;
+end;end;
+{-----------------------------------------------------------------}
+function GPModifieObjet(numeroFigure:word;numOb:byte):boolean;
+{portage : ouvre la boîte de modification de l'objet, comme Modifier/Dupliquer suivi de son nom.
+La boîte qui demande le nom n'est pas affichée : elle est validée aussitôt et devient la boîte de
+modification, affichée une seule fois (cachée puis réaffichée trop vite, elle restait invisible).
+Faux si l'objet n'est pas modifiable : rien n'est ouvert.}
+begin result:=false;
+if GPObjetModifiable(numeroFigure,numOb)and not tableDesVariablesPartagees^.fenetreAnnexeOuverte then
+with TableDesFigures[numeroFigure]^ do begin
 result:=true;
 with dernierMessage do begin msg:=wm_First+Wm_Command;wparam:=cm_modifierDupliquer;end;
-{la boîte qui demande le nom n'est pas affichée : elle est validée aussitôt et devient la boîte
-de modification, affichée une seule fois (cachée puis réaffichée trop vite, elle restait invisible)}
 preparationSansAffichage:=true;
 try GPAfficheDialogue(numeroFigure,cm_modifierDupliquer);
 finally preparationSansAffichage:=false;end;
 if fenetreDialogueOuverte and(fenetreDuDialogue.numeroFigureClienteDialogue=numeroFigure)
 	and(commandeEnCours=cm_modifierDupliquer) then with fenetreDuDialogue do begin
 	cEdit[numLine].text:=nomOCAvecVec(numOb);Entree(nil);
-	{nom refusé (objet protégé…) : la première boîte reste ouverte, on l'affiche}
-	if fenetreDialogueOuverte and not fenetreDuDialogue.visible then begin
-		fenetreDuDialogue.show;fenetreDuDialogue.edit1.setFocus;end;
+	{refus imprévu (message déjà affiché) : la boîte cachée qui demandait le nom est fermée}
+	if fenetreDialogueOuverte and not fenetreDuDialogue.visible then
+		with fenetreDuDialogue do begin annulationDemandee:=true;prepareFermeture;end;
 	end;
 end;end;
+{-----------------------------------------------------------------}
+function GPModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
+{portage : double-clic dans la figure (X,Y : coordonnées dans sa fenêtre). Faux s'il n'y a pas
+d'objet modifiable sous le pointeur : le double-clic garde alors son effet d'origine (menu).}
+var numOb:byte;
+begin result:=false;if TableDesFigures[numeroFigure]=nil then exit;
+if tableDesVariablesPartagees^.fenetreAnnexeOuverte then exit;
+rechercheObjet(TableDesFigures[numeroFigure],X,Y,numOb);
+if numOb=0 then exit;
+result:=GPModifieObjet(numeroFigure,numOb);
+end;
+{-----------------------------------------------------------------}
+type TModificationDifferee=class
+	numeroFigure:word;numOb:byte;essais:integer;
+	procedure execute(Data:PtrInt);
+	end;
+var modificationDifferee:TModificationDifferee=nil;
+
+procedure TModificationDifferee.execute(Data:PtrInt);
+{attend que la fenêtre annexe (boîte des rappels) soit fermée : sa fermeture est différée}
+begin if tableDesVariablesPartagees^.fenetreAnnexeOuverte and(essais<50) then begin
+	inc(essais);Application.QueueAsyncCall(execute,0);exit;end;
+GPModifieObjet(numeroFigure,numOb);end;
+
+procedure GPModifieObjetDiffere(numeroFigure:word;numOb:byte);
+{portage : double-clic dans la boîte des rappels, qui demande d'abord sa fermeture}
+begin if modificationDifferee=nil then modificationDifferee:=TModificationDifferee.Create;
+modificationDifferee.numeroFigure:=numeroFigure;modificationDifferee.numOb:=numOb;
+modificationDifferee.essais:=0;
+Application.QueueAsyncCall(modificationDifferee.execute,0);end;
 {-----------------------------------------------------------------}
 procedure focusFenetreDialogue;
 begin if fenetreDialogueOuverte then begin fenetreDuDialogue.show;
