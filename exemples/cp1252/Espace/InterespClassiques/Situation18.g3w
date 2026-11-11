@@ -1,0 +1,55 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08
+Rotations de Rxyz: verticale: -36 horizontale: 14 frontale: 6
+A point de coordonnées (3,-3,3) dans le repère Rxyz
+B point de coordonnées (3,3,3) dans le repère Rxyz
+C point de coordonnées (-3,3,3) dans le repère Rxyz
+D point de coordonnées (-3,-3,3) dans le repère Rxyz
+E point de coordonnées (3,-3,-3) dans le repère Rxyz
+F point de coordonnées (3,3,-3) dans le repère Rxyz
+G point de coordonnées (-3,3,-3) dans le repère Rxyz
+H point de coordonnées (-3,-3,-3) dans le repère Rxyz
+Dessin de A: bleu foncé
+Dessin de B: bleu foncé
+Dessin de C: bleu foncé
+Dessin de D: bleu foncé
+Dessin de E: bleu foncé
+Dessin de F: bleu foncé
+Dessin de G: bleu foncé
+Dessin de H: bleu foncé
+Ca polyèdre convexe de sommets ABCDEFGH
+Dessin de Ca: bleu foncé, opaque
+I point libre sur le segment [AD]
+Objet libre I, paramètre: 0.7
+Dessin de I: rouge
+J point libre sur le segment [AB]
+Objet libre J, paramètre: 0.5
+Dessin de J: rouge
+K point libre sur le segment [AE]
+Objet libre K, paramètre: 0.3
+Dessin de K: rouge
+P128 plan (IJK)
+P129 plan (DCG)
+D127 droite d'intersection des plans IJK et DCG
+Dessin de D127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -1.03218757407 0.28738510327 0.25260139572
+Cm1 (touche U) vue mémorisée
+Paramètres pour Cm1: -1.57089488634 0.42028365462 0.50462566626
+Objets libres bloqués: I, J, K
+Objets protégés: A, B, C, D, E, , F, G, H, I, J, K, Ca, D127, P128, P129, Cm0, Cm1
+Objets d'accès interdit: D127, P128, P129
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Exercices classiques d'intersections - situation 18
+On donne un cube ABCDEFGH, un point I sur l'arête [AD], un point
+J sur l'arête [AB] et un point K sur l'arête [AE].
+Construire l'intersection des plans (IJK) et (DCGH).

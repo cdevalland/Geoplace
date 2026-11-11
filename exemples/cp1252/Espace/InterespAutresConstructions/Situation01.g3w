@@ -1,0 +1,47 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: -4, -1, -0.5
+B point libre dans l'espace
+Objet libre B, paramètres: 1, -1.4, 2
+C point libre dans l'espace
+Objet libre C, paramètres: -0.6, 0, -2
+I point libre dans l'espace
+Objet libre I, paramètres: -0.7, -3, -1
+J point libre dans l'espace
+Objet libre J, paramètres: -1.5, -0.7, 2
+K point libre dans l'espace
+Objet libre K, paramètres: -3.5, 2.7, -0.6
+P1 polygone convexe de sommets ABC
+Dessin de P1: rouge, opaque
+P2 polygone convexe de sommets IJK
+Dessin de P2: bleu, opaque
+D126 droite d'intersection des plans ABC et IJK
+Dessin de D126: non dessiné
+M point libre dans l'espace
+Objet libre M, paramètres: -2, 0.6, 1.6
+D127 droite parallèle à D126 passant par M
+Dessin de D127: non dessiné
+P128 plan (ABC)
+P129 plan (IJK)
+Cm0 (touche U) vue mémorisée
+Paramètres pour Cm0: -0.01090868101 0.26598400326 -0.09467730524
+Cm1 (touche V) vue mémorisée
+Paramètres pour Cm1: -0.5061895735 1.46515808907 0.1413645077
+Objets libres bloqués: A, B, C, I, J, K, M
+Objets protégés: A, B, C, I, J, K, M, P1, P2, D126, D127, P128, P129, Cm0, Cm1
+Objets d'accès interdit: D126, D127, P128, P129
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 1
+On donne deux plans (ABC) et (IJK) chacun défini par trois points,
+et un point M.
+Créer une droite passant par M, parallèle à (ABC) et à (IJK) .

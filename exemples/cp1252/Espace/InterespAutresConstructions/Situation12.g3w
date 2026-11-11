@@ -1,0 +1,32 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: 2, 0, 0
+B point libre dans l'espace
+Objet libre B, paramètres: 0, 0, 2
+Dessin de A: bleu
+S1 sphère de centre A et de rayon 3 (unité de longueur Uxyz)
+Dessin de S1: bleu, opaque
+Dessin de B: rouge
+S2 sphère de centre B et de rayon 2 (unité de longueur Uxyz)
+Dessin de S2: rouge, opaque
+C127 cercle d'intersection des sphères S1 et S2
+Dessin de C127: non dessiné
+Objets libres bloqués: A, B
+Objets protégés: A, B, S1, S2, C127
+Objets d'accès interdit: C127
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-2-5-7
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 12
+On donne deux sphères S1 de centre A et de rayon 3, S2 de centre
+B et de rayon 2.
+Créer leur intersection.

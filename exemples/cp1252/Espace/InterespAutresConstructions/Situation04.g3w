@@ -1,0 +1,43 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: 3, -3, 0
+B point libre dans l'espace
+Objet libre B, paramètres: 3, 4, 0
+C point libre dans l'espace
+Objet libre C, paramètres: -3, 0, 0
+M point libre dans l'espace
+Objet libre M, paramètres: 0, 0, 3
+N point libre dans l'espace
+Objet libre N, paramètres: 2, -2, -3
+P point libre dans l'espace
+Objet libre P, paramètres: 1, 2, -1
+P1 polygone convexe de sommets ABC
+Dessin de P1: rouge, opaque
+P2 polygone convexe de sommets MNP
+Dessin de P2: bleu, opaque
+D127 droite d'intersection des plans ABC et MNP
+Dessin de D127: non dessiné
+P128 plan (ABC)
+P129 plan (MNP)
+Cm0 (touche U) vue mémorisée
+Paramètres pour Cm0: -0.33934101357 0.00006491994 -0.00084546982
+Cm1 (touche V) vue mémorisée
+Paramètres pour Cm1: -1.8923026153 0.63114160636 0.77582753472
+Objets libres bloqués: A, B, C, M, N, P
+Objets protégés: A, B, C, M, N, P, D127, P128, P129, Cm0, Cm1
+Objets d'accès interdit: D127, P128, P129
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-2-1-5
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 4
+On donne deux plans (ABC) et (MNP) chacun défini par trois points.
+Construire la droite d'intersection de ces deux plans.

@@ -1,0 +1,48 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08
+Rotations de Rxyz: verticale: -30 horizontale: 17 frontale: 4
+A point de coordonnées (3,-3,-2) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (3,3,-2) dans le repère Rxyz
+Dessin de B: bleu foncé
+C point de coordonnées (-3,3,-2) dans le repère Rxyz
+Dessin de C: bleu foncé
+D point de coordonnées (-3,-3,-2) dans le repère Rxyz
+Dessin de D: bleu foncé
+S point de coordonnées (0,0,4) dans le repère Rxyz
+Dessin de S: bleu foncé
+Pyr polyèdre convexe de sommets SABCD
+Dessin de Pyr: bleu foncé, opaque
+I point libre sur le segment [SA]
+Objet libre I, paramètre: 0.55
+Dessin de I: rouge
+J point libre sur le segment [SB]
+Objet libre J, paramètre: 0.77
+Dessin de J: rouge
+K point libre sur le segment [SC]
+Objet libre K, paramètre: 0.3
+Dessin de K: rouge
+d128 droite (SD)
+Dessin de d128: non dessiné
+P128 plan (IJK)
+M127 point d'intersection de la droite (SD) et du plan IJK
+Dessin de M127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.68021559874 -0.63704313521 -0.1399695149
+Objets libres bloqués: I, J, K
+Objets protégés: A, B, C, D, S, Pyr, I, J, K, M127, d128, P128, Cm0
+Objets d'accès interdit: M127, d128, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Exercices classiques d'intersections - situation 22
+On donne une pyramide SABCD, et trois points sur des arêtes,
+I sur [SA], J sur [SB], K sur [SC]. On suppose (IJK) non parallèle
+à (ABCD). Construire l'intersection de la droite (SD) et du plan (IJK).

@@ -1,0 +1,32 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: 2, 0, 5
+B point libre dans l'espace
+Objet libre B, paramètres: -2, -2, -2
+M point libre dans l'espace
+Objet libre M, paramètres: -1, -3, 0
+d128 Droite (AB)
+P127 plan passant par M et perpendiculaire à la droite (AB)
+Dessin de A: bleu foncé
+Dessin de B: bleu foncé
+Dessin de M: rouge
+Dessin de d128: bleu foncé
+Objets libres bloqués: A, B, M
+Objets protégés: A, B, M, P127, d128
+Objets d'accès interdit: P127, d128
+Objets libres bloqués: A, B
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-3-5
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 8
+On donne une droite (AB) et un point M.
+Créer un plan perpendiculaire à (AB) passant par M.

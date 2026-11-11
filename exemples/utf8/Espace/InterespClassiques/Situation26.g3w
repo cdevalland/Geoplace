@@ -1,0 +1,53 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08
+Rotations de Rxyz: verticale: -36 horizontale: 14 frontale: 0
+A point de coordonnées (3,-3,3) dans le repère Rxyz
+B point de coordonnées (3,3,3) dans le repère Rxyz
+C point de coordonnées (-3,3,3) dans le repère Rxyz
+D point de coordonnées (-3,-3,3) dans le repère Rxyz
+E point de coordonnées (3,-3,-3) dans le repère Rxyz
+F point de coordonnées (3,3,-3) dans le repère Rxyz
+G point de coordonnées (-3,3,-3) dans le repère Rxyz
+H point de coordonnées (-3,-3,-3) dans le repère Rxyz
+Dessin de A: bleu foncé
+Dessin de B: bleu foncé
+Dessin de C: bleu foncé
+Dessin de D: bleu foncé
+Dessin de E: bleu foncé
+Dessin de F: bleu foncé
+Dessin de G: bleu foncé
+Dessin de H: bleu foncé
+Ca polyèdre convexe de sommets ABCDEFGH
+Dessin de Ca: bleu foncé, opaque
+M point libre sur le segment [AD]
+Objet libre M, paramètre: 0.3
+Dessin de M: rouge
+P1 polygone convexe de sommets BCGF
+Dessin de P1: non dessiné
+N point libre dans le polygone P1
+Objet libre N, paramètres: 0.6, 0.8
+Dessin de N: rouge
+d128 droite (MN)
+Dessin de d128: non dessiné
+P128 plan (EFG)
+M127 point d'intersection de la droite (MN) et du plan EFG
+Dessin de M127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.63734627978 -0.00100879545 0.00085956378
+Objets libres bloqués: M, N
+Objets protégés: A, B, C, D, E, F, G, H, Ca, M, N, M127, d128, P128, P1, Cm0
+Objets d'accès interdit: M127, d128, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Exercices classiques d'intersections - situation 26
+On donne un cube ABCDEFGH, un point M sur l'arête [AD], et
+un point N dans la face (BCGF).
+Construire l'intersection de la droite (MN) et du plan (EFGH).

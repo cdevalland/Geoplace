@@ -25,6 +25,7 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 ## Plus facile à prendre en main
 
 - **Exemples intégrés** : *Fichier → Exemples…* ouvre directement les figures d'exemple fournies avec le logiciel (plan, espace, figures communicantes). Un exemple modifié ne peut pas être écrasé par erreur : *Enregistrer* demande un nouveau nom.
+- **Exercices d'intersections dans l'espace** : les exemples comprennent aussi les 54 situations d'*Interesp*, un imagiciel de l'AID-CREEM pour Windows 3.x qui ne fonctionne plus sur les ordinateurs actuels. Ce sont 36 exercices classiques (intersection d'une droite et d'un plan, de deux plans, sections de cubes, de pyramides, de prismes…) et 18 autres constructions (sphères, cercles, cônes…). Chaque figure est celle que recevait l'élève : énoncé dans le commentaire, points donnés bloqués, menus inutiles interdits. Les énoncés et les aides de chaque situation sont réunis dans le fichier `Interesp - énoncés et aides.md`, à côté des figures. La vérification automatique de la réponse de l'élève n'est pas reprise.
 - **Une seule commande d'ouverture** : *Fichier → Ouvrir une figure…* et une seule icône dans la barre d'outils, au lieu de deux. Géoplace reconnaît lui-même une figure du plan (`.g2w`) ou de l'espace (`.g3w`).
 - **Le curseur indique ce qu'on peut faire** :
   - au survol d'un point qu'on peut déplacer, il devient une pince ouverte, qui se referme sur le point au clic ;

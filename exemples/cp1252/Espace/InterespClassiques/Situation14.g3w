@@ -1,0 +1,58 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: 2 horizontale: 14 frontale: -0.4
+A point de coordonnées (-1.5,-3,-3) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (-1.5,2,-3) dans le repère Rxyz
+Dessin de B: bleu foncé
+C point de coordonnées (1.5,1,-3) dans le repère Rxyz
+Dessin de C: bleu foncé
+D point de coordonnées (1.5,-2,-3) dans le repère Rxyz
+Dessin de D: bleu foncé
+vec(v) (0,1,6) (repère Rxyz)
+t translation de vecteur vec(v)
+E image du point A par la transformation t
+Dessin de E: bleu foncé
+F image du point B par la transformation t
+Dessin de F: bleu foncé
+G image du point C par la transformation t
+Dessin de G: bleu foncé
+H image du point D par la transformation t
+Dessin de H: bleu foncé
+Pri polyèdre convexe de sommets ABCDEFGH
+Dessin de Pri: bleu foncé, opaque
+A' point libre sur le segment [AE]
+Objet libre A', paramètre: 0.18042116682
+Dessin de A': rouge
+D' point libre sur le segment [DH]
+Objet libre D', paramètre: 0.8378049708
+Dessin de D': rouge
+d127 droite parallèle à (AB) passant par A'
+B127 point d'intersection des droites (BF) et d127
+Dessin de d127: non dessiné
+Dessin de B127: non dessiné
+P128 plan (D'A'B127)
+P129 plan (ABC)
+D127 droite d'intersection des plans P128 et ABC
+Dessin de D127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.21014803399 0.91189524041 0.11951828234
+Cm1 (touche U) vue mémorisée
+Paramètres pour Cm1: -0.01346385919 -0.00164002002 -0.00622298758
+Objets libres bloqués: A', D'
+Objets protégés: A, B, C, D, E, F, G, H, Pri, d127, A', D', B127, D127, P128, P129, Cm0, Cm1
+Objets d'accès interdit: d127, D127, P128, P129, B127
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Exercices classiques d'intersections - situation 14
+On donne un prisme ABCDEFGH à base trapézoïdale ABCD, un point A' sur
+l'arête [AE], un point D' sur l'arête [DH], le plan P passant par A'
+et D' et parallèle à (AB). Construire l'intersection des plans P et (ABCD).

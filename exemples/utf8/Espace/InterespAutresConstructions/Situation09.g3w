@@ -1,0 +1,48 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: 2, 0, 0
+B point libre dans l'espace
+Objet libre B, paramètres: 0, 1, 4
+Dessin de A: bleu
+S sphère de centre A et de rayon 2 (unité de longueur Uxyz)
+Dessin de S: bleu, opaque
+Dessin de B: rouge
+C129 point libre dans l'espace
+Objet libre C129, paramètres: -3, -1, 3
+Dessin de C129: non dessiné
+c127 section de la sphère S par le plan ABC129
+Dessin de c127: non dessiné
+I127 milieu du segment [AB]
+Dessin de I127: non dessiné
+c128 cercle de centre I127 et de rayon I127A dans le plan ABC129 (unité Uxyz)
+Dessin de c128: non dessiné
+U127 point d'intersection 1 des cercles c127 et c128
+Dessin de U127: non dessiné
+V127 point d'intersection 2 des cercles c127 et c128
+Dessin de V127: non dessiné
+M12 point d'intersection 1 de la droite (AB) et de la sphère S
+Dessin de M12: non dessiné
+N13 point d'intersection 2 de la droite (AB) et de la sphère S
+Dessin de N13: non dessiné
+P127 plan passant par N13 et perpendiculaire à la droite (AB)
+M127 point d'intersection de la droite (BU127) et du plan P127
+Dessin de M127: non dessiné
+C127 cône de sommet B et de base de centre N13 et de rayon N13M127 (unité de longueur Uxyz)
+Dessin de C127: non dessiné
+Objets libres bloqués: A, B, C129
+Objets protégés: A, S, B
+Objets d'accès interdit: C129, c127, I127, c128, U127, V127, M12, N13, P127, M127, C127
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 9
+On donne un point B et une sphère S de centre A et de rayon 2.
+Créer le cône de sommet B circonscrit à S.

@@ -1,0 +1,38 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: 4.7, -2.5, 0.2
+Dessin de A: bleu foncé
+B point libre dans l'espace
+Objet libre B, paramètres: 0, 3.5, 1.5
+Dessin de B: bleu foncé
+C point libre dans l'espace
+Objet libre C, paramètres: 0, -2.5, 1
+Dessin de C: bleu foncé
+T polygone convexe de sommets ABC
+Dessin de T: bleu foncé, opaque
+M point libre dans l'espace
+Objet libre M, paramètres: 1.5, -0.7, 3
+Dessin de M: rouge, nom à gauche
+D127 droite perpendiculaire au plan ABC passant par M
+Dessin de D127: non dessiné
+P128 plan (ABC)
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.39080215569 -0.12501588225 0.01400583296
+Objets libres bloqués: A, B, C, M
+Objets protégés: A, B, C, M, D127, P128, Cm0
+Objets d'accès interdit: D127, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-2-1-4,2-1-11-11,2-1-11-12
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 2
+On donne un plan (ABC) défini par trois points et un point M.
+Créer une droite perpendiculaire à (ABC) passant par M.

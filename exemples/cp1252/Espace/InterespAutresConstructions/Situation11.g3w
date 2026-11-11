@@ -1,0 +1,24 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+I128 point libre dans l'espace
+Objet libre I128, paramètres: 1.0324, -0.53412, 0.94256
+Dessin de I128: non dessiné
+S sphère de centre I128 et de rayon 3 (unité de longueur Uxyz)
+Dessin de S: bleu, opaque
+Objets protégés à rappel limité : S
+Objets libres bloqués: I128
+Objets protégés: I128, S
+Objets d'accès interdit: I128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 11
+On donne une sphère S de rayon 3.
+Créer son centre.

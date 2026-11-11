@@ -1,0 +1,39 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans l'espace
+Objet libre A, paramètres: 0, -2, 0
+Dessin de A: rouge
+B point libre dans l'espace
+Objet libre B, paramètres: 0, 3, 0
+Dessin de B: rouge, marque épaisse
+Droite (AB)
+Dessin de (AB): bleu foncé
+C point libre dans l'espace
+Objet libre C, paramètres: 3, 0, 0
+Dessin de C: rouge, marque épaisse
+c cercle d'axe (AB) passant par C
+Dessin de c: bleu foncé, opaque
+I128 centre du cercle c
+d128 droite (AB)
+P128 plan passant par C et perpendiculaire à la droite (AB)
+Dessin de I128: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.00157035922 0.41073650082 -0.14458370041
+Objets libres bloqués: A, B, C
+Objets protégés: A, B, C, c, I128, d128, P128, Cm0
+Objets d'accès interdit: I128, d128, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-9-5,2-1-11-10,2-1-11-11,2-1-11-12
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 6
+On donne une droite (AB) et un point C.
+c est le cercle d'axe (AB) passant par C.
+Créer le centre de c.

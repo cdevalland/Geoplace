@@ -1,0 +1,47 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -24 horizontale: 21 frontale: 9
+A point de coordonnées (0,0,3) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (0,-3,0) dans le repère Rxyz
+Dessin de B: bleu foncé, nom au-dessous, nom à gauche
+C point de coordonnées (3,0,0) dans le repère Rxyz
+Dessin de C: bleu foncé
+D point de coordonnées (0,2,0) dans le repère Rxyz
+Dessin de D: bleu foncé, nom au-dessous, nom à gauche
+Tr polyèdre convexe de sommets ABCD
+Dessin de Tr: bleu foncé, opaque
+P milieu du segment [AD]
+Dessin de P: rouge
+P1 polygone convexe de sommets ABC
+Dessin de P1: non dessiné
+Q point libre dans le polygone P1
+Objet libre Q, paramètres: 0.2, 0.3
+Dessin de Q: rouge
+R milieu du segment [CD]
+Dessin de R: rouge
+P128 plan (PQR)
+P129 plan (ABC)
+D127 droite d'intersection des plans PQR et ABC
+Dessin de D127: non dessiné
+Cm0 (touche U) vue mémorisée
+Paramètres pour Cm0: -0.94254735271 0.20933226014 0.31822800694
+Cm1 (touche V) vue mémorisée
+Paramètres pour Cm1:   -1.94151080304 -0.16075286457 0.54716436217
+Objets libres bloqués: Q
+Objets protégés: B, C, D, A, Tr, P, Q, R, D127, P128, P129, P1, Cm0, Cm1
+Objets d'accès interdit: D127, P128, P129
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Exercices classiques d'intersections - situation 12
+On donne un tétraèdre ABCD, P est le milieu de [AD],Q est un
+point de la face (ABC) et R est le milieu de [CD].
+Construire l'intersection des plans (PQR) et (ABC).

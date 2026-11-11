@@ -1,0 +1,40 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point libre dans le plan oxy
+Objet libre A, paramètres: 0, 2.9745
+Dessin de A: bleu foncé
+B point libre dans le plan oxy
+Objet libre B, paramètres: -1.9562, 0
+Dessin de B: bleu foncé
+C point libre dans le plan oxy
+Objet libre C, paramètres: 1.0012,0
+Dessin de C: bleu foncé
+Parties cachées en pointillé
+P117 plan passant par A et perpendiculaire à la droite (BC)
+P118 plan passant par B et perpendiculaire à la droite (AC)
+d117 droite d'intersection des plans P117 et P118
+Dessin de d117: non dessiné
+I117 milieu du segment [AC]
+Dessin de I117: non dessiné
+S117 sphère de centre I117 et de rayon I117A (unité de longueur Uxyz)
+Dessin de S117: non dessiné
+U127 point d'intersection 1 de la droite d117 et de la sphère S117
+V127 point d'intersection 2 de la droite d117 et de la sphère S117
+Dessin de U127: non dessiné
+Dessin de V127: non dessiné
+z127=dist(U127,U127) (unité de longueur Uxyz)
+Objets libres bloqués: A, B, C
+Objets protégés: A, B, C
+Objets d'accès interdit: P117, P118, d117, I117, S117, U127, V127,z127
+Interdire la création des objets non valides
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Autres constructions - situation 16
+On donne trois points A, B, C.
+Créer un point X tel que le tétraèdre XABC soit trirectangle en X.

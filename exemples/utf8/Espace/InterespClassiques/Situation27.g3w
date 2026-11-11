@@ -1,0 +1,53 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -15 horizontale: 25 frontale: -2
+Paramètres de position de Rxyz: 0.6, 0.5
+A point de coordonnées (-2, 0, -2) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (2, -1, -2) dans le repère Rxyz
+Dessin de B: bleu foncé, nom au-dessous, nom à droite
+E point de coordonnées (2, 0, 2) dans le repère Rxyz
+Dessin de E: bleu foncé
+D point de coordonnées (2, -2, 1) dans le repère Rxyz
+Dessin de D: bleu foncé, nom au-dessus, nom à droite
+C image de B par la translation transformant A en D
+Dessin de C: bleu foncé, nom à gauche
+F image de E par la translation transformant A en D
+Dessin de F: bleu foncé, nom au-dessus, nom à gauche
+Pri polyèdre convexe de sommets ABECDF
+Dessin de Pri: bleu foncé, opaque
+M point libre sur la droite (AE)
+Objet libre M, paramètre: 0.4
+Dessin de M: rouge, nom à droite, nom au-dessus
+a point libre dans le plan ABC
+Objet libre a, paramètres: -0.53991729887, 1.57273706984
+Dessin de a: non dessiné
+b point libre dans le plan ABC
+Objet libre b, paramètres: 0.66747250807, -0.91136237759
+Dessin de b: non dessiné
+d droite (ab)
+Dessin de d: rouge
+P128 plan (Mab)
+d128 droite (FC)
+Dessin de d128: non dessiné
+M127 point d'intersection de la droite (FC) et du plan P128
+Dessin de M127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0:   0.27012313568 0.66508850483 -0.67838592065
+Objets libres bloqués: M, a, b
+Objets protégés: A, B, C, D, E, F, Pri, M, a, b, d, d128, P128, M127, Cm0
+Objets d'accès interdit: d128, P128, M127
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+
+Commentaire
+Exercices classiques d'intersections - situation 27
+On donne un prisme ABCDEF, une droite d du plan (ABCD) et un
+point M sur la droite (AE). P est le plan défini par d et M.
+Construire l'intersection de la droite (FC) et du plan P.
