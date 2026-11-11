@@ -35,6 +35,10 @@ python3 outils/inventaire_api_windows.py /usr/share/fpcsrc/3.2.2 /usr/share/laza
 `convertir-aide.sh` convertit l'aide WinHelp d'origine (`reference-windows/*.hlp`) en pages HTML dans `aide/` : il décompile chaque fichier avec [helpdeco](https://github.com/pmachapman/helpdeco) (GPL 3, compilé à part, ni copié ni livré), puis `hlp2html.py` écrit une page par sujet, `index.html` (sommaire), `motscles.html` (index alphabétique), `contextes.txt` (numéro d'aide du programme → page) et les images (WMF → SVG par `wmf2svg`, paquet `libwmf-bin`). `commun/` contient la feuille de style et le script des bulles, copiés dans `aide/commun/`. Les pages produites sont dans le dépôt : ne relancer que si le convertisseur change.
 
 ```bash
-git clone https://github.com/pmachapman/helpdeco /tmp/helpdeco && make -C /tmp/helpdeco/gcc
+git clone https://github.com/pmachapman/helpdeco /tmp/helpdeco
+sed -i 's/long\* keytopic;/int32_t* keytopic;/' /tmp/helpdeco/src/helpdeco.c
+make -C /tmp/helpdeco/gcc
 HELPDECO=/tmp/helpdeco/gcc/helpdeco outils/aide/convertir-aide.sh
 ```
+
+Le `sed` corrige un défaut de helpdeco sur les systèmes 64 bits : il lit la table des mots-clés (`|KWDATA`, adresses de sujets sur 4 octets) dans un tableau de `long`, qui font 8 octets sous Linux 64 bits. Sans ce correctif, les mots-clés sont rattachés aux mauvais sujets : l'index alphabétique renvoie vers des pages sans rapport, et quelques pages ne retrouvent pas leur nom d'origine.

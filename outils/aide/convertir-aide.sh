@@ -6,7 +6,11 @@
 # À ne relancer que si le convertisseur change : les pages produites sont dans le dépôt.
 # Prérequis :
 #   - helpdeco (https://github.com/pmachapman/helpdeco, GPL 3), compilé à part :
-#       git clone https://github.com/pmachapman/helpdeco && make -C helpdeco/gcc
+#       git clone https://github.com/pmachapman/helpdeco
+#       sed -i 's/long\* keytopic;/int32_t* keytopic;/' helpdeco/src/helpdeco.c
+#       make -C helpdeco/gcc
+#     Le sed corrige la lecture des mots-clés en 64 bits (sinon l'index alphabétique est faux,
+#     voir outils/LISEZMOI.md).
 #     Il ne sert qu'à décompiler les .hlp ; il n'est ni copié dans le dépôt ni livré.
 #   - wmf2svg (paquet libwmf-bin sous Debian/Ubuntu) pour les images ;
 #   - python3.
