@@ -536,7 +536,7 @@ end;
 {-----------------------------------------------------------------}
 procedure EmessStylePave(Dc:TSurfaceDessin;m:string;X1,Y1,X2,Y2:real;
 											colTexte,colFond:integer;aFontType:FontType);
-var oldBkMode:integer;OldBkColor:integer;OldBrush:Thandle;
+var oldBkMode:integer;OldBkColor:TColorRef;OldBrush:HGDIOBJ;{portage : ici THandle est celui de Classes (32 bits sous Linux), trop petit pour un objet graphique}
 		lgT,hgT:integer;
 		hx,vy:integer;
 		Souligner:Boolean;
@@ -561,7 +561,7 @@ begin
 end;
 {-----------------------------------------------------------------}
 procedure DessinePave(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;col:integer);
-var oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
+var oldBkMode:integer;OldBkColor:TColorRef;OldBrush:HGDIOBJ;{portage : ici THandle est celui de Classes (32 bits sous Linux), trop petit pour un objet graphique}
 begin
 	OldBkMode:=setbkMode(DC,Opaque);
 	OldBkColor:=SetBkColor(DC,col);
@@ -577,7 +577,7 @@ begin
 end;
 {-----------------------------------------------------------------}
 procedure DessineRoundPave(DC:TSurfaceDessin;X1,Y1,X2,Y2:real;col:integer);
-var oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
+var oldBkMode:integer;OldBkColor:TColorRef;OldBrush:HGDIOBJ;{portage : ici THandle est celui de Classes (32 bits sous Linux), trop petit pour un objet graphique}
 begin
 	OldBkMode:=setbkMode(DC,Opaque);
   OldBkColor:=SetBkColor(DC,col);
