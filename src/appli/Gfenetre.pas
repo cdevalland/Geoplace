@@ -1228,8 +1228,13 @@ procedure TFenetreFigureGeoplace.FormDblClick(Sender: TObject);
 {portage : un double-clic sur un objet ouvre sa boîte de modification ; ailleurs, il affiche
 le menu de la figure, comme dans l'original}
 var P:TPoint;
-begin if GPtableDesVariablesPartagees^.codeFenetreAnnexe<>0 then exit;
-P:=ScreenToClient(Mouse.CursorPos);
+begin P:=ScreenToClient(Mouse.CursorPos);
+{boîte des rappels ouverte : un objet modifiable s'ouvre en la gardant affichée, sinon rien ;
+autre fenêtre annexe ouverte : rien, comme dans l'original}
+with GPtableDesVariablesPartagees^ do if codeFenetreAnnexe<>0 then begin
+	if codeFenetreAnnexe=cf_gprappels then GPModifieObjetSouris(numero,P.X,P.Y)
+	else if codeFenetreAnnexe=cf_gerappels then GEModifieObjetSouris(numero,P.X,P.Y);
+	exit;end;
 if figureDuPlan then begin if not GPModifieObjetSouris(numero,P.X,P.Y) then gpafficheMenu(numero);end
 else if not GEModifieObjetSouris(numero,P.X,P.Y) then GEafficheMenu(numero);end;
 {-----------------------------------------------------------------}

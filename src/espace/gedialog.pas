@@ -138,9 +138,8 @@ type
 
 procedure GEAfficheDialogue(numeroFigure:word;codeMenu:word);
 function GEObjetModifiable(numeroFigure:word;numOb:byte):boolean;
-function GEModifieObjet(numeroFigure:word;numOb:byte):boolean;
+function GEModifieObjet(numeroFigure:word;numOb:byte;aCoteDe:TCustomForm=nil):boolean;
 function GEModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
-procedure GEModifieObjetDiffere(numeroFigure:word;numOb:byte);
 procedure fermeFenetreDialogue;
 procedure focusFenetreDialogue;
 {procedure cacheFenetreDialogue;}
@@ -152,7 +151,7 @@ var fenetreDialogueOuverte:boolean;
 implementation
 
 uses BaseProc,GPGEimpor,GEexeCom,GEinterF,GEcreobj,GEDesFig,GEExecLig,GEEdit,GEmenu
-	,GEfenFig,GEobjCli;
+	,GEfenFig,GEobjCli,GEfenRap;
 {$R *.lfm}
 
 var preparationSansAffichage:boolean=false;{portage : double-clic sur un objet}
@@ -824,7 +823,7 @@ if (numOb<=NbOCpreDef)or(numOb>NbOC) then exit;
 result:=not OC[numOb].accesInterdit and not OC[numOb].rappelLimite;
 end;end;
 {-----------------------------------------------------------------}
-function GEModifieObjet(numeroFigure:word;numOb:byte):boolean;
+function GEModifieObjet(numeroFigure:word;numOb:byte;aCoteDe:TCustomForm):boolean;
 {portage : ouvre la boîte de modification de l'objet, comme Modifier/Dupliquer suivi de son nom.
 La boîte qui demande le nom n'est pas affichée : elle est validée aussitôt et devient la boîte de
 modification, affichée une seule fois (cachée puis réaffichée trop vite, elle restait invisible).
@@ -843,6 +842,11 @@ if fenetreDialogueOuverte and(fenetreDuDialogue.numeroFigureClienteDialogue=nume
 	{refus imprévu (message déjà affiché) : la boîte cachée qui demandait le nom est fermée}
 	if fenetreDialogueOuverte and not fenetreDuDialogue.visible then
 		with fenetreDuDialogue do begin annulationDemandee:=true;prepareFermeture;end;
+	{ouverte depuis la boîte des rappels : placée à sa droite pour ne pas la cacher, s'il y a la place}
+	if (aCoteDe<>nil)and fenetreDialogueOuverte and fenetreDuDialogue.visible then
+		with fenetreDuDialogue do
+		if aCoteDe.Left+aCoteDe.Width+Width<=aCoteDe.Monitor.WorkareaRect.Right then
+			SetBounds(aCoteDe.Left+aCoteDe.Width,aCoteDe.Top,Width,Height);
 	end;
 end;end;
 {-----------------------------------------------------------------}
@@ -851,30 +855,16 @@ function GEModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
 d'objet modifiable sous le pointeur : le double-clic garde alors son effet d'origine (menu).}
 var numOb:byte;
 begin result:=false;if TableDesFigures[numeroFigure]=nil then exit;
-if GPtableDesVariablesPartagees^.fenetreAnnexeOuverte then exit;
+with GPtableDesVariablesPartagees^ do if fenetreAnnexeOuverte and(codeFenetreAnnexe<>cf_geRappels) then exit;
 rechercheObjet(TableDesFigures[numeroFigure],X,Y,numOb);
 if numOb=0 then exit;
+{boîte des rappels ouverte : elle reste affichée pendant la modification}
+if GPtableDesVariablesPartagees^.codeFenetreAnnexe=cf_geRappels then begin
+	if GEObjetModifiable(numeroFigure,numOb) then
+		result:=rappelsOuvrentModification(numeroFigure,numOb);
+	exit;end;
 result:=GEModifieObjet(numeroFigure,numOb);
 end;
-{-----------------------------------------------------------------}
-type TModificationDifferee=class
-	numeroFigure:word;numOb:byte;essais:integer;
-	procedure execute(Data:PtrInt);
-	end;
-var modificationDifferee:TModificationDifferee=nil;
-
-procedure TModificationDifferee.execute(Data:PtrInt);
-{attend que la fenêtre annexe (boîte des rappels) soit fermée : sa fermeture est différée}
-begin if GPtableDesVariablesPartagees^.fenetreAnnexeOuverte and(essais<50) then begin
-	inc(essais);Application.QueueAsyncCall(execute,0);exit;end;
-GEModifieObjet(numeroFigure,numOb);end;
-
-procedure GEModifieObjetDiffere(numeroFigure:word;numOb:byte);
-{portage : double-clic dans la boîte des rappels, qui demande d'abord sa fermeture}
-begin if modificationDifferee=nil then modificationDifferee:=TModificationDifferee.Create;
-modificationDifferee.numeroFigure:=numeroFigure;modificationDifferee.numOb:=numOb;
-modificationDifferee.essais:=0;
-Application.QueueAsyncCall(modificationDifferee.execute,0);end;
 {-----------------------------------------------------------------}
 procedure focusFenetreDialogue;
 begin if fenetreDialogueOuverte then begin fenetreDuDialogue.show;
