@@ -705,7 +705,7 @@ comme nouveau texte de la figure}
   	cm_ModifierMenus:P:='M&odificare i menu';
   	cm_creerPrototype:P:='Creare un protot&ipo';
   cm_Editer:P:='&Edizione';
-  	cm_Copier:P:='Copiare &immagine (automatica)';
+  	cm_Copier:P:='Copiare &immagine (automatica) (Ctrl C)';
   	cm_CopierAjuster:P:='Copiare i&mmagine (copia aggiustata)';
   	cm_CopierRappels:P:='Copiare &riassunti selezionati';
   	cm_EditerTexteFigure:P:='&Edizione testo figura';

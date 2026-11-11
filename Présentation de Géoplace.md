@@ -45,7 +45,7 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
 ## Images et copier-coller
 
-- **Copie vectorielle** : *Editer → Copier image (automatique)* place dans le presse-papiers un dessin vectoriel de 150 mm de large. Collé dans un traitement de texte (LibreOffice, Word…), il reste net quel que soit l'agrandissement, à l'écran comme à l'impression.
+- **Copie vectorielle** : *Editer → Copier image (automatique)* place dans le presse-papiers un dessin vectoriel de 150 mm de large. Collé dans un traitement de texte (LibreOffice, Word…), il reste net quel que soit l'agrandissement, à l'écran comme à l'impression. Le raccourci **Ctrl+C** fait la même copie, sauf dans une figure qui a associé une de ses commandes à cette touche.
 - **Copie ajustée** : *Editer → Copier image (copie ajustée)* garde le choix du type (vectoriel en couleur, en noir et blanc, ou image bitmap) et de la taille. Le bitmap est utile pour les logiciels qui n'acceptent pas les dessins vectoriels (logiciel de dessin, courriel…).
 - **Enregistrer une image** : *Fichier → Enregistrer une image* propose trois formats :
   - JPG ;

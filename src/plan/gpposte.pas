@@ -142,6 +142,11 @@ case c of
     dernierMessage.msg:=wm_first+wm_command;dernierMessage.wparam:=commandePrecedente;
     dernierMessage.lparam:=0;
 		traiteMessageCommande(fig,commandePrecedente,0);end;
+	{portage : Ctrl+C = Copier image (automatique), sauf si la figure associe une commande à CTRL-C}
+	to_ctrlC:begin toucheTraitee:=executeCommandesFigure(fig,c);
+		if not toucheTraitee and(fenetre<>0)and(cm_copier in ensembleOptions)
+		and not tableDesVariablesPartagees^.versionBridee then begin
+			toucheTraitee:=true;CopieFigure(fig,typCopie_VectoriseeAutomatique);end;end;
 	to_ctrlM:if (fenetre<>0)and not modeRepetition and not modeTrace
 		and not modeTraceAlaDemande
 		and(cm_modifierDupliquer in ensembleOptions) then begin
