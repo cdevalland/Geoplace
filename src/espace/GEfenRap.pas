@@ -57,7 +57,6 @@ type
  	private
 		monNumero:integer;
     ItemChaineMath:Array[0..NbItemMax]of PItemChaineMath;
-    numObjetEnAttente:byte;essais:integer;
     numObjetItem:Array[0..NbItemMax]of byte;{portage : objet de chaque ligne, 0 pour un titre}
   	ensembleSelectionnable,ensemblePredefinis,ensembleCreesMath,
     ensembleCommandes,ensembleAffichages:byteSet;
@@ -65,12 +64,7 @@ type
     numObjetsCreesMath:integer;
     largeurMaxItem:integer;
   	hauteurTotale:integer;
-    procedure prepareFenetreRappels(rafraichir:boolean=false);
-    {portage : boîte détachée pendant une modification ouverte par double-clic}
-    procedure ouvreModification(num:byte);
-    procedure reessaieModification(Data:PtrInt);
-    procedure libereDifferee(Data:PtrInt);
-    procedure actualiseListe;
+    procedure prepareFenetreRappels;
   	procedure prepareFermeture;
   	procedure initItemsAnil;
   	procedure disposeItems;
@@ -79,19 +73,11 @@ type
 procedure GEAfficheRappels(NumeroFig:smallint);stdcall;
 procedure fermeFenetreRappels;
 procedure focusFenetreRappels;
-{portage : boîte des rappels détachée pendant une modification ouverte par double-clic.
-Appelées par la fenêtre mère après la fermeture de la boîte de modification : rattachement (et
-mise à jour) si la boîte l'a demandée elle-même, fermeture sinon (figure fermée…)}
-procedure rattacheRappelsDetaches;
-procedure fermeRappelsDetaches;
-{double-clic sur un objet de la figure pendant que la boîte des rappels est ouverte}
-function rappelsOuvrentModification(numeroFigure:word;numOb:byte):boolean;
 
 implementation
 {$R *.lfm}
 uses GEfenFig,GEdialog;
 var fenRappels:TGErappels;
-var detachee:boolean=false;handleRappels:Hwnd=0;{portage}
 
 {-----------------------------------------------------------------}
 procedure TGERappels.initItemsAnil;
@@ -104,13 +90,11 @@ begin for i:=0 to NbItemMax do if ItemChaineMath[i]<>nil then dispose(ItemChaine
 initItemsAnil;end;
 {-----------------------------------------------------------------}
 procedure TGERappels.ListBox1MeasureItem(Control:TWinControl;Index:Integer;var Height:Integer);
-begin if ItemChaineMath[Index]=nil then exit;{portage : liste en cours de reconstruction}
-with ItemChaineMath[Index]^ do Height:=AudessousG-AudessusG;end;
+begin with ItemChaineMath[Index]^ do Height:=AudessousG-AudessusG;end;
 {-----------------------------------------------------------------}
 procedure TGERappels.ListBox1DrawItem(Control: TWinControl;
   Index: Integer; Rect: TRect; State: TOwnerDrawState);
-begin if ItemChaineMath[Index]=nil then exit;{portage : liste en cours de reconstruction}
-with listBox1.canvas,ItemChaineMath[Index]^ do begin
+begin with listBox1.canvas,ItemChaineMath[Index]^ do begin
 pen.color:=clWhite;brush.color:=clWhite;brush.style:=bsSolid;
 with rect do rectangle(left,top,right,bottom);
 Dessine(SurfaceDe(ListBox1.Canvas.Handle),Rect.left+10,Rect.top-AudessusG,bleuCR,bleuCR);end;end;
@@ -118,7 +102,7 @@ Dessine(SurfaceDe(ListBox1.Canvas.Handle),Rect.left+10,Rect.top-AudessusG,bleuCR
 procedure TGErappels.FormResize(Sender: TObject);
 begin ListBox1.Width:=Width-8;ListBox1.height:=height-24;end;
 {-----------------------------------------------------------------}
-procedure TGERappels.prepareFenetreRappels(rafraichir:boolean=false);
+procedure TGERappels.prepareFenetreRappels;
 var i,j:integer;rect,rectMax:Trect;
   procedure installeChaine(ch:ANSIstring;num:byte=0);
   begin ItemChaineMath[j]:=New(PItemChaineMath,Init(ch));numObjetItem[j]:=num;
@@ -137,7 +121,7 @@ initItemsAnil;
 Caption:=NomFigure+PhraseDeNumero(PhrSuppObjetsDeLaFigure);
 labelNonValide.caption:=phraseDeNumero(phrRapNonValide);
 labelIndisponible.caption:=phraseDeNumero(phrRapIndisponible);
-if not rafraichir then begin top:=25;left:=25;end;
+top:=25;left:=25;
 ensembleSelectionnable:=[];ensemblePredefinis:=[];
 ensembleCreesMath:=[];ensembleCommandes:=[];ensembleAffichages:=[];
 ExisteObjetBloque:=false;ExisteObjetHS:=false;numObjetsCreesMath:=0;
@@ -169,7 +153,6 @@ if ensembleAffichages<>[] then begin
 if ensembleCommandes<>[] then begin
   installeChaine('$r'+phraseDeNumero(MotGoRappelCommandes));
   completeListeAvec(ensembleCommandes);end;
-if not rafraichir then begin
 if figureDeGeoplace then  LCLIntf.getClientRect(
 	GPtableDesVariablesPartagees^.zoneFiguresGeoplace,rectMax)
 	else getWindowRect(getDeskTopWindow,rectMax);
@@ -180,7 +163,6 @@ clientHeight:=hauteurTotale;
 if height+top>rectMax.bottom-25 then
   height:=rectMax.bottom-25-Top;
 installeFenetreAnnexe(monNumero,handle);
-end;
 end;end;
 {-----------------------------------------------------------------}
 procedure TGERappels.prepareFermeture;
@@ -211,72 +193,16 @@ fenRappels.disposeItems;fenRappels.free;fenRappels:=nil;end;
 procedure focusFenetreRappels;
 begin if fenRappels<>nil then FenRappels.show;end;
 {-----------------------------------------------------------------}
-procedure rattacheRappelsDetaches;
-begin if not detachee then exit;
-if fenRappels=nil then begin detachee:=false;exit;end;
-with GPtableDesVariablesPartagees^ do begin
-if codeFenetreAnnexe<>0 then begin fermeRappelsDetaches;exit;end;
-detachee:=false;codeFenetreAnnexe:=cf_geRappels;handleFenetreAnnexe:=handleRappels;
-fenRappels.actualiseListe;
-end;end;
-{-----------------------------------------------------------------}
-function rappelsOuvrentModification(numeroFigure:word;numOb:byte):boolean;
-begin result:=false;
-if (fenRappels=nil)or detachee or(fenRappels.monNumero<>numeroFigure) then exit;
-fenRappels.ouvreModification(numOb);result:=detachee;end;
-{-----------------------------------------------------------------}
-procedure fermeRappelsDetaches;
-begin if not detachee then exit;detachee:=false;
-with GPtableDesVariablesPartagees^ do begin fermetureParFenetreMere:=true;
-fermeFenetreRappels;fermetureParFenetreMere:=false;end;end;
-{-----------------------------------------------------------------}
 procedure TGERappels.ListBox1DblClick(Sender: TObject);
-{portage : un double-clic sur un objet modifiable ouvre sa boîte de modification ; la boîte des
-rappels reste affichée (détachée : elle n'est plus la fenêtre annexe) et se met à jour quand la
-modification est terminée. Rien sur un titre ou sur un objet non modifiable (repère…).}
+{portage : un double-clic sur un objet modifiable ferme les rappels et ouvre sa boîte de
+modification ; rien sur un titre ou sur un objet non modifiable (repère Roxy…)}
 var i:integer;
 begin i:=ListBox1.ItemIndex;if (i<0)or(i>NbItemMax) then exit;
 if not GEObjetModifiable(monNumero,numObjetItem[i]) then exit;
-if not detachee then begin ouvreModification(numObjetItem[i]);exit;end;
-{une boîte de modification est déjà ouverte : on la ferme, puis on recommence quand la boîte des
-rappels est rattachée}
-numObjetEnAttente:=numObjetItem[i];essais:=0;
-with GPtableDesVariablesPartagees^ do if fenetreAnnexeOuverte then demandeFermetureFenetreAnnexe(handleFenetreAnnexe);
-Application.QueueAsyncCall(reessaieModification,0);
-end;
-{-----------------------------------------------------------------}
-procedure TGERappels.ouvreModification(num:byte);
-begin with GPtableDesVariablesPartagees^ do begin
-handleRappels:=handleFenetreAnnexe;codeFenetreAnnexe:=0;detachee:=true;
-if not GEModifieObjet(monNumero,num,self) then begin
-	detachee:=false;codeFenetreAnnexe:=cf_geRappels;handleFenetreAnnexe:=handleRappels;end;
-end;end;
-{-----------------------------------------------------------------}
-procedure TGERappels.reessaieModification(Data:PtrInt);
-begin if detachee and(essais<50) then begin inc(essais);
-	Application.QueueAsyncCall(reessaieModification,0);exit;end;
-if GPtableDesVariablesPartagees^.codeFenetreAnnexe=cf_geRappels then ouvreModification(numObjetEnAttente);
-end;
-{-----------------------------------------------------------------}
-procedure TGERappels.actualiseListe;
-{après une modification : la liste est reconstruite, à la même place et au même défilement}
-var haut:integer;
-begin haut:=listBox1.topIndex;
-listBox1.Items.BeginUpdate;
-try listBox1.Items.Clear;disposeItems;prepareFenetreRappels(true);
-finally listBox1.Items.EndUpdate;end;
-if haut<listBox1.Items.Count then listBox1.topIndex:=haut;
-end;
-{-----------------------------------------------------------------}
-procedure TGERappels.libereDifferee(Data:PtrInt);
-begin with GPtableDesVariablesPartagees^ do begin fermetureParFenetreMere:=true;
-fermeFenetreRappels;fermetureParFenetreMere:=false;end;end;
+GEModifieObjetDiffere(monNumero,numObjetItem[i]);prepareFermeture;end;
 {-----------------------------------------------------------------}
 procedure TGERappels.FormCloseQuery(Sender: TObject;var CanClose: Boolean);
 begin with GPtableDesVariablesPartagees^ do begin canClose:=fermetureParFenetreMere;
-{portage : boîte détachée, fermée directement (elle n'est pas la fenêtre annexe)}
-if detachee and not fermetureParFenetreMere then begin detachee:=false;
-	Application.QueueAsyncCall(libereDifferee,0);exit;end;
 if not fermetureParFenetreMere then prepareFermeture;end;end;
 {-----------------------------------------------------------------}
 initialization

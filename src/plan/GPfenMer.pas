@@ -147,12 +147,10 @@ if message.wparam=wParamDemandeParFenetreAnnexe then
     LCLIntf.setActiveWindow(fenetreDelphiVisible) else
   if not figureDeGeoplace then montrePageHTMLSelonFig(numFigProprietaireDialogue);
   fermeFenetreAnnexe;
-  rattacheRappelsDetaches;{portage : boîte des rappels gardée pendant une modification}
   if not onGardeUneFenetreDelphiVisible then
   	if not figureDeGeoplace then postMessage(fenetreCourrier,wm_user+wm_ActiverLaFigure,0,0);
   exit;end;
 fermeFenetreAnnexe;
-fermeRappelsDetaches;{portage}
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreMereDLL.WMfermeFenetreExpression(var message:Tmessage);
