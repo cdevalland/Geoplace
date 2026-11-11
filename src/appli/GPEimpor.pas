@@ -65,6 +65,9 @@ function GPsauveFigure(numero:integer;nomDuFichier:Pchar):integer;
 function GEsauveFigure(numero:integer;nomDuFichier:Pchar):integer;
 procedure GEAfficheMenu(numero:integer);
 procedure GPAfficheMenu(numero:integer);
+{portage : double-clic sur un objet -> boîte de modification (vrai si un objet est sous le pointeur)}
+function GEModifieObjetSouris(numero:integer;X,Y:integer):boolean;
+function GPModifieObjetSouris(numero:integer;X,Y:integer):boolean;
 function GPphraseDeNumero(numero:word):string;
 function GEPhraseDeNumero(numero:word):string;
 procedure GPmiseAjourMenus(numero:integer;blocMenus:PblocMenus);
@@ -101,7 +104,7 @@ function litLangueInstallationOuPrecedente:integer;
 function droitDassociation:boolean;
 implementation
 {portage : appels directs aux unités du projet, à la place des DLL d'origine}
-uses Desexp, GEBase, GEDesFig, GEatome, GEcharge, GEclose, GEexeTex, GEmenu, GEposte, GEpremob, GEtexFig, GPBase, GPDesFig, GPatome, GPcharge, GPclose, GPctExpr, GPexeTex, GPfenMer, GPposte, GPpremob, GPtexFig, GpMenu, fenExpr;
+uses Desexp, GEBase, GEDesFig, GEatome, GEcharge, GEclose, GEexeTex, GEmenu, GEposte, GEpremob, GEtexFig, GPBase, GPDesFig, GPatome, GPcharge, GPclose, GPctExpr, GPexeTex, GPfenMer, GPposte, GPpremob, GPtexFig, GpMenu, fenExpr, GEdialog, GPdialog;
 
 function creeFigureGPPourFenetreExterne(fenetreExterne:Hwnd;
 	nomComplet:Pchar;couleurDuFond:TcolorRef):integer;
@@ -162,6 +165,12 @@ begin GEmenu.GEAfficheMenu(numero);end;
 
 procedure GPAfficheMenu(numero:integer);
 begin GpMenu.GPAfficheMenu(numero);end;
+
+function GEModifieObjetSouris(numero:integer;X,Y:integer):boolean;
+begin result:=GEdialog.GEModifieObjetSouris(numero,X,Y);end;
+
+function GPModifieObjetSouris(numero:integer;X,Y:integer):boolean;
+begin result:=GPdialog.GPModifieObjetSouris(numero,X,Y);end;
 
 function GPphraseDeNumero(numero:word):string;
 begin result:=GPBase.GPphraseDeNumero(numero);end;

@@ -137,6 +137,7 @@ type
 	end;
 
 procedure GEAfficheDialogue(numeroFigure:word;codeMenu:word);
+function GEModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
 procedure fermeFenetreDialogue;
 procedure focusFenetreDialogue;
 {procedure cacheFenetreDialogue;}
@@ -148,8 +149,10 @@ var fenetreDialogueOuverte:boolean;
 implementation
 
 uses BaseProc,GPGEimpor,GEexeCom,GEinterF,GEcreobj,GEDesFig,GEExecLig,GEEdit,GEmenu
-	,GEfenFig;
+	,GEfenFig,GEobjCli;
 {$R *.lfm}
+
+var preparationSansAffichage:boolean=false;{portage : double-clic sur un objet}
 
 const hMin=25;lMin=8;{hauteur et largeur minimum pour les TEdit}
   hMinCombo=24;lMinCombo=7.5;{hauteur et largeur minimum pour les TComboBox}
@@ -518,7 +521,8 @@ if avecBarreOutilsExpression then begin
   end;
 modifierDupliquerEnCours:=false;
 installeFenetreAnnexe(numeroFigureClienteDialogue,handle);
-show;edit1.setFocus;OldNumLine:=1;
+if not preparationSansAffichage then begin show;edit1.setFocus;end;
+OldNumLine:=1;
 end;end;
 {-----------------------------------------------------------------}
 procedure TGEFenDialog.PeintBoiteDeDialogue(Sender: TObject);
@@ -804,6 +808,35 @@ codeFenetreAnnexe:=cf_geDialog;
 handleFenetreAnnexe:=handle;
 prepareFenetreDialogue;
 end;end;end;
+{-----------------------------------------------------------------}
+function GEModifieObjetSouris(numeroFigure:word;X,Y:integer):boolean;
+{portage : double-clic sur un objet (X,Y : coordonnées dans la fenêtre de la figure). Ouvre la
+boîte Modifier/Dupliquer, y écrit le nom de l'objet et la valide, ce qui ouvre directement la
+boîte de modification de l'objet. Faux si aucun objet n'est sous le pointeur ou si la commande
+n'est pas disponible (comme pour Ctrl+M) : le double-clic garde alors son effet d'origine.}
+var numOb:byte;
+begin result:=false;if TableDesFigures[numeroFigure]=nil then exit;
+with TableDesFigures[numeroFigure]^ do begin
+if (fenetre=0)or modeRepetition or modeTrace or modeTraceAlaDemande or historiqueEnCours
+	or not(cm_modifierDupliquer in ensembleOptions)
+	or GPtableDesVariablesPartagees^.fenetreAnnexeOuverte then exit;
+rechercheObjet(TableDesFigures[numeroFigure],X,Y,numOb);
+if numOb=0 then exit;
+result:=true;
+with dernierMessage do begin msg:=wm_First+Wm_Command;wparam:=cm_modifierDupliquer;end;
+{la boîte qui demande le nom n'est pas affichée : elle est validée aussitôt et devient la boîte
+de modification, affichée une seule fois (cachée puis réaffichée trop vite, elle restait invisible)}
+preparationSansAffichage:=true;
+try GEAfficheDialogue(numeroFigure,cm_modifierDupliquer);
+finally preparationSansAffichage:=false;end;
+if fenetreDialogueOuverte and(fenetreDuDialogue.numeroFigureClienteDialogue=numeroFigure)
+	and(commandeEnCours=cm_modifierDupliquer) then with fenetreDuDialogue do begin
+	cEdit[numLine].text:=nomOCAvecVec(numOb);Entree(nil);
+	{nom refusé (objet protégé…) : la première boîte reste ouverte, on l'affiche}
+	if fenetreDialogueOuverte and not fenetreDuDialogue.visible then begin
+		fenetreDuDialogue.show;fenetreDuDialogue.edit1.setFocus;end;
+	end;
+end;end;
 {-----------------------------------------------------------------}
 procedure focusFenetreDialogue;
 begin if fenetreDialogueOuverte then begin fenetreDuDialogue.show;

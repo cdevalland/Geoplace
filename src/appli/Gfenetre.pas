@@ -1225,8 +1225,13 @@ if not figureDuPlan then actualiseChecked(vues1);
 end;dispose(blocMenus);end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormDblClick(Sender: TObject);
+{portage : un double-clic sur un objet ouvre sa boîte de modification ; ailleurs, il affiche
+le menu de la figure, comme dans l'original}
+var P:TPoint;
 begin if GPtableDesVariablesPartagees^.codeFenetreAnnexe<>0 then exit;
-if figureDuPlan then gpafficheMenu(numero) else GEafficheMenu(numero);end;
+P:=ScreenToClient(Mouse.CursorPos);
+if figureDuPlan then begin if not GPModifieObjetSouris(numero,P.X,P.Y) then gpafficheMenu(numero);end
+else if not GEModifieObjetSouris(numero,P.X,P.Y) then GEafficheMenu(numero);end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.ImprimerLaFigure;
 begin with messageEnCours do begin msg:=wm_first+wm_command;wparam:=cm_imprimer;end;
