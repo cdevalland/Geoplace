@@ -71,7 +71,7 @@ Résultat : `diffusion/sortie/Geoplace-windows.zip` (environ 3 Mo), qui contient
 |---|---|
 | `Geoplace.exe` | le programme (7 Mo), 32 bits, interface native de Windows : aucune DLL à livrer |
 | `exemples/` | les figures d'exemple en UTF-8 (menu **Fichier → Exemples…**) |
-| `Interesp/` | les situations d'Interesp en UTF-8 (menu **Fichier → Jeu de recherches d'intersections…**) |
+| `Interesp/` | les situations d'Interesp en UTF-8, avec leurs introductions et vignettes (menu **Fichier → Jeu de recherches d'intersections…**) |
 | `LISEZMOI.txt` | mode d'emploi pour l'utilisateur (`diffusion/windows/LISEZMOI.txt`) |
 | `Licence_CeCILL_V2.1-fr.txt` | la licence |
 

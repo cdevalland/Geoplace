@@ -1,0 +1,11 @@
+Exercices classiques d'intersections
+
+Il s'agit d'exercices d'intersection sur des figures de l'espace : intersection d'une droite et d'un plan, intersection de deux plans, sections... sur des tétraèdres, des cubes, des pyramides, des prismes, etc.
+
+On peut trouver ces exercices classiques dans plusieurs manuels scolaires. On demande généralement de travailler sur papier en justifiant les tracés.
+
+36 situations sont proposées ici, il n'est pas nécessaire de les faire toutes. On retrouvera dans les 33 premières celles du logiciel INTERSEC (sous DOS). Le niveau de difficulté est indiqué par une, deux ou trois étoiles.
+
+En cas de blocage, pensez à consulter l'aide adaptée à chaque exercice : touche A, après avoir fermé le commentaire qui donne l'énoncé.
+
+Appuyez sur le bouton Suite pour choisir la situation.

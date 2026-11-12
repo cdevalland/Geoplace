@@ -1,0 +1,11 @@
+Autres constructions
+
+Il s'agit d'exercices de création d'objets, points, droites, cercles etc... vérifiant certaines contraintes (intersections, parallélisme, orthogonalité...), les liant à des éléments de la figure de départ. L'article de menu permettant de créer directement cet objet n'est évidemment pas disponible.
+
+Ces exercices peuvent ne pas avoir de sens quand on ne connaît de la figure de l'espace qu'une seule représentation plane, par exemple sur papier, mais ce n'est pas le cas ici.
+
+Les stratégies de constructions peuvent être multiples, et elles dépendent évidemment des articles de menu disponibles. Vous devrez donc, pour chaque situation, explorer les menus de création pour trouver les articles qui pourront vous servir.
+
+En cas de blocage, pensez à consulter l'aide adaptée à chaque situation : touche A, après avoir fermé le commentaire qui donne l'énoncé.
+
+Appuyez sur le bouton Suite pour choisir la situation.

@@ -40,7 +40,7 @@ interface
 uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
-  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve, LazUTF8;
+  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve, LazUTF8, ChoixInteresp;
 
 type
 	TFenetrePrincipale = class(TForm)
@@ -182,6 +182,7 @@ type
     procedure ItemExemplesClick(Sender:TObject);
     procedure ItemInterespClick(Sender:TObject);
     procedure OuvrirFigureLivree(const dossier:string;item:TMenuItem);
+    procedure OuvreFigureLivree(const nom:string);
     procedure RestaureGeometrie;
     procedure OuvrirFigureClick(Sender:TObject);
     function OuverturePermise(plan:boolean):boolean;
@@ -450,14 +451,21 @@ begin
 OuvrirFigureLivree(DossierExemples,ItemExemples);
 end;
 
-{portage : les situations d'Interesp s'ouvrent comme les exemples (protégées de l'écrasement)}
+{portage : les situations d'Interesp se choisissent comme dans Interesp (introduction, puis
+ vignettes : unité ChoixInteresp) et s'ouvrent comme les exemples (protégées de l'écrasement).
+ Sans série dans le dossier, dialogue de fichiers. La figure en cours n'est fermée (une seule
+ fenêtre, changerFigure) qu'une fois la situation choisie.}
 procedure TFenetrePrincipale.ItemInterespClick(Sender:TObject);
+var nom:AnsiString;
 begin
-OuvrirFigureLivree(DossierInteresp,ItemInteresp);
+if not ChoisirSituationInteresp(DossierInteresp,GPtableDesVariablesPartagees^.langueEnCours,nom) then
+  begin OuvrirFigureLivree(DossierInteresp,ItemInteresp);exit;end;
+if (nom='')or not changerFigure then exit;
+OuvreFigureLivree(nom);
 end;
 
 procedure TFenetrePrincipale.OuvrirFigureLivree(const dossier:string;item:TMenuItem);
-var dialogue:TOpenDialog;nom,dossierMemorise:string;
+var dialogue:TOpenDialog;nom:string;
 begin
 if not changerFigure then exit;
 dialogue:=TOpenDialog.Create(nil);
@@ -473,6 +481,12 @@ try
 finally
   dialogue.Free;
 end;
+OuvreFigureLivree(nom);
+end;
+
+procedure TFenetrePrincipale.OuvreFigureLivree(const nom:string);
+var dossierMemorise:string;
+begin
 dossierMemorise:=GPtableDesVariablesPartagees^.dernierRepertoireUtilise;
 futureFigureDuPlan:=UpperCase(ExtractFileExt(nom))='.G2W';
 CreateMDIChild(nom);

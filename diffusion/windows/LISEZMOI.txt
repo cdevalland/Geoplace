@@ -16,8 +16,8 @@ Les figures d'exemple sont dans le dossier « exemples », ouvert directement pa
 le menu Fichier > Exemples...
 
 Les 54 situations du jeu de recherches d'intersections dans l'espace (Interesp)
-sont dans le dossier « Interesp », ouvert directement par le menu
-Fichier > Jeu de recherches d'intersections...
+sont dans le dossier « Interesp ». Le menu Fichier > Jeu de recherches
+d'intersections... les présente comme Interesp : introduction, puis vignettes.
 
 Premier lancement
 -----------------
