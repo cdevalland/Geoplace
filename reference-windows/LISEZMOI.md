@@ -8,4 +8,4 @@ Le sens de « codage non valide » est inconnu : il faudra y penser lors des tes
 - `gp32.dll` et `ge32.dll` : anciens noms des mêmes DLL (API abandonnée dans le portage).
 - `*.hlp` : aide WinHelp (FR, EN, DE), lisible avec `wine winhlp32`.
 
-Les figures à ouvrir avec cette version sont celles de `exemples/cp1252/` : cette version lit du CP1252, pas de l'UTF-8.
+Cette version ne lit que du CP1252, pas de l'UTF-8 : les figures de `exemples/` doivent lui être données converties (`iconv -f UTF-8 -t CP1252`, ce que font les scripts de `tests/`).

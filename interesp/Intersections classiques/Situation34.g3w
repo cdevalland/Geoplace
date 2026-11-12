@@ -1,0 +1,67 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -36 horizontale: 14 frontale: 6
+A point de coordonnées (3,-3,3) dans le repère Rxyz
+B point de coordonnées (3,3,3) dans le repère Rxyz
+C point de coordonnées (-3,3,3) dans le repère Rxyz
+D point de coordonnées (-3,-3,3) dans le repère Rxyz
+E point de coordonnées (3,-3,-3) dans le repère Rxyz
+F point de coordonnées (3,3,-3) dans le repère Rxyz
+G point de coordonnées (-3,3,-3) dans le repère Rxyz
+H point de coordonnées (-3,-3,-3) dans le repère Rxyz
+Dessin de A: bleu foncé
+Dessin de B: bleu foncé
+Dessin de C: bleu foncé
+Dessin de D: bleu foncé
+Dessin de E: bleu foncé
+Dessin de F: bleu foncé
+Dessin de G: bleu foncé
+Dessin de H: bleu foncé
+Ca polyèdre convexe de sommets ABCDEFGH
+Dessin de Ca: bleu foncé, opaque
+I milieu du segment [EF]
+Dessin de I: rouge
+S127 section du polyèdre Ca par le plan HIB
+Dessin de S127: non dessiné
+T128 polygone convexe de sommets HIB
+Dessin de T128: non dessiné
+Hauteur de la zone des affichages: 118
+Ah1 affichage du texte: La section d'un cube par un plan est généralement un polygone.
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: Il faut créer l'intersection du plan (HIB) avec les faces du cube.
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Ah3 affichage du texte: On en a déjà deux: [HI] et [IB].
+Position de l'affichage Ah3: (4,33)
+Dessin de Ah3: non dessiné
+Ah4 affichage du texte: Si vous avez traité la situation n°11, revoyez-la (compte rendu).
+Position de l'affichage Ah4: (4,49)
+Dessin de Ah4: non dessiné
+Ah5 affichage du texte: Si vous n'avez pas traité la situation n°11 et que vous êtes
+Position de l'affichage Ah5: (4,65)
+Dessin de Ah5: non dessiné
+Ah6 affichage du texte: en panne, quittez la situation 34, traitez la 11 et revenez
+Position de l'affichage Ah6: (4,81)
+Dessin de Ah6: non dessiné
+Ah7 affichage du texte: ensuite à la situation 34.
+Position de l'affichage Ah7: (4,97)
+Dessin de Ah7: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4,Ah5,Ah6,Ah7
+Objets protégés: A, B, C, D,E, F, G, H, Ca, I, S127, T128
+Objets d'accès interdit: S127, T128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5,2-2-4-2
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 34
+On donne un cube ABCDEFGH et I milieu de [EF].
+Construire la section du cube par le plan (HIB).
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

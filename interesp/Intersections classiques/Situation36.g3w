@@ -1,0 +1,66 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.08
+Rotations de Rxyz: verticale: -34 horizontale: 15 frontale: 5
+Paramètres de position de Rxyz: 0.45, 0.5
+A point de coordonnées (3,-3,-2) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (3,4.5,-2) dans le repère Rxyz
+Dessin de B: bleu foncé
+C point de coordonnées (-3,3.6,-2) dans le repère Rxyz
+Dessin de C: bleu foncé
+D image de A par la translation de vecteur vec(B,C)
+Dessin de D: bleu foncé
+S point de coordonnées (0,0,4) dans le repère Rxyz
+Dessin de S: bleu foncé
+Pyr polyèdre convexe de sommets SABCD
+Dessin de Pyr: bleu foncé, opaque
+M point libre sur le segment [SC]
+Objet libre M, paramètre: 0.7
+E point de coordonnées (0.2,5.5,-2) dans le repère Rxyz
+Dessin de E: bleu foncé
+d droite parallèle à (BC) passant par E
+P plan défini par le point M et la droite d
+P129 plan défini par le point M et la droite d
+S127 section du polyèdre Pyr par le plan P129
+Dessin de S127: non dessiné
+T128 polygone convexe de sommets MAB
+Dessin de T128: non dessiné
+Hauteur de la zone des affichages: 102
+Ah1 affichage du texte: La section d'une pyramide par un plan est généralement un polygone. Il
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: faut créer l'intersection du plan P avec les faces de la pyramide.
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Ah3 affichage du texte: Si vous avez traité la situation n°25, revoyez-la (compte rendu).
+Position de l'affichage Ah3: (4,33)
+Dessin de Ah3: non dessiné
+Ah4 affichage du texte: Si vous n'avez pas traité la situation n°25 et que vous êtes
+Position de l'affichage Ah4: (4,49)
+Dessin de Ah4: non dessiné
+Ah5 affichage du texte: en panne, quittez la situation 36, traitez la 25 et revenez
+Position de l'affichage Ah5: (4,65)
+Dessin de Ah5: non dessiné
+Ah6 affichage du texte: ensuite à la situation 36.
+Position de l'affichage Ah6: (4,81)
+Dessin de Ah6: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4,Ah5,Ah6
+Objets libres bloqués: M
+Objets protégés: A, B, C, D, S, d, P, Pyr, E, M, P129, S127, T128
+Objets d'accès interdit: P129, S127, T128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5,2-2-4-2
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 36
+On donne une pyramide SABCD dont la base est un parallélogramme ABCD,
+M un point de [SC], d une droite parallèle à (BC) dans le plan ABCD, et le
+plan P défini par M et d. Construire la section de la pyramide par P.
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

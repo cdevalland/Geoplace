@@ -1,0 +1,66 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point de coordonnées (-1.5,-3,-3) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (-1.5,2,-3) dans le repère Rxyz
+Dessin de B: bleu foncé
+C point de coordonnées (1.5,1,-3) dans le repère Rxyz
+Dessin de C: bleu foncé
+vec(v) (0,0,4) (repère Rxyz)
+t translation de vecteur vec(v)
+D image du point A par la transformation t
+Dessin de D: bleu foncé
+E image du point B par la transformation t
+Dessin de E: bleu foncé
+F image du point C par la transformation t
+Dessin de F: bleu foncé
+Pri polyèdre convexe de sommets ABCDEF
+Dessin de Pri: bleu foncé, opaque
+P0 polygone convexe de sommets BCFE
+Dessin de P0: non dessiné
+P point libre dans le polygone P0
+Objet libre P, paramètres: 0.4, 0.3
+Dessin de P: rouge
+P1 polygone convexe de sommets BADE
+Dessin de P1: non dessiné
+Q point libre dans le polygone P1
+Objet libre Q, paramètres: 0.8, 0.7
+Dessin de Q: rouge
+d128 droite (PQ)
+Dessin de d128: non dessiné
+P128 plan (ABC)
+M127 point d'intersection de la droite (PQ) et du plan ABC
+Dessin de M127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.3242184917 -0.00155586303 0.01080541539
+Hauteur de la zone des affichages: 54
+Ah1 affichage du texte: On peut utiliser la méthode dite du plan auxiliaire:
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: Chercher X dans un plan contenant (PQ).
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Ah3 affichage du texte: On peut utiliser les projetés orthogonaux de P et Q sur le plan (ABC)
+Position de l'affichage Ah3: (4,33)
+Dessin de Ah3: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3
+Objets libres bloqués: P, Q
+Objets protégés: A, B, C, D, E, F, P, Q, Pri, M127, d128, P128, P0, P1, Cm0
+Objets d'accès interdit: M127, d128, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 17
+On donne un prisme droit ABCDEF, un point P dans la face (BCFE)
+et un point Q dans la face (BADE).
+Construire l'intersection de la droite (PQ) et du plan (ABC).
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

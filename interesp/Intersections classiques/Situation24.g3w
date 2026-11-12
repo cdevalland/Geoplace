@@ -1,0 +1,52 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -24 horizontale: 21 frontale: 9
+A point de coordonnées (0,0,3) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (0,-3,0) dans le repère Rxyz
+Dessin de B: bleu foncé, nom au-dessous, nom à gauche
+C point de coordonnées (3,0,0) dans le repère Rxyz
+Dessin de C: bleu foncé
+D point de coordonnées (0,2,0) dans le repère Rxyz
+Dessin de D: bleu foncé, nom au-dessous, nom à gauche
+Tr polyèdre convexe de sommets ABCD
+Dessin de Tr: bleu foncé, opaque
+M point libre sur le segment [BC]
+Objet libre M, paramètre: 0.3
+P plan passant par M et parallèle aux droites (AB) et (CD)
+P128 plan passant par M et parallèle aux droites (AB) et (CD)
+P129 plan (ACD)
+D127 droite d'intersection des plans P et ACD
+Dessin de M: rouge
+Dessin de D127: non dessiné
+Cm0 (touche U) vue mémorisée
+Paramètres pour Cm0: 0.79894038731 0.36246923936 -0.35274626434
+Cm1 (touche V) vue mémorisée
+Paramètres pour Cm1: -0.19482943487 0.70376561804 -0.0906031676
+Hauteur de la zone des affichages: 38
+Ah1 affichage du texte: Vous pouvez utiliser l'intersection de P avec (ABC). Pour la créer,
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: pensez que P passe par M et que P est parallèle aux droites (AB) et (CD).
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2
+Objets libres bloqués: M
+Objets protégés: A, B, C, D, Tr, M, D127, P128, P129, Cm0, Cm1
+Objets d'accès interdit: D127, P128, P129
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 24
+On donne un tétraèdre ABCD et un point M sur l'arête [BC].
+P est le plan passant par M et parallèle aux droites (AB) et (CD).
+Construire l'intersection des plans P et (ACD).
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

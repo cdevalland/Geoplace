@@ -10,11 +10,12 @@
 # unité src/appli/Releve.pas). La version Windows d'origine n'a pas cette fonction : le programme
 # tests/releve/releveref.pas charge la figure dans sa DLL, sous wine, et lit ses valeurs en mémoire.
 #
-# Portage : chaque exemple est relevé deux fois, depuis exemples/cp1252 et depuis exemples/utf8,
-# et comparé à la référence (tests/releve/compare.py, écart toléré 1e-6, relatif au-delà de 1).
-# Résultats dans DOSSIER/resultats.tsv, écarts détaillés dans DOSSIER/<source>/<chemin>.ecarts.
+# Figures relevées : exemples/ et interesp/ (voir tests/figures.sh).
+# Portage : chaque figure est relevée et comparée à la référence (tests/releve/compare.py, écart toléré 1e-6, relatif au-delà de 1).
+# Résultats dans DOSSIER/resultats.tsv, écarts détaillés dans DOSSIER/<chemin>.ecarts.
 #
-# Référence : chaque exemple est relevé deux fois ; les valeurs qui changent (hasard) sont notées
+# Référence : la version d'origine lit du CP1252 ; chaque figure lui est donnée convertie, et
+# relevée deux fois ; les valeurs qui changent (hasard) sont notées
 # « * » et ne sont pas comparées. Il faut releveref.exe (compilateur croisé FPC i386-win32, voir tests/LISEZMOI.md),
 # indiqué par la variable RELEVEREF, et wine (préfixe : variable GEOPLACE_WINEPREFIX si définie).
 # Prérequis : Xvfb.
@@ -51,13 +52,15 @@ if ! xdpyinfo -display "$ECRAN" >/dev/null 2>&1; then
 fi
 fin_ecran() { [ -n "$WM" ] && kill "$WM" 2>/dev/null; [ -n "$XVFB" ] && kill "$XVFB" 2>/dev/null; }
 
+. "$RACINE/tests/figures.sh"
 windows() { echo "Z:$(echo "$1" | tr '/' '\\')"; }  # l'original cherche des '\' dans les chemins
 
 if [ "$MODE" = reference ]; then
-  SRC="$RACINE/exemples/cp1252"
+  CP="$(mktemp -d)"
   while IFS= read -r -d '' f; do
-    rel="${f#$SRC/}"
+    rel="$(relatif "$f")"
     [ -n "$FILTRE" ] && [[ "$rel" != *"$FILTRE"* ]] && continue
+    f="$(en_cp1252 "$f" "$CP")"
     case "$f" in *.g3w|*.G3W) genre=espace;; *) genre=plan;; esac
     sortie="$REF/$rel.txt"; mkdir -p "$(dirname "$sortie")"; rm -f "$sortie"
     # deux relevés : les valeurs qui diffèrent dépendent du hasard et sont marquées « * »
@@ -71,49 +74,45 @@ if [ "$MODE" = reference ]; then
     fi
     rm -f "$sortie.1" "$sortie.2"
     printf '%-4s %s\n' "$code" "$rel"
-  done < <(find "$SRC" -type f \( -iname '*.g2w' -o -iname '*.g3w' \) -print0 | sort -z)
+    rm -f "$f"
+  done < <(figures)
+  rmdir "$CP"
   fin_ecran
   exit 0
 fi
 
 RES="$DOSSIER/resultats.tsv"
-printf 'source\texemple\trésultat\tdétail\n' > "$RES"
-for source in cp1252 utf8; do
-  SRC="$RACINE/exemples/$source"
-  while IFS= read -r -d '' f; do
-    rel="${f#$SRC/}"
-    [ -n "$FILTRE" ] && [[ "$rel" != *"$FILTRE"* ]] && continue
-    sortie="$DOSSIER/$source/$rel.txt"
-    mkdir -p "$(dirname "$sortie")"; rm -f "$sortie" "$sortie.ecarts"
-    if [ $WIN = 1 ]; then
-      ( cd "$RACINE" && GEOPLACE_INSTANCE_UNIQUE=0 GEOPLACE_RELEVE="$(windows "$sortie")" \
-          timeout 60 wine bin/Geoplace.exe "$(windows "$f")" >/dev/null 2>&1 )
-      code=$?; [ $code -eq 124 ] && wineserver -k 2>/dev/null
-    else
-      ( cd "$RACINE" && QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$DOSSIER/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
-          GEOPLACE_RELEVE="$sortie" timeout 30 bin/Geoplace "$f" >/dev/null 2>&1 )
-      code=$?
-    fi
-    if [ $code -ne 0 ] || [ ! -f "$sortie" ]; then
-      r="echec"; d="code $code$([ $code -eq 124 ] && echo ' (délai dépassé)')"
-    elif [ ! -f "$REF/$rel.txt" ]; then
-      r="sans reference"; d=""
-    else
-      d="$(python3 "$RACINE/tests/releve/compare.py" "$REF/$rel.txt" "$sortie" "$sortie.ecarts")"
-      case $? in 0) r="identique";; 1) r="ecarts";; *) r="echec";; esac
-    fi
-    printf '%s\t%s\t%s\t%s\n' "$source" "$rel" "$r" "$d" >> "$RES"
-    printf '%-7s %-14s %s %s\n' "$source" "$r" "$rel" "$d"
-  done < <(find "$SRC" -type f \( -iname '*.g2w' -o -iname '*.g3w' \) -print0 | sort -z)
-done
+printf 'exemple\trésultat\tdétail\n' > "$RES"
+while IFS= read -r -d '' f; do
+  rel="$(relatif "$f")"
+  [ -n "$FILTRE" ] && [[ "$rel" != *"$FILTRE"* ]] && continue
+  sortie="$DOSSIER/$rel.txt"
+  mkdir -p "$(dirname "$sortie")"; rm -f "$sortie" "$sortie.ecarts"
+  if [ $WIN = 1 ]; then
+    ( cd "$RACINE" && GEOPLACE_INSTANCE_UNIQUE=0 GEOPLACE_RELEVE="$(windows "$sortie")" \
+        timeout 60 wine bin/Geoplace.exe "$(windows "$f")" >/dev/null 2>&1 )
+    code=$?; [ $code -eq 124 ] && wineserver -k 2>/dev/null
+  else
+    ( cd "$RACINE" && QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$DOSSIER/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
+        GEOPLACE_RELEVE="$sortie" timeout 30 bin/Geoplace "$f" >/dev/null 2>&1 )
+    code=$?
+  fi
+  if [ $code -ne 0 ] || [ ! -f "$sortie" ]; then
+    r="echec"; d="code $code$([ $code -eq 124 ] && echo ' (délai dépassé)')"
+  elif [ ! -f "$REF/$rel.txt" ]; then
+    r="sans reference"; d=""
+  else
+    d="$(python3 "$RACINE/tests/releve/compare.py" "$REF/$rel.txt" "$sortie" "$sortie.ecarts")"
+    case $? in 0) r="identique";; 1) r="ecarts";; *) r="echec";; esac
+  fi
+  printf '%s\t%s\t%s\n' "$rel" "$r" "$d" >> "$RES"
+  printf '%-14s %s %s\n' "$r" "$rel" "$d"
+done < <(figures)
 
 fin_ecran
 echo
-for source in cp1252 utf8; do
-  printf '%s :' "$source"
-  for r in identique ecarts "sans reference" echec; do
-    printf ' %s %s ;' "$(awk -F'\t' -v s="$source" -v r="$r" '$1==s && $3==r' "$RES" | wc -l)" "$r"
-  done
-  echo
+for r in identique ecarts "sans reference" echec; do
+  printf ' %s %s ;' "$(awk -F'\t' -v r="$r" '$2==r' "$RES" | wc -l)" "$r"
 done
+echo
 echo "détails : $RES"

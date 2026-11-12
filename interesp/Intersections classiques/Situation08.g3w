@@ -1,0 +1,60 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point de coordonnées (0,0,3) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (0,-3,0) dans le repère Rxyz
+Dessin de B: bleu foncé, nom au-dessous, nom à gauche
+C point de coordonnées (3,0,0) dans le repère Rxyz
+Dessin de C: bleu foncé
+D point de coordonnées (0,2,0) dans le repère Rxyz
+Dessin de D: bleu foncé, nom au-dessous, nom à gauche
+Tr polyèdre convexe de sommets ABCD
+Dessin de Tr: bleu foncé, opaque
+P1 polygone convexe de sommets ABC
+Dessin de P1: non dessiné
+I point libre dans le polygone P1
+Objet libre I, paramètres: 0.2, 0.2
+Dessin de I: rouge
+P2 polygone convexe de sommets ACD
+Dessin de P2: non dessiné
+J point libre dans le polygone P2
+Objet libre J, paramètres: 0.3, 0.3
+Dessin de J: rouge
+d128 droite (IJ)
+Dessin de d128: non dessiné
+P128 plan (BCD)
+M127 point d'intersection de la droite (IJ) et du plan BCD
+Dessin de M127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.34284410997 -0.00117333345 -0.00110252346
+Hauteur de la zone des affichages: 54
+Ah1 affichage du texte: On peut utiliser la méthode dite du plan auxiliaire:
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: Chercher X dans un plan contenant (IJ), (AIJ) par exemple, en
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Ah3 affichage du texte: commençant par chercher l'intersection de ce plan avec (BCD).
+Position de l'affichage Ah3: (4,33)
+Dessin de Ah3: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3
+Objets libres bloqués: I, J
+Objets protégés: A, B, C, D, Tr, I, J, M127, d128, P128, P1, P2, Cm0
+Objets d'accès interdit: M127, d128, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 8
+On donne un tétraèdre ABCD, un point I dans la face ABC et un
+point J dans la face ACD.
+Construire l'intersection de la droite (IJ) et du plan (BCD).
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

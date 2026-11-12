@@ -1,0 +1,63 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.1
+Rotations de Rxyz: verticale: -50 horizontale: 18 frontale: 0
+A point de coordonnées (3,-3,3) dans le repère Rxyz
+B point de coordonnées (3,3,3) dans le repère Rxyz
+C point de coordonnées (-3,3,3) dans le repère Rxyz
+D point de coordonnées (-3,-3,3) dans le repère Rxyz
+E point de coordonnées (3,-3,-3) dans le repère Rxyz
+F point de coordonnées (3,3,-3) dans le repère Rxyz
+G point de coordonnées (-3,3,-3) dans le repère Rxyz
+H point de coordonnées (-3,-3,-3) dans le repère Rxyz
+Dessin de A: bleu foncé
+Dessin de B: bleu foncé
+Dessin de C: bleu foncé
+Dessin de D: bleu foncé
+Dessin de E: bleu foncé
+Dessin de F: bleu foncé
+Dessin de G: bleu foncé
+Dessin de H: bleu foncé
+Ca polyèdre convexe de sommets ABCDEFGH
+Dessin de Ca: bleu foncé, opaque
+I point libre sur le segment [AE]
+Objet libre I, paramètre: 0.7
+Dessin de I: rouge
+d128 droite (IC)
+Dessin de d128: non dessiné
+P128 plan (BDG)
+M127 point d'intersection de la droite (IC) et du plan BDG
+Dessin de M127: non dessiné
+Cm0 (touche V) vue mémorisée
+Paramètres pour Cm0: -0.63872070732 0.20342199917 0.00288675095
+Hauteur de la zone des affichages: 70
+Ah1 affichage du texte: On peut utiliser la méthode dite du plan auxiliaire:
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: Chercher X dans un plan contenant (IC), (IGC) par exemple,
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Ah3 affichage du texte: en cherchant l'intersection du plan choisi avec (BDG).
+Position de l'affichage Ah3: (4,33)
+Dessin de Ah3: non dessiné
+Ah4 affichage du texte: Le point commun à (AC) et (BD) peut servir.
+Position de l'affichage Ah4: (4,49)
+Dessin de Ah4: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4
+Objets libres bloqués: I
+Objets protégés: A, B, C, D, E, , F, G, H, Ca, M127, d128, P128,Cm0
+Objets d'accès interdit: M127, d128, P128
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 21
+On donne un cube ABCDEFGH et un point I sur l'arête [AE].
+Construire l'intersection de la droite (IC) et du plan (BDG).
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

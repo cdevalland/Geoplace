@@ -154,6 +154,7 @@ type
     ModeFenetres:integer;{0 : onglets ; 1 : mosaïque horizontale ; 2 : mosaïque verticale}
     ItemLissage:TMenuItem;{portage : anticrénelage des figures (phase 7)}
     ItemExemples:TMenuItem;{portage : Fichier → Exemples, figures livrées avec le programme}
+    ItemInteresp:TMenuItem;{portage : Fichier → Jeu de recherches d'intersections (situations d'Interesp)}
     boutonsAactualiser:boolean;
     sansFichierRecent,avecMessage:boolean;
     largeurMessage,hauteurMessage:integer;
@@ -179,6 +180,8 @@ type
     procedure ActualiseTitresFigures;
     procedure ItemLissageClick(Sender:TObject);
     procedure ItemExemplesClick(Sender:TObject);
+    procedure ItemInterespClick(Sender:TObject);
+    procedure OuvrirFigureLivree(const dossier:string;item:TMenuItem);
     procedure RestaureGeometrie;
     procedure OuvrirFigureClick(Sender:TObject);
     function OuverturePermise(plan:boolean):boolean;
@@ -216,6 +219,7 @@ const CroixOnglet='   ×';{portage : voir OngletsFiguresMouseUp}
 {$R *.lfm}
 
 function DossierExemples:string; forward;
+function DossierInteresp:string; forward;
 
 {portage : cadre d'une figure dans ZoneFigures ; l'en-tête (nom de la figure) n'est
  visible qu'en mosaïque}
@@ -392,6 +396,11 @@ ItemExemples:=TMenuItem.Create(self);
 ItemExemples.OnClick:=ItemExemplesClick;
 ItemExemples.Visible:=DossierExemples<>'';
 Fichier.Insert(Fichier.IndexOf(OuvrirEspace)+1,ItemExemples);
+{portage : Fichier → Jeu de recherches d'intersections, juste après Exemples}
+ItemInteresp:=TMenuItem.Create(self);
+ItemInteresp.OnClick:=ItemInterespClick;
+ItemInteresp.Visible:=DossierInteresp<>'';
+Fichier.Insert(Fichier.IndexOf(ItemExemples)+1,ItemInteresp);
 {portage : « Ouvrir une figure du plan » et « … de l'espace » réunies en « Ouvrir une figure »,
  le programme choisissant Geoplan ou Geospace selon l'extension (.g2w ou .g3w)}
 OuvrirPlan.OnClick:=OuvrirFigureClick;BoutonChargerPlan.OnClick:=OuvrirFigureClick;
@@ -401,7 +410,7 @@ end;
 
 {portage : dossier des figures d'exemple livrées avec le programme, '' s'il n'y en a pas.
  Cherché par rapport à l'exécutable : ../share/geoplace/exemples (AppImage Linux),
- exemples (à côté de l'exécutable, Windows), ../exemples/utf8 (bin/ du dépôt des sources).}
+ exemples (à côté de l'exécutable, Windows), ../exemples (bin/ du dépôt des sources).}
 function DossierExemples:string;
 var base:string;
 begin
@@ -410,7 +419,23 @@ result:=base+'..'+PathDelim+'share'+PathDelim+'geoplace'+PathDelim+'exemples';
 if DirectoryExists(result) then exit(ExpandFileName(result));
 result:=base+'exemples';
 if DirectoryExists(result) then exit(ExpandFileName(result));
-result:=base+'..'+PathDelim+'exemples'+PathDelim+'utf8';
+result:=base+'..'+PathDelim+'exemples';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+result:='';
+end;
+
+{portage : dossier des situations d'Interesp (jeu de recherches d'intersections dans l'espace),
+ livré à côté des exemples : ../share/geoplace/Interesp (AppImage Linux), Interesp (à côté de
+ l'exécutable, Windows), ../interesp (bin/ du dépôt des sources) ; '' s'il n'y en a pas.}
+function DossierInteresp:string;
+var base:string;
+begin
+base:=ExtractFilePath(ExpandFileName(ParamStrUTF8(0)));
+result:=base+'..'+PathDelim+'share'+PathDelim+'geoplace'+PathDelim+'Interesp';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+result:=base+'Interesp';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+result:=base+'..'+PathDelim+'interesp';
 if DirectoryExists(result) then exit(ExpandFileName(result));
 result:='';
 end;
@@ -421,16 +446,27 @@ end;
  demande un nom, comme « Enregistrer sous », plutôt que de modifier l'exemple livré (sous Windows,
  le dossier des exemples est modifiable).}
 procedure TFenetrePrincipale.ItemExemplesClick(Sender:TObject);
+begin
+OuvrirFigureLivree(DossierExemples,ItemExemples);
+end;
+
+{portage : les situations d'Interesp s'ouvrent comme les exemples (protégées de l'écrasement)}
+procedure TFenetrePrincipale.ItemInterespClick(Sender:TObject);
+begin
+OuvrirFigureLivree(DossierInteresp,ItemInteresp);
+end;
+
+procedure TFenetrePrincipale.OuvrirFigureLivree(const dossier:string;item:TMenuItem);
 var dialogue:TOpenDialog;nom,dossierMemorise:string;
 begin
 if not changerFigure then exit;
 dialogue:=TOpenDialog.Create(nil);
 try
-  dialogue.Title:=StripHotkey(ItemExemples.Caption);
+  dialogue.Title:=StripHotkey(item.Caption);
   dialogue.Filter:=FiltreToutesCasses('Geoplan, Geospace (.g2w, .g3w)|*.g2w;*.g3w|'
     +GPphraseDeNumero(phrFigureGeoplanPourOuvrir)+' (.g2w)|*.g2w|'
     +GPphraseDeNumero(phrFigureGeospacePourOuvrir)+' (.g3w)|*.g3w');
-  dialogue.InitialDir:=DossierExemples;
+  dialogue.InitialDir:=dossier;
   dialogue.Options:=[ofFileMustExist,ofHideReadOnly,ofEnableSizing];
   if not dialogue.Execute then exit;
   nom:=dialogue.FileName;
@@ -579,6 +615,12 @@ case GPtableDesVariablesPartagees^.langueEnCours of {portage : option nouvelle, 
   Allemand:ItemExemples.caption:='&Beispiele...';
   Italien:ItemExemples.caption:='Ese&mpi...';
   else ItemExemples.caption:='E&xemples...';
+  end;
+case GPtableDesVariablesPartagees^.langueEnCours of {portage : menu nouveau, sans phrase d'origine}
+  Anglais:ItemInteresp.caption:='&Intersection search game...';
+  Allemand:ItemInteresp.caption:='Schnitt&suchspiel...';
+  Italien:ItemInteresp.caption:='&Gioco di ricerca delle intersezioni...';
+  else ItemInteresp.caption:='&Jeu de recherches d''intersections...';
   end;
 ItemLissage.checked:=AnticrenelageEcran;
 BoutonChargerPlan.hint:=StripHotkey(OuvrirPlan.caption);

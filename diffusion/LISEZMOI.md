@@ -19,7 +19,7 @@ Le script compile le programme (option `-n` pour prendre `bin/Geoplace` tel quel
 
 | Fichier | Rôle |
 |---|---|
-| `Geoplace-x86_64.AppImage` | le programme, avec Qt6, libQt6Pas, GTK 3 (dialogues natifs) et les exemples en UTF-8 (environ 42 Mo) ; se lance sans installation |
+| `Geoplace-x86_64.AppImage` | le programme, avec Qt6, libQt6Pas, GTK 3 (dialogues natifs), les exemples et les situations d'Interesp en UTF-8 (environ 42 Mo) ; se lance sans installation |
 | `integrer-geoplace.sh` | facultatif : entrée dans le menu, icône, ouverture des `.g2w`/`.g3w` par double-clic |
 
 ### Pour l'utilisateur
@@ -71,6 +71,7 @@ Résultat : `diffusion/sortie/Geoplace-windows.zip` (environ 3 Mo), qui contient
 |---|---|
 | `Geoplace.exe` | le programme (7 Mo), 32 bits, interface native de Windows : aucune DLL à livrer |
 | `exemples/` | les figures d'exemple en UTF-8 (menu **Fichier → Exemples…**) |
+| `Interesp/` | les situations d'Interesp en UTF-8 (menu **Fichier → Jeu de recherches d'intersections…**) |
 | `LISEZMOI.txt` | mode d'emploi pour l'utilisateur (`diffusion/windows/LISEZMOI.txt`) |
 | `Licence_CeCILL_V2.1-fr.txt` | la licence |
 
@@ -86,6 +87,6 @@ Décompresser le zip où l'on veut (Documents, clé USB) et lancer `Geoplace.exe
 ### Vérifié sous wine 9.0 (09/11/2026)
 
 - lancement du `.exe` du zip, figures du plan et de l'espace, menu **Fichier → Exemples…** ;
-- relevé des valeurs calculées (`tests/releve.sh portage -w`) sur les 209 exemples, en `cp1252` et en `utf8` : tous s'ouvrent (sauf `Pick.g2w`, trop long, comme sous Linux). Les écarts avec la version d'origine viennent tous de deux causes connues : la zone de dessin, plus haute de 6 pixels sous wine (cadre 1278×931 au lieu de 1278×925), d'où des bornes de repères différentes ; et les restes de mémoire recopiés dans certains objets (sans effet sur le dessin). Aucun écart de calcul.
+- relevé des valeurs calculées (`tests/releve.sh portage -w`) sur les 209 exemples, alors en `cp1252` et en `utf8` : tous s'ouvrent (sauf `Pick.g2w`, trop long, comme sous Linux). Les écarts avec la version d'origine viennent tous de deux causes connues : la zone de dessin, plus haute de 6 pixels sous wine (cadre 1278×931 au lieu de 1278×925), d'où des bornes de repères différentes ; et les restes de mémoire recopiés dans certains objets (sans effet sur le dessin). Aucun écart de calcul.
 
 Non vérifié : un vrai Windows (polices, impression, dialogues, avertissement SmartScreen). À faire essayer par un collègue.

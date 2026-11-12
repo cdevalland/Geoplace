@@ -86,7 +86,7 @@ L'exe se lance (`wine GeoplanGeospace.exe fichier.g3w`) : fenêtre « Geoplan-Ge
 | `src/espace/` | ex-`Sources/ge` (Geospace) avec `Geospace.dpr/.dof/.cfg/.res`, `gecursor.res` |
 | `src/appli/` | ex-`Sources/gg` (coquille) avec `GeoplanGeospace.dpr/.dof/.cfg/.res` |
 | `reference-windows/` | ex-`Éxecutables/compilés avec complexes (codage non valide)/`, avec un `LISEZMOI.md` |
-| `exemples/utf8/`, `exemples/cp1252/` | ex-`Exemples UTF8/` et ex-`Exemples encodage originel/` |
+| `exemples/` | ex-`Exemples UTF8/` (d'abord `exemples/utf8/`, à côté de `exemples/cp1252/`, ex-`Exemples encodage originel/`, supprimé le 12/11/2026 : les tests convertissent les figures en CP1252 à la volée) |
 
 - **Retirés** de l'arbre, mais récupérables par `git checkout origine -- <chemin>` :
   - les sources 2004 ;
@@ -177,7 +177,7 @@ Liste prévue initialement (à jour dans l'inventaire) :
 
 Lancement :
 ```bash
-bin/GeoplanGeospace exemples/utf8/Plan/Exemple1Plan/LOSANGE.G2W
+bin/GeoplanGeospace exemples/Plan/Exemple1Plan/LOSANGE.G2W
 ```
 
 - But : **un exécutable Linux qui se lance, ouvre un `.g2w` et l'affiche**, même imparfaitement.

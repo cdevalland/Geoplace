@@ -15,6 +15,10 @@ et lancer Geoplace.exe.
 Les figures d'exemple sont dans le dossier « exemples », ouvert directement par
 le menu Fichier > Exemples...
 
+Les 54 situations du jeu de recherches d'intersections dans l'espace (Interesp)
+sont dans le dossier « Interesp », ouvert directement par le menu
+Fichier > Jeu de recherches d'intersections...
+
 Premier lancement
 -----------------
 Le programme n'est pas signé : Windows peut afficher « Windows a protégé votre

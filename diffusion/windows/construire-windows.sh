@@ -78,7 +78,8 @@ NOM=Geoplace
 DOSSIER="$SORTIE/windows/$NOM"
 rm -rf "$SORTIE/windows"; mkdir -p "$DOSSIER"
 cp "$RACINE/bin/Geoplace.exe" "$DOSSIER/"
-cp -r "$RACINE/exemples/utf8" "$DOSSIER/exemples"   # menu Fichier → Exemples
+cp -r "$RACINE/exemples" "$DOSSIER/exemples"   # menu Fichier → Exemples
+cp -r "$RACINE/interesp" "$DOSSIER/Interesp"   # menu Fichier → Jeu de recherches d'intersections
 cp -r "$RACINE/aide" "$DOSSIER/aide"               # menu Aide (pages HTML)
 cp "$RACINE/Licence_CeCILL_V2.1-fr.txt" "$DOSSIER/"
 cp "$RACINE/diffusion/windows/LISEZMOI.txt" "$DOSSIER/"

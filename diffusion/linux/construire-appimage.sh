@@ -53,8 +53,11 @@ cp "$LINUX/geoplace-128.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/geopl
 cp "$LINUX/geoplace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplace.xml"
 # figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplace/exemples)
 mkdir -p "$APPDIR/usr/share/geoplace"
-cp -r "$RACINE/exemples/utf8" "$APPDIR/usr/share/geoplace/exemples"
+cp -r "$RACINE/exemples" "$APPDIR/usr/share/geoplace/exemples"
 chmod -R a-x+X "$APPDIR/usr/share/geoplace/exemples"  # des figures, pas des programmes
+# situations d'Interesp (menu Fichier → Jeu de recherches d'intersections, ../share/geoplace/Interesp)
+cp -r "$RACINE/interesp" "$APPDIR/usr/share/geoplace/Interesp"
+chmod -R a-x+X "$APPDIR/usr/share/geoplace/Interesp"
 # aide en HTML (menu Aide, cherchée dans ../share/geoplace/aide)
 cp -r "$RACINE/aide" "$APPDIR/usr/share/geoplace/aide"
 chmod -R a-x+X "$APPDIR/usr/share/geoplace/aide"

@@ -1,0 +1,57 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+A point de coordonnées (0,0,3) dans le repère Rxyz
+Dessin de A: bleu foncé
+B point de coordonnées (0,-3,0) dans le repère Rxyz
+Dessin de B: bleu foncé, nom au-dessous, nom à gauche
+C point de coordonnées (3,0,0) dans le repère Rxyz
+Dessin de C: bleu foncé
+D point de coordonnées (0,2,0) dans le repère Rxyz
+Dessin de D: bleu foncé, nom au-dessous, nom à gauche
+Tr polyèdre convexe de sommets ABCD
+Dessin de Tr: bleu foncé, opaque
+I point libre sur le segment [AB]
+Objet libre I, paramètre: 0.2
+Dessin de I: rouge
+J point libre sur le segment [AC]
+Objet libre J, paramètre: 0.5
+Dessin de J: rouge
+K point libre sur le segment [AD]
+Objet libre K, paramètre: 0.8
+Dessin de K: rouge
+P128 plan (IJK)
+P129 plan (BCD)
+D127 droite d'intersection des plans IJK et BCD
+Dessin de D127: non dessiné
+Cm0 (touche U) vue mémorisée
+Paramètres pour Cm0: -0.34095692996 -0.00274157385 -0.00327307979
+Cm1 (touche V) vue mémorisée
+Paramètres pour Cm1: 0.00783100945 -0.32468357368 0.06669864633
+Hauteur de la zone des affichages: 38
+Ah1 affichage du texte: On peut créer un point commun aux deux plans en utilisant, par exemple,
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: dans le plan (ABC), l'intersection de (IJ) et (BC) (cf situation 1).
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2
+Objets libres bloqués: I, J, K
+Objets protégés: A, B, C, D, Tr, I, J, K, D127, P128, P129, Cm0, Cm1
+Objets d'accès interdit: D127, P128, P129
+Parties cachées en pointillé
+Interdire la création des objets non valides
+Options interdites: 2-1-4,2-1-11-12,2-2-1-5
+Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Exercices classiques d'intersections - situation 2
+On donne un tétraèdre ABCD, un point I sur l'arête [AB], un point J
+sur l'arête [AC] et un point K sur l'arête [AD].
+Construire l'intersection des plans (IJK) et (BCD).
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

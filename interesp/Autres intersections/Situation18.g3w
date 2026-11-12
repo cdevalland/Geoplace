@@ -1,0 +1,41 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -20 horizontale: 25 frontale: 0
+Repère Rxyz affiché
+Dessin de o: bleu foncé
+Dessin de ox: non dessiné
+Dessin de oy: non dessiné
+Dessin de oz: non dessiné
+S sphère de centre o et de rayon 2 (unité de longueur Uxyz)
+Dessin de S: bleu foncé
+Hauteur de la zone des affichages: 86
+Ah1 affichage du texte: Il y a une infinité de solutions, il suffit d'en créer une.
+Position de l'affichage Ah1: (4,1)
+Dessin de Ah1: non dessiné
+Ah2 affichage du texte: Il y a aussi plusieurs méthodes. Voici des pistes :
+Position de l'affichage Ah2: (4,17)
+Dessin de Ah2: non dessiné
+Ah3 affichage du texte: Utiliser deux points de la sphère distants de 2....ou...
+Position de l'affichage Ah3: (4,33)
+Dessin de Ah3: non dessiné
+Ah4 affichage du texte: Calculer la distance du centre de la sphère au plan d'un cercle
+Position de l'affichage Ah4: (4,49)
+Dessin de Ah4: non dessiné
+Ah5 affichage du texte: solution.
+Position de l'affichage Ah5: (4,65)
+Dessin de Ah5: non dessiné
+Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4,Ah5
+Objets protégés: S
+Interdire la création des objets non valides
+Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
+Options interdites: 3-8,3-9,3-10,5-2,5-3
+Options interdites: 5-9,5-10,5-11,5-12,6-4
+Démarrer en affichant le commentaire
+
+Commentaire
+Autres constructions - situation 18
+On donne une sphère S de centre o et de rayon 2.
+Créer sur S un cercle de rayon 1.
+Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).

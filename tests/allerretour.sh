@@ -5,9 +5,10 @@
 #
 # Chaque exemple est ouvert par la version Lazarus (bin/Geoplace) puis aussitôt réenregistré
 # sans rien toucher (variable d'environnement GEOPLACE_RESAUVER, voir GfenPrin.ResauveEtQuitte).
-# On le fait deux fois : depuis l'original en CP1252 (exemples/cp1252, les fichiers des
-# utilisateurs) et depuis sa version UTF-8 (exemples/utf8). Le portage enregistre en UTF-8 ;
-# le fichier attendu est donc l'exemple de exemples/utf8.
+# Figures : exemples/ et interesp/, en UTF-8 (voir tests/figures.sh). Chacune est ouverte deux
+# fois : telle quelle (source utf8) et convertie en CP1252 (source cp1252), comme les fichiers
+# enregistrés par la version d'origine. Le portage enregistre en UTF-8 : le fichier attendu est
+# la figure elle-même.
 #
 # Résultat par fichier, dans DOSSIER/resultats.tsv :
 #   identique      octet pour octet
@@ -35,12 +36,14 @@ RES="$DOSSIER/resultats.tsv"
 printf 'source\texemple\trésultat\tdétail\n' > "$RES"
 declare -A total
 
+. "$RACINE/tests/figures.sh"
+CP="$(mktemp -d)"
 for source in cp1252 utf8; do
-  SRC="$RACINE/exemples/$source"
   while IFS= read -r -d '' f; do
-    rel="${f#$SRC/}"
+    rel="$(relatif "$f")"
     [ -n "$FILTRE" ] && [[ "$rel" != *"$FILTRE"* ]] && continue
-    attendu="$RACINE/exemples/utf8/$rel"
+    attendu="$f"
+    [ $source = cp1252 ] && f="$(en_cp1252 "$f" "$CP")"
     sortie="$DOSSIER/$source/$rel"
     mkdir -p "$(dirname "$sortie")"; rm -f "$sortie" "$sortie.diff"
     ( cd "$RACINE" && QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME="$DOSSIER/.config" GEOPLACE_INSTANCE_UNIQUE=0 \
@@ -61,8 +64,10 @@ for source in cp1252 utf8; do
     total[$source,$r]=$(( ${total[$source,$r]:-0} + 1 ))
     printf '%s\t%s\t%s\t%s\n' "$source" "$rel" "$r" "$d" >> "$RES"
     printf '%-7s %-14s %s %s\n' "$source" "$r" "$rel" "$d"
-  done < <(find "$SRC" -type f \( -iname '*.g2w' -o -iname '*.g3w' \) -print0 | sort -z)
+    [ $source = cp1252 ] && rm -f "$f"
+  done < <(figures)
 done
+rmdir "$CP"
 
 [ -n "$XVFB" ] && kill "$XVFB" 2>/dev/null
 echo

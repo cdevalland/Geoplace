@@ -8,7 +8,7 @@ Décision du projet : « à l'identique » signifie **calculs et comportement id
 |---|---|
 | `captures.sh` | ouvre chaque exemple dans un écran virtuel (Xvfb 1280×1024), figure en plein écran, et capture l'écran |
 | `galerie.py` | compare référence et portage, écrit `sortie/galerie.html` (côte à côte, image de différence, taux) |
-| `reference/` | **captures de référence** de la version Windows d'origine (wine, `exemples/cp1252/`), versionnées |
+| `reference/` | **captures de référence** de la version Windows d'origine (wine, `exemples/` convertis en CP1252), versionnées |
 | `sortie/` | captures du portage, différences, galerie : **non versionné**, régénéré à chaque fois |
 
 ```bash
@@ -43,14 +43,14 @@ GEOPLACE_WINEPREFIX=/tmp/wine-geoplace tests/captures.sh reference
 
 Deux pièges de la version d'origine :
 - **le chemin du fichier doit être au format Windows** (`Z:\home\…`) : elle cherche des `\` et boucle indéfiniment sur un chemin en `/` ;
-- **elle lit du CP1252**, donc les exemples de `exemples/cp1252/`.
+- **elle ne lit que du CP1252** : les scripts lui donnent chaque figure convertie à la volée (`iconv`, fonction `en_cp1252` de `tests/figures.sh`). Les figures du dépôt sont toutes en UTF-8 ; convertie ainsi, chacune redonne à l'octet près le fichier CP1252 d'origine (aux octets NUL de fin près).
 
 ### Lecture du fichier `etat.tsv`
 Pour chaque exemple, `etat.tsv` liste les fenêtres apparues en plus de la fenêtre principale. Ce sont généralement des boîtes d'erreur, par exemple « Range check error » côté portage : à examiner en priorité.
 
 ## Aller-retour lecture → écriture
 
-`allerretour.sh` ouvre chaque exemple avec le portage et le réenregistre aussitôt, sans rien toucher, puis compare le fichier obtenu à l'exemple de `exemples/utf8/` (le portage enregistre en UTF-8). Chaque exemple est ouvert deux fois : depuis `exemples/cp1252/` (fichiers des utilisateurs de la version d'origine) et depuis `exemples/utf8/`.
+`allerretour.sh` ouvre chaque exemple avec le portage et le réenregistre aussitôt, sans rien toucher, puis compare le fichier obtenu à l'exemple lui-même (le portage enregistre en UTF-8). Les figures sont celles de `exemples/` et de `interesp/`. Chacune est ouverte deux fois : telle quelle, en UTF-8, et convertie en CP1252, comme les fichiers des utilisateurs de la version d'origine.
 
 ```bash
 tests/allerretour.sh                  # environ 15 min pour les 420 ouvertures
@@ -111,14 +111,14 @@ Puis, avec wine :
 RELEVEREF=/tmp/fpc-win32/releveref.exe tests/releve.sh reference
 ```
 
-Chaque exemple de `exemples/cp1252/` est relevé deux fois ; les valeurs qui changent d'une fois à l'autre (objets aléatoires) sont notées `*` (`releve/fusionne.py`). Avant chaque relevé, la figure est dessinée une fois et les messages de la DLL sont traités pendant 1,5 s, comme dans l'exécutable d'origine. Environ 1 h.
+Chaque figure de `exemples/` et de `interesp/`, convertie en CP1252, est relevée deux fois ; les valeurs qui changent d'une fois à l'autre (objets aléatoires) sont notées `*` (`releve/fusionne.py`). Avant chaque relevé, la figure est dessinée une fois et les messages de la DLL sont traités pendant 1,5 s, comme dans l'exécutable d'origine. Environ 1 h.
 
 ### Résultats
-Au 08/11/2026, pour chaque codage : **201 exemples identiques**, 7 avec écarts, 1 échec attendu (`Pick.g2w`, « Phrase incorrecte » comme dans l'original). Les relevés CP1252 et UTF-8 du portage sont identiques.
+Au 08/11/2026, pour chaque codage : **201 exemples identiques**, 7 avec écarts, 1 échec attendu (`Pick.g2w`, « Phrase incorrecte » comme dans l'original). Les relevés CP1252 et UTF-8 du portage étaient identiques : depuis le 12/11/2026, le portage n'est plus relevé que sur les figures en UTF-8 (la lecture du CP1252 reste vérifiée par l'aller-retour).
 
 Écarts restants :
 - `REFRACT.G2W` : l'arc `c5` est hors service dans l'original, valide dans le portage. Son extrémité est exactement à l'opposé de l'origine sur le cercle, et `anglePourArc` calcule `arccos(-1)` à l'arrondi près. L'original calcule en précision étendue (80 bits) et obtient un peu moins de -1 : `arccos` échoue. Le portage, en double précision (64 bits), obtient -1 et trace l'arc. Même cause pour `c6` (angle 1,2·10⁻⁶ ° contre 0). Différence de précision du processeur, non corrigée.
-- `LATITUDE.G3W` : les réels des segments désignés par leurs extrémités (« Segment [oA] », `oE`, `b5b7`, `b6b7`) valent 0 dans l'original, « 4 0 88 … » dans le portage. Le moteur ne calcule pas ces réels : il y recopie le tableau `coef` du bloc d'analyse de la ligne, alloué par `new` sans mise à zéro, donc ce qui reste en mémoire de la ligne précédente. Le dessin d'un tel segment n'utilise que ses extrémités : aucun effet visible. Les deux gestionnaires de mémoire (Delphi, FPC) redonnent en général le même bloc d'une ligne à l'autre, d'où les mêmes restes dans 200 exemples ; ici seulement ils divergent (de même pour le segment `[IJ]` de `InterespClassiques/Situation13.g3w` : 3 dans l'original, 0 dans le portage). Mettre le bloc à zéro a été essayé : LATITUDE devient identique, mais 47 autres exemples, où l'original garde ces restes, ne le sont plus. Non corrigé.
+- `LATITUDE.G3W` : les réels des segments désignés par leurs extrémités (« Segment [oA] », `oE`, `b5b7`, `b6b7`) valent 0 dans l'original, « 4 0 88 … » dans le portage. Le moteur ne calcule pas ces réels : il y recopie le tableau `coef` du bloc d'analyse de la ligne, alloué par `new` sans mise à zéro, donc ce qui reste en mémoire de la ligne précédente. Le dessin d'un tel segment n'utilise que ses extrémités : aucun effet visible. Les deux gestionnaires de mémoire (Delphi, FPC) redonnent en général le même bloc d'une ligne à l'autre, d'où les mêmes restes dans 200 exemples ; ici seulement ils divergent (de même pour le segment `[IJ]` de `Interesp/Intersections classiques/Situation13.g3w` : 3 dans l'original, 0 dans le portage). Mettre le bloc à zéro a été essayé : LATITUDE devient identique, mais 47 autres exemples, où l'original garde ces restes, ne le sont plus. Non corrigé.
 - Réels de travail, sans effet sur la figure : dernier point calculé d'une courbe (`CBEPARAM` C, `KosCinEspace` L), dernière valeur d'une fonction (`SurfaceRevolution` f), mémoire des commandes (`VILLARC` Cm5, `VitreDurer_Espace` Cm0 et Cm1, qui partagent la case d'objets hors service tirés au hasard).
 
 Défaut du portage trouvé par le relevé et corrigé : les champs `nuModele`, `nuFonction`, `numCauseHS` et `numeroAimant` des objets prédéfinis (repère, axes…) n'étaient jamais initialisés (`gpfrigo`, `gefrigo`). Sous Delphi, une figure neuve était toujours remplie de zéros ; avec FPC, selon la mémoire réutilisée, un faux numéro de modèle provoquait une « Range check error » à l'ouverture (`ProgLin`, `CubEau2.g3w`, `PaysageSinusoidal`).

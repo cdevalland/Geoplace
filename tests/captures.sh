@@ -1,8 +1,9 @@
 #!/bin/bash
 # Captures d'écran des exemples, pour les tests de non-régression (phase 9).
 #
-#   tests/captures.sh reference  : version Windows d'origine sous wine, exemples/cp1252  -> tests/reference/
-#   tests/captures.sh portage    : version Lazarus (bin/Geoplace), exemples/utf8 -> tests/sortie/portage/
+#   tests/captures.sh reference  : version Windows d'origine sous wine, exemples/ convertis en CP1252
+#                                  (elle ne lit que ce codage, voir tests/figures.sh) -> tests/reference/
+#   tests/captures.sh portage    : version Lazarus (bin/Geoplace), exemples/ -> tests/sortie/portage/
 #   options : -f FILTRE (sous-chaîne du chemin de l'exemple), -l LISTE (fichier : un exemple par ligne,
 #             met à jour leurs lignes dans etat.tsv), -d DISPLAY (défaut :97 / :98),
 #             -o DOSSIER (portage : dossier des captures, défaut tests/sortie/portage)
@@ -26,8 +27,8 @@ FILTRE=""; ECRAN=""; LISTE=""; DOSSIER=""
 while getopts "f:d:l:o:" o; do case $o in f) FILTRE="$OPTARG";; d) ECRAN="$OPTARG";; l) LISTE="$OPTARG";; o) DOSSIER="$OPTARG";; esac; done
 
 case "$MODE" in
-  reference) SOURCE="$RACINE/exemples/cp1252"; SORTIE="$RACINE/tests/reference"; ECRAN="${ECRAN:-:98}";;
-  portage)   SOURCE="$RACINE/exemples/utf8";   SORTIE="${DOSSIER:-$RACINE/tests/sortie/portage}"; ECRAN="${ECRAN:-:97}";;
+  reference) SOURCE="$RACINE/exemples"; SORTIE="$RACINE/tests/reference"; ECRAN="${ECRAN:-:98}";;
+  portage)   SOURCE="$RACINE/exemples";   SORTIE="${DOSSIER:-$RACINE/tests/sortie/portage}"; ECRAN="${ECRAN:-:97}";;
   *) echo "usage : $0 reference|portage [-f filtre] [-d :N]"; exit 1;;
 esac
 mkdir -p "$SORTIE"
@@ -85,6 +86,8 @@ capture_portage() {
   kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null; sleep 1
 }
 
+. "$RACINE/tests/figures.sh"
+CP="$(mktemp -d)"
 n=0
 while IFS= read -r -d '' f; do
   rel="${f#$SOURCE/}"
@@ -92,7 +95,8 @@ while IFS= read -r -d '' f; do
   [ -n "$LISTE" ] && ! grep -q -x -F "$rel" "$LISTE" && continue
   img="$SORTIE/$(echo "$rel" | sed 's|/|__|g').png"
   n=$((n+1)); printf '%3d %s\n' "$n" "$rel"
-  if [ "$MODE" = reference ]; then extra=$(capture_reference "$f" "$img"); else extra=$(capture_portage "$f" "$img"); fi
+  if [ "$MODE" = reference ]; then f="$(en_cp1252 "$f" "$CP")"; extra=$(capture_reference "$f" "$img"); rm -f "$f"; else extra=$(capture_portage "$f" "$img"); fi
   printf '%s\t%s\n' "$rel" "$extra" >> "$ETAT"
 done < <(find "$SOURCE" -type f \( -iname '*.g2w' -o -iname '*.g3w' \) -print0 | sort -z)
+rmdir "$CP"
 echo "$n captures dans $SORTIE"
