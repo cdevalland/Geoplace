@@ -1542,6 +1542,10 @@ if historiqueEnCours then dernierAdessiner:=listeHistorique[posDansListeHistoriq
 {zone des affichages}
 yCloisonMemo:=yCloison;
 if not IlyaUnAffichageAdessiner(fig) then Ycloison:=0;
+{portage : sans affichage visible (aide cachée par la touche A…), la zone des affichages n'est
+ pas dessinée, mais les cadres de découpage avaient été calculés avec elle : le haut de la
+ figure était coupé sur la hauteur de la zone (bande blanche). Cadres recalculés sans elle.}
+if Ycloison<>yCloisonMemo then calculeCadresEcran(fig);
 if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
   for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
 	 then dessineObjet(fig,i);
@@ -1654,7 +1658,7 @@ if impressionEncours then begin
 	calculeCadresEcran(fig);
 end;
 rendCrayon(fig);
-yCloison:=yCloisonMemo;
+if yCloison<>yCloisonMemo then begin yCloison:=yCloisonMemo;calculeCadresEcran(fig);end;
 GPtableDesVariablesPartagees^.fondNoirDansGeoplace:=fondNoirMemo;
 couleurFond:=couleurFondMemo;
 if copieEnCours then setSaveDCautorise(true);

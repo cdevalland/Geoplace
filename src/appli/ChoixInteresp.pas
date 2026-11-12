@@ -39,9 +39,8 @@ const
   Ecart = 8;
 
 type
-  { Case d'une vignette. L'image est lue et dessinée par BGRABitmap, et non par un TImage : sous
-    Windows, après l'affichage de vignettes PNG par des TImage, les figures ouvertes ensuite ne
-    prenaient plus la taille de leur fenêtre (constaté sous wine). }
+  { Case d'une vignette, lue et dessinée par BGRABitmap (proportions gardées si l'écran
+    agrandit les cases). }
   TVignette = class(TGraphicControl)
   private
     FImage: TBGRABitmap;

@@ -234,6 +234,10 @@ begin with fig^ do begin LargCadre:=491;HautCadre:=263;initPointeursAnil(fig);co
 tempsActif:=false;erreur:=false;nomFigure:='';figureMere:=fig;
 fournitureDeTexteEnCours:=false;texteFaux:=nil;TX:='';CHEX:='';
 NomFichierImage:='';bitmapDeFond:=nil;
+fenetreControle:=0;fenetreInterne:=0;{portage : comme dans gpfrigo. Non initialisés, ils gardaient
+ ce qui restait en mémoire ; figureDeGeoplace (fenetreControle=0) devenait faux au hasard des
+ allocations (réouverture d'une figure, vignettes) et la figure se dessinait comme dans Geospace
+ seul : taille de création (491 x 263), cadre bleu, sans suivre la taille de la fenêtre.}
 planIsoleDeFaceParDefaut:=true;menuFigure:=0;
 reInitFigure(fig);end;end;
 {-----------------------------------------------------------------}
