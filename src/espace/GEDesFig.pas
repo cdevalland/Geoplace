@@ -38,7 +38,7 @@ unit GEDesFig;
 interface
 uses LCLIntf, LCLType, LMessages,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin, SurfaceBGRA;
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin, SurfaceBGRA, LazUTF8;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}
@@ -1504,20 +1504,65 @@ Rgn:=createRectRgn(X,Y,W+X,H+Y);if Rgn<>0 then selectclipRgn(DC,Rgn);
 deleteObject(Rgn);
 end;end;
 {-----------------------------------------------------------------}
-{portage : zone des affichages tassée, pour les situations d'Interesp (affichagesTasses), où
- l'énoncé (touche E) et l'aide (touche A) sont des affichages placés l'un sous l'autre. Dans
- Geospace, chaque affichage a une position fixe et la zone une hauteur fixe : un affichage caché
- laisse un blanc. Ici, les affichages visibles remontent de la hauteur des affichages cachés situés
- au-dessus d'eux, et la zone perd la hauteur de tous les affichages cachés (rien de visible : plus
- de zone). La hauteur d'un affichage est l'écart avec le suivant (le dernier : l'écart avec le
- précédent). Les positions et la hauteur lues dans la figure (CR, yCloisonRef) ne changent pas :
- seules changent celles de l'écran (yH des éléments à dessiner, yCloison), qui servent aussi aux
- clics.}
+{portage : zone des affichages en paragraphes, pour les situations d'Interesp (affichagesTasses),
+ où l'énoncé (touche E) et l'aide (touche A) sont des affichages placés l'un sous l'autre, coupés
+ à la ligne pour les écrans de l'époque. Dans Geospace, chaque affichage a une position fixe et la
+ zone une hauteur fixe : un affichage caché laisse un blanc, et le texte n'occupe que la largeur
+ de l'époque. Ici :
+ - les affichages visibles, pris de haut en bas, sont recollés en paragraphes : un affichage qui
+   ne se termine pas par « . », « : », « ? » ou « ! » continue dans le suivant (un affichage caché
+   termine aussi le paragraphe ; un affichage mis en forme, avec « \ », reste une ligne seule) ;
+ - chaque paragraphe est recoupé entre deux mots selon la largeur de la fenêtre (police à pas
+   fixe : largeur = nombre de caractères × larg) ; un texte affiché ne dépassant pas 160 octets
+   (type mot), une ligne n'en dépasse pas non plus ;
+ - les lignes se suivent à partir de la position du premier affichage, au pas de 16 pixels des
+   figures (48 en « voir de loin »), et la zone prend leur hauteur (rien de visible : plus de
+   zone), sans dépasser la fenêtre moins 60 pixels.
+ Les lignes sont rangées dans lignesBande et dessinées par DessineFigure. Les textes, les positions
+ et la hauteur lus dans la figure (CR, yCloisonRef) ne changent pas, et sont ceux qui sont
+ enregistrés : seuls changent ceux de l'écran (yH des éléments à dessiner, yCloison).}
+const maxLignesBande=255;
+var lignesBande:array[1..maxLignesBande] of record num:byte;y:integer;texte:mot;end;
+	nbLignesBande:integer=0;
+
 procedure tasseAffichages(fig:PfigureGeospace);
+const octetsMax=sizeof(mot)-1;
 var liste:array[1..255] of byte;ys:array[1..255] of integer;
-	n,k,j,y,etendue,decalage,hauteur:integer;i,t:byte;visible:boolean;
+	n,k,j,y,y0,pas,largeurCar,maxCar,hauteur,yParagraphe:integer;i,t,premier:byte;
+	paragraphe:string;
+	procedure ajouteLigne(const ligne:string);
+	begin if nbLignesBande>=maxLignesBande then exit;inc(nbLignesBande);
+	with lignesBande[nbLignesBande] do begin num:=premier;texte:=ligne;
+		y:=y0+(nbLignesBande-1)*pas;if y<2 then y:=2;end;end;
+	function tient(const ligne:string):boolean;
+	begin result:=(UTF8Length(ligne)<=maxCar)and(length(ligne)<=octetsMax);end;
+	procedure coupeParagraphe;
+	var p,q:integer;ligne,essai,leMot,morceau:string;
+	begin if paragraphe='' then exit;
+	ligne:='';p:=1;
+	while p<=length(paragraphe) do begin
+		while (p<=length(paragraphe))and(paragraphe[p]=' ') do inc(p);
+		q:=p;while (q<=length(paragraphe))and(paragraphe[q]<>' ') do inc(q);
+		leMot:=copy(paragraphe,p,q-p);p:=q;
+		if leMot='' then break;
+		if ligne='' then essai:=leMot else essai:=ligne+' '+leMot;
+		if tient(essai) then ligne:=essai
+		else begin
+			if ligne<>'' then ajouteLigne(ligne);
+			ligne:=leMot;
+			while not tient(ligne) do begin {mot plus long qu'une ligne}
+				morceau:=UTF8Copy(ligne,1,maxCar);
+				while length(morceau)>octetsMax do morceau:=UTF8Copy(morceau,1,UTF8Length(morceau)-1);
+				ajouteLigne(morceau);delete(ligne,1,length(morceau));
+				end;
+			end;
+		end;
+	if ligne<>'' then ajouteLigne(ligne);
+	paragraphe:='';
+	end;
 begin with fig^,PblocDessin(blocAdessiner)^ do begin
 if not affichagesTasses then exit;
+nbLignesBande:=0;
 n:=0;
 for i:=premOC to NbOC do if OC[i].genre=ge_affichage then begin
 	inc(n);liste[n]:=i;ys[n]:=round(CR2(i));j:=n;
@@ -1525,15 +1570,34 @@ for i:=premOC to NbOC do if OC[i].genre=ge_affichage then begin
 		t:=liste[j];liste[j]:=liste[j-1];liste[j-1]:=t;
 		y:=ys[j];ys[j]:=ys[j-1];ys[j-1]:=y;dec(j);end;
 	end;
-decalage:=0;visible:=false;
+if n>0 then y0:=ys[1] else y0:=1;
+if AvoirDeLoin then pas:=48 else pas:=16;
+if AvoirDeLoin then SetFontTailleEtType(TailleGeante,gras) else SetFontTailleEtType(TailleNormale,normal);
+largeurCar:=larg;if largeurCar<1 then largeurCar:=8;
+SetFontTailleEtType(TailleNormale,normal);
+paragraphe:='';premier:=0;maxCar:=10;yParagraphe:=y0;
 for k:=1 to n do begin i:=liste[k];
-	if k<n then etendue:=ys[k+1]-ys[k] else if n>1 then etendue:=ys[k]-ys[k-1]
-	else etendue:=yCloisonRef-ys[k];
-	if (EL[i]<>nil)and OC[i].GD.Adessiner then begin visible:=true;
-		y:=ys[k]-decalage;if y<2 then y:=2;PaffichageAdessiner(EL[i])^.yH:=y;end
-	else inc(decalage,etendue);
+	if (EL[i]<>nil)and OC[i].GD.Adessiner then with PaffichageAdessiner(EL[i])^ do begin
+		if pos('\',texteAafficher)>0 then begin {mis en forme : ligne seule, telle quelle}
+			coupeParagraphe;premier:=i;yH:=y0+nbLignesBande*pas;ajouteLigne(texteAafficher);end
+		else begin
+			if paragraphe='' then begin premier:=i;yParagraphe:=y0+nbLignesBande*pas;
+				maxCar:=(largCadre-xG-4) div largeurCar;if maxCar<10 then maxCar:=10;end;
+			yH:=yParagraphe;
+			if paragraphe='' then paragraphe:=Trim(texteAafficher)
+				else paragraphe:=paragraphe+' '+Trim(texteAafficher);
+			if (paragraphe<>'')and(paragraphe[length(paragraphe)] in ['.',':','?','!']) then
+				coupeParagraphe;
+			end;
+		if yH<2 then yH:=2;
+		end
+	else coupeParagraphe;
 	end;
-if visible then hauteur:=yCloisonRef-decalage else hauteur:=0;
+coupeParagraphe;
+if nbLignesBande>0 then begin hauteur:=y0+nbLignesBande*pas+5;
+	if (hautCadre>120)and(hauteur>hautCadre-60) then hauteur:=hautCadre-60;
+	end
+else hauteur:=0;
 if hauteur<>yCloison then begin yCloison:=hauteur;calculeCadresEcran(fig);end;
 end;end;
 {-----------------------------------------------------------------}
@@ -1562,7 +1626,7 @@ end;end;
 procedure DessineFigure(fig:PfigureGeospace);
 var i:byte;rh,rv:integer;dernierAdessiner:byte;
 	yCloisonMemo:integer;
-	avecMemo:boolean;cle:string;
+	avecMemo:boolean;cle:string;k,memoY:integer;memoTexte:mot;
 	FondNoirMemo:boolean;
 	couleurFondMemo:TcolorRef;oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
   theLogBrush:TlogBrush;ColTexte:integer;TypTexte,typExp:FontType;
@@ -1611,7 +1675,14 @@ if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
   if avecMemo and(memoBande<>nil)and(cle=cleMemoBande) then
   	bitblt(DC,0,0,memoBande.Bitmap.Width,memoBande.Bitmap.Height,memoBande,0,0,SRCcopy)
   else begin
-  	for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
+  	if affichagesTasses then {lignes calculées par tasseAffichages}
+  		for k:=1 to nbLignesBande do with lignesBande[k] do
+  			if EL[num]<>nil then with PaffichageAdessiner(EL[num])^ do begin
+  			memoTexte:=texteAafficher;memoY:=yH;texteAafficher:=texte;yH:=y;
+  			dessineObjet(fig,num);
+  			texteAafficher:=memoTexte;yH:=memoY;
+  			end
+  	else for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
 	 		then dessineObjet(fig,i);
     if avecMemo then begin
     	if (memoBande=nil)or(memoBande.Bitmap.Width<>TSurfaceBGRA(DC).Bitmap.Width)
