@@ -660,7 +660,7 @@ begin with fig^,ligneEpluchee^ do begin hau:=20;
 calculValeurDonnee(fig,donneesEnOrdre[1],niveauControleLigne,hau,codeErreurLigne);
 if hau<4 then hau:=4;if hau>hautCadre-10 then hau:=hautCadre-10;
 if codeErreurLigne<>0 then afficheMessageErreurN(codeErreurLigne)
-else yCloison:=round(hau);
+else begin yCloison:=round(hau);yCloisonRef:=yCloison;end;
 if AredessinerLigne and(codeErreurLigne=0) then redessineBrutal(fig);
 end;end;
 {-----------------------------------------------------------------}

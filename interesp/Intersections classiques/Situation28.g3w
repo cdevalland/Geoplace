@@ -28,12 +28,19 @@ M127 point d'intersection de la droite (AG) et du plan EHB
 Dessin de M127: non dessiné
 Cm0 (touche V) vue mémorisée
 Paramètres pour Cm0: -0.39945164304 0.37072158248 0.02063024553
-Hauteur de la zone des affichages: 22
+Hauteur de la zone des affichages: 70
+Ae1 affichage du texte: On donne un cube ABCDEFGH.
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: Construire l'intersection de la droite (AG) et du plan (EHB).
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae3: (4,33)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: Remarquez que [AG] est une diagonale du cube.
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,49)
 Dessin de Ah1: non dessiné
 Aide (touche A) dessin en bloc de Ah1
-Objets protégés: A, B, C, D, E, , F, G, H, Ca, M127, P128, d128, Cm0
+Objets protégés: A, B, C, D, E, , F, G, H, Ca, M127, P128, d128, Cm0, Ae1, Ae2, Ae3, Enon
 Objets d'accès interdit: M127, d128, P128
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -41,10 +48,9 @@ Options interdites: 2-1-4,2-1-11-12,2-2-1-5
 Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Exercices classiques d'intersections - situation 28
 On donne un cube ABCDEFGH.
 Construire l'intersection de la droite (AG) et du plan (EHB).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

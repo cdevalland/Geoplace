@@ -388,6 +388,10 @@ type PblocMenus=^TblocMenus;
   end;
 {-----------------------------------------------------------------}
 var infosSurDemande:string;
+{portage : dossier des situations d'Interesp (renseigné par la fenêtre principale) ; les figures
+ de l'espace ouvertes depuis ce dossier ont une zone des affichages tassée (voir tasseAffichages
+ dans GEDesFig)}
+    DossierAffichagesTasses:string;
 
 function stySelonRVB(R,V,B:byte):byte;
 

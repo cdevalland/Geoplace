@@ -31,18 +31,25 @@ Cm0 (touche V) vue mémorisée
 Paramètres pour Cm0:  -0.57755314993 0.24973032442 0.09224111874
 Cm1 (touche U) vue mémorisée
 Paramètres pour Cm1: -0.69121550787 -0.00023022496 0.09081036904
-Hauteur de la zone des affichages: 54
+Hauteur de la zone des affichages: 102
+Ae1 affichage du texte: On donne un cube ABCDEFGH et I milieu de [EF].
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: Construire l'intersection des plans (HIB) et (ABCD).
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae3: (4,33)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: (ABCD)//(EFGH) et on peut utiliser le théorème: "deux plans
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,49)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: parallèles sont coupés par un troisième plan selon des droites
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,65)
 Dessin de Ah2: non dessiné
 Ah3 affichage du texte: parallèles".
-Position de l'affichage Ah3: (4,33)
+Position de l'affichage Ah3: (4,81)
 Dessin de Ah3: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3
-Objets protégés: A, B, C, D, E, , F, G, H, I, Ca, D127, P128, P129, Cm0, Cm1
+Objets protégés: A, B, C, D, E, , F, G, H, I, Ca, D127, P128, P129, Cm0, Cm1, Ae1, Ae2, Ae3, Enon
 Objets d'accès interdit: D127, P128, P129
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -50,10 +57,9 @@ Options interdites: 2-1-4,2-1-11-12,2-2-1-5
 Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Exercices classiques d'intersections - situation 11
 On donne un cube ABCDEFGH et I milieu de [EF].
 Construire l'intersection des plans (HIB) et (ABCD).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

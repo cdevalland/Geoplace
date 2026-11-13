@@ -22,16 +22,25 @@ P128 plan passant par C et perpendiculaire à la droite (AB)
 Dessin de I128: non dessiné
 Cm0 (touche V) vue mémorisée
 Paramètres pour Cm0: -0.00157035922 0.41073650082 -0.14458370041
-Hauteur de la zone des affichages: 38
+Hauteur de la zone des affichages: 102
+Ae1 affichage du texte: On donne une droite (AB) et un point C.
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: c est le cercle d'axe (AB) passant par C.
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Créer le centre de c.
+Position de l'affichage Ae3: (4,33)
+Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae4: (4,49)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: Le cercle c est dans un plan perpendiculaire à (AB).
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,65)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: Vous pouvez créer ce plan...
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,81)
 Dessin de Ah2: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2
 Objets libres bloqués: A, B, C
-Objets protégés: A, B, C, c, I128, d128, P128, Cm0
+Objets protégés: A, B, C, c, I128, d128, P128, Cm0, Ae1, Ae2, Ae3, Ae4, Enon
 Objets d'accès interdit: I128, d128, P128
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -39,11 +48,10 @@ Options interdites: 2-1-9-5,2-1-11-10,2-1-11-11,2-1-11-12
 Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Autres constructions - situation 6
 On donne une droite (AB) et un point C.
 c est le cercle d'axe (AB) passant par C.
 Créer le centre de c.
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

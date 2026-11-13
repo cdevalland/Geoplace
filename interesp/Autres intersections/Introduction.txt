@@ -6,6 +6,6 @@ Ces exercices peuvent ne pas avoir de sens quand on ne connaît de la figure de 
 
 Les stratégies de constructions peuvent être multiples, et elles dépendent évidemment des articles de menu disponibles. Vous devrez donc, pour chaque situation, explorer les menus de création pour trouver les articles qui pourront vous servir.
 
-En cas de blocage, pensez à consulter l'aide adaptée à chaque situation : touche A, après avoir fermé le commentaire qui donne l'énoncé.
+En cas de blocage, pensez à consulter l'aide adaptée à chaque situation : touche A. L'énoncé reste affiché en haut de la figure ; la touche E le cache ou le fait réapparaître.
 
 Appuyez sur le bouton Suite pour choisir la situation.

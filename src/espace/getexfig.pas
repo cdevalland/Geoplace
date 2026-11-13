@@ -363,7 +363,7 @@ procedure  RemplitTexteFigure(fig:PfigureGeospace;texteFigure:Pchar);
 var i,j:byte;donnees:string;ensSelTraceEcrit:boolean;
 	listeValeurs,listeOptionsInterdites:PlisteLignes;sautDeLigneFait:boolean;
   ensLigneDessinRetardee:byteSet;
-  ligneIsoleeDePAED:string;posDansPAED:Pchar;
+  ligneIsoleeDePAED:string;posDansPAED:Pchar;hauteurZone:integer;
 	procedure aj(bout:string);
 	var boutPchar:array[0..255] of char;
 	begin strPcopy(boutPchar,bout);strcat(texteFigure,boutPchar);end;
@@ -449,7 +449,9 @@ for i:=premOC to NbOC do with OC[i] do
 if ensLigneDessinRetardee<>[] then for i:=premOC to NbOC do if i in ensLigneDessinRetardee
 	 then aj(ligneDessin(fig,i));  
 {liste des affichages}
-if yCloison>0 then begin aj(#13#10);donnees:=chaine(yCloison);
+{portage : zone tassée (affichagesTasses) : hauteur lue dans la figure, même si tout est caché}
+if affichagesTasses then hauteurZone:=yCloisonRef else hauteurZone:=yCloison;
+if hauteurZone>0 then begin aj(#13#10);donnees:=chaine(hauteurZone);
 	ajPhrRemplie(phrHauteurZoneAffichage);
 	for i:=premOC to NbOC do with OC[i] do if genre=ge_affichage then begin
 		if commandesEtAffichagesTries then begin

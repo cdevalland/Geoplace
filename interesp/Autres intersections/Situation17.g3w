@@ -21,25 +21,31 @@ J117 point d'intersection de la droite oz et du plan P117
 Dessin de J117: non dessiné
 S127 sphère de centre J117 et de rayon J117M (unité de longueur Uxyz)
 Dessin de S127: non dessiné
-Hauteur de la zone des affichages: 38
+Hauteur de la zone des affichages: 86
+Ae1 affichage du texte: On donne un cercle c (de centre o et de rayon 2) et un point M.
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: Créer la sphère contenant c et M.
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae3: (4,33)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: Le centre de la sphère doit être à égale distance de M et de tous les
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,49)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: points de c...
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,65)
 Dessin de Ah2: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2
 Objets libres bloqués: M
-Objets protégés: c, M
+Objets protégés: c, M, Ae1, Ae2, Ae3, Enon
 Objets d'accès interdit: I117, J117, P117, S127
 Interdire la création des objets non valides
 Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Autres constructions - situation 17
 On donne un cercle c (de centre o et de rayon 2) et un point M.
 Créer la sphère contenant c et M.
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

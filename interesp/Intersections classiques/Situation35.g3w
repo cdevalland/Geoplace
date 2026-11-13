@@ -26,28 +26,37 @@ S127 section du polyèdre Tr par le plan PQR
 Dessin de S127: non dessiné
 T128 polygone convexe de sommets PQR
 Dessin de T128: non dessiné
-Hauteur de la zone des affichages: 102
+Hauteur de la zone des affichages: 166
+Ae1 affichage du texte: On donne un tétraèdre ABCD, P est le milieu de [AD],Q est un
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: point de la face (ABC) et R est le milieu de [CD].
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Construire la section du tétraèdre par le plan (PQR).
+Position de l'affichage Ae3: (4,33)
+Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae4: (4,49)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: La section d'un tétraèdre par un plan est généralement un polygone. Il
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,65)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: faut créer l'intersection du plan (PQR) avec les faces du tétraèdre.
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,81)
 Dessin de Ah2: non dessiné
 Ah3 affichage du texte: Si vous avez traité la situation n°12, revoyez-la (compte rendu).
-Position de l'affichage Ah3: (4,33)
+Position de l'affichage Ah3: (4,97)
 Dessin de Ah3: non dessiné
 Ah4 affichage du texte: Si vous n'avez pas traité la situation n°12 et que vous êtes
-Position de l'affichage Ah4: (4,49)
+Position de l'affichage Ah4: (4,113)
 Dessin de Ah4: non dessiné
 Ah5 affichage du texte: en panne, quittez la situation 35, traitez la 12 et revenez
-Position de l'affichage Ah5: (4,65)
+Position de l'affichage Ah5: (4,129)
 Dessin de Ah5: non dessiné
 Ah6 affichage du texte: ensuite à la situation 35.
-Position de l'affichage Ah6: (4,81)
+Position de l'affichage Ah6: (4,145)
 Dessin de Ah6: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4,Ah5,Ah6
 Objets libres bloqués: Q
-Objets protégés: B, C, D, A, Tr, P, Q, R, S127, P1, T128
+Objets protégés: B, C, D, A, Tr, P, Q, R, S127, P1, T128, Ae1, Ae2, Ae3, Ae4, Enon
 Objets d'accès interdit: S127, T128
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -55,11 +64,10 @@ Options interdites: 2-1-4,2-1-11-12,2-2-1-5,2-2-4-2
 Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Exercices classiques d'intersections - situation 35
 On donne un tétraèdre ABCD, P est le milieu de [AD],Q est un
 point de la face (ABC) et R est le milieu de [CD].
 Construire la section du tétraèdre par le plan (PQR).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

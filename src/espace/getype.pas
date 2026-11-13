@@ -565,6 +565,9 @@ type
 		yCloison:integer;{dessus: zone numérique dessous: zone graphique
 	 est mis à 0 s'il n'y a aucun affichage créé,
 	 sinon minimum 4 maximum hautCadre-4 pour pouvoir saisir la cloison}
+		affichagesTasses:boolean;{portage : figure d'Interesp, zone des affichages tassée}
+		yCloisonRef:integer;{portage : hauteur de la zone lue dans la figure (yCloison varie
+	 si affichagesTasses)}
 		Pselection:PbyteSet;
 		ensembleSelectionne:byteSet;
 		figureReclassee:boolean;{pour Serge}

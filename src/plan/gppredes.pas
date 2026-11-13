@@ -37,7 +37,7 @@ unit GPpreDes;
 
 interface
 uses LCLIntf, LCLType, LMessages,math,classes,graphics,SysUtils,GCconst,GPconst,baseType,BaseProc,
-	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,fenExpr,GPAnobj, Types, WinCompat, SurfaceDessin;
+	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,fenExpr,GPAnobj, Types, WinCompat, SurfaceDessin, SurfaceBGRA;
 
 const typ_point=1;
 			typ_ligne=2;
@@ -1085,8 +1085,35 @@ if (bitmapDeFond<>nil) then begin
   end;
 end;end;
 {-----------------------------------------------------------------}
+{portage : mémoire de l'image de la zone des affichages. Le texte est dessiné caractère par
+ caractère, avec lissage, par BGRABitmap : environ 12 ms par ligne d'affichage (davantage sous
+ wine), à chaque image d'un déplacement de la figure. La zone est donc gardée après son dessin à
+ l'écran et recopiée telle quelle tant que rien de ce qui la compose ne change : textes, positions,
+ couleurs, cadres, tailles, fond, hauteur de la zone, surface de dessin. La clé ci-dessous décrit
+ tout cela ; l'impression, la copie et les exports (autres surfaces, autres échelles) ne s'en
+ servent pas.}
+var memoBande:TSurfaceBGRA=nil;cleMemoBande:string='';
+
+function cleBandeAffichages(fig:PfigureGeoplan;dernier:byte):string;
+var i:byte;
+begin with fig^,PblocDessin(blocAdessiner)^ do begin
+result:=format('%p %d %d %d %d %d %d %d %d %d %d %p %s %s|',[pointer(DCdeLaFigure),
+	TSurfaceBGRA(DCdeLaFigure).Bitmap.Width,TSurfaceBGRA(DCdeLaFigure).Bitmap.Height,yCloison,
+	largCadre,hautCadre,couleurFond,ord(tableDesVariablesPartagees^.fondNoirDansGeoplace),
+	ord(AvoirDeLoin),larg,haut,pointer(bitmapDeFond),NomFichierImage,chaineCouleurFond]);
+for i:=premOC to dernier do if (EL[i]<>nil)and(OC[i].genre=ge_affichage) then
+	with PaffichageAdessiner(EL[i])^ do begin
+	result:=result+format('%d %d %d %d %d %d %d %d',
+		[i,typ,xG,yH,yHautAffichage,hauteurAffichage,AdapteCouleurRVB(EGD.couleurRVB),EnuCdr]);
+	if EnuCdr>0 then with cadre[EnuCdr],rec do
+		result:=result+format(' %d %d %d %d %d',[ord(cadreHS),left,top,right,bottom]);
+	result:=result+':'+texteAafficher+#0;
+	end;
+end;end;
+
 procedure DessineFigure(fig:PfigureGeoplan);
 var i:byte;j,rh,rv,X2,Y2:integer;dernierAdessiner:byte;
+	avecMemo:boolean;cle:string;
 	GDcadreAffichage:TgroupeDessin;
 	ancienCadreDessin:HRgn;
 	Rect:Trect;
@@ -1115,8 +1142,25 @@ SetFontTailleEtType(tailleNormale,normal);
 if historiqueEnCours then dernierAdessiner:=listeHistorique[posDansListeHistorique]
 	else dernierAdessiner:=NbOC;
 if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
-  for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
-	 then dessineObjet(fig,i);
+  {portage : mémoire de la zone (voir cleBandeAffichages)}
+  avecMemo:=(DCdeLaFigure.ClassType=TSurfaceBGRA)and(Ycloison>1)and not copieEnCours
+  	and not impressionEnCours and not optionCopieNB and not EchelleSpecialeEnCours;
+  if avecMemo then cle:=cleBandeAffichages(fig,dernierAdessiner);
+  if avecMemo and(memoBande<>nil)and(cle=cleMemoBande) then
+  	bitblt(DCdeLaFigure,0,0,memoBande.Bitmap.Width,memoBande.Bitmap.Height,memoBande,0,0,SRCcopy)
+  else begin
+  	for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
+	 		then dessineObjet(fig,i);
+    if avecMemo then begin
+    	if (memoBande=nil)or(memoBande.Bitmap.Width<>TSurfaceBGRA(DCdeLaFigure).Bitmap.Width)
+      	or(memoBande.Bitmap.Height<>Ycloison-1) then begin
+      	FreeAndNil(memoBande);
+        memoBande:=TSurfaceBGRA.Create(TSurfaceBGRA(DCdeLaFigure).Bitmap.Width,Ycloison-1);
+        end;
+      bitblt(memoBande,0,0,memoBande.Bitmap.Width,Ycloison-1,DCdeLaFigure,0,0,SRCcopy);
+      cleMemoBande:=cle;
+      end;
+    end;
   rendCrayon(fig);
   {dessin d'un rectangle couleur du fond au-dessous de la zone des affichages}
 	OldBkMode:=setbkMode(DCdeLaFigure,Opaque);
@@ -1231,6 +1275,8 @@ initialization
 coefReglage:=1;dessinPartiel:=false;enregistrementTraceEnCours:=false;
 nouveau:=nil;echelleSpecialeEncours:=false;echelleAappliquer:=1;
 epaisseurPoint:=1;tireteAlaMainAvenir:=false;
+finalization
+memoBande.Free;
 end.
 
 

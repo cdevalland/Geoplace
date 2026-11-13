@@ -38,7 +38,7 @@ unit GEDesFig;
 interface
 uses LCLIntf, LCLType, LMessages,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin;
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin, SurfaceBGRA;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}
@@ -1504,9 +1504,65 @@ Rgn:=createRectRgn(X,Y,W+X,H+Y);if Rgn<>0 then selectclipRgn(DC,Rgn);
 deleteObject(Rgn);
 end;end;
 {-----------------------------------------------------------------}
+{portage : zone des affichages tassée, pour les situations d'Interesp (affichagesTasses), où
+ l'énoncé (touche E) et l'aide (touche A) sont des affichages placés l'un sous l'autre. Dans
+ Geospace, chaque affichage a une position fixe et la zone une hauteur fixe : un affichage caché
+ laisse un blanc. Ici, les affichages visibles remontent de la hauteur des affichages cachés situés
+ au-dessus d'eux, et la zone perd la hauteur de tous les affichages cachés (rien de visible : plus
+ de zone). La hauteur d'un affichage est l'écart avec le suivant (le dernier : l'écart avec le
+ précédent). Les positions et la hauteur lues dans la figure (CR, yCloisonRef) ne changent pas :
+ seules changent celles de l'écran (yH des éléments à dessiner, yCloison), qui servent aussi aux
+ clics.}
+procedure tasseAffichages(fig:PfigureGeospace);
+var liste:array[1..255] of byte;ys:array[1..255] of integer;
+	n,k,j,y,etendue,decalage,hauteur:integer;i,t:byte;visible:boolean;
+begin with fig^,PblocDessin(blocAdessiner)^ do begin
+if not affichagesTasses then exit;
+n:=0;
+for i:=premOC to NbOC do if OC[i].genre=ge_affichage then begin
+	inc(n);liste[n]:=i;ys[n]:=round(CR2(i));j:=n;
+	while (j>1)and(ys[j-1]>ys[j]) do begin
+		t:=liste[j];liste[j]:=liste[j-1];liste[j-1]:=t;
+		y:=ys[j];ys[j]:=ys[j-1];ys[j-1]:=y;dec(j);end;
+	end;
+decalage:=0;visible:=false;
+for k:=1 to n do begin i:=liste[k];
+	if k<n then etendue:=ys[k+1]-ys[k] else if n>1 then etendue:=ys[k]-ys[k-1]
+	else etendue:=yCloisonRef-ys[k];
+	if (EL[i]<>nil)and OC[i].GD.Adessiner then begin visible:=true;
+		y:=ys[k]-decalage;if y<2 then y:=2;PaffichageAdessiner(EL[i])^.yH:=y;end
+	else inc(decalage,etendue);
+	end;
+if visible then hauteur:=yCloisonRef-decalage else hauteur:=0;
+if hauteur<>yCloison then begin yCloison:=hauteur;calculeCadresEcran(fig);end;
+end;end;
+{-----------------------------------------------------------------}
+{portage : mémoire de l'image de la zone des affichages. Le texte est dessiné caractère par
+ caractère, avec lissage, par BGRABitmap : environ 12 ms par ligne d'affichage (davantage sous
+ wine), à chaque image d'un déplacement de la figure. La zone est donc gardée après son dessin à
+ l'écran et recopiée telle quelle tant que rien de ce qui la compose ne change : textes, positions,
+ couleurs, tailles, fond, hauteur de la zone, surface de dessin. La clé ci-dessous décrit tout
+ cela ; l'impression, la copie et les exports (autres surfaces, autres échelles) ne s'en servent
+ pas.}
+var memoBande:TSurfaceBGRA=nil;cleMemoBande:string='';
+
+function cleBandeAffichages(fig:PfigureGeospace;dernier:byte):string;
+var i:byte;
+begin with fig^,PblocDessin(blocAdessiner)^ do begin
+result:=format('%p %d %d %d %d %d %d %d %d %d %p %s|',[pointer(DC),TSurfaceBGRA(DC).Bitmap.Width,
+	TSurfaceBGRA(DC).Bitmap.Height,yCloison,largCadre,couleurFond,
+	ord(GPtableDesVariablesPartagees^.fondNoirDansGeoplace),ord(AvoirDeLoin),larg,haut,
+	pointer(bitmapDeFond),NomFichierImage]);
+for i:=premOC to dernier do if (EL[i]<>nil)and(OC[i].genre=ge_affichage) then
+	with PaffichageAdessiner(EL[i])^ do result:=result+format('%d %d %d %d %d %d %d:',
+		[i,typ,xG,yH,yHautAffichage,hauteurAffichage,AdapteCouleurRVB(EGD.couleurRVB)])
+		+texteAafficher+#0;
+end;end;
+
 procedure DessineFigure(fig:PfigureGeospace);
 var i:byte;rh,rv:integer;dernierAdessiner:byte;
 	yCloisonMemo:integer;
+	avecMemo:boolean;cle:string;
 	FondNoirMemo:boolean;
 	couleurFondMemo:TcolorRef;oldBkMode:integer;OldBkColor:LongInt;OldBrush:Thandle;
   theLogBrush:TlogBrush;ColTexte:integer;TypTexte,typExp:FontType;
@@ -1540,6 +1596,7 @@ SetBkMode(DC,transparent);
 if historiqueEnCours then dernierAdessiner:=listeHistorique[posDansListeHistorique]
 	else dernierAdessiner:=NbOC;
 {zone des affichages}
+tasseAffichages(fig);
 yCloisonMemo:=yCloison;
 if not IlyaUnAffichageAdessiner(fig) then Ycloison:=0;
 {portage : sans affichage visible (aide cachée par la touche A…), la zone des affichages n'est
@@ -1547,8 +1604,25 @@ if not IlyaUnAffichageAdessiner(fig) then Ycloison:=0;
  figure était coupé sur la hauteur de la zone (bande blanche). Cadres recalculés sans elle.}
 if Ycloison<>yCloisonMemo then calculeCadresEcran(fig);
 if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
-  for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
-	 then dessineObjet(fig,i);
+  {portage : mémoire de la zone (voir cleBandeAffichages)}
+  avecMemo:=(DC.ClassType=TSurfaceBGRA)and(Ycloison>1)and not copieEnCours
+  	and not impressionEnCours and not optionCopieNB and not EchelleSpecialeEnCours;
+  if avecMemo then cle:=cleBandeAffichages(fig,dernierAdessiner);
+  if avecMemo and(memoBande<>nil)and(cle=cleMemoBande) then
+  	bitblt(DC,0,0,memoBande.Bitmap.Width,memoBande.Bitmap.Height,memoBande,0,0,SRCcopy)
+  else begin
+  	for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
+	 		then dessineObjet(fig,i);
+    if avecMemo then begin
+    	if (memoBande=nil)or(memoBande.Bitmap.Width<>TSurfaceBGRA(DC).Bitmap.Width)
+      	or(memoBande.Bitmap.Height<>Ycloison-1) then begin
+      	FreeAndNil(memoBande);
+        memoBande:=TSurfaceBGRA.Create(TSurfaceBGRA(DC).Bitmap.Width,Ycloison-1);
+        end;
+      bitblt(memoBande,0,0,memoBande.Bitmap.Width,Ycloison-1,DC,0,0,SRCcopy);
+      cleMemoBande:=cle;
+      end;
+    end;
   rendCrayon(fig);
   {dessin du rectangle couleur du fond sous la zone des affichages pour gommer
   d'éventuels débordements de texte}
@@ -2123,6 +2197,7 @@ end;end;
 procedure DeplaceAffichage(fig:PfigureGeospace;num:byte;nouvX,nouvY:integer);
 begin with fig^ do with PblocDessin(blocAdessiner)^ do with
 	PaffichageAdessiner(EL[num])^ do begin
+if affichagesTasses then exit;{portage : positions calculées (tasseAffichages)}
 if nouvX+largeuraffichage>largCadre then nouvX:=largCadre-largeurAffichage;
 if nouvY+hauteurAffichage>yCloison then nouvY:=yCloison-hauteurAffichage;
 if nouvX<2 then nouvX:=2;if nouvY<1 then nouvY:=1;
@@ -2131,6 +2206,7 @@ figureModifiee:=true;xG:=nouvX;yH:=nouvY;miseAjourFenetre(fig);end;end;
 {-----------------------------------------------------------------}
 procedure DeplaceCloison(fig:PfigureGeospace;nouvY:integer);
 begin with fig^ do begin
+if affichagesTasses then exit;{portage : hauteur calculée (tasseAffichages)}
 if nouvY+5>hautCadre then nouvY:=hautCadre-5;if nouvY<3 then nouvY:=3;
 if nouvY=yCloison then exit;
 figureModifiee:=true;yCloison:=nouvY;redessineBrutal(fig);end;end;
@@ -2675,4 +2751,7 @@ end;end;
 initialization
 dessinPartiel:=false;curseurPrecedent:=0;sablierEnCours:=false;
 echelleSpecialeEncours:=false;echelleAappliquer:=1;
-epaisseurPoint:=1;passageEnGrosCaracteres:=false;end.
+epaisseurPoint:=1;passageEnGrosCaracteres:=false;
+finalization
+memoBande.Free;
+end.

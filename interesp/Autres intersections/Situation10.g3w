@@ -23,27 +23,35 @@ J127 centre du cercle inscrit dans le triangle AM127N127
 Dessin de J127: non dessiné
 S127 sphère de centre J127 et de rayon BJ127 (unité de longueur Uxyz)
 Dessin de S127: non dessiné
-Hauteur de la zone des affichages: 38
+Hauteur de la zone des affichages: 102
+Ae1 affichage du texte: On donne deux points A et B, un plan P perpendiculaire en B à (AB),
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: un cercle c de centre B et de rayon 3 situé dans P, et un cône C
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: de sommet A et de base c. Créer la sphère incrite dans ce cône.
+Position de l'affichage Ae3: (4,33)
+Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae4: (4,49)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: Le centre de la sphère est aussi le centre d'un cercle inscrit
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,65)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: dans un triangle section du cône par un plan passant par l'axe.
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,81)
 Dessin de Ah2: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2
 Objets libres bloqués: A, B
-Objets protégés: A, B, P, C, c, M127, N127, J127, S127
+Objets protégés: A, B, P, C, c, M127, N127, J127, S127, Ae1, Ae2, Ae3, Ae4, Enon
 Objets d'accès interdit: M127, N127, J127, S127
 Parties cachées en pointillé
 Interdire la création des objets non valides
 Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Autres constructions - situation 10
 On donne deux points A et B, un plan P perpendiculaire en B à (AB),
 un cercle c de centre B et de rayon 3 situé dans P, et un cône C
 de sommet A et de base c. Créer la sphère incrite dans ce cône.
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

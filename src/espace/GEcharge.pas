@@ -131,6 +131,11 @@ var codeErreur:word;texteFigure:pchar;fichierLu:boolean;
 begin with fig^ do begin
 initFigure(fig);chargeFigureEnTexte:=0;
 nomFic:=nomfig(nomComplet);nomFichierComplet:=nomComplet;
+{portage : situation d'Interesp (énoncé et aide affichés par les touches E et A) : zone des
+ affichages tassée}
+affichagesTasses:=(DossierAffichagesTasses<>'')and(nomComplet<>'')
+  and(CompareText(copy(ExpandFileName(nomComplet),1,length(DossierAffichagesTasses)+1),
+  IncludeTrailingPathDelimiter(DossierAffichagesTasses))=0);
 if figureAdupliquer<>nil then begin dupliqueFigureAdupliquer(fig);exit;end;
 if nomComplet='' then with GPtableDesVariablesPartagees^ do begin
   if figureDeGeoplace and(pref_texteFigureGeospace<>nil) then

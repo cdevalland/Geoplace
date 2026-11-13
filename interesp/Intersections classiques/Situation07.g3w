@@ -28,19 +28,28 @@ M127 point d'intersection de la droite (IJ) et du plan BCD
 Dessin de M127: non dessiné
 Cm0 (touche V) vue mémorisée
 Paramètres pour Cm0: -0.34284410997 -0.00117333345 -0.00110252346
-Hauteur de la zone des affichages: 54
+Hauteur de la zone des affichages: 118
+Ae1 affichage du texte: On donne un tétraèdre ABCD, un point I sur l'arête [AB] et un
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: point J dans la face ACD.
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Construire l'intersection de la droite (IJ) et du plan (BCD).
+Position de l'affichage Ae3: (4,33)
+Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae4: (4,49)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: On peut utiliser la méthode dite du plan auxiliaire:
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,65)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: Chercher X dans un plan contenant (IJ), (ABJ) par exemple, en
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,81)
 Dessin de Ah2: non dessiné
 Ah3 affichage du texte: commençant par chercher l'intersection de ce plan avec (BCD).
-Position de l'affichage Ah3: (4,33)
+Position de l'affichage Ah3: (4,97)
 Dessin de Ah3: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3
 Objets libres bloqués: I, J
-Objets protégés: A, B, C, D, Tr, I, J, M127, d128, P128, P1, Cm0
+Objets protégés: A, B, C, D, Tr, I, J, M127, d128, P128, P1, Cm0, Ae1, Ae2, Ae3, Ae4, Enon
 Objets d'accès interdit: M127, d128, P128
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -48,11 +57,10 @@ Options interdites: 2-1-4,2-1-11-12,2-2-1-5
 Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Exercices classiques d'intersections - situation 7
 On donne un tétraèdre ABCD, un point I sur l'arête [AB] et un
 point J dans la face ACD.
 Construire l'intersection de la droite (IJ) et du plan (BCD).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

@@ -26,16 +26,23 @@ Cm0 (touche U) vue mémorisée
 Paramètres pour Cm0: -0.34095692996 -0.00274157385 -0.00327307979
 Cm1 (touche V) vue mémorisée
 Paramètres pour Cm1: -1.43785462945 0.56711305238 0.50246985169
-Hauteur de la zone des affichages: 38
+Hauteur de la zone des affichages: 86
+Ae1 affichage du texte: On donne un tétraèdre ABCD et un point I dans la face ACD.
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: Construire l'intersection des plans (BAI) et (BCD).
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae3: (4,33)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: On peut créer un point commun aux deux plans en utilisant, par exemple,
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,49)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: dans le plan (ACD), l'intersection de (AI) et (CD).
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,65)
 Dessin de Ah2: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2
 Objets libres bloqués: I
-Objets protégés: A, B, C, D, Tr, I, D127, P128, P129, P1, Cm0, Cm1
+Objets protégés: A, B, C, D, Tr, I, D127, P128, P129, P1, Cm0, Cm1, Ae1, Ae2, Ae3, Enon
 Objets d'accès interdit: D127, P128, P129
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -43,10 +50,9 @@ Options interdites: 2-1-4,2-1-11-12,2-2-1-5
 Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Exercices classiques d'intersections - situation 3
 On donne un tétraèdre ABCD et un point I dans la face ACD.
 Construire l'intersection des plans (BAI) et (BCD).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

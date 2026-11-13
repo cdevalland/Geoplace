@@ -401,6 +401,7 @@ Fichier.Insert(Fichier.IndexOf(OuvrirEspace)+1,ItemExemples);
 ItemInteresp:=TMenuItem.Create(self);
 ItemInteresp.OnClick:=ItemInterespClick;
 ItemInteresp.Visible:=DossierInteresp<>'';
+DossierAffichagesTasses:=DossierInteresp;{zone des affichages tassée (GEDesFig)}
 Fichier.Insert(Fichier.IndexOf(ItemExemples)+1,ItemInteresp);
 {portage : « Ouvrir une figure du plan » et « … de l'espace » réunies en « Ouvrir une figure »,
  le programme choisissant Geoplan ou Geospace selon l'extension (.g2w ou .g3w)}

@@ -25,22 +25,31 @@ Dessin de P1: bleu foncé
 P128 plan (ABC)
 Cm0 (touche V) vue mémorisée
 Paramètres pour Cm0: 0.00277321267 0.14857758185 -0.08667360949
-Hauteur de la zone des affichages: 70
+Hauteur de la zone des affichages: 134
+Ae1 affichage du texte: On donne: un point O, une sphère S de centre O et de rayon 3,
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: et trois points A, B et C.
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Construire la section de la sphère S par le plan (ABC).
+Position de l'affichage Ae3: (4,33)
+Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae4: (4,49)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: La section d'une sphère par un plan est généralement un cercle dont il
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,65)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: faut créer le centre (on peut utiliser une projection).
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,81)
 Dessin de Ah2: non dessiné
 Ah3 affichage du texte: Il faut ensuite calculer le rayon (le théorème de Pythagore peut servir)
-Position de l'affichage Ah3: (4,33)
+Position de l'affichage Ah3: (4,97)
 Dessin de Ah3: non dessiné
 Ah4 affichage du texte: ou construire un point de ce cercle.
-Position de l'affichage Ah4: (4,49)
+Position de l'affichage Ah4: (4,113)
 Dessin de Ah4: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4
 Objets libres bloqués: A, B, C, O
-Objets protégés: A, B, C, O, P1, C127, S128, P128, Cm0
+Objets protégés: A, B, C, O, P1, C127, S128, P128, Cm0, Ae1, Ae2, Ae3, Ae4, Enon
 Objets d'accès interdit: C127, S128, P128
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -48,11 +57,10 @@ Options interdites: 2-2-5-6
 Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Autres constructions - situation 7
 On donne: un point O, une sphère S de centre O et de rayon 3,
 et trois points A, B et C.
 Construire la section de la sphère S par le plan (ABC).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

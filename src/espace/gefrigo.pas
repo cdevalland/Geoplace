@@ -234,6 +234,7 @@ begin with fig^ do begin LargCadre:=491;HautCadre:=263;initPointeursAnil(fig);co
 tempsActif:=false;erreur:=false;nomFigure:='';figureMere:=fig;
 fournitureDeTexteEnCours:=false;texteFaux:=nil;TX:='';CHEX:='';
 NomFichierImage:='';bitmapDeFond:=nil;
+affichagesTasses:=false;yCloisonRef:=0;
 fenetreControle:=0;fenetreInterne:=0;{portage : comme dans gpfrigo. Non initialisés, ils gardaient
  ce qui restait en mémoire ; figureDeGeoplace (fenetreControle=0) devenait faux au hasard des
  allocations (réouverture d'une figure, vignettes) et la figure se dessinait comme dans Geospace

@@ -36,28 +36,37 @@ Cm0 (touche U) vue mémorisée
 Paramètres pour Cm0: -0.3462225529 -0.00367991134 0.1428163055
 Cm1 (touche V) vue mémorisée
 Paramètres pour Cm1:  -2.16310573088 -0.09318423088 0.33634093704
-Hauteur de la zone des affichages: 102
+Hauteur de la zone des affichages: 166
+Ae1 affichage du texte: On donne un tétraèdre ABCD et trois points P, Q et R
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: respectivement dans les faces (ABC), (ACD) et (ABD).
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Construire l'intersection des plans (PQR) et (BCD).
+Position de l'affichage Ae3: (4,33)
+Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae4: (4,49)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: Vous pouvez créer des points utiles sur les droites (PQ) et (PR)
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,65)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: par exemple (ou (QR)).
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,81)
 Dessin de Ah2: non dessiné
 Ah3 affichage du texte: Si vous avez traité la situation n°8 revoyez-la (compte rendu).
-Position de l'affichage Ah3: (4,33)
+Position de l'affichage Ah3: (4,97)
 Dessin de Ah3: non dessiné
 Ah4 affichage du texte: Si vous n'avez pas traité la situation n°8 et que vous êtes
-Position de l'affichage Ah4: (4,49)
+Position de l'affichage Ah4: (4,113)
 Dessin de Ah4: non dessiné
 Ah5 affichage du texte: en panne, quittez la situation 23, traitez la 8 et revenez
-Position de l'affichage Ah5: (4,65)
+Position de l'affichage Ah5: (4,129)
 Dessin de Ah5: non dessiné
 Ah6 affichage du texte: ensuite à la situation 23.
-Position de l'affichage Ah6: (4,81)
+Position de l'affichage Ah6: (4,145)
 Dessin de Ah6: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2,Ah3,Ah4,Ah5,Ah6
 Objets libres bloqués: P, Q, R
-Objets protégés: A, B, C, D, Tr, P, Q, R, P1, P2, P3, Cm0, Cm1
+Objets protégés: A, B, C, D, Tr, P, Q, R, P1, P2, P3, Cm0, Cm1, Ae1, Ae2, Ae3, Ae4, Enon
 Objets d'accès interdit: D127, P128, P129
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -65,11 +74,10 @@ Options interdites: 2-1-4,2-1-11-12,2-2-1-5
 Options interdites: 2-2-7,2-5-7,2-5-8,2-5-9,2-5-10,2-6,2-7,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Exercices classiques d'intersections - situation 23
 On donne un tétraèdre ABCD et trois points P, Q et R
 respectivement dans les faces (ABC), (ACD) et (ABD).
 Construire l'intersection des plans (PQR) et (BCD).
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.

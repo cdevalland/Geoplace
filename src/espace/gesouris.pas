@@ -410,6 +410,8 @@ procedure boutonGaucheAppuyePourAffichage(fig:PfigureGeospace;var tmsg:Tmessage)
 begin with fig^,tmsg,PblocSouris(blocSouris)^ do begin  {D2}
 rechercheAffichage(fig,LparamLo,LparamHi,numeroAffichageAdeplacer);
 if numeroAffichageAdeplacer=0 then exit;
+{portage : zone tassée (tasseAffichages) : les affichages ne se déplacent pas à la souris}
+if affichagesTasses then begin numeroAffichageAdeplacer:=0;exit;end;
 boutonGaucheEnService:=true;deplacementAffichageEnCours:=true;
 with PblocDessin(blocAdessiner)^ do
 	with PaffichageAdessiner(EL[numeroAffichageAdeplacer])^ do
@@ -418,6 +420,7 @@ end;end;
 {-----------------------------------------------------------------}
 procedure boutonGaucheAppuyePourCloison(fig:PfigureGeospace;var msg:Tmessage);
 begin with fig^,msg,PblocSouris(blocSouris)^ do begin
+if affichagesTasses then exit;{portage : hauteur calculée (tasseAffichages)}
 if (Ycloison=0)or(LparamHi<Ycloison-2)or(LparamHi>Ycloison+2) then exit;
 boutonGaucheEnService:=true;setCursor(LoadCursor(0,idc_sizeNS));
 deplacementCloisonEnCours:=true;end;end;
@@ -611,7 +614,7 @@ if CadreImpressionCopieAffiche then with CadreImpressionCopie do begin
 	if (X>=X1-2)and(X<=X1+4)and(Y>Y1-2)and(Y<Y2+2) then exit(3);
 	if (X>=X2-4)and(X<=X2+2)and(Y>Y1-2)and(Y<Y2+2) then exit(3);
 	end;
-if (Ycloison<>0)and(Y>=Ycloison-2)and(Y<=Ycloison+2) then exit(2);
+if (Ycloison<>0)and not affichagesTasses and(Y>=Ycloison-2)and(Y<=Ycloison+2) then exit(2);
 end;end;
 {-----------------------------------------------------------------}
 function objetCliqueXY(fig:PfigureGeospace;X,Y:integer;var numOb:byte):boolean;

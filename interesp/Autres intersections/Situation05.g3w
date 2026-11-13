@@ -15,16 +15,23 @@ T polygone convexe de sommets ABC
 Dessin de T: rouge, opaque
 P127 plan passant par M et parallèle au plan ABC
 P128 plan (ABC)
-Hauteur de la zone des affichages: 38
+Hauteur de la zone des affichages: 86
+Ae1 affichage du texte: On donne un plan (ABC) défini par trois points et un point M.
+Position de l'affichage Ae1: (4,1)
+Ae2 affichage du texte: Créer un plan parallèle à (ABC) passant par M.
+Position de l'affichage Ae2: (4,17)
+Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Position de l'affichage Ae3: (4,33)
+Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: Un plan passant par M et parallèle à (ABC) contient les droites
-Position de l'affichage Ah1: (4,1)
+Position de l'affichage Ah1: (4,49)
 Dessin de Ah1: non dessiné
 Ah2 affichage du texte: passant par M et parallèles à des droites du plan ABC.
-Position de l'affichage Ah2: (4,17)
+Position de l'affichage Ah2: (4,65)
 Dessin de Ah2: non dessiné
 Aide (touche A) dessin en bloc de Ah1,Ah2
 Objets libres bloqués: A, B, C, M
-Objets protégés: A, B, C, M, P127, P128
+Objets protégés: A, B, C, M, P127, P128, Ae1, Ae2, Ae3, Enon
 Objets d'accès interdit: P127, P128
 Parties cachées en pointillé
 Interdire la création des objets non valides
@@ -32,10 +39,9 @@ Options interdites: 2-3-3,2-3-4
 Options interdites: 2-2-7,2-5-8,2-5-9,2-5-10,2-9-1,2-11
 Options interdites: 3-8,3-9,3-10,5-2,5-3
 Options interdites: 5-9,5-10,5-11,5-12,6-4
-Démarrer en affichant le commentaire
 
 Commentaire
 Autres constructions - situation 5
 On donne un plan (ABC) défini par trois points et un point M.
 Créer un plan parallèle à (ABC) passant par M.
-Touche A : afficher ou cacher une aide (après avoir fermé ce commentaire).
+Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.
