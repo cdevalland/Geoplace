@@ -1121,7 +1121,7 @@ begin
 for i:=1 to NbFichiersRecentMax do fichierRecent[i]:='';
 for i:=1 to NbFichiersRecentMax do futurFichierRecent[i]:='';
 sansFichierRecent:=false;
-color:=$00F0FBFF;
+color:=clWhite;{portage : crème ($00F0FBFF) à l'origine ; blanc comme la barre de boutons}
 DisposeFigures;
 RestaureGeometrie;{portage}
 end;

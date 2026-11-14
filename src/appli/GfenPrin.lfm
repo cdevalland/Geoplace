@@ -7,7 +7,7 @@ object FenetrePrincipale: TFenetrePrincipale
   Caption = 'Géoplace'
   ClientHeight = 372
   ClientWidth = 769
-  Color = clCream
+  Color = clWhite
   DesignTimePPI = 100
   Font.Color = clBlack
   Font.Height = -14
