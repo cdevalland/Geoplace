@@ -37,7 +37,7 @@ Ae2 affichage du texte: milieu de [AC] et R est un point de la face (ACD).
 Position de l'affichage Ae2: (4,17)
 Ae3 affichage du texte: Construire l'intersection des plans (PQR) et (BCD).
 Position de l'affichage Ae3: (4,33)
-Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Ae4 affichage du texte: Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher cet énoncé ; A : afficher ou cacher une aide.
 Position de l'affichage Ae4: (4,49)
 Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: Comme (PQ) est parallèle à (BC), on peut utiliser le "théorème du toit"
@@ -65,4 +65,4 @@ Exercices classiques d'intersections - situation 32
 On donne un tétraèdre ABCD, P est le milieu de [AB],Q est le
 milieu de [AC] et R est un point de la face (ACD).
 Construire l'intersection des plans (PQR) et (BCD).
-Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.
+Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher l'énoncé ; A : afficher ou cacher une aide.

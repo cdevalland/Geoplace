@@ -45,7 +45,7 @@ Ae2 affichage du texte: J sur l'arête ]AB[ et un point K sur l'arête ]CG[.
 Position de l'affichage Ae2: (4,17)
 Ae3 affichage du texte: Construire l'intersection des plans (IJK) et (EFG).
 Position de l'affichage Ae3: (4,33)
-Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Ae4 affichage du texte: Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher cet énoncé ; A : afficher ou cacher une aide.
 Position de l'affichage Ae4: (4,49)
 Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: On peut utiliser le théorème:
@@ -82,4 +82,4 @@ Exercices classiques d'intersections - situation 31
 On donne un cube ABCDEFGH, un point I sur l'arête ]AD[, un point
 J sur l'arête ]AB[ et un point K sur l'arête ]CG[.
 Construire l'intersection des plans (IJK) et (EFG).
-Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.
+Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher l'énoncé ; A : afficher ou cacher une aide.

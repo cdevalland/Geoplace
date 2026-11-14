@@ -53,7 +53,7 @@ function cacherGPfenAvant(fig:PfigureGeospace):boolean;
 
 var pasZoom:real;
 implementation
-uses GERaPour,GEtriMen,GEdialog,GEstyle,GEEdit,GEexetes;
+uses GERaPour,GEtriMen,GEdialog,GEstyle,GEEdit,GEexetes,GEreponse;
 var entreeEnregistree,programmeur:boolean;
 
 function cacherGPfenAvant(fig:PfigureGeospace):boolean;
@@ -122,7 +122,11 @@ case c of
 		actualiseMenuFigure(fig);end else toucheTraitee:=executeCommandesFigure(fig,c);end;
   'R':begin if MajAppuye then begin if cm_oxyDessine in ensembleOptions then begin toucheTraitee:=true;
 		optionDessinRoxy(fig);actualiseMenuFigure(fig);end;
-  	end else toucheTraitee:=executeCommandesFigure(fig,c);end;
+  	end else begin toucheTraitee:=executeCommandesFigure(fig,c);
+    {portage : dans les situations d'Interesp, R vérifie la réponse X (GEreponse)}
+    if not toucheTraitee and affichagesTasses and(fenetre<>0) then
+    	toucheTraitee:=VerifieReponseInteresp(fig);
+    end;end;
 	to_CTRLF1:if cm_vueInitiale in ensembleOptions then begin toucheTraitee:=true;
 		appliqueOrientationEtEnregistre(fig,rotVerticaleInit,rotHorizontaleInit,rotFrontaleInit);
 		figureModifiee:=true;end;

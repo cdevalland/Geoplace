@@ -6,6 +6,8 @@ On peut trouver ces exercices classiques dans plusieurs manuels scolaires. On de
 
 36 situations sont proposées ici, il n'est pas nécessaire de les faire toutes. On retrouvera dans les 33 premières celles du logiciel INTERSEC (sous DOS). Le niveau de difficulté est indiqué par une, deux ou trois étoiles.
 
+Construisez l'objet demandé (point, droite ou section) et donnez-lui le nom X : la touche R vérifie alors votre réponse. Elle n'est acceptée que si X est construit à partir des objets de la figure : un point placé à la main, même au bon endroit, ne convient pas.
+
 En cas de blocage, pensez à consulter l'aide adaptée à chaque exercice : touche A. L'énoncé reste affiché en haut de la figure ; la touche E le cache ou le fait réapparaître.
 
 Appuyez sur le bouton Suite pour choisir la situation.

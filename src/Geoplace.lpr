@@ -128,6 +128,7 @@ uses
   GEsouris in 'espace/gesouris.pas',
   GEstyle in 'espace/GEstyle.pas',
   GETest in 'espace/geTest.pas',
+  GEreponse in 'espace/GEreponse.pas',
   GEtexFig in 'espace/getexfig.pas',
   GEtriMen in 'espace/getrimen.pas',
   GEtronc in 'espace/getronc.pas',

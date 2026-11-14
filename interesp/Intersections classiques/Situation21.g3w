@@ -36,7 +36,7 @@ Ae1 affichage du texte: On donne un cube ABCDEFGH et un point I sur l'arête [AE
 Position de l'affichage Ae1: (4,1)
 Ae2 affichage du texte: Construire l'intersection de la droite (IC) et du plan (BDG).
 Position de l'affichage Ae2: (4,17)
-Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Ae3 affichage du texte: Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher cet énoncé ; A : afficher ou cacher une aide.
 Position de l'affichage Ae3: (4,33)
 Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: On peut utiliser la méthode dite du plan auxiliaire:
@@ -66,4 +66,4 @@ Commentaire
 Exercices classiques d'intersections - situation 21
 On donne un cube ABCDEFGH et un point I sur l'arête [AE].
 Construire l'intersection de la droite (IC) et du plan (BDG).
-Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.
+Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher l'énoncé ; A : afficher ou cacher une aide.

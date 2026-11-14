@@ -624,6 +624,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="espace/GEreponse.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="espace/getexfig.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="GEtexFig"/>
