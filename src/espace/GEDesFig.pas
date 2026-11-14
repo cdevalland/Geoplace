@@ -916,8 +916,8 @@ begin with fig^,PblocDessin(blocAdessiner)^,PpointAdessiner(P)^,EGD
 do begin yHaut:=0;
 if not avecAlias then dimNomEcran(nomD,largeur,hauteur)
 	else begin encombrementExpG(nomD,Yhaut,hauteur,largeur,OkSyntax);
-		if AvoirDeLoin then if Achiffrer{taille géante} then begin largeur:=round(largeur*26/8);
-			hauteur:=round(hauteur*45/15);Yhaut:=round(Yhaut*45/15);end
+		if AvoirDeLoin then if Achiffrer{taille géante} then begin largeur:=round(largeur*16/8);
+			hauteur:=round(hauteur*30/15);Yhaut:=round(Yhaut*30/15);end
 			else begin {taille grande} largeur:=round(largeur*14/8);
 			hauteur:=round(hauteur*18/15);Yhaut:=round(Yhaut*18/15);end;
 		end;
@@ -1516,7 +1516,7 @@ end;end;
    fixe : largeur = nombre de caractères × larg) ; un texte affiché ne dépassant pas 160 octets
    (type mot), une ligne n'en dépasse pas non plus ;
  - les lignes se suivent à partir de la position du premier affichage, au pas de 16 pixels des
-   figures (48 en « voir de loin »), et la zone prend leur hauteur (rien de visible : plus de
+   figures (32 en « voir de loin »), et la zone prend leur hauteur (rien de visible : plus de
    zone), sans dépasser la fenêtre moins 60 pixels.
  Les lignes sont rangées dans lignesBande et dessinées par DessineFigure. Les textes, les positions
  et la hauteur lus dans la figure (CR, yCloisonRef) ne changent pas, et sont ceux qui sont
@@ -1571,7 +1571,7 @@ for i:=premOC to NbOC do if OC[i].genre=ge_affichage then begin
 		y:=ys[j];ys[j]:=ys[j-1];ys[j-1]:=y;dec(j);end;
 	end;
 if n>0 then y0:=ys[1] else y0:=1;
-if AvoirDeLoin then pas:=48 else pas:=16;
+if AvoirDeLoin then pas:=32 else pas:=16;
 if AvoirDeLoin then SetFontTailleEtType(TailleGeante,gras) else SetFontTailleEtType(TailleNormale,normal);
 largeurCar:=larg;if largeurCar<1 then largeurCar:=8;
 SetFontTailleEtType(TailleNormale,normal);
@@ -2106,9 +2106,9 @@ case code of
 if (code=cm_affichageTexte) then remplacePartiesVariables(fig,texteAafficher,dessinHS)
 	else texteAafficher:=texteAafficher+':'+partieVariable;
 encombrementExpG(texteAafficher,YhautAffichage,hauteurAffichage,largeurAffichage,OkSyntax);
-if AvoirDeLoin then {taille géante} begin largeurAffichage:=round(largeurAffichage*26/8);
-	hauteurAffichage:=round(hauteurAffichage*45/15);
-	YhautAffichage:=round(YhautAffichage*45/15);
+if AvoirDeLoin then {taille géante} begin largeurAffichage:=round(largeurAffichage*16/8);
+	hauteurAffichage:=round(hauteurAffichage*30/15);
+	YhautAffichage:=round(YhautAffichage*30/15);
 	end;
 hauteurAffichage:=hauteurAffichage-YhautAffichage;
 if xG+50>largCadre then xG:=largCadre-50;if xG<1 then xG:=1;

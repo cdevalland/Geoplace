@@ -44,6 +44,7 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 - **Lissage des traits** : *Options → Lisser les traits* adoucit les droites, les cercles et les courbes. Il est activé par défaut, et on peut le désactiver pour retrouver l'aspect d'origine.
 - **Accents et symboles** : les lettres accentuées et les symboles mathématiques (π, ∞, ∧, produit scalaire…) s'affichent correctement partout, dans les figures, les textes et les expressions.
 - **Le même rendu sur tous les systèmes** : le dessin des figures ne dépend plus de Windows. Il est identique sous Linux et sous Windows, hachures et pointillés compris.
+- **Des textes agrandis plus lisibles** : avec *Traits épais*, les textes affichés passent au double de leur taille normale, dans la même police à chasse fixe. L'original les écrivait en Arial de 55 pixels comprimée, aux lettres irrégulièrement espacées, et une ligne de la fenêtre ne tenait qu'une quarantaine de caractères.
 - **Des mouvements fluides, même avec des textes affichés** : la bande des textes en haut de la figure n'est plus redessinée à chaque image quand on pilote un point ou qu'on fait glisser ou tourner la figure. Géoplace garde son image et ne la refait que si un texte, sa position, sa couleur, le fond ou la taille de la fenêtre change. Avec une dizaine de lignes de texte, une image se dessine en quelques millisecondes au lieu d'une centaine (près d'une seconde sous Wine).
 
 ## Images et copier-coller

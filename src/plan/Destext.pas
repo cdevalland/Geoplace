@@ -225,11 +225,11 @@ begin
 			largL:=14;hautL:=18;
 		end;
 		TailleGeante:begin
-			with TheLogFont do begin
-				lfHeight:=55;lfWidth:=16;StrCopy(lfFaceName,'Arial');
-				lfPitchAndFamily:=VARIABLE_PITCH;
-			end;
-			largL:=26;hautL:=45;
+			{portage : à l'origine Arial 55 comprimée à 16 de large, sur une grille de 26 : sans
+			 compression (Qt, BGRABitmap) les lettres débordaient de leur case ou s'espaçaient.
+			 Le double de la taille normale, dans la police à chasse fixe des autres tailles.}
+			with TheLogFont do begin lfHeight:=30;lfWidth:=16;end;
+			largL:=16;hautL:=30;
 		end;
 		Taillehaute:begin
 			with TheLogFont do begin lfHeight:=20;lfWidth:=8;end;
@@ -286,7 +286,7 @@ begin with TheLogFont do case lfHeight of
       14,15:result:=TaillePetite;
       16,17:result:=TailleNormale;
       20:if lfWidth=8 then result:=TailleHaute else result:=TailleGrande;
-      55:result:=TailleGeante;
+      30:result:=TailleGeante;{portage : 55 à l'origine}
       18:result:=Taille12;
       else result:=tailleNormale;
 end;end;
