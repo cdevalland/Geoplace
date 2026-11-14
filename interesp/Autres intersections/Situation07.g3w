@@ -32,7 +32,7 @@ Ae2 affichage du texte: et trois points A, B et C.
 Position de l'affichage Ae2: (4,17)
 Ae3 affichage du texte: Construire la section de la sphère S par le plan (ABC).
 Position de l'affichage Ae3: (4,33)
-Ae4 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Ae4 affichage du texte: Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher cet énoncé ; A : afficher ou cacher une aide.
 Position de l'affichage Ae4: (4,49)
 Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3,Ae4
 Ah1 affichage du texte: La section d'une sphère par un plan est généralement un cercle dont il
@@ -63,4 +63,4 @@ Autres constructions - situation 7
 On donne: un point O, une sphère S de centre O et de rayon 3,
 et trois points A, B et C.
 Construire la section de la sphère S par le plan (ABC).
-Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.
+Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher l'énoncé ; A : afficher ou cacher une aide.

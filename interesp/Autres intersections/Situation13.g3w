@@ -29,7 +29,7 @@ Ae1 affichage du texte: On donne deux cercles c1 et c2 de centres I et J, sécan
 Position de l'affichage Ae1: (4,1)
 Ae2 affichage du texte: Créer la sphère qui les contient.
 Position de l'affichage Ae2: (4,17)
-Ae3 affichage du texte: Touche E : afficher ou cacher cet énoncé ; touche A : afficher ou cacher une aide.
+Ae3 affichage du texte: Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher cet énoncé ; A : afficher ou cacher une aide.
 Position de l'affichage Ae3: (4,33)
 Enon (touche E) dessin en bloc de Ae1,Ae2,Ae3
 Ah1 affichage du texte: Le centre de la sphère est à égale distance de tous les points de c1.
@@ -52,4 +52,4 @@ Commentaire
 Autres constructions - situation 13
 On donne deux cercles c1 et c2 de centres I et J, sécants en A et B.
 Créer la sphère qui les contient.
-Touche E : afficher ou cacher l'énoncé ; touche A : afficher ou cacher une aide.
+Nommez X l'objet construit. Touche R : vérifier la réponse ; E : afficher ou cacher l'énoncé ; A : afficher ou cacher une aide.
