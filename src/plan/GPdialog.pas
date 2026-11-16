@@ -133,6 +133,13 @@ type
   AideDemandee:boolean;
   numeroFigureClienteDialogue:integer;
   texteAsterisque:string;
+  {portage : ligne « Étiquette » (texte affiché à la place du nom d'un point)}
+  EditEtiquette:TEdit;
+  etiquetteActive,etiquetteEnCours,etiquetteModif:boolean;
+  yEtiquette:integer;
+  procedure EtiquetteEnter(Sender: TObject);
+  procedure EtiquetteKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+  function editActif:TEdit;
   procedure changeFocusLigne;
 	procedure prepareFenetreDialogue;
   function executeDialogue(var Afermer:boolean):boolean;
@@ -158,7 +165,7 @@ var fenetreDialogueOuverte:boolean;
 
 implementation
 
-uses BaseProc,Arbana,Desexp,Destext,GPexeCom,GPinterF,GPcreObj,
+uses GPnumero,BaseProc,Arbana,Desexp,Destext,GPexeCom,GPinterF,GPcreObj,
 		 GPDesFig,GPexeclig,GPEdit,GPFenFig,GPmenu,GPfenMer,GPobjcli;
 {$R *.lfm}
 
@@ -175,6 +182,39 @@ const hMin=25;lMin=8;{hauteur et largeur minimum pour les TEdit}
 
 var FenetreDuDialogue:TFenDialog;
 
+{portage : étiquette d'un point. Un champ des dialogues de création et de modification des points
+écrit la phrase existante « A la place de A, afficher: … » (alias) : les figures restent lisibles
+par Geoplan-Geospace.}
+function texteEtiquette:string;
+begin case tableDesVariablesPartagees^.langueEnCours of
+	Anglais:result:='Label:';
+	Allemand:result:='Beschriftung:';
+	Italien:result:='Etichetta:';
+	Espagnol:result:='Etiqueta:';
+	else result:='Étiquette :';end;end;
+
+function messageEtiquetteUnSeulPoint:string;
+begin case tableDesVariablesPartagees^.langueEnCours of
+	Anglais:result:='The label was not applied: it can only be given to a single point.';
+	Allemand:result:='Die Beschriftung wurde nicht übernommen: sie gilt nur für einen einzigen Punkt.';
+	Italien:result:='L''etichetta non è stata applicata: vale per un solo punto.';
+	Espagnol:result:='La etiqueta no se ha aplicado: solo puede darse a un único punto.';
+	else result:='L''étiquette n''a pas été appliquée : elle ne peut être donnée qu''à un seul point.';end;end;
+
+procedure fixeEtiquette(fig:PfigureGeoplan;n1:byte;texte:string);
+{même traitement que executeLigneAlias (gpexetex) ; un texte vide retire l'étiquette}
+var bout:mot;i:integer;nu,nu2:integer;
+begin with fig^ do begin
+if (n1<premOC)or(n1>NbOC) then exit;
+texte:=trim(texte);
+bout:=nomOC(n1);if texte<>'' then bout:=bout+' '+texte;
+with OC[n1] do begin nu:=NoTX;nu2:=NuTX;end;
+if nu>0 then begin
+	for i:=premOC to NbOC do with OC[i] do if (NoTX>0)and(nuTX>nu2) then dec(nuTX,nu);
+	delete(TX,nu2,nu);end;
+with OC[n1] do begin noTX:=length(bout);nuTX:=NbTX+1;TX:=TX+bout;end;
+end;end;
+
 	{méthodes de TFenDialog}
 {-----------------------------------------------------------------}
 procedure TFenDialog.miseAjourSortie;
@@ -187,9 +227,12 @@ numLigne:=numLine;
 LeDialogue^:=copieDuDialogue;
 end;end;
 {-----------------------------------------------------------------}
+function TFenDialog.editActif:TEdit;
+begin if etiquetteEnCours then result:=EditEtiquette else result:=cEdit[numLine];end;
+{-----------------------------------------------------------------}
 procedure TFenDialog.insereMot(bout:mot);{dans le TeditActif}
 	var futurSelStart:integer;
-begin with copieDuDialogue,cEdit[numLine] do begin
+begin with copieDuDialogue,editActif do begin
 if length(text)-selLength+length(bout)>maxLength then exit;
 	futurSelStart:=SelStart+length(bout);
 	text:=copy(text,1,selStart)+bout
@@ -198,8 +241,8 @@ if length(text)-selLength+length(bout)>maxLength then exit;
 end;end;
 {-----------------------------------------------------------------}
 function TFenDialog.executeDialogue(var Afermer:boolean):boolean;
-var i:byte;reussi:boolean;numPb:byte;numJob:integer;
-begin with TableDesFigures[numeroFigureClienteDialogue]^, copieDuDialogue do begin
+var i:byte;reussi:boolean;numPb:byte;numJob:integer;NbOCavant,cible:integer;
+begin NbOCavant:=TableDesFigures[numeroFigureClienteDialogue]^.NbOC; with TableDesFigures[numeroFigureClienteDialogue]^, copieDuDialogue do begin
 miseAjourSortie;Afermer:=false;
 for i:=1 to NbLignes do with Ldlg[i] do if reponse='' then begin
 	InfoNumPhrIcon(MessGoSaisieSaisieIncomplete,MessGoSaisieAttention,mb_IconExclamation);
@@ -223,6 +266,18 @@ else with TableDesFigures[numeroFigureClienteDialogue]^ do begin
   sa recréation au prochain appel du menu interne}
   if commandeEnCours in ensCmActualiserMenu then actualiseMenuFigure(TableDesFigures[numeroFigureClienteDialogue]);
   figureModifiee:=true;
+  {portage : étiquette du point créé, dupliqué ou modifié}
+  if etiquetteActive and(commandeEnCours<>cm_modifierDupliquer) then begin
+    if NbOC>NbOCavant+1 then begin cible:=0;
+      if trim(EditEtiquette.text)<>'' then
+        InfoIcon(messageEtiquetteUnSeulPoint,texteEtiquette,mb_IconExclamation);
+      end
+    else if NbOC>NbOCavant then cible:=NbOC else if etiquetteModif then cible:=numObjetAmodifier
+    else cible:=0;
+    if (cible>=premOC)and(cible<=NbOC) then if OC[cible].genre=ge_point then
+      if (trim(EditEtiquette.text)<>'')or(alias(cible)<>'') then
+        fixeEtiquette(TableDesFigures[numeroFigureClienteDialogue],cible,EditEtiquette.text);
+    end;
   case commandeEnCours of
   	cm_modifierDupliquer:begin modifierDupliquerEnCours:=true;
       if not figureDeGeoplace then montrePageHTMLSelonFig(numeroFigureClienteDialogue);
@@ -276,6 +331,13 @@ lMaxRepGd:=0;lMaxRepPt:=0;lMaxRepMini:=0;lMaxRepSeul:=0;
 hCommentaire:=0;lCommentaire:=0;lCombo:=0;hCombo:=0;lcomboUL:=0;lComboRep:=0;
 initDialogueBoiteSaisie(TableDesFigures[numeroFigureClienteDialogue]);
 copieDuDialogue:=TableDesFigures[numeroFigureClienteDialogue]^.Ledialogue^;
+{portage : ligne « Étiquette » pour les points (création, ou modification d'un point)}
+etiquetteModif:=modifierDupliquerEnCours;etiquetteActive:=false;etiquetteEnCours:=false;
+with TableDesFigures[numeroFigureClienteDialogue]^ do
+	if (commandeEnCours<>cm_modifierDupliquer)and not copieDuDialogue.boitePerso then
+	if etiquetteModif then etiquetteActive:=(numObjetAmodifier>=premOC)and(numObjetAmodifier<=NbOC)
+		and(OC[numObjetAmodifier].genre=ge_point)
+	else etiquetteActive:=genreSelonCode(commandeEnCours)=ge_point;
 with copieDuDialogue do begin
 NumLine:=NumLigne;
 ComboULaMontrer:=ULaDemander;
@@ -359,6 +421,8 @@ if commentaire>0 then begin
 				end;
 			end;
 	end;{for}
+	if etiquetteActive then begin yEtiquette:=yLigne;
+		yLigne:=yLigne+hMin+InterPt;hSaisie:=hSaisie+hMin+InterPt;ExpressionAttendue:=true;end;
 	NbControles:=NbLignes;
 	hFen:=hFen+hSaisie+2*InterGd;
 	lMaxInvGd:=lMaxInvGd*larg;lMaxInvPt:=lMaxInvPt*larg;
@@ -372,6 +436,8 @@ if commentaire>0 then begin
 	lMaxrepSeul:=lSaisie;{ce serait idiot de limiter si par ailleurs, la largeur
 	est plus grande que 30}
 	lSaisie:=lSaisie+2*InterPt;
+	if etiquetteActive then
+		lSaisie:=round(Max(lSaisie,(length(texteEtiquette)+1)*larg+24*LMin+4*InterPt));
 {prise en compte des boutons du côté}
 	NbBnCote:=1;
 	if ExpressionAttendue then Inc(NbBnCote);
@@ -490,6 +556,18 @@ for i:=1 to NbLignes do with cEdit[i],Ldlg[i] do begin visible:=true;autoselect:
 	width:=lEditRep[i];font.color:=clBlack;font.style:=[fsBold];font.height:=-14;
   font.color:=clNavy;end;
 for i:=NbLignes+1 to 10 do cEdit[i].visible:=false;
+if EditEtiquette=nil then begin EditEtiquette:=TEdit.Create(self);
+	EditEtiquette.parent:=self;EditEtiquette.maxLength:=140;
+	EditEtiquette.OnEnter:=EtiquetteEnter;EditEtiquette.OnKeyDown:=EtiquetteKeyDown;end;
+with EditEtiquette do begin visible:=etiquetteActive;
+	if etiquetteActive then begin
+		left:=xFenInv+(length(texteEtiquette)+1)*larg;top:=yEtiquette;
+		width:=InterGd+lSaisie-InterPt-left;height:=cEdit[1].height;
+		font.style:=[fsBold];font.height:=-14;font.color:=clNavy;
+		with TableDesFigures[numeroFigureClienteDialogue]^ do
+			if etiquetteModif then text:=alias(numObjetAmodifier) else text:='';
+		end;
+	end;
 {positionnement des boutons de côté}
 xBnCote:=InterGd+lSaisie+InterGd;
 hBnCote:=Round(Min(hSaisie-2*InterPt,60));
@@ -569,7 +647,7 @@ OldBkMode:=SetBkMode(handle,transparent);
 SetFontTailleEtType(TailleNormale,gras);
 {rectangle autour du EditActif}
 for i:=1 to NbLignes do with cEdit[i] do begin
-	if i=numLine then pen.color:=clMaroon else pen.color:=clBtnFace;
+	if (i=numLine)and not etiquetteEnCours then pen.color:=clMaroon else pen.color:=clBtnFace;
 	rectangle(left-1,top-1,left+width+1,top+height+1);
   end;
 {peinture de la zone du commentaire}
@@ -621,9 +699,16 @@ lineTo(InterGd+lsaisie,ySaisie+hsaisie);
 lineTo(InterGd+lsaisie,ysaisie);
 {écriture des invites}
 for i:=1 to NbLignes do begin
-  if i=numLine then colExp:=rougeCR else colExp:=bleuCR;
+  if (i=numLine)and not etiquetteEnCours then colExp:=rougeCR else colExp:=bleuCR;
   expformGN(texteInv[i],(xFenInv+1)/larg,(yFenInv[i]+1)/haut,colExp);
   end;
+if etiquetteActive then begin
+	with EditEtiquette do begin
+		if etiquetteEnCours then pen.color:=clMaroon else pen.color:=clBtnFace;
+		rectangle(left-1,top-1,left+width+1,top+height+1);end;
+	if etiquetteEnCours then colExp:=rougeCR else colExp:=bleuCR;
+	expformGN(texteEtiquette,(xFenInv+1)/larg,(yEtiquette+DS+1)/haut,colExp);
+	end;
 {ligne de séparation entre les invites et les boutons}
 yLigne:=ysaisie+hsaisie+interGd;
 moveTo(1,yligne-1);pen.color:=clWhite;lineTo(lFen,yligne-1);
@@ -700,7 +785,11 @@ end else
 AppelAideGP32(handle,HELP_CONTEXT,copieDuDialogue.numAide);end;end;
 {-----------------------------------------------------------------}
 procedure TFenDialog.EditEnter(Sender: TObject);
-begin  with sender as Tedit do if tag<>numLine then begin OldNumLine:=numLine;
+begin if etiquetteEnCours then begin etiquetteEnCours:=false;
+	EditEtiquette.font.color:=clNavy;cEdit[numLine].font.color:=clMaroon;
+	boutonExpression.visible:=copieDuDialogue.Ldlg[numLine].exprPermise;
+	peintBoiteDeDialogue(self);end;
+with sender as Tedit do if tag<>numLine then begin OldNumLine:=numLine;
 	numLine:=tag;cEdit[OldNumLine].font.color:=clNavy;
   cEdit[numLine].font.color:=clMaroon;
   TableDesFigures[numeroFigureClienteDialogue]^.LeDialogue^.numLigne:=numLine;
@@ -716,7 +805,7 @@ begin
 if copieduDialogue.AvecBarreOutilsExpression and ExpressionAttendue then begin
 	if (Y<yhBnOutil) or (Y>ybBnOutil) then exit;
 	for i:=1 to NbBnOutil do if (X>xgBnOutil[i])and(X<xdBnOutil[i])
-	and(copieDuDialogue.LDlg[numLine].exprPermise) then
+	and(etiquetteEnCours or copieDuDialogue.LDlg[numLine].exprPermise) then
 		insereMot(Formule[i]);
 	end;
 end;
@@ -758,9 +847,27 @@ begin afficheRappelPour(numeroFigureClienteDialogue,handle,
 	copieduDialogue.Ldlg[numLine].typeRep,width);
 end;
 {-----------------------------------------------------------------}
+procedure TFenDialog.EtiquetteEnter(Sender: TObject);
+begin if etiquetteEnCours then exit;etiquetteEnCours:=true;
+cEdit[numLine].font.color:=clNavy;EditEtiquette.font.color:=clMaroon;
+boutonExpression.visible:=true;peintBoiteDeDialogue(self);end;
+{-----------------------------------------------------------------}
+procedure TFenDialog.EtiquetteKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+var Afermer:boolean;
+begin case key of
+	vk_escape,vk_F4:begin annulationDemandee:=true;prepareFermeture;end;
+	vk_F1:boutonAideClick(nil);
+	vk_up:begin oldNumLine:=numLine;numLine:=copieDuDialogue.NbLignes;changeFocusLigne;end;
+	vk_down:begin oldNumLine:=numLine;numLine:=1;changeFocusLigne;end;
+	vk_return:begin Afermer:=false;executeDialogue(Afermer);
+		if Afermer then begin annulationDemandee:=false;prepareFermeture;end;end;
+	end;end;
+{-----------------------------------------------------------------}
 procedure TFenDialog.BoutonExpressionClick(Sender: TObject);
 var correct:boolean;ch:string;
-begin miseAjourSortie;correct:=true;
+begin if etiquetteEnCours then begin
+	montreExpression(handle,EditEtiquette.text,left+width,top);exit;end;
+miseAjourSortie;correct:=true;
 prepareExpressionDialogueFigure(tableDesFigures[numeroFigureClienteDialogue],correct);
 if not correct then exit;
 with tableDesFigures[numeroFigureClienteDialogue]^,Ledialogue^ do ch:=expression;
