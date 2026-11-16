@@ -475,6 +475,10 @@ if commentaire>0 then begin
 				round(Min(xFenRepPt-interPt-lMaxInvPt,xFenRepMini-interPt-lMaxInvPt))));
 		if lMaxInvSeul>0 then xFenInv:=Round(Min(xFenInv,InterGd+lSaisie-InterPt-lMaxInvSeul));
 	end;
+{portage : avec la ligne « Étiquette », invites alignées à gauche pour que sa zone de saisie
+occupe toute la largeur}
+if etiquetteActive then begin xFenInv:=InterGd+InterPt;
+	for i:=1 to NbLignes do texteInv[i]:=TrimLeft(texteInv[i]);end;
 width:=lFen+InterPt;{PS}
 height:=hFen+InterPt;{PS}
 
@@ -544,7 +548,9 @@ for i:=1 to NbLignes do with Ldlg[i] do begin
 		else begin xFenRep[i]:=xFenRepSeul;lEditRep[i]:=lMaxRepSeul;end;
 	end;
 for i:=1 to NbLignes do with cEdit[i],Ldlg[i] do begin visible:=true;autoselect:=false;
-	Text:=reponse;top:=yFenRep[i];maxlength:=longRep+1;left:=xFenRep[i];
+	{portage : longueur maximale avant le texte (sous Qt, un texte plus long que la limite en cours,
+	 celle du dialogue précédent, est coupé)}
+	maxlength:=longRep+1;Text:=reponse;top:=yFenRep[i];left:=xFenRep[i];
 	width:=lEditRep[i];font.color:=clBlack;font.style:=[fsBold];font.height:=-14;
   font.color:=clNavy;end;
 for i:=NbLignes+1 to 10 do cEdit[i].visible:=false;
