@@ -4,7 +4,7 @@ object FenetreExpression: TFenetreExpression
   Top = 107
   Width = 418
   BorderIcons = [biSystemMenu]
-  Caption = 'Dessin dune expression'
+  Caption = 'Dessin d''une expression'
   ClientHeight = 235
   ClientWidth = 418
   Color = clWhite

@@ -160,8 +160,12 @@ boutonOK.top:=clientHeight-boutonOk.height-3;
 boutonOk.left:=round(clientWidth/2-boutonOk.width/2);
 ydessin:=-auDessusG;
 tableDesVariablesPartagees^.fenExpressionOuverte:=true;
-if LCLIntf.getParent(fenetreAppelante)<>0 then
-	LCLIntf.setParent(handle,LCLIntf.getParent(fenetreAppelante));
+{portage : à l'origine, setParent(handle,getParent(fenetreAppelante)) en faisait une fenêtre fille
+ de la fenêtre principale, qui gardait son cadre sous Windows ; avec la LCL, elle le perd (ni titre
+ ni bordure). Elle reste une fenêtre à part, au-dessus du dialogue qui l'appelle, xg et yh étant
+ alors des coordonnées d'écran (celles du dialogue).}
+if FindControl(fenetreAppelante) is TCustomForm then begin
+	PopupMode:=pmExplicit;PopupParent:=TCustomForm(FindControl(fenetreAppelante));end;
 show;
 end;end;
 {-----------------------------------------------------------------}
