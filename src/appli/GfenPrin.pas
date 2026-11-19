@@ -134,6 +134,7 @@ type
     procedure AideGeoplaceClick(Sender: TObject);
     procedure FermeFigureClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure ToucheFenetreAnnexe(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure ItemAssocierClick(Sender: TObject);
     procedure PreferenceClick(Sender: TObject);
     procedure FigureSurFondNoirClick(Sender: TObject);
@@ -1124,6 +1125,32 @@ sansFichierRecent:=false;
 color:=clWhite;{portage : crème ($00F0FBFF) à l'origine ; blanc comme la barre de boutons}
 DisposeFigures;
 RestaureGeometrie;{portage}
+Application.AddOnKeyDownBeforeHandler(ToucheFenetreAnnexe);{portage}
+end;
+{-----------------------------------------------------------------}
+procedure TFenetrePrincipale.ToucheFenetreAnnexe(Sender: TObject; var Key: Word; Shift: TShiftState);
+{portage : Esc ferme la fenêtre annexe active (styles, rappels, commentaire, tableau de valeurs…)
+comme sa croix ; F2 referme les rappels et F3 le commentaire. Les éditeurs de texte n'en font pas
+partie : Esc y ferait perdre la saisie.}
+const AvecEsc:array[0..18] of string[40]=(
+	'TFenetreStyle','TGEFenetreStyle','TGPrappels','TGErappels',
+	'TGPFenCommentaire','TGEFenCommentaire','TFenetreDuTableauDeValeurs',
+	'TGEFenetreDuTableauDeValeurs','TFenetreValFon','TGEFenetreValFon',
+	'TBoiteFiltreMenu','TGEBoiteFiltreMenu','TInfoObj','TFenetreExpression',
+	'TFenetreInteresp','TFenetrePreferences','TAboutBox','TFenRaPour','TGEFenRaPour');
+var f:TCustomForm;nom:string;i:integer;aFermer:boolean;
+begin
+if (Shift<>[])or not((Key=VK_ESCAPE)or(Key=VK_F2)or(Key=VK_F3)) then exit;
+f:=nil;if Sender is TControl then f:=GetParentForm(TControl(Sender));
+if f=nil then f:=Screen.ActiveCustomForm;
+if (f=nil)or(f=self) then exit;
+nom:=f.ClassName;aFermer:=false;
+case Key of
+	VK_ESCAPE:for i:=low(AvecEsc) to high(AvecEsc) do if nom=AvecEsc[i] then aFermer:=true;
+	VK_F2:aFermer:=(nom='TGPrappels')or(nom='TGErappels');
+	VK_F3:aFermer:=(nom='TGPFenCommentaire')or(nom='TGEFenCommentaire');
+	end;
+if aFermer then begin Key:=0;f.Close;end;
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.ItemAssocierClick(Sender: TObject);
