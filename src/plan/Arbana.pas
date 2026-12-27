@@ -2006,8 +2006,8 @@ procedure EncombrementG(m:string;var yHaut,yBas,xLong:integer;var OKsyntax:boole
   else  {si syntaxe incorrecte, on prend la chaîne sans les \}
    begin
 		 yHaut:=round(0);
-		 xLong:=round(length(m)*largL);
-		 yBas:=round(hautL);
+		 xLong:=length(m)*largL;{portage : round d'un entier, ambigu pour FPC sur puce Apple}
+		 yBas:=hautL;
    end;
 	LibereExt(F);
  end;
