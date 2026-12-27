@@ -51,6 +51,8 @@ ICONES="$(mktemp -d)/geoplace.iconset"; mkdir "$ICONES"
 for t in 16 32 128; do sips -z $t $t "$RACINE/diffusion/linux/geoplace-128.png" --out "$ICONES/icon_${t}x${t}.png" >/dev/null; done
 iconutil -c icns -o "$APP/Contents/Resources/geoplace.icns" "$ICONES"
 VERSION="$(sed -n "s/.*VersionGeoplace='\([0-9.]*\)'.*/\1/p" "$RACINE/src/appli/GfenPrin.pas")"
+# pas de NSPrincipalClass : la LCL crée alors sa propre classe (TCocoaApplication) ; avec
+# NSApplication, le programme s'arrête au lancement
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -64,7 +66,6 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>CFBundleDocumentTypes</key><array><dict>
     <key>CFBundleTypeName</key><string>Figure Géoplace</string>
     <key>CFBundleTypeRole</key><string>Editor</string>

@@ -9,12 +9,13 @@ D="$RACINE/tests/sortie/macos"; mkdir -p "$D"
 export GEOPLACE_INSTANCE_UNIQUE=0
 delai() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 
-n=0
+sw_vers; system_profiler SPDisplaysDataType | grep -i resolution
+n=0; rate=0
 for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/CUBE2.G3W"; do
   n=$((n+1))
   "$PROG" "$RACINE/$f" >"$D/lancement$n.log" 2>&1 & p=$!
   sleep 8; screencapture -x "$D/capture$n.png"
-  if kill -0 $p 2>/dev/null; then echo "$f : lancé"; kill $p; else wait $p; echo "$f : ARRÊTÉ, code $?"; cat "$D/lancement$n.log"; fi
+  if kill -0 $p 2>/dev/null; then echo "$f : lancé"; kill $p; else rate=1; wait $p; echo "$f : ARRÊTÉ, code $?"; cat "$D/lancement$n.log"; fi
 done
 
 . "$RACINE/tests/figures.sh"
@@ -30,7 +31,8 @@ export -f releve relatif delai; export RACINE PROG D
 RES="$D/resultats.tsv"
 # les relevés sont indépendants : trois à la fois ; inutile de tous les faire si le premier échoue
 releve "$RACINE/exemples/Plan/Exemple1Plan/MILIEUX.G2W" >"$RES"
-if grep -q '^echec' "$RES"; then echo "relevé impossible"; cat "$RES"; exit 0; fi
+if grep -q '^echec' "$RES"; then echo "relevé impossible"; cat "$RES"; exit 1; fi
 figures | xargs -0 -n 1 -P 3 bash -c 'releve "$0"' >"$RES"
 cut -f1 "$RES" | sort | uniq -c
 grep -v '^identique' "$RES" | sort | head -60
+exit $rate
