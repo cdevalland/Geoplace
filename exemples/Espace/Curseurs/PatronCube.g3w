@@ -1,0 +1,43 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -30 horizontale: 25 frontale: 0
+
+a réel libre de [1,2]
+   Objet libre a, paramètre: 1.5
+t réel libre de [0,1]
+   Objet libre t, paramètre: 0.3
+A point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de A: marque non dessinée
+B point de coordonnées (a,0,0) dans le repère Rxyz
+   Dessin de B: marque non dessinée
+C point de coordonnées (a,a,0) dans le repère Rxyz
+   Dessin de C: marque non dessinée
+D point de coordonnées (0,a,0) dans le repère Rxyz
+   Dessin de D: marque non dessinée
+E point de coordonnées (0,0,a) dans le repère Rxyz
+   Dessin de E: marque non dessinée, non dessiné
+F point de coordonnées (a,0,a) dans le repère Rxyz
+   Dessin de F: marque non dessinée, non dessiné
+G point de coordonnées (a,a,a) dans le repère Rxyz
+   Dessin de G: marque non dessinée, non dessiné
+H point de coordonnées (0,a,a) dans le repère Rxyz
+   Dessin de H: marque non dessinée, non dessiné
+cube polyèdre convexe de sommets ABCDEFGH
+   Dessin de cube: non dessiné
+Pat patron du polyèdre cube, coefficient d'ouverture t
+   Dessin de Pat: bleu, opaque
+
+Hauteur de la zone des affichages: 50
+   Curseur de a: (10,26), pas 0.1
+   Curseur de t: (10,4), longueur 300
+Parties cachées en pointillé
+
+Commentaire
+Patron d'un cube
+================
+Tirer le bouton du curseur de t ouvre le cube : il est fermé pour t = 0 et à plat pour t = 1.
+Le curseur de a change la longueur de l'arête.
+On peut tourner la figure avec le bouton droit de la souris.
+Fin de la figure
