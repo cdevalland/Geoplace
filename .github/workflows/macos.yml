@@ -7,7 +7,12 @@ permissions:
   contents: read
 jobs:
   construire:
-    runs-on: macos-15
+    # deux versions de macOS (puces Apple) : l'une peut aboutir quand l'autre attend une machine
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [macos-15, macos-26]
+    runs-on: ${{ matrix.systeme }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +23,7 @@ jobs:
           path: |
             diffusion/outils/lazarus-macos
             diffusion/outils/bgrabitmap-macos
-          key: lazarus-4.8-bgra-11.6.8-macos-15-arm64-1
+          key: lazarus-4.8-bgra-11.6.8-${{ matrix.systeme }}-arm64-1
       - name: Construction
         run: diffusion/macos/construire-macos.sh
       - uses: actions/cache/save@v4
@@ -28,13 +33,13 @@ jobs:
           path: |
             diffusion/outils/lazarus-macos
             diffusion/outils/bgrabitmap-macos
-          key: lazarus-4.8-bgra-11.6.8-macos-15-arm64-1
+          key: lazarus-4.8-bgra-11.6.8-${{ matrix.systeme }}-arm64-1
       - name: Essai
         run: tests/essai-macos.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: geoplace-macos
+          name: geoplace-${{ matrix.systeme }}
           path: |
             diffusion/sortie/*.zip
             diffusion/outils/*.log
