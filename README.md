@@ -18,7 +18,7 @@ La licence CeCILL est compatible avec la GNU GPL (article 5.3.4).
 
 - **Linux** (64 bits) : [Geoplace-x86_64.AppImage](https://github.com/cdevalland/Geoplace/releases/latest/download/Geoplace-x86_64.AppImage), à rendre exécutable puis à lancer.
 - **Windows** (64 bits) : [Geoplace-windows.zip](https://github.com/cdevalland/Geoplace/releases/latest/download/Geoplace-windows.zip), à décompresser, puis lancer `Geoplace.exe`.
-- **Mac** à puce Apple (M1 ou plus récent) : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.11.10-macos-essai1), pas encore validée. **Testeurs bienvenus** : la page explique l'installation, l'autorisation au premier lancement et les essais à faire.
+- **Mac** à puce Apple (M1 ou plus récent) : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.27-macos-essai1), pas encore validée. **Testeurs bienvenus** : la page explique l'installation, l'autorisation au premier lancement et les essais à faire.
 
 Aucune installation n'est nécessaire. Détails (systèmes compatibles, intégration au menu, premier lancement) : [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
 

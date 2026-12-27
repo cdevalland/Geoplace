@@ -394,10 +394,16 @@ phrFigureGeospaceFrancais=NumPhraseCreationMax+56;
 phrFigureGeospaceAnglais=NumPhraseCreationMax+57;
 phrFigureGeospaceAllemand=NumPhraseCreationMax+58;
 phrFigureGeospaceItalien=NumPhraseCreationMax+59;
+{portage : curseurs}
+{ordre de reconnaissance : la phrase la plus longue d'abord}
+phrCurseurAvecPasLongueur=NumPhraseCreationMax+60;
+phrCurseurAvecPas=NumPhraseCreationMax+61;
+phrCurseurAvecLongueur=NumPhraseCreationMax+62;
+phrCurseur=NumPhraseCreationMax+63;
 
 {On appelle ici phrase programmeur toute phrase qui ne pourra pas apparaître
 dans le texte de la figure si elle n'y a pas été explicitement placée}
-NumPhraseProgrammeurMin=NumPhraseCreationMax+60;
+NumPhraseProgrammeurMin=NumPhraseCreationMax+64;
 {phrases inaccessibles par menu ou fichier de configuration
 écrites la première fois "à la main"
 puis mémorisées et intégrées dans l'état de la figure}

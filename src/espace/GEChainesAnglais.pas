@@ -48,7 +48,7 @@ Case NumeroPhrase of
 	phrFigureGeospaceFrancais:P:='Figure Géospace';
   phrFigureGeospaceAnglais:P:='Geospace figure (English)';
   phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
-  phrFigureGeospaceItalien:P:='Geospace Figura (Italiano)';
+  phrFigureGeospaceItalien:P:='Figura Geospace (Italiano)';
 
 	phrGrosAlias:P:='At the place of #1, large display: #2';
 	phralias:P:='At the place of #1, display: #2';
@@ -330,6 +330,10 @@ Case NumeroPhrase of
 	phrAffichageEnGrosCaracteres:P:='Large font display';
 	phrNomDesPointsNonAffiches:P:='Names of points not displayed';
 	phrPositionDeLAffichage:P:='Position of the display #1: (#2,#3)';
+	phrCurseurAvecPasLongueur:P:='Slider of #1: (#2,#3), step #4, length #5';
+	phrCurseurAvecPas:P:='Slider of #1: (#2,#3), step #4';
+	phrCurseurAvecLongueur:P:='Slider of #1: (#2,#3), length #4';
+	phrCurseur:P:='Slider of #1: (#2,#3)';
 	phrParametresComPosition:P:='Parameters for #1: #2';
 	phrCommentaire:P:='Comments';
 	phrOptionsInterdites:P:='Forbidden menu options: #1';

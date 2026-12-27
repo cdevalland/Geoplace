@@ -46,7 +46,7 @@ BEGIN
 Case NumeroPhrase of
 	{Une phrase par langue pour Figure Geospace}
 	phrFigureGeospaceFrancais:P:='Figure Géospace';
-  phrFigureGeospaceAnglais:P:='Geospace figura (English)';
+  phrFigureGeospaceAnglais:P:='Geospace figure (English)';
   phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
   phrFigureGeospaceItalien:P:='Figura Geospace (Italiano)';
   
@@ -330,6 +330,10 @@ Case NumeroPhrase of
 	phrAffichageEnGrosCaracteres:P:='Visualizzazione in caratteri grossi';
 	phrNomDesPointsNonAffiches:P:='Nomi dei punti visibili';
 	phrPositionDeLAffichage:P:='Posizione della vizualizzazione #1: (#2,#3)';
+	phrCurseurAvecPasLongueur:P:='Cursore di #1: (#2,#3), passo #4, lunghezza #5';
+	phrCurseurAvecPas:P:='Cursore di #1: (#2,#3), passo #4';
+	phrCurseurAvecLongueur:P:='Cursore di #1: (#2,#3), lunghezza #4';
+	phrCurseur:P:='Cursore di #1: (#2,#3)';
 	phrParametresComPosition:P:='Parametri per #1: #2';
 	phrCommentaire:P:='Commenti';
 	phrOptionsInterdites:P:='Opzioni vietate: #1';

@@ -709,6 +709,7 @@ WinHelp(h,@nomCompletAide[1],Commande,NumeroItem);
 end;end;
 {-----------------------------------------------------------------}
 function GElangueTexteFigure(texteFigure:Pchar):integer;
+{portage : même en-tête dans les tables de toutes les langues, voir GPlangueTexteFigure}
 begin result:=0;
 if commencePar(phraseDeNumero(phrFigureGeospaceAnglais),texteFigure) then
 		result:=anglais

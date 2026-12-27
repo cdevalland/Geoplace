@@ -63,6 +63,8 @@ begin case cm of
   cm_deproteger:selectionSelonOption:=Sel_Proteges;
   cm_boucler:selectionSelonOption:=Sel_NonBoucles;
   cm_deBoucler:selectionSelonOption:=Sel_Boucles;
+  cm_afficherCurseurs:selectionSelonOption:=Sel_SansCurseur;
+  cm_retirerCurseurs:selectionSelonOption:=Sel_AvecCurseur;
   cm_Decadrer:selectionSelonOption:=Sel_Cadres;
   cm_Bloquer:selectionSelonOption:=Sel_NonBloques;
   cm_Debloquer:selectionSelonOption:=Sel_Bloques;
@@ -216,6 +218,10 @@ case CodeSelection of
 	Sel_NonBoucles: for i:=premOC to NbOC do with OC[i] do
 		if libre and(code in ensCmPilotablesEnBoucle)and not accesInterdit
 			and not protege and not enBoucle then include(selection,i);
+	Sel_SansCurseur: for i:=premOC to NbOC do with OC[i] do
+		if curseurPossible and not accesInterdit and not protege and not avecCurseur then include(selection,i);
+	Sel_AvecCurseur: for i:=premOC to NbOC do with OC[i] do
+		if avecCurseur and not accesInterdit and not protege then include(selection,i);
 	Sel_AccesAutorise: for i:=1 to NbOC do with OC[i] do
 		if not accesInterdit then include(selection,i);
 	Sel_AccesInterdit: begin AFiltrer:=false;

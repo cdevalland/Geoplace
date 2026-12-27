@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curseur (articles de PILOTER)</title>
+<link rel="stylesheet" href="../commun/aide.css">
+<script src="../commun/aide.js" defer></script>
+</head>
+<body>
+<nav class="barre"><span class="nom-aide">Aide GEOPLAN</span><a href="index.html">Sommaire</a> <a href="motscles.html">Index</a> <a href="1bissy.html">◀ Précédent</a> <a href="059c1q.html">Suivant ▶</a></nav>
+<main>
+<p style="text-align:center"><span style="color:#0000ff"><b>Afficher un curseur, retirer un curseur</b></span></p>
+<p style="text-align:center"><span style="color:#800080">(menu Piloter ; nouveauté de Géoplace)</span></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px">Un <b>curseur</b> est attaché à une variable numérique libre dans un intervalle, réelle ou entière. C'est une barre, avec un bouton qu'on tire à la souris, suivie du nom et de la valeur de la variable. La figure change en même temps.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Ajouter un curseur</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>- dans la boîte de dialogue de la variable, à sa création ou à sa modification, cocher « Afficher un curseur » ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- ou choisir <b>Afficher un curseur</b> dans le menu Piloter, puis la ou les variables dans la boîte de sélection.</p>
+<p style="text-indent:18px"><b>Retirer un curseur</b> : décocher la case, ou choisir <b>Retirer un curseur</b> dans le menu Piloter. La variable reste dans la figure.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>À la souris</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>- tirer le bouton pour changer la valeur ; un clic sur la barre y amène le bouton ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- tirer le texte (nom et valeur) pour déplacer le curseur dans la zone des affichages ;</p>
+<p style="text-indent:18px"><span class="tab"></span>- double-cliquer sur le curseur pour ouvrir la boîte de dialogue de la variable.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Pas</b> : c'est l'écart entre deux valeurs successives, comptées à partir de la première borne. S'il est vide, la variable réelle varie de façon continue (valeurs arrondies selon la longueur de l'intervalle), et la variable entière de 1 en 1. Pour une variable entière, le pas doit être un entier.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Longueur</b> : c'est la longueur de la barre, en pixels. Si elle est vide, la barre mesure 150 pixels. Elle doit être un entier, au moins égal à 30, et ne pas dépasser la largeur de la fenêtre. Une barre longue permet un réglage plus fin. Si la fenêtre devient trop étroite, la barre est raccourcie à l'écran ; elle reprend sa longueur quand on élargit la fenêtre.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Remarques</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span>- Les bornes peuvent être variables, par exemple [L,2L] : le curseur suit l'intervalle. Si l'intervalle ne peut plus être calculé, le bouton disparaît et la valeur affichée est *.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Le curseur garde sa taille et sa place quand on agrandit ou déplace la figure.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Le curseur d'une variable <a href="t629v..html">bloquée</a> est gris : on peut le déplacer, mais pas changer la valeur.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Le <a href="piloterauclavier.html">pilotage au clavier</a> fonctionne toujours ; le curseur suit.</p>
+<p style="text-indent:18px"><span class="tab"></span>- Dans le texte de la figure, un curseur s'écrit « Curseur de k: (10,8), pas 0.1, longueur 200 » ; les nombres entre parenthèses donnent sa position. Le pas et la longueur ne sont écrits que s'ils ont été précisés. Une figure avec curseur ne peut pas être lue par l'ancien Geoplan.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Exemples</b> : Parabole et PolygoneCouronne, dans le dossier Plan/Curseurs des exemples.</p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+<p style="text-indent:18px"><b>Voir aussi</b> :</p>
+<p style="text-indent:18px"><span class="tab"></span><a href="variablereelle.html">Variable numérique réelle libre dans un intervalle</a></p>
+<p style="text-indent:18px"><span class="tab"></span><a href="boucler.html">Boucler le pilotage</a></p>
+<p style="text-indent:18px"><span class="tab"></span>Menu <a href="piloter.html">Piloter</a></p>
+<p class="vide" style="text-indent:18px">&nbsp;</p>
+</main>
+</body>
+</html>

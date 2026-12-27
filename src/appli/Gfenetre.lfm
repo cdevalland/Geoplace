@@ -1426,6 +1426,17 @@ object FenetreFigureGeoplace: TFenetreFigureGeoplace
         Caption = 'Déboucler le pilotage au clavier'
         OnClick = traiteMenu
       end
+      object sepCurseurs: TMenuItem
+        Caption = '-'
+      end
+      object AfficherCurseurs: TMenuItem
+        Caption = 'Afficher un curseur'
+        OnClick = traiteMenu
+      end
+      object RetirerCurseurs: TMenuItem
+        Caption = 'Retirer un curseur'
+        OnClick = traiteMenu
+      end
       object N3: TMenuItem
         Caption = '-'
       end

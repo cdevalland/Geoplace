@@ -67,6 +67,9 @@ type
     ModifierPara: TMenuItem;
     Boucler: TMenuItem;
     Deboucler: TMenuItem;
+    sepCurseurs: TMenuItem;{portage}
+    AfficherCurseurs: TMenuItem;
+    RetirerCurseurs: TMenuItem;
     N3: TMenuItem;
     AffecterNombre: TMenuItem;
     affecterPointSurPoint: TMenuItem;
@@ -868,6 +871,8 @@ placerParCoord.tag:=cm_affecterPointParCoordonnees;
 piloterClavier.tag:=cm_piloterAuClavier;
 boucler.tag:=cm_boucler;
 deboucler.tag:=cm_deboucler;
+afficherCurseurs.tag:=cm_afficherCurseurs;
+retirerCurseurs.tag:=cm_retirerCurseurs;
 tempsActif.tag:=cm_tempsActif;
 delaiTemps.tag:=cm_delaiDeMiseAlHeure;
 modifierPara.tag:=cm_modifierParametresPilotage;
@@ -1077,6 +1082,7 @@ case survol of
 	1:curseurVoulu:=CurseurGeoplace('PINCEOUVERTE');
 	2:curseurVoulu:=crSizeNS;
 	3:curseurVoulu:=crSizeWE;
+	4:curseurVoulu:=crSizeAll;
 	else curseurVoulu:=crDefault;
 	end;
 if Cursor<>curseurVoulu then Cursor:=curseurVoulu;

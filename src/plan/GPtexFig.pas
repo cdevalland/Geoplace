@@ -456,6 +456,17 @@ if yCloison>0 then begin aj(#13#10);donnees:=chaine(yCloison);
 		aj(phraseRemplie(phrPositionDeLAffichage,
 			nomOC(i)+';'+chaine(CR1(i))+';'+chaine(CR2(i)),decalage));
 		end;
+	{portage : curseurs}
+	for i:=premOC to NbOC do with OC[i] do if avecCurseur then begin
+		donnees:=nomOC(i)+';'+chaine(xCurseur)+';'+chaine(yCurseur);
+		if pasCurseur>0 then donnees:=donnees+';'+chaine(pasCurseur);
+		if longueurCurseur>0 then donnees:=donnees+';'+chaine(longueurCurseur);
+		if pasCurseur>0 then
+			if longueurCurseur>0 then aj(phraseRemplie(phrCurseurAvecPasLongueur,donnees,decalage))
+			else aj(phraseRemplie(phrCurseurAvecPas,donnees,decalage))
+		else if longueurCurseur>0 then aj(phraseRemplie(phrCurseurAvecLongueur,donnees,decalage))
+		else aj(phraseRemplie(phrCurseur,donnees,decalage));
+		end;
 	end;
 {liste des commandes}
 if ilyaDesCommandes(fig) then begin aj(#13#10);

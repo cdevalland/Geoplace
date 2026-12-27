@@ -1,0 +1,33 @@
+Figure Géoplan
+Numéro de version: 2
+
+Position de Roxy: Xmin: -9, Xmax: 9, Ymax: 7
+Objet dessinable Roxy, particularités: rouge, non dessiné
+
+n entier libre de [3,12]
+   Objet libre n, paramètre: 5
+L réel libre de [1,3]
+   Objet libre L, paramètre: 2
+V réel libre de [L,2*L]
+   Objet libre V, paramètre: 3
+A point de coordonnées (L,0) dans le repère Roxy
+P polygone régulier à n sommets de centre o passant par A
+   Objet dessinable P, particularités: bleu
+c1 cercle de centre o et de rayon L (unité Uoxy)
+c2 cercle de centre o et de rayon V (unité Uoxy)
+   Objet dessinable c2, particularités: rouge
+
+Hauteur de la zone des affichages: 72
+   Curseur de n: (10,4)
+   Curseur de L: (10,26), pas 0.1
+   Curseur de V: (10,48)
+
+Commentaire
+Curseurs d'une variable entière et d'un intervalle variable
+==========================================================
+n est entier : son curseur va d'un entier au suivant.
+
+Le rayon V du grand cercle varie dans l'intervalle [L,2L], dont les bornes dépendent de L :
+quand on tire le curseur de L, V change en gardant sa position relative dans l'intervalle, 
+et le bouton de son curseur ne bouge pas.
+Fin de la figure

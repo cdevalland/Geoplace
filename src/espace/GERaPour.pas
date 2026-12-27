@@ -177,8 +177,8 @@ BoutonAnnuler.Caption:=PhraseDeNumero(MotBoutonAnnuler);
 BoutonAide.visible:=not boiteSecondaire;
 BoutonAide.Caption:=GPPhraseDeNumero(MotBoutonAide);
 if cmOptionLocal in ensCmTraitesParBoiteListe then begin
-	ch:=phraseDeNumero(cmOptionLocal);retireCaracteres(ch,['&']);caption:=ch;
-  end else caption:=phraseDeNumero(motGoRappelRappelsUtiles);
+	ch:=phraseDeNumero(cmOptionLocal);retireCaracteres(ch,['&']);fenetreRappelPour.caption:=ch;{portage : « caption » seul désigne ici la liste}
+  end else fenetreRappelPour.caption:=phraseDeNumero(motGoRappelRappelsUtiles);
 multiSelect:=true;
 fenetreRappelPour.top:=0;
 fenetreRappelPour.left:=largeurFenetreAppelante+1;

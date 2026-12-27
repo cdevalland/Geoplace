@@ -175,6 +175,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="plan/GPcurseur.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="plan/GPDeTest.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
@@ -473,6 +477,10 @@
       </Unit>
       <Unit>
         <Filename Value="espace/GEDesFig.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/GEcurseur.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>

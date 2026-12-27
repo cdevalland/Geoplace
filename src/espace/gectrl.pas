@@ -460,7 +460,8 @@ classementIrreparable:=not possible;end;
 {-----------------------------------------------------------------}
 function ilyaDesAffichages(fig:PfigureGeospace):boolean;
 var i:byte;
-begin with fig^ do for i:=premOC to NbOC do if OC[i].genre=ge_affichage then begin
+{portage : ou des curseurs, dessinés dans la même zone}
+begin with fig^ do for i:=premOC to NbOC do if (OC[i].genre=ge_affichage)or OC[i].avecCurseur then begin
 	ilyaDesAffichages:=true;exit;end;
 ilyaDesAffichages:=false;end;
 {-----------------------------------------------------------------}

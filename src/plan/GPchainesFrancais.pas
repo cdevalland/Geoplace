@@ -51,7 +51,7 @@ Case NumeroPhrase of
 	phrFigureGeoplanFrancais:P:='Figure Géoplan';
   phrFigureGeoplanAnglais:P:='Geoplan figure (English)';
   phrFigureGeoplanAllemand:P:='Geoplan Figur (Deutsch)';
-  phrFigureGeoplanItalien:P:='Geoplan Figura (Italiano)';
+  phrFigureGeoplanItalien:P:='Figura Geoplan (Italiano)';
 	phrFigureGeoplanEspagnol:P:='Figura Geoplan (Español)';
 {Ces deux là sont placées au début de la table car elle peuvent contenir un signe =}
 	phrGrosAlias:P:='A la place de #1, afficher en grand: #2';
@@ -301,6 +301,10 @@ Case NumeroPhrase of
 	phrPilotageEnBoucle:P:='Pilotage en boucle pour: #1';
 	phrNomDesPointsNonAffiches:P:='Noms des points non affichés';
 	phrPositionDeLAffichage:P:='Position de l''affichage #1: (#2,#3)';
+	phrCurseurAvecPasLongueur:P:='Curseur de #1: (#2,#3), pas #4, longueur #5';
+	phrCurseurAvecPas:P:='Curseur de #1: (#2,#3), pas #4';
+	phrCurseurAvecLongueur:P:='Curseur de #1: (#2,#3), longueur #4';
+	phrCurseur:P:='Curseur de #1: (#2,#3)';
 	phrParametresComPosition:P:='Paramètres pour #1: #2';
   phrSelectionTrace:P:='Sélection pour trace: #1';
 	phrSuiteSelectionTrace:P:='Suite de la sélection pour trace: #1';
@@ -667,6 +671,8 @@ comme nouveau texte de la figure}
   	cm_modifierParametresPilotage:P:='&Modifier paramètres de pilotage au clavier';
   	cm_boucler:P:='&Boucler le pilotage';
   	cm_deboucler:P:='&Déboucler le pilotage';
+  	cm_afficherCurseurs:P:='Afficher un &curseur';
+  	cm_retirerCurseurs:P:='Re&tirer un curseur';
   	cm_AffecterVariableNumerique:P:='Affecter une &variable numérique libre';
   	cm_AffecterPointSurPoint:P:='Placer un point &libre sur un point';
   	cm_AffecterPointParCoordonnees:P:='Placer un point libre par &coordonnées';

@@ -134,7 +134,7 @@ ensCmMenuCreer=EnsCmPoints+ensCmLignes+ensCmTransformations
 	+[cm_Repere,cm_UniteDeLongueur]+ensCmVecteurs+ensCmOpacifiables
 	+ensCmAffichages+ensCmCommandes;
 ensCmMenuPiloter=[cm_PiloterAuClavier,cm_ModifierParametresPilotage,
-	cm_boucler,cm_deboucler,cm_tempsActif,cm_delaiDeMiseAlheure,cm_import];
+	cm_boucler,cm_deboucler,cm_afficherCurseurs,cm_retirerCurseurs,cm_tempsActif,cm_delaiDeMiseAlheure,cm_import];
 ensCmMenuAfficher=[cm_SelectionTraces,cm_ModeTrace,cm_ModeTraceAlaDemande,
 	cm_Rappel,cm_Texte,cm_Lettres,cm_separerLettres,cm_ModeDeLoin,cm_OxyDessine,
 	cm_zoomIn,cm_ZoomOut,cm_filDeFer,cm_vuePlanIsole,cm_partiesCacheesEnPointille];
@@ -195,6 +195,7 @@ ensCmTraitesParOuvreFenetreSaisie=ensCmMenuCreer
 	cm_copierAjuster,cm_style,cm_plandeFace,cm_creerPrototype];
 ensCmTraitesParBoiteListe=[cm_selectionTraces,cm_copierRappels,
 	cm_retraitObjet,cm_proteger,cm_deproteger,cm_boucler,cm_deBoucler,
+	cm_afficherCurseurs,cm_retirerCurseurs,
 	cm_Decadrer,cm_Bloquer,cm_Debloquer,cm_AutoriserAcces,
 	cm_InterdireAcces,cm_piloterAuClavier,cm_modifierMenus];
 ensCmTraitesParTraiteMessage =

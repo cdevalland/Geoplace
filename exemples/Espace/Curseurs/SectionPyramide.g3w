@@ -1,0 +1,47 @@
+Figure Géospace
+Numéro de version: 1
+
+Uxyz par rapport à la petite dimension de la fenêtre: 0.13
+Rotations de Rxyz: verticale: -15 horizontale: 20 frontale: 0
+
+n entier libre de [3,12]
+   Objet libre n, paramètre: 5
+h réel libre de [1,4]
+   Objet libre h, paramètre: 3
+t réel libre de [0,h]
+   Objet libre t, paramètre: 1.5
+O point de coordonnées (0,0,0) dans le repère Rxyz
+   Dessin de O: non dessiné
+S point de coordonnées (0,0,h) dans le repère Rxyz
+P0 plan d'équation Z=0 dans le repère Rxyz
+c cercle de centre O et de rayon 2 dans le plan P0 (unité Uxyz)
+   Dessin de c: non dessiné
+A point de coordonnées (2,0,0) dans le repère Rxyz
+Pyr pyramide régulière d'axe oz, hauteur h, base de sommet A à n côtés (unité de longueur Uxyz)
+   Dessin de Pyr: bleu
+P1 plan d'équation Z=t dans le repère Rxyz
+r = 1-t/h
+r3 = r^3
+L section du polyèdre Pyr par le plan P1
+   Dessin de L: rouge
+
+Hauteur de la zone des affichages: 78
+Af0 affichage du scalaire r (3 décimales)
+   Position de l'affichage Af0: (320,10)
+Af1 affichage du scalaire r3 (3 décimales)
+   Position de l'affichage Af1: (320,32)
+   Curseur de n: (10,4)
+   Curseur de h: (10,28), pas 0.5
+   Curseur de t: (10,52)
+Parties cachées en pointillé
+
+Commentaire
+Section d'une pyramide régulière par un plan parallèle à la base
+================================================================
+n est le nombre de côtés de la base, h la hauteur de la pyramide.
+Le curseur de t déplace le plan de la base (t = 0) au sommet (t = h). Ses bornes
+dépendent de h : quand on change h, le plan garde sa position relative.
+
+La petite pyramide, au-dessus de la section, est une réduction de la grande.
+r est le rapport de réduction, r3 = r^3 est le rapport des volumes.
+Fin de la figure
