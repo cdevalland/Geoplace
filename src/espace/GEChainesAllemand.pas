@@ -48,7 +48,7 @@ Case NumeroPhrase of
 	phrFigureGeospaceFrancais:P:='Figure Géospace';
 	phrFigureGeospaceAnglais:P:='Geospace figure (English)';
 	phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
-  phrFigureGeospaceItalien:P:='Geospace Figura (Italiano)';
+  phrFigureGeospaceItalien:P:='Figura Geospace (Italiano)';
 
 	phrGrosAlias:P:='Anstatt #1, gross anzeigen: #2';
 	phralias:P:='Anstatt #1, anzeigen: #2';

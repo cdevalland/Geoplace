@@ -46,7 +46,7 @@ BEGIN
 Case NumeroPhrase of
 	{Une phrase par langue pour Figure Geospace}
 	phrFigureGeospaceFrancais:P:='Figure Géospace';
-  phrFigureGeospaceAnglais:P:='Geospace figura (English)';
+  phrFigureGeospaceAnglais:P:='Geospace figure (English)';
   phrFigureGeospaceAllemand:P:='Geospace Figur (Deutsch)';
   phrFigureGeospaceItalien:P:='Figura Geospace (Italiano)';
   

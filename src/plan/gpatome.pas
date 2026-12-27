@@ -866,6 +866,8 @@ WinHelp(h,@nomCompletAide[1],HELP_CONTEXT,NumeroItem);
 end;end;
 {-----------------------------------------------------------------}
 function GPlangueTexteFigure(texteFigure:Pchar):integer;
+{portage : l'en-tête doit s'écrire de la même façon dans les tables de toutes les langues. L'italien
+ différait : une figure italienne n'était reconnue que si l'interface était en italien}
 begin result:=0;
 if commencePar(phraseDeNumero(phrFigureGeoplanAnglais),texteFigure) then
 		result:=anglais

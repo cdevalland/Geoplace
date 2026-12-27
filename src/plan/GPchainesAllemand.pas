@@ -51,7 +51,7 @@ Case NumeroPhrase of
 	phrFigureGeoplanFrancais:P:='Figure Géoplan';
   phrFigureGeoplanAnglais:P:='Geoplan figure (English)';
   phrFigureGeoplanAllemand:P:='Geoplan Figur (Deutsch)';
-  phrFigureGeoplanItalien:P:='Geoplan Figura (Italiano)';
+  phrFigureGeoplanItalien:P:='Figura Geoplan (Italiano)';
 	phrFigureGeoplanEspagnol:P:='Figura Geoplan (Español)';
 {Ces deux là sont placées au début de la table car elles peuvent contenir un signe =}
 	phrGrosAlias:P:='Anstatt #1, gross anzeigen: #2';
