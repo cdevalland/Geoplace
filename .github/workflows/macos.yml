@@ -1,0 +1,42 @@
+name: macOS
+on:
+  push:
+    branches: [macos]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  construire:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free Pascal
+        run: brew install --quiet fpc && fpc -iV
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            diffusion/outils/lazarus-macos
+            diffusion/outils/bgrabitmap-macos
+          key: lazarus-4.8-bgra-11.6.8-macos-15-arm64-1
+      - name: Construction
+        run: diffusion/macos/construire-macos.sh
+      - uses: actions/cache/save@v4
+        if: always()
+        continue-on-error: true
+        with:
+          path: |
+            diffusion/outils/lazarus-macos
+            diffusion/outils/bgrabitmap-macos
+          key: lazarus-4.8-bgra-11.6.8-macos-15-arm64-1
+      - name: Essai
+        run: tests/essai-macos.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geoplace-macos
+          path: |
+            diffusion/sortie/*.zip
+            diffusion/outils/*.log
+            tests/sortie/macos/
+          if-no-files-found: ignore

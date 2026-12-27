@@ -232,7 +232,7 @@ initialization
  enregistrée) : sous Windows, l'interface est initialisée d'abord. La création reste ici, et non
  après Application.Initialize : déplacée, elle change l'ordre des allocations de mémoire, donc
  les restes de mémoire recopiés dans certains objets, et le relevé (tests/LISEZMOI.md).}
-{$ifdef windows}if not (AppInitialized in Application.Flags) then Application.Initialize;{$endif}
+{$if defined(windows) or defined(darwin)}if not (AppInitialized in Application.Flags) then Application.Initialize;{$endif}
 fenetreMereDLL:=TfenetreMereDLL.create(nil);
 TableDesVariablesPartagees.fenetreMereDeGP32:=fenetreMereDLL.handle;
 fenetreMereDLL.initTimers;

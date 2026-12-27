@@ -1449,6 +1449,10 @@ begin
   Base := ExtractFilePath(ExpandFileName(ParamStr(0)));
   { AppImage et installation Linux : ../share/geoplace/aide ; Windows : à côté de
     l'exe ; compilation dans le dépôt : bin/../aide }
+  {$IFDEF DARWIN}{ application macOS : Geoplace.app/Contents/Resources/aide }
+  Result := Base + '..' + PathDelim + 'Resources' + PathDelim + 'aide';
+  if DirectoryExists(Result) then exit(ExpandFileName(Result));
+  {$ENDIF}
   Result := Base + '..' + PathDelim + 'share' + PathDelim + 'geoplace' + PathDelim + 'aide';
   if DirectoryExists(Result) then exit(ExpandFileName(Result));
   Result := Base + 'aide';

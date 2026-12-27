@@ -418,6 +418,10 @@ function DossierExemples:string;
 var base:string;
 begin
 base:=ExtractFilePath(ExpandFileName(ParamStrUTF8(0)));
+{$IFDEF DARWIN}{application macOS : Geoplace.app/Contents/Resources}
+result:=base+'..'+PathDelim+'Resources'+PathDelim+'exemples';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+{$ENDIF}
 result:=base+'..'+PathDelim+'share'+PathDelim+'geoplace'+PathDelim+'exemples';
 if DirectoryExists(result) then exit(ExpandFileName(result));
 result:=base+'exemples';
@@ -434,6 +438,10 @@ function DossierInteresp:string;
 var base:string;
 begin
 base:=ExtractFilePath(ExpandFileName(ParamStrUTF8(0)));
+{$IFDEF DARWIN}{application macOS : Geoplace.app/Contents/Resources}
+result:=base+'..'+PathDelim+'Resources'+PathDelim+'Interesp';
+if DirectoryExists(result) then exit(ExpandFileName(result));
+{$ENDIF}
 result:=base+'..'+PathDelim+'share'+PathDelim+'geoplace'+PathDelim+'Interesp';
 if DirectoryExists(result) then exit(ExpandFileName(result));
 result:=base+'Interesp';
