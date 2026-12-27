@@ -18,8 +18,12 @@ for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/C
   "$PROG" "$RACINE/$f" >"$D/lancement$n.log" 2>&1 & p=$!
   sleep 8; screencapture -x "$D/capture$n.png"
   case "$f" in *Curseurs*)  # premier curseur : barre de 300 pixels, de x = 119 environ, sur l'écran 1024 x 768 de GitHub
-    swift "$RACINE/tests/tire-macos.swift" 209 193 359 193 || echo "souris simulée impossible"
-    sleep 1; screencapture -x "$D/capture$n-tire.png";; esac
+    # y = 199 : dans le bouton sous macOS 15 (190 à 201) et sous macOS 26 (196 à 207)
+    zone=100,170,820,480; screencapture -x -R$zone "$D/avant.png"
+    swift "$RACINE/tests/tire-macos.swift" 209 199 359 199 || echo "souris simulée impossible"
+    sleep 1; screencapture -x -C "$D/capture$n-tire.png"; screencapture -x -R$zone "$D/apres.png"
+    if cmp -s "$D/avant.png" "$D/apres.png"; then echo "$f : curseur tiré, SANS EFFET"; rate=1
+    else echo "$f : curseur tiré, la figure change"; fi;; esac
   if kill -0 $p 2>/dev/null; then echo "$f : lancé"; kill $p; else rate=1; wait $p; echo "$f : ARRÊTÉ, code $?"; cat "$D/lancement$n.log"; fi
 done
 
