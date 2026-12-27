@@ -181,4 +181,6 @@
 182 segmentnomme.html
 216 11c0h8b.html
 217 1nlggor.html
+220 curseur.html
+221 curseur.html
 301 imprimer.html

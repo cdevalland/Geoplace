@@ -32,7 +32,7 @@ python3 outils/inventaire_api_windows.py /usr/share/fpcsrc/3.2.2 /usr/share/laza
 
 ## Aide HTML (`outils/aide/`)
 
-`convertir-aide.sh` convertit l'aide WinHelp d'origine (`reference-windows/*.hlp`) en pages HTML dans `aide/` : il décompile chaque fichier avec [helpdeco](https://github.com/pmachapman/helpdeco) (GPL 3, compilé à part, ni copié ni livré), puis `hlp2html.py` écrit une page par sujet, `index.html` (sommaire), `motscles.html` (index alphabétique), `contextes.txt` (numéro d'aide du programme → page) et les images (WMF → SVG par `wmf2svg`, paquet `libwmf-bin`). `commun/` contient la feuille de style et le script des bulles, copiés dans `aide/commun/`. Les pages produites sont dans le dépôt : ne relancer que si le convertisseur change.
+`convertir-aide.sh` convertit l'aide WinHelp d'origine (`reference-windows/*.hlp`) en pages HTML dans `aide/` : il décompile chaque fichier avec [helpdeco](https://github.com/pmachapman/helpdeco) (GPL 3, compilé à part, ni copié ni livré), puis `hlp2html.py` écrit une page par sujet, `index.html` (sommaire), `motscles.html` (index alphabétique), `contextes.txt` (numéro d'aide du programme → page) et les images (WMF → SVG par `wmf2svg`, paquet `libwmf-bin`). `commun/` contient la feuille de style et le script des bulles, copiés dans `aide/commun/`. Les pages produites sont dans le dépôt : ne relancer que si le convertisseur change, et remettre ensuite les ajouts faits à la main dans `aide/Geoplan/` pour les curseurs (`curseur.html` et les liens vers cette page).
 
 ```bash
 git clone https://github.com/pmachapman/helpdeco /tmp/helpdeco
