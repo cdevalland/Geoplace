@@ -56,7 +56,7 @@ var AltAppuye,MAJappuye,CTRLappuye:boolean;
 
 implementation
 
-uses GEstyle,GERaPour,gedialog,geFenCom;
+uses GEstyle,GERaPour,gedialog,geFenCom,GEcurseur;
 {procédures concernant le blocSouris}
 
 procedure disposeBlocSouris(fig:PfigureGeospace);
@@ -82,7 +82,7 @@ begin with fig^ do begin if blocSouris<>nil then disposeBlocSouris(fig);
 new(PblocSouris(blocSouris));
 with PblocSouris(blocSouris)^ do begin
 boutonDroitEnService:=false;boutonGaucheEnService:=false;
-DeplacementAffichageEnCours:=false;
+DeplacementAffichageEnCours:=false;numeroCurseurAdeplacer:=0;
 mainTournanteEnCours:=false;mainGlissanteEnCours:=false;
 deplacementCloisonEnCours:=false;
 deplacementCadreImpressionCopieEnCours:=false;
@@ -220,7 +220,7 @@ procedure rechercheAffichage(fig:PfigureGeospace;Xsouris,Ysouris:integer;
 var i:byte;
 begin with fig^ do begin numero:=0;
 with PblocDessin(blocAdessiner)^ do for i:=NbOC downto premOC
-	do if (OC[i].genre=ge_affichage)and(EL[i]<>nil) then
+	do if ((OC[i].genre=ge_affichage)or OC[i].avecCurseur)and(EL[i]<>nil) then
 	with PaffichageAdessiner(EL[i])^ do
 	if (Xsouris>xG)and(Xsouris<xG+largeurAffichage)
 		and(Ysouris>yH)and(Ysouris<yH+hauteurAffichage)
@@ -406,6 +406,26 @@ clientToScreen(fenetre,P);setCursorPos(P.X,P.Y);
 noteParametresPrecedents(fig);
 end;end;
 {-----------------------------------------------------------------}
+procedure boutonGaucheAppuyePourCurseur(fig:PfigureGeospace;var msg:Tmessage);
+{portage : la variable du curseur est traitée comme un point mobile ; un clic sur la barre y amène
+le bouton}
+var numob:byte;xClic:integer;
+begin with fig^,PblocSouris(blocSouris)^ do begin
+if boutonDroitEnService or boutonGaucheEnService then exit;
+xClic:=smallint(msg.LparamLo);
+numob:=curseurSousSouris(fig,xClic,smallint(msg.LparamHi));
+if numob=0 then exit;
+setCursor(HCurseurMainPincee);MainPinceeEnCours:=true;
+boutonGaucheEnService:=true;
+dernierLibreBouge:=numob;
+ExporteMouvement(fig,16);
+prepareMobilite(fig,numob);
+numeroCurseurAdeplacer:=numob;dyAff:=0;
+with PblocDessin(blocAdessiner)^,PaffichageAdessiner(EL[numob])^ do
+	if abs(xClic-xG-xBouton)<=rayonBouton+1 then dxAff:=xClic-xG-xBouton else dxAff:=0;
+if curseurSuitSouris(fig,numob,xClic-dxAff) then ExporteMouvement(fig,0);
+end;end;
+{-----------------------------------------------------------------}
 procedure boutonGaucheAppuyePourAffichage(fig:PfigureGeospace;var tmsg:Tmessage); {D2}
 begin with fig^,tmsg,PblocSouris(blocSouris)^ do begin  {D2}
 rechercheAffichage(fig,LparamLo,LparamHi,numeroAffichageAdeplacer);
@@ -577,6 +597,8 @@ XSL:=SmallInt(LparamLo);YSL:=SmallInt(LparamHi);
 Xsouris:=XSL;Ysouris:=YSL;
 if mainTournanteEnCours then tourneFigureSouris(fig)
 else if mainGlissanteEnCours then glisseFigureSouris(fig)
+else if boutonGaucheEnService and(numeroCurseurAdeplacer<>0) then begin
+	if curseurSuitSouris(fig,numeroCurseurAdeplacer,Xsouris-dxAff) then ExporteMouvement(fig,0);end
 else if boutonGaucheEnService {and not GPTableDesVariablesPartagees^.boitePrincipaleOuverte} then
 if deplacementAffichageEnCours then
 	deplaceAffichage(fig,numeroAffichageAdeplacer,
@@ -594,8 +616,8 @@ figureModifiee:=true;end;end;
 function elementDeplacableSurvole(fig:PfigureGeospace;X,Y:integer):integer;
 {portage : ce qu'un clic gauche en (X,Y) commencerait à déplacer, pour adapter le curseur au
 survol : 0 rien, 1 point mobile, 2 cloison ou bord horizontal du cadre d'impression ou de copie,
-3 bord vertical de ce cadre. Mêmes conditions et même ordre que boutonGaucheAppuye, sans rien
-modifier.}
+3 bord vertical de ce cadre, 4 curseur d'une variable, à déplacer par son texte (1 pour son bouton).
+Mêmes conditions et même ordre que boutonGaucheAppuye, sans rien modifier.}
 var numob:byte;X1,Y1,X2,Y2:integer;
 begin result:=0;with fig^ do begin
 if (blocSouris<>nil)or(blocAdessiner=nil) then exit;{glisser en cours ou figure non dessinée}
@@ -605,6 +627,7 @@ if fenetreStyleOuverte and(fenetreCourrier=GPtableDesVariablesPartagees^.handleF
 with GPtableDesVariablesPartagees^ do
 	if (codeFenetreAnnexe=cf_gedialog)and(fenetreCourrier=handleFenetreFigure) then exit;
 	{un clic y désignerait un objet}
+if curseurSousSouris(fig,X,Y)<>0 then exit(1);
 rechercheMobile(fig,X,Y,numob);if numob<>0 then exit(1);
 if CadreImpressionCopieAffiche then with CadreImpressionCopie do begin
 	X1:=round(XG*largCadre);Y1:=round(YG*hautCadre);
@@ -615,6 +638,8 @@ if CadreImpressionCopieAffiche then with CadreImpressionCopie do begin
 	if (X>=X2-4)and(X<=X2+2)and(Y>Y1-2)and(Y<Y2+2) then exit(3);
 	end;
 if (Ycloison<>0)and not affichagesTasses and(Y>=Ycloison-2)and(Y<=Ycloison+2) then exit(2);
+if (Ycloison<>0)and not affichagesTasses and(Y<Ycloison) then begin rechercheAffichage(fig,X,Y,numob);
+	if (numob<>0)and OC[numob].avecCurseur then exit(4);end;
 end;end;
 {-----------------------------------------------------------------}
 function objetCliqueXY(fig:PfigureGeospace;X,Y:integer;var numOb:byte):boolean;
@@ -689,7 +714,8 @@ with GPtableDesVariablesPartagees^ do
 	exit;end;
 newEtInitBlocSouris(fig);
 with PblocSouris(blocSouris)^ do begin
-boutonGaucheAppuyePourMobile(fig,msg);
+boutonGaucheAppuyePourCurseur(fig,msg);
+if not boutonGaucheEnService then boutonGaucheAppuyePourMobile(fig,msg);
 if not boutonGaucheEnService then	boutonGaucheAppuyePourCadreImpressionCopie(fig,msg);
 if not boutonGaucheEnService then	boutonGaucheAppuyePourCloison(fig,msg);
 if not boutonGaucheEnService then boutonGaucheAppuyePourAffichage(fig,msg);
@@ -704,7 +730,9 @@ if blocSouris<>nil then with PblocSouris(blocSouris)^ do begin
 if not boutonGaucheEnService then exit;
 if deplacementAffichageEnCours then	with PblocDessin(blocAdessiner)^,
 	PaffichageAdessiner(EL[numeroAffichageAdeplacer])^,OC[numeroAffichageAdeplacer] do
-	begin CR[nuCR]:=xG;CR[nuCR+1]:=yH;disposeBlocSouris(fig);exit;end;
+	begin if avecCurseur then begin xCurseur:=xG;yCurseur:=yH;end
+	else begin CR[nuCR]:=xG;CR[nuCR+1]:=yH;end;
+	disposeBlocSouris(fig);exit;end;
 if deplacementCloisonEnCours or mainTournanteEnCours or DeplacementCadreImpressionCopieEnCours then	begin
 	disposeBlocSouris(fig);exit;end;
 boutonGaucheEnService:=false;

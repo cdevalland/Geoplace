@@ -101,6 +101,7 @@ uses
   GEctExpr in 'espace/gectexpr.pas',
   GEctrl in 'espace/gectrl.pas',
   GEDesFig in 'espace/GEDesFig.pas',
+  GEcurseur in 'espace/GEcurseur.pas',
   GEDeTest in 'espace/gedetest.pas',
   gedetrob in 'espace/gedetrob.pas',
   GEdialog in 'espace/gedialog.pas',

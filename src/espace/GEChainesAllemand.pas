@@ -330,6 +330,10 @@ Case NumeroPhrase of
 	phrAffichageEnGrosCaracteres:P:='Anzeige in dicken Buchstaben';{?}
 	phrNomDesPointsNonAffiches:P:='Namen der Punkte nicht anzeigen';
 	phrPositionDeLAffichage:P:='Position der Anzeige #1: (#2,#3)';
+	phrCurseurAvecPasLongueur:P:='Schieberegler von #1: (#2,#3), Schritt #4, Länge #5';
+	phrCurseurAvecPas:P:='Schieberegler von #1: (#2,#3), Schritt #4';
+	phrCurseurAvecLongueur:P:='Schieberegler von #1: (#2,#3), Länge #4';
+	phrCurseur:P:='Schieberegler von #1: (#2,#3)';
 	phrParametresComPosition:P:='Parameter für #1: #2';
 	phrCommentaire:P:='Kommentar';
 	phrOptionsInterdites:P:='Verbotene Optionen #1';

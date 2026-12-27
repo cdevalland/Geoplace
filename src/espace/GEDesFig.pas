@@ -106,6 +106,10 @@ type {** types pour le dessin définitif **}
 			 xG,yH:integer;{coordonnées écran du coin haut-gauche de l'affichage}
 			 largeurAffichage,hauteurAffichage,yHautAffichage:integer;
 			 texteAafficher:mot;
+			 {portage : pour un curseur (typ_curseur), dont la barre est à gauche du texte ; positions
+			 par rapport à xG,yH}
+			 xBarre1,xBarre2,yBarre,xBouton,rayonBouton,xTexte,yTexte:integer;
+			 avecBouton,boutonLibre:boolean;
 			end;
 
 		 array42integer=array[1..42] of integer;
@@ -139,6 +143,7 @@ var deplacementAffichageEnCours:boolean;numeroAffichageAdeplacer:byte;
 
 
 function IlyaQuelqueChoseADessiner(fig:PFigureGeospace):boolean;export;
+function dansZoneDesAffichages(var obj:TobjetConstruit):boolean;{portage : affichage, ou variable avec curseur}
 procedure calculeCadreTotal(fig:PfigureGeospace);
 procedure calculeCadreImpressionCopie(fig:PfigureGeospace);
 procedure calculeCadresEcran(fig:PfigureGeospace);
@@ -216,7 +221,10 @@ procedure GEmetAjourFenetre(numFig:integer);export;
 
 var coinGaucheImpressionCopie,coinHautImpressionCopie:integer;
 
+const typ_curseur=17;{portage : curseur d'une variable, dans la zone des affichages}
+
 implementation
+uses GEcurseur;
 const typ_point=1;
 			typ_ligne=2;
 			typ_cercle=3;
@@ -234,6 +242,7 @@ const typ_point=1;
  			typ_calotte=15;
       typ_maillage=16;
 			ge_droiteGraduee=50;
+			ge_curseur=51;{portage : curseur d'une variable ; typ_curseur est dans l'interface}
 
 var nouveau:pointer;
 		cadreEnCours:Trect;
@@ -250,10 +259,14 @@ begin
 	IlyaQuelqueChoseADessiner:=false;
 end;
 
+{portage : affichage, ou variable avec curseur}
+function dansZoneDesAffichages(var obj:TobjetConstruit):boolean;
+begin result:=(obj.genre=ge_affichage)or obj.avecCurseur;end;
+
 function IlyaUnAffichageADessiner(fig:PFigureGeospace):boolean;
 var i:byte;
 begin with fig^,PblocDessin(blocAdessiner)^ do for i:=premDessinable to NbOC do
-with OC[i] do	if (genre=ge_affichage)and GD.Adessiner then begin
+with OC[i] do	if (genre=ge_affichage)and GD.Adessiner or avecCurseur then begin
 			IlyaUnAffichageADessiner:=true;exit;end;
 IlyaUnAffichageAdessiner:=false;end;
 
@@ -439,7 +452,7 @@ begin if P=nil then case genre of
 	ge_cylindre,ge_cone,ge_troncDeCone:begin P:=new(PtroncDeConeAdessiner);
 		with PtroncDeconeAdessiner(P)^ do begin faceD[1]:=nil;
 		faceD[2]:=nil;faceD[3]:=nil;end;end;
-	ge_affichage:P:=new(PaffichageAdessiner);
+	ge_affichage,ge_curseur:P:=new(PaffichageAdessiner);
 	ge_droiteGraduee:P:=new(PdroiteGradueeAdessiner);
 	ge_calotteSpherique:begin P:=new(PcalotteAdessiner);
 		with PcalotteAdessiner(P)^ do calotteHachureeD:=nil;end;
@@ -469,7 +482,7 @@ begin if P<>nil then case PsegmentAdessiner(P)^.typ of
 		if faceD[2]<>nil then dispose(faceD[2]);
 		if faceD[3]<>nil then dispose(faceD[3]);end;
 		dispose(PtroncDeConeAdessiner(P));end;
-	typ_affichage:dispose(PaffichageAdessiner(P));
+	typ_affichage,typ_curseur:dispose(PaffichageAdessiner(P));
 	typ_droiteGraduee:dispose(PdroitegradueeAdessiner(P));
   typ_maillage:dispose(PmaillageAdessiner(P));
 	else dispose(PsegmentAdessiner(P));
@@ -514,7 +527,7 @@ case PsegmentAdessiner(source)^.typ of
 			if faceD[i]<>nil then begin new(faceD[i]);
 			faceD[i]^:=PtroncDeConeAdessiner(source)^.faceD[i]^;end;
 		end;
-	typ_affichage:begin dest:=new(PaffichageAdessiner);
+	typ_affichage,typ_curseur:begin dest:=new(PaffichageAdessiner);
 		PaffichageAdessiner(dest)^:=PaffichageAdessiner(source)^;end;
 	typ_droiteGraduee:begin dest:=new(PdroiteGradueeAdessiner);
 		PdroiteGradueeAdessiner(dest)^:=PdroiteGradueeAdessiner(source)^;end;
@@ -952,6 +965,32 @@ marqueNomCorrige(DC,xG2,yH-yHautAffichage,texteAafficher,true,true);
 EchelleSpecialeEnCours:=EchelleSpecialeEnCoursMemo;
 end;end;
 {-----------------------------------------------------------------}
+procedure dessineCurseur(fig:PfigureGeospace;num:byte;col:longInt);
+{portage : barre, bouton (absent si la variable n'existe pas, gris si elle est bloquée), puis nom
+et valeur}
+const coulBarre=$00A0A0A0;coulBouton=$00C85A1E;
+var pinceau:TlogBrush;ancienPinceau:Thandle;coulB:longint;X1,Y1,X2,Y2:integer;
+begin with fig^ do with PblocDessin(blocAdessiner)^ do
+	with PaffichageAdessiner(El[num])^ do begin
+if yH+hauteurAffichage>Ycloison then exit;
+if optionCopieNB then coulB:=col else coulB:=coulBarre;
+PrendCrayonPourPoint(fig,4,coulB);
+lineCorrige(DC,xG+xBarre1,yH+yBarre,xG+xBarre2,yH+yBarre);
+X1:=xG+xBouton-rayonBouton;X2:=xG+xBouton+rayonBouton;
+Y1:=yH+yBarre-rayonBouton;Y2:=yH+yBarre+rayonBouton;
+if echelleSpecialeEnCours then begin appliqueEchelleXY(X1,Y1);appliqueEchelleXY(X2,Y2);end;
+if avecBouton and not pointDehors(X1,Y1) and not pointDehors(X2,Y2) then begin
+	if boutonLibre and not optionCopieNB then coulB:=coulBouton;
+	PrendCrayonPourPoint(fig,1,coulB);
+	with pinceau do begin lbStyle:=bs_Solid;lbHatch:=0;lbColor:=coulB;end;
+	ancienPinceau:=SelectObject(DC,createBrushIndirect(pinceau));
+	ellipse(DC,X1,Y1,X2,Y2);
+	deleteObject(SelectObject(DC,ancienPinceau));
+	end;
+setTextColor(DC,col);rendCrayon(fig);
+marqueNomCorrige(DC,xG+xTexte,yH+yTexte,texteAafficher,true,true);
+end;end;
+{-----------------------------------------------------------------}
 procedure DessinePoint(fig:PFigureGeospace;DC:TSurfaceDessin;X,Y,epaisseur:integer;col:longint);
 begin PrendCrayonPourPoint(fig,epaisseur,col);
 setPixelCorrige(DC,X,Y{,col});rendCrayon(fig);end;
@@ -1283,18 +1322,18 @@ if GPtableDesVariablesPartagees^.fondNoirDansGeoplace and(coulLoc=noirFR) then c
 setTexteCoul(DC,coulLoc);
 if optionCopieNB then coulD:=AdapteCouleurRVB(noirFR)
 	else coulD:=AdapteCouleurRVB(EGD.couleurRVB);
-if typ=typ_affichage then cadreEnCours:=cadreNumerique
+if typ in [typ_affichage,typ_curseur] then cadreEnCours:=cadreNumerique
 	else cadreEnCours:=cadreGraphique;
 prendCrayonPourLigne(fig,EGD,coulD);
 epaisseur:=EGD.epaisseurCrayon;
 if AvoirDeLoin then epaisseur:=2*epaisseur;
 {if EGD.Aremplir then prendPinceau(fig,EGD,coulD) else rendPinceau(fig);}
 passageEnGrosCaracteres:=
-	AvoirDeLoin and(typ in [typ_point,typ_repere,typ_droiteGraduee,typ_affichage]);
+	AvoirDeLoin and(typ in [typ_point,typ_repere,typ_droiteGraduee,typ_affichage,typ_curseur]);
 passageEnGrosCaracteres:=
-	AvoirDeLoin and(typ in [typ_point,typ_repere,typ_droiteGraduee,typ_affichage]);
+	AvoirDeLoin and(typ in [typ_point,typ_repere,typ_droiteGraduee,typ_affichage,typ_curseur]);
 if passageEnGrosCaracteres then
-	if (typ=typ_affichage)or((typ=typ_point)and PpointAdessiner(EL[num])^.avecAlias and EGD.Achiffrer) then
+	if (typ in [typ_affichage,typ_curseur])or((typ=typ_point)and PpointAdessiner(EL[num])^.avecAlias and EGD.Achiffrer) then
 		SetFontTailleEtType(TailleGeante,gras)
 		else SetFontTailleEtType(TailleGrande,gras);
 case typ of
@@ -1316,6 +1355,7 @@ case typ of
 	typ_polyedre,typ_polygone:with PpolyedreAdessiner(EL[num])^,OC[num] do
 		polyedrCorrige(DC,PpolyedreAdessiner(EL[num]),fig,epaisseur,coulD);
 	typ_affichage:dessineAffichage(fig,num,coulD);
+	typ_curseur:dessineCurseur(fig,num,coulD);
 	typ_droiteGraduee:dessineDroiteGraduee
 		(fig,PdroiteGradueeAdessiner(EL[num]),epaisseur,coulD);
 	end;{case typ of}
@@ -1515,6 +1555,7 @@ end;end;
  - chaque paragraphe est recoupé entre deux mots selon la largeur de la fenêtre (police à pas
    fixe : largeur = nombre de caractères × larg) ; un texte affiché ne dépassant pas 160 octets
    (type mot), une ligne n'en dépasse pas non plus ;
+ - les curseurs des variables sont placés sous les lignes, l'un sous l'autre ;
  - les lignes se suivent à partir de la position du premier affichage, au pas de 16 pixels des
    figures (32 en « voir de loin »), et la zone prend leur hauteur (rien de visible : plus de
    zone), sans dépasser la fenêtre moins 60 pixels.
@@ -1528,7 +1569,7 @@ var lignesBande:array[1..maxLignesBande] of record num:byte;y:integer;texte:mot;
 procedure tasseAffichages(fig:PfigureGeospace);
 const octetsMax=sizeof(mot)-1;
 var liste:array[1..255] of byte;ys:array[1..255] of integer;
-	n,k,j,y,y0,pas,largeurCar,maxCar,hauteur,yParagraphe:integer;i,t,premier:byte;
+	n,k,j,y,y0,pas,largeurCar,maxCar,hauteur,yParagraphe,yCurs:integer;i,t,premier:byte;
 	paragraphe:string;
 	procedure ajouteLigne(const ligne:string);
 	begin if nbLignesBande>=maxLignesBande then exit;inc(nbLignesBande);
@@ -1594,7 +1635,12 @@ for k:=1 to n do begin i:=liste[k];
 	else coupeParagraphe;
 	end;
 coupeParagraphe;
-if nbLignesBande>0 then begin hauteur:=y0+nbLignesBande*pas+5;
+yCurs:=0;
+for i:=premOC to NbOC do if OC[i].avecCurseur and(EL[i]<>nil) then with PaffichageAdessiner(EL[i])^ do begin
+	if yCurs=0 then if nbLignesBande>0 then yCurs:=y0+nbLignesBande*pas+4 else yCurs:=4;
+	yH:=yCurs;yCurs:=yCurs+hauteurAffichage+4;end;
+if (nbLignesBande>0)or(yCurs>0) then begin
+	if yCurs>0 then hauteur:=yCurs+2 else hauteur:=y0+nbLignesBande*pas+5;
 	if (hautCadre>120)and(hauteur>hautCadre-60) then hauteur:=hautCadre-60;
 	end
 else hauteur:=0;
@@ -1617,10 +1663,13 @@ result:=format('%p %d %d %d %d %d %d %d %d %d %p %s|',[pointer(DC),TSurfaceBGRA(
 	TSurfaceBGRA(DC).Bitmap.Height,yCloison,largCadre,couleurFond,
 	ord(GPtableDesVariablesPartagees^.fondNoirDansGeoplace),ord(AvoirDeLoin),larg,haut,
 	pointer(bitmapDeFond),NomFichierImage]);
-for i:=premOC to dernier do if (EL[i]<>nil)and(OC[i].genre=ge_affichage) then
-	with PaffichageAdessiner(EL[i])^ do result:=result+format('%d %d %d %d %d %d %d:',
+for i:=premOC to dernier do if (EL[i]<>nil)and dansZoneDesAffichages(OC[i]) then
+	with PaffichageAdessiner(EL[i])^ do begin result:=result+format('%d %d %d %d %d %d %d:',
 		[i,typ,xG,yH,yHautAffichage,hauteurAffichage,AdapteCouleurRVB(EGD.couleurRVB)])
 		+texteAafficher+#0;
+	if typ=typ_curseur then
+		result:=result+format('%d %d %d %d:',[xBarre2,xBouton,ord(avecBouton),ord(boutonLibre)]);
+	end;
 end;end;
 
 procedure DessineFigure(fig:PfigureGeospace);
@@ -1675,14 +1724,16 @@ if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
   if avecMemo and(memoBande<>nil)and(cle=cleMemoBande) then
   	bitblt(DC,0,0,memoBande.Bitmap.Width,memoBande.Bitmap.Height,memoBande,0,0,SRCcopy)
   else begin
-  	if affichagesTasses then {lignes calculées par tasseAffichages}
+  	if affichagesTasses then begin {lignes calculées par tasseAffichages}
   		for k:=1 to nbLignesBande do with lignesBande[k] do
   			if EL[num]<>nil then with PaffichageAdessiner(EL[num])^ do begin
   			memoTexte:=texteAafficher;memoY:=yH;texteAafficher:=texte;yH:=y;
   			dessineObjet(fig,num);
   			texteAafficher:=memoTexte;yH:=memoY;
-  			end
-  	else for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
+  			end;
+  		for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and OC[i].avecCurseur then dessineObjet(fig,i);
+  		end
+  	else for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and dansZoneDesAffichages(OC[i])
 	 		then dessineObjet(fig,i);
     if avecMemo then begin
     	if (memoBande=nil)or(memoBande.Bitmap.Width<>TSurfaceBGRA(DC).Bitmap.Width)
@@ -1719,7 +1770,7 @@ end;
 SetFontTailleEtType(tailleNormale,normal);
 if tracesTournables<>nil then rafraichitTraces(fig);
 for i:=premDessinable to dernierAdessiner do
-	if (EL[i]<>nil)	and not (OC[i].genre in [ge_point,ge_affichage]) then
+	if (EL[i]<>nil)	and not (OC[i].genre=ge_point) and not dansZoneDesAffichages(OC[i]) then
 	dessineObjet(fig,i);
 for i:=premDessinable to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_point) then
 	dessineObjet(fig,i);
@@ -2180,7 +2231,11 @@ var dessinHS:boolean;genreObjLocal:byte;
 
 begin with fig^,PblocDessin(blocAdessiner)^,PdessinTournable(dessinTournable)^,
 	OC[num],GD do begin
-if not dessinable then exit;
+if not dessinable then begin {portage : curseur d'une variable}
+	effacePrecedent;
+	if avecCurseur then begin newElementAdessiner(ge_curseur,EL[num]);
+		prepareDessinCurseur(fig,num,EL[num]);end;
+	exit;end;
 nouveau:=nil;
 if HS and (genre<>ge_affichage) then begin effacePrecedent;exit;end;
 genreObjLocal:=genre;
@@ -2235,7 +2290,11 @@ begin try prepareDessinTournable(fig);prepareObjetsCachants(fig);
 metAjourGeneralDansPlanIsole(fig);prepareDessinEcran(fig);except end;end;
 {-----------------------------------------------------------------}
 procedure dessineFigureDansBitmapAdessiner(fig:PfigureGeospace);
+var i:byte;
 begin with fig^,PblocDessin(blocAdessiner)^ do begin
+{portage : les variables ne sont pas des objets dessinables ; leurs curseurs sont remis à jour ici,
+ quel que soit ce qui a fait changer leur valeur (souris, clavier, animation, commande)}
+for i:=premOC to NbOC do if OC[i].avecCurseur then prepareDessinOC(fig,i);
 if bitmapAdessiner=nil then bitmapAdessiner:=Tbitmap.create;
 if (bitmapAdessiner.width<>largCadre)or(bitmapAdessiner.height<>hautCadre) then begin
   bitmapAdessiner.width:=largCadre;bitmapAdessiner.height:=hautCadre;
@@ -2271,9 +2330,12 @@ begin with fig^ do with PblocDessin(blocAdessiner)^ do with
 if affichagesTasses then exit;{portage : positions calculées (tasseAffichages)}
 if nouvX+largeuraffichage>largCadre then nouvX:=largCadre-largeurAffichage;
 if nouvY+hauteurAffichage>yCloison then nouvY:=yCloison-hauteurAffichage;
+if (typ=typ_curseur)and(nouvY+hauteurAffichage+2>yCloison) then nouvY:=yCloison-hauteurAffichage-2;
 if nouvX<2 then nouvX:=2;if nouvY<1 then nouvY:=1;
 if (nouvX=xG)and(nouvY=yH) then exit;
-figureModifiee:=true;xG:=nouvX;yH:=nouvY;miseAjourFenetre(fig);end;end;
+figureModifiee:=true;xG:=nouvX;yH:=nouvY;
+with OC[num] do if avecCurseur then begin xCurseur:=xG;yCurseur:=yH;end;{portage}
+miseAjourFenetre(fig);end;end;
 {-----------------------------------------------------------------}
 procedure DeplaceCloison(fig:PfigureGeospace;nouvY:integer);
 begin with fig^ do begin

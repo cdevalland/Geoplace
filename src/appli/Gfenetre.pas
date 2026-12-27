@@ -1033,9 +1033,6 @@ else begin
   N45.visible:=false;
   sepAvantComplexes.visible:=false;
   sousMenuComplexes.visible:=false;
-  sepCurseurs.visible:=false;{portage : pas encore de curseurs dans l'espace}
-  AfficherCurseurs.visible:=false;
-  RetirerCurseurs.visible:=false;
   end;
 installationDesTags;
 installationDesPhrasesDeMenuEtAutres;

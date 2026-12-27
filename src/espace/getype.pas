@@ -313,6 +313,7 @@ type
 	XXprecedent,YYprecedent,ZZprecedent:real;{pour ne pas redessiner si non bouge}
 	deplacementCloisonEnCours,deplacementCadreImpressionCopieEnCours:boolean;
 	NumCote:byte;{le numero du coté du cadreImpressioCopie à déplacer}
+	numeroCurseurAdeplacer:byte;{portage : variable dont on tire le bouton du curseur, ou 0}
 	dxAff,dyAff:integer;{décalage entre la position de la souris
 		et l'angle supérieur gauche de l'affichage}
 	mainTournanteEnCours,mainGlissanteEnCours,MainPinceeEnCours:boolean;
@@ -401,6 +402,12 @@ type
 		nuCvx:byte;{numéro du convexe dans la table des convexes de blocConvexes}
      numeroAimant:byte;{numéro du point auquel un point libre devrait resté accroché}
 		{26 octets}
+		{portage : curseur d'une variable libre dans un intervalle, dessiné dans la zone des affichages}
+		avecCurseur:boolean;
+		xCurseur,yCurseur:integer;{coordonnées écran du coin haut-gauche du curseur}
+		pasCurseur:real;{pas quand on tire le bouton ; 0 : continu (ou 1 pour une variable entière)}
+		longueurCurseur:integer;{longueur de la barre en pixels ; 0 : longueur par défaut}
+		function curseurPossible:boolean;{portage}
 		function lieAuLibreActif:boolean;
 		function libre:boolean;{pouvant être libre actif si non bloqué}
 		function protege:boolean;
@@ -1152,6 +1159,9 @@ begin c:=touche;case c of
 
 function TobjetConstruit.pilotableEnBoucle:boolean;
 begin pilotableEnBoucle:=(code in ensCmPilotablesEnBoucle)and(nuModele=0);end;
+
+function TobjetConstruit.curseurPossible:boolean;
+begin curseurPossible:=(nuModele=0)and(code in ensCmPilotablesEnBoucle);end;
 
 	{methodes de TfigureGeospace}
 
