@@ -1,7 +1,8 @@
 #!/bin/bash
 # Essai de l'application macOS (diffusion/sortie/Geoplace.app) : lancement avec une figure du plan et
-# une de l'espace, captures d'écran, puis relevé des valeurs calculées de tous les exemples, comparé
-# à la référence (voir releve.sh). Résultats dans tests/sortie/macos/.
+# une de l'espace, puis avec des figures à curseurs (un curseur est tiré à la souris), captures d'écran,
+# réenregistrement des figures à curseurs, puis relevé des valeurs calculées de tous les exemples, comparé
+# à la référence (voir releve.sh ; les figures à curseurs, que l'original ne lit pas, n'en ont pas). Résultats dans tests/sortie/macos/.
 set -u
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 PROG="$RACINE/diffusion/sortie/Geoplace.app/Contents/MacOS/Geoplace"
@@ -11,11 +12,23 @@ delai() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 
 sw_vers; system_profiler SPDisplaysDataType | grep -i resolution
 n=0; rate=0
-for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/CUBE2.G3W"; do
+for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/CUBE2.G3W" \
+  "exemples/Plan/Curseurs/Parabole.g2w" "exemples/Espace/Curseurs/PatronCube.g3w"; do
   n=$((n+1))
   "$PROG" "$RACINE/$f" >"$D/lancement$n.log" 2>&1 & p=$!
   sleep 8; screencapture -x "$D/capture$n.png"
+  case "$f" in *Curseurs*)  # premier curseur : barre de 300 pixels, de x = 119 environ, sur l'écran 1024 x 768 de GitHub
+    swift "$RACINE/tests/tire-macos.swift" 209 193 359 193 || echo "souris simulée impossible"
+    sleep 1; screencapture -x "$D/capture$n-tire.png";; esac
   if kill -0 $p 2>/dev/null; then echo "$f : lancé"; kill $p; else rate=1; wait $p; echo "$f : ARRÊTÉ, code $?"; cat "$D/lancement$n.log"; fi
+done
+
+# figures à curseurs : réenregistrées sans rien changer, elles doivent rester identiques
+for f in "$RACINE"/exemples/*/Curseurs/*; do
+  b="$(basename "$f")"
+  GEOPLACE_RESAUVER="$D/$b" delai 30 "$PROG" "$f" >/dev/null 2>&1
+  if cmp -s <(tr -d '\r' <"$f") <(tr -d '\r' <"$D/$b"); then echo "$b : réenregistrée à l'identique"
+  else rate=1; echo "$b : ÉCART"; diff <(tr -d '\r' <"$f") <(tr -d '\r' <"$D/$b") | head; fi
 done
 
 . "$RACINE/tests/figures.sh"
@@ -23,6 +36,7 @@ releve() {  # une figure ; affiche : résultat, figure, détail
   local rel s c d r; rel="$(relatif "$1")"; s="$D/releve/$rel.txt"; mkdir -p "$(dirname "$s")"
   GEOPLACE_RELEVE="$s" delai 20 "$PROG" "$1" >"$s.log" 2>&1; c=$?
   if [ $c -ne 0 ] || [ ! -f "$s" ]; then r=echec; d="code $c $(head -c 300 "$s.log" | tr '\n\t' '  ')"
+  elif [ ! -f "$RACINE/tests/releve-reference/$rel.txt" ]; then r="sans reference"; d=""
   else d="$(python3 "$RACINE/tests/releve/compare.py" "$RACINE/tests/releve-reference/$rel.txt" "$s" "$s.ecarts")"
     case $? in 0) r=identique;; 1) r=ecarts;; *) r=echec;; esac; fi
   printf '%s\t%s\t%s\n' "$r" "$rel" "$d"
