@@ -216,7 +216,7 @@ var
 implementation
 
 const CroixOnglet='   ×';{portage : voir OngletsFiguresMouseUp}
-      VersionGeoplace='2026.11.10';{portage : version du programme porté (boîte À propos)}
+      VersionGeoplace='2026.12.27';{portage : version du programme porté (boîte À propos)}
 
 {$R *.lfm}
 

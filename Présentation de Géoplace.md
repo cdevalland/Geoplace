@@ -12,12 +12,12 @@ L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origin
 
 On y retrouve **les mêmes figures, les mêmes menus et les mêmes calculs**. Les 209 figures d'exemple ont été comparées à la version d'origine. Les valeurs calculées sont les mêmes. À l'écran, les seules différences viennent du lissage des traits et des polices de caractères. Géoplace corrige en plus plusieurs défauts de l'original et apporte des améliorations pratiques.
 
-Version 2026.11.10, sous licence libre CeCILL 2.1, comme l'original.
+Version 2026.12.27, sous licence libre CeCILL 2.1, comme l'original.
 
 ## Sur quels ordinateurs ?
 
 - **Linux** : un seul fichier, `Geoplace-x86_64.AppImage`, à rendre exécutable puis à lancer, sans installation. Un script facultatif, `integrer-geoplace.sh`, ajoute Géoplace au menu des applications et fait ouvrir les figures `.g2w` et `.g3w` d'un double-clic.
-- **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, qui fonctionne sur les Windows actuels.
+- **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, pour les Windows 64 bits (tous les Windows actuels).
 - **macOS** : pas encore disponible.
 
 Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.

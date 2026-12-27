@@ -50,13 +50,13 @@ La version Windows diffusée se construit sous Linux, sans rien télécharger :
 diffusion/windows/construire-windows.sh
 ```
 
-Le script construit une fois le compilateur Free Pascal pour Windows 32 bits à partir des sources de Free Pascal installées avec Lazarus (paquet `fpc-src`, `/usr/share/fpcsrc`), copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` (la configuration de l'utilisateur n'est pas modifiée), compile le programme avec l'interface native de Windows (`--ws=win32`, sans Qt à livrer) et produit `diffusion/sortie/Geoplace-windows.zip`. Détails dans le script et dans [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
+Le script construit une fois le compilateur Free Pascal pour Windows 64 bits à partir des sources de Free Pascal installées avec Lazarus (paquet `fpc-src`, `/usr/share/fpcsrc`), copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` (la configuration de l'utilisateur n'est pas modifiée), compile le programme avec l'interface native de Windows (`--ws=win32`, sans Qt à livrer) et produit `diffusion/sortie/Geoplace-windows.zip`. Détails dans le script et dans [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
 
-**32 bits plutôt que 64** : sous Windows 64 bits, Free Pascal n'a pas les réels de 80 bits (`Extended` = `Double`). En 32 bits, les calculs ont la même précision que la version d'origine et que la version Linux ; le programme fonctionne sur tous les Windows.
+**64 bits** : tous les Windows actuels l'acceptent (Windows 11 n'existe qu'en 64 bits), et les calculs sont ceux de la version Linux. Le programme a d'abord été diffusé en 32 bits, pour garder les réels de 80 bits de la version d'origine ; cette précision différente rendait un arc de `REFRACT.G2W` « hors service » (voir [tests/LISEZMOI.md](tests/LISEZMOI.md)). Un Windows 32 bits ne peut pas lancer cette version.
 
 ## Windows, sous Windows
 
-Pas encore essayé. Installer Lazarus 4.x et BGRABitmap, puis `lazbuild --ws=win32 --cpu=i386 src/Geoplace.lpi` (ou, dans Lazarus, choisir l'interface win32 dans les options du projet).
+Pas encore essayé. Installer Lazarus 4.x et BGRABitmap, puis `lazbuild --ws=win32 --cpu=x86_64 src/Geoplace.lpi` (`win32` est le nom de l'interface, aussi en 64 bits ; ou, dans Lazarus, choisir l'interface win32 dans les options du projet).
 
 ## macOS
 

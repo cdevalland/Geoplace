@@ -338,7 +338,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
 - **Licence : CeCILL 2.1 conservée** (pas de passage à la GPL, qui demanderait l'accord des titulaires). Précisée dans `README.md`.
 - **Linux : AppImage d'abord**, construite avec linuxdeploy (téléchargé par le script), plus un script facultatif d'intégration au bureau ; un `.deb` plus tard si besoin.
 - **BGRABitmap non copié dans le dépôt** : les collègues utiliseront la version compilée ; celui qui compile (macOS par exemple) installe le paquet dans Lazarus, comme indiqué dans `COMPILATION.md`.
-- **Windows : 32 bits** (09/11/2026), compilé sous Linux : même précision des réels (80 bits) que l'original et que Linux, fonctionne sur tous les Windows ; d'abord un zip, l'installateur ensuite.
+- **Windows : 64 bits** (27/12/2026), compilé sous Linux : calculs de la version Linux. D'abord 32 bits (09/11/2026), pour la précision (80 bits) de l'original, abandonné parce que l'arc `c5` de `REFRACT` y était « hors service ». D'abord un zip, l'installateur ensuite.
 - **Changements d'interface avant diffusion** (09/11/2026) :
   - la fenêtre principale reprend la taille et la position de la fermeture précédente (80 % de l'écran au premier lancement) au lieu de s'ouvrir toujours agrandie ; les tests l'agrandissent toujours ;
   - une seule commande *Fichier → Ouvrir une figure…* (et un seul bouton, dossier simple) : Geoplan ou Geospace selon l'extension ; les préférences qui interdisent l'un des deux types restent respectées ;
