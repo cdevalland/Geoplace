@@ -63,13 +63,13 @@ Construction, sous Linux (depuis la racine du dépôt) :
 diffusion/windows/construire-windows.sh
 ```
 
-La première fois, le script construit le compilateur Free Pascal pour Windows 32 bits (2 à 3 minutes, à partir des sources de Free Pascal livrées avec Lazarus) et copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` ; les fois suivantes, il ne fait que compiler (15 secondes). Voir aussi `COMPILATION.md`.
+La première fois, le script construit le compilateur Free Pascal pour Windows 64 bits (2 à 3 minutes, à partir des sources de Free Pascal livrées avec Lazarus) et copie la configuration de Lazarus et le paquet BGRABitmap dans `diffusion/outils/` ; les fois suivantes, il ne fait que compiler (15 secondes). Voir aussi `COMPILATION.md`.
 
-Résultat : `diffusion/sortie/Geoplace-windows.zip` (environ 3 Mo), qui contient un dossier `Geoplace` avec :
+Résultat : `diffusion/sortie/Geoplace-windows.zip` (environ 8 Mo), qui contient un dossier `Geoplace` avec :
 
 | Fichier | Rôle |
 |---|---|
-| `Geoplace.exe` | le programme (7 Mo), 32 bits, interface native de Windows : aucune DLL à livrer |
+| `Geoplace.exe` | le programme (9 Mo), 64 bits, interface native de Windows : aucune DLL à livrer |
 | `exemples/` | les figures d'exemple en UTF-8 (menu **Fichier → Exemples…**) |
 | `Interesp/` | les situations d'Interesp en UTF-8, avec leurs introductions et vignettes (menu **Fichier → Jeu de recherches d'intersections…**) |
 | `LISEZMOI.txt` | mode d'emploi pour l'utilisateur (`diffusion/windows/LISEZMOI.txt`) |
@@ -89,4 +89,4 @@ Décompresser le zip où l'on veut (Documents, clé USB) et lancer `Geoplace.exe
 - lancement du `.exe` du zip, figures du plan et de l'espace, menu **Fichier → Exemples…** ;
 - relevé des valeurs calculées (`tests/releve.sh portage -w`) sur les 209 exemples, alors en `cp1252` et en `utf8` : tous s'ouvrent (sauf `Pick.g2w`, trop long, comme sous Linux). Les écarts avec la version d'origine viennent tous de deux causes connues : la zone de dessin, plus haute de 6 pixels sous wine (cadre 1278×931 au lieu de 1278×925), d'où des bornes de repères différentes ; et les restes de mémoire recopiés dans certains objets (sans effet sur le dessin). Aucun écart de calcul.
 
-Essayé sous Windows 10 par Christophe Devalland (12/2026) : le zip fonctionne.
+Essayé sous Windows 10 par Christophe Devalland (12/2026) : le zip fonctionne, en 32 bits puis en 64 bits.

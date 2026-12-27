@@ -9,6 +9,8 @@ http://www.aid-creem.org/). Logiciel libre, licence CeCILL 2.1
 
 Utilisation
 -----------
+Il faut un Windows 64 bits (c'est le cas de tous les ordinateurs récents).
+
 Pas d'installation : décompresser le dossier où l'on veut (Documents, clé USB...)
 et lancer Geoplace.exe.
 
