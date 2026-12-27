@@ -1831,7 +1831,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		niv:real;
 		xH,yH,zH:real;
 		cosi,sinu:real;
@@ -1897,7 +1897,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		niv:real;
 		xH,yH,zH:real;
 		cosi,sinu:real;

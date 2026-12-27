@@ -46,7 +46,7 @@ type
 
 	PpointTournable=^TpointTournable;
 	TpointTournable=object(TobjetTournable)
-		PtT:Tpoint3D;{position du point}
+		PtT:Tpoint3DEntier;{position du point}
 		end;
 
 
@@ -55,7 +55,7 @@ type
     {le noeud tournable est invalide si le noeud réel est HS
     ou si les limitations de dessin qui s'appliquent aux dessins
     tournables ne sont pas respectées par ce point}
-		NMTpt:Tpoint3D;
+		NMTpt:Tpoint3DEntier;
 	end;{13 octets}
 
   PmaillageTournable=^TmaillageTournable;
@@ -78,16 +78,16 @@ type
 
 	PligneTournable=^TligneTournable;
 	TligneTournable=object(TobjetTournable)
-		P1T,P2T:Tpoint3D;
+		P1T,P2T:Tpoint3DEntier;
 		end;{13 octets pour droite,demi-droite,segment}
 
 	 PdroitegradueeTournable=^TdroiteGradueeTournable;
 	 TdroitegradueeTournable=object(TobjetTournable)
-		 P1,P2:Tpoint3D;{extrémités de l'axe}
-		 PtT:array[1..50] of Tpoint3D;{graduations ordinaires}
+		 P1,P2:Tpoint3DEntier;{extrémités de l'axe}
+		 PtT:array[1..50] of Tpoint3DEntier;{graduations ordinaires}
 		 NbGr:byte;{nombre de graduations ordinaires}
 		 {NbChif:byte;{nombre de graduations chiffrées}
-		 {placeMarque:array[1..10] of Tpoint3D;
+		 {placeMarque:array[1..10] of Tpoint3DEntier;
 		 texte:array[1..10] of chaine10;}
 	 end;{300 octets}
 
@@ -100,7 +100,7 @@ type
 		end;
 
 	TtracePoint=record
-		Pt:Tpoint3D;
+		Pt:Tpoint3DEntier;
 		cache,dansPlanIsole:boolean;
     couleurTrace:integer;
 		Xec,Yec:integer;
@@ -114,7 +114,7 @@ type
 		end;
 
 	TtraceLigne=record
-		Pt1,Pt2:Tpoint3D;
+		Pt1,Pt2:Tpoint3DEntier;
 		dansPlanIsole:boolean;
     couleurTrace:integer;
 		ligne:TligneEmiettee;
@@ -180,7 +180,7 @@ type
 		end;
 
 procedure partieVisibleSegment(fig:PfigureGeospace;X1,Y1,Z1,X2,Y2,Z2:real;
-	numLimitant:byte;var P1,P2:Tpoint3D;var HS:boolean);
+	numLimitant:byte;var P1,P2:Tpoint3DEntier;var HS:boolean);
 procedure NewDessinTournable(var P:pointer);
 procedure DisposeDessinTournable(var P:pointer);
 procedure CopieDessinTournable(source,dest:PdessinTournable);
@@ -550,7 +550,7 @@ begin with fig^ do pointDedans:=
 	(not dehors(X))and(not dehors(Y))and(not dehors(Z));end;
 {-----------------------------------------------------------------}
 procedure partieVisibleSegment(fig:PfigureGeospace;X1,Y1,Z1,X2,Y2,Z2:real;
-	numLimitant:byte;var P1,P2:Tpoint3D;var HS:boolean);
+	numLimitant:byte;var P1,P2:Tpoint3DEntier;var HS:boolean);
 var ecart:real;
 	procedure echange; 			var xx:real;
 	begin xx:=X1;X1:=X2;X2:=xx;xx:=Y1;Y1:=Y2;Y2:=xx;xx:=Z1;Z1:=Z2;Z2:=xx;end;
@@ -619,7 +619,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		pr:array[1..NbSommetsMaxPolyedre] of real;
 		nsg,nsd:byte;{sommets les plus à droite ou à gauche}
 		nsh,nsb:array[1..NbSommetsMaxPolyedre] of byte;
@@ -725,7 +725,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		pr:array[1..NbSommetsMaxPolyedre] of real;
 		nsg,nsd:byte;{sommets les plus à droite ou à gauche}
 		nsh,nsb:array[1..NbSommetsMaxPolyedre] of byte;
@@ -912,7 +912,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		largeur,espacement,niveau,demiHauteur,rayonAuCarre:real;
 		xH,yH,zH,xB,yB,zB:real;
 		NbHTmax:byte;
@@ -989,7 +989,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		largeur,espacement,niveau,demiHauteur:real;
 		xH,yH,zH,xB,yB,zB:real;
 		NbHTmax:byte;
@@ -1136,7 +1136,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		largeur,espacement,niveau,demiHauteur,rayonAuCarre:real;
 		NbHTmax:byte;
 		pasAng,ang,ang2:real;
@@ -1203,7 +1203,7 @@ type PvarLoc=^Tvarloc;
 	Tvarloc=record
 		coLoc,siLoc,XH,YH,ZH,X1,Y1,Z1,X2,Y2,Z2:real;
 		HSlocal:boolean;
-		S1,S2:Tpoint3D;
+		S1,S2:Tpoint3DEntier;
 		largeur,espacement,niveau,demiHauteur,rayonAuCarre:real;
 		NbHTmax:byte;
 		pasAng,ang,ang2:real;

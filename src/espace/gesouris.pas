@@ -471,7 +471,7 @@ case code of
 end;end;end;
 {-----------------------------------------------------------------}
 procedure executeMouvement(fig:PfigureGeospace);
-var X0,Y0,Z0:real;colleAvant:boolean;P:Tpoint;M:Tpoint3D;ens:byteSet;
+var X0,Y0,Z0:real;colleAvant:boolean;P:Tpoint;M:Tpoint3DEntier;ens:byteSet;
   Xec,Yec:integer;
   function pointHorsEcranLocal(XP,YP,ZP:real):boolean;
   begin with fig^,PblocSouris(blocSouris)^,OC[NlibreActif] do begin

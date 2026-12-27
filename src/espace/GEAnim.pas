@@ -716,7 +716,7 @@ var VarLoc:PvarLoc;
 const epsilon=0.1;
 	{---------------------------------------------------------------------}
 	function PointDehors(i:byte;var X,Y:integer):boolean;
- var poi:TPoint3D;
+ var poi:Tpoint3DEntier;
 	begin
 				With fig^ do
 				 begin
