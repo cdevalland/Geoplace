@@ -89,4 +89,4 @@ Décompresser le zip où l'on veut (Documents, clé USB) et lancer `Geoplace.exe
 - lancement du `.exe` du zip, figures du plan et de l'espace, menu **Fichier → Exemples…** ;
 - relevé des valeurs calculées (`tests/releve.sh portage -w`) sur les 209 exemples, alors en `cp1252` et en `utf8` : tous s'ouvrent (sauf `Pick.g2w`, trop long, comme sous Linux). Les écarts avec la version d'origine viennent tous de deux causes connues : la zone de dessin, plus haute de 6 pixels sous wine (cadre 1278×931 au lieu de 1278×925), d'où des bornes de repères différentes ; et les restes de mémoire recopiés dans certains objets (sans effet sur le dessin). Aucun écart de calcul.
 
-Essayé sur un vrai Windows par Christophe Devalland (12/2026) : le zip fonctionne.
+Essayé sous Windows 10 par Christophe Devalland (12/2026) : le zip fonctionne.
