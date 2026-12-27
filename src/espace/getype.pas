@@ -267,10 +267,11 @@ type
     procedure setNM(X,Y:real;invalide:boolean);
 	end;{5 octets}
 
-	Tpoint3D=record x,y,z:integer;end;
+	{portage : Tpoint3D dans l'original ; FPC 3.2.4 a son propre TPoint3D (unité Types), à coordonnées réelles, qui le masquait}
+	Tpoint3DEntier=record x,y,z:integer;end;
 	TpointDeCourbeTournable=record
 		debutT:boolean; {indique si le point est à relier au point précédent}
-		pt:Tpoint3D;
+		pt:Tpoint3DEntier;
 	end;{7 octets}
 
   PtableauDePointsDeCourbeTournables=^TtableauDePointsDeCourbeTournables;
@@ -706,8 +707,8 @@ type
 		function UniteLongueurUnique:boolean;
 		procedure abandonneSelection;
 		function XT(X:real):integer;{calcule l'entier tournable}
-		function Xecra(P:Tpoint3D):integer;
-		function Yecra(P:Tpoint3D):integer;
+		function Xecra(P:Tpoint3DEntier):integer;
+		function Yecra(P:Tpoint3DEntier):integer;
 		function dehors(X:real):boolean;
 		function pointHorsEcran(x,y:integer):boolean;
 		function PointTournabledansPlanIsole(XTo,YTo,ZTo:integer):boolean;
@@ -1346,10 +1347,10 @@ begin XT:=round(coefReelsEntiers*X);end;
 function TfigureGeospace.dehors(X:real):boolean;
 begin dehors:=(X>coordMax)or(X<coordMin);end;
 {-----------------------------------------------------------------}
-function TfigureGeospace.Xecra(P:Tpoint3D):integer;
+function TfigureGeospace.Xecra(P:Tpoint3DEntier):integer;
 begin with P do Xecra:=round(XorigEcr+x*coefHx+y*coefHy+z*coefHz);end;
 {-----------------------------------------------------------------}
-function TfigureGeospace.Yecra(P:Tpoint3D):integer;
+function TfigureGeospace.Yecra(P:Tpoint3DEntier):integer;
 begin with P do Yecra:=round(YorigEcr+x*coefVx+y*coefVy+z*coefVz);end;
 {-----------------------------------------------------------------}
 function TfigureGeospace.pointHorsEcran(x,y:integer):boolean;

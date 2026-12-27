@@ -50,8 +50,8 @@ procedure calculePolyedreConvexe(fig:PfigureGeospace;numOC:byte);
 procedure calculeCalotteConvexe(fig:PfigureGeospace;numOC:byte);
 procedure calculePatronPolyedre(fig:PfigureGeospace;numOC:byte);
 procedure prepareObjetsCachants(fig:PfigureGeospace);
-function calculPointCache(fig:PfigureGeospace;P:Tpoint3D):boolean;
-procedure calculSegmentCache(fig:PfigureGeospace;P1,P2:Tpoint3D;
+function calculPointCache(fig:PfigureGeospace;P:Tpoint3DEntier):boolean;
+procedure calculSegmentCache(fig:PfigureGeospace;P1,P2:Tpoint3DEntier;
 	ligneEmiettee:PligneEmiettee);
 procedure calculPolyedreCache(fig:PfigureGeospace;numOC:byte;P:PpolyedreAdessiner);
 procedure calculpatronPolyedreCache(fig:PfigureGeospace;numOC:byte;P:PpolyedreAdessiner);
@@ -715,7 +715,7 @@ for i:=1 to NbObjetsCachants do with convexe[numConvexeCachant[i]]^ do case
 	end;
 end;end;
 {-----------------------------------------------------------------}
-function calculPointCache(fig:PfigureGeospace;P:Tpoint3D):boolean;
+function calculPointCache(fig:PfigureGeospace;P:Tpoint3DEntier):boolean;
 var i:byte;cache:boolean;
 begin with fig^,PblocConvexe(blocConvexe)^,P do begin
 calculPointCache:=true;
@@ -739,7 +739,7 @@ for i:=1 to NbObjetsCachants do with convexe[numConvexeCachant[i]]^ do begin
 	end;
 calculPointCache:=false;end;end;
 {-----------------------------------------------------------------}
-procedure calculSegmentCache(fig:PfigureGeospace;P1,P2:Tpoint3D;
+procedure calculSegmentCache(fig:PfigureGeospace;P1,P2:Tpoint3DEntier;
 	ligneEmiettee:PligneEmiettee);
 var i:byte;ligneAemietter:PligneAemietter;
 begin with fig^,PblocConvexe(blocConvexe)^ do begin

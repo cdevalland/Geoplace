@@ -78,7 +78,7 @@ type
 	TfaceHachureeT=record
 		FHTdansPlanIsole:boolean;
 		NbHT:byte;
-		H1T,H2T:array[1..NbHachuresMax] of Tpoint3D;
+		H1T,H2T:array[1..NbHachuresMax] of Tpoint3DEntier;
 		end;
 
 	ThachureCirculaire=record
@@ -123,7 +123,7 @@ type
 		NbAret:word;
 		areteDansPlanIsole:array[1..NbAretesMax] of boolean;
 		areteHS:array[1..NbAretesMax] of boolean;
-		P1T,P2T:array[1..NbAretesMax] of Tpoint3D;
+		P1T,P2T:array[1..NbAretesMax] of Tpoint3DEntier;
 		NbFHT:byte;
 		faceHachureeT:array[1..NbFacesMax] of PfaceHachureeT;
 		end;{281 octets}
@@ -132,7 +132,7 @@ type
 	TpolyLigneTournable=object(TobjetTournable)
 		NbLigne:word;
 		LigneHS,LigneDansPlanIsole:array[1..NbLignesMax] of boolean;
-		L1T,L2T:array[1..NbLignesMax] of Tpoint3D;
+		L1T,L2T:array[1..NbLignesMax] of Tpoint3DEntier;
 		end;{281 octets}
 
 	PcourbeTournable=^TcourbeTournable;
@@ -164,7 +164,7 @@ type
 		NbPtT1,NbPtT2:word;
 		PtT1,PtT2:array[1..NbPCmaxPC] of TpointDeCourbeTournable;
 		troncDeConeHachureT:PtroncDeConeHachureT;
-		P1T,P2T:array[1..2] of Tpoint3D;
+		P1T,P2T:array[1..2] of Tpoint3DEntier;
 		end;
 
 	PligneEmiettee=^TligneEmiettee;
@@ -265,7 +265,7 @@ type
 		ps,nu,m:real;
 
 		procedure interClasse;
-		procedure initLigne(fig:PfigureGeospace;P1,P2:Tpoint3D);
+		procedure initLigne(fig:PfigureGeospace;P1,P2:Tpoint3DEntier);
 		procedure enregistre(fig:PfigureGeospace;ligneEmiettee:PligneEmiettee);
 		end;
 
@@ -523,7 +523,7 @@ if numSup>numInf+1 then begin
 	dec(NbBout,numSup-numInf-1);end;
 if numInf=0 then debucache:=true;end;
 {-----------------------------------------------------------------}
-procedure TligneAemietter.initLigne(fig:PfigureGeospace;P1,P2:Tpoint3D);
+procedure TligneAemietter.initLigne(fig:PfigureGeospace;P1,P2:Tpoint3DEntier);
 var psBis:real;plutotVerticale:boolean;
 begin 
 debuCache:=false;NbBout:=1;cf[0]:=0;cf[1]:=1;horsEcran:=false;
@@ -562,7 +562,7 @@ m:=t2-t1;XV:=XV*m;YV:=YV*m;ZV:=ZV*m;
 end;end;
 {-----------------------------------------------------------------}
 procedure TligneAemietter.enregistre(fig:PfigureGeospace;ligneEmiettee:PligneEmiettee);
-var i:byte;P:Tpoint3D;
+var i:byte;P:Tpoint3DEntier;
 begin with fig^,ligneEmiettee^,P do begin
 if HorsEcran then NbBouts:=0 else NbBouts:=NbBout;if NbBouts=0 then exit;
 debutCache:=debuCache;if NbBouts>NbBoutsMax then NbBouts:=NbBoutsMax;
