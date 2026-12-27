@@ -2,6 +2,8 @@
 
 Géoplace est le portage, par Christophe Devalland ([www.cmath.xyz](https://www.cmath.xyz)), de Geoplan-Geospace, logiciel de géométrie interactive, plane (Geoplan) et dans l'espace (Geospace), de l'Association pour l'Innovation Didactique (AID-CREEM, http://www.aid-creem.org/ ; contributeur : Philippe Sérès). Le portage, vers Lazarus et Free Pascal pour Linux, Windows et macOS, part des sources Delphi de 2008. Il porte un autre nom pour ne pas être confondu avec le programme d'origine.
 
+Les nouveautés par rapport à Geoplan-Geospace sont décrites dans [Présentation de Géoplace](<Présentation de Géoplace.md>).
+
 ## Licence
 
 Geoplan-Geospace est un logiciel libre régi par la **licence CeCILL version 2.1**, dont le texte est dans [Licence_CeCILL_V2.1-fr.txt](Licence_CeCILL_V2.1-fr.txt) (aussi sur https://cecill.info).

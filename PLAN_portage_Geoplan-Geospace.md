@@ -257,7 +257,7 @@ Plan initial :
 
 ### Phase 10 : diffusion
 Construction Linux (AppImage ou `.deb`), Windows (Lazarus natif) et éventuellement macOS ; aide ; publication des sources (CeCILL).
-- Licence et instructions de compilation : `LISEZMOI.md` et `COMPILATION.md` (08/11/2026).
+- Licence et instructions de compilation : `README.md` et `COMPILATION.md` (08/11/2026).
 - **Linux : AppImage** (08/11/2026) : `diffusion/linux/construire-appimage.sh` (linuxdeploy), 36 Mo, et script facultatif `integrer-geoplace.sh` (menu, icône, association `.g2w`/`.g3w`). Voir `diffusion/LISEZMOI.md`.
 - AppImage complétée (08/11/2026) : dialogues natifs GTK (greffon de thème Qt `gtk3`), exemples UTF-8 inclus et menu **Fichier → Exemples…** (nouveau, `GfenPrin`), 42 Mo.
 - **Windows** (09/11/2026) : compilation croisée depuis Linux, 32 bits, interface native win32, `diffusion/windows/construire-windows.sh` → zip de 3 Mo (exe de 7 Mo, exemples). Deux corrections : fenêtres mères créées avant `Application.Initialize` (refusé par l'interface Windows) et noms de fichiers accentués en paramètre (`ParamStrUTF8`). Vérifié sous wine (relevé complet) ; pas encore sur un vrai Windows. Installateur Inno Setup plus tard.
@@ -335,7 +335,7 @@ Recommandation : **tout en UTF-8** (sources, chaînes internes, fichiers enregis
 - Prises sans demander, faute d'équivalent : préférences dans un fichier `.ini` ; SVG pour la copie vectorielle ; choix de l'imprimante au moment d'imprimer.
 
 ### Prises pendant la phase 10 (08/11/2026)
-- **Licence : CeCILL 2.1 conservée** (pas de passage à la GPL, qui demanderait l'accord des titulaires). Précisée dans `LISEZMOI.md`.
+- **Licence : CeCILL 2.1 conservée** (pas de passage à la GPL, qui demanderait l'accord des titulaires). Précisée dans `README.md`.
 - **Linux : AppImage d'abord**, construite avec linuxdeploy (téléchargé par le script), plus un script facultatif d'intégration au bureau ; un `.deb` plus tard si besoin.
 - **BGRABitmap non copié dans le dépôt** : les collègues utiliseront la version compilée ; celui qui compile (macOS par exemple) installe le paquet dans Lazarus, comme indiqué dans `COMPILATION.md`.
 - **Windows : 32 bits** (09/11/2026), compilé sous Linux : même précision des réels (80 bits) que l'original et que Linux, fonctionne sur tous les Windows ; d'abord un zip, l'installateur ensuite.
