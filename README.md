@@ -14,7 +14,12 @@ La licence CeCILL est compatible avec la GNU GPL (article 5.3.4).
 
 ## Installer
 
-Linux : AppImage prête à l'emploi. Windows : zip à décompresser, sans installation. Voir [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
+**[Télécharger la dernière version](https://github.com/cdevalland/Geoplace/releases/latest)**
+
+- **Linux** (64 bits) : [Geoplace-x86_64.AppImage](https://github.com/cdevalland/Geoplace/releases/latest/download/Geoplace-x86_64.AppImage), à rendre exécutable puis à lancer.
+- **Windows** : [Geoplace-windows.zip](https://github.com/cdevalland/Geoplace/releases/latest/download/Geoplace-windows.zip), à décompresser, puis lancer `Geoplace.exe`.
+
+Aucune installation n'est nécessaire. Détails (systèmes compatibles, intégration au menu, premier lancement) : [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
 
 ## Compiler
 
