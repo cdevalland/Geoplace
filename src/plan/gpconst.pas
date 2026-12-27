@@ -331,12 +331,15 @@ phrFigureGeoplanAllemand=NumPhraseCreationMax+40;
 phrFigureGeoplanItalien=NumPhraseCreationMax+41;
 phrFigureGeoplanEspagnol=NumPhraseCreationMax+42;
 {portage : curseurs}
-phrCurseurAvecPas=NumPhraseCreationMax+43;
-phrCurseur=NumPhraseCreationMax+44;
+{ordre de reconnaissance : la phrase la plus longue d'abord}
+phrCurseurAvecPasLongueur=NumPhraseCreationMax+43;
+phrCurseurAvecPas=NumPhraseCreationMax+44;
+phrCurseurAvecLongueur=NumPhraseCreationMax+45;
+phrCurseur=NumPhraseCreationMax+46;
 
 {On appelle ici phrase programmeur toute phrase qui ne pourra pas apparaître
 dans le texte de la figure si elle n'y a pas été explicitement placée}
-NumPhraseProgrammeurMin=NumPhraseCreationMax+45;
+NumPhraseProgrammeurMin=NumPhraseCreationMax+47;
 {phrases inaccessibles par menu ou fichier de configuration
 écrites la première fois "à la main"
 puis mémorisées et intégrées dans l'état de la figure}

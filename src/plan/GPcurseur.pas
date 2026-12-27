@@ -4,7 +4,7 @@ Ce logiciel, appelé Géoplace, est un portage de Geoplan/Geospace, régi comme 
 CeCILL (http://www.cecill.info).
 
 Un curseur n'est pas un objet de la figure : c'est un attribut (avecCurseur, xCurseur, yCurseur,
-pasCurseur de TobjetConstruit) d'une variable réelle ou entière libre dans un intervalle. Il est
+pasCurseur, longueurCurseur de TobjetConstruit) d'une variable réelle ou entière libre dans un intervalle. Il est
 dessiné dans la zone des affichages, avec une taille fixe à l'écran, et se déplace comme eux.
 Tirer son bouton modifie l'abscisse CR4 de la variable dans son intervalle, comme le pilotage au
 clavier. Si l'intervalle n'est plus valable, la variable est HS : le curseur reste affiché, sans
@@ -16,6 +16,8 @@ unit GPcurseur;
 interface
 uses GPType;
 
+const longueurCurseurParDefaut=150;longueurCurseurMin=30;{longueur de la barre, en pixels}
+
 procedure prepareDessinCurseur(fig:PfigureGeoplan;num:byte;P:pointer);
 function curseurSousSouris(fig:PfigureGeoplan;X,Y:integer):byte;
 function curseurEntierSousSouris(fig:PfigureGeoplan;X,Y:integer):byte;
@@ -23,13 +25,32 @@ function curseurEntierSousSouris(fig:PfigureGeoplan;X,Y:integer):byte;
 {variable dont la souris touche le bouton ou la barre, si elle peut bouger ; 0 sinon}
 function curseurSuitSouris(fig:PfigureGeoplan;num:byte;X:integer):boolean;
 {donne à la variable la valeur placée en X ; vrai si elle a changé}
-procedure ajouteCurseur(fig:PfigureGeoplan;num:byte;pas:real);
+procedure ajouteCurseur(fig:PfigureGeoplan;num:byte;pas:real;longueur:integer);
+{ou change le pas et la longueur du curseur ; pas 0 : continu ; longueur 0 : par défaut}
+function longueurCurseurMax(fig:PfigureGeoplan):integer;{selon la largeur de la fenêtre}
+function longueurCurseurRetenue(longueur:integer):integer;{0 si c'est celle par défaut}
 procedure retireCurseur(fig:PfigureGeoplan;num:byte);
 
 implementation
 uses SysUtils,GCconst,GPconst,BaseType,BaseProc,Arbana,Math,GPpredes,GPDesFig,GPctrl;
 
-const largeurBarre=150;
+const placeTexte=50;{place laissée au texte à droite de la barre, au minimum}
+
+function longueurCurseurRetenue(longueur:integer):integer;
+begin if longueur=longueurCurseurParDefaut then result:=0 else result:=longueur;end;
+{-----------------------------------------------------------------}
+function longueurBarre(fig:PfigureGeoplan;num:byte):integer;{voulue ; voir prepareDessinCurseur}
+begin with fig^.OC[num] do if longueurCurseur>0 then result:=longueurCurseur
+else result:=longueurCurseurParDefaut;end;
+{-----------------------------------------------------------------}
+function barreMax(fig:PfigureGeoplan;rayon:integer):integer;
+{la plus longue barre qui tienne dans la fenêtre, avec le bouton et le texte (de taille proportionnelle au bouton)}
+begin with fig^ do result:=largCadre-2-(2*rayon+7)-14*rayon;
+if result<longueurCurseurMin then result:=longueurCurseurMin;end;
+{-----------------------------------------------------------------}
+function longueurCurseurMax(fig:PfigureGeoplan):integer;
+begin result:=barreMax(fig,6);end;
+{-----------------------------------------------------------------}
 
 function decimalesUtiles(x:real):integer;
 {nombre de décimales nécessaires pour écrire x, 3 s'il en faut plus de 6 (pi/12)}
@@ -38,10 +59,10 @@ begin y:=abs(x);result:=0;if y>1E9 then exit;
 for d:=0 to 6 do begin if abs(y-round(y))<1E-7*(1+y) then exit(d);y:=y*10;end;
 result:=3;end;
 {-----------------------------------------------------------------}
-function pasContinu(largeur:real):real;
+function pasContinu(largeur:real;longueur:integer):real;
 {pas « rond » (1, 2 ou 5 fois une puissance de 10) d'un curseur continu : environ un pixel}
 var p:real;
-begin largeur:=abs(largeur)/largeurBarre;result:=0;if largeur<1E-12 then exit;
+begin largeur:=abs(largeur)/longueur;result:=0;if largeur<1E-12 then exit;
 p:=IntPower(10,floor(log10(largeur)+1E-9));
 if largeur<=p*(1+1E-9) then result:=p else if largeur<=2*p*(1+1E-9) then result:=2*p
 else if largeur<=5*p*(1+1E-9) then result:=5*p else result:=10*p;end;
@@ -52,7 +73,8 @@ begin with fig^,OC[num] do begin
 if code=cm_VariableEntiere then nbDec:=0
 else begin
 	if pasCurseur>0 then nbDec:=max(decimalesUtiles(pasCurseur),decimalesUtiles(CR2(num)))
-	else nbDec:=decimalesUtiles(pasContinu(CR3(num)-CR2(num)));
+	else nbDec:=decimalesUtiles(pasContinu(CR3(num)-CR2(num),
+		max(longueurBarre(fig,num),longueurCurseurParDefaut)));
 	nbDec:=max(nbDec,decimalesUtiles(CR5(num)));{pas du pilotage au clavier}
 	end;
 valeurAffichee:=chaineArrondieS(CR1(num),nbDec);end;end;
@@ -71,7 +93,8 @@ if AvoirDeLoin then {taille géante, comme les affichages} begin echelle:=2;
 	yHautAffichage:=round(yHautAffichage*45/15);end else echelle:=1;
 hauteurTexte:=bas-yHautAffichage;
 rayonBouton:=6*echelle;
-xBarre1:=rayonBouton+1;xBarre2:=xBarre1+largeurBarre*echelle;
+xBarre1:=rayonBouton+1;{la barre raccourcit si la fenêtre est trop étroite, sans changer la longueur enregistrée}
+xBarre2:=xBarre1+min(longueurBarre(fig,num)*echelle,barreMax(fig,rayonBouton));
 hauteurAffichage:=max(hauteurTexte,2*rayonBouton+2);
 yBarre:=hauteurAffichage div 2;
 xTexte:=xBarre2+rayonBouton+6;
@@ -83,7 +106,7 @@ if avecBouton then begin p1:=CR4(num);if p1<0 then p1:=0;if p1>1 then p1:=1;
 	xBouton:=xBarre1+round(p1*(xBarre2-xBarre1));end;
 {le curseur reste visible quand la fenêtre ou la zone rétrécit ; le texte, de largeur variable,
  n'intervient pas : le bouton ne doit pas bouger sous la souris}
-if xG+xTexte+50>largCadre then xG:=largCadre-xTexte-50;if xG<2 then xG:=2;
+if xG+xTexte+placeTexte>largCadre then xG:=largCadre-xTexte-placeTexte;if xG<2 then xG:=2;
 if yH+hauteurAffichage+2>yCloison then yH:=yCloison-hauteurAffichage-2;if yH<1 then yH:=1;
 end;end;
 {-----------------------------------------------------------------}
@@ -120,7 +143,7 @@ if (pas>0)and(abs(u)/pas>1E9) then pas:=0;
 if pas>0 then begin if u<0 then pas:=-pas;
 	result:=(v-origine)/pas;if result<0 then result:=0;
 	result:=origine+round(result)*pas;end
-else begin pas:=pasContinu(u);
+else begin pas:=pasContinu(u,longueurBarre(fig,num));
 	if (pas=0)or(abs(v)/pas>1E15) then result:=v else result:=round(v/pas)*pas;
 	if (result-origine)*u<0 then result:=origine;end;
 {la dernière borne reste accessible même si elle n'est pas un multiple du pas}
@@ -141,14 +164,15 @@ sauvegardeInutile:=false;figureModifiee:=true;result:=true;
 reconstruitEtRedessineAvecDescendants(fig,[num]);
 end;end;
 {-----------------------------------------------------------------}
-procedure ajouteCurseur(fig:PfigureGeoplan;num:byte;pas:real);
-{une variable qui a déjà un curseur ne change que de pas ; un nouveau curseur prend la première
+procedure ajouteCurseur(fig:PfigureGeoplan;num:byte;pas:real;longueur:integer);
+{une variable qui a déjà un curseur ne change que de pas et de longueur ; un nouveau curseur prend la première
 place libre à gauche de la zone des affichages, agrandie s'il le faut}
 var i:byte;Y,h:integer;libre:boolean;aff:TaffichageAdessiner;
 begin with fig^,PblocDessin(blocAdessiner)^ do begin
 if (num<premOC)or(num>NbOC)or not OC[num].curseurPossible then exit;
 if pas<0 then pas:=0;
 figureModifiee:=true;OC[num].pasCurseur:=pas;
+OC[num].longueurCurseur:=longueurCurseurRetenue(longueur);
 if OC[num].avecCurseur then exit;
 if yCloison=0 then yCloison:=30;
 OC[num].xCurseur:=10;OC[num].yCurseur:=4;

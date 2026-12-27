@@ -315,6 +315,7 @@ type
 		avecCurseur:boolean;
 		xCurseur,yCurseur:integer;{coordonnées écran du coin haut-gauche du curseur}
 		pasCurseur:real;{pas quand on tire le bouton ; 0 : continu (ou 1 pour une variable entière)}
+		longueurCurseur:integer;{longueur de la barre en pixels ; 0 : longueur par défaut}
 		function curseurPossible:boolean;{portage}
 		function lieAuLibreActif:boolean;
 		function libre:boolean;{pouvant être libre actif si non bloqué}

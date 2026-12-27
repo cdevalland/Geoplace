@@ -301,7 +301,9 @@ Case NumeroPhrase of
 	phrPilotageEnBoucle:P:='Loop piloting for: #1';
 	phrNomDesPointsNonAffiches:P:='Names of points not displayed';
 	phrPositionDeLAffichage:P:='Position of the display #1: (#2,#3)';
+	phrCurseurAvecPasLongueur:P:='Slider of #1: (#2,#3), step #4, length #5';
 	phrCurseurAvecPas:P:='Slider of #1: (#2,#3), step #4';
+	phrCurseurAvecLongueur:P:='Slider of #1: (#2,#3), length #4';
 	phrCurseur:P:='Slider of #1: (#2,#3)';
 	phrParametresComPosition:P:='Parameters for #1: #2';
 	phrSelectionTrace:P:='Trace selection: #1';

@@ -301,7 +301,9 @@ Case NumeroPhrase of
 	phrPilotageEnBoucle:P:='Pilotage en boucle pour: #1';
 	phrNomDesPointsNonAffiches:P:='Noms des points non affichés';
 	phrPositionDeLAffichage:P:='Position de l''affichage #1: (#2,#3)';
+	phrCurseurAvecPasLongueur:P:='Curseur de #1: (#2,#3), pas #4, longueur #5';
 	phrCurseurAvecPas:P:='Curseur de #1: (#2,#3), pas #4';
+	phrCurseurAvecLongueur:P:='Curseur de #1: (#2,#3), longueur #4';
 	phrCurseur:P:='Curseur de #1: (#2,#3)';
 	phrParametresComPosition:P:='Paramètres pour #1: #2';
   phrSelectionTrace:P:='Sélection pour trace: #1';

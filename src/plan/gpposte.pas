@@ -229,7 +229,7 @@ case CommandeEnCours of
 		end;
 	cm_afficherCurseurs,cm_retirerCurseurs:begin metAuFrigo(fig,fig);{portage}
 		for i:=premOC to nbOC do if i in ensembleSelectionne then
-			if commandeEnCours=cm_afficherCurseurs then begin ajouteCurseur(fig,i,0);
+			if commandeEnCours=cm_afficherCurseurs then begin ajouteCurseur(fig,i,0,0);
 				prepareDessinOC(fig,i);{pour placer le suivant ailleurs}end
 			else retireCurseur(fig,i);
 		redessineBrutal(fig);

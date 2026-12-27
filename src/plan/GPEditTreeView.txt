@@ -247,6 +247,8 @@ T(PhrOuvreListePhrasesParametresPourTreeview);
 	T(phrPositionDeLAffichage);
 	T(phrCurseur);
 	T(phrCurseurAvecPas);
+	T(phrCurseurAvecLongueur);
+	T(phrCurseurAvecPasLongueur);
 	T(phrParametresComPosition);
 	T(phrDessinLimite);
 	T(phrSelectionTrace);

@@ -17,7 +17,7 @@ S point de coordonnées (p,q) dans le repère Roxy
    Objet dessinable S, particularités: rouge
 
 Hauteur de la zone des affichages: 72
-   Curseur de a: (10,4), pas 0.1
+   Curseur de a: (10,4), pas 0.1, longueur 300
    Curseur de p: (10,26), pas 0.5
    Curseur de q: (10,48), pas 0.5
 
@@ -29,5 +29,5 @@ La courbe C a pour équation  y = a(x-p)^2+q  et pour sommet S(p,q).
 Tirer à la souris le bouton des trois curseurs pour faire varier a, p et q.
 Que se passe-t-il quand a change de signe ? Quand a = 0 ?
 
-Pour déplacer un curseur, tirer son texte. Pour changer son pas, double-cliquer dessus.
+Pour déplacer un curseur, tirer son texte. Pour changer son pas ou sa longueur, double-cliquer dessus.
 Fin de la figure

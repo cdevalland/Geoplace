@@ -38,7 +38,7 @@ unit GPexeTex;
 interface
 uses LCLIntf, LCLType, LMessages,GCconst,GPconst,BaseProc,BaseType,Gpenscm,GPnumero,gpAtome,GPType,
 	GPctrl,GPcreObj,SysUtils,GPexeCom,GPpreDes,GPDesFig,GPctExpr,GPconstr,GPpremob,fenExpr,
-	GPmenu,Gpdetrob,GPmodele,GPFenCom,GPfonction,GPsouris,GPtexFig,GPAnobj,Partiesr, Types, WinCompat;
+	GPmenu,Gpdetrob,GPmodele,GPFenCom,GPfonction,GPsouris,GPtexFig,GPAnobj,GPcurseur,Partiesr, Types, WinCompat;
 
 procedure test(fig:PfigureGeoplan);
 procedure AjouteLigneCommentaire(fig:PfigureGeoplan;Ligne:string);export;
@@ -616,9 +616,9 @@ with OC[num] do begin CR[nuCR]:=xx;CR[nuCR+1]:=yy;end;
 if AredessinerLigne and(codeErreurLigne=0) then redessineBrutal(fig);end;end;
 {-----------------------------------------------------------------}
 procedure executeLigneCurseur(fig:PfigureGeoplan;ligneEpluchee:PligneEpluchee);
-{portage : « Curseur de k: (10,2) » ou « Curseur de k: (10,2), pas 0.1 »}
-var num:byte;xx,yy,pas:real;
-begin with fig^,ligneEpluchee^ do begin pas:=0;
+{portage : « Curseur de k: (10,2) », suivi ou non de « , pas 0.1 » et de « , longueur 200 »}
+var num:byte;xx,yy,pas,longueur:real;rang:byte;
+begin with fig^,ligneEpluchee^ do begin pas:=0;longueur:=0;
 controleObjetExistant(fig,ge_scalaire,donneesEnOrdre[1],niveauControleLigne,num,codeErreurLigne);
 if (codeErreurLigne=0)and not OC[num].curseurPossible then begin
 	nomConteste:=donneesEnOrdre[1];codeErreurLigne:=er_objetNonLibre;end;
@@ -626,12 +626,18 @@ if codeErreurLigne=0 then
 	calculValeurDonnee(fig,donneesEnOrdre[2],niveauControleLigne,xx,codeErreurLigne);
 if codeErreurLigne=0 then
 	calculValeurDonnee(fig,donneesEnOrdre[3],niveauControleLigne,yy,codeErreurLigne);
-if (codeErreurLigne=0)and(numeroPhrase=phrCurseurAvecPas) then
+if (codeErreurLigne=0)and((numeroPhrase=phrCurseurAvecPas)or(numeroPhrase=phrCurseurAvecPasLongueur)) then
 	calculValeurDonnee(fig,donneesEnOrdre[4],niveauControleLigne,pas,codeErreurLigne);
+if (codeErreurLigne=0)and((numeroPhrase=phrCurseurAvecLongueur)or(numeroPhrase=phrCurseurAvecPasLongueur)) then begin
+	if numeroPhrase=phrCurseurAvecLongueur then rang:=4 else rang:=5;
+	calculValeurDonnee(fig,donneesEnOrdre[rang],niveauControleLigne,longueur,codeErreurLigne);
+	if (codeErreurLigne=0)and((longueur<longueurCurseurMin)or(longueur>30000)or(longueur<>round(longueur)))
+		then codeErreurLigne:=er_valeurIncorrecte;end;
 if (codeErreurLigne=0)and((xx<0)or(xx>30000)or(xx<>round(xx))or(yy<0)or(yy>30000)or(yy<>round(yy))
 	or(pas<0)) then codeErreurLigne:=er_valeurIncorrecte;
 if codeErreurLigne<>0 then begin afficheMessageErreurN(fenetre,codeErreurLigne);exit;end;
-with OC[num] do begin avecCurseur:=true;xCurseur:=round(xx);yCurseur:=round(yy);pasCurseur:=pas;end;
+with OC[num] do begin avecCurseur:=true;xCurseur:=round(xx);yCurseur:=round(yy);pasCurseur:=pas;
+	longueurCurseur:=longueurCurseurRetenue(round(longueur));end;
 if yCloison=0 then yCloison:=round(max(30,yy+22));
 if AredessinerLigne then redessineBrutal(fig);end;end;
 {-----------------------------------------------------------------}
@@ -1053,7 +1059,7 @@ case numeroPhrase of
 	phrNomDesPointsNonAffiches:if OkLettres then begin OkLettres:=false;
 		if AredessinerLigne then redessineBrutal(fig);actualiseMenuFigure(fig);end;
 	phrPositionDeLAffichage:executeLignePositionDeLaffichage(fig,ligneEpluchee);
-	phrCurseur,phrCurseurAvecPas:executeLigneCurseur(fig,ligneEpluchee);
+	phrCurseur,phrCurseurAvecPas,phrCurseurAvecLongueur,phrCurseurAvecPasLongueur:executeLigneCurseur(fig,ligneEpluchee);
 	phrParametresComPosition:executeLigneParametresComPosition(fig,ligneEpluchee);
 	phrOptionsInterdites:executeLigneOptionsInterdites(fig,ligneEpluchee);
 	phrImportationActive:begin if import then begin dispose(ligneEpluchee);exit;end;

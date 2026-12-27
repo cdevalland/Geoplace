@@ -138,7 +138,7 @@ type
   etiquetteActive,etiquetteEnCours,etiquetteModif:boolean;
   yEtiquette:integer;
   {portage : ligne « Afficher un curseur », avec son pas, des variables libres dans un intervalle}
-  CaseCurseur:TCheckBox;EditPasCurseur:TEdit;
+  CaseCurseur:TCheckBox;EditPasCurseur,EditLongueurCurseur:TEdit;
   curseurActif:boolean;
   yLigneCurseur:integer;
   donneesInitiales:string;
@@ -146,6 +146,7 @@ type
   procedure CurseurClick(Sender: TObject);
   procedure CurseurKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   function pasDuCurseurCorrect(var pas:real):boolean;
+  function longueurDuCurseurCorrecte(var longueur:integer):boolean;
   procedure EtiquetteEnter(Sender: TObject);
   procedure EtiquetteKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   function editActif:TEdit;
@@ -227,6 +228,23 @@ begin case tableDesVariablesPartagees^.langueEnCours of
 	Espagnol:result:='Paso:';
 	else result:='Pas :';end;end;
 
+function texteLongueurCurseur:string;
+begin case tableDesVariablesPartagees^.langueEnCours of
+	Anglais:result:='Length:';
+	Allemand:result:='Länge:';
+	Italien:result:='Lunghezza:';
+	Espagnol:result:='Longitud:';
+	else result:='Longueur :';end;end;
+
+function messageLongueurIncorrecte(longueurMax:integer):string;
+begin case tableDesVariablesPartagees^.langueEnCours of
+	Anglais:result:='The length of the slider must be a whole number of pixels from %d to %d (window width).';
+	Allemand:result:='Die Länge des Schiebereglers muss eine ganze Zahl von %d bis %d Pixel sein (Fensterbreite).';
+	Italien:result:='La lunghezza del cursore deve essere un numero intero di pixel da %d a %d (larghezza della finestra).';
+	Espagnol:result:='La longitud del deslizador debe ser un número entero de píxeles entre %d y %d (ancho de la ventana).';
+	else result:='La longueur du curseur doit être un nombre entier de pixels, de %d à %d (largeur de la fenêtre).';end;
+result:=format(result,[longueurCurseurMin,longueurMax]);end;
+
 function textePasContinu:string;
 begin case tableDesVariablesPartagees^.langueEnCours of
 	Anglais:result:='continuous';
@@ -283,7 +301,7 @@ if length(text)-selLength+length(bout)>maxLength then exit;
 end;end;
 {-----------------------------------------------------------------}
 function TFenDialog.executeDialogue(var Afermer:boolean):boolean;
-var i:byte;reussi:boolean;numPb:byte;numJob:integer;NbOCavant,cible:integer;pasVoulu:real;
+var i:byte;reussi:boolean;numPb:byte;numJob:integer;NbOCavant,cible:integer;pasVoulu:real;longueurVoulue:integer;
 begin NbOCavant:=TableDesFigures[numeroFigureClienteDialogue]^.NbOC; with TableDesFigures[numeroFigureClienteDialogue]^, copieDuDialogue do begin
 miseAjourSortie;Afermer:=false;
 for i:=1 to NbLignes do with Ldlg[i] do if reponse='' then begin
@@ -292,8 +310,9 @@ for i:=1 to NbLignes do with Ldlg[i] do if reponse='' then begin
 		 numLine:=i;changeFocusLigne;end;
 	executeDialogue:=false;exit;
 	end;
-pasVoulu:=0;
-if curseurActif and CaseCurseur.checked and not pasDuCurseurCorrect(pasVoulu) then begin
+pasVoulu:=0;longueurVoulue:=0;
+if curseurActif and CaseCurseur.checked and not(pasDuCurseurCorrect(pasVoulu)
+	and longueurDuCurseurCorrecte(longueurVoulue)) then begin
 	executeDialogue:=false;exit;end;
 if curseurActif and etiquetteModif and(donneesSaisies=donneesInitiales) then begin
 	{portage : seul le curseur change ; la variable n'est pas redéfinie et garde sa valeur}
@@ -332,7 +351,7 @@ else with TableDesFigures[numeroFigureClienteDialogue]^ do begin
     if NbOC>NbOCavant then cible:=NbOC else if etiquetteModif then cible:=numObjetAmodifier
     else cible:=numOCselonNomAvecVec(copieDuDialogue.Ldlg[NbLignes].reponse);{le nom est sur la dernière ligne}
     if (cible>=premOC)and(cible<=NbOC) then
-      if CaseCurseur.checked then ajouteCurseur(TableDesFigures[numeroFigureClienteDialogue],cible,pasVoulu)
+      if CaseCurseur.checked then ajouteCurseur(TableDesFigures[numeroFigureClienteDialogue],cible,pasVoulu,longueurVoulue)
       else retireCurseur(TableDesFigures[numeroFigureClienteDialogue],cible);
     end;
   case commandeEnCours of
@@ -504,7 +523,8 @@ if commentaire>0 then begin
 	if etiquetteActive then
 		lSaisie:=round(Max(lSaisie,(length(texteEtiquette)+1)*larg+24*LMin+4*InterPt));
 	if curseurActif then
-		lSaisie:=round(Max(lSaisie,(length(texteAfficherCurseur)+length(textePasCurseur)+5)*larg+11*LMin+6*InterPt));
+		lSaisie:=round(Max(lSaisie,(length(texteAfficherCurseur)+length(textePasCurseur)
+			+length(texteLongueurCurseur)+6)*larg+18*LMin+8*InterPt));
 {prise en compte des boutons du côté}
 	NbBnCote:=1;
 	if ExpressionAttendue then Inc(NbBnCote);
@@ -644,10 +664,19 @@ with EditEtiquette do begin visible:=etiquetteActive;
 if CaseCurseur=nil then begin CaseCurseur:=TCheckBox.Create(self);CaseCurseur.parent:=self;
 	CaseCurseur.OnClick:=CurseurClick;CaseCurseur.OnKeyDown:=CurseurKeyDown;
 	EditPasCurseur:=TEdit.Create(self);EditPasCurseur.parent:=self;EditPasCurseur.maxLength:=30;
-	EditPasCurseur.OnKeyDown:=CurseurKeyDown;end;
-CaseCurseur.visible:=curseurActif;EditPasCurseur.visible:=curseurActif;
+	EditPasCurseur.OnKeyDown:=CurseurKeyDown;
+	EditLongueurCurseur:=TEdit.Create(self);EditLongueurCurseur.parent:=self;EditLongueurCurseur.maxLength:=30;
+	EditLongueurCurseur.OnKeyDown:=CurseurKeyDown;end;
+CaseCurseur.visible:=curseurActif;EditPasCurseur.visible:=curseurActif;EditLongueurCurseur.visible:=curseurActif;
 if curseurActif then with TableDesFigures[numeroFigureClienteDialogue]^ do begin
-	with EditPasCurseur do begin width:=11*LMin;left:=InterGd+lSaisie-InterPt-width;
+	with EditLongueurCurseur do begin width:=7*LMin;left:=InterGd+lSaisie-InterPt-width;
+		top:=yLigneCurseur;height:=cEdit[1].height;
+		font.style:=[fsBold];font.height:=-14;font.color:=clNavy;text:='';
+		textHint:=chaine(longueurCurseurParDefaut);hint:='pixels';showHint:=true;
+		if etiquetteModif and(OC[numObjetAmodifier].longueurCurseur>0) then
+			text:=chaine(OC[numObjetAmodifier].longueurCurseur);end;
+	with EditPasCurseur do begin width:=11*LMin;
+		left:=EditLongueurCurseur.left-(length(texteLongueurCurseur)+1)*larg-InterPt-width;
 		top:=yLigneCurseur;height:=cEdit[1].height;
 		font.style:=[fsBold];font.height:=-14;font.color:=clNavy;text:='';
 		if commandeEnCours=cm_VariableEntiere then textHint:='1' else textHint:=textePasContinu;
@@ -657,7 +686,7 @@ if curseurActif then with TableDesFigures[numeroFigureClienteDialogue]^ do begin
 		width:=EditPasCurseur.left-(length(textePasCurseur)+1)*larg-left-InterPt;
 		autoSize:=false;caption:=texteAfficherCurseur;font.style:=[fsBold];font.color:=clBlue;
 		checked:=etiquetteModif and OC[numObjetAmodifier].avecCurseur;end;
-	EditPasCurseur.enabled:=CaseCurseur.checked;
+	EditPasCurseur.enabled:=CaseCurseur.checked;EditLongueurCurseur.enabled:=CaseCurseur.checked;
 	donneesInitiales:=donneesSaisies;
 	end;
 {positionnement des boutons de côté}
@@ -801,8 +830,11 @@ if etiquetteActive then begin
 	if etiquetteEnCours then colExp:=rougeCR else colExp:=bleuCR;
 	expformGN(texteEtiquette,(xFenInv+1)/larg,(yEtiquette+DS+1)/haut,colExp);
 	end;
-if curseurActif then expformGN(textePasCurseur,(EditPasCurseur.left-(length(textePasCurseur)+1)*larg)/larg,
-	(yLigneCurseur+DS+1)/haut,bleuCR);
+if curseurActif then begin
+	expformGN(textePasCurseur,(EditPasCurseur.left-(length(textePasCurseur)+1)*larg)/larg,
+		(yLigneCurseur+DS+1)/haut,bleuCR);
+	expformGN(texteLongueurCurseur,(EditLongueurCurseur.left-(length(texteLongueurCurseur)+1)*larg)/larg,
+		(yLigneCurseur+DS+1)/haut,bleuCR);end;
 {ligne de séparation entre les invites et les boutons}
 yLigne:=ysaisie+hsaisie+interGd;
 moveTo(1,yligne-1);pen.color:=clWhite;lineTo(lFen,yligne-1);
@@ -964,7 +996,7 @@ for i:=1 to NbLignes do result:=result+cEdit[i].text+'|';
 if comboUL.visible then result:=result+comboUL.items[comboUL.itemIndex];end;
 {-----------------------------------------------------------------}
 procedure TFenDialog.CurseurClick(Sender: TObject);
-begin EditPasCurseur.enabled:=CaseCurseur.checked;end;
+begin EditPasCurseur.enabled:=CaseCurseur.checked;EditLongueurCurseur.enabled:=CaseCurseur.checked;end;
 {-----------------------------------------------------------------}
 procedure TFenDialog.CurseurKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 var Afermer:boolean;
@@ -987,6 +1019,24 @@ result:=(codeErreur=0)and(pas>0)
 if not result then begin
 	InfoIcon(messagePasIncorrect,texteAfficherCurseur,mb_IconExclamation);
 	EditPasCurseur.setFocus;end;
+end;end;
+{-----------------------------------------------------------------}
+function TFenDialog.longueurDuCurseurCorrecte(var longueur:integer):boolean;
+{longueur laissée vide : 0, c'est-à-dire celle par défaut}
+var codeErreur:word;texte:string;x:real;longueurMax:integer;
+begin with TableDesFigures[numeroFigureClienteDialogue]^ do begin
+longueur:=0;codeErreur:=0;texte:=trim(EditLongueurCurseur.text);result:=true;
+if texte='' then exit;
+{la longueur enregistrée reste permise même si la fenêtre est devenue plus étroite}
+if etiquetteModif and(OC[numObjetAmodifier].longueurCurseur>0)
+	and(texte=chaine(OC[numObjetAmodifier].longueurCurseur)) then begin
+	longueur:=OC[numObjetAmodifier].longueurCurseur;exit;end;
+longueurMax:=longueurCurseurMax(TableDesFigures[numeroFigureClienteDialogue]);
+calculValeurDonnee(TableDesFigures[numeroFigureClienteDialogue],texte,4,x,codeErreur);
+result:=(codeErreur=0)and(x>=longueurCurseurMin)and(x<=longueurMax)and(abs(x-round(x))<1E-9);
+if result then longueur:=round(x)
+else begin InfoIcon(messageLongueurIncorrecte(longueurMax),texteAfficherCurseur,mb_IconExclamation);
+	EditLongueurCurseur.setFocus;end;
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenDialog.BoutonExpressionClick(Sender: TObject);
