@@ -95,7 +95,7 @@ function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;expo
 procedure GPmetAjourFenetre(numFig:integer);export;
 
 implementation
-uses GPmodele,GPfenMer;
+uses GPmodele,GPfenMer,GPcurseur;
 
 var curseurPrecedent:Hcursor;sablierEnCours:boolean;
 
@@ -550,7 +550,11 @@ var XP,YP,XD,YD,m:real;numAraf,i:byte;
 	if (EL[num]<>nil) then disposeElementAdessiner(EL[num]);end;
 
 begin with fig^,PblocDessin(blocAdessiner)^,OC[num],GD do begin
-if not dessinable then exit;
+if not dessinable then begin {portage : curseur d'une variable}
+	effacePrecedent;
+	if avecCurseur then begin newElementAdessiner(ge_curseur,EL[num]);
+		prepareDessinCurseur(fig,num,EL[num]);end;
+	exit;end;
 nouveau:=nil;
 if (tracesArafraichir<>nil)and(El[num]<>nil)and Alaisser and not
 	PtracesArafraichir(TracesArafraichir)^.correctionEnCours then

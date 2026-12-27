@@ -443,6 +443,8 @@ T(PhrOuvreListePhrasesParametresPourTreeview);
 	T(phrObjetLibre2param);
 	T(phrObjetDessinable);
 	T(phrPositionDeLAffichage);
+	T(phrCurseur);
+	T(phrCurseurAvecPas);
 	T(phrParametresComPosition);
 	T(phrDessinLimite);
 	T(phrSelectionTrace);

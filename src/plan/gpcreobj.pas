@@ -249,6 +249,7 @@ begin with obj do begin
 nuCdr:=0;nuUL:=0;GD.donneesGroupees:=0;booleensGroupes:=0;numesp:=0;
 infosSelonCode(code,noAN,noCR,noEX,genre,phrRap);
 noPC:=0;nuPC:=0;NumCauseHS:=0;numeroAimant:=0;nuFonction:=0;
+avecCurseur:=false;xCurseur:=0;yCurseur:=0;pasCurseur:=0;{portage}
 {inutile d'initialiser noTX car fait dans InstalleElementsExternes};
 if dessinable then with GD do begin
 	typeCourbe:=(genre=ge_courbe);
@@ -289,6 +290,8 @@ if numObj<=NbOC then with OC[numObj] do begin {il s'agit d'une redéfinition}
 		if bloque then obj.recoitBooleen(rb_bloque,true);
 		{@@@ récupérer les caractéristiques de pilotage ?}
 	end;
+	if avecCurseur and obj.curseurPossible then begin {portage : le curseur est conservé}
+		obj.avecCurseur:=true;obj.xCurseur:=xCurseur;obj.yCurseur:=yCurseur;obj.pasCurseur:=pasCurseur;end;
   if OC[numObj].genre=ge_point then frigoAlias:=alias(numObj);
 	retireElementsObjet(fig,numObj);numesp:=numobj;
 	if protegeSaufRedefinition then begin obj.recoitBooleen(rb_protege,true);

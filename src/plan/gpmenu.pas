@@ -297,6 +297,8 @@ begin case cm of
 		cm_TempsActif:nomRationnel:='3-8';
 		cm_DelaiDeMiseAlheure:nomRationnel:='3-9';
 		cm_import:nomRationnel:='3-10';
+		cm_afficherCurseurs:nomRationnel:='3-11';
+		cm_retirerCurseurs:nomRationnel:='3-12';
 	cm_afficher:nomRationnel:='4';
 		cm_SelectionTraces:nomRationnel:='4-1';
 		cm_ModeTrace:nomRationnel:='4-2';
@@ -643,6 +645,9 @@ aj__(cm_ModifierParametresPilotage);
 aj__separateur;
 aj__(cm_boucler);
 aj__(cm_deboucler);
+aj__separateur;
+aj__(cm_afficherCurseurs);
+aj__(cm_retirerCurseurs);
 aj__separateur;
 aj__(cm_AffecterVariableNumerique);
 aj__(cm_AffecterPointSurPoint);

@@ -124,7 +124,7 @@ ensCmMenuCreer=EnsCmPoints+ensCmLignes+ensCmTransformations
 	+[cm_Repere,cm_UniteDeLongueur]+ensCmVecteurs+[cm_Cadre]
 	+ensCmAffichages+ensCmCommandes+ensCmMenuComplexe;
 ensCmMenuPiloter=[cm_PiloterAuClavier,cm_ModifierParametresPilotage,
-	cm_boucler,cm_deboucler,cm_tempsActif,cm_delaiDeMiseAlheure,cm_import]
+	cm_boucler,cm_deboucler,cm_afficherCurseurs,cm_retirerCurseurs,cm_tempsActif,cm_delaiDeMiseAlheure,cm_import]
 	+ensCmMenuAffecterObjetLibre;
 ensCmMenuAfficher=[cm_SelectionTraces,cm_ModeTrace,cm_ModeTraceAlaDemande,
 	cm_Rappel,cm_Texte,cm_Lettres,cm_separerLettres,cm_ModeDeLoin,cm_OxyDessine]
@@ -180,6 +180,7 @@ ensCmTraitesParOuvreFenetreSaisie=ensCmMenuCreer
 	,cm_creerPrototype,cm_style,cm_copierAjuster];
 ensCmTraitesParBoiteListe=[cm_selectionTraces,cm_copierRappels,
 	cm_retraitObjet,cm_proteger,cm_deproteger,cm_boucler,cm_deBoucler,
+	cm_afficherCurseurs,cm_retirerCurseurs,
 	cm_Decadrer,cm_Bloquer,cm_Debloquer,cm_AutoriserAcces,
 	cm_InterdireAcces,cm_piloterAuClavier,cm_modifierMenus];
 ensCmActualiserMenu=[cm_modeTrace,cm_lettres,cm_modeDeLoin,cm_oxydessine,

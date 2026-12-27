@@ -54,7 +54,7 @@ procedure executeCommandeBoiteListe(fig:PfigureGeoplan);
 function cacherGPfenAvant(fig:PfigureGeoplan):boolean;
 
 implementation
-uses GPdialog,GPrapour,GPtrimen,GPstyle,GPEdit,GPExetes;
+uses GPcurseur,GPdialog,GPrapour,GPtrimen,GPstyle,GPEdit,GPExetes;
 var entreeEnregistree,programmeur:boolean;
 
 procedure essai;
@@ -226,6 +226,13 @@ case CommandeEnCours of
 	cm_Boucler,cm_deBoucler:begin metAuFrigo(fig,fig);
 			for i:=premOC to nbOC do if i in ensembleSelectionne
 				then OC[i].recoitBooleen(rb_enBoucle,commandeEnCours=cm_Boucler);
+		end;
+	cm_afficherCurseurs,cm_retirerCurseurs:begin metAuFrigo(fig,fig);{portage}
+		for i:=premOC to nbOC do if i in ensembleSelectionne then
+			if commandeEnCours=cm_afficherCurseurs then begin ajouteCurseur(fig,i,0);
+				prepareDessinOC(fig,i);{pour placer le suivant ailleurs}end
+			else retireCurseur(fig,i);
+		redessineBrutal(fig);
 		end;
 	cm_Decadrer:begin metAuFrigo(fig,fig);figureModifiee:=true;
 		for i:=1 to nbOC do if i in ensembleSelectionne then OC[i].Nucdr:=0;

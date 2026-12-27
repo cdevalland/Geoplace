@@ -319,6 +319,8 @@ cm_fonctionExpression2var=216;
 cm_fonctionExpression3var=217;
 cm_grapheFonctionA2variables=218;
 cm_lieuA2pilotes=219;
+cm_afficherCurseurs=220;{portage}
+cm_retirerCurseurs=221;{portage}
 
 baseSousMenu=230;
 cm_Editer = baseSousMenu+1;
@@ -1448,6 +1450,8 @@ Dlg_AvecLargeurImage=52;
    Sel_cylindre=111;
    Sel_MaillageNP=112;
    Sel_fonctionDeCdansC=113;
+   Sel_SansCurseur=114;{portage}
+   Sel_AvecCurseur=115;{portage}
    ensSelListeAvecSeparateur=[Sel_DessinableNP,Sel_Affectablesalea,Sel_Memorisables,
    Sel_Tracable,Sel_Pilotable];
    {les codes de sélection de cet ensemble doivent provoquer les actions suivantes :

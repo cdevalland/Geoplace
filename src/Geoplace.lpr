@@ -40,6 +40,7 @@ uses
   GPctExpr in 'plan/gpctexpr.pas',
   GPctrl in 'plan/gpctrl.pas',
   GPDesFig in 'plan/GPDesFig.pas',
+  GPcurseur in 'plan/GPcurseur.pas',
   GPDeTest in 'plan/GPDeTest.pas',
   gpdetrob in 'plan/Gpdetrob.pas',
   GPdialog in 'plan/GPdialog.pas',

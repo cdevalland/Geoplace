@@ -311,6 +311,11 @@ type
     nuFonction:byte;{numero de l'objetFonction dans la table des objetFonction
     	de blocFonction}
 		{37 octets}
+		{portage : curseur d'une variable libre dans un intervalle, dessiné dans la zone des affichages}
+		avecCurseur:boolean;
+		xCurseur,yCurseur:integer;{coordonnées écran du coin haut-gauche du curseur}
+		pasCurseur:real;{pas quand on tire le bouton ; 0 : continu (ou 1 pour une variable entière)}
+		function curseurPossible:boolean;{portage}
 		function lieAuLibreActif:boolean;
 		function libre:boolean;{pouvant être libre actif si non bloqué}
     function pilotableEnBoucle:boolean;
@@ -947,6 +952,9 @@ begin protegeSaufRedefinition:=booleensGroupes and rb_protegeSaufRedefinition>0;
 function TobjetConstruit.AccesInterdit:boolean;
 begin AccesInterdit:=booleensGroupes and rb_accesInterdit>0;end;
 
+function TobjetConstruit.curseurPossible:boolean;
+begin curseurPossible:=(nuModele=0)and(code in ensCmPilotablesEnBoucle);end;
+{-----------------------------------------------------------------}
 function TobjetConstruit.lieAuLibreActif:boolean;
 begin lieAuLibreActif:=booleensGroupes and rb_lieAuLibreActif>0;end;
 

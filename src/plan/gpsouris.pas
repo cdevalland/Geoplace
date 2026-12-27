@@ -57,7 +57,7 @@ var AltAppuye,MAJappuye,CTRLappuye:boolean;
 
 implementation
 
-uses GPstyle,GPdialog,gprapour,gpfenCom;
+uses GPstyle,GPdialog,gprapour,gpfenCom,GPcurseur;
 
 {*************  partie concernant le mode MOUVOIR  ************}
 
@@ -72,6 +72,7 @@ sera calculee avec l'ordonnee}
 		NumCote:byte;{le numero du coté du cadreImpressioCopie à déplacer}
 		dxAff,dyAff:integer;{décalage entre la position de la souris
 			et l'angle supérieur gauche de l'affichage}
+		numeroCurseurAdeplacer:byte;{portage : variable dont on tire le bouton du curseur, ou 0}
 		mainEnCours,MainPinceeEnCours:boolean;
 		HcurseurMain,HcurseurMainPincee:Hcursor;
 
@@ -113,7 +114,7 @@ procedure rechercheAffichage(fig:Pfiguregeoplan;Xsouris,Ysouris:integer;
 var i:byte;
 begin with fig^ do begin numero:=0;
 with PblocDessin(blocAdessiner)^ do for i:=NbOC downto premOC
-	do if (OC[i].genre=ge_affichage)and(EL[i]<>nil) then
+	do if ((OC[i].genre=ge_affichage)or OC[i].avecCurseur)and(EL[i]<>nil) then
 	with PaffichageAdessiner(EL[i])^ do
 	if (Xsouris>xG)and(Xsouris<xG+largeurAffichage)
 		and(Ysouris>yH)and(Ysouris<yH+hauteurAffichage)
@@ -185,6 +186,27 @@ case  OC[numob].code of
 	cm_PointMobileSurCercle:prepareCalculsDanscercle(fig);
 	cm_PointMobileSurArc:prepareCalculsSurArc(fig);
 	end;
+end;end;
+{-----------------------------------------------------------------}
+procedure boutonGaucheAppuyePourCurseur(fig:Pfiguregeoplan;var msg:Tmessage);
+{portage : la variable du curseur est traitée comme un point mobile ; un clic sur la barre y amène
+le bouton}
+var numob:byte;xs:integer;
+begin with fig^ do begin
+if boutonDroitEnService or boutonGaucheEnService then exit;
+xs:=smallint(msg.LparamLo);
+numob:=curseurSousSouris(fig,xs,smallint(msg.LparamHi));
+if numob=0 then exit;
+setCursor(HCurseurMainPincee);MainPinceeEnCours:=true;
+boutonGaucheEnService:=true;setCapture(fenetre);
+dernierLibreBouge:=numob;
+ExporteMouvement(fig,16);
+stockNlibreActif:=NlibreActif;
+prepareMobilite(fig,numob);
+numeroCurseurAdeplacer:=numob;dyAff:=0;
+with PblocDessin(blocAdessiner)^,PaffichageAdessiner(EL[numob])^ do
+	if abs(xs-xG-xBouton)<=rayonBouton+1 then dxAff:=xs-xG-xBouton else dxAff:=0;
+if curseurSuitSouris(fig,numob,xs-dxAff) then ExporteMouvement(fig,0);
 end;end;
 {-----------------------------------------------------------------}
 procedure boutonGaucheAppuyePourAffichage(fig:Pfiguregeoplan;var tmsg:Tmessage);  {D2}
@@ -356,6 +378,8 @@ var XS,YS:integer;
 begin  with fig^,msg do begin
 XS:=SmallInt(LparamLo);YS:=SmallInt(LparamHi);
 if mainEnCours then deplaceFigureSouris(fig,XS,YS)
+else if boutonGaucheEnService and(numeroCurseurAdeplacer<>0) then begin
+	if curseurSuitSouris(fig,numeroCurseurAdeplacer,XS-dxAff) then ExporteMouvement(fig,0);end
 else if boutonGaucheEnService {and not tableDesVariablesPartagees^.boitePrincipaleOuverte} then
 if deplacementAffichageEnCours then deplaceAffichage(fig,numeroAffichageAdeplacer,XS-dxAff,YS-dyAff)
 else if deplacementCloisonEnCours then deplaceCloison(fig,YS)
@@ -367,7 +391,8 @@ end;end;
 function elementDeplacableSurvole(fig:Pfiguregeoplan;X,Y:integer):integer;
 {portage : ce qu'un clic gauche en (X,Y) commencerait à déplacer, pour adapter le curseur au
 survol : 0 rien, 1 point mobile, 2 cloison ou bord horizontal du cadre d'impression ou de copie,
-3 bord vertical de ce cadre. Mêmes conditions et même ordre que boutonGaucheAppuye, sans rien
+3 bord vertical de ce cadre, 4 curseur d'une variable, à déplacer par son texte (1 pour son bouton).
+Mêmes conditions et même ordre que boutonGaucheAppuye, sans rien
 modifier.}
 var numob:byte;X1,Y1,X2,Y2:integer;
 begin result:=0;with fig^ do begin
@@ -378,6 +403,7 @@ if fenetreStyleOuverte and(fenetreCourrier=tableDesVariablesPartagees^.handleFen
 with tableDesVariablesPartagees^ do
 	if (codeFenetreAnnexe=cf_gpdialog)and(fenetreCourrier=handleFenetreFigure) then exit;
 	{un clic y désignerait un objet}
+if curseurSousSouris(fig,X,Y)<>0 then exit(1);
 rechercheMobile(fig,X,Y,numob);if numob<>0 then exit(1);
 if CadreImpressionCopieAffiche then with CadreImpressionCopie do begin
 	X1:=round(XG*largCadre);Y1:=round(YG*hautCadre);
@@ -388,6 +414,8 @@ if CadreImpressionCopieAffiche then with CadreImpressionCopie do begin
 	if (X>=X2-4)and(X<=X2+2)and(Y>Y1-2)and(Y<Y2+2) then exit(3);
 	end;
 if (Ycloison<>0)and(Y>=Ycloison-2)and(Y<=Ycloison+2) then exit(2);
+if (Ycloison<>0)and(Y<Ycloison) then begin rechercheAffichage(fig,X,Y,numob);
+	if (numob<>0)and OC[numob].avecCurseur then exit(4);end;
 end;end;
 {-----------------------------------------------------------------}
 
@@ -457,7 +485,9 @@ with tableDesVariablesPartagees^ do
 	exit;end;
 deplacementAffichageEnCours:=false;
 if boutonDroitEnService or boutongaucheEnService then exit;
-boutonGaucheAppuyePourMobile(fig,msg);
+numeroCurseurAdeplacer:=0;
+boutonGaucheAppuyePourCurseur(fig,msg);
+if not boutonGaucheEnService then boutonGaucheAppuyePourMobile(fig,msg);
 if not boutonGaucheEnService then	boutonGaucheAppuyePourCadreImpressionCopie(fig,msg);
 if not boutonGaucheEnService then	boutonGaucheAppuyePourCloison(fig,msg);
 if not boutonGaucheEnService then boutonGaucheAppuyePourAffichage(fig,msg);
@@ -467,9 +497,12 @@ procedure boutonGaucheLache(fig:Pfiguregeoplan;var msg:Tmessage);
 var X,Y:real;
 begin with fig^ do begin fermeInfoObj;
 if not boutonGaucheEnService then exit;
+numeroCurseurAdeplacer:=0;
 if deplacementAffichageEnCours then	with PblocDessin(blocAdessiner)^ do
 	with PaffichageAdessiner(EL[numeroAffichageAdeplacer])^ do
-	with OC[numeroAffichageAdeplacer] do begin CR[nuCR]:=xG;CR[nuCR+1]:=yH;
+	with OC[numeroAffichageAdeplacer] do begin
+	if avecCurseur then begin xCurseur:=xG;yCurseur:=yH;end
+	else begin CR[nuCR]:=xG;CR[nuCR+1]:=yH;end;
 	deplacementAffichageEnCours:=false;boutonGaucheEnService:=false;
 	releaseCapture;exit;end;
 if deplacementCloisonEnCours then	begin
@@ -511,7 +544,7 @@ mainEnCours:=false;figureModifiee:=true;end;end;
 procedure detruitCurseurs;
 begin destroyCursor(HcurseurMain);destroyCursor(HcurseurMainPincee)end;
 {-----------------------------------------------------------------}
-begin DeplacementAffichageEnCours:=false;mainEnCours:=false;
+begin DeplacementAffichageEnCours:=false;mainEnCours:=false;numeroCurseurAdeplacer:=0;
  MAJappuye:=false;CTRLappuye:=false;AltAppuye:=false;
 deplacementCloisonEnCours:=false;
 deplacementCadreImpressionCopieEnCours:=false;

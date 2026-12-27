@@ -301,6 +301,8 @@ Case NumeroPhrase of
 	phrPilotageEnBoucle:P:='Steuerung mit Iterationsschleife für: #1';
   phrNomDesPointsNonAffiches:P:='Namen der Punkte nicht anzeigen';
 	phrPositionDeLAffichage:P:='Position der Anzeige #1: (#2,#3)';
+	phrCurseurAvecPas:P:='Schieberegler von #1: (#2,#3), Schritt #4';
+	phrCurseur:P:='Schieberegler von #1: (#2,#3)';
 	phrParametresComPosition:P:='Parameter für #1: #2';
   phrSelectionTrace:P:='Auswahl für die Spur: #1';
 	phrSuiteSelectionTrace:P:='Auswahl für die Spur (Folge): #1';
@@ -667,6 +669,8 @@ comme nouveau texte de la figure}
   	cm_modifierParametresPilotage:P:='&Steuerungsparameter der Tastatur verändern';
   	cm_boucler:P:='M&it Iterationsschleife steuern';
   	cm_deboucler:P:='&Ohne Iterationsschleife steuern';
+  	cm_afficherCurseurs:P:='S&chieberegler anzeigen';
+  	cm_retirerCurseurs:P:='Schieberegler &entfernen';
   	cm_AffecterVariableNumerique:P:='Einer freien numerischen V&ariable Wert zuweisen';
   	cm_AffecterPointSurPoint:P:='&Einen freien Punkt auf einen Punkt legen';
   	cm_AffecterPointParCoordonnees:P:='Einem freien Punkt &Koordinaten zuweisen';

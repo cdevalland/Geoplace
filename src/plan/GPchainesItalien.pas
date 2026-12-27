@@ -301,6 +301,8 @@ Case NumeroPhrase of
 	phrPilotageEnBoucle:P:='Guida ripetuta per: #1';
 	phrNomDesPointsNonAffiches:P:='Nomi dei punti non visualizzati';
 	phrPositionDeLAffichage:P:='Posizione della visualizzazione #1: (#2,#3)';
+	phrCurseurAvecPas:P:='Cursore di #1: (#2,#3), passo #4';
+	phrCurseur:P:='Cursore di #1: (#2,#3)';
 	phrParametresComPosition:P:='Parametri per #1: #2';
   phrSelectionTrace:P:='Selezione per traccia: #1';
 	phrSuiteSelectionTrace:P:='Selezione per traccia (continua): #1';
@@ -667,6 +669,8 @@ comme nouveau texte de la figure}
   	cm_modifierParametresPilotage:P:='&Modificare parametri di guida alla tastiera';
   	cm_boucler:P:='&Riavvolgere la guida';
   	cm_deboucler:P:='&Non riavvolgere la guida';
+  	cm_afficherCurseurs:P:='Mostrare un c&ursore';
+  	cm_retirerCurseurs:P:='Tog&liere un cursore';
   	cm_AffecterVariableNumerique:P:='Assegnare una &variabile numerica libera';
   	cm_AffecterPointSurPoint:P:='Collocare un punto &libero su un punto';
   	cm_AffecterPointParCoordonnees:P:='Collocare un punto libero con le &coordinate';

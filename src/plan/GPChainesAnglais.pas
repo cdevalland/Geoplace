@@ -301,6 +301,8 @@ Case NumeroPhrase of
 	phrPilotageEnBoucle:P:='Loop piloting for: #1';
 	phrNomDesPointsNonAffiches:P:='Names of points not displayed';
 	phrPositionDeLAffichage:P:='Position of the display #1: (#2,#3)';
+	phrCurseurAvecPas:P:='Slider of #1: (#2,#3), step #4';
+	phrCurseur:P:='Slider of #1: (#2,#3)';
 	phrParametresComPosition:P:='Parameters for #1: #2';
 	phrSelectionTrace:P:='Trace selection: #1';
 	phrSuiteSelectionTrace:P:='Trace selection (continuation): #1';
@@ -667,6 +669,8 @@ comme nouveau texte de la figure}
 		cm_modifierParametresPilotage:P:='&Change parameters of piloting with keyboard';
   	cm_boucler:P:='&Loop the piloting';
   	cm_deboucler:P:='&Unloop the piloting';
+  	cm_afficherCurseurs:P:='&Show a slider';
+  	cm_retirerCurseurs:P:='Re&move a slider';
   	cm_AffecterVariableNumerique:P:='&Affect a free numeric variable';
   	cm_AffecterPointSurPoint:P:='Plac&e a free point on a point';
   	cm_AffecterPointParCoordonnees:P:='Place a &free point by its coordinates';

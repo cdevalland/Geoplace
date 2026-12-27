@@ -49,8 +49,10 @@ const typ_point=1;
 			typ_arc=8;
 			typ_affichage=9;
 			typ_droiteGraduee=10;
+			typ_curseur=12;{portage : curseur d'une variable, dans la zone des affichages}
 			typ_cadre=11;
 			ge_droiteGraduee=50;
+			ge_curseur=51;
 const maxTracesCourbe=100;
 			maxTracesPoint={1}5000;
 			maxTracesLigne=200;
@@ -153,7 +155,11 @@ type PpointAdessiner=^TpointAdessiner;
 			 xG,yH:integer;{coordonnées écran du coin haut-gauche de l'affichage}
 			 largeurAffichage,hauteurAffichage,yHautAffichage:integer;
 			 texteAafficher:shortString;
-			end;{64 octets}
+			 {portage : pour un curseur (typ_curseur), dont la barre est à gauche du texte ; positions
+			 par rapport à xG,yH}
+			 xBarre1,xBarre2,yBarre,xBouton,rayonBouton,xTexte,yTexte:integer;
+			 avecBouton,boutonLibre:boolean;
+			end;
 
 		 Tcadre=record
 			 rec:Trect;
@@ -227,6 +233,7 @@ var deplacementAffichageEnCours:boolean;numeroAffichageAdeplacer:byte;
 		nouveau:pointer;
     enregistrementTraceEnCours:boolean;
 
+function dansZoneDesAffichages(var obj:TobjetConstruit):boolean;
 procedure calculeCadresEcran(fig:PfigureGeoplan);
 procedure DessineObjet(fig:PfigureGeoplan;num:byte);
 procedure DessineFondFigure(fig:PfigureGeoplan);
@@ -451,7 +458,7 @@ begin if P=nil then case genre of
 	ge_courbe:P:=new(PcourbeAdessiner);
 	ge_repere:P:=new(PrepereAdessiner);
 	ge_arc:P:=new(ParcAdessiner);
-	ge_affichage:P:=new(PaffichageAdessiner);
+	ge_affichage,ge_curseur:P:=new(PaffichageAdessiner);
 	ge_droiteGraduee:P:=new(PdroiteGradueeAdessiner);
 	else P:=new(PsimpleAdessiner);
 end;end;
@@ -463,7 +470,7 @@ begin if P<>nil then case PsimpleAdessiner(P)^.typ of
 	typ_courbe:dispose(PcourbeAdessiner(P));
 	typ_repere:dispose(PrepereAdessiner(P));
 	typ_arc:dispose(ParcAdessiner(P));
-	typ_affichage:dispose(PaffichageAdessiner(P));
+	typ_affichage,typ_curseur:dispose(PaffichageAdessiner(P));
 	typ_droiteGraduee:dispose(PdroitegradueeAdessiner(P));
 	else dispose(PsimpleAdessiner(P));
 end;P:=nil;end;
@@ -919,6 +926,29 @@ marqueNomCorrige(DCdeLaFigure,xG2,yH-yHautAffichage,texteAafficher,true,true);
 EchelleSpecialeEnCours:=EchelleSpecialeEnCoursMemo;
 end;end;
 {-----------------------------------------------------------------}
+procedure dessineCurseur(fig:PfigureGeoplan;num:byte;col:longInt);
+{portage : barre, bouton (absent si la variable n'existe pas, gris si elle est bloquée), puis nom
+et valeur}
+const coulBarre=$00A0A0A0;coulBouton=$00C85A1E;
+var ancienPinceau:Hbrush;pinceau:TlogBrush;coulB:longint;
+begin with fig^ do with PblocDessin(blocAdessiner)^ do
+	with PaffichageAdessiner(El[num])^ do begin
+if optionCopieNB then coulB:=col else coulB:=coulBarre;
+PrendCrayonPourPoint(fig,4,coulB);
+lineCorrige(DCdeLaFigure,xG+xBarre1,yH+yBarre,xG+xBarre2,yH+yBarre);
+if avecBouton then begin
+	if boutonLibre and not optionCopieNB then coulB:=coulBouton;
+	PrendCrayonPourPoint(fig,1,coulB);
+	with pinceau do begin lbStyle:=bs_Solid;lbHatch:=0;lbColor:=coulB;end;
+	ancienPinceau:=SelectObject(DCdeLaFigure,createBrushIndirect(pinceau));
+	if pinceauCree then deleteObject(ancienPinceau);pinceauCree:=true;
+	ellipseCorrige(DCdeLaFigure,xG+xBouton-rayonBouton,yH+yBarre-rayonBouton,
+		xG+xBouton+rayonBouton,yH+yBarre+rayonBouton,true);
+	end;
+setTextColor(DCdeLaFigure,col);rendPinceau(fig);rendCrayon(fig);
+marqueNomCorrige(DCdeLaFigure,xG+xTexte,yH+yTexte,texteAafficher,true,true);
+end;end;
+{-----------------------------------------------------------------}
 procedure DessinePoint(fig:PFigureGeoplan;X,Y,epaisseur:integer;col:longint);
 begin PrendCrayonPourPoint(fig,epaisseur,col);
 setPixelCorrige(fig^.DCdeLaFigure,X,Y,col);rendCrayon(fig);end;
@@ -934,15 +964,15 @@ if optionCopieNB then coulD:=AdapteCouleurRVB(noirFR)
 	else coulD:=AdapteCouleurRVB(EGD.couleurRVB);
 if (EnuCdr>0)and cadre[EnuCdr].cadreHS then exit;
 if EnuCdr>0 then cadreEnCours:=cadre[EnuCdr].rec
-	else if typ=typ_affichage then cadreEnCours:=cadreNumerique
+	else if typ in [typ_affichage,typ_curseur] then cadreEnCours:=cadreNumerique
 		else cadreEnCours:=cadreGraphique;
 if OC[num].genre in [ge_cercle,ge_arc] then prendCrayonPourCercle(fig,EGD,coulD)
 	else prendCrayonPourLigne(fig,EGD,coulD);
 if EGD.Aremplir then prendPinceau(fig,EGD,coulD) else rendPinceau(fig);
 passageEnGrosCaracteres:=
-	AvoirDeLoin and(typ in [typ_point,typ_repere,typ_droiteGraduee,typ_affichage]);
+	AvoirDeLoin and(typ in [typ_point,typ_repere,typ_droiteGraduee,typ_affichage,typ_curseur]);
 if passageEnGrosCaracteres then
-	if (typ=typ_affichage)or((typ=typ_point)and PpointAdessiner(EL[num])^.avecAlias and EGD.Aremplir) then
+	if (typ in [typ_affichage,typ_curseur])or((typ=typ_point)and PpointAdessiner(EL[num])^.avecAlias and EGD.Aremplir) then
 		SetFontTailleEtType(TailleGeante,gras)
 		else SetFontTailleEtType(TailleGrande,gras);
 case typ of
@@ -979,6 +1009,7 @@ case typ of
 	typ_arc:with ParcAdessiner(EL[num])^ do
 		arcOuPieCorrige(DCdeLaFigure,X1,Y1,X2,Y2,X3,Y3,X4,Y4,EGD.Aremplir);
 	typ_affichage:dessineAffichage(fig,num,coulD);
+	typ_curseur:dessineCurseur(fig,num,coulD);
 	typ_droiteGraduee:dessineDroiteGraduee(fig,PdroiteGradueeAdessiner(EL[num]),coulD);
 	end;{case typ of}
 if passageEnGrosCaracteres then SetFontTailleEtType(TailleNormale,normal);
@@ -1094,6 +1125,9 @@ end;end;
  servent pas.}
 var memoBande:TSurfaceBGRA=nil;cleMemoBande:string='';
 
+function dansZoneDesAffichages(var obj:TobjetConstruit):boolean;
+begin result:=(obj.genre=ge_affichage)or obj.avecCurseur;end;
+{-----------------------------------------------------------------}
 function cleBandeAffichages(fig:PfigureGeoplan;dernier:byte):string;
 var i:byte;
 begin with fig^,PblocDessin(blocAdessiner)^ do begin
@@ -1101,12 +1135,13 @@ result:=format('%p %d %d %d %d %d %d %d %d %d %d %p %s %s|',[pointer(DCdeLaFigur
 	TSurfaceBGRA(DCdeLaFigure).Bitmap.Width,TSurfaceBGRA(DCdeLaFigure).Bitmap.Height,yCloison,
 	largCadre,hautCadre,couleurFond,ord(tableDesVariablesPartagees^.fondNoirDansGeoplace),
 	ord(AvoirDeLoin),larg,haut,pointer(bitmapDeFond),NomFichierImage,chaineCouleurFond]);
-for i:=premOC to dernier do if (EL[i]<>nil)and(OC[i].genre=ge_affichage) then
+for i:=premOC to dernier do if (EL[i]<>nil)and dansZoneDesAffichages(OC[i]) then
 	with PaffichageAdessiner(EL[i])^ do begin
 	result:=result+format('%d %d %d %d %d %d %d %d',
 		[i,typ,xG,yH,yHautAffichage,hauteurAffichage,AdapteCouleurRVB(EGD.couleurRVB),EnuCdr]);
 	if EnuCdr>0 then with cadre[EnuCdr],rec do
 		result:=result+format(' %d %d %d %d %d',[ord(cadreHS),left,top,right,bottom]);
+	if typ=typ_curseur then result:=result+format(' %d %d %d',[xBouton,ord(avecBouton),ord(boutonLibre)]);
 	result:=result+':'+texteAafficher+#0;
 	end;
 end;end;
@@ -1149,7 +1184,7 @@ if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
   if avecMemo and(memoBande<>nil)and(cle=cleMemoBande) then
   	bitblt(DCdeLaFigure,0,0,memoBande.Bitmap.Width,memoBande.Bitmap.Height,memoBande,0,0,SRCcopy)
   else begin
-  	for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_affichage)
+  	for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and dansZoneDesAffichages(OC[i])
 	 		then dessineObjet(fig,i);
     if avecMemo then begin
     	if (memoBande=nil)or(memoBande.Bitmap.Width<>TSurfaceBGRA(DCdeLaFigure).Bitmap.Width)
@@ -1180,7 +1215,7 @@ if Ycloison<>0 then begin cadreEnCours:=cadreTotal;
 if tracesArafraichir<>nil then rafraichitTraces(fig);
 if EL[4]<>nil then dessineObjet(fig,4);
 for i:=premOC to dernierAdessiner do
-	if (EL[i]<>nil)	and not (OC[i].genre in [ge_point,ge_affichage]) then
+	if (EL[i]<>nil)	and not (OC[i].genre=ge_point)and not dansZoneDesAffichages(OC[i]) then
 	dessineObjet(fig,i);
 for i:=premOC to dernierAdessiner do if (EL[i]<>nil)and(OC[i].genre=ge_point) then
 	dessineObjet(fig,i);
