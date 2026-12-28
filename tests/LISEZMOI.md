@@ -129,10 +129,11 @@ Défaut du portage trouvé par le relevé et corrigé : les champs `nuModele`, `
 ## Export TikZ
 
 ```
-tests/tikz.sh                  # environ 1 min pour les 71 figures du plan
+tests/tikz.sh -t plan          # environ 1 min pour les 71 figures du plan
+tests/tikz.sh -t espace        # environ 2 min pour les 196 figures de l'espace
 tests/tikz.sh -f Exemple1Plan  # une partie seulement
 ```
 
-Chaque figure du plan est exportée en `.tex` et en `.jpg`, le `.tex` est compilé dans un document LaTeX en français, et une planche `DOSSIER/<figure>.png` met côte à côte l'image de Géoplace (cadre rouge) et celle de LaTeX (cadre bleu). Options : `-f`, `-d`, `-o` comme ci-dessus (`tests/sortie/tikz` par défaut), `-m lualatex` pour changer de moteur. TeX Live est nécessaire.
+Chaque figure est exportée en `.tex` et en `.jpg`, le `.tex` est compilé dans un document LaTeX en français, et une planche `DOSSIER/<figure>.png` met côte à côte l'image de Géoplace (cadre rouge) et celle de LaTeX (cadre bleu). Options : `-f`, `-d`, `-o` comme ci-dessus (`tests/sortie/tikz` par défaut), `-m lualatex` pour changer de moteur. TeX Live est nécessaire. Les parties peuvent être lancées en même temps, avec des dossiers différents. La taille de la fenêtre, donc du dessin, peut varier un peu d'un lancement à l'autre.
 
 L'export passe par la variable d'environnement `GEOPLACE_IMAGE=fichier` (ou plusieurs, séparés par `|`) : la figure ouverte au lancement est enregistrée comme par « Enregistrer une image », puis le programme s'arrête.

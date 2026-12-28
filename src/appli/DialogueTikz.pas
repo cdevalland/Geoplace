@@ -9,11 +9,11 @@ unit DialogueTikz;
 
 interface
 
-uses ExportTikz;
+uses TikzCommun;
 
-{ Demande les options. largeur, hauteur : partie visible de la figure, en unités de Roxy.
+{ Demande les options. largeur, hauteur : partie visible de la figure, en unités du repère (Roxy, ou Rxyz dans l'espace).
   Renvoie False si l'utilisateur annule. }
-function DemandeOptionsTikz(largeur, hauteur: Double; langue: Word; out options: TOptionsTikz): Boolean;
+function DemandeOptionsTikz(largeur, hauteur: Double; espace: Boolean; langue: Word; out options: TOptionsTikz): Boolean;
 
 { Montre le code et permet de le copier. }
 procedure AfficheCodeTikz(const code: string; langue: Word);
@@ -43,7 +43,7 @@ type
     procedure SaisieEntree(Sender: TObject);
     function LargeurVoulue(out cm: Double): Boolean;
   public
-    constructor CreerPour(largeur, hauteur: Double; langue: Word);
+    constructor CreerPour(largeur, hauteur: Double; espace: Boolean; langue: Word);
     procedure LitOptions(out options: TOptionsTikz);
   end;
 
@@ -119,7 +119,7 @@ end;
 
 { ---------- options ---------- }
 
-constructor TFenetreOptions.CreerPour(largeur, hauteur: Double; langue: Word);
+constructor TFenetreOptions.CreerPour(largeur, hauteur: Double; espace: Boolean; langue: Word);
 var
   memorise: string;
   rangee: TPanel;
@@ -201,6 +201,7 @@ begin
   FTexteUnite := Texte(Traduit(langue, 'Longueur en cm d''une unité (repère Roxy) :',
     'Length in cm of one unit (Roxy frame):', 'Länge einer Einheit in cm (Roxy):',
     'Lunghezza in cm di un''unità (Roxy):'), EchelleEcran(24));
+  if espace then FTexteUnite.Caption := StringReplace(FTexteUnite.Caption, 'Roxy', 'Rxyz', []);
   FSaisieUnite := Saisie(FTexteUnite, OuDefaut(Partie(memorise, 1), '1'));
 
   FImposer := Choix(Traduit(langue, 'Imposer la largeur du dessin', 'Set the width of the drawing',
@@ -295,11 +296,11 @@ begin
     + Trim(FSaisieLargeur.Text) + ';' + ouiNon[FCommenter.Checked]);
 end;
 
-function DemandeOptionsTikz(largeur, hauteur: Double; langue: Word; out options: TOptionsTikz): Boolean;
+function DemandeOptionsTikz(largeur, hauteur: Double; espace: Boolean; langue: Word; out options: TOptionsTikz): Boolean;
 var fenetre: TFenetreOptions;
 begin
   options := Default(TOptionsTikz);
-  fenetre := TFenetreOptions.CreerPour(largeur, hauteur, langue);
+  fenetre := TFenetreOptions.CreerPour(largeur, hauteur, espace, langue);
   try
     Result := fenetre.ShowModal = mrOk;
     if Result then fenetre.LitOptions(options);

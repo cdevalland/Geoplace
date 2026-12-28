@@ -187,7 +187,15 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="commun/TikzCommun.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="plan/ExportTikz.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="espace/ExportTikzEspace.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>

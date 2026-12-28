@@ -53,12 +53,50 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
 - **Copie vectorielle** : *Editer → Copier image (automatique)* place dans le presse-papiers un dessin vectoriel de 150 mm de large. Collé dans un traitement de texte (LibreOffice, Word…), il reste net quel que soit l'agrandissement, à l'écran comme à l'impression. Le raccourci **Ctrl+C** fait la même copie, sauf dans une figure qui a associé une de ses commandes à cette touche.
 - **Copie ajustée** : *Editer → Copier image (copie ajustée)* garde le choix du type (vectoriel en couleur, en noir et blanc, ou image bitmap) et de la taille. Le bitmap est utile pour les logiciels qui n'acceptent pas les dessins vectoriels (logiciel de dessin, courriel…).
-- **Copie en TikZ, pour LaTeX** (figures du plan) : *Editer → Copier la figure en TikZ (LaTeX)* demande la taille du dessin, par la longueur d'une unité ou par la largeur totale, et s'il faut commenter le code. Le code s'affiche ensuite dans une fenêtre, avec un bouton pour le copier et le coller directement dans un document LaTeX. Pour n'exporter qu'une partie de la figure, utilisez d'abord *Editer → Limiter l'image*.
+- **Copie en TikZ, pour LaTeX** (figures du plan et de l'espace) : *Editer → Copier la figure en TikZ (LaTeX)* demande la taille du dessin, par la longueur d'une unité ou par la largeur totale, et s'il faut commenter le code. Le code s'affiche ensuite dans une fenêtre, avec un bouton pour le copier et le coller directement dans un document LaTeX. Pour n'exporter qu'une partie de la figure, utilisez d'abord *Editer → Limiter l'image*.
 - **Enregistrer une image** : *Fichier → Enregistrer une image* propose quatre formats :
   - JPG ;
   - **SVG**, l'image vectorielle du web, que lisent les navigateurs, Inkscape et les traitements de texte récents ;
   - EMF, le format vectoriel de Windows et de Word ;
-  - **TikZ** (figures du plan), un dessin à insérer dans un document LaTeX avec `\input` : les points y gardent leur nom, chaque objet est précédé de sa phrase en commentaire, et les formules sont écrites en LaTeX. On peut donc le relire et le retoucher à la main. Les traces, l'image de fond et la barre des curseurs n'y figurent pas.
+  - **TikZ**, un dessin à insérer dans un document LaTeX avec `\input` (voir ci-dessous).
+
+### Un code TikZ propre, fait pour être retouché
+
+Un export naïf recopierait l'écran : un cercle deviendrait une suite de petits segments, un triangle trois traits sans lien entre eux. Géoplace procède autrement : il lit les **objets géométriques** de la figure et traduit chacun, autant que possible, par l'objet correspondant de TikZ, avec sa syntaxe propre.
+
+| Dans Géoplace | Dans le code TikZ |
+|---|---|
+| Point | `\coordinate`, avec son nom et ses coordonnées (trois dans l'espace) |
+| Segment, polygone, arêtes d'un polyèdre | une ligne qui passe par les points nommés : `(A) -- (B) -- (C) -- cycle` |
+| Cercle, arc | `circle`, `arc`, avec son centre et son rayon |
+| Cercle de l'espace, sphère, cône, cylindre | de vraies ellipses (`ellipse`) et de vrais arcs, les parties cachées en tirets |
+| Nom de point, texte, formule | du texte et des formules LaTeX |
+
+Chaque objet est précédé, en commentaire, de la phrase qui le définit dans Géoplace. Voici par exemple l'essentiel du code d'un triangle ABC, avec le milieu I de [AB], la médiane [CI] et le cercle de diamètre [AB] :
+
+```latex
+\coordinate (I) at (0.5,-1); % I milieu du segment [AB]
+\coordinate (A) at (-2,-1); % A point libre
+\coordinate (B) at (3,-1); % B point libre
+\coordinate (C) at (0,2.5); % C point libre
+% k cercle de centre I passant par A
+\draw[red] (I) circle[radius=2.5];
+% T polygone ABC
+\draw (A) -- (B) -- (C) -- cycle;
+% Segment [CI]
+\draw[blue] (C) -- (I);
+```
+
+**On peut donc modifier le dessin à la main.** Il suffit ici de changer les coordonnées de C, sur une seule ligne : à la compilation suivante, le triangle, la médiane et le nom du point suivent. De même, le style ou la couleur d'un objet se change sur sa propre ligne.
+
+**Ce que TikZ ne refait pas** : les constructions. Les milieux, les intersections, les rayons et les parties cachées sont calculés par Géoplace et écrits avec leur valeur. Dans l'exemple, si on déplace A, le triangle suit, mais I et le cercle restent en place : il faut les corriger aussi, ou modifier la figure dans Géoplace et l'exporter de nouveau.
+
+**Ce qui n'a pas d'équivalent simple dans TikZ** est écrit avec des coordonnées calculées :
+
+- les courbes, les lieux et les maillages sont des listes de points, débarrassées des points inutiles ;
+- les droites, coupées au bord du dessin, les marques de codage et les hachures de l'espace ne suivent pas les points.
+
+Une figure de l'espace est exportée dans la position où on la voit. Les traces, l'image de fond et la barre des curseurs ne sont pas exportées.
 
 ## L'aide
 

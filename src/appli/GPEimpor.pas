@@ -37,7 +37,7 @@ unit GPEimpor;
 
 {unite d'importation pour Geoplan-Geospace}
 interface
-uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, IniFiles, WinCompat, SurfaceDessin, ExportTikz;
+uses LCLIntf, LCLType, LMessages,sysutils,forms,baseType,BaseProc,GCconst,dialogs, Types, IniFiles, WinCompat, SurfaceDessin, TikzCommun;
 
 const {dllPlan='GP32.DLL';dllEspace='GE32.DLL';{}
       dllPlan='Geoplan.dll';dllEspace='Geospace.dll';{}
@@ -90,9 +90,11 @@ procedure imprimeFigureGeoplace;
 procedure GPconfigureImprimante;
 procedure GPmetAjourPrinter;
 function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
-{portage : dessin TikZ d'une figure du plan}
+{portage : dessin TikZ d'une figure du plan ou de l'espace}
 procedure GPtailleTikz(numFig:integer;var largeur,hauteur:double);
 function GPcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
+procedure GEtailleTikz(numFig:integer;var largeur,hauteur:double);
+function GEcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
 function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
 procedure GPmetAjourFenetre(numFig:integer);
 procedure GEmetAjourFenetre(numFig:integer);
@@ -246,6 +248,12 @@ begin GPDesFig.GPtailleTikz(numFig,largeur,hauteur);end;
 
 function GPcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
 begin result:=GPDesFig.GPcodeTikz(numFig,options);end;
+
+procedure GEtailleTikz(numFig:integer;var largeur,hauteur:double);
+begin GEDesFig.GEtailleTikz(numFig,largeur,hauteur);end;
+
+function GEcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
+begin result:=GEDesFig.GEcodeTikz(numFig,options);end;
 
 function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
 begin result:=GEDesFig.GEenregistreImageFigure(numFig,NomFichImage);end;

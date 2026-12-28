@@ -39,7 +39,7 @@ interface
 uses
 	LCLIntf, LCLType, LMessages,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
 	GCconst,basetype,BaseProc,GPEimpor,Preferences, ExtCtrls, ComCtrls,
-  ToolWin, ImgList, Buttons,printers, Types, WinCompat, ExportTikz, DialogueTikz;
+  ToolWin, ImgList, Buttons,printers, Types, WinCompat, TikzCommun, DialogueTikz;
 type
 	TFenetreFigureGeoplace = class(TForm)
 		MenuDeLaFigure: TMainMenu;
@@ -345,7 +345,7 @@ type
     CreerPrototype: TMenuItem;
     Copier: TMenuItem;
     CopieAjuster: TMenuItem;
-    ItemTikz: TMenuItem;{portage : Editer → Copier la figure en TikZ, figures du plan seulement}
+    ItemTikz: TMenuItem;{portage : Editer → Copier la figure en TikZ}
     CopierRappels: TMenuItem;
     N36: TMenuItem;
     EditerTexteFigure: TMenuItem;
@@ -556,13 +556,9 @@ if nomLoc<>'' then begin nomCompletDeLaFigure:=nomLoc;caption:=nomLoc;
 result:=nomLoc<>'';end;
 {-----------------------------------------------------------------}
 function TfenetreFigureGeoplace.sauverImageSous:boolean;
-var reussi:boolean;nomLoc,filtre:ANSIstring;i:integer;
+var reussi:boolean;nomLoc:ANSIstring;
 begin dialogueSauverSous.DefaultExt:='jpg';
-filtre:=GPphraseDeNumero(phrFiltreEnregistrerImage);
-{portage : le dessin TikZ, dernier choix de la liste, n'existe que pour les figures du plan}
-if not figureDuPlan then begin i:=pos('|*.tex',filtre);
-	if i>0 then begin i:=LastDelimiter('|',copy(filtre,1,i-1));filtre:=copy(filtre,1,i-1);end;end;
-dialogueSauverSous.Filter:=FiltreToutesCasses(filtre);
+dialogueSauverSous.Filter:=FiltreToutesCasses(GPphraseDeNumero(phrFiltreEnregistrerImage));
 dialogueSauverSous.FilterIndex:=1;
 dialogueSauverSous.fileName:='';
 dialogueSauverSous.title:=GPphraseSansEtCommercial(phrEnregistrerUneImage);
@@ -583,9 +579,11 @@ procedure TFenetreFigureGeoplace.ItemTikzClick(Sender:TObject);
 {portage : code TikZ de la figure, pour le presse-papiers}
 var largeur,hauteur:double;options:TOptionsTikz;langue:word;
 begin langue:=GPtableDesVariablesPartagees^.langueEnCours;
-GPtailleTikz(numero,largeur,hauteur);if (largeur<=0)or(hauteur<=0) then exit;
-if DemandeOptionsTikz(largeur,hauteur,langue,options) then
-	AfficheCodeTikz(GPcodeTikz(numero,options),langue);end;
+if figureDuPlan then GPtailleTikz(numero,largeur,hauteur) else GEtailleTikz(numero,largeur,hauteur);
+if (largeur<=0)or(hauteur<=0) then exit;
+if DemandeOptionsTikz(largeur,hauteur,not figureDuPlan,langue,options) then
+	if figureDuPlan then AfficheCodeTikz(GPcodeTikz(numero,options),langue)
+	else AfficheCodeTikz(GEcodeTikz(numero,options),langue);end;
 {-----------------------------------------------------------------}
 function TFenetreFigureGeoplace.figureModifiee:boolean;
 begin if figureDuPlan then result:=GPfigureModifiee(numero)<>0
@@ -1051,9 +1049,8 @@ else begin
   sepAvantComplexes.visible:=false;
   sousMenuComplexes.visible:=false;
   end;
-if figureDuPlan then begin {portage}
-  ItemTikz:=TMenuItem.Create(self);
-  Editer1.Insert(Editer1.IndexOf(copieAjuster)+1,ItemTikz);end;
+ItemTikz:=TMenuItem.Create(self);{portage}
+Editer1.Insert(Editer1.IndexOf(copieAjuster)+1,ItemTikz);
 installationDesTags;
 installationDesPhrasesDeMenuEtAutres;
 {chargement de la figure}

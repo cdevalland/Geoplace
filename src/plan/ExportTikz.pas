@@ -15,13 +15,7 @@ unit ExportTikz;
 
 interface
 
-uses GPType;
-
-type
-  TOptionsTikz = record
-    LargeurCm: Double;{largeur du dessin ; 0 : celle de l'écran, limitée à 15 cm}
-    Commentaires: Boolean;
-  end;
+uses GPType, TikzCommun;
 
 { code TikZ de la partie à copier (les cadres écran doivent être ceux de la copie) }
 function CodeTikz(fig: PfigureGeoplan; const Options: TOptionsTikz): string;
@@ -30,34 +24,22 @@ function EcritTikz(fig: PfigureGeoplan; const NomFichier: string): Boolean;
 implementation
 
 uses
-  Classes, SysUtils, Math, Types, LCLIntf, LCLType, GCconst, BaseType, GPpreDes, GPAnobj, TexteLatex;
+  Classes, SysUtils, Math, Types, LCLIntf, LCLType, GCconst, BaseType, GPpreDes, GPAnobj;
 
 const
-  LargeurMaxCm = 15;{largeur du dessin dans la page}
-  CmParPixel = 2.54 / 96;
   LoinCm = 300;{TeX ne sait pas placer un point à plus de 575 cm}
-  LargeurLigne = 100;
 
 type
-  TPointReel = record X, Y: Double; end;
-  TPointsReels = array of TPointReel;
-
-  TExportTikz = class
+  TExportTikz = class(TTikz)
   private
     fig: PfigureGeoplan;
-    Choix: TOptionsTikz;
     Bloc: PBlocDessin;
-    Points, Corps, Couleurs: TStringList;
-    NomsPoints: array[0..255] of string;
     Unite: Double;{longueur en cm de l'unité de Roxy}
     EnCm: Boolean;{coordonnées en cm depuis le coin du dessin, si celles de la figure sont trop grandes}
     Decimales: Integer;
     XMin, XMax, YMin, YMax: Double;{cadre du dessin, dans Roxy}
-    Format_: TFormatSettings;
     AvecMotifs: Boolean;
-    CouleurFond: Integer;
     { nombres et coordonnées }
-    function Nombre(V: Double; Dec: Integer): string;
     function Abscisse(X: Double): string;
     function Ordonnee(Y: Double): string;
     function Longueur(L: Double): string;
@@ -69,13 +51,11 @@ type
     { points }
     function RefPoint(num: Integer): string;
     function RefAntecedent(num: Integer; X, Y: Double): string;
+    function RefCentre(num: Integer; X, Y: Double): string;
     { style }
-    function NomCouleur(C: Integer): string;
     function Trait(const GD: TgroupeDessin): string;
     function Remplissage(const GD: TgroupeDessin): string;
     function Phrase(num: Integer): string;
-    procedure Ligne(const S: string);
-    procedure ListePoints(const Debut: string; const Bouts: array of string; const Fin: string);
     { objets }
     procedure Point_(num: Integer; P: PpointAdessiner);
     procedure Segment(num: Integer; P: PsimpleAdessiner);
@@ -93,44 +73,19 @@ type
     procedure Mesure;
   public
     constructor Create(AFig: PfigureGeoplan; const Options: TOptionsTikz);
-    destructor Destroy; override;
-    procedure Ecrit(Sortie: TStringList);
+    procedure Ecrit(Sortie: TStringList); override;
   end;
 
 { ---------- nombres et coordonnées ---------- }
 
 constructor TExportTikz.Create(AFig: PfigureGeoplan; const Options: TOptionsTikz);
 begin
-  inherited Create;
-  Choix := Options;
+  inherited Create(Options);
   fig := AFig;
   Bloc := PBlocDessin(fig^.blocAdessiner);
-  Points := TStringList.Create;
-  Corps := TStringList.Create;
-  Couleurs := TStringList.Create;
-  Format_ := DefaultFormatSettings;
-  Format_.DecimalSeparator := '.';
+  Grossi := fig^.AvoirDeLoin;
   if fig^.chaineCouleurFond <> '' then CouleurFond := fig^.couleurFondParTexte
   else CouleurFond := fig^.couleurFond;
-end;
-
-destructor TExportTikz.Destroy;
-begin
-  Points.Free;
-  Corps.Free;
-  Couleurs.Free;
-  inherited Destroy;
-end;
-
-function TExportTikz.Nombre(V: Double; Dec: Integer): string;
-begin
-  Result := FloatToStrF(V, ffFixed, 18, Dec, Format_);
-  if Pos('.', Result) > 0 then
-  begin
-    while Result[Length(Result)] = '0' do SetLength(Result, Length(Result) - 1);
-    if Result[Length(Result)] = '.' then SetLength(Result, Length(Result) - 1);
-  end;
-  if Result = '-0' then Result := '0';
 end;
 
 function TExportTikz.Abscisse(X: Double): string;
@@ -197,68 +152,15 @@ begin
   else Decimales := EnsureRange(Ceil(Log10(Unite / 0.002)), 0, 6);{0,02 mm près}
 end;
 
-{ ---------- lignes du fichier ---------- }
-
-procedure TExportTikz.Ligne(const S: string);
-begin
-  if S <> '' then Corps.Add('  ' + S);
-end;
-
-{ commande faite de nombreux morceaux, coupée en plusieurs lignes }
-procedure TExportTikz.ListePoints(const Debut: string; const Bouts: array of string; const Fin: string);
-var
-  L: string;
-  i: Integer;
-begin
-  L := Debut;
-  for i := 0 to High(Bouts) do
-  begin
-    if Length(L) + Length(Bouts[i]) > LargeurLigne then
-    begin
-      Ligne(TrimRight(L));
-      L := '  ';
-    end;
-    L := L + Bouts[i];
-  end;
-  Ligne(L + Fin);
-end;
-
-{ phrase de création de l'objet, en commentaire }
 function TExportTikz.Phrase(num: Integer): string;
-var
-  S, Bout: string;
-  i: Integer;
 begin
-  if not Choix.Commentaires then Exit('');
-  S := phraseObjetSansAttributs(fig, num);
-  { les noms sont écrits \A;s:A\ }
-  Result := '';
-  repeat
-    i := Pos('\', S);
-    if i = 0 then Break;
-    Result := Result + Copy(S, 1, i - 1);
-    Delete(S, 1, i);
-    i := Pos('\', S);
-    if i = 0 then i := Length(S) + 1;
-    Bout := Copy(S, 1, i - 1);
-    Delete(S, 1, i);
-    i := Pos(';', Bout);
-    if i > 0 then SetLength(Bout, i - 1);
-    Result := Result + Bout;
-  until False;
-  Result := Result + S;
-  for i := 1 to Length(Result) do if Result[i] in [#0..#31] then Result[i] := ' ';
-  Result := '% ' + Trim(Result);
+  Result := Commentaire(phraseObjetSansAttributs(fig, num));
 end;
 
 { ---------- points ---------- }
 
 { (A) : déclare le point num au premier appel ; '' s'il est trop loin ou n'existe pas }
 function TExportTikz.RefPoint(num: Integer): string;
-var
-  Nom, S: string;
-  i: Integer;
-  Change: Boolean;
 begin
   Result := '';
   with fig^ do
@@ -266,22 +168,8 @@ begin
     if (num < 1) or (num > NbOC) or (OC[num].genre <> ge_point) or OC[num].HS then Exit;
     if TropLoin(CR1(num), CR2(num)) then Exit;
     if NomsPoints[num] = '' then
-    begin
-      { TikZ n'accepte pas tous les caractères dans un nom de coordonnées }
-      S := nomOC(num);
-      Nom := '';
-      Change := False;
-      for i := 1 to Length(S) do
-        case S[i] of
-          'a'..'z', 'A'..'Z', '0'..'9', '''': Nom := Nom + S[i];
-          '"': Nom := Nom + '''''';
-        else Change := True;
-        end;
-      for i := 1 to 255 do if NomsPoints[i] = Nom then Change := True;
-      if Change or (Nom = '') then Nom := 'P' + Nom + '-' + IntToStr(num);
-      NomsPoints[num] := Nom;
-      Points.Add(TrimRight('  \coordinate (' + Nom + ') at ' + Coord(CR1(num), CR2(num)) + '; ' + Phrase(num)));
-    end;
+      Points.Add(TrimRight('  \coordinate (' + NomCoordonnee(num, nomOC(num)) + ') at ' +
+        Coord(CR1(num), CR2(num)) + '; ' + Phrase(num)));
   end;
   Result := '(' + NomsPoints[num] + ')';
 end;
@@ -305,70 +193,32 @@ begin
   Result := Coord(X, Y);
 end;
 
+{ centre X, Y du cercle ou de l'arc num : un antécédent, ou un point dessiné, comme le centre nommé
+  d'un cercle circonscrit ; à défaut les coordonnées }
+function TExportTikz.RefCentre(num: Integer; X, Y: Double): string;
+var
+  i, Dernier: Integer;
+begin
+  Result := RefAntecedent(num, X, Y);
+  if Pos(',', Result) = 0 then Exit;{déjà un nom}
+  with fig^ do
+  begin
+    if historiqueEnCours then Dernier := listeHistorique[posDansListeHistorique] else Dernier := NbOC;
+    for i := premOC to Dernier do
+      if (Bloc^.EL[i] <> nil) and (OC[i].genre = ge_point) and not OC[i].HS and
+        (Abs(CR1(i) - X) * Unite < 1E-6) and (Abs(CR2(i) - Y) * Unite < 1E-6) and (RefPoint(i) <> '') then
+        Exit(RefPoint(i));
+  end;
+end;
+
 { ---------- couleurs et styles ---------- }
 
-function TExportTikz.NomCouleur(C: Integer): string;
-var
-  R, G, B: Integer;
-begin
-  R := C and 255; G := (C shr 8) and 255; B := (C shr 16) and 255;
-  case C of
-    0, NoirFR: Result := 'black';
-    BlancCR: Result := 'white';
-    GrisCR: Result := 'lightgray';
-    GrisFR: Result := 'gray';
-    RoseCR: Result := 'rose';
-    RoseFR: Result := 'violet';
-    RougeCR: Result := 'red';
-    RougeFR: Result := 'red!50!black';
-    CielCR: Result := 'ciel';
-    CielFR: Result := 'teal';
-    BleuCR: Result := 'blue';
-    BleuFR: Result := 'blue!50!black';
-    JauneCR: Result := 'jaune';
-    JauneFR: Result := 'olive';
-    VertCR: Result := 'green';
-    VertFR: Result := 'green!50!black';
-  else
-    Result := SysUtils.Format('couleur-%.2x%.2x%.2x', [R, G, B]);
-    if Couleurs.IndexOfName(Result) < 0 then
-      Couleurs.Add(SysUtils.Format('%s=%d,%d,%d', [Result, R, G, B]));
-  end;
-  { magenta, cyan et yellow sont dans xcolor des couleurs d'imprimerie, différentes à l'écran }
-  if ((C = RoseCR) or (C = CielCR) or (C = JauneCR)) and (Couleurs.IndexOfName(Result) < 0) then
-    Couleurs.Add(SysUtils.Format('%s=%d,%d,%d', [Result, R, G, B]));
-end;
-
-procedure Option(var S: string; const O: string);
-begin
-  if O = '' then Exit;
-  if S <> '' then S := S + ', ';
-  S := S + O;
-end;
-
-function Options(const S: string): string;
-begin
-  if S = '' then Result := '' else Result := '[' + S + ']';
-end;
-
-{ couleur, épaisseur et tirets ; '' pour un trait noir ordinaire }
 function TExportTikz.Trait(const GD: TgroupeDessin): string;
 var
   G: TgroupeDessin;
-  E: Integer;
 begin
   G := GD;
-  Result := '';
-  if NomCouleur(G.couleurRVB) <> 'black' then Result := NomCouleur(G.couleurRVB);
-  E := G.epaisseurCrayon;
-  if fig^.AvoirDeLoin then E := 2 * E;
-  case E of
-    0, 1: ;
-    2: Option(Result, 'thick');
-    3: Option(Result, 'very thick');
-  else Option(Result, 'ultra thick');
-  end;
-  if G.styleCrayon = PS_DOT then Option(Result, 'dashed');
+  Result := StyleTrait(G.couleurRVB, G.epaisseurCrayon, G.styleCrayon = PS_DOT);
 end;
 
 function TExportTikz.Remplissage(const GD: TgroupeDessin): string;
@@ -396,48 +246,17 @@ end;
 
 procedure TExportTikz.Point_(num: Integer; P: PpointAdessiner);
 var
-  Ref, S, Place, Nom, C: string;
-  Couleur: Integer;
+  Ref, Nom: string;
+  Place: TPlaceNom;
 begin
   Ref := RefPoint(num);
   if (Ref = '') or not DansCadre(fig^.CR1(num), fig^.CR2(num)) then Exit;
-  Couleur := P^.EGD.couleurRVB;
-  C := NomCouleur(Couleur);
-  if C = 'black' then C := '';
-  S := '';
-  if P^.EGD.Amarquer then
-  begin
-    { rayon en points : la marque ne grossit pas avec le dessin }
-    case P^.EGD.epaisseurMarque of
-      1: S := '0.6pt';
-      2: S := '1pt';
-    else S := '1.5pt';
-    end;
-    if fig^.AvoirDeLoin then S := '2.5pt';
-    S := '\fill' + Options(C) + ' ' + Ref + ' circle[radius=' + S + ']';
-  end
-  else if C = '' then S := '\path ' + Ref
-  else S := '\path[' + C + '] ' + Ref;
-  if P^.EGD.Anommer and fig^.OkLettres then
-  begin
-    Place := '';
-    if P^.EGD.nomAuDessus then Place := 'above'
-    else if P^.EGD.nomAuDessous then Place := 'below';
-    if P^.EGD.nomAgauche then Place := Trim(Place + ' left')
-    else if P^.EGD.nomADroite then Place := Trim(Place + ' right');
-    if Place = '' then
-    begin { par défaut, à l'opposé du centre de la figure }
-      if P^.Pt.y > fig^.hautCadre div 2 then Place := 'below' else Place := 'above';
-      if P^.Pt.x > fig^.largCadre div 2 then Place := Place + ' right' else Place := Place + ' left';
-    end;
-    if P^.avecAlias then Nom := TexteGeoplanEnLatex(P^.nomD, Couleur, NomCouleur)
-    else Nom := NomLatex(P^.nomD);
-    if Pos('\\', Nom) > 0 then Place := Place + ', align=left';
-    if fig^.AvoirDeLoin then Place := Place + ', font=\Large';
-    S := S + ' node[' + Place + '] {' + Nom + '}';
-  end
-  else if not P^.EGD.Amarquer then Exit;
-  Ligne(S + ';');
+  Place.Dessus := P^.EGD.nomAuDessus; Place.Dessous := P^.EGD.nomAuDessous;
+  Place.Gauche := P^.EGD.nomAgauche; Place.Droite := P^.EGD.nomADroite;
+  Place.MoitieBasse := P^.Pt.y > fig^.hautCadre div 2;
+  Place.MoitieDroite := P^.Pt.x > fig^.largCadre div 2;
+  if P^.EGD.Anommer and fig^.OkLettres then Nom := P^.nomD else Nom := '';
+  MarqueEtNom(Ref, P^.EGD.couleurRVB, P^.EGD.epaisseurMarque, Nom, P^.avecAlias, Place);
 end;
 
 { segment, droite ou demi-droite ; une droite s'arrête au bord du dessin }
@@ -557,7 +376,7 @@ begin
   Option(S, Remplissage(P^.EGD));
   Ligne(Phrase(num));
   with fig^ do
-    Ligne('\draw' + Options(S) + ' ' + RefAntecedent(num, CR1(num), CR2(num)) +
+    Ligne('\draw' + Options(S) + ' ' + RefCentre(num, CR1(num), CR2(num)) +
       ' circle[radius=' + Longueur(CR3(num)) + '];');
 end;
 
@@ -585,7 +404,7 @@ begin
   if TropLoin(XC, YC) then Exit;
   S := Trait(P^.EGD);
   Option(S, Remplissage(P^.EGD));
-  Centre := RefAntecedent(num, XC, YC);
+  Centre := RefCentre(num, XC, YC);
   Debut := '+(' + Nombre(A1, 3) + ':' + Longueur(R) + ')';
   Arc := ' arc[start angle=' + Nombre(A1, 3) + ', end angle=' + Nombre(A2, 3) +
     ', radius=' + Longueur(R) + ']';
@@ -682,63 +501,6 @@ begin
   if fig^.OC[num].ferme then Ligne('\draw' + Options(Trait(P^.EGD)) + ' ' + A + ' -- ' + B + ';');
 end;
 
-{ retire les points inutiles d'une ligne brisée (Douglas et Peucker), à la tolérance près }
-procedure Simplifie(const P: TPointsReels; Debut, Fin: Integer; Tolerance: Double; var Garde: array of Boolean);
-var
-  i, Pire: Integer;
-  L, D, Max_: Double;
-begin
-  Garde[Debut] := True;
-  Garde[Fin] := True;
-  if Fin <= Debut + 1 then Exit;
-  L := Hypot(P[Fin].X - P[Debut].X, P[Fin].Y - P[Debut].Y);
-  Max_ := -1;
-  Pire := Debut + 1;
-  for i := Debut + 1 to Fin - 1 do
-  begin
-    { la distance aux extrémités compte aussi : la ligne peut revenir en arrière }
-    D := Min(Hypot(P[i].X - P[Debut].X, P[i].Y - P[Debut].Y), Hypot(P[i].X - P[Fin].X, P[i].Y - P[Fin].Y));
-    if L > 0 then
-      if (((P[i].X - P[Debut].X) * (P[Fin].X - P[Debut].X) + (P[i].Y - P[Debut].Y) * (P[Fin].Y - P[Debut].Y)) >= 0)
-        and (((P[i].X - P[Fin].X) * (P[Debut].X - P[Fin].X) + (P[i].Y - P[Fin].Y) * (P[Debut].Y - P[Fin].Y)) >= 0) then
-        D := Abs((P[Fin].X - P[Debut].X) * (P[i].Y - P[Debut].Y) - (P[Fin].Y - P[Debut].Y) * (P[i].X - P[Debut].X)) / L;
-    if D > Max_ then
-    begin
-      Max_ := D;
-      Pire := i;
-    end;
-  end;
-  if Max_ <= Tolerance then Exit;
-  Simplifie(P, Debut, Pire, Tolerance, Garde);
-  Simplifie(P, Pire, Fin, Tolerance, Garde);
-end;
-
-{ partie du segment AB dans le rectangle (Liang et Barsky) }
-function Recoupe(var A, B: TPointReel; X1, Y1, X2, Y2: Double): Boolean;
-var
-  T1, T2, DX, DY: Double;
-  A0: TPointReel;
-
-  function Bord(D, Q: Double): Boolean;
-  var
-    R: Double;
-  begin
-    if D = 0 then Exit(Q >= 0);
-    R := Q / D;
-    if D < 0 then T1 := Max(T1, R) else T2 := Min(T2, R);
-    Result := T1 <= T2;
-  end;
-
-begin
-  T1 := 0; T2 := 1;
-  DX := B.X - A.X; DY := B.Y - A.Y;
-  Result := Bord(-DX, A.X - X1) and Bord(DX, X2 - A.X) and Bord(-DY, A.Y - Y1) and Bord(DY, Y2 - A.Y);
-  if not Result then Exit;
-  A0 := A;
-  if T2 < 1 then begin B.X := A0.X + T2 * DX; B.Y := A0.Y + T2 * DY; end;
-  if T1 > 0 then begin A.X := A0.X + T1 * DX; A.Y := A0.Y + T1 * DY; end;
-end;
-
 procedure TExportTikz.Courbe(num: Integer; P: PcourbeAdessiner);
 var
   Suite: TPointsReels;
@@ -763,7 +525,7 @@ var
 
   procedure VideSuite;
   var
-    Garde: array of Boolean;
+    Garde: TGarde;
     Bouts: array of string;
     i, n: Integer;
   begin
@@ -1134,70 +896,24 @@ begin
   if n > 0 then Ligne('\end{scope}');
 end;
 
-{ affichages : au-dessus du dessin, une ligne de texte par ligne de la zone des affichages. Leur
-  place exacte n'est pas gardée, les textes n'ayant pas la même largeur qu'à l'écran }
 procedure TExportTikz.Affichages(Dernier: Integer; Sortie: TStringList);
 var
-  Rangs: array of Integer;
-  i, j, k, N, Y: Integer;
-  S, Coul: string;
-
-  function Aff(num: Integer): PaffichageAdessiner;
-  begin
-    Result := PaffichageAdessiner(Bloc^.EL[num]);
-  end;
-
-  { de haut en bas, puis de gauche à droite sur une même ligne (moins de 8 pixels d'écart) }
-  function Avant(A, B: PaffichageAdessiner): Boolean;
-  begin
-    if Abs(A^.yH - B^.yH) < 8 then Result := A^.xG < B^.xG else Result := A^.yH < B^.yH;
-  end;
-
+  Textes: TTextesAffichages;
+  i, N: Integer;
 begin
-  N := 0;
-  SetLength(Rangs, 256);
+  Textes := nil;
   for i := premOC to Dernier do
-    if (Bloc^.EL[i] <> nil) and dansZoneDesAffichages(fig^.OC[i]) and (Trim(Aff(i)^.texteAafficher) <> '') then
-    begin
-      k := N;
-      while (k > 0) and Avant(Aff(i), Aff(Rangs[k - 1])) do
+    if (Bloc^.EL[i] <> nil) and dansZoneDesAffichages(fig^.OC[i]) then
+      with PaffichageAdessiner(Bloc^.EL[i])^ do
       begin
-        Rangs[k] := Rangs[k - 1];
-        Dec(k);
+        if Trim(texteAafficher) = '' then Continue;
+        N := Length(Textes);
+        SetLength(Textes, N + 1);
+        Textes[N].X := xG; Textes[N].Y := yH; Textes[N].Largeur := largeurAffichage;
+        Textes[N].Texte := texteAafficher;
+        Textes[N].Couleur := EGD.couleurRVB;
       end;
-      Rangs[k] := i;
-      Inc(N);
-    end;
-  if N = 0 then Exit;
-  Sortie.Add('  % affichages');
-  { la bande des affichages a la couleur de fond de la figure }
-  S := '';
-  if CouleurFond <> BlancCR then
-    S := ', fill=' + NomCouleur(CouleurFond) + ', outer sep=0pt, text width=' +
-      Nombre((XMax - XMin) * Unite, 3) + 'cm-6pt';
-  Sortie.Add('  \node[above right, align=left, inner sep=3pt' + S + '] at ' + Coord(XMin, YMax) + ' {%');
-  i := 0;
-  while i < N do
-  begin
-    Y := Aff(Rangs[i])^.yH;
-    S := '';
-    for j := i to N - 1 do
-    begin
-      if Abs(Aff(Rangs[j])^.yH - Y) >= 8 then Break;
-      if S <> '' then S := S + '\qquad ';
-      Coul := NomCouleur(Aff(Rangs[j])^.EGD.couleurRVB);
-      if Coul = 'black' then
-        S := S + TexteGeoplanEnLatex(Aff(Rangs[j])^.texteAafficher, Aff(Rangs[j])^.EGD.couleurRVB, NomCouleur)
-      else S := S + '\textcolor{' + Coul + '}{' +
-        StringReplace(TexteGeoplanEnLatex(Aff(Rangs[j])^.texteAafficher, Aff(Rangs[j])^.EGD.couleurRVB, NomCouleur),
-          '\\ ', '}\\ \textcolor{' + Coul + '}{', [rfReplaceAll]) + '}';
-      i := j;
-    end;
-    Inc(i);
-    if i < N then S := S + '\\';
-    Sortie.Add('    ' + S);
-  end;
-  Sortie.Add('  };');
+  EcritAffichages(Textes, Coord(XMin, YMax), (XMax - XMin) * Unite, Sortie);
 end;
 
 procedure TExportTikz.Ecrit(Sortie: TStringList);
@@ -1246,51 +962,24 @@ begin
     Sortie.Add('  \end{scope}');
     Sortie.AddStrings(Textes);
     Sortie.Add('\end{tikzpicture}%');
-    if not Choix.Commentaires then
-      for i := Sortie.Count - 1 downto 0 do
-        if Copy(TrimLeft(Sortie[i]), 1, 1) = '%' then Sortie.Delete(i);{un % du texte est écrit \%}
+    SansCommentaires(Sortie);
   finally
     Textes.Free;
   end;
 end;
 
 function CodeTikz(fig: PfigureGeoplan; const Options: TOptionsTikz): string;
-var
-  E: TExportTikz;
-  Sortie: TStringList;
 begin
-  Result := '';
-  if fig^.blocAdessiner = nil then Exit;
-  E := TExportTikz.Create(fig, Options);
-  Sortie := TStringList.Create;
-  try
-    E.Ecrit(Sortie);
-    Result := Sortie.Text;
-  finally
-    Sortie.Free;
-    E.Free;
-  end;
+  if fig^.blocAdessiner = nil then Result := '' else Result := CodeDe(TExportTikz.Create(fig, Options));
 end;
 
 function EcritTikz(fig: PfigureGeoplan; const NomFichier: string): Boolean;
 var
-  Sortie: TStringList;
   Options: TOptionsTikz;
 begin
   Options.LargeurCm := 0;
   Options.Commentaires := True;
-  Sortie := TStringList.Create;
-  try
-    Sortie.Text := CodeTikz(fig, Options);
-    Result := Sortie.Count > 0;
-    try
-      if Result then Sortie.SaveToFile(NomFichier);
-    except
-      on EStreamError do Result := False;{dossier protégé, disque plein : l'appelant le signale}
-    end;
-  finally
-    Sortie.Free;
-  end;
+  Result := EnregistreCode(CodeTikz(fig, Options), NomFichier);
 end;
 
 end.

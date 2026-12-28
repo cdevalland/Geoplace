@@ -36,7 +36,7 @@ unit GPDesFig;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,ExportTikz,
+uses LCLIntf, LCLType, LMessages,math,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,ExportTikz, TikzCommun,
 clipbrd,{provisoire}
 	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,fenExpr, Types, WinCompat, SurfaceSVG, SurfaceDessin;
 
