@@ -12,7 +12,7 @@ L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origin
 
 On y retrouve **les mêmes figures, les mêmes menus et les mêmes calculs**. Les 209 figures d'exemple ont été comparées à la version d'origine. Les valeurs calculées sont les mêmes. À l'écran, les seules différences viennent du lissage des traits et des polices de caractères. Géoplace corrige en plus plusieurs défauts de l'original et apporte des améliorations pratiques.
 
-Version 2026.12.28, sous licence libre CeCILL 2.1, comme l'original.
+Version 2026.12.29, sous licence libre CeCILL 2.1, comme l'original.
 
 ## Sur quels ordinateurs ?
 

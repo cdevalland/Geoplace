@@ -152,7 +152,7 @@ A0 affichage du texte: Longueur du côté : $rval(AB,2)$n cm
 
 ## Vérifier
 
-Géoplace, dans les versions postérieures à la 2026.12.28, vérifie une figure sans intervention et écrit un rapport :
+Géoplace, à partir de la version 2026.12.29, vérifie une figure sans intervention et écrit un rapport :
 
 ```sh
 # Linux (Geoplace-x86_64.AppImage) ; la première variable évite d'ouvrir une fenêtre
