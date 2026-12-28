@@ -48,7 +48,11 @@ for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/C
   sleep 5; screencapture -x "$D/tikz$n-options.png"
   delai 10 osascript -e 'tell application "System Events" to key code 36' >>"$D/tikz$n-menu.log" 2>&1  # Entrée : OK
   sleep 3; screencapture -x "$D/tikz$n-code.png"
-  delai 10 osascript -e 'tell application "System Events" to key code 36' >>"$D/tikz$n-menu.log" 2>&1  # Entrée : Copier le code
+  # clic sur « Copier le code », en bas à droite de la fenêtre (Entrée reste dans la zone de texte sous macOS)
+  c="$(delai 10 osascript -e "tell application \"System Events\" to tell (first process whose unix id is $p) to tell (first window whose name contains \"Code TikZ\")" \
+    -e 'set {x, y} to position' -e 'set {l, h} to size' -e 'return ((x + l - 161) as text) & " " & ((y + h - 21) as text)' -e 'end tell' 2>>"$D/tikz$n-menu.log")"
+  echo "bouton : $c" >>"$D/tikz$n-menu.log"
+  [ -n "$c" ] && swift "$RACINE/tests/tire-macos.swift" $c $c
   sleep 2; screencapture -x "$D/tikz$n-copie.png"; pbpaste >"$D/tikz$n-presse-papiers.tex"
   if grep -q 'begin{tikzpicture}' "$D/tikz$n-presse-papiers.tex"; then echo "$f : code TikZ copié ($(wc -l <"$D/tikz$n-presse-papiers.tex") lignes)"
   else rate=1; echo "$f : code TikZ NON COPIÉ"; cat "$D/tikz$n-menu.log"; fi
