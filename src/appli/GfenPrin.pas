@@ -40,7 +40,7 @@ interface
 uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Graphics, Forms, Controls, Menus,
 	StdCtrls, Buttons, ExtCtrls, ComCtrls, StdActns,
 	ActnList, ToolWin, ImgList,GCconst,basetype,BaseProc,GPEimpor,Preferences,
-  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve, LazUTF8, ChoixInteresp;
+  Dialogs, Types, Math, Gfenetre, SurfaceBGRA, InstanceUnique, WinCompat, Releve, LazUTF8, ChoixInteresp, Verification, LazFileUtils;
 
 type
 	TFenetrePrincipale = class(TForm)
@@ -216,7 +216,7 @@ var
 implementation
 
 const CroixOnglet='   ×';{portage : voir OngletsFiguresMouseUp}
-      VersionGeoplace='2026.12.28';{portage : version du programme porté (boîte À propos)}
+      VersionGeoplace='2026.12.29';{portage : version du programme porté (boîte À propos)}
 
 {$R *.lfm}
 
@@ -542,7 +542,7 @@ procedure TFenetrePrincipale.RestaureGeometrie;
 var texte:AnsiString;valeurs:array[0..4] of integer;n,p:integer;R,ecran:TRect;agrandie:boolean;
 begin
 if (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'')or(GetEnvironmentVariableUTF8('GEOPLACE_RESAUVER')<>'')or(GetEnvironmentVariableUTF8('GEOPLACE_IMAGE')<>'')
-  or(GetEnvironmentVariableUTF8('GEOPLACE_AGRANDIE')='1') then begin WindowState:=wsMaximized;exit;end;
+  or VerificationActive or(GetEnvironmentVariableUTF8('GEOPLACE_AGRANDIE')='1') then begin WindowState:=wsMaximized;exit;end;
 ecran:=Screen.WorkAreaRect;
 texte:=litProprieteGeoplace('Geometrie')+',';n:=0;
 while (n<5) do begin p:=Pos(',',texte);if p=0 then break;
@@ -987,6 +987,7 @@ if nomFic<>'' then for i:=2 to paramCount do nomFic:=nomFic+' '+ParamStrUTF8(i);
 {portage : chemin rendu absolu avant le changement de dossier courant ci-dessous (préférence
  Dossier), sinon un chemin relatif donné en ligne de commande ouvre une figure vide}
 if nomFic<>'' then nomFic:=ExpandFileName(nomFic);
+FichierVerifie:=nomFic;{portage, voir Verification}
 if nomFic<>'' then suff:=majuscule(copy(nomFic,length(nomFic)-3,4)) else suff:='';
 GPtableDesVariablesPartagees^.ficheGeoplace:=self;
 GPtableDesVariablesPartagees^.fenetreAccueilGeoplace:=Handle;
@@ -1066,6 +1067,7 @@ if GPtableDesVariablesPartagees^.versionBridee then begin
 	end;
 if suff='.G2W' then begin futureFigureDuPlan:=true;CreateMDIChild(nomFic);end
 else if suff='.G3W' then begin futureFigureDuPlan:=false;CreateMDIChild(nomFic);end;
+if VerificationActive and (NombreDeFigures=0) then TermineVerification(2,nil);{portage}
 enregistreProprieteGeoplace('Fenetre',chaine(handle));
 DemarreServeurInstance;{portage : reçoit les fichiers ouverts depuis une autre instance}
 geoplace_fermetureEnCours:=false;
@@ -1285,7 +1287,7 @@ if reussi=0 then halt(0) else halt(1);
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.Timer1Timer(Sender: TObject);
-var filleActive:TfenetreFigureGeoplace;texteInstance,nomImage:ansistring;ecrite:boolean;
+var filleActive:TfenetreFigureGeoplace;texteInstance,nomImage,nomDonne:ansistring;ecrite:boolean;
 begin if geoplace_fermetureEnCours then exit;
 {portage : demande d'une autre instance (remplace wm_GeoplaceAGeoplaceDejaOuvert)}
 if LitMessageInstance(texteInstance) then begin
@@ -1299,14 +1301,21 @@ if (NombreDeFigures>0) and (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'') t
   with FigureNumero(0) do
     if EcritReleve(figureDuPlan,numero,GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')) then halt(0) else halt(1);
   end;
+if VerificationActive and (NombreDeFigures>0) then with FigureNumero(0) do begin
+  if not TailleStable(width,height) then exit;
+  metAjourFenetre;end;{redessine : l'image peut être restée partielle après l'agrandissement de la fenêtre}
 if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_IMAGE')<>'') then begin
   timer1.enabled:=false;{essai des enregistrements d'image, voir tests/tikz.sh}
   ecrite:=true;{un ou plusieurs fichiers, séparés par |}
-  for nomImage in GetEnvironmentVariable('GEOPLACE_IMAGE').Split(['|']) do with FigureNumero(0) do
+  for nomDonne in GetEnvironmentVariable('GEOPLACE_IMAGE').Split(['|']) do with FigureNumero(0) do begin
+    nomImage:=ExpandFileNameUTF8(nomDonne,DossierDepart);
     if figureDuPlan then ecrite:=GPenregistreImageFigure(numero,Pchar(nomImage)) and ecrite
-    else ecrite:=GEenregistreImageFigure(numero,Pchar(nomImage)) and ecrite;
-  if ecrite then halt(0) else halt(1);
+    else ecrite:=GEenregistreImageFigure(numero,Pchar(nomImage)) and ecrite;end;
+  if VerificationActive then begin if not ecrite then NoteMessage('Image','non enregistrée (extensions possibles : jpg, svg, emf, tex)');end
+  else if ecrite then halt(0) else halt(1);
   end;
+if VerificationActive and (NombreDeFigures>0) then with FigureNumero(0) do
+  TermineVerification(ord(MessagesNotes),ResumeFigure(figureDuPlan,numero));
 if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RESAUVER')<>'') then begin
   ResauveEtQuitte(FigureNumero(0));exit;end;{la figure ouverte au lancement, active ou non}
 filleActive:=FigureActive;

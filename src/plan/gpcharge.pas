@@ -39,7 +39,7 @@ interface
 uses LCLIntf, LCLType, LMessages,SysUtils,Graphics,forms,GCconst,GPconst,baseType,BaseProc,fenExpr,
 		 GPbasCal,GPType,GPconstr,GPpredes,GPDesFig,GPpremob,
 		 gpctexpr,gpCtrl,gpAtome,gPcreObj,gpExeTex,GPclose,GPfrigo,GPmodele,
-		 gpmenu,GPfenCom,GPfenRap, Types, WinCompat, SurfaceDessin;
+		 gpmenu,GPfenCom,GPfenRap, Types, WinCompat, SurfaceDessin, Verification;
 
 var fenetreGeoplanw:Hwnd;{<>O si geoplanw est déjà ouvert}
 		parametresGeoplanw:string;{pour geoplanw de la part de geoplanw-bis}
@@ -113,6 +113,7 @@ if fichierLu then begin executerPhrasesDifferees:=false;
 	codeErreur:=executeTexteFigure(fig,texteFigure,1);
   executerPhrasesDifferees:=true;end;
 if fichierLu then result:=codeErreur else result:=2000;
+if VerificationActive and (result<>0) then TermineVerification(1+ord(not fichierLu),nil);{portage}
 if codeErreur<>0 then begin
 	 disposeBlocDessin(blocAdessiner);initFigure(fig);nomFic:='';NomFichierComplet:='';
 	 erreur:=codeErreur<>0;

@@ -367,7 +367,7 @@ function PoliceDeRemplacement(const LogFont: TLogFont): TLogFont;
 
 implementation
 
-uses StrUtils, Dialogs;
+uses StrUtils, Dialogs, Verification;
 
 { ---------- Mémoire globale ---------- }
 type
@@ -1153,6 +1153,10 @@ var
   i, n: Integer;
 {$endif}
 begin
+  if VerificationActive then begin { vérification sans intervention : le message va dans le rapport }
+    NoteMessage(StrPas(lpCaption), StrPas(lpText));
+    if uType and $0F in [MB_YESNO, MB_YESNOCANCEL] then Exit(IDNO) else Exit(IDOK);
+  end;
   {$ifdef windows}
   Result := LCLIntf.MessageBox(hWnd, lpText, lpCaption, uType);
   {$else}

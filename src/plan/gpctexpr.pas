@@ -37,7 +37,7 @@ unit GPctExpr;
 
 interface
 uses LCLIntf, LCLType, LMessages,GCconst,GPconst,baseType,BaseProc,GPbasCal,GPnumero,GPType,
-	GPatome,GPconstr,fenExpr, Types, WinCompat;
+	GPatome,GPconstr,fenExpr, Types, WinCompat, Verification;
 
 
 
@@ -287,7 +287,8 @@ while po<length(phr2) do begin inc(po);
   	end else texteErreur:=texteErreur+phr2[po];
   end;
 texteErreur:=texteErreur+#0;
-if dejateste then info(texteErreur,phraseDeNumero(er_Erreur))
+{portage : pendant une vérification, le premier message compte aussi}
+if dejateste or VerificationActive then info(texteErreur,phraseDeNumero(er_Erreur))
 	else dejateste:=true;end;
 {-----------------------------------------------------------------}
 function taille(genre:byte):byte;

@@ -4,7 +4,7 @@ Géoplace est la nouvelle version de **Geoplan-Geospace**, le logiciel de géom�
 
 ## Pourquoi une nouvelle version ?
 
-L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origine, écrit en 2008 avec Delphi 4, ne fonctionnait que sous Windows. Ses sources ont été recompilées avec des outils libres et actuels, Lazarus et Free Pascal, qui produisent le même programme pour Linux, Windows et, à terme, macOS.
+L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origine, écrit en 2008 avec Delphi 4, ne fonctionnait que sous Windows. Ses sources ont été recompilées avec des outils libres et actuels, Lazarus et Free Pascal, qui produisent le même programme pour Linux, Windows et macOS (en version d'essai).
 
 - **Le moteur graphique a été entièrement réécrit.** L'original dessinait les figures avec les fonctions de Windows, qui n'existent pas sur les autres systèmes. Géoplace les dessine avec une bibliothèque indépendante du système (BGRABitmap).
 - **Le moteur de calcul d'origine, écrit en Pascal, a été repris intégralement**, sans réécriture, pour garantir une parfaite compatibilité. Constructions, calculs, lieux, animations et format des fichiers sont ceux de Geoplan-Geospace.
@@ -12,13 +12,13 @@ L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origin
 
 On y retrouve **les mêmes figures, les mêmes menus et les mêmes calculs**. Les 209 figures d'exemple ont été comparées à la version d'origine. Les valeurs calculées sont les mêmes. À l'écran, les seules différences viennent du lissage des traits et des polices de caractères. Géoplace corrige en plus plusieurs défauts de l'original et apporte des améliorations pratiques.
 
-Version 2026.12.28, sous licence libre CeCILL 2.1, comme l'original.
+Version 2026.12.29, sous licence libre CeCILL 2.1, comme l'original.
 
 ## Sur quels ordinateurs ?
 
 - **Linux** : un seul fichier, `Geoplace-x86_64.AppImage`, à rendre exécutable puis à lancer, sans installation. Un script facultatif, `integrer-geoplace.sh`, ajoute Géoplace au menu des applications et fait ouvrir les figures `.g2w` et `.g3w` d'un double-clic.
 - **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, pour les Windows 64 bits (tous les Windows actuels).
-- **macOS** : pas encore disponible.
+- **macOS** : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.28-macos-essai1) pour les Mac à puce Apple (M1 ou plus récent), pas encore validée par des utilisateurs. La page de téléchargement explique l'installation et les essais à faire.
 
 Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
@@ -97,6 +97,16 @@ Chaque objet est précédé, en commentaire, de la phrase qui le définit dans G
 - les droites, coupées au bord du dessin, les marques de codage et les hachures de l'espace ne suivent pas les points.
 
 Une figure de l'espace est exportée dans la position où on la voit. Les traces, l'image de fond et la barre des curseurs ne sont pas exportées.
+
+## Créer une figure avec une IA
+
+Une figure Géoplace est un texte en français : `c cercle de centre O passant par A`. Une IA (Claude, ChatGPT, Gemini…) peut donc l'écrire. Le dossier [skill](skill/SKILL.md) lui donne les phrases reconnues, les règles à respecter, huit figures modèles et des conseils pour la classe.
+
+1. Donner à l'IA l'adresse `https://raw.githubusercontent.com/cdevalland/Geoplace/main/skill/SKILL.md`, ou les quatre fichiers du dossier si elle ne sait pas lire une adresse.
+2. Décrire la figure voulue : « une figure sur le théorème de Thalès, avec un curseur et les trois rapports affichés ».
+3. Ouvrir le fichier obtenu, ou coller le texte dans *Editer → Editer texte figure*, puis *Exécuter*.
+
+Une IA installée sur l'ordinateur, comme Claude Code, peut en plus faire vérifier la figure par Géoplace, corriger ses erreurs et regarder le dessin avant de la livrer. Dans tous les cas, relire la figure avant de l'utiliser en classe : une phrase acceptée n'est pas forcément une propriété juste.
 
 ## L'aide
 

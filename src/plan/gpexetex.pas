@@ -72,7 +72,7 @@ var executerPhrasesDifferees:boolean;DemandeExecutionDifferee:PfigureGeoplan;
     dessin, et à l'exécution, des couleurs RVB si elles sont variables.}
 {-----------------------------------------------------------------}
 implementation
-uses GPexetes,GPcharge,GPclose;
+uses Verification,GPexetes,GPcharge,GPclose;
 var phraseDiffereeCompactee:string;
   nombreDeCoefDejaDonnes:integer;{sert à mémoriser les distributions de coefs
    aux commandes de position où Vue mémorisée. Initialisé à 0}
@@ -1184,7 +1184,11 @@ var posPrecedent,posDansTexte:Pchar;codeErreur:word;ligne:string;
 		finLigne:=posDansTexte;
 		repeat inc(finLigne) until finLigne^ in [#13,#10,#0];
 		dec(finLigne);while finLigne^=' ' do dec(finLigne);inc(finLigne);
-		if finLigne>posDansTexte+250 then begin codeErreur:=er_syntaxeIncorrecte;exit;end;
+		if finLigne>posDansTexte+250 then begin codeErreur:=er_syntaxeIncorrecte;
+			isoleLigne:='';{portage : résultat non initialisé, la ligne précédente était exécutée sans fin}
+			if VerificationActive then NoteMessage('Ligne trop longue (250 octets au plus)',
+				copy(ansistring(posDansTexte),1,finLigne-posDansTexte));
+			exit;end;
 		c:=finLigne^;finLigne^:=#0;
 		if finLigne=posDansTexte then Ligne:='' else Ligne:=strpas(posdansTexte);
 		finLigne^:=c;posDansTexte:=finLigne;
@@ -1235,6 +1239,7 @@ repeat
 	end;
 	posPrecedent:=posDansTexte;
 	ligne:=isoleLigne(posDansTexte);
+	DerniereLigne:=ligne;{portage : citée par une vérification en cas d'erreur du programme}
 	if ligne<>'' then codeErreur:=executeLigneTexteFigure(fig,ligne,false,niveauControle);
 	if codeErreur=er_debutDe then {texte de modèle}begin
 		nouveau:=blocModeles=nil;

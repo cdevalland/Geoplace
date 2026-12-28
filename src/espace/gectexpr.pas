@@ -37,7 +37,7 @@ unit GEctExpr;
 
 interface
 uses LCLIntf, LCLType, LMessages,gcconst,Geconst,basetype,BaseProc,GPGEimpor,GEnumero,GEtype,GPbasCal,
-	GEatome,GEprecon,GEconstr, Types, WinCompat;
+	GEatome,GEprecon,GEconstr, Types, WinCompat, Verification;
 
 {****    PÏLE DES BYTES-CALCUL    ****
 
@@ -252,7 +252,8 @@ while po<length(phr2) do begin inc(po);
   	end else texteErreur:=texteErreur+phr2[po];
   end;
 texteErreur:=texteErreur+#0;
-if dejateste then info(texteErreur,phraseDeNumero(er_Erreur))
+{portage : pendant une vérification, le premier message compte aussi}
+if dejateste or VerificationActive then info(texteErreur,phraseDeNumero(er_Erreur))
 	else dejateste:=true;end;
 {-----------------------------------------------------------------}
 function taille(genre:byte):byte;
