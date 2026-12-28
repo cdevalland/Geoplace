@@ -4,7 +4,7 @@ Géoplace est la nouvelle version de **Geoplan-Geospace**, le logiciel de géom�
 
 ## Pourquoi une nouvelle version ?
 
-L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origine, écrit en 2008 avec Delphi 4, ne fonctionnait que sous Windows. Ses sources ont été recompilées avec des outils libres et actuels, Lazarus et Free Pascal, qui produisent le même programme pour Linux, Windows et, à terme, macOS.
+L'objectif est de rendre le logiciel **multi-plateforme**. Le programme d'origine, écrit en 2008 avec Delphi 4, ne fonctionnait que sous Windows. Ses sources ont été recompilées avec des outils libres et actuels, Lazarus et Free Pascal, qui produisent le même programme pour Linux, Windows et macOS (en version d'essai).
 
 - **Le moteur graphique a été entièrement réécrit.** L'original dessinait les figures avec les fonctions de Windows, qui n'existent pas sur les autres systèmes. Géoplace les dessine avec une bibliothèque indépendante du système (BGRABitmap).
 - **Le moteur de calcul d'origine, écrit en Pascal, a été repris intégralement**, sans réécriture, pour garantir une parfaite compatibilité. Constructions, calculs, lieux, animations et format des fichiers sont ceux de Geoplan-Geospace.
@@ -18,7 +18,7 @@ Version 2026.12.28, sous licence libre CeCILL 2.1, comme l'original.
 
 - **Linux** : un seul fichier, `Geoplace-x86_64.AppImage`, à rendre exécutable puis à lancer, sans installation. Un script facultatif, `integrer-geoplace.sh`, ajoute Géoplace au menu des applications et fait ouvrir les figures `.g2w` et `.g3w` d'un double-clic.
 - **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, pour les Windows 64 bits (tous les Windows actuels).
-- **macOS** : pas encore disponible.
+- **macOS** : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.28-macos-essai1) pour les Mac à puce Apple (M1 ou plus récent), pas encore validée par des utilisateurs. La page de téléchargement explique l'installation et les essais à faire.
 
 Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
