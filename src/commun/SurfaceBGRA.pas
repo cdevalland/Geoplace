@@ -748,7 +748,11 @@ begin
   Tampon := TBitmap.Create;
   try
     Tampon.SetSize(Largeur, Hauteur);
+    { BitBlt écrit sans que la LCL le sache : sans Changing et Changed, elle garde l'image vide
+      d'avant la copie, et l'image de fond d'une figure est toute noire (Qt) }
+    Tampon.Canvas.Changing;
     LCLIntf.BitBlt(Tampon.Canvas.Handle, 0, 0, Largeur, Hauteur, Source, XSrc, YSrc, SRCCOPY);
+    Tampon.Canvas.Changed;
     Image := TBGRABitmap.Create(Tampon);
     try
       FBitmap.PutImage(Round(DX(X)), Round(DY(Y)), Image, dmSet);
