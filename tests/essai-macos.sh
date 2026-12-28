@@ -2,7 +2,8 @@
 # Essai de l'application macOS (diffusion/sortie/Geoplace.app) : lancement avec une figure du plan et
 # une de l'espace, puis avec des figures à curseurs (un curseur est tiré à la souris), captures d'écran,
 # réenregistrement des figures à curseurs, export TikZ (par le menu et le presse-papiers pour deux figures,
-# en fichier .tex pour toutes), puis relevé des valeurs calculées de tous les exemples, comparé
+# en fichier .tex pour toutes), image de fond,
+# mode vérification (tous les exemples du skill : skill.sh), puis relevé des valeurs calculées de tous les exemples, comparé
 # à la référence (voir releve.sh ; les figures à curseurs, que l'original ne lit pas, n'en ont pas). Résultats dans tests/sortie/macos/.
 set -u
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -58,6 +59,49 @@ for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/C
   else rate=1; echo "$f : code TikZ NON COPIÉ"; cat "$D/tikz$n-menu.log"; fi
   kill $p $m 2>/dev/null
 done
+
+# image de fond du plan : un carré orange de 200 pixels, attendu à l'écran et dans l'image enregistrée
+mkdir -p "$D/fond"
+couleurs() {  # nombre de pixels orange d'une image
+  sips -s format bmp "$1" --out "$D/fond/lu.bmp" >/dev/null 2>&1
+  python3 - "$D/fond/lu.bmp" <<'PY'
+import struct, sys
+b = open(sys.argv[1], 'rb').read()
+debut, = struct.unpack_from('<I', b, 10); l, h = struct.unpack_from('<ii', b, 18); o = struct.unpack_from('<H', b, 28)[0] // 8
+pas = (l * o + 3) // 4 * 4; n = 0
+for y in range(abs(h)):
+    for x in range(l):
+        i = debut + y * pas + x * o  # bleu, vert, rouge
+        n += b[i] < 90 and 100 < b[i + 1] < 190 and b[i + 2] > 215
+print(f'{l} x {abs(h)}, {n} pixels orange'); sys.exit(not 25000 < n < 45000)
+PY
+}
+python3 - "$D/fond/fond.bmp" <<'PY'
+import struct, sys
+n = 200; p = bytes((0, 140, 255)) * n * n
+open(sys.argv[1], 'wb').write(b'BM' + struct.pack('<IIIIiiHHIIiiII', 54 + len(p), 0, 54, 40, n, n, 1, 24, 0, len(p), 2835, 2835, 0, 0) + p)
+PY
+sips -s format jpeg "$D/fond/fond.bmp" --out "$D/fond/figure.jpg" >/dev/null
+printf 'Figure Géoplan\nNuméro de version: 2\n\nPosition de Roxy: Xmin: -8, Xmax: 8, Ymax: 8\n\nA point libre\n   Objet libre A, paramètres: 1, 2\n\nFin de la figure\n' >"$D/fond/figure.g2w"
+GEOPLACE_IMAGE="$D/fond/enregistree.jpg" delai 30 "$PROG" "$D/fond/figure.g2w" >"$D/fond/journal.txt" 2>&1
+"$PROG" "$D/fond/figure.g2w" >>"$D/fond/journal.txt" 2>&1 & p=$!
+sleep 6; screencapture -x "$D/fond/ecran.png"; kill $p
+for i in enregistree.jpg ecran.png; do
+  if c="$(couleurs "$D/fond/$i")"; then echo "image de fond, $i : $c"; else rate=1; echo "image de fond, $i : ECHEC, $c"; fi
+done
+
+# mode vérification, comme dans skill/SKILL.md : chemins relatifs au dossier de lancement
+V="$D/verif"; mkdir -p "$V"
+printf 'Figure Géoplan\nA point libre\nB point libre\nI milieu du segment [AB]\nFin de la figure\n' >"$V/bonne.g2w"
+printf 'Figure Géoplan\nA point libre\nZorglub [AB]\nFin de la figure\n' >"$V/fausse.g2w"
+for cas in "0 bonne.g2w" "1 fausse.g2w" "2 absente.g2w"; do
+  set -- $cas; debut=$(date +%s)
+  (cd "$V" && GEOPLACE_VERIFIER="rapport-$2.txt" GEOPLACE_IMAGE="apercu-$2.jpg|code-$2.tex" delai 30 "$PROG" "$2" >"$2.log" 2>&1); c=$?
+  echo "vérification de $2 : code $c (attendu $1), $(($(date +%s)-debut)) s, $(head -1 "$V/rapport-$2.txt")"
+  [ $c = "$1" ] || { rate=1; cat "$V/$2.log" "$V/rapport-$2.txt"; }
+done
+for i in apercu-bonne.g2w.jpg code-bonne.g2w.tex; do [ -s "$V/$i" ] || { rate=1; echo "vérification, $i : ECHEC, absent"; }; done
+echo "exemples du skill :"; PROG="$PROG" PARALLELE=3 "$RACINE/tests/skill.sh" -o "$D/skill" || rate=1
 
 . "$RACINE/tests/figures.sh"
 tikz() {  # une figure, exportée en fichier .tex

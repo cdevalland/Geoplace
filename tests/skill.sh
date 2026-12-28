@@ -6,10 +6,12 @@
 #
 # Résultats dans DOSSIER : une figure, un rapport .txt et une image -image.jpg par bloc. Sans écran.
 # (Une image du même nom que la figure en deviendrait le fond.)
+# PROG=programme : en essayer un autre (essai-macos.sh ; sous macOS, des fenêtres s'ouvrent un instant).
 set -u
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"; DOSSIER="$RACINE/tests/sortie/skill"
 while getopts "o:" o; do case $o in o) DOSSIER="$OPTARG";; *) exit 1;; esac; done
-mkdir -p "$DOSSIER"; DOSSIER="$(cd "$DOSSIER" && pwd)"; export RACINE DOSSIER
+mkdir -p "$DOSSIER"; DOSSIER="$(cd "$DOSSIER" && pwd)"
+PROG="${PROG:-$RACINE/bin/Geoplace}"; export RACINE DOSSIER PROG
 rm -f "${DOSSIER:?}"/bloc-*
 python3 - "$RACINE/skill" "$DOSSIER" <<'PY'
 import glob, os, re, sys
@@ -32,13 +34,13 @@ PY
 un() {
   b="${1%.*}"; d="$(mktemp -d)"
   XDG_CONFIG_HOME="$d" QT_QPA_PLATFORM=offscreen GEOPLACE_VERIFIER="$b.txt" GEOPLACE_IMAGE="$b-image.jpg" \
-    timeout 30 "$RACINE/bin/Geoplace" "$1" >/dev/null 2>&1
+    perl -e 'alarm shift; exec @ARGV' 30 "$PROG" "$1" >/dev/null 2>&1
   code=$?; rm -r "${d:?}"
   if [ $code = 0 ] && ! grep -q "n'existent pas" "$b.txt"; then echo "ok	$(basename "$1")"
   else echo "ERREUR $code	$(basename "$1")	$(sed -n '2,4p' "$b.txt" 2>/dev/null | tr '\n' ' ')"; fi
 }
 export -f un
-find "$DOSSIER" -name 'bloc-*.g[23]w' | sort | xargs -d '\n' -P 8 -I{} bash -c 'un "$1"' _ {} | sort > "$DOSSIER/resultats.tsv"
+find "$DOSSIER" -name 'bloc-*.g[23]w' | sort | tr '\n' '\0' | xargs -0 -n 1 -P "${PARALLELE:-8}" bash -c 'un "$0"' | sort > "$DOSSIER/resultats.tsv"
 grep -v '^ok' "$DOSSIER/resultats.tsv"
-bons=$(grep -c '^ok' "$DOSSIER/resultats.tsv"); total=$(wc -l < "$DOSSIER/resultats.tsv")
+bons=$(grep -c '^ok' "$DOSSIER/resultats.tsv"); total=$(grep -c . "$DOSSIER/resultats.tsv")
 echo "$bons blocs corrects sur $total"; [ "$bons" = "$total" ]
