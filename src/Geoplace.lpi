@@ -75,6 +75,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="appli/DialogueTikz.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="commun/EcritureEMF.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
@@ -176,6 +180,14 @@
       </Unit>
       <Unit>
         <Filename Value="plan/GPcurseur.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/TexteLatex.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="plan/ExportTikz.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>

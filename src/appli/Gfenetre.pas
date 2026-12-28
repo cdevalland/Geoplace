@@ -39,7 +39,7 @@ interface
 uses
 	LCLIntf, LCLType, LMessages,SysUtils,Classes,Graphics,Controls,Forms,Dialogs,StdCtrls,Menus,
 	GCconst,basetype,BaseProc,GPEimpor,Preferences, ExtCtrls, ComCtrls,
-  ToolWin, ImgList, Buttons,printers, Types, WinCompat;
+  ToolWin, ImgList, Buttons,printers, Types, WinCompat, ExportTikz, DialogueTikz;
 type
 	TFenetreFigureGeoplace = class(TForm)
 		MenuDeLaFigure: TMainMenu;
@@ -345,6 +345,7 @@ type
     CreerPrototype: TMenuItem;
     Copier: TMenuItem;
     CopieAjuster: TMenuItem;
+    ItemTikz: TMenuItem;{portage : Editer → Copier la figure en TikZ, figures du plan seulement}
     CopierRappels: TMenuItem;
     N36: TMenuItem;
     EditerTexteFigure: TMenuItem;
@@ -470,6 +471,7 @@ type
     procedure installeTitre(menu:TmenuItem);
     function figureAproposerDeSauver:boolean;
     function sauverImageSous:boolean;
+    procedure ItemTikzClick(Sender:TObject);
     function sauveFigure:boolean;
 		function sauverSous:boolean;
 		function fermetureAutorisee:boolean;
@@ -554,9 +556,13 @@ if nomLoc<>'' then begin nomCompletDeLaFigure:=nomLoc;caption:=nomLoc;
 result:=nomLoc<>'';end;
 {-----------------------------------------------------------------}
 function TfenetreFigureGeoplace.sauverImageSous:boolean;
-var reussi:boolean;nomLoc:ANSIstring;
+var reussi:boolean;nomLoc,filtre:ANSIstring;i:integer;
 begin dialogueSauverSous.DefaultExt:='jpg';
-dialogueSauverSous.Filter:=FiltreToutesCasses(GPphraseDeNumero(phrFiltreEnregistrerImage));
+filtre:=GPphraseDeNumero(phrFiltreEnregistrerImage);
+{portage : le dessin TikZ, dernier choix de la liste, n'existe que pour les figures du plan}
+if not figureDuPlan then begin i:=pos('|*.tex',filtre);
+	if i>0 then begin i:=LastDelimiter('|',copy(filtre,1,i-1));filtre:=copy(filtre,1,i-1);end;end;
+dialogueSauverSous.Filter:=FiltreToutesCasses(filtre);
 dialogueSauverSous.FilterIndex:=1;
 dialogueSauverSous.fileName:='';
 dialogueSauverSous.title:=GPphraseSansEtCommercial(phrEnregistrerUneImage);
@@ -572,6 +578,14 @@ repeat reussi:=dialogueSauverSous.execute;
 until reussi;
 result:=reussi;
 copieDialogueSauverSous:=nil;end;
+{-----------------------------------------------------------------}
+procedure TFenetreFigureGeoplace.ItemTikzClick(Sender:TObject);
+{portage : code TikZ de la figure, pour le presse-papiers}
+var largeur,hauteur:double;options:TOptionsTikz;langue:word;
+begin langue:=GPtableDesVariablesPartagees^.langueEnCours;
+GPtailleTikz(numero,largeur,hauteur);if (largeur<=0)or(hauteur<=0) then exit;
+if DemandeOptionsTikz(largeur,hauteur,langue,options) then
+	AfficheCodeTikz(GPcodeTikz(numero,options),langue);end;
 {-----------------------------------------------------------------}
 function TFenetreFigureGeoplace.figureModifiee:boolean;
 begin if figureDuPlan then result:=GPfigureModifiee(numero)<>0
@@ -636,6 +650,9 @@ begin
 {installation des phrases de titre}
 installeTitre(creer1);installeTitre(piloter1);installeTitre(Afficher1);
 installeTitre(Divers1);installeTitre(Editer1);installeTitre(Vues1);
+if ItemTikz<>nil then begin {portage : commande nouvelle, sans numéro ni phrase d'origine}
+  ItemTikz.caption:=IntituleMenuTikz(GPtableDesVariablesPartagees^.langueEnCours);
+  ItemTikz.OnClick:=ItemTikzClick;end;
 {survol des boutons de l'historique}
 BoutonHavance.hint:=GPphraseDeNumero(survolBoutonAvanceHistorique);
 BoutonHrecule.hint:=GPphraseDeNumero(survolBoutonReculeHistorique);
@@ -1034,6 +1051,9 @@ else begin
   sepAvantComplexes.visible:=false;
   sousMenuComplexes.visible:=false;
   end;
+if figureDuPlan then begin {portage}
+  ItemTikz:=TMenuItem.Create(self);
+  Editer1.Insert(Editer1.IndexOf(copieAjuster)+1,ItemTikz);end;
 installationDesTags;
 installationDesPhrasesDeMenuEtAutres;
 {chargement de la figure}
@@ -1223,7 +1243,10 @@ if GPtableDesVariablesPartagees^.versionBridee then
   ensItemEnabled:=ensItemEnabled-[cm_copierRappels,cm_copier,cm_copierAjuster];
 actualiseEnabledChef(creer1);actualiseEnabledChef(piloter1);
 actualiseEnabledChef(Afficher1);actualiseEnabledChef(Divers1);
-actualiseEnabledChef(Editer1);if not figureDuPlan then actualiseEnabledChef(vues1);
+actualiseEnabledChef(Editer1);
+if ItemTikz<>nil then begin {mêmes conditions que la copie d'image}
+  ItemTikz.visible:=copieAjuster.visible;ItemTikz.enabled:=copieAjuster.enabled;end;
+if not figureDuPlan then actualiseEnabledChef(vues1);
 actualiseChecked(divers1);
 actualiseChecked(piloter1);actualiseChecked(Afficher1);actualiseChecked(Editer1);
 panelHistorique.visible:=modeHistorique;
@@ -1245,7 +1268,7 @@ GPmetAjourPrinter;traiteMessage;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.DialogueSauverSousTypeChange(Sender: TObject);
 begin if copieDialogueSauverSous<>nil then with copiedialogueSauverSous do begin
-case filterIndex of 2:defaultExt:='svg';3:defaultExt:='emf';else defaultExt:='jpg';end;{portage : SVG ajouté}
+case filterIndex of 2:defaultExt:='svg';3:defaultExt:='emf';4:defaultExt:='tex';else defaultExt:='jpg';end;{portage : SVG ajouté}
 end;end;
 {-----------------------------------------------------------------}
 procedure TFenetreFigureGeoplace.FormMouseWheel(Sender: TObject;

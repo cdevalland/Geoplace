@@ -113,6 +113,7 @@ type PpointAdessiner=^TpointAdessiner;
        quadrillageAdapteAuChiffrage:boolean;
        chiffrageHorizontalEnBordure:boolean;
        chiffrageVerticalEnBordure:boolean;
+       pasExact1,pasExact2:real;{portage : écart entre deux graduations sur chaque axe, pour l'export TikZ}
 			 end;{600 octets}
 
 	 PdroitegradueeAdessiner=^TdroiteGradueeAdessiner;

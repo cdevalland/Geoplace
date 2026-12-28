@@ -41,6 +41,8 @@ uses
   GPctrl in 'plan/gpctrl.pas',
   GPDesFig in 'plan/GPDesFig.pas',
   GPcurseur in 'plan/GPcurseur.pas',
+  TexteLatex in 'plan/TexteLatex.pas',
+  ExportTikz in 'plan/ExportTikz.pas',
   GPDeTest in 'plan/GPDeTest.pas',
   gpdetrob in 'plan/Gpdetrob.pas',
   GPdialog in 'plan/GPdialog.pas',

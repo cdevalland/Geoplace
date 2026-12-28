@@ -53,10 +53,12 @@ Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
 - **Copie vectorielle** : *Editer → Copier image (automatique)* place dans le presse-papiers un dessin vectoriel de 150 mm de large. Collé dans un traitement de texte (LibreOffice, Word…), il reste net quel que soit l'agrandissement, à l'écran comme à l'impression. Le raccourci **Ctrl+C** fait la même copie, sauf dans une figure qui a associé une de ses commandes à cette touche.
 - **Copie ajustée** : *Editer → Copier image (copie ajustée)* garde le choix du type (vectoriel en couleur, en noir et blanc, ou image bitmap) et de la taille. Le bitmap est utile pour les logiciels qui n'acceptent pas les dessins vectoriels (logiciel de dessin, courriel…).
-- **Enregistrer une image** : *Fichier → Enregistrer une image* propose trois formats :
+- **Copie en TikZ, pour LaTeX** (figures du plan) : *Editer → Copier la figure en TikZ (LaTeX)* demande la taille du dessin, par la longueur d'une unité ou par la largeur totale, et s'il faut commenter le code. Le code s'affiche ensuite dans une fenêtre, avec un bouton pour le copier et le coller directement dans un document LaTeX. Pour n'exporter qu'une partie de la figure, utilisez d'abord *Editer → Limiter l'image*.
+- **Enregistrer une image** : *Fichier → Enregistrer une image* propose quatre formats :
   - JPG ;
   - **SVG**, l'image vectorielle du web, que lisent les navigateurs, Inkscape et les traitements de texte récents ;
-  - EMF, le format vectoriel de Windows et de Word.
+  - EMF, le format vectoriel de Windows et de Word ;
+  - **TikZ** (figures du plan), un dessin à insérer dans un document LaTeX avec `\input` : les points y gardent leur nom, chaque objet est précédé de sa phrase en commentaire, et les formules sont écrites en LaTeX. On peut donc le relire et le retoucher à la main. Les traces, l'image de fond et la barre des curseurs n'y figurent pas.
 
 ## L'aide
 
