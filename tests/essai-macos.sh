@@ -1,7 +1,8 @@
 #!/bin/bash
 # Essai de l'application macOS (diffusion/sortie/Geoplace.app) : lancement avec une figure du plan et
 # une de l'espace, puis avec des figures à curseurs (un curseur est tiré à la souris), captures d'écran,
-# réenregistrement des figures à curseurs, puis relevé des valeurs calculées de tous les exemples, comparé
+# réenregistrement des figures à curseurs, export TikZ (par le menu et le presse-papiers pour deux figures,
+# en fichier .tex pour toutes), puis relevé des valeurs calculées de tous les exemples, comparé
 # à la référence (voir releve.sh ; les figures à curseurs, que l'original ne lit pas, n'en ont pas). Résultats dans tests/sortie/macos/.
 set -u
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -35,7 +36,31 @@ for f in "$RACINE"/exemples/*/Curseurs/*; do
   else rate=1; echo "$b : ÉCART"; diff <(tr -d '\r' <"$f") <(tr -d '\r' <"$D/$b") | head; fi
 done
 
+# export TikZ par le menu Editer : options, code, bouton « Copier le code », presse-papiers
+n=0
+for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/CUBE2.G3W"; do
+  n=$((n+1)); printf vide | pbcopy
+  "$PROG" "$RACINE/$f" >"$D/tikz$n.log" 2>&1 & p=$!
+  sleep 6
+  # la commande ouvre une fenêtre modale : osascript peut attendre sa fermeture, d'où l'arrière-plan
+  delai 25 osascript -e "tell application \"System Events\" to tell (first process whose unix id is $p)" -e 'set frontmost to true' \
+    -e 'click (first menu item of menu 1 of menu bar item "Editer" of menu bar 1 whose name contains "TikZ")' -e 'end tell' >"$D/tikz$n-menu.log" 2>&1 & m=$!
+  sleep 5; screencapture -x "$D/tikz$n-options.png"
+  delai 10 osascript -e 'tell application "System Events" to key code 36' >>"$D/tikz$n-menu.log" 2>&1  # Entrée : OK
+  sleep 3; screencapture -x "$D/tikz$n-code.png"
+  delai 10 osascript -e 'tell application "System Events" to key code 36' >>"$D/tikz$n-menu.log" 2>&1  # Entrée : Copier le code
+  sleep 2; screencapture -x "$D/tikz$n-copie.png"; pbpaste >"$D/tikz$n-presse-papiers.tex"
+  if grep -q 'begin{tikzpicture}' "$D/tikz$n-presse-papiers.tex"; then echo "$f : code TikZ copié ($(wc -l <"$D/tikz$n-presse-papiers.tex") lignes)"
+  else rate=1; echo "$f : code TikZ NON COPIÉ"; cat "$D/tikz$n-menu.log"; fi
+  kill $p $m 2>/dev/null
+done
+
 . "$RACINE/tests/figures.sh"
+tikz() {  # une figure, exportée en fichier .tex
+  local s; s="$D/tex/$(relatif "$1").tex"; mkdir -p "$(dirname "$s")"
+  if GEOPLACE_IMAGE="$s" delai 30 "$PROG" "$1" >"$s.log" 2>&1 && grep -q 'end{tikzpicture}' "$s"; then rm "$s.log"; echo ok
+  else echo "ECHEC $(relatif "$1") : $(head -c 300 "$s.log" | tr '\n' ' ')"; fi
+}
 releve() {  # une figure ; affiche : résultat, figure, détail
   local rel s c d r; rel="$(relatif "$1")"; s="$D/releve/$rel.txt"; mkdir -p "$(dirname "$s")"
   GEOPLACE_RELEVE="$s" delai 20 "$PROG" "$1" >"$s.log" 2>&1; c=$?
@@ -45,7 +70,7 @@ releve() {  # une figure ; affiche : résultat, figure, détail
     case $? in 0) r=identique;; 1) r=ecarts;; *) r=echec;; esac; fi
   printf '%s\t%s\t%s\n' "$r" "$rel" "$d"
 }
-export -f releve relatif delai; export RACINE PROG D
+export -f releve relatif delai tikz; export RACINE PROG D
 RES="$D/resultats.tsv"
 # les relevés sont indépendants : trois à la fois ; inutile de tous les faire si le premier échoue
 releve "$RACINE/exemples/Plan/Exemple1Plan/MILIEUX.G2W" >"$RES"
@@ -53,4 +78,7 @@ if grep -q '^echec' "$RES"; then echo "relevé impossible"; cat "$RES"; exit 1; 
 figures | xargs -0 -n 1 -P 3 bash -c 'releve "$0"' >"$RES"
 cut -f1 "$RES" | sort | uniq -c
 grep -v '^identique' "$RES" | sort | head -60
+echo "export TikZ en fichier :"
+figures | xargs -0 -n 1 -P 3 bash -c 'tikz "$0"' | sort | uniq -c | tee "$D/tex.txt"
+if grep -q ECHEC "$D/tex.txt"; then rate=1; fi
 exit $rate
