@@ -216,7 +216,7 @@ var
 implementation
 
 const CroixOnglet='   ×';{portage : voir OngletsFiguresMouseUp}
-      VersionGeoplace='2026.12.27.2';{portage : version du programme porté (boîte À propos)}
+      VersionGeoplace='2026.12.28';{portage : version du programme porté (boîte À propos)}
 
 {$R *.lfm}
 
@@ -541,7 +541,7 @@ end;
 procedure TFenetrePrincipale.RestaureGeometrie;
 var texte:AnsiString;valeurs:array[0..4] of integer;n,p:integer;R,ecran:TRect;agrandie:boolean;
 begin
-if (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'')or(GetEnvironmentVariableUTF8('GEOPLACE_RESAUVER')<>'')
+if (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'')or(GetEnvironmentVariableUTF8('GEOPLACE_RESAUVER')<>'')or(GetEnvironmentVariableUTF8('GEOPLACE_IMAGE')<>'')
   or(GetEnvironmentVariableUTF8('GEOPLACE_AGRANDIE')='1') then begin WindowState:=wsMaximized;exit;end;
 ecran:=Screen.WorkAreaRect;
 texte:=litProprieteGeoplace('Geometrie')+',';n:=0;
@@ -1285,7 +1285,7 @@ if reussi=0 then halt(0) else halt(1);
 end;
 {-----------------------------------------------------------------}
 procedure TFenetrePrincipale.Timer1Timer(Sender: TObject);
-var filleActive:TfenetreFigureGeoplace;texteInstance:ansistring;
+var filleActive:TfenetreFigureGeoplace;texteInstance,nomImage:ansistring;ecrite:boolean;
 begin if geoplace_fermetureEnCours then exit;
 {portage : demande d'une autre instance (remplace wm_GeoplaceAGeoplaceDejaOuvert)}
 if LitMessageInstance(texteInstance) then begin
@@ -1298,6 +1298,14 @@ if (NombreDeFigures>0) and (GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')<>'') t
   timer1.enabled:=false;{relevé des valeurs calculées, voir tests/releve.sh}
   with FigureNumero(0) do
     if EcritReleve(figureDuPlan,numero,GetEnvironmentVariableUTF8('GEOPLACE_RELEVE')) then halt(0) else halt(1);
+  end;
+if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_IMAGE')<>'') then begin
+  timer1.enabled:=false;{essai des enregistrements d'image, voir tests/tikz.sh}
+  ecrite:=true;{un ou plusieurs fichiers, séparés par |}
+  for nomImage in GetEnvironmentVariable('GEOPLACE_IMAGE').Split(['|']) do with FigureNumero(0) do
+    if figureDuPlan then ecrite:=GPenregistreImageFigure(numero,Pchar(nomImage)) and ecrite
+    else ecrite:=GEenregistreImageFigure(numero,Pchar(nomImage)) and ecrite;
+  if ecrite then halt(0) else halt(1);
   end;
 if (NombreDeFigures>0) and (GetEnvironmentVariable('GEOPLACE_RESAUVER')<>'') then begin
   ResauveEtQuitte(FigureNumero(0));exit;end;{la figure ouverte au lancement, active ou non}

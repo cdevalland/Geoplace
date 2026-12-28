@@ -38,7 +38,7 @@ unit GEDesFig;
 interface
 uses LCLIntf, LCLType, LMessages,math,SysUtils,clipbrd,gcconst,Geconst,basetype,BaseProc,
 	GPbasCal,Gebascal,GEensCm,GEnumero,GEtype,GEprecon,GEconstr,GEanobj,
-	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin, SurfaceBGRA, LazUTF8;
+	GEpreDes,GEcovex0,GEtronc,GEcovex2,Graphics,GPGEimpor,gectexpr, Types, WinCompat, SurfaceSVG, SurfaceDessin, SurfaceBGRA, LazUTF8, TikzCommun;
 
 const echelleMin:real=1E-10;echelleMax:real=1E+10;
 type {** types pour le dessin définitif **}
@@ -217,6 +217,9 @@ function glisseFigure(fig:PfigureGeospace;dx,dy:real):boolean;
 function vuePrecedente(fig:PfigureGeospace):boolean;
 function vueSuivante(fig:PfigureGeospace):boolean;
 function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;export;
+{portage : dessin TikZ pour LaTeX. Dimensions, en unités du repère Rxyz, de la partie à copier, et code}
+procedure GEtailleTikz(numFig:integer;var largeur,hauteur:double);
+function GEcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
 procedure GEmetAjourFenetre(numFig:integer);export;
 
 var coinGaucheImpressionCopie,coinHautImpressionCopie:integer;
@@ -224,7 +227,7 @@ var coinGaucheImpressionCopie,coinHautImpressionCopie:integer;
 const typ_curseur=17;{portage : curseur d'une variable, dans la zone des affichages}
 
 implementation
-uses GEcurseur;
+uses GEcurseur,ExportTikzEspace;
 const typ_point=1;
 			typ_ligne=2;
 			typ_cercle=3;
@@ -2869,6 +2872,29 @@ result:=S.EnregistreImage(strpas(NomFichImage),0);
 S.Free;
 end;end;
 {-----------------------------------------------------------------}
+function enregistreTikz(fig:PfigureGeospace;NomFichImage:Pchar):boolean;
+{portage : la figure n'est pas redessinée, ExportTikzEspace lit les objets préparés pour le dessin}
+begin with fig^ do begin
+copieEnCours:=true;calculeCadresEcran(fig);{cadres limités à la partie à copier}
+result:=EcritTikzEspace(fig,strpas(NomFichImage));
+copieEnCours:=false;calculeCadresEcran(fig);
+end;end;
+{-----------------------------------------------------------------}
+procedure GEtailleTikz(numFig:integer;var largeur,hauteur:double);
+var fig:PfigureGeospace;
+begin fig:=tableDesFigures[numFig];calculeCadreImpressionCopie(fig);
+with fig^ do begin copieEnCours:=true;calculeCadresEcran(fig);
+with PblocDessin(blocAdessiner)^.cadreGraphique do begin
+	largeur:=(right-left)/coefReelsPixels;hauteur:=(bottom-top)/coefReelsPixels;end;
+copieEnCours:=false;calculeCadresEcran(fig);end;end;
+{-----------------------------------------------------------------}
+function GEcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
+var fig:PfigureGeospace;
+begin fig:=tableDesFigures[numFig];calculeCadreImpressionCopie(fig);
+with fig^ do begin copieEnCours:=true;calculeCadresEcran(fig);
+result:=CodeTikzEspace(fig,options);
+copieEnCours:=false;calculeCadresEcran(fig);end;end;
+{-----------------------------------------------------------------}
 function GEenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
 var suff:mot;
 begin with tableDesFigures[numFig]^,GPtableDesVariablesPartagees^ do begin
@@ -2878,6 +2904,8 @@ if suff='.JPG' then begin remplitBitmapImpressionCopie(PblocDessin(blocAdessiner
 	result:=enregistreImageJpegFigureGeoplace(NomFichImage);end
 else if (suff='.SVG')or(suff='.EMF') then {portage : SVG, ou EMF écrit par EcritureEMF}
 	result:=enregistreImageVectorisee(tableDesFigures[numFig],NomFichImage)
+else if suff='.TEX' then {portage : dessin TikZ pour LaTeX}
+	result:=enregistreTikz(tableDesFigures[numFig],NomFichImage)
 else result:=false;
 end;end;
 {-----------------------------------------------------------------}

@@ -1691,7 +1691,7 @@ comme nouveau texte de la figure}
 	phrHauteurDessinTropGrande:P:='Die Höhe des Textes ist zu gross.';
   phrEnregistrerUneImage:P:='Als &Bild Speichern';
 	phrFiltreEnregistrerImage:
-  P:='Punktweise und ziped (*.jpg)|*.jpg|Vektorgrafik SVG (*.svg)|*.svg|Windows-Metadatei EMF (*.emf)|*.emf';
+  P:='Punktweise und ziped (*.jpg)|*.jpg|Vektorgrafik SVG (*.svg)|*.svg|Windows-Metadatei EMF (*.emf)|*.emf|TikZ-Zeichnung für LaTeX (*.tex)|*.tex';
 
 {Pour GP0}
   PhrGP0DessinPassif:P:='GEOPLAN'+chr(13)+'PASSIVE'+chr(13)+'ZEICHNUNG';

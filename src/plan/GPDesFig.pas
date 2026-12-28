@@ -36,7 +36,7 @@ unit GPDesFig;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 interface
-uses LCLIntf, LCLType, LMessages,math,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,
+uses LCLIntf, LCLType, LMessages,math,SysUtils,graphics,GCconst,GPconst,baseType,BaseProc,GPpreDes,ExportTikz, TikzCommun,
 clipbrd,{provisoire}
 	Arbana,Desexp,Destext,GPbasCal,Gpenscm,GPnumero,GPType,GPconstr,GPctExpr,fenExpr, Types, WinCompat, SurfaceSVG, SurfaceDessin;
 
@@ -92,6 +92,9 @@ procedure metAjourFenetre(fig:PfigureGeoplan);
 procedure actualiseCouleur(fig:PfigureGeoplan;numObj:byte);
 procedure dessineFigureDansBitmapAdessiner(fig:PfigureGeoplan);
 function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;export;
+{portage : dessin TikZ pour LaTeX. Dimensions, en unités de Roxy, de la partie à copier, et code}
+procedure GPtailleTikz(numFig:integer;var largeur,hauteur:double);
+function GPcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
 procedure GPmetAjourFenetre(numFig:integer);export;
 
 implementation
@@ -400,6 +403,7 @@ if Achiffrer then begin
 	if ((Xmin<0)and(Xmax>0))or quadrillageAdapteAuChiffrage then
   	indicationsChiffreesSurAxe(XV2,YV2,Ymin,Ymax);
 end;
+pasExact1:=pasGR1;pasExact2:=pasGR2;
 if not quadrillageAdapteAuchiffrage and((abs(pasGR1)<1E-10)or(abs(pasGR2)<1E-10)) then exit;
 Xmin:=Xmin/pasGR1;Xmax:=Xmax/pasGR1;Ymin:=Ymin/pasGR2;Ymax:=Ymax/pasGR2;
 XV1:=XV1*pasGr1;YV1:=YV1*pasGr1;{écart entre 2 graduations /oxy}
@@ -1102,6 +1106,29 @@ result:=S.EnregistreImage(strpas(NomFichImage),0);
 S.Free;
 end;end;
 {-----------------------------------------------------------------}
+function enregistreTikz(fig:PfigureGeoplan;NomFichImage:Pchar):boolean;
+{portage : la figure n'est pas redessinée, ExportTikz lit les objets préparés pour le dessin}
+begin with fig^ do begin
+copieEnCours:=true;calculeCadresEcran(fig);{cadres limités à la partie à copier}
+result:=EcritTikz(fig,strpas(NomFichImage));
+copieEnCours:=false;calculeCadresEcran(fig);
+end;end;
+{-----------------------------------------------------------------}
+procedure GPtailleTikz(numFig:integer;var largeur,hauteur:double);
+var fig:PfigureGeoplan;
+begin fig:=tableDesFigures[numFig];calculeCadreImpressionCopie(fig);
+with fig^ do begin copieEnCours:=true;calculeCadresEcran(fig);
+with PblocDessin(blocAdessiner)^.cadreGraphique do begin
+	largeur:=(right-left)/uXecr;hauteur:=(bottom-top)/uXecr;end;
+copieEnCours:=false;calculeCadresEcran(fig);end;end;
+{-----------------------------------------------------------------}
+function GPcodeTikz(numFig:integer;const options:TOptionsTikz):ansistring;
+var fig:PfigureGeoplan;
+begin fig:=tableDesFigures[numFig];calculeCadreImpressionCopie(fig);
+with fig^ do begin copieEnCours:=true;calculeCadresEcran(fig);
+result:=CodeTikz(fig,options);
+copieEnCours:=false;calculeCadresEcran(fig);end;end;
+{-----------------------------------------------------------------}
 function GPenregistreImageFigure(numFig:integer;NomFichImage:Pchar):boolean;
 var suff:mot;
 begin with tableDesFigures[numFig]^,tableDesVariablesPartagees^ do begin
@@ -1111,6 +1138,8 @@ if suff='.JPG' then begin remplitBitmapImpressionCopie(PblocDessin(blocAdessiner
 	result:=enregistreImageJpegFigureGeoplace(NomFichImage);end
 else if (suff='.SVG')or(suff='.EMF') then {portage : SVG, ou EMF écrit par EcritureEMF}
 	result:=enregistreImageVectorisee(tableDesFigures[numFig],NomFichImage)
+else if suff='.TEX' then {portage : dessin TikZ pour LaTeX}
+	result:=enregistreTikz(tableDesFigures[numFig],NomFichImage)
 else result:=false;
 end;end;
 {-----------------------------------------------------------------}
