@@ -11,7 +11,8 @@
   (plantage) ne bloque pas les lancements suivants.
 
   La variable d'environnement GEOPLACE_INSTANCE_UNIQUE=0 désactive le mécanisme
-  (tests automatiques lancés pendant qu'une autre instance est ouverte). }
+  (tests automatiques lancés pendant qu'une autre instance est ouverte), de même que
+  GEOPLACE_VERIFIER (unité Verification). }
 unit InstanceUnique;
 
 {$mode objfpc}{$H+}
@@ -26,7 +27,7 @@ procedure ArreteServeurInstance;
 
 implementation
 
-uses Classes, SysUtils, AdvancedIPC;
+uses Classes, SysUtils, AdvancedIPC, Verification;
 
 const
   IdentifiantServeur = 'Geoplace';
@@ -37,7 +38,7 @@ var
 
 function MecanismeActif: Boolean;
 begin
-  Result := GetEnvironmentVariable('GEOPLACE_INSTANCE_UNIQUE') <> '0';
+  Result := (GetEnvironmentVariable('GEOPLACE_INSTANCE_UNIQUE') <> '0') and not VerificationActive;
 end;
 
 function AutreInstanceActive: Boolean;

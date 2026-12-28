@@ -98,6 +98,16 @@ Chaque objet est précédé, en commentaire, de la phrase qui le définit dans G
 
 Une figure de l'espace est exportée dans la position où on la voit. Les traces, l'image de fond et la barre des curseurs ne sont pas exportées.
 
+## Créer une figure avec une IA
+
+Une figure Géoplace est un texte en français : `c cercle de centre O passant par A`. Une IA (Claude, ChatGPT, Gemini…) peut donc l'écrire. Le dossier [skill](skill/SKILL.md) lui donne les phrases reconnues, les règles à respecter, huit figures modèles et des conseils pour la classe.
+
+1. Donner à l'IA l'adresse `https://raw.githubusercontent.com/cdevalland/Geoplace/main/skill/SKILL.md`, ou les quatre fichiers du dossier si elle ne sait pas lire une adresse.
+2. Décrire la figure voulue : « une figure sur le théorème de Thalès, avec un curseur et les trois rapports affichés ».
+3. Ouvrir le fichier obtenu, ou coller le texte dans *Editer → Editer texte figure*, puis *Exécuter*.
+
+Une IA installée sur l'ordinateur, comme Claude Code, peut en plus faire vérifier la figure par Géoplace, corriger ses erreurs et regarder le dessin avant de la livrer. Dans tous les cas, relire la figure avant de l'utiliser en classe : une phrase acceptée n'est pas forcément une propriété juste.
+
 ## L'aide
 
 - **L'aide d'origine s'ouvre de nouveau.** Elle était au format WinHelp, que Windows ne lit plus depuis Windows Vista. Elle a été convertie en pages web, qui s'ouvrent dans le navigateur, depuis le menu *Aide* et depuis le bouton *Aide* des boîtes de dialogue.

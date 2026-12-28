@@ -191,6 +191,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="commun/Verification.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="plan/ExportTikz.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>

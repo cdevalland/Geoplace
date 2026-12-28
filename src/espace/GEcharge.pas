@@ -39,7 +39,7 @@ interface
 uses LCLIntf, LCLType, LMessages,SysUtils,Graphics,gcconst,Geconst,basetype,BaseProc,
 		 GPbasCal,GEtype,GEconstr,GEpreDes,GEDesFig,GEpremob,GElibre,GEexeCom,
 		 geCtexpr,geCtrl,gEAtome,GEcreobj,gEExeTex,GEclose,GEfrigo,GEcovex2,
-		 GEmenu,GEmodele,GPGEimpor,GEmaillage, Types, WinCompat;
+		 GEmenu,GEmodele,GPGEimpor,GEmaillage, Types, WinCompat, Verification;
 
 procedure previentFigureAdupliquer(fig:PfigureGeospace);export;
 procedure initFigure(fig:PfigureGeospace);
@@ -153,6 +153,7 @@ executerPhrasesDifferees:=false;
 if fichierLu then codeErreur:=executeTexteFigure(fig,texteFigure,2);
 executerPhrasesDifferees:=true;
 if fichierLu then result:=codeErreur else result:=2000;
+if VerificationActive and (result<>0) then TermineVerification(1+ord(not fichierLu),nil);{portage}
 if codeErreur<>0 then begin disposeDessinTournable(dessinTournable);
 	disposeBlocDessin(blocAdessiner);
 	newDessinTournable(dessinTournable);newBlocDessin(blocAdessiner);

@@ -69,11 +69,14 @@ chmod -R a-x+X "$APPDIR/usr/share/geoplace/aide"
 # DEPLOY_PLATFORM_THEMES : greffon de thème GTK de Qt, pour les dialogues natifs du bureau (ouvrir,
 # enregistrer) comme avec le Qt du système ; sans lui, Qt affiche ses propres dialogues, en anglais, lents
 # et qui écrivent dans ~/.config/QtProject.conf.
+# EXTRA_PLATFORM_PLUGINS : affichage sans écran, pour vérifier une figure sans ouvrir de fenêtre
+# (QT_QPA_PLATFORM=offscreen, voir skill/SKILL.md).
 cd "$SORTIE"
 rm -f Geoplace-x86_64.AppImage
 QMAKE="$(command -v qmake6 || command -v qmake)" \
 APPIMAGE_EXTRACT_AND_RUN=1 \
 DEPLOY_PLATFORM_THEMES=1 \
+EXTRA_PLATFORM_PLUGINS=libqoffscreen.so \
 OUTPUT=Geoplace-x86_64.AppImage \
   "$OUTILS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
     --executable "$RACINE/bin/Geoplace" \

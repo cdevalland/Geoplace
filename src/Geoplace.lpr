@@ -12,6 +12,7 @@ uses
   SysUtils, LazUTF8,
   InstanceUnique in 'appli/InstanceUnique.pas',
   Releve in 'appli/Releve.pas',
+  Verification in 'commun/Verification.pas',
   SurfaceDessin in 'commun/SurfaceDessin.pas',
   SurfaceBGRA in 'commun/SurfaceBGRA.pas',
   EcritureEMF in 'commun/EcritureEMF.pas',
@@ -168,6 +169,7 @@ if AutreInstanceActive then begin
     if EnvoieAAutreInstance('') then exit;end;
 	end;
 if not (AppInitialized in Application.Flags) then Application.Initialize;{déjà fait sous Windows (GPfenMer)}
+DetourneErreurs;{voir Verification}
 Application.Title:='Géoplace';{portage : nom du programme porté (barre des tâches)}
 Application.CreateForm(TFenetrePrincipale, FenetrePrincipale);
   Application.Run;end.

@@ -137,3 +137,9 @@ tests/tikz.sh -f Exemple1Plan  # une partie seulement
 Chaque figure est exportée en `.tex` et en `.jpg`, le `.tex` est compilé dans un document LaTeX en français, et une planche `DOSSIER/<figure>.png` met côte à côte l'image de Géoplace (cadre rouge) et celle de LaTeX (cadre bleu). Options : `-f`, `-d`, `-o` comme ci-dessus (`tests/sortie/tikz` par défaut), `-m lualatex` pour changer de moteur. TeX Live est nécessaire. Les parties peuvent être lancées en même temps, avec des dossiers différents. La taille de la fenêtre, donc du dessin, peut varier un peu d'un lancement à l'autre.
 
 L'export passe par la variable d'environnement `GEOPLACE_IMAGE=fichier` (ou plusieurs, séparés par `|`) : la figure ouverte au lancement est enregistrée comme par « Enregistrer une image », puis le programme s'arrête.
+
+## Exemples du skill
+
+`tests/skill.sh` fait vérifier par Géoplace chaque bloc de phrases et chaque figure modèle du dossier `skill/` (environ 15 secondes, sans écran). À relancer après toute modification de ces fichiers ou de la lecture du texte des figures.
+
+Il utilise le mode vérification du programme (unité `Verification`) : `GEOPLACE_VERIFIER=rapport.txt` écrit les messages d'erreur dans un rapport au lieu d'ouvrir une fenêtre, puis arrête le programme.

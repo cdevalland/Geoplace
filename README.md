@@ -22,6 +22,12 @@ La licence CeCILL est compatible avec la GNU GPL (article 5.3.4).
 
 Aucune installation n'est nécessaire. Détails (systèmes compatibles, intégration au menu, premier lancement) : [diffusion/LISEZMOI.md](diffusion/LISEZMOI.md).
 
+## Créer des figures avec une IA
+
+Le dossier [skill](skill/SKILL.md) apprend à une IA à écrire une figure Géoplace d'après une demande en français. Donner à l'IA ce lien, puis décrire la figure voulue :
+
+<https://raw.githubusercontent.com/cdevalland/Geoplace/main/skill/SKILL.md>
+
 ## Compiler
 
 Voir [COMPILATION.md](COMPILATION.md). Une seule étape préalable : installer le paquet BGRABitmap dans Lazarus.
