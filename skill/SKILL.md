@@ -152,22 +152,56 @@ A0 affichage du texte: Longueur du côté : $rval(AB,2)$n cm
 
 ## Vérifier
 
-Géoplace, à partir de la version 2026.12.29, vérifie une figure sans intervention et écrit un rapport :
+Géoplace, à partir de la version 2026.12.29, vérifie une figure sans intervention et écrit un rapport. Il faut pour cela pouvoir lancer des programmes sur l'ordinateur de l'utilisateur ; sinon, passer à « Sans Géoplace », à la fin de cette partie.
+
+### Trouver Géoplace
+
+Géoplace fonctionne sans installation : l'utilisateur l'a rangé où il voulait. Chercher dans cet ordre, et s'arrêter dès qu'il est trouvé :
+
+1. le chemin donné par l'utilisateur, ou déjà utilisé dans la conversation ;
+2. les endroits habituels, avec la commande ci-dessous ;
+3. sinon, **demander à l'utilisateur** où se trouve Géoplace, ou s'il veut le [télécharger](https://github.com/cdevalland/Geoplace/releases/latest). Ne pas fouiller tout le disque, ne rien télécharger sans son accord.
+
+S'il y en a plusieurs, prendre le plus récent. Dire à l'utilisateur lequel a été utilisé.
 
 ```sh
-# Linux (Geoplace-x86_64.AppImage) ; la première variable évite d'ouvrir une fenêtre
-QT_QPA_PLATFORM=offscreen GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg ./Geoplace-x86_64.AppImage figure.g2w
+# Linux : le premier chemin est celui du menu des applications (integrer-geoplace.sh)
+ls ~/.local/share/geoplace/Geoplace.AppImage 2>/dev/null
+find . ~/Téléchargements ~/Downloads ~/Bureau ~/Desktop ~/Documents ~/Applications -maxdepth 3 -iname 'Geoplace*.AppImage' 2>/dev/null
 ```
 
 ```sh
-# macOS (Terminal), Géoplace étant dans le dossier Applications ; sa fenêtre s'ouvre un instant
-GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg /Applications/Geoplace.app/Contents/MacOS/Geoplace figure.g2w
+# macOS
+ls -d /Applications/Geoplace.app ~/Applications/Geoplace.app ~/Downloads/Geoplace.app ~/Desktop/Geoplace.app 2>/dev/null
 ```
 
 ```powershell
 # Windows (PowerShell)
+$dossiers = ".", "$HOME\Downloads", [Environment]::GetFolderPath("Desktop"), [Environment]::GetFolderPath("MyDocuments")
+Get-ChildItem $dossiers -Filter Geoplace.exe -Recurse -Depth 3 -ErrorAction SilentlyContinue | Select-Object FullName, LastWriteTime
+```
+
+### Lancer la vérification
+
+Remplacer le chemin de la première ligne par celui qui a été trouvé.
+
+```sh
+# Linux ; QT_QPA_PLATFORM=offscreen évite d'ouvrir une fenêtre
+geoplace="$HOME/.local/share/geoplace/Geoplace.AppImage"
+QT_QPA_PLATFORM=offscreen GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg "$geoplace" figure.g2w
+```
+
+```sh
+# macOS (Terminal) ; la fenêtre de Géoplace s'ouvre un instant
+geoplace="/Applications/Geoplace.app/Contents/MacOS/Geoplace"
+GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg "$geoplace" figure.g2w
+```
+
+```powershell
+# Windows (PowerShell)
+$geoplace = "$HOME\Downloads\Geoplace\Geoplace.exe"
 $env:GEOPLACE_VERIFIER="rapport.txt"; $env:GEOPLACE_IMAGE="apercu.jpg"
-Start-Process -Wait .\Geoplace.exe figure.g2w
+Start-Process -Wait $geoplace figure.g2w
 ```
 
 Le programme s'arrête seul en une ou deux secondes ; prévoir une limite de 30 s. S'il ouvre une fenêtre et y reste, la version est trop ancienne.
@@ -179,7 +213,7 @@ Le programme s'arrête seul en une ou deux secondes ; prévoir une limite de 30 
 - Regarder l'image : cadrage, noms qui se chevauchent, textes coupés. Elle montre la position de départ ; changer un `Objet libre` pour en essayer d'autres.
 - `GEOPLACE_IMAGE="apercu.jpg|figure.tex"` produit aussi le code TikZ (`.svg` et `.emf` sont possibles).
 
-Sans Géoplace : relire chaque ligne en la comparant à la liste des phrases, et dire à l'utilisateur que la figure n'a pas été essayée. S'il obtient la fenêtre « Phrase incorrecte », lui demander la ligne affichée.
+**Sans Géoplace** : relire chaque ligne en la comparant à la liste des phrases, et dire à l'utilisateur que la figure n'a pas été essayée. S'il obtient la fenêtre « Phrase incorrecte », lui demander la ligne affichée.
 
 ## Erreurs fréquentes
 
