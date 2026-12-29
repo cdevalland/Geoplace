@@ -159,6 +159,11 @@ Géoplace, à partir de la version 2026.12.29, vérifie une figure sans interven
 QT_QPA_PLATFORM=offscreen GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg ./Geoplace-x86_64.AppImage figure.g2w
 ```
 
+```sh
+# macOS (Terminal), Géoplace étant dans le dossier Applications ; sa fenêtre s'ouvre un instant
+GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg /Applications/Geoplace.app/Contents/MacOS/Geoplace figure.g2w
+```
+
 ```powershell
 # Windows (PowerShell)
 $env:GEOPLACE_VERIFIER="rapport.txt"; $env:GEOPLACE_IMAGE="apercu.jpg"
