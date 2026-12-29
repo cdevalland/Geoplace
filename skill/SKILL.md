@@ -201,7 +201,8 @@ GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg "$geoplace" figure.g2w
 # Windows (PowerShell)
 $geoplace = "$HOME\Downloads\Geoplace\Geoplace.exe"
 $env:GEOPLACE_VERIFIER="rapport.txt"; $env:GEOPLACE_IMAGE="apercu.jpg"
-Start-Process -Wait $geoplace figure.g2w
+$p = Start-Process -Wait -PassThru $geoplace figure.g2w
+$p.ExitCode   # code de résultat, expliqué ci-dessous
 ```
 
 Le programme s'arrête seul en une ou deux secondes ; prévoir une limite de 30 s. S'il ouvre une fenêtre et y reste, la version est trop ancienne.
