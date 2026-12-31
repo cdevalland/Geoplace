@@ -48,7 +48,10 @@ cp -R "$RACINE/interesp" "$APP/Contents/Resources/Interesp"
 cp -R "$RACINE/aide" "$APP/Contents/Resources/aide"
 cp "$RACINE/Licence_CeCILL_V2.1-fr.txt" "$APP/Contents/Resources/"
 ICONES="$(mktemp -d)/geoplace.iconset"; mkdir "$ICONES"
-for t in 16 32 128; do sips -z $t $t "$RACINE/diffusion/linux/geoplace-128.png" --out "$ICONES/icon_${t}x${t}.png" >/dev/null; done
+# images fournies telles quelles ; pas de 512 ni de 1024 points, le logo n'en fait que 256
+for i in 16x16:-16 16x16@2x:-32 32x32:-32 32x32@2x:-64 128x128:-128 128x128@2x: 256x256:; do
+  cp "$RACINE/diffusion/linux/geoplace${i#*:}.png" "$ICONES/icon_${i%%:*}.png"
+done
 iconutil -c icns -o "$APP/Contents/Resources/geoplace.icns" "$ICONES"
 VERSION="$(sed -n "s/.*VersionGeoplace='\([0-9.]*\)'.*/\1/p" "$RACINE/src/appli/GfenPrin.pas")"
 # pas de NSPrincipalClass : la LCL crée alors sa propre classe (TCocoaApplication) ; avec

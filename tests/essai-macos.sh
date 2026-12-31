@@ -2,7 +2,7 @@
 # Essai de l'application macOS (diffusion/sortie/Geoplace.app) : lancement avec une figure du plan et
 # une de l'espace, puis avec des figures à curseurs (un curseur est tiré à la souris), captures d'écran,
 # réenregistrement des figures à curseurs, export TikZ (par le menu et le presse-papiers pour deux figures,
-# en fichier .tex pour toutes), image de fond,
+# en fichier .tex pour toutes), icône, image de fond,
 # mode vérification (tous les exemples du skill : skill.sh), puis relevé des valeurs calculées de tous les exemples, comparé
 # à la référence (voir releve.sh ; les figures à curseurs, que l'original ne lit pas, n'en ont pas). Résultats dans tests/sortie/macos/.
 set -u
@@ -59,6 +59,19 @@ for f in "exemples/Plan/Exemple1Plan/MILIEUX.G2W" "exemples/Espace/BasesEspace/C
   else rate=1; echo "$f : code TikZ NON COPIÉ"; cat "$D/tikz$n-menu.log"; fi
   kill $p $m 2>/dev/null
 done
+
+# icône : images contenues dans l'application, icône donnée par le système, fenêtre du Finder
+APP="$RACINE/diffusion/sortie/Geoplace.app"; mkdir -p "$D/icone"
+iconutil -c iconset -o "$D/icone/geoplace.iconset" "$APP/Contents/Resources/geoplace.icns"
+n=$(ls "$D/icone/geoplace.iconset" | grep -c png); echo "icône : $n images"; [ "$n" -ge 7 ] || { rate=1; echo "icône : ECHEC, 7 images attendues"; }
+swift - "$APP" "$D/icone/systeme.png" <<'SWIFT' || { rate=1; echo "icône : ECHEC, non lue par le système"; }
+import AppKit
+let i = NSWorkspace.shared.icon(forFile: CommandLine.arguments[1])
+var r = NSRect(x: 0, y: 0, width: 256, height: 256)
+let c = i.cgImage(forProposedRect: &r, context: nil, hints: nil)!
+try NSBitmapImageRep(cgImage: c).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
+SWIFT
+open -R "$APP"; sleep 5; screencapture -x "$D/icone/finder.png"
 
 # image de fond du plan : un carré orange de 200 pixels, attendu à l'écran et dans l'image enregistrée
 mkdir -p "$D/fond"
