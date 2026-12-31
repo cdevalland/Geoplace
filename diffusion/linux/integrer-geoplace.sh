@@ -26,7 +26,7 @@ actualise() {  # bases du menu, des types de fichiers et des icônes (outils fac
 }
 
 if [ "${1:-}" = "--retirer" ]; then
-  rm -f "$DESKTOP" "$MIME" "$ICONES/32x32/apps/geoplace.png" "$ICONES/128x128/apps/geoplace.png"
+  rm -f "$DESKTOP" "$MIME" "$ICONES"/*/apps/geoplace.png
   rm -rf "$DOSSIER"
   LISTE="${XDG_CONFIG_HOME:-$HOME/.config}/mimeapps.list"  # programme par défaut des figures
   [ -f "$LISTE" ] && sed -i '/geoplace\.desktop/d' "$LISTE"
@@ -48,9 +48,12 @@ chmod +x "$APPIMAGE"
 #    (--appimage-extract fonctionne sans FUSE)
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 ( cd "$TMP" && "$APPIMAGE" --appimage-extract 'usr/share/*' >/dev/null && "$APPIMAGE" --appimage-extract '*.desktop' >/dev/null )
-mkdir -p "$ICONES/32x32/apps" "$ICONES/128x128/apps" "$(dirname "$MIME")" "$(dirname "$DESKTOP")"
-cp "$TMP/squashfs-root/usr/share/icons/hicolor/32x32/apps/geoplace.png" "$ICONES/32x32/apps/"
-cp "$TMP/squashfs-root/usr/share/icons/hicolor/128x128/apps/geoplace.png" "$ICONES/128x128/apps/"
+mkdir -p "$(dirname "$MIME")" "$(dirname "$DESKTOP")"
+for icone in "$TMP"/squashfs-root/usr/share/icons/hicolor/*/apps/geoplace.png; do  # toutes les tailles fournies
+  taille="$(basename "$(dirname "$(dirname "$icone")")")"
+  mkdir -p "$ICONES/$taille/apps"
+  cp "$icone" "$ICONES/$taille/apps/"
+done
 cp "$TMP/squashfs-root/usr/share/mime/packages/geoplace.xml" "$MIME"
 sed "s|^Exec=.*|Exec=\"$APPIMAGE\" %f|; s|^TryExec=.*||" "$TMP/squashfs-root/geoplace.desktop" > "$DESKTOP"
 

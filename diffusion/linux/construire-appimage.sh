@@ -46,10 +46,12 @@ fi
 
 # 3. dossier de l'AppImage
 APPDIR="$SORTIE/AppDir"
-rm -rf "$APPDIR"; mkdir -p "$APPDIR/usr/share/icons/hicolor/32x32/apps" \
-  "$APPDIR/usr/share/icons/hicolor/128x128/apps" "$APPDIR/usr/share/mime/packages"
-cp "$LINUX/geoplace.png" "$APPDIR/usr/share/icons/hicolor/32x32/apps/geoplace.png"
-cp "$LINUX/geoplace-128.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/geoplace.png"
+rm -rf "$APPDIR"; mkdir -p "$APPDIR/usr/share/mime/packages"
+for t in 16 24 32 48 64 128 256; do  # icônes (diffusion/fabriquer-icones.py) ; geoplace.png fait 256 points
+  mkdir -p "$APPDIR/usr/share/icons/hicolor/${t}x$t/apps"
+  source="$LINUX/geoplace-$t.png"; [ $t = 256 ] && source="$LINUX/geoplace.png"
+  cp "$source" "$APPDIR/usr/share/icons/hicolor/${t}x$t/apps/geoplace.png"
+done
 cp "$LINUX/geoplace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplace.xml"
 # figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplace/exemples)
 mkdir -p "$APPDIR/usr/share/geoplace"

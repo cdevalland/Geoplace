@@ -40,7 +40,7 @@ Si l'AppImage ne démarre pas sur un système ancien (Ubuntu 20.04, Debian 11), 
 - **Version de la libc** : l'AppImage fonctionne sur les systèmes au moins aussi récents que celui de la construction. Construite sous Linux Mint 22 / Ubuntu 24.04 (glibc 2.39) : Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 40 et plus récents. Pour des systèmes plus anciens, construire sur un système plus ancien.
 - **X11** : le greffon Wayland de Qt n'est pas inclus ; sur un bureau Wayland, le programme passe par XWayland.
 - **Dialogues d'ouverture et d'enregistrement** : ceux de GTK 3 (greffon de thème `gtk3` de Qt, inclus avec GTK). Ils sont choisis par Qt sur les bureaux GNOME, Cinnamon, MATE, Xfce… ; sur KDE, Qt affiche ses propres dialogues. Leurs boutons « Open » et « Cancel » restent en anglais, comme avec `bin/` : le programme ne charge pas les traductions de Qt.
-- Icône : celle de la version d'origine (32×32, logo CREEM), agrandie à 128×128.
+- Icône : dessinée d'après le logo du CREEM (`logo/creem.gif`), de 16 à 256 points, par `diffusion/fabriquer-icones.py` (à relancer seulement si le logo change).
 
 ### Vérifié (08/11/2026)
 

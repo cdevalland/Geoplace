@@ -18,7 +18,7 @@ Version 2026.12.29, sous licence libre CeCILL 2.1, comme l'original.
 
 - **Linux** : un seul fichier, `Geoplace-x86_64.AppImage`, à rendre exécutable puis à lancer, sans installation. Un script facultatif, `integrer-geoplace.sh`, ajoute Géoplace au menu des applications et fait ouvrir les figures `.g2w` et `.g3w` d'un double-clic.
 - **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, pour les Windows 64 bits (tous les Windows actuels).
-- **macOS** : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.28-macos-essai1) pour les Mac à puce Apple (M1 ou plus récent), pas encore validée par des utilisateurs. La page de téléchargement explique l'installation et les essais à faire.
+- **macOS** : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.29-macos-essai1) pour les Mac à puce Apple (M1 ou plus récent), pas encore validée par des utilisateurs. La page de téléchargement explique l'installation et les essais à faire.
 
 Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
@@ -102,11 +102,48 @@ Une figure de l'espace est exportée dans la position où on la voit. Les traces
 
 Une figure Géoplace est un texte en français : `c cercle de centre O passant par A`. Une IA (Claude, ChatGPT, Gemini…) peut donc l'écrire. Le dossier [skill](skill/SKILL.md) lui donne les phrases reconnues, les règles à respecter, huit figures modèles et des conseils pour la classe.
 
-1. Donner à l'IA l'adresse `https://raw.githubusercontent.com/cdevalland/Geoplace/main/skill/SKILL.md`, ou les quatre fichiers du dossier si elle ne sait pas lire une adresse.
-2. Décrire la figure voulue : « une figure sur le théorème de Thalès, avec un curseur et les trois rapports affichés ».
-3. Ouvrir le fichier obtenu, ou coller le texte dans *Editer → Editer texte figure*, puis *Exécuter*.
+Il suffit de copier l'une des demandes ci-dessous et de remplacer la description par celle de la figure voulue. Plus elle est précise (ce que l'élève déplace, ce qui s'affiche, ce qu'une touche révèle), meilleur est le résultat.
 
-Une IA installée sur l'ordinateur, comme Claude Code, peut en plus faire vérifier la figure par Géoplace, corriger ses erreurs et regarder le dessin avant de la livrer. Dans tous les cas, relire la figure avant de l'utiliser en classe : une phrase acceptée n'est pas forcément une propriété juste.
+### Avec une IA en ligne
+
+Une IA utilisée dans le navigateur (ChatGPT, Claude, Gemini…) écrit la figure, mais ne peut pas ouvrir Géoplace pour l'essayer. Exemple dans le plan :
+
+```text
+Lis https://raw.githubusercontent.com/cdevalland/Geoplace/main/skill/SKILL.md
+et les fichiers qu'il indique, puis crée une figure Géoplace du plan :
+un rectangle ABCD de périmètre 12 dont un curseur règle la longueur x = AB.
+Affiche les deux dimensions, le périmètre et l'aire. À côté, place le point M
+de coordonnées (x ; aire). La touche S montre ou cache la courbe de l'aire en
+fonction de x. L'élève doit trouver pour quelle valeur de x l'aire est maximale.
+Donne-moi le fichier .g2w, ou le texte de la figure à copier.
+```
+
+Ouvrir ensuite le fichier obtenu, ou coller le texte dans *Editer → Editer texte figure*, puis *Exécuter*. Si la fenêtre « Phrase incorrecte » apparaît, recopier à l'IA la ligne affichée : elle la corrigera. Si l'IA ne sait pas lire une adresse, lui joindre les quatre fichiers du dossier [skill](skill).
+
+### Avec une IA installée sur l'ordinateur
+
+Une IA qui peut lancer des programmes, comme Claude Code, fait vérifier la figure par Géoplace (version 2026.12.29 ou plus récente), corrige ses erreurs et regarde le dessin avant de la livrer. Exemple dans l'espace :
+
+```text
+Lis https://raw.githubusercontent.com/cdevalland/Geoplace/main/skill/SKILL.md
+et les fichiers qu'il indique, puis crée une figure Géoplace de l'espace :
+un cylindre inscrit dans une sphère de rayon 3, dont un curseur règle la hauteur.
+Affiche la hauteur, le rayon et le volume du cylindre. L'élève doit trouver
+pour quelle hauteur le volume est maximal.
+Enregistre la figure dans mes documents, sous le nom cylindre.g3w.
+Géoplace se trouve ici : C:\Logiciels\Geoplace\Geoplace.exe
+Sers-t'en pour vérifier la figure, et regarde l'image avant de me la donner.
+```
+
+La ligne « Géoplace se trouve ici » est à adapter :
+
+| Système | Exemple de chemin |
+|---|---|
+| Windows | `C:\Logiciels\Geoplace\Geoplace.exe` (là où le zip a été décompressé) |
+| Linux | `~/Téléchargements/Geoplace-x86_64.AppImage`, ou `~/.local/share/geoplace/Geoplace.AppImage` après l'intégration au menu |
+| macOS | `/Applications/Geoplace.app` |
+
+Dans tous les cas, relire la figure avant de l'utiliser en classe : une phrase acceptée n'est pas forcément une propriété juste.
 
 ## L'aide
 
