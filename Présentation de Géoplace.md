@@ -18,7 +18,7 @@ Version 2026.12.31, sous licence libre CeCILL 2.1, comme l'original.
 
 - **Linux** : un seul fichier, `Geoplace-x86_64.AppImage`, à rendre exécutable puis à lancer, sans installation. Un script facultatif, `integrer-geoplace.sh`, ajoute Géoplace au menu des applications et fait ouvrir les figures `.g2w` et `.g3w` d'un double-clic.
 - **Windows** : une archive `Geoplace-windows.zip` à décompresser, sans installation, pour les Windows 64 bits (tous les Windows actuels).
-- **macOS** : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.29-macos-essai1) pour les Mac à puce Apple (M1 ou plus récent), pas encore validée par des utilisateurs. La page de téléchargement explique l'installation et les essais à faire.
+- **macOS** : [version d'essai](https://github.com/cdevalland/Geoplace/releases/tag/v2026.12.31-macos-essai1) pour les Mac à puce Apple (M1 ou plus récent), pas encore validée par des utilisateurs. La page de téléchargement explique l'installation et les essais à faire.
 
 Les figures créées avec Geoplan-Geospace s'ouvrent directement dans Géoplace.
 
