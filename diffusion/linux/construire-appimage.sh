@@ -52,6 +52,8 @@ for t in 16 24 32 48 64 128 256; do  # icônes (diffusion/fabriquer-icones.py) ;
   source="$LINUX/geoplace-$t.png"; [ $t = 256 ] && source="$LINUX/geoplace.png"
   cp "$source" "$APPDIR/usr/share/icons/hicolor/${t}x$t/apps/geoplace.png"
 done
+# image du fichier AppImage lui-même : 256 points (sinon linuxdeploy y met celle de 64)
+cp "$LINUX/geoplace.png" "$APPDIR/.DirIcon"
 cp "$LINUX/geoplace-mime.xml" "$APPDIR/usr/share/mime/packages/geoplace.xml"
 # figures d'exemple (menu Fichier → Exemples du programme, qui les cherche dans ../share/geoplace/exemples)
 mkdir -p "$APPDIR/usr/share/geoplace"
