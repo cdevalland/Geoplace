@@ -7,8 +7,9 @@ program Geoplace;
 {$MODE Delphi}{$H-}{$P+}{portage : string = ShortString et chaînes ouvertes, comme les options H- et P+ du projet Delphi d'origine}
 
 uses
-  Forms,
+  Forms, Graphics,
   LCLIntf, LCLType, LMessages, Types, WinCompat, Interfaces,
+  {$IFDEF LCLQt6}qt6, qtobjects,{$ENDIF}{IconeToutesTailles}
   SysUtils, LazUTF8,
   InstanceUnique in 'appli/InstanceUnique.pas',
   Releve in 'appli/Releve.pas',
@@ -153,6 +154,29 @@ uses
   GEhisto in 'espace/GEhisto.pas',
   GEchainesItalien in 'espace/GEchainesItalien.pas';
 {$R *.res}
+{$IFDEF LCLQt6}
+{portage : Lazarus ne donne à Qt que l'image de 32 points de l'icône, floue dans une grande barre
+ des tâches ; on y ajoute les autres tailles. À appeler avant la création des fenêtres.}
+procedure IconeToutesTailles;
+var i:integer;grande:QIconH;une:HICON;image:QPixmapH;t:TSize;
+begin
+if Application.BigIconHandle=0 then exit;
+grande:=TQtIcon(Application.BigIconHandle).Handle;
+with TIcon.Create do try
+  Assign(Application.Icon);
+  for i:=0 to Count-1 do begin
+    Current:=i;t.cx:=Width;t.cy:=Height;
+    if t.cx<>32 then begin
+      une:=ReleaseHandle;{l'image de cette taille}
+      image:=QPixmap_create();
+      QIcon_pixmap(TQtIcon(une).Handle,image,@t);
+      QIcon_addPixmap(grande,image);
+      QPixmap_destroy(image);DestroyIcon(une);end;
+    end;
+  finally free;end;
+QApplication_setWindowIcon(grande);
+end;
+{$ENDIF}
 var nomFic:string;i:integer;suff:string;
 begin
 {portage : le mutex Windows et le message à la fenêtre déjà ouverte sont remplacés
@@ -171,5 +195,6 @@ if AutreInstanceActive then begin
 if not (AppInitialized in Application.Flags) then Application.Initialize;{déjà fait sous Windows (GPfenMer)}
 DetourneErreurs;{voir Verification}
 Application.Title:='Géoplace';{portage : nom du programme porté (barre des tâches)}
+{$IFDEF LCLQt6}IconeToutesTailles;{$ENDIF}
 Application.CreateForm(TFenetrePrincipale, FenetrePrincipale);
   Application.Run;end.
