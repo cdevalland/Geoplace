@@ -175,11 +175,6 @@ find . ~/Téléchargements ~/Downloads ~/Bureau ~/Desktop ~/Documents ~/Applicat
 ls -d /Applications/Geoplace.app ~/Applications/Geoplace.app ~/Downloads/Geoplace.app ~/Desktop/Geoplace.app 2>/dev/null
 ```
 
-```sh
-# macOS (Terminal), Géoplace étant dans le dossier Applications ; sa fenêtre s'ouvre un instant
-GEOPLACE_VERIFIER=rapport.txt GEOPLACE_IMAGE=apercu.jpg /Applications/Geoplace.app/Contents/MacOS/Geoplace figure.g2w
-```
-
 ```powershell
 # Windows (PowerShell)
 $dossiers = ".", "$HOME\Downloads", [Environment]::GetFolderPath("Desktop"), [Environment]::GetFolderPath("MyDocuments")
